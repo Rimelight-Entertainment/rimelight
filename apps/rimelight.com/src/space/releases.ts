@@ -21,15 +21,31 @@ const OSES = new Set(["win"]);
 
 const blobs = (env as unknown as { BLOB: R2Bucket }).BLOB;
 
-releases.get("/releases/:os/:name", async (c) => {
-  const os = c.req.param("os");
-  const name = c.req.param("name");
+releases.get("/releases/:os/:name", (c) =>
+  serveRelease(c, R2_PREFIX, c.req.param("os"), c.req.param("name")),
+);
+
+// The other apps' feeds (Media, Personal): each app has its own folder in the same bucket, so an app never reads another's releases.
+const APP_PREFIXES: Record<string, string> = {
+  media: "media/releases/",
+  personal: "personal/releases/",
+};
+releases.get("/apps/:app/releases/:os/:name", (c) => {
+  const prefix = APP_PREFIXES[c.req.param("app")];
+  if (!prefix)
+    return c.json({ error: "not_found", message: "No such file." }, 404, {
+      "Cache-Control": "no-store",
+    });
+  return serveRelease(c, prefix, c.req.param("os"), c.req.param("name"));
+});
+
+async function serveRelease(c: any, prefix: string, os: string, name: string) {
   if (!OSES.has(os) || !validReleaseName(name)) {
     return c.json({ error: "not_found", message: "No such file." }, 404, {
       "Cache-Control": "no-store",
     });
   }
-  const object = await blobs.get(`${R2_PREFIX}${os}/${name}`);
+  const object = await blobs.get(`${prefix}${os}/${name}`);
   if (!object) {
     return c.json({ error: "not_found", message: "No such file." }, 404, {
       "Cache-Control": "no-store",
@@ -46,6 +62,6 @@ releases.get("/releases/:os/:name", async (c) => {
     headers.set("Content-Disposition", `attachment; filename="${name}"`);
   }
   return new Response(object.body, { status: 200, headers });
-});
+}
 
 export default releases;
