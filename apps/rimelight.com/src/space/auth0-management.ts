@@ -1,7 +1,7 @@
 /**
  * Auth0 Management API calls for Rimelight Space people admin: create the sign-in account for a new
- * employee, look one up by email, send the password setup email, and delete an account this request
- * created when the rest of the create fails.
+ * employee with a temporary password, set that password on an account that already exists, and delete
+ * an account (when a person is removed, or when the rest of a create fails).
  *
  * Uses the website's own Auth0 application (client credentials, the Management API client grant). Secrets
  * and tokens are never logged; errors carry only the HTTP status and Auth0's error code.
@@ -10,11 +10,13 @@ import { env } from "cloudflare:workers";
 
 const MANAGEMENT_AUDIENCE = "https://rimelight.eu.auth0.com/api/v2/";
 const DB_CONNECTION = "Username-Password-Authentication";
-const PASSWORD_SETUP_TTL_SECS = 604800;
-const PASSWORD_SETUP_RESULT_URL = "https://rimelight.com/";
-const PASSWORD_LENGTH = 32;
-const PASSWORD_CHARS =
-  "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()-_=+";
+const TEMP_PASSWORD_LENGTH = 16;
+/** Upper case without I and O, lower case without l, digits without 0 and 1, and the symbols. */
+const TEMP_UPPER = "ABCDEFGHJKLMNPQRSTUVWXYZ";
+const TEMP_LOWER = "abcdefghijkmnopqrstuvwxyz";
+const TEMP_DIGIT = "23456789";
+const TEMP_SYMBOL = "-_!";
+const TEMP_ALL = TEMP_UPPER + TEMP_LOWER + TEMP_DIGIT + TEMP_SYMBOL;
 
 /** An Auth0 call failed. The message is safe to log: it has no secret, token or password. */
 export class Auth0Error extends Error {
@@ -42,13 +44,20 @@ function config(): Config {
   };
 }
 
-/** A random password that satisfies typical Auth0 policies (mixed case, digits, symbols). */
-export function randomPassword(): string {
-  const bytes = new Uint8Array(PASSWORD_LENGTH);
-  crypto.getRandomValues(bytes);
-  let out = "";
-  for (const b of bytes) out += PASSWORD_CHARS[b % PASSWORD_CHARS.length];
-  return out;
+/**
+ * A 16-character temporary password that is easy to type and meets typical Auth0 policies: it always
+ * has an upper-case letter, a lower-case letter, a digit and a symbol, and no ambiguous characters.
+ */
+export function temporaryPassword(): string {
+  for (;;) {
+    const bytes = new Uint8Array(TEMP_PASSWORD_LENGTH);
+    crypto.getRandomValues(bytes);
+    let out = "";
+    for (const b of bytes) out += TEMP_ALL[b % TEMP_ALL.length];
+    if (/[A-Z]/.test(out) && /[a-z]/.test(out) && /[0-9]/.test(out) && /[-_!]/.test(out)) {
+      return out;
+    }
+  }
 }
 
 /** Calls the Management API with a fresh client-credentials token and returns the parsed JSON (or null). */
@@ -96,21 +105,23 @@ export async function managementToken(): Promise<string> {
 }
 
 /**
- * Creates a database-connection account for an employee with `app_metadata.user_type = "employee"`.
- * If Auth0 says the email already has an account (409), that account's user id is reused instead.
- * Returns the Auth0 user id (`sub`, for example "auth0|...") and whether this call created it.
+ * Creates a database-connection account for an employee with `app_metadata.user_type = "employee"`, with
+ * the given temporary password. If Auth0 says the email already has an account (409), that account's user
+ * id is reused and its password is set to the given one. Returns the Auth0 user id (`sub`, for example
+ * "auth0|...") and whether this call created it.
  */
 export async function createEmployeeAccount(
   token: string,
   email: string,
   name: string,
+  password: string,
 ): Promise<{ userId: string; created: boolean }> {
   const cfg = config();
   const created = await managementCall(cfg, token, "POST", "users", {
     email,
     connection: DB_CONNECTION,
     email_verified: false,
-    password: randomPassword(),
+    password,
     name,
     app_metadata: { user_type: "employee" },
   });
@@ -127,8 +138,25 @@ export async function createEmployeeAccount(
       `users-by-email?email=${encodeURIComponent(email)}`,
     );
     const first = Array.isArray(found.json) ? (found.json[0] as { user_id?: unknown }) : undefined;
-    if (found.status === 200 && typeof first?.user_id === "string") {
-      return { userId: first.user_id, created: false };
+    const userId = first?.user_id;
+    if (found.status === 200 && typeof userId === "string") {
+      const reset = await managementCall(
+        cfg,
+        token,
+        "PATCH",
+        `users/${encodeURIComponent(userId)}`,
+        {
+          password,
+          connection: DB_CONNECTION,
+        },
+      );
+      if (reset.status !== 200) {
+        throw new Auth0Error(
+          `password reset failed (${reset.status}, ${errorCode(reset.json)})`,
+          reset.status,
+        );
+      }
+      return { userId, created: false };
     }
     throw new Auth0Error(`user lookup failed (${found.status})`, found.status);
   }
@@ -138,23 +166,7 @@ export async function createEmployeeAccount(
   );
 }
 
-/** Emails the new person a link to set their password. Throws on failure; the caller decides. */
-export async function sendPasswordSetupEmail(token: string, userId: string): Promise<void> {
-  const cfg = config();
-  const res = await managementCall(cfg, token, "POST", "tickets/password-change", {
-    user_id: userId,
-    result_url: PASSWORD_SETUP_RESULT_URL,
-    ttl_sec: PASSWORD_SETUP_TTL_SECS,
-  });
-  if (res.status !== 201) {
-    throw new Auth0Error(
-      `password ticket failed (${res.status}, ${errorCode(res.json)})`,
-      res.status,
-    );
-  }
-}
-
-/** Deletes an Auth0 account. Used only to roll back an account this request created. */
+/** Deletes an Auth0 account (a removed person, or an account this request created and must roll back). */
 export async function deleteAccount(token: string, userId: string): Promise<void> {
   const cfg = config();
   const res = await managementCall(cfg, token, "DELETE", `users/${encodeURIComponent(userId)}`);

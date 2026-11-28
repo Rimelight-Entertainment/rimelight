@@ -14,7 +14,7 @@ import {
   createEmployeeAccount,
   deleteAccount,
   managementToken,
-  sendPasswordSetupEmail,
+  temporaryPassword,
 } from "./auth0-management.ts";
 import { caller, isResponse } from "./session.ts";
 import type { Caller } from "./session.ts";
@@ -1001,11 +1001,12 @@ admin.post("/admin/users", (c) =>
 
     // The Auth0 account comes first; the employees row is inserted only once it exists, so a failed
     // Auth0 call leaves no row behind.
+    const tempPassword = temporaryPassword();
     let token: string;
     let account: { userId: string; created: boolean };
     try {
       token = await managementToken();
-      account = await createEmployeeAccount(token, email, displayName);
+      account = await createEmployeeAccount(token, email, displayName, tempPassword);
     } catch (err) {
       console.error(
         "space people-admin: Auth0 account create failed",
@@ -1040,19 +1041,11 @@ admin.post("/admin/users", (c) =>
       throw err;
     }
 
-    // The password setup email is best effort: the person exists and can still use Forgot password.
-    try {
-      await sendPasswordSetupEmail(token, account.userId);
-    } catch (err) {
-      console.error(
-        "space people-admin: password setup email failed",
-        err instanceof Auth0Error ? err.message : "unexpected error",
-      );
-    }
-
     const created = await getPerson(sql, id);
     if (!created) throw new Error("created person not found");
-    return c.json(profile(created), 201, { "Cache-Control": "no-store" });
+    return c.json({ ...profile(created), temporary_password: tempPassword }, 201, {
+      "Cache-Control": "no-store",
+    });
   }),
 );
 
@@ -1166,6 +1159,51 @@ admin.patch("/admin/users/:id", (c) =>
     const updated = await getPerson(sql, id);
     if (!updated) notFound("There is no such person.");
     return c.json(profile(updated), 200, { "Cache-Control": "no-store" });
+  }),
+);
+
+/**
+ * DELETE /admin/users/:id: removes a person. The row is kept but soft-deleted and deactivated; its email
+ * and Auth0 id are freed (both are unique) so the same person can be created again. The Auth0 account is
+ * deleted after the row changes; a failure there is logged and the delete still succeeds.
+ */
+admin.delete("/admin/users/:id", (c) =>
+  handle(c, async () => {
+    const actor = await gate(c, [ROLE_ADMIN], ADMIN_DENIED);
+    if (isResponse(actor)) return actor;
+    const id = c.req.param("id") ?? "";
+    if (!isUuid(id)) notFound("There is no such person.");
+    const sql = getDb().$client;
+    const current = await getPerson(sql, id);
+    if (!current) notFound("There is no such person.");
+    if (actor.id === id) fail(409, "cannot_delete_self", "You cannot delete yourself.");
+
+    const auth0Id = await sql.begin(async (tx) => {
+      const rows: Row[] = await tx`
+        SELECT auth0_id FROM employees WHERE id = ${id}::text::uuid AND deleted_at IS NULL`;
+      if (rows.length === 0) notFound("There is no such person.");
+      await tx`UPDATE seats SET person_id = NULL, state = CASE WHEN state = 'filled' THEN 'open' ELSE state END WHERE person_id = ${id}::text::uuid`;
+      await tx`UPDATE employees SET manager_id = NULL WHERE manager_id = ${id}::text::uuid`;
+      await tx`DELETE FROM user_roles WHERE user_id = ${id}::text::uuid`;
+      await tx`
+        UPDATE employees SET deleted_at = now(), is_active = false, auth0_id = NULL,
+               email = ${id}::text || '@deleted.invalid'
+         WHERE id = ${id}::text::uuid`;
+      return str(rows[0]?.auth0_id);
+    });
+
+    if (auth0Id !== null) {
+      try {
+        const token = await managementToken();
+        await deleteAccount(token, auth0Id);
+      } catch (err) {
+        console.error(
+          "space people-admin: Auth0 account delete failed",
+          err instanceof Auth0Error ? err.message : "unexpected error",
+        );
+      }
+    }
+    return c.body(null, 204, { "Cache-Control": "no-store" });
   }),
 );
 
