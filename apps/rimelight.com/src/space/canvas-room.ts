@@ -14,13 +14,13 @@ import {
   type Access,
   type ItemState,
   type MediaState,
-  TICKET_TTL_MS,
   applyMedia,
   applyOp,
   colorFor,
   newHexId,
   parseClientMessage,
 } from "./canvas-room-logic.ts";
+import { createTicketTable, issueTicket, redeemTicket } from "./live-ticket.ts";
 
 type Viewport = { x: number; y: number; zoom: number; w: number; h: number };
 
@@ -103,9 +103,7 @@ export class CanvasRoom extends DurableObject {
         z TEXT NOT NULL, version INTEGER NOT NULL, props TEXT NOT NULL, deleted INTEGER NOT NULL,
         created_by TEXT NOT NULL, updated_by TEXT NOT NULL, updated_at INTEGER NOT NULL,
         dirty INTEGER NOT NULL DEFAULT 0)`);
-      this.ctx.storage.sql
-        .exec(`CREATE TABLE IF NOT EXISTS tickets (ticket TEXT PRIMARY KEY, data TEXT NOT NULL,
-        expires_at INTEGER NOT NULL)`);
+      createTicketTable(this.ctx.storage.sql);
     });
   }
 
@@ -137,21 +135,13 @@ export class CanvasRoom extends DurableObject {
     ) {
       return new Response("bad ticket request", { status: 400 });
     }
-    const sql = this.ctx.storage.sql;
-    const ticket = newHexId(32);
     const data: TicketData = {
       canvas_id: body.canvas_id,
       user_id: body.user_id,
       name: body.name,
       access: body.access as Access,
     };
-    sql.exec("DELETE FROM tickets WHERE expires_at < ?", Date.now());
-    sql.exec(
-      "INSERT INTO tickets (ticket, data, expires_at) VALUES (?, ?, ?)",
-      ticket,
-      JSON.stringify(data),
-      Date.now() + TICKET_TTL_MS,
-    );
+    const ticket = issueTicket(this.ctx.storage.sql, data, Date.now());
     return Response.json({ ticket });
   }
 
@@ -159,18 +149,12 @@ export class CanvasRoom extends DurableObject {
     if (request.headers.get("Upgrade")?.toLowerCase() !== "websocket") {
       return new Response("expected a WebSocket upgrade", { status: 426 });
     }
-    const sql = this.ctx.storage.sql;
     const ticket = url.searchParams.get("ticket") ?? "";
-    // Single use: the ticket goes whether or not it is still valid.
-    const found = sql
-      .exec("SELECT data, expires_at FROM tickets WHERE ticket = ?", ticket)
-      .toArray();
-    sql.exec("DELETE FROM tickets WHERE ticket = ?", ticket);
-    const row = found[0];
-    if (row === undefined || num(row, "expires_at") < Date.now()) {
+    // Single use and expiry: see live-ticket.ts.
+    const data = redeemTicket<TicketData>(this.ctx.storage.sql, ticket, Date.now());
+    if (data === null) {
       return new Response("invalid ticket", { status: 401 });
     }
-    const data = JSON.parse(str(row, "data")) as TicketData;
 
     try {
       await this.ensureLoaded(data.canvas_id);

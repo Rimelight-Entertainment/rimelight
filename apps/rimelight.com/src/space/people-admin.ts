@@ -7,6 +7,7 @@
  * database failure is a 500 `server_error`.
  */
 import type { Context } from "hono";
+import type { TransactionSql } from "postgres";
 import { Hono } from "hono";
 import { getDb } from "../db/index.ts";
 import {
@@ -19,14 +20,16 @@ import {
 import { caller, isResponse } from "./session.ts";
 import type { Caller } from "./session.ts";
 
-type Sql = ReturnType<typeof getDb>["$client"];
+export type Sql = ReturnType<typeof getDb>["$client"];
+/** The client inside `sql.begin`. */
+export type Tx = TransactionSql<{}>;
 // Postgres rows and parsed request bodies are untyped JSON; each field is checked where it is used.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-type Row = any;
+export type Row = any;
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-type Body = any;
+export type Body = any;
 
-const ROLE_ADMIN = "admin";
+export const ROLE_ADMIN = "admin";
 const ROLE_HR = "hr";
 const ROLES = [ROLE_ADMIN, ROLE_HR];
 
@@ -40,7 +43,7 @@ const MAX_PAGE_LIMIT = 100;
 const MAX_CHAIN = 10_000;
 const MAX_WHOLE_MONEY = 9_999_999_999;
 
-const ADMIN_DENIED = "Only admins can do this.";
+export const ADMIN_DENIED = "Only admins can do this.";
 const MONEY_DENIED = "Only admins and HR can see this.";
 const UUID = /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/;
 /** Fields a seat write accepts (decision 0042: a seat is a slot holding a position). */
@@ -50,7 +53,7 @@ const SEAT_POSITION_FIELDS = ["title", "level", "salary_min", "salary_max", "cur
 const POSITION_FIELDS = ["title", "level", "description", "salary_min", "salary_max", "currency"];
 
 /** Carries a ready-made error response out of a handler. */
-class Failure {
+export class Failure {
   readonly response: Response;
   constructor(response: Response) {
     this.response = response;
@@ -74,28 +77,28 @@ function serverError(): Response {
   return apiError(500, "server_error", "Something went wrong. Try again in a moment.");
 }
 
-function fail(status: number, code: string, message: string): never {
+export function fail(status: number, code: string, message: string): never {
   throw new Failure(apiError(status, code, message));
 }
 
-function notFound(message: string): never {
+export function notFound(message: string): never {
   return fail(404, "not_found", message);
 }
 
-function invalid(field: string, message: string): never {
+export function invalid(field: string, message: string): never {
   return fail(422, "invalid_field", `${field}: ${message}`);
 }
 
-function conflict(code: string, message: string): never {
+export function conflict(code: string, message: string): never {
   return fail(409, code, message);
 }
 
-function badRequest(message = "The request body is not valid."): never {
+export function badRequest(message = "The request body is not valid."): never {
   return fail(400, "invalid_request", message);
 }
 
 /** Runs a handler body; a Failure becomes its response, anything else a 500. */
-async function handle(c: Context, run: () => Promise<Response>): Promise<Response> {
+export async function handle(c: Context, run: () => Promise<Response>): Promise<Response> {
   try {
     return await run();
   } catch (err) {
@@ -107,17 +110,17 @@ async function handle(c: Context, run: () => Promise<Response>): Promise<Respons
 }
 
 /** A Postgres unique or foreign-key violation (the store's `Conflict`). */
-function isConstraint(err: unknown): boolean {
+export function isConstraint(err: unknown): boolean {
   const code = (err as { code?: unknown } | null)?.code;
   return code === "23505" || code === "23503";
 }
 
-function isUuid(value: string): boolean {
+export function isUuid(value: string): boolean {
   return UUID.test(value);
 }
 
 /** Absent or empty is `null`; anything else is kept as given. */
-function emptyToNull(value: string | undefined): string | null {
+export function emptyToNull(value: string | undefined): string | null {
   return value === undefined || value === "" ? null : value;
 }
 
@@ -147,7 +150,7 @@ function text(field: string, value: string | undefined, max: number): string | u
 }
 
 /** A required text field: trimmed, non-empty, within `max` characters. */
-function required(field: string, value: string | undefined, max: number): string {
+export function required(field: string, value: string | undefined, max: number): string {
   const trimmed = (value ?? "").trim();
   if (trimmed === "") invalid(field, "is required");
   if (Array.from(trimmed).length > max) invalid(field, `at most ${max} characters`);
@@ -183,11 +186,12 @@ function pick(patch: string | undefined, current: string | null): string | null 
  * Parses a JSON object body. Unknown keys, a non-object body and wrong types are a 400, as serde's
  * `deny_unknown_fields` is in Rust. `null` and a missing key both read as `undefined` (serde's `None`).
  */
-async function readBody(
+export async function readBody(
   c: Context,
   strings: readonly string[],
   bools: readonly string[] = [],
   requiredStrings: readonly string[] = [],
+  arrays: readonly string[] = [],
 ): Promise<Body> {
   let raw: unknown;
   try {
@@ -195,9 +199,33 @@ async function readBody(
   } catch {
     return badRequest();
   }
+  return shapeBody(raw, strings, bools, requiredStrings, arrays);
+}
+
+/** A body that may be absent altogether (a DELETE with no JSON): an empty body reads as no fields. */
+export async function readOptionalBody(c: Context, strings: readonly string[]): Promise<Body> {
+  const text = await c.req.text();
+  if (text.trim() === "") return shapeBody({}, strings, [], [], []);
+  let raw: unknown;
+  try {
+    raw = JSON.parse(text);
+  } catch {
+    return badRequest();
+  }
+  return shapeBody(raw, strings, [], [], []);
+}
+
+/** Checks a parsed body against its field lists; `arrays` are arrays of strings. */
+function shapeBody(
+  raw: unknown,
+  strings: readonly string[],
+  bools: readonly string[],
+  requiredStrings: readonly string[],
+  arrays: readonly string[],
+): Body {
   if (typeof raw !== "object" || raw === null || Array.isArray(raw)) return badRequest();
   const source = raw as Record<string, unknown>;
-  const allowed = new Set([...strings, ...bools]);
+  const allowed = new Set([...strings, ...bools, ...arrays]);
   for (const key of Object.keys(source)) {
     if (!allowed.has(key)) return badRequest();
   }
@@ -223,6 +251,16 @@ async function readBody(
       return badRequest();
     }
   }
+  for (const key of arrays) {
+    const value = source[key];
+    if (value === undefined || value === null) {
+      out[key] = undefined;
+    } else if (Array.isArray(value) && value.every((v) => typeof v === "string")) {
+      out[key] = value as string[];
+    } else {
+      return badRequest();
+    }
+  }
   return out;
 }
 
@@ -231,7 +269,7 @@ async function readBody(
 // ---------------------------------------------------------------------------------------------
 
 /** The signed-in person when they hold one of `roles`, else the 403 (or 401/500) to send back. */
-async function gate(
+export async function gate(
   c: Context,
   roles: readonly string[],
   denied: string,
@@ -256,6 +294,55 @@ async function gate(
 // ---------------------------------------------------------------------------------------------
 // People
 // ---------------------------------------------------------------------------------------------
+
+// ---------------------------------------------------------------------------------------------
+// Company mail addresses (shared with mail-admin.ts; defined here so this module does not import it)
+// ---------------------------------------------------------------------------------------------
+
+/** The company mail domain. Addresses on it are the only ones an inbox or alias may use. */
+export const COMPANY_MAIL_DOMAIN = "rimelight.com";
+const MAIL_LOCAL_PART = /^[a-z0-9]+(?:[._+-][a-z0-9]+)*$/;
+
+/**
+ * The lower-cased address when `raw` is a well-formed address on the company domain, else `null`. The domain
+ * is matched exactly after the single `@`, so `x@evilrimelight.com` and `x@rimelight.com.evil.com` fail.
+ */
+export function companyAddress(raw: string): string | null {
+  const address = raw.trim().toLowerCase();
+  if (address.length === 0 || address.length > 254) return null;
+  const parts = address.split("@");
+  if (parts.length !== 2) return null;
+  const [local, domain] = parts as [string, string];
+  if (domain !== COMPANY_MAIL_DOMAIN) return null;
+  if (local.length > 64 || !MAIL_LOCAL_PART.test(local)) return null;
+  return address;
+}
+
+/** A required company address field: a 422 `invalid_field` when it is empty or not on the company domain. */
+export function companyAddressField(field: string, raw: string | undefined): string {
+  if ((raw ?? "").trim() === "") invalid(field, "is required");
+  const address = companyAddress(raw ?? "");
+  if (address === null) invalid(field, `must be an address on ${COMPANY_MAIL_DOMAIN}`);
+  return address;
+}
+
+/**
+ * Takes a transaction-level advisory lock keyed on the address. Every write that adds an inbox or alias
+ * address takes it first, so two requests for one address across both tables serialise.
+ */
+export async function lockAddress(tx: Tx, address: string): Promise<void> {
+  await tx`SELECT pg_advisory_xact_lock(hashtextextended(${address}::text, 0))`;
+}
+
+/** True when any inbox (archived ones too) or alias already uses the address. */
+export async function addressTaken(sql: Tx, address: string): Promise<boolean> {
+  const rows: Row[] = await sql`
+    SELECT 1 FROM mail_inboxes WHERE address = ${address}::text
+    UNION ALL
+    SELECT 1 FROM mail_aliases WHERE address = ${address}::text
+    LIMIT 1`;
+  return rows.length > 0;
+}
 
 type Person = {
   id: string;
@@ -370,7 +457,7 @@ function personSelect(sql: Sql) {
 }
 
 /** One active or deactivated person, not deleted. */
-async function getPerson(sql: Sql, id: string): Promise<Person | null> {
+export async function getPerson(sql: Sql, id: string): Promise<Person | null> {
   const rows: Row[] = await sql`${personSelect(sql)}
     WHERE u.id = ${id}::text::uuid AND u.deleted_at IS NULL`;
   return rows[0] ? toPerson(rows[0]) : null;
@@ -506,7 +593,7 @@ async function listDepartments(sql: Sql, id: string | null = null): Promise<Depa
   }));
 }
 
-async function listTeams(sql: Sql, id: string | null = null): Promise<Team[]> {
+export async function listTeams(sql: Sql, id: string | null = null): Promise<Team[]> {
   const rows: Row[] = await sql`
     SELECT t.id::text AS id, t.name, t.department_id::text AS department_id, t.lead_id::text AS lead_id,
            (SELECT count(*)::int FROM employees m WHERE m.team_id = t.id AND m.deleted_at IS NULL) AS member_count
@@ -986,8 +1073,8 @@ admin.post("/admin/users", (c) =>
       [],
       ["email", "display_name"],
     );
-    const email = required("email", body.email, 254).toLowerCase();
-    if (!email.includes("@") || /\s/.test(email)) invalid("email", "is not an email address");
+    // The company domain is checked before anything is created, so a rejected address never reaches Auth0.
+    const email = companyAddressField("email", body.email);
     const displayName = required("display_name", body.display_name, 200);
     const title = text("title", body.title, 200);
     const positionId = emptyToNull(body.position_id);
@@ -998,6 +1085,9 @@ admin.post("/admin/users", (c) =>
 
     const sql = getDb().$client;
     await checkRefs(sql, departmentId, teamId, managerId, positionId);
+    if (await sql.begin((tx) => addressTaken(tx, email))) {
+      conflict("email_taken", "Another person already has this email.");
+    }
 
     // The Auth0 account comes first; the employees row is inserted only once it exists, so a failed
     // Auth0 call leaves no row behind.
@@ -1017,14 +1107,26 @@ admin.post("/admin/users", (c) =>
 
     let id: string;
     try {
-      const rows: Row[] = await sql`
-        INSERT INTO employees (email, name, title, position_id, department_id, team_id, manager_id, start_date, auth0_id)
-        VALUES (${email}::text, ${displayName}::text, NULLIF(${title ?? ""}::text, ''),
-                NULLIF(${positionId ?? ""}::text, '')::uuid, NULLIF(${departmentId ?? ""}::text, '')::uuid,
-                NULLIF(${teamId ?? ""}::text, '')::uuid, NULLIF(${managerId ?? ""}::text, '')::uuid,
-                NULLIF(${startDate ?? ""}::text, '')::date, ${account.userId}::text)
-        RETURNING id::text AS id`;
-      id = String(rows[0]?.id);
+      // The employee and their user inbox are written in one transaction. The advisory lock and the
+      // re-check stop a parallel request taking the address between the check above and this insert.
+      id = await sql.begin(async (tx) => {
+        await lockAddress(tx, email);
+        if (await addressTaken(tx, email)) {
+          conflict("email_taken", "Another person already has this email.");
+        }
+        const rows: Row[] = await tx`
+          INSERT INTO employees (email, name, title, position_id, department_id, team_id, manager_id, start_date, auth0_id)
+          VALUES (${email}::text, ${displayName}::text, NULLIF(${title ?? ""}::text, ''),
+                  NULLIF(${positionId ?? ""}::text, '')::uuid, NULLIF(${departmentId ?? ""}::text, '')::uuid,
+                  NULLIF(${teamId ?? ""}::text, '')::uuid, NULLIF(${managerId ?? ""}::text, '')::uuid,
+                  NULLIF(${startDate ?? ""}::text, '')::date, ${account.userId}::text)
+          RETURNING id::text AS id`;
+        const newId = String(rows[0]?.id);
+        await tx`
+          INSERT INTO mail_inboxes (address, display_name, kind, user_id)
+          VALUES (${email}::text, ${displayName}::text, 'user', ${newId}::text::uuid)`;
+        return newId;
+      });
     } catch (err) {
       // Roll back only an account this request created; a reused account belongs to someone already.
       if (account.created) {
@@ -1037,6 +1139,7 @@ admin.post("/admin/users", (c) =>
           );
         }
       }
+      if (err instanceof Failure) throw err;
       if (isConstraint(err)) conflict("email_taken", "Another person already has this email.");
       throw err;
     }
@@ -1143,6 +1246,9 @@ admin.patch("/admin/users/:id", (c) =>
     const managerId = patch.manager_id ?? null;
     const startDate = patch.start_date ?? null;
     const isActive = patch.is_active ?? null;
+    // This route cannot change the email, so the mailbox is not touched here. Deactivating or reactivating a
+    // person leaves their user inbox and its aliases as they are: mail keeps arriving until the person is
+    // removed (DELETE), which archives the inbox.
     const rows: Row[] = await sql`
       UPDATE employees SET
         title = CASE WHEN ${title}::text IS NULL THEN title ELSE NULLIF(${title}::text, '') END,
@@ -1162,10 +1268,45 @@ admin.patch("/admin/users/:id", (c) =>
   }),
 );
 
+/** The person's active user inbox, if they have one (one active inbox per user). */
+async function activeUserInbox(
+  sql: Sql,
+  userId: string,
+): Promise<{ id: string; address: string } | null> {
+  const rows: Row[] = await sql`
+    SELECT id::text AS id, address FROM mail_inboxes
+     WHERE user_id = ${userId}::text::uuid AND archived_at IS NULL
+     LIMIT 1`;
+  const row = rows[0];
+  return row ? { id: String(row.id), address: String(row.address) } : null;
+}
+
+/**
+ * Checks the inbox that a removed person's mail is forwarded to: it must be an active inbox other than the
+ * person's own, and the request is refused (422) before any write or Auth0 call otherwise.
+ */
+async function checkForwardTarget(sql: Sql, target: string, ownInboxId: string): Promise<string> {
+  const id = target.trim();
+  if (!isUuid(id) || id.toLowerCase() === ownInboxId) {
+    fail(422, "invalid_forward_inbox", "forward_inbox_id must be another active inbox.");
+  }
+  const rows: Row[] = await sql`
+    SELECT archived_at FROM mail_inboxes WHERE id = ${id}::text::uuid`;
+  if (rows.length === 0 || rows[0].archived_at !== null) {
+    fail(422, "invalid_forward_inbox", "forward_inbox_id must be another active inbox.");
+  }
+  return id.toLowerCase();
+}
+
 /**
  * DELETE /admin/users/:id: removes a person. The row is kept but soft-deleted and deactivated; its email
  * and Auth0 id are freed (both are unique) so the same person can be created again. The Auth0 account is
  * deleted after the row changes; a failure there is logged and the delete still succeeds.
+ *
+ * Body `{ forward_inbox_id }`: required when the person has an active user inbox (400 otherwise), and must be
+ * another active inbox (422). In the same transaction the inbox is archived (its mail is kept), its aliases
+ * move to the target, and an alias from the old address to the target is created, all before the email is
+ * rewritten.
  */
 admin.delete("/admin/users/:id", (c) =>
   handle(c, async () => {
@@ -1178,10 +1319,50 @@ admin.delete("/admin/users/:id", (c) =>
     if (!current) notFound("There is no such person.");
     if (actor.id === id) fail(409, "cannot_delete_self", "You cannot delete yourself.");
 
+    // Every check on the request happens before the transaction and before any Auth0 call.
+    const body = await readOptionalBody(c, ["forward_inbox_id"]);
+    const mailbox = await activeUserInbox(sql, id);
+    let forwardTo: string | null = null;
+    if (mailbox !== null) {
+      const raw: string | undefined = body.forward_inbox_id;
+      if (raw === undefined || raw.trim() === "") {
+        badRequest(
+          "forward_inbox_id is required: the person's mail is forwarded to another active inbox.",
+        );
+      }
+      forwardTo = await checkForwardTarget(sql, raw as string, mailbox.id);
+    }
+
     const auth0Id = await sql.begin(async (tx) => {
       const rows: Row[] = await tx`
         SELECT auth0_id FROM employees WHERE id = ${id}::text::uuid AND deleted_at IS NULL`;
       if (rows.length === 0) notFound("There is no such person.");
+      // The inbox is archived (its mail is kept), its aliases move to the forwarding inbox, and the old
+      // address becomes an alias of that inbox. This runs before the email is rewritten below.
+      if (mailbox !== null && forwardTo !== null) {
+        await lockAddress(tx, mailbox.address);
+        const target: Row[] = await tx`
+          SELECT archived_at FROM mail_inboxes WHERE id = ${forwardTo}::text::uuid FOR SHARE`;
+        if (target.length === 0 || target[0].archived_at !== null) {
+          fail(422, "invalid_forward_inbox", "forward_inbox_id must be another active inbox.");
+        }
+        const archived: Row[] = await tx`
+          UPDATE mail_inboxes SET archived_at = now()
+           WHERE id = ${mailbox.id}::text::uuid AND archived_at IS NULL
+          RETURNING id`;
+        if (archived.length === 0)
+          conflict("inbox_changed", "This person's inbox changed. Try again.");
+        const taken: Row[] = await tx`
+          SELECT 1 FROM mail_aliases WHERE address = ${mailbox.address}::text LIMIT 1`;
+        if (taken.length > 0)
+          conflict("address_taken", "An alias already uses this person's address.");
+        await tx`
+          UPDATE mail_aliases SET inbox_id = ${forwardTo}::text::uuid
+           WHERE inbox_id = ${mailbox.id}::text::uuid`;
+        await tx`
+          INSERT INTO mail_aliases (address, inbox_id)
+          VALUES (${mailbox.address}::text, ${forwardTo}::text::uuid)`;
+      }
       await tx`UPDATE seats SET person_id = NULL, state = CASE WHEN state = 'filled' THEN 'open' ELSE state END WHERE person_id = ${id}::text::uuid`;
       await tx`UPDATE employees SET manager_id = NULL WHERE manager_id = ${id}::text::uuid`;
       await tx`DELETE FROM user_roles WHERE user_id = ${id}::text::uuid`;

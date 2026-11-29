@@ -1,3 +1,4 @@
+/// <reference path="./client.d.ts" />
 import { config } from "virtual:rimelight-ui";
 import type { UIConfig } from "./types";
 import { PALETTES } from "./constants/palettes";

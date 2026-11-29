@@ -1,4 +1,5 @@
 import { createMemo, createSignal, For, Show, type Component } from "solid-js";
+import type { ComponentProps } from "@solidjs/web";
 import { RLButton } from "../button/RLButton";
 import { RLIcon } from "../icon/RLIcon";
 import { renderSlot } from "../../slot";
@@ -79,7 +80,7 @@ export const RLSelect: Component<RLSelectProps> = (props) => {
         class={classes().select}
         data-slot="select"
         data-variant={iconLayout() ? "icon" : undefined}
-        {...rest}
+        {...(rest as ComponentProps<"select">)}
         onChange={handleChange}
       >
         {/* The select button. <selectedcontent> mirrors the chosen option, so the closed control shows its label. */}

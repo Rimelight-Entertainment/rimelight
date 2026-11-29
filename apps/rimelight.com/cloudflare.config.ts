@@ -1,4 +1,4 @@
-import { bindings, defineConfig, exports as workerExports } from "cf/config";
+import { bindings, defineConfig, exports as workerExports, triggers } from "cf/config";
 
 export default defineConfig({
   worker: {
@@ -18,11 +18,20 @@ export default defineConfig({
       enabled: true,
     },
     domains: ["rimelight.com", "www.rimelight.com"],
+    triggers: [
+      // Scheduled mail: sends the due drafts of every active inbox (src/fetch.ts scheduled).
+      triggers.scheduled({ schedule: "*/5 * * * *" }),
+    ],
     // Canvases live room, one per canvas (Space CV.3, decision 0045).
     exports: {
       CanvasRoom: workerExports.durableObject({ storage: "sqlite" }),
       // Content documents: the page main room and one room per author draft (Space CMS.3, decision 0049).
       DocRoom: workerExports.durableObject({ storage: "sqlite" }),
+      // Mail: one inbox per mailbox and one events room per user (mail plan).
+      InboxDO: workerExports.durableObject({ storage: "sqlite" }),
+      MailEventsDO: workerExports.durableObject({ storage: "sqlite" }),
+      // Single-use tickets for the mail events socket (live-ticket.ts, mail-tickets.ts).
+      MailTicketRoom: workerExports.durableObject({ storage: "sqlite" }),
     },
     env: {
       ASSETS: bindings.assets(),
@@ -71,6 +80,25 @@ export default defineConfig({
         worker: "rimelight-dot-com",
         exportName: "DocRoom",
       }),
+      // Private bucket for Space mail. The site bucket (BLOB) is public through cdn.rimelight.com.
+      MAIL_BLOB: bindings.r2({
+        name: "rimelight-space-mail",
+      }),
+      INBOX: bindings.durableObject({
+        worker: "rimelight-dot-com",
+        exportName: "InboxDO",
+      }),
+      MAIL_EVENTS: bindings.durableObject({
+        worker: "rimelight-dot-com",
+        exportName: "MailEventsDO",
+      }),
+      MAIL_TICKETS: bindings.durableObject({
+        worker: "rimelight-dot-com",
+        exportName: "MailTicketRoom",
+      }),
+      EMAIL: bindings.sendEmail(),
+      // Sending stays off until it is switched on deliberately.
+      SENDING_ENABLED: bindings.text("false"),
     },
   },
 });

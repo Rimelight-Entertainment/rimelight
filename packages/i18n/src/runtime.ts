@@ -1,3 +1,4 @@
+/// <reference path="./virtual.d.ts" />
 import { config } from "virtual:rimelight-i18n";
 import { chunkId, PLACEHOLDER } from "./shared";
 import type { LocaleInfo, LocaleOptions, TFunction } from "./types";

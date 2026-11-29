@@ -7,7 +7,7 @@
  * by the Rust backend (same `sessions` table) work here.
  */
 import { Hono } from "hono";
-import { getDb } from "../db/index.ts";
+import { getDb, getSql } from "../db/index.ts";
 import auth from "./auth.ts";
 import people from "./people.ts";
 import peopleRead from "./people-read.ts";
@@ -23,6 +23,12 @@ import areas from "./areas.ts";
 import canvases from "./canvases.ts";
 import canvasAssets from "./canvas-assets.ts";
 import canvasLive from "./canvas-live.ts";
+import { env as workerEnv } from "cloudflare:workers";
+import { caller } from "./session.ts";
+import { mailRoutes, spaceMailHost, sqlStore } from "./mail.ts";
+import { mailTicketsRoom } from "./mail-tickets.ts";
+import mailAdmin from "./mail-admin.ts";
+import { parseWebAppOrigins, webCors } from "./web-cors.ts";
 import releases from "./releases.ts";
 import contentPages from "./content/content-pages.ts";
 import contentDrafts from "./content/content-drafts.ts";
@@ -53,6 +59,27 @@ space.route("/", areas);
 space.route("/", canvases);
 space.route("/", canvasAssets);
 space.route("/", canvasLive);
+// Mail (mail plan): the Space session on every request, the SQL store, and the Space host. Served at /v1/mail/*.
+const mailStore = () => sqlStore(getSql());
+// The web app's origins (WEB_APP_ORIGINS, the allowlist auth.ts uses). CORS applies to the mail and admin-mail routes only.
+const webOrigins = parseWebAppOrigins(
+  (workerEnv as unknown as Record<string, string | undefined>)["WEB_APP_ORIGINS"],
+);
+const mailCors = webCors(webOrigins);
+space.use("/mail", mailCors);
+space.use("/mail/*", mailCors);
+space.use("/admin/mail/*", mailCors);
+space.route(
+  "/mail",
+  mailRoutes({
+    authenticate: caller,
+    store: mailStore,
+    host: spaceMailHost({ env: workerEnv, makeStore: mailStore }),
+    tickets: mailTicketsRoom(workerEnv.MAIL_TICKETS),
+    allowedOrigins: webOrigins,
+  }),
+);
+space.route("/", mailAdmin);
 space.route("/", releases);
 space.route("/", contentPages);
 space.route("/", contentDrafts);

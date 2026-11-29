@@ -8,6 +8,11 @@ import { ambientEnv, getAuth0Config } from "#auth/auth0";
 import { getSession } from "#auth/session";
 import space from "./space/api.ts";
 import { handleRequest } from "virtual:solid-ssr-handler";
+import { handleEmail, runScheduled } from "@rimelight/mail";
+import { activeInboxIds, mailEnv, spaceMailHost, sqlStore } from "./space/mail.ts";
+import { getSql } from "./db/index.ts";
+
+const mailStore = () => sqlStore(getSql());
 
 const app = new Hono<{ Bindings: Env }>();
 
@@ -35,8 +40,38 @@ app.route("/api", api);
 
 app.all("*", (c) => handleRequest(c.req.raw));
 
-export default app;
+// Inbound mail for Space (every address on the company domain). Errors are logged, then rethrown so the platform records them.
+const email = async (message: ForwardableEmailMessage, env: Env) => {
+  try {
+    await handleEmail(message, mailEnv(env), spaceMailHost({ env, makeStore: mailStore }));
+  } catch (e) {
+    console.error("Failed to process incoming email:", (e as Error).message, (e as Error).stack);
+    throw e;
+  }
+};
 
-// The Durable Object class must be exported from the Worker's entry module (Space CV.3, decision 0045).
+// Every 5 minutes (cloudflare.config.ts): send the scheduled drafts of every active inbox.
+const scheduled = async (_controller: ScheduledController, env: Env, ctx: ExecutionContext) => {
+  ctx.waitUntil(
+    (async () => {
+      await runScheduled(
+        mailEnv(env),
+        spaceMailHost({ env, makeStore: mailStore }),
+        await activeInboxIds(mailStore),
+        Date.now(),
+      );
+    })(),
+  );
+};
+
+export default {
+  fetch: (request: Request, env: Env, ctx: ExecutionContext) => app.fetch(request, env, ctx),
+  email,
+  scheduled,
+};
+
+// The Durable Object classes must be exported from the Worker's entry module (Space CV.3, decision 0045; mail plan).
 export { CanvasRoom } from "./space/canvas-room.ts";
 export { DocRoom } from "./space/content/doc-room.ts";
+export { InboxDO, MailEventsDO } from "@rimelight/mail";
+export { MailTicketRoom } from "./space/mail-ticket-room.ts";

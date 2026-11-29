@@ -6,6 +6,7 @@
 import { Hono } from "hono";
 import { env } from "cloudflare:workers";
 import { getDb } from "../db/index.ts";
+import { parseWebAppOrigins } from "./web-cors.ts";
 
 const APP_SCHEME_REDIRECT = "rimelight-space://auth";
 const SESSION_TTL_SECS = 30 * 24 * 60 * 60;
@@ -34,10 +35,6 @@ function settings(): Settings {
     if (!value) throw new Error(`missing setting ${name}`);
     return value;
   };
-  const origins = (e["WEB_APP_ORIGINS"] ?? "")
-    .split(",")
-    .map((o) => o.trim().replace(/\/+$/, ""))
-    .filter(Boolean);
   return {
     domain: get("AUTH0_DOMAIN"),
     clientId: get("AUTH0_CLIENT_ID"),
@@ -46,7 +43,7 @@ function settings(): Settings {
     audience: (e["SPACE_AUTH0_AUDIENCE"] ?? "").trim() || "https://api.rimelight.com",
     publicBaseUrl:
       (e["PUBLIC_BASE_URL"] ?? "").trim().replace(/\/+$/, "") || "https://rimelight.com",
-    webAppOrigins: origins.length ? origins : ["https://space.rimelight.com"],
+    webAppOrigins: parseWebAppOrigins(e["WEB_APP_ORIGINS"]),
   };
 }
 
