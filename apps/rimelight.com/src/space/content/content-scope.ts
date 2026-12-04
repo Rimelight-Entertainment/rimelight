@@ -8,8 +8,8 @@
  *     Responds with the page summary (200), or 400, 403, 404, 409 (slug taken in the target scope).
  */
 import { Hono } from "hono";
-import { getSql } from "../../db/index.ts";
-import { caller, isResponse } from "../session.ts";
+import { getSql } from "#db/index.ts";
+import { caller, isResponse } from "#space/session.ts";
 import {
   apiError,
   atLeast,
@@ -19,7 +19,7 @@ import {
   notFound,
   readBody,
   type Row,
-} from "../canvas-access.ts";
+} from "#space/canvas-access.ts";
 import { loadPage, pageAccess, pageFromRow } from "./content-access.ts";
 import { pageSummary } from "./content-pages.ts";
 import { validateScopeMove } from "./content-scope-logic.ts";

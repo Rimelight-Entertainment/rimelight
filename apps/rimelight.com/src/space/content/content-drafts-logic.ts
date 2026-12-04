@@ -5,7 +5,7 @@
  * Roles: `mine` (the caller authored the draft), `member` (the caller was invited to it), `reviewer` (the draft is
  * InReview and the caller may manage its page). A draft is listed only when the caller may view its page.
  */
-import { atLeast, type AccessLevel } from "../canvas-access.ts";
+import { atLeast, type AccessLevel } from "#space/canvas-access.ts";
 import { canReviewDraft, type DraftFacts } from "./content-access.ts";
 
 export const DRAFT_LIST_STATUSES = ["Open", "InReview"] as const;

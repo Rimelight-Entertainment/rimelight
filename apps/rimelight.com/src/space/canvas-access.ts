@@ -5,7 +5,7 @@
  */
 import type { Context } from "hono";
 import type postgres from "postgres";
-import type { getSql } from "../db/index.ts";
+import type { getSql } from "#db/index.ts";
 import { DEFAULT_PROJECT_QUOTA_BYTES, DEFAULT_USER_QUOTA_BYTES } from "./canvas-image.ts";
 
 export type Sql = ReturnType<typeof getSql>;

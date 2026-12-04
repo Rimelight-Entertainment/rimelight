@@ -1,6 +1,6 @@
 import { Hono } from "hono";
 import { t } from "@rimelight/i18n";
-import { isTitleSlug } from "../titles";
+import { isTitleSlug } from "#api/titles";
 import type { GameServerVariables } from "./v1/game-server-auth";
 import { estateServerRoutes } from "./v1/estate";
 import { ledgerServerRoutes } from "./v1/ledger";

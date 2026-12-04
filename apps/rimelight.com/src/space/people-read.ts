@@ -8,7 +8,7 @@
  * The org seat chart carries no money.
  */
 import { Hono, type Context } from "hono";
-import { getDb } from "../db/index.ts";
+import { getDb } from "#db/index.ts";
 import { caller, isResponse } from "./session.ts";
 
 type Sql = ReturnType<typeof getDb>["$client"];

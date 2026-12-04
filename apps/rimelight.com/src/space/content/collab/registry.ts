@@ -1,7 +1,7 @@
 // Block registry lookup for the Loro mapping (MAPPING section 2, "Which props are text").
 // The registry JSON is the package copy of `crates/rimelight_content/registry/blocks.json`.
 
-import registryFile from "../registry/blocks.json";
+import registryFile from "#space/content/registry/blocks.json";
 
 export type TextKind = "rich" | "plain";
 

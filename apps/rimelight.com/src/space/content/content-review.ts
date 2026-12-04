@@ -4,8 +4,8 @@
  * draft is merged and published (content-drafts.ts), and that pending version becomes the published one.
  */
 import { Hono } from "hono";
-import { getSql } from "../../db/index.ts";
-import { caller, isResponse } from "../session.ts";
+import { getSql } from "#db/index.ts";
+import { caller, isResponse } from "#space/session.ts";
 import {
   apiError,
   forbidden,
@@ -14,7 +14,7 @@ import {
   type Row,
   type Sql,
   uuidOr404,
-} from "../canvas-access.ts";
+} from "#space/canvas-access.ts";
 import {
   callerRoles,
   type ContentScope,

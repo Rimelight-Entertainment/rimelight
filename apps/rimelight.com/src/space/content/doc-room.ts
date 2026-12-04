@@ -20,7 +20,7 @@ import {
   importPage,
   replaceContent as replaceDocContent,
 } from "./collab/index.ts";
-import { getSql } from "../../db/index.ts";
+import { getSql } from "#db/index.ts";
 import {
   FRAME,
   type FrameType,

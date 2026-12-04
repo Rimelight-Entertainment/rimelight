@@ -5,10 +5,10 @@ import { titleLedgerBatches } from "#db/schema/title-ledger";
 import { titleMail } from "#db/schema/title-mail";
 import { z } from "zod";
 import { t } from "@rimelight/i18n";
-import { currencyCapsFor } from "../../title-currencies";
-import { itemCapsFor } from "../../title-items";
-import { netBatch } from "../../title-ledger";
-import { LedgerRefusal, writeLedgerChanges } from "../../title-ledger-write";
+import { currencyCapsFor } from "#api/title-currencies";
+import { itemCapsFor } from "#api/title-items";
+import { netBatch } from "#api/title-ledger";
+import { LedgerRefusal, writeLedgerChanges } from "#api/title-ledger-write";
 import {
   decideMailSend,
   mailAttachmentsRefusal,
@@ -21,8 +21,8 @@ import {
   type MailClaimRefusal,
   type MailContent,
   type MailSendRefusal,
-} from "../../title-mail";
-import { isTitleSlug, type TitleSlug } from "../../titles";
+} from "#api/title-mail";
+import { isTitleSlug, type TitleSlug } from "#api/titles";
 import type { ClientVariables } from "./middleware";
 import { requireGameServer, type GameServerVariables } from "./game-server-auth";
 import { playerExists, serverPlayerSchema } from "./server-player";

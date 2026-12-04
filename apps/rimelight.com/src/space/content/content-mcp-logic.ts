@@ -2,7 +2,7 @@
  * The Space content MCP server's protocol and tool descriptions (content-mcp.ts runs the tools). Kept apart from the
  * route and the tool code so tests can load them without the Workers runtime.
  */
-import type { Sql } from "../canvas-access.ts";
+import type { Sql } from "#space/canvas-access.ts";
 
 /** Who is calling and the database to read and write with. */
 export type McpContext = { sql: Sql; userId: string };

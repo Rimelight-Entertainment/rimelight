@@ -5,7 +5,7 @@
  */
 import type { Context } from "hono";
 import { Hono } from "hono";
-import { getDb } from "../db/index.ts";
+import { getDb } from "#db/index.ts";
 import { caller, isResponse } from "./session.ts";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any

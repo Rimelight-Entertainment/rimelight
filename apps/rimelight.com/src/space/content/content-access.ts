@@ -29,9 +29,9 @@ import {
   type Sql,
   UUID,
   uuidOr404,
-} from "../canvas-access.ts";
+} from "#space/canvas-access.ts";
 
-export type { Sql } from "../canvas-access.ts";
+export type { Sql } from "#space/canvas-access.ts";
 
 export const NO_PAGE = "There is no such page.";
 export const NO_DRAFT = "There is no such draft.";

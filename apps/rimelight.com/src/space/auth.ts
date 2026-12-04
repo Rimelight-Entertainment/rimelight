@@ -5,7 +5,7 @@
  */
 import { Hono } from "hono";
 import { env } from "cloudflare:workers";
-import { getDb } from "../db/index.ts";
+import { getDb } from "#db/index.ts";
 import { parseWebAppOrigins } from "./web-cors.ts";
 
 const APP_SCHEME_REDIRECT = "rimelight-space://auth";

@@ -4,7 +4,7 @@
  * expiry to 30 days from now.
  */
 import type { Context } from "hono";
-import { getSql } from "../db/index.ts";
+import { getSql } from "#db/index.ts";
 
 export type Caller = {
   id: string;

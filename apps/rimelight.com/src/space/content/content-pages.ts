@@ -3,8 +3,8 @@
  * Mounted under /v1 by the Space API. Access rules are in content-access.ts.
  */
 import { Hono } from "hono";
-import { getSql } from "../../db/index.ts";
-import { caller, isResponse } from "../session.ts";
+import { getSql } from "#db/index.ts";
+import { caller, isResponse } from "#space/session.ts";
 import {
   type AccessLevel,
   apiError,
@@ -17,7 +17,7 @@ import {
   type Row,
   type Sql,
   UUID,
-} from "../canvas-access.ts";
+} from "#space/canvas-access.ts";
 import {
   type ContentScope,
   callerRoles,

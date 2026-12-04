@@ -40,10 +40,10 @@ import { Hono } from "hono";
 // UNSURE: the docs helpers come from the CMS package's docs entry (not written for the Worker). Not checked under the
 // Worker bundle; if the bundle pulls in Node-only code, move these two functions here.
 import { buildDocsNavFromPages, renderPageAsMarkdown } from "@rimelight/cms/docs";
-import { getSql } from "../../db/index.ts";
+import { getSql } from "#db/index.ts";
 import { ambientEnv, getAuth0Config } from "#auth/auth0";
 import { getSession } from "#auth/session";
-import { apiError, badRequest, json, type Row, type Sql, UUID } from "../canvas-access.ts";
+import { apiError, badRequest, json, type Row, type Sql, UUID } from "#space/canvas-access.ts";
 
 import {
   type PublicTermRef,

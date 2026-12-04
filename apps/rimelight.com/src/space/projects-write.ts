@@ -11,7 +11,7 @@
 import type { Context } from "hono";
 import { Hono } from "hono";
 import type postgres from "postgres";
-import { getDb } from "../db/index.ts";
+import { getDb } from "#db/index.ts";
 import { caller, isResponse } from "./session.ts";
 import { requireKnownAreas } from "./areas.ts";
 

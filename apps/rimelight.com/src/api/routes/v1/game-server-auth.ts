@@ -7,7 +7,7 @@ import {
   hashGameServerSecret,
   parseGameServerHeader,
   sameSecretHash,
-} from "../../game-server-credentials";
+} from "#api/game-server-credentials";
 
 export type GameServerVariables = { gameServerId: string };
 

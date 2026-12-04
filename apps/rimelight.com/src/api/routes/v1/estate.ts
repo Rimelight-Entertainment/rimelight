@@ -10,7 +10,7 @@ import { titleLedgerBatches } from "#db/schema/title-ledger";
 import { titleCurrencies } from "#db/schema/title-currencies";
 import { z } from "zod";
 import { t } from "@rimelight/i18n";
-import { currencyCapsFor } from "../../title-currencies";
+import { currencyCapsFor } from "#api/title-currencies";
 import {
   ESTATE_MIN_TIER,
   canStartResearch,
@@ -20,10 +20,10 @@ import {
   type GateCondition,
   type GateReason,
   type GateState,
-} from "../../title-estate";
-import { isTitleSlug, type TitleSlug } from "../../titles";
-import { netBatch, type LedgerBatchEntry } from "../../title-ledger";
-import { LedgerRefusal, writeLedgerChanges, type LedgerTx } from "../../title-ledger-write";
+} from "#api/title-estate";
+import { isTitleSlug, type TitleSlug } from "#api/titles";
+import { netBatch, type LedgerBatchEntry } from "#api/title-ledger";
+import { LedgerRefusal, writeLedgerChanges, type LedgerTx } from "#api/title-ledger-write";
 import type { ClientVariables } from "./middleware";
 import { requireGameServer, type GameServerVariables } from "./game-server-auth";
 import { playerExists, serverPlayerSchema } from "./server-player";

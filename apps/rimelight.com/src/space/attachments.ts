@@ -9,7 +9,7 @@
 import { Hono } from "hono";
 import { env } from "cloudflare:workers";
 import type postgres from "postgres";
-import { getDb } from "../db/index.ts";
+import { getDb } from "#db/index.ts";
 import { caller, isResponse } from "./session.ts";
 
 type Sql = ReturnType<typeof getDb>["$client"];

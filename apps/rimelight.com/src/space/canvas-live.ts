@@ -8,7 +8,7 @@
  */
 import { Hono } from "hono";
 import { env } from "cloudflare:workers";
-import { getSql } from "../db/index.ts";
+import { getSql } from "#db/index.ts";
 import { loadCanvas, json, serverError, uuidOr404 } from "./canvas-access.ts";
 import { caller, isResponse } from "./session.ts";
 

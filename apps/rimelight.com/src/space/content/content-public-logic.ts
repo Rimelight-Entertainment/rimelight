@@ -2,7 +2,7 @@
  * Pure helpers of the public read API (content-public.ts): row mapping, mention filling, colours and hrefs.
  * Kept apart from the routes so tests can load them without the Workers runtime.
  */
-import { UUID, type Row } from "../canvas-access.ts";
+import { UUID, type Row } from "#space/canvas-access.ts";
 import { type ContentBlock, filterBlocks } from "./content-access.ts";
 
 /* ---------- types ---------- */

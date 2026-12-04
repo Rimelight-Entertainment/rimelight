@@ -9,7 +9,7 @@
 import type { Context } from "hono";
 import type { TransactionSql } from "postgres";
 import { Hono } from "hono";
-import { getDb } from "../db/index.ts";
+import { getDb } from "#db/index.ts";
 import {
   Auth0Error,
   createEmployeeAccount,

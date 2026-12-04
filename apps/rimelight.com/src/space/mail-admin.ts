@@ -13,7 +13,7 @@
  * and removes user inboxes and must not import this one. They are re-exported here.
  */
 import { Hono } from "hono";
-import { getDb } from "../db/index.ts";
+import { getDb } from "#db/index.ts";
 import { isResponse } from "./session.ts";
 import {
   ADMIN_DENIED,

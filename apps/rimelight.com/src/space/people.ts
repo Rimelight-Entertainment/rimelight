@@ -3,7 +3,7 @@
  * Slice 2: the read-only directory: departments. Teams, positions, people and the org tree follow.
  */
 import { Hono } from "hono";
-import { getDb } from "../db/index.ts";
+import { getDb } from "#db/index.ts";
 import { caller, isResponse } from "./session.ts";
 
 const people = new Hono();

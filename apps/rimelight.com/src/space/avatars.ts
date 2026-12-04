@@ -4,7 +4,7 @@
  */
 import { Hono } from "hono";
 import { env } from "cloudflare:workers";
-import { getDb } from "../db/index.ts";
+import { getDb } from "#db/index.ts";
 import { caller, isResponse } from "./session.ts";
 
 const avatars = new Hono();

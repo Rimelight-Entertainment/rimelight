@@ -7,7 +7,7 @@
  * Tables: space_todos, space_notes, space_notebooks, space_notebook_entries (migration 20261130120000_space_tasks_notebooks).
  */
 import { Hono } from "hono";
-import { getSql } from "../db/index.ts";
+import { getSql } from "#db/index.ts";
 import { caller, isResponse } from "./session.ts";
 import {
   type Row,

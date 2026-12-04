@@ -5,8 +5,8 @@
  * and, for a draft comment, the draft room, so open editors see it live (notifyDoc in content-live.ts).
  */
 import { Hono } from "hono";
-import { getSql } from "../../db/index.ts";
-import { caller, isResponse } from "../session.ts";
+import { getSql } from "#db/index.ts";
+import { caller, isResponse } from "#space/session.ts";
 import {
   apiError,
   atLeast,
@@ -20,7 +20,7 @@ import {
   type Sql,
   type AccessLevel,
   uuidOr404,
-} from "../canvas-access.ts";
+} from "#space/canvas-access.ts";
 import {
   canOpenDraft,
   canReviewDraft,

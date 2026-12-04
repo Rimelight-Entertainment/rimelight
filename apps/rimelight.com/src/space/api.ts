@@ -7,7 +7,7 @@
  * by the Rust backend (same `sessions` table) work here.
  */
 import { Hono } from "hono";
-import { getDb, getSql } from "../db/index.ts";
+import { getDb, getSql } from "#db/index.ts";
 import auth from "./auth.ts";
 import people from "./people.ts";
 import peopleRead from "./people-read.ts";

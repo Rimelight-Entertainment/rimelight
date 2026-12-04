@@ -9,9 +9,9 @@
  * docs/cms-editor-design.md section 7), so get_draft is not filtered.
  */
 import { Hono } from "hono";
-import { getSql } from "../../db/index.ts";
-import { caller, isResponse } from "../session.ts";
-import { json, type Row } from "../canvas-access.ts";
+import { getSql } from "#db/index.ts";
+import { caller, isResponse } from "#space/session.ts";
+import { json, type Row } from "#space/canvas-access.ts";
 import {
   type ContentBlock,
   callerRoles,

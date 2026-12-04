@@ -7,7 +7,7 @@
 import { Hono } from "hono";
 import type { Context } from "hono";
 import { env } from "cloudflare:workers";
-import { getSql } from "../db/index.ts";
+import { getSql } from "#db/index.ts";
 import { caller, isResponse } from "./session.ts";
 import {
   type CanvasRow,

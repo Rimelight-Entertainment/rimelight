@@ -9,7 +9,7 @@
  * Only the Worker calls this object (canvas-live.ts), on internal paths: /ticket, /connect, /event.
  */
 import { DurableObject } from "cloudflare:workers";
-import { getSql } from "../db/index.ts";
+import { getSql } from "#db/index.ts";
 import {
   type Access,
   type ItemState,

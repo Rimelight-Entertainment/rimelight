@@ -11,7 +11,7 @@ import { Hono, type Context } from "hono";
 import { createMailApi, type MailContext } from "@rimelight/mail/api";
 import { notifyStored } from "@rimelight/mail/events";
 import type { Address, InboxId, MailEnv, MailHost, StoredMessage } from "@rimelight/mail/types";
-import type { getSql } from "../db/index.ts";
+import type { getSql } from "#db/index.ts";
 import type { Caller } from "./session.ts";
 import { TICKET_TTL_MS } from "./canvas-room-logic.ts";
 import { isAllowedOrigin } from "./web-cors.ts";

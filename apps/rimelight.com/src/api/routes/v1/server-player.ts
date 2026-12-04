@@ -1,7 +1,7 @@
 import { and, eq, isNull } from "drizzle-orm";
 import { z } from "zod";
 import { users } from "#db/schema/users";
-import type { LedgerTx } from "../../title-ledger-write";
+import type { LedgerTx } from "#api/title-ledger-write";
 
 /**
  * The player a game server writes for, named in the request body. The game server resolves it from the player's own session,

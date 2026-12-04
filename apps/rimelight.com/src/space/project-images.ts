@@ -5,7 +5,7 @@
  */
 import { Hono, type Context } from "hono";
 import { env } from "cloudflare:workers";
-import { getDb } from "../db/index.ts";
+import { getDb } from "#db/index.ts";
 import { mediaType, randomHex, sniffImage } from "./avatars.ts";
 import { caller, isResponse } from "./session.ts";
 import { handle, loadProject, requireManage } from "./projects-write.ts";

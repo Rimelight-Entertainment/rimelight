@@ -9,8 +9,8 @@
 import { Hono } from "hono";
 import { env } from "cloudflare:workers";
 import type { DocRoom } from "./doc-room.ts";
-import { getSql } from "../../db/index.ts";
-import { apiError, forbidden, json, notFound, serverError } from "../canvas-access.ts";
+import { getSql } from "#db/index.ts";
+import { apiError, forbidden, json, notFound, serverError } from "#space/canvas-access.ts";
 import {
   canOpenDraft,
   draftFacts,
@@ -18,7 +18,7 @@ import {
   loadDraft,
   loadPage,
 } from "./content-access.ts";
-import { caller, isResponse } from "../session.ts";
+import { caller, isResponse } from "#space/session.ts";
 import { parseRoomName, roomName } from "./doc-room-logic.ts";
 
 const NO_ROOM = "There is no such room.";

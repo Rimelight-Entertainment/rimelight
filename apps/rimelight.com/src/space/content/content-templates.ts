@@ -11,8 +11,8 @@
  * Listing needs any employee (caller). Writes need an admin or a content editor (isContentAdmin).
  */
 import { Hono } from "hono";
-import { getSql } from "../../db/index.ts";
-import { caller, isResponse } from "../session.ts";
+import { getSql } from "#db/index.ts";
+import { caller, isResponse } from "#space/session.ts";
 import {
   apiError,
   badRequest,
@@ -22,7 +22,7 @@ import {
   readBody,
   type Row,
   uuidOr404,
-} from "../canvas-access.ts";
+} from "#space/canvas-access.ts";
 import { isContentAdmin } from "./content-collections.ts";
 import { parseTemplateBody, templateCollectionFilter } from "./content-templates-logic.ts";
 
