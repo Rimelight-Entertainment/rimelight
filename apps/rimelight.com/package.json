@@ -50,7 +50,7 @@
   },
   "dependencies": {
     "@cloudflare/vite-plugin": "2.0.0-rc.7",
-    "@neondatabase/serverless": "1.2.1",
+    "@neondatabase/serverless": "1.2.2",
     "@rimelight/cms": "workspace:*",
     "@rimelight/i18n": "workspace:*",
     "@rimelight/mail": "github:Rimelight-Entertainment/rimelight-native#482c7395424a4490857f05b6b4e248be939c38ee&path:/packages/mail",
@@ -59,24 +59,24 @@
     "@rimelight/ui": "workspace:*",
     "@solidjs/router": "2.0.1",
     "@solidjs/vite-plugin": "3.0.1",
-    "@solidjs/web": "2.0.3",
-    "drizzle-orm": "1.0.0-rc.5",
+    "@solidjs/web": "2.0.4",
+    "drizzle-orm": "1.0.0-rc.6",
     "hono": "5.0.0-rc.1",
-    "loro-crdt": "~1.18.0",
-    "postgres": "4.1.1",
-    "solid-js": "2.0.3",
+    "loro-crdt": "~1.19.1",
+    "postgres": "4.2.0",
+    "solid-js": "2.0.4",
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@iconify-json/logos": "1.2.20",
-    "@iconify-json/lucide": "1.2.158",
+    "@iconify-json/logos": "1.2.21",
+    "@iconify-json/lucide": "1.2.163",
     "@rimelight/config": "workspace:*",
-    "cf": "1.0.0-rc.2",
-    "drizzle-kit": "1.0.0-rc.5",
+    "cf": "1.0.0-rc.7",
+    "drizzle-kit": "1.0.0-rc.6",
     "filesystem-routing": "0.5.0",
     "happy-dom": "21.0.4",
     "typescript": "7.1.0-beta",
     "unocss": "66.13.0"
   },
-  "packageManager": "pnpm@12.21.0"
+  "packageManager": "pnpm@12.26.0"
 }

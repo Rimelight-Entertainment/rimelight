@@ -1585,7 +1585,7 @@
     "prepack": "vp run generate:meta && vp pack"
   },
   "dependencies": {
-    "@iconify-json/lucide": "1.2.158",
+    "@iconify-json/lucide": "1.2.163",
     "@rimelight/design": "workspace:*",
     "@unocss/vite": "66.13.0",
     "unocss": "66.13.0"
@@ -1595,9 +1595,9 @@
     "@rimelight/i18n": "workspace:*",
     "@solidjs/router": "2.0.1",
     "@solidjs/vite-plugin": "3.0.1",
-    "@solidjs/web": "2.0.3",
+    "@solidjs/web": "2.0.4",
     "happy-dom": "21.0.4",
-    "solid-js": "2.0.3"
+    "solid-js": "2.0.4"
   },
   "peerDependencies": {
     "@rimelight/i18n": "^0.1.20",
@@ -1614,5 +1614,5 @@
   "engines": {
     "node": ">=26.10.0"
   },
-  "packageManager": "pnpm@12.21.0"
+  "packageManager": "pnpm@12.26.0"
 }
