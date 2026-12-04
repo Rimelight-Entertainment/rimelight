@@ -24,6 +24,7 @@ import canvases from "./canvases.ts";
 import canvasAssets from "./canvas-assets.ts";
 import canvasLive from "./canvas-live.ts";
 import tasks from "./tasks.ts";
+import audit from "./audit.ts";
 import { env as workerEnv } from "cloudflare:workers";
 import { caller } from "./session.ts";
 import { mailRoutes, spaceMailHost, sqlStore } from "./mail.ts";
@@ -61,6 +62,7 @@ space.route("/", canvases);
 space.route("/", canvasAssets);
 space.route("/", canvasLive);
 space.route("/", tasks);
+space.route("/", audit);
 // Mail (mail plan): the Space session on every request, the SQL store, and the Space host. Served at /v1/mail/*.
 const mailStore = () => sqlStore(getSql());
 // The web app's origins (WEB_APP_ORIGINS, the allowlist auth.ts uses). CORS applies to the mail and admin-mail routes only.
