@@ -5,23 +5,13 @@
  * Bytes live in the project's drive (`project:<project uuid>`, see drive.ts), in the folder Issues/<ISSUE KEY>. Each
  * attachment row holds the drive file id, and registers a drive reference from its issue (source kind `issue`).
  * The routes keep their paths and JSON shapes; the drive is only reached through the server's own access checks here.
- *
- * Before the drive, the bytes lived in the R2 bucket (env.BLOB) under `space/avatars/attachment-...`. Only the one-shot
- * migration (POST /v1/admin/drive/migrate-attachments, in drive-admin.ts) reads those keys.
  */
 import { Hono } from "hono";
-import { env } from "cloudflare:workers";
 import { formatDriveId, type DriveId } from "@rimelight/drive";
 import type postgres from "postgres";
 import { getDb } from "#db/index.ts";
 import { driveEnv, okOrThrow, readyDrive, type DriveStub } from "./drive.ts";
-import {
-  ISSUE_REF_SOURCE,
-  folderIdNamed,
-  issueFolderPath,
-  issueRefTitle,
-  sameUploadedFile,
-} from "./drive-logic.ts";
+import { ISSUE_REF_SOURCE, folderIdNamed, issueFolderPath, issueRefTitle } from "./drive-logic.ts";
 import { DRIVE_LIMITS } from "./limits.ts";
 import { caller, isResponse } from "./session.ts";
 
@@ -30,16 +20,9 @@ type Q = Sql | postgres.TransactionSql<{}>;
 // biome-ignore lint/suspicious/noExplicitAny: postgres.js rows are untyped
 type Row = Record<string, any>;
 
-type BlobBindings = { BLOB: R2Bucket };
-
 const ATTACHMENT_MAX_BYTES = 10 * 1024 * 1024;
 const FILE_NAME_MAX = 255;
 const NO_ATTACHMENT = "There is no such attachment.";
-/** Key prefix the Rust R2 store applied to every blob key (blob.rs R2_PREFIX). Only the migration reads it. */
-const LEGACY_BLOB_PREFIX = "space/avatars/";
-
-const legacyBucket = (): R2Bucket => (env as unknown as BlobBindings).BLOB;
-const legacyObjectKey = (key: string) => `${LEGACY_BLOB_PREFIX}${key}`;
 
 /* ---------- responses ---------- */
 
@@ -433,7 +416,7 @@ attachments.get("/issues/:issue/attachments/:attachment", async (c) => {
       await sql`SELECT a.drive_file_id, a.file_name, a.content_type FROM issue_attachments a
        WHERE a.id = ${id}::text::uuid AND a.issue_id = ${found.issueId}::text::uuid AND a.deleted_at IS NULL`;
     const file = rows[0] as Row | undefined;
-    if (!file || file["drive_file_id"] === null) return notFound(NO_ATTACHMENT);
+    if (!file) return notFound(NO_ATTACHMENT);
     const drive = await readyDrive(projectDriveId(found.projectId));
     const got = await drive.getFile(file["drive_file_id"] as string);
     if (!got.ok || got.file.trashedAt !== null) return notFound(NO_ATTACHMENT);
@@ -496,134 +479,17 @@ attachments.delete("/issues/:issue/attachments/:attachment", async (c) => {
     });
     if (!removed) return notFound(NO_ATTACHMENT);
     // The row is gone, so a failed trash only leaves a drive file nobody can reach through the attachment routes.
-    const fileId = file["drive_file_id"] as string | null;
-    if (fileId !== null) {
-      const drive = await readyDrive(projectDriveId(found.projectId));
-      await drive.removeRef(fileId, { sourceKind: ISSUE_REF_SOURCE, sourceId: found.issueId });
-      await drive
-        .trash({ files: [fileId], folders: [] }, who.id, false)
-        .catch((err) => console.error("space DELETE attachment: trash failed", fileId, err));
-    }
+    const fileId = file["drive_file_id"] as string;
+    const drive = await readyDrive(projectDriveId(found.projectId));
+    await drive.removeRef(fileId, { sourceKind: ISSUE_REF_SOURCE, sourceId: found.issueId });
+    await drive
+      .trash({ files: [fileId], folders: [] }, who.id, false)
+      .catch((err) => console.error("space DELETE attachment: trash failed", fileId, err));
     return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
   } catch (err) {
     console.error("space DELETE /issues/:issue/attachments/:attachment failed", err);
     return serverError();
   }
 });
-
-/* ---------- one-shot migration of the R2 attachments into the project drives ---------- */
-
-export type AttachmentMigrationFailure = { id: string; filename: string; message: string };
-export type AttachmentMigrationResult = {
-  moved: number;
-  remaining: number;
-  failures: AttachmentMigrationFailure[];
-};
-
-type PendingRow = {
-  id: string;
-  issue_id: string;
-  file_name: string;
-  content_type: string;
-  size_bytes: string | number;
-  blob_key: string;
-  deleted: boolean;
-  number: number;
-  summary: string;
-  project_id: string;
-  project_key: string;
-};
-
-/**
- * Moves up to `limit` attachments whose bytes are still in R2 into their project drive (Issues/<KEY>). Each one is
- * copied, gets its drive file id and reference, and only then has its R2 object deleted. A soft-deleted attachment is
- * copied and trashed, so nothing is lost. A soft-deleted attachment whose bytes are already gone is dropped (it was
- * unreachable). A row that fails stays in place and is reported; the rest of the batch still runs. Safe to repeat:
- * `remaining` counts the rows left, and a retry reuses a copy already in the drive.
- */
-export async function migrateAttachmentBatch(input: {
-  sql: Sql;
-  actorId: string;
-  limit: number;
-}): Promise<AttachmentMigrationResult> {
-  const { sql, actorId, limit } = input;
-  const bucket = legacyBucket();
-  const failures: AttachmentMigrationFailure[] = [];
-  const failed: string[] = [];
-  let moved = 0;
-  for (let attempt = 0; attempt < limit; attempt += 1) {
-    const rows = await sql<PendingRow[]>`
-      SELECT a.id::text AS id, a.issue_id::text AS issue_id, a.file_name, a.content_type,
-             a.size_bytes, a.blob_key, a.deleted_at IS NOT NULL AS deleted,
-             i.number, i.summary, p.id::text AS project_id, p.key AS project_key
-        FROM issue_attachments a
-        JOIN issues i ON i.id = a.issue_id
-        JOIN projects p ON p.id = i.project_id
-       WHERE a.drive_file_id IS NULL AND a.id::text <> ALL(${failed}::text[])
-       ORDER BY a.created_at, a.id
-       LIMIT 1`;
-    const row = rows[0];
-    if (row === undefined) break;
-    const issueKey = `${row.project_key}-${row.number}`;
-    try {
-      const size = Number(row.size_bytes);
-      const object = await bucket.get(legacyObjectKey(row.blob_key));
-      if (object === null) {
-        if (!row.deleted) throw new Error("The stored file is missing from storage.");
-        await sql`DELETE FROM issue_attachments WHERE id = ${row.id}::text::uuid`;
-        console.warn("space attachments migrate: deleted attachment has no bytes", row.id);
-        moved += 1;
-        continue;
-      }
-      const bytes = await object.arrayBuffer();
-      if (bytes.byteLength !== size) {
-        throw new Error(`The stored file is ${bytes.byteLength} bytes but the row says ${size}.`);
-      }
-
-      const drive = await readyDrive(projectDriveId(row.project_id));
-      const folderId = await issueFolderId(drive, issueKey, actorId);
-      const listing = okOrThrow(await drive.list(folderId, false));
-      let fileId = sameUploadedFile(listing.files, row.file_name, size);
-      if (fileId === null) {
-        const placed = await putFile(
-          drive,
-          folderId,
-          row.file_name,
-          row.content_type,
-          bytes,
-          actorId,
-        );
-        if (!placed.ok) throw new Error(placed.quota);
-        fileId = placed.fileId;
-      }
-      if (row.deleted) {
-        await drive.trash({ files: [fileId], folders: [] }, actorId, true);
-      } else {
-        okOrThrow(
-          await drive.addRef(fileId, {
-            sourceKind: ISSUE_REF_SOURCE,
-            sourceId: row.issue_id,
-            sourceTitle: issueRefTitle(issueKey, row.summary),
-          }),
-        );
-      }
-      await sql`UPDATE issue_attachments SET drive_file_id = ${fileId}::text, blob_key = NULL
-                WHERE id = ${row.id}::text::uuid`;
-      await bucket.delete(legacyObjectKey(row.blob_key)).catch((err) => {
-        console.error("space attachments migrate: old object not deleted", row.blob_key, err);
-      });
-      moved += 1;
-    } catch (err) {
-      failed.push(row.id);
-      const message = err instanceof Error ? err.message : String(err);
-      failures.push({ id: row.id, filename: row.file_name, message });
-      console.error("space attachments migrate failed", row.id, err);
-    }
-  }
-
-  const left = await sql<{ n: number }[]>`SELECT count(*)::int AS n FROM issue_attachments
-     WHERE drive_file_id IS NULL`;
-  return { moved, remaining: left[0]?.n ?? 0, failures };
-}
 
 export default attachments;

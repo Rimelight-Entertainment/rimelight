@@ -406,8 +406,6 @@ export const ISSUES_FOLDER = "Issues";
 /** The source kind an issue's attachment reference is registered under. */
 export const ISSUE_REF_SOURCE = "issue";
 const ISSUE_REF_TITLE_MAX = 200;
-const MIGRATE_LIMIT_DEFAULT = 5;
-const MIGRATE_LIMIT_MAX = 20;
 
 /** The folder path, from the project drive's root, that holds an issue's attachments: Issues/<ISSUE KEY>. */
 export function issueFolderPath(issueKey: string): string[] {
@@ -426,37 +424,4 @@ export function folderIdNamed(
   name: string,
 ): string | null {
   return folders.find((f) => f.name === name)?.id ?? null;
-}
-
-/**
- * The id of a ready, live file in a listing with this name and size, or null. A migration that failed part way reuses
- * the copy it already made instead of storing the bytes twice.
- */
-export function sameUploadedFile(
-  files: readonly {
-    id: string;
-    name: string;
-    size: number;
-    uploadState: string;
-    trashedAt: number | null;
-  }[],
-  name: string,
-  size: number,
-): string | null {
-  return (
-    files.find(
-      (f) =>
-        f.name === name && f.size === size && f.uploadState === "ready" && f.trashedAt === null,
-    )?.id ?? null
-  );
-}
-
-/** The `limit` query of the one-shot attachment migration: a whole number from 1 to 20, default 5. */
-export function migrationLimitOf(raw: string | undefined): Checked<number> {
-  if (raw === undefined) return { ok: true, value: MIGRATE_LIMIT_DEFAULT };
-  const n = Number(raw);
-  if (!Number.isInteger(n) || n < 1 || n > MIGRATE_LIMIT_MAX) {
-    return fail(`limit is a whole number from 1 to ${MIGRATE_LIMIT_MAX}.`);
-  }
-  return { ok: true, value: n };
 }

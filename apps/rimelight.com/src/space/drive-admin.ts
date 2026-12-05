@@ -1,6 +1,6 @@
 /**
- * Rimelight Space drive ADMIN routes: custom drive roles, the role an employee holds on one drive, the tags a file
- * may carry, and the one-shot move of issue attachments from R2 into their project drives. Every route needs the `admin`
+ * Rimelight Space drive ADMIN routes: custom drive roles, the role an employee holds on one drive, and the tags a file
+ * may carry. Every route needs the `admin`
  * role (the gate in people-admin.ts). Mounted under /v1 by api.ts.
  *
  * Tables (migration 20261204130000_space_drive): drive_roles (the four built-in roles are seeded and cannot be
@@ -13,7 +13,6 @@ import { Hono, type Context } from "hono";
 import { getSql } from "#db/index.ts";
 import { ADMIN_DENIED, ROLE_ADMIN, gate } from "./people-admin.ts";
 import { recordAudit } from "./audit.ts";
-import { migrateAttachmentBatch } from "./attachments.ts";
 import { isResponse } from "./session.ts";
 import {
   type Sql,
@@ -28,7 +27,6 @@ import {
   assignmentOf,
   canonicalUuid,
   driveParam,
-  migrationLimitOf,
   employeeParam,
   permissionsOf,
   roleNameOf,
@@ -388,34 +386,6 @@ driveAdmin.delete("/admin/drive/tags/:id", (c) =>
       detail: { name: gone[0]?.name ?? null },
     });
     return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
-  }),
-);
-
-// ---- attachment migration (one shot) ------------------------------------------------------------------------------------
-
-/**
- * POST /admin/drive/migrate-attachments?limit=: moves up to `limit` (default 5, at most 20) issue attachments from R2
- * into their project drives (see migrateAttachmentBatch). Repeat until `remaining` is 0, then apply the pending drop
- * migration (drizzle/_pending_20261205130000_issue_attachments_drop_key). Answers { moved, remaining, failures }.
- */
-driveAdmin.post("/admin/drive/migrate-attachments", (c) =>
-  adminRoute(c, "POST /admin/drive/migrate-attachments", async (sql, actorId) => {
-    const limit = migrationLimitOf(c.req.query("limit"));
-    if (!limit.ok) return badRequest(limit.message);
-    const result = await migrateAttachmentBatch({ sql, actorId, limit: limit.value });
-    await recordAudit(sql, {
-      actorId,
-      area: AUDIT_AREA,
-      action: "attachments.migrate",
-      targetKind: "issue_attachment",
-      targetId: "batch",
-      detail: {
-        moved: result.moved,
-        remaining: result.remaining,
-        failed: result.failures.length,
-      },
-    });
-    return json(result);
   }),
 );
 
