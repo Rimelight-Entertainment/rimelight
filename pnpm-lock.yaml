@@ -220,8 +220,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages/cms
       '@rimelight/drive':
-        specifier: github:Rimelight-Entertainment/rimelight-native#08fb4094c416cae3fd2bc1f7e798a478be5f13cc&path:/packages/drive
-        version: https://codeload.github.com/Rimelight-Entertainment/rimelight-native/tar.gz/08fb4094c416cae3fd2bc1f7e798a478be5f13cc#path:/packages/drive
+        specifier: github:Rimelight-Entertainment/rimelight-native#ab05d35c8af784f2023f92d4ec76d29cb9115aec&path:/packages/drive
+        version: https://codeload.github.com/Rimelight-Entertainment/rimelight-native/tar.gz/ab05d35c8af784f2023f92d4ec76d29cb9115aec#path:/packages/drive
       '@rimelight/i18n':
         specifier: workspace:*
         version: link:../../packages/i18n
@@ -1297,8 +1297,8 @@ packages:
   '@quansync/fs@1.1.0':
     resolution: {integrity: sha512-qAPG/t3HqML1TlN7sY/pTbEjzFVAKsMjNNMGheyDosro+kT4iw2KCUoHcVdmliwWjorm4elZbgNQyU2eD97eDg==}
 
-  '@rimelight/drive@https://codeload.github.com/Rimelight-Entertainment/rimelight-native/tar.gz/08fb4094c416cae3fd2bc1f7e798a478be5f13cc#path:/packages/drive':
-    resolution: {gitHosted: true, integrity: sha512-tUw8RSEqNdNDIh2KPaBafqU1GlKcDL10THe45KHUYcpJp1ZKwXf4O5U5BCXEqjkTp26e5BDnlwsY08JIeztKaw==, path: /packages/drive, tarball: https://codeload.github.com/Rimelight-Entertainment/rimelight-native/tar.gz/08fb4094c416cae3fd2bc1f7e798a478be5f13cc}
+  '@rimelight/drive@https://codeload.github.com/Rimelight-Entertainment/rimelight-native/tar.gz/ab05d35c8af784f2023f92d4ec76d29cb9115aec#path:/packages/drive':
+    resolution: {gitHosted: true, integrity: sha512-WO6bFdm2d4FesvutjL895gTrwSXwdFJCVmVj+aD5PQbM0kcelpoCaYdHJxxYWuujoLO4YpxB1PwCZdls4LYAHw==, path: /packages/drive, tarball: https://codeload.github.com/Rimelight-Entertainment/rimelight-native/tar.gz/ab05d35c8af784f2023f92d4ec76d29cb9115aec}
     version: 0.1.0
 
   '@rimelight/mail@https://codeload.github.com/Rimelight-Entertainment/rimelight-native/tar.gz/08fb4094c416cae3fd2bc1f7e798a478be5f13cc#path:/packages/mail':
@@ -3523,7 +3523,7 @@ snapshots:
     dependencies:
       quansync: 1.0.0
 
-  '@rimelight/drive@https://codeload.github.com/Rimelight-Entertainment/rimelight-native/tar.gz/08fb4094c416cae3fd2bc1f7e798a478be5f13cc#path:/packages/drive':
+  '@rimelight/drive@https://codeload.github.com/Rimelight-Entertainment/rimelight-native/tar.gz/ab05d35c8af784f2023f92d4ec76d29cb9115aec#path:/packages/drive':
     dependencies:
       hono: 5.0.0-rc.1
       zod: 4.6.7

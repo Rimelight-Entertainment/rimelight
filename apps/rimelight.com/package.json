@@ -52,7 +52,7 @@
     "@cloudflare/vite-plugin": "2.0.0-rc.7",
     "@neondatabase/serverless": "1.2.2",
     "@rimelight/cms": "workspace:*",
-    "@rimelight/drive": "github:Rimelight-Entertainment/rimelight-native#08fb4094c416cae3fd2bc1f7e798a478be5f13cc&path:/packages/drive",
+    "@rimelight/drive": "github:Rimelight-Entertainment/rimelight-native#ab05d35c8af784f2023f92d4ec76d29cb9115aec&path:/packages/drive",
     "@rimelight/i18n": "workspace:*",
     "@rimelight/mail": "github:Rimelight-Entertainment/rimelight-native#08fb4094c416cae3fd2bc1f7e798a478be5f13cc&path:/packages/mail",
     "@rimelight/security": "workspace:*",

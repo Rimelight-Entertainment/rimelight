@@ -364,8 +364,8 @@ export function mailRoutes(deps: MailRouteDeps): Hono<{ Variables: Vars }> {
       listInboxes: (c) => storeOf(c).listInboxes(callerOf(c).id),
       canAccess: (c, inboxId) => storeOf(c).canAccess(callerOf(c).id, inboxId),
       userKey: (c) => callerOf(c).id,
-      watchers: inboxWatchers(deps.store),
-      directory: inboxDirectory(deps.store),
+      watchers: inboxWatchers(() => deps.store()),
+      directory: inboxDirectory(() => deps.store()),
     }),
   );
 
