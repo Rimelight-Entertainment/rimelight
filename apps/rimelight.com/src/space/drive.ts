@@ -29,7 +29,6 @@ import {
 import { driveApi } from "@rimelight/drive/api";
 import type { DriveDO } from "@rimelight/drive/do";
 import { env as workerEnv } from "cloudflare:workers";
-import { LoroDoc } from "#loro";
 import { getSql } from "#db/index.ts";
 import { recordAudit } from "./audit.ts";
 import {
@@ -39,8 +38,6 @@ import {
   collectDriveUris,
   diffDriveRefs,
   driveRefViolation,
-  driveUriFor,
-  englishText,
   parseDriveRef,
   parseDriveUri,
   publicDrivePath,
@@ -48,8 +45,6 @@ import {
   type DriveMediaState,
   type DriveScope,
 } from "./drive-logic.ts";
-import { rewriteLegacyMedia, type LegacyMediaRefs } from "./content/content-media-logic.ts";
-import { configure, exportPage, replaceContent } from "./content/collab/index.ts";
 import { DRIVE_LIMITS } from "./limits.ts";
 import { caller, isResponse, type Caller } from "./session.ts";
 
@@ -221,25 +216,13 @@ export function driveEnv(): DriveEnv {
   return workerEnv as unknown as DriveEnv;
 }
 
-/** The R2 bucket the old media library and the drive share (BLOB). */
-export function driveBlob(): R2Bucket {
-  return (workerEnv as unknown as { BLOB: R2Bucket }).BLOB;
-}
-
 /** The org drive's Durable Object. */
 function orgStub(env: DriveEnv): OrgStub {
   return env.DRIVE_DO.get(env.DRIVE_DO.idFromName(ORG_DRIVE_ID));
 }
 
-/** The org drive's upload limits, as the drive object's upload calls take them. */
-const ORG_UPLOAD_LIMITS = {
-  quotaBytes: DRIVE_LIMITS.quotaBytes("org"),
-  maxFileBytes: DRIVE_LIMITS.maxFileBytes,
-  partBytes: DRIVE_LIMITS.partBytes,
-};
-
 /** A drive call's result as its value, or a thrown error carrying the drive's message. */
-function okOrThrow<R extends { ok: boolean }>(res: R): Extract<R, { ok: true }> {
+export function okOrThrow<R extends { ok: boolean }>(res: R): Extract<R, { ok: true }> {
   if (res.ok) return res as Extract<R, { ok: true }>;
   const failure = res as unknown as { error: string; message?: string };
   throw new Error(failure.message ?? failure.error);
@@ -311,6 +294,24 @@ function driveStub(env: DriveEnv, driveId: DriveId): OrgStub {
   return env.DRIVE_DO.get(env.DRIVE_DO.idFromName(driveId));
 }
 
+/** Drives this isolate has already initialised (init is idempotent; a miss only costs one call). */
+const readyDrives = new Set<string>();
+
+/**
+ * The DriveDO of one drive for server-side work (attachments, migrations), initialised with the Space limits the first
+ * time this isolate sees it. The caller does its own access checks: the drive's permissions are not consulted here.
+ */
+export async function readyDrive(driveId: DriveId): Promise<OrgStub> {
+  const stub = driveStub(driveEnv(), driveId);
+  if (!readyDrives.has(driveId)) {
+    okOrThrow(await stub.init(driveId, DRIVE_LIMITS.trashRetentionDays));
+    readyDrives.add(driveId);
+  }
+  return stub;
+}
+
+export type { OrgStub as DriveStub };
+
 /**
  * Registers the drive references of one piece of content, on the drive each reference names: the references in
  * newUris are upserted under the source (title kept current) and those only in oldUris are unregistered. Returns the
@@ -353,246 +354,6 @@ export async function syncDriveRefs(
 export function refusedDriveRef(scope: DriveScope, value: unknown): Response | null {
   const uri = driveRefViolation(scope, collectDriveUris(value));
   return uri === null ? null : Response.json({ error: "drive_ref_scope", uri }, { status: 400 });
-}
-
-// ---- one-shot migration of the old CMS media library -------------------------------------------------------------------
-
-type LegacyAsset = {
-  id: string;
-  storage_key: string;
-  filename: string;
-  mime_type: string;
-  size: number;
-  width: number | null;
-  height: number | null;
-  folder_id: string | null;
-};
-
-export type MediaMigrationFailure = { id: string; filename: string; message: string };
-export type MediaMigrationResult = {
-  moved: number;
-  remaining: number;
-  failures: MediaMigrationFailure[];
-};
-
-/** The org drive folder with this name at the root, created when missing (folders are keyed by name here). */
-async function ensureRootFolder(
-  stub: OrgStub,
-  name: string,
-  actorId: string,
-  cache: Map<string, string>,
-): Promise<string> {
-  const known = cache.get(name);
-  if (known !== undefined) return known;
-  const listing = okOrThrow(await stub.list(null, false));
-  const existing = listing.folders.find((f) => f.name === name);
-  const id = existing
-    ? existing.id
-    : okOrThrow(await stub.createFolder(null, name, actorId)).folder.id;
-  cache.set(name, id);
-  return id;
-}
-
-/**
- * Copies one legacy object into the org drive and makes it public. A file of the same name and size already in the
- * target folder is reused, so a retry after a failure does not copy twice. Returns the drive file id.
- */
-async function copyLegacyAsset(
-  stub: OrgStub,
-  blob: R2Bucket,
-  actorId: string,
-  asset: LegacyAsset,
-  folders: Map<string, string>,
-): Promise<string> {
-  const folderId =
-    asset.folder_id === null
-      ? null
-      : await ensureRootFolder(stub, asset.folder_id, actorId, folders);
-  const listing = okOrThrow(await stub.list(folderId, false));
-  const same = listing.files.find(
-    (f) =>
-      f.name === asset.filename &&
-      f.size === asset.size &&
-      f.uploadState === "ready" &&
-      f.trashedAt === null,
-  );
-  if (same !== undefined) {
-    okOrThrow(await stub.updateFile(same.id, { public: true }));
-    return same.id;
-  }
-
-  let reservation = await stub.beginUpload(
-    { folderId, name: asset.filename, size: asset.size, mime: asset.mime_type },
-    actorId,
-    ORG_UPLOAD_LIMITS,
-  );
-  if (!reservation.ok && reservation.error === "name_taken") {
-    reservation = await stub.beginUpload(
-      { folderId, name: reservation.suggestion, size: asset.size, mime: asset.mime_type },
-      actorId,
-      ORG_UPLOAD_LIMITS,
-    );
-  }
-  const started = okOrThrow(reservation);
-  const fileId = started.file.id;
-  try {
-    const object = await blob.get(asset.storage_key);
-    if (object === null) throw new Error("The stored file is missing from storage.");
-    const bytes = await object.arrayBuffer();
-    if (bytes.byteLength !== asset.size) {
-      throw new Error(
-        `The stored file is ${bytes.byteLength} bytes but the row says ${asset.size}.`,
-      );
-    }
-    if (started.uploadId === null) {
-      okOrThrow(await stub.putSingle(fileId, bytes, bytes.byteLength));
-    } else {
-      for (let n = 1; n <= started.totalParts; n += 1) {
-        const start = (n - 1) * started.partBytes;
-        const end = Math.min(start + started.partBytes, bytes.byteLength);
-        okOrThrow(await stub.uploadPart(fileId, n, bytes.slice(start, end), end - start));
-      }
-    }
-    okOrThrow(await stub.completeUpload(fileId, { width: asset.width, height: asset.height }));
-    okOrThrow(await stub.updateFile(fileId, { public: true }));
-  } catch (err) {
-    // A pending upload is abandoned so the name is free for the retry; a ready file is kept (it is reused on retry).
-    await stub.abortUpload(fileId).catch(() => undefined);
-    throw err;
-  }
-  return fileId;
-}
-
-/** Rewrites one legacy reference inside a stored Loro document; null when the document has none. */
-function rewriteLoroBytes(bytes: Uint8Array, refs: LegacyMediaRefs): Uint8Array | null {
-  const doc = new LoroDoc();
-  configure(doc);
-  doc.import(bytes);
-  const page = exportPage(doc);
-  const r = rewriteLegacyMedia(page.content, refs);
-  if (!r.changed) return null;
-  replaceContent(doc, r.value as Parameters<typeof replaceContent>[1]);
-  return doc.export({ mode: "snapshot" });
-}
-
-const likeOf = (s: string) => `%${s}%`;
-
-/**
- * Points every stored reference to one legacy asset at its drive file: published pages (and their refs), page
- * versions, page templates, and the Loro documents of pages and drafts. Runs before the asset's row is deleted.
- */
-async function rewriteLegacyRefs(
-  sql: Sql,
-  env: DriveEnv,
-  asset: LegacyAsset,
-  refs: LegacyMediaRefs,
-): Promise<void> {
-  const patterns = [likeOf(asset.storage_key), likeOf(asset.id)];
-
-  const pages = await sql<{ id: string; title: unknown; content: unknown }[]>`
-    SELECT id::text AS id, title, content FROM pages
-     WHERE content::text LIKE ${patterns[0]!} OR content::text LIKE ${patterns[1]!}`;
-  for (const page of pages) {
-    const r = rewriteLegacyMedia(page.content, refs);
-    if (!r.changed) continue;
-    await sql`UPDATE pages SET content = ${JSON.stringify(r.value)}::jsonb WHERE id = ${page.id}::text::uuid`;
-    await syncDriveRefs(
-      env,
-      "content-page",
-      page.id,
-      englishText(page.title),
-      [],
-      collectDriveUris(r.value),
-    );
-  }
-
-  const versions = await sql<{ id: string; content: unknown }[]>`
-    SELECT id::text AS id, content FROM page_versions
-     WHERE content::text LIKE ${patterns[0]!} OR content::text LIKE ${patterns[1]!}`;
-  for (const version of versions) {
-    const r = rewriteLegacyMedia(version.content, refs);
-    if (!r.changed) continue;
-    await sql`UPDATE page_versions SET content = ${JSON.stringify(r.value)}::jsonb WHERE id = ${version.id}::text::uuid`;
-  }
-
-  const templates = await sql<{ id: string; initial_blocks: unknown }[]>`
-    SELECT id::text AS id, initial_blocks FROM page_templates
-     WHERE initial_blocks::text LIKE ${patterns[0]!} OR initial_blocks::text LIKE ${patterns[1]!}`;
-  for (const template of templates) {
-    const r = rewriteLegacyMedia(template.initial_blocks, refs);
-    if (!r.changed) continue;
-    await sql`UPDATE page_templates SET initial_blocks = ${JSON.stringify(r.value)}::jsonb WHERE id = ${template.id}::text::uuid`;
-  }
-
-  // The Loro documents are binary, so each one is decoded and checked (the stored sets are small).
-  const docs = await sql<{ id: string; loro: Uint8Array }[]>`
-    SELECT page_id::text AS id, loro FROM content_docs WHERE loro IS NOT NULL`;
-  for (const doc of docs) {
-    const next = rewriteLoroBytes(doc.loro, refs);
-    if (next !== null)
-      await sql`UPDATE content_docs SET loro = ${next} WHERE page_id = ${doc.id}::text::uuid`;
-  }
-  const drafts = await sql<{ id: string; loro: Uint8Array }[]>`
-    SELECT id::text AS id, loro FROM content_drafts WHERE loro IS NOT NULL`;
-  for (const draft of drafts) {
-    const next = rewriteLoroBytes(draft.loro, refs);
-    if (next !== null)
-      await sql`UPDATE content_drafts SET loro = ${next} WHERE id = ${draft.id}::text::uuid`;
-  }
-}
-
-/**
- * Moves up to `limit` legacy media files into the org drive. Each one is copied, made public, has every stored
- * reference rewritten to its drive URI, and only then has its row and object deleted. A file that fails is left in
- * place and reported; the rest of the batch still runs. Safe to repeat: `remaining` counts what is left, and a retry
- * reuses a copy already made.
- */
-export async function migrateMediaBatch(input: {
-  sql: Sql;
-  env: DriveEnv;
-  blob: R2Bucket;
-  actorId: string;
-  limit: number;
-}): Promise<MediaMigrationResult> {
-  const { sql, env, blob, actorId, limit } = input;
-  const stub = orgStub(env);
-  okOrThrow(await stub.init(ORG_DRIVE_ID, DRIVE_LIMITS.trashRetentionDays));
-
-  const folders = new Map<string, string>();
-  const failures: MediaMigrationFailure[] = [];
-  const failed: string[] = [];
-  let moved = 0;
-  for (let attempt = 0; attempt < limit; attempt += 1) {
-    const rows = await sql<LegacyAsset[]>`
-      SELECT id::text AS id, storage_key, filename, mime_type, size::int AS size, width, height, folder_id
-        FROM media_assets
-       WHERE id::text <> ALL(${failed}::text[])
-       ORDER BY created_at, id
-       LIMIT 1`;
-    const asset = rows[0];
-    if (asset === undefined) break;
-    try {
-      const fileId = await copyLegacyAsset(stub, blob, actorId, asset, folders);
-      const refs: LegacyMediaRefs = {
-        byId: new Map([[asset.id, driveUriFor(fileId)]]),
-        byKey: new Map([[asset.storage_key, driveUriFor(fileId)]]),
-      };
-      await rewriteLegacyRefs(sql, env, asset, refs);
-      await sql`DELETE FROM media_assets WHERE id::text = ${asset.id}`;
-      await blob.delete(asset.storage_key).catch((err) => {
-        console.error("space drive migrate-media: old object not deleted", asset.storage_key, err);
-      });
-      moved += 1;
-    } catch (err) {
-      failed.push(asset.id);
-      const message = err instanceof Error ? err.message : String(err);
-      failures.push({ id: asset.id, filename: asset.filename, message });
-      console.error("space drive migrate-media failed", asset.id, err);
-    }
-  }
-
-  const left = await sql<{ n: number }[]>`SELECT count(*)::int AS n FROM media_assets`;
-  return { moved, remaining: left[0]?.n ?? 0, failures };
 }
 
 /** The drive routes for /v1/drive: the session check, then the drive module's API. */

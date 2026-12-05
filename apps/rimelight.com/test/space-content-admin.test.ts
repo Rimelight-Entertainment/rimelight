@@ -9,7 +9,6 @@ import {
   localizedText,
   templateCollectionFilter,
 } from "../src/space/content/content-templates-logic.ts";
-import { mediaKeyFromPath, rewriteLegacyMedia } from "../src/space/content/content-media-logic.ts";
 import { validateScopeMove } from "../src/space/content/content-scope-logic.ts";
 
 describe("scope move body", () => {
@@ -160,59 +159,5 @@ describe("template body", () => {
     expect(templateCollectionFilter(undefined)).toBeNull();
     expect(templateCollectionFilter("  ")).toBeNull();
     expect(templateCollectionFilter(" docs ")).toBe("docs");
-  });
-});
-
-describe("legacy media helpers", () => {
-  it("reads a storage key from the file path and refuses escapes", () => {
-    expect(mediaKeyFromPath("/v1/content/media/file/content/abc/a%20b.png")).toBe(
-      "content/abc/a b.png",
-    );
-    expect(mediaKeyFromPath("/v1/content/media/file/content/../secret")).toBeNull();
-    expect(mediaKeyFromPath("/v1/content/media/file/other/abc.png")).toBeNull();
-    expect(mediaKeyFromPath("/v1/content/media/file/content/%E0%A4%A")).toBeNull();
-    expect(mediaKeyFromPath("/v1/content/media/other")).toBeNull();
-  });
-
-  it("rewrites an id, a bare key, and a media URL to the drive URI, and reports the change", () => {
-    const uri = "drive://org:org/0b1f0c2d-3e4f-4a5b-8c6d-7e8f9a0b1c2d";
-    const refs = {
-      byId: new Map([["a1", uri]]),
-      byKey: new Map([["content/a1/logo.png", uri]]),
-    };
-    const content = {
-      blocks: [
-        { props: { src: "/v1/content/media/file/content/a1/logo.png" } },
-        { props: { src: "https://example.com/v1/content/media/file/content/a1/logo.png" } },
-        { props: { src: "content/a1/logo.png", alt: "Logo" } },
-        { props: { src: "a1" } },
-        { props: { src: "/v1/content/media/file/content/other/x.png" } },
-      ],
-      properties: { hero: "a1" },
-    };
-    const r = rewriteLegacyMedia(content, refs);
-    expect(r.changed).toBe(true);
-    expect(r.value).toEqual({
-      blocks: [
-        { props: { src: uri } },
-        { props: { src: uri } },
-        { props: { src: uri, alt: "Logo" } },
-        { props: { src: uri } },
-        { props: { src: "/v1/content/media/file/content/other/x.png" } },
-      ],
-      properties: { hero: uri },
-    });
-    expect(content.blocks[0]!.props.src).toBe("/v1/content/media/file/content/a1/logo.png");
-  });
-
-  it("reports no change when no legacy reference is present", () => {
-    const r = rewriteLegacyMedia(
-      { blocks: [{ props: { src: "drive://org:org/x" } }] },
-      {
-        byId: new Map(),
-        byKey: new Map(),
-      },
-    );
-    expect(r.changed).toBe(false);
   });
 });

@@ -23,6 +23,11 @@ import {
   parseDriveRef,
   parseDriveUri,
   publicDrivePath,
+  folderIdNamed,
+  issueFolderPath,
+  issueRefTitle,
+  migrationLimitOf,
+  sameUploadedFile,
 } from "../src/space/drive-logic";
 
 const ID = "7f9c2b1e-3a4d-4e5f-8a9b-0c1d2e3f4a5b";
@@ -314,5 +319,47 @@ describe("org drive references", () => {
     expect(englishText({ es: "Inicio" })).toBe("Inicio");
     expect(englishText("Plain")).toBe("Plain");
     expect(englishText(null)).toBe("");
+  });
+});
+
+describe("issue attachments in the project drive", () => {
+  it("places an issue's attachments in Issues/<KEY>", () => {
+    expect(issueFolderPath("EMB-12")).toEqual(["Issues", "EMB-12"]);
+  });
+
+  it("titles an issue reference with its key and summary, trimmed and capped at 200 characters", () => {
+    expect(issueRefTitle("EMB-12", "  Crash on load ")).toBe("EMB-12 Crash on load");
+    expect(issueRefTitle("EMB-12", "")).toBe("EMB-12");
+    const long = issueRefTitle("EMB-12", "é".repeat(500));
+    expect(Array.from(long)).toHaveLength(200);
+    expect(long.startsWith("EMB-12 é")).toBe(true);
+  });
+
+  it("finds a folder by its exact name, or nothing", () => {
+    const folders = [
+      { id: "f1", name: "Issues" },
+      { id: "f2", name: "issues" },
+    ];
+    expect(folderIdNamed(folders, "Issues")).toBe("f1");
+    expect(folderIdNamed(folders, "EMB-12")).toBeNull();
+  });
+
+  it("reuses only a ready, live file with the same name and size", () => {
+    const base = { id: "a", name: "log.txt", size: 5, uploadState: "ready", trashedAt: null };
+    expect(sameUploadedFile([base], "log.txt", 5)).toBe("a");
+    expect(sameUploadedFile([{ ...base, size: 6 }], "log.txt", 5)).toBeNull();
+    expect(sameUploadedFile([{ ...base, uploadState: "pending" }], "log.txt", 5)).toBeNull();
+    expect(sameUploadedFile([{ ...base, trashedAt: 1 }], "log.txt", 5)).toBeNull();
+    expect(sameUploadedFile([base], "other.txt", 5)).toBeNull();
+  });
+
+  it("reads the migration batch limit: default 5, whole numbers 1 to 20", () => {
+    expect(migrationLimitOf(undefined)).toEqual({ ok: true, value: 5 });
+    expect(migrationLimitOf("20")).toEqual({ ok: true, value: 20 });
+    expect(migrationLimitOf("1")).toEqual({ ok: true, value: 1 });
+    expect(migrationLimitOf("0").ok).toBe(false);
+    expect(migrationLimitOf("21").ok).toBe(false);
+    expect(migrationLimitOf("2.5").ok).toBe(false);
+    expect(migrationLimitOf("many").ok).toBe(false);
   });
 });
