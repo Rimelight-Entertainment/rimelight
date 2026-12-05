@@ -9,16 +9,7 @@ import {
   localizedText,
   templateCollectionFilter,
 } from "../src/space/content/content-templates-logic.ts";
-import {
-  sanitizeMediaFileName,
-  buildMediaStorageKey,
-  mediaKeyFromPath,
-  mediaFolderValue,
-  parseMediaAlt,
-  mediaSizeOk,
-  mediaAssetView,
-  MEDIA_MAX_BYTES,
-} from "../src/space/content/content-media-logic.ts";
+import { mediaKeyFromPath, rewriteLegacyMedia } from "../src/space/content/content-media-logic.ts";
 import { validateScopeMove } from "../src/space/content/content-scope-logic.ts";
 
 describe("scope move body", () => {
@@ -172,28 +163,7 @@ describe("template body", () => {
   });
 });
 
-describe("media helpers", () => {
-  it("strips the path and replaces unsafe characters", () => {
-    expect(sanitizeMediaFileName("C:\\Users\\me\\My Photo (1).PNG")).toBe("My-Photo-1-.PNG");
-    expect(sanitizeMediaFileName("../../etc/passwd")).toBe("passwd");
-    expect(sanitizeMediaFileName("...hidden.txt")).toBe("hidden.txt");
-    expect(sanitizeMediaFileName("")).toBe("file");
-    expect(sanitizeMediaFileName(undefined)).toBe("file");
-  });
-
-  it("keeps the extension when cutting a long name", () => {
-    const long = `${"a".repeat(300)}.pdf`;
-    const cut = sanitizeMediaFileName(long);
-    expect(Array.from(cut).length).toBeLessThanOrEqual(180);
-    expect(cut.endsWith(".pdf")).toBe(true);
-  });
-
-  it("builds a content key under a UUID folder", () => {
-    expect(buildMediaStorageKey("11111111-2222-4333-8444-555555555555", "a b.png")).toBe(
-      "content/11111111-2222-4333-8444-555555555555/a-b.png",
-    );
-  });
-
+describe("legacy media helpers", () => {
   it("reads a storage key from the file path and refuses escapes", () => {
     expect(mediaKeyFromPath("/v1/content/media/file/content/abc/a%20b.png")).toBe(
       "content/abc/a b.png",
@@ -204,49 +174,45 @@ describe("media helpers", () => {
     expect(mediaKeyFromPath("/v1/content/media/other")).toBeNull();
   });
 
-  it("reads the folder: empty is the root, too long is refused", () => {
-    expect(mediaFolderValue(undefined)).toEqual({ ok: true, folder: null });
-    expect(mediaFolderValue("  ")).toEqual({ ok: true, folder: null });
-    expect(mediaFolderValue(" f1 ")).toEqual({ ok: true, folder: "f1" });
-    expect(mediaFolderValue("x".repeat(101)).ok).toBe(false);
-  });
-
-  it("parses alt text", () => {
-    expect(parseMediaAlt("Logo")).toEqual({ ok: true, alt: { en: "Logo" } });
-    expect(parseMediaAlt("")).toEqual({ ok: true, alt: null });
-    expect(parseMediaAlt(null)).toEqual({ ok: true, alt: null });
-    expect(parseMediaAlt({ en: "Logo", fr: "" })).toEqual({ ok: true, alt: { en: "Logo" } });
-    expect(parseMediaAlt(42).ok).toBe(false);
-  });
-
-  it("caps uploads at 50 MB", () => {
-    expect(MEDIA_MAX_BYTES).toBe(50 * 1024 * 1024);
-    expect(mediaSizeOk(MEDIA_MAX_BYTES)).toBe(true);
-    expect(mediaSizeOk(MEDIA_MAX_BYTES + 1)).toBe(false);
-    expect(mediaSizeOk(-1)).toBe(false);
-  });
-
-  it("views an asset with the public URL", () => {
-    const view = mediaAssetView({
-      id: "a1",
-      storage_key: "content/a1/logo.png",
-      mime_type: "image/png",
-      size: 10,
-      width: null,
-      height: null,
-      alt: { en: "Logo" },
-      created_at: "2026-11-23T10:00:00Z",
+  it("rewrites an id, a bare key, and a media URL to the drive URI, and reports the change", () => {
+    const uri = "drive://org:org/0b1f0c2d-3e4f-4a5b-8c6d-7e8f9a0b1c2d";
+    const refs = {
+      byId: new Map([["a1", uri]]),
+      byKey: new Map([["content/a1/logo.png", uri]]),
+    };
+    const content = {
+      blocks: [
+        { props: { src: "/v1/content/media/file/content/a1/logo.png" } },
+        { props: { src: "https://example.com/v1/content/media/file/content/a1/logo.png" } },
+        { props: { src: "content/a1/logo.png", alt: "Logo" } },
+        { props: { src: "a1" } },
+        { props: { src: "/v1/content/media/file/content/other/x.png" } },
+      ],
+      properties: { hero: "a1" },
+    };
+    const r = rewriteLegacyMedia(content, refs);
+    expect(r.changed).toBe(true);
+    expect(r.value).toEqual({
+      blocks: [
+        { props: { src: uri } },
+        { props: { src: uri } },
+        { props: { src: uri, alt: "Logo" } },
+        { props: { src: uri } },
+        { props: { src: "/v1/content/media/file/content/other/x.png" } },
+      ],
+      properties: { hero: uri },
     });
-    expect(view).toEqual({
-      id: "a1",
-      key: "content/a1/logo.png",
-      url: "/v1/content/media/file/content/a1/logo.png",
-      alt: { en: "Logo" },
-      width: null,
-      height: null,
-      mime: "image/png",
-      size: 10,
-      createdAt: "2026-11-23T10:00:00.000Z",
-    });
+    expect(content.blocks[0]!.props.src).toBe("/v1/content/media/file/content/a1/logo.png");
+  });
+
+  it("reports no change when no legacy reference is present", () => {
+    const r = rewriteLegacyMedia(
+      { blocks: [{ props: { src: "drive://org:org/x" } }] },
+      {
+        byId: new Map(),
+        byKey: new Map(),
+      },
+    );
+    expect(r.changed).toBe(false);
   });
 });

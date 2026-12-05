@@ -1,45 +1,14 @@
 /**
- * Pure helpers for the Space media routes (CMS.6, decision 0049): file name sanitising, storage keys, the public file
- * path, alt text validation and the asset view. Kept apart from content-media.ts so the tests load without the Workers
- * runtime or the database module.
- *
- * Storage: the R2 binding BLOB holds `content/<uuid>/<sanitised filename>`. media_assets.storage_key is that key and is
- * never changed, so the public URL `/v1/content/media/file/<key>` stays the same when the alt text changes.
+ * Pure helpers for the one-shot move of the old CMS media library (media_assets, bytes in the R2 binding BLOB under
+ * `content/<uuid>/<name>`) into the org drive. The routes that served it are gone; the migration (drive.ts
+ * migrateMediaBatch) still needs to recognise the old references in stored content. Kept apart so the tests load
+ * without the Workers runtime or the database module. Drop this file with the table (drizzle/20261204140000_drop_media_assets).
  */
 
-export const MEDIA_MAX_BYTES = 50 * 1024 * 1024;
 export const MEDIA_KEY_PREFIX = "content/";
 export const MEDIA_FILE_ROUTE = "/content/media/file/";
-const FILE_NAME_MAX = 180;
-const FOLDER_MAX = 100;
-const ALT_MAX = 500;
 
-/**
- * A safe file name: the path is stripped, every character outside A-Z a-z 0-9 . _ - becomes `-`, runs of `-` collapse,
- * leading dots and dashes are removed, and the name is cut to 180 characters (the extension kept). An empty result
- * becomes `file`.
- */
-export function sanitizeMediaFileName(raw: string | undefined | null): string {
-  const base = (raw ?? "").split(/[\\/]/).pop() ?? "";
-  let name = Array.from(base)
-    .map((ch) => (/^[A-Za-z0-9._-]$/.test(ch) ? ch : "-"))
-    .join("")
-    .replace(/-+/g, "-")
-    .replace(/^[.-]+/, "");
-  if (Array.from(name).length > FILE_NAME_MAX) {
-    const dot = name.lastIndexOf(".");
-    const ext = dot > 0 && name.length - dot <= 16 ? name.slice(dot) : "";
-    name = Array.from(name.slice(0, FILE_NAME_MAX - ext.length)).join("") + ext;
-  }
-  return name === "" ? "file" : name;
-}
-
-/** The storage key for an upload: `content/<uuid>/<sanitised filename>`. */
-export function buildMediaStorageKey(id: string, filename: string): string {
-  return `${MEDIA_KEY_PREFIX}${id}/${sanitizeMediaFileName(filename)}`;
-}
-
-/** The public URL path of a stored key. */
+/** The public URL the old media library served a stored key at (what ImageBlock.src held). */
 export function mediaFileUrl(storageKey: string): string {
   return `/v1${MEDIA_FILE_ROUTE}${storageKey}`;
 }
@@ -68,72 +37,55 @@ export function mediaKeyFromPath(path: string): string | null {
   return key;
 }
 
-/** The folder a request names: trimmed, up to 100 characters; empty or missing is the root (null). Null on a bad value. */
-export function mediaFolderValue(
-  raw: unknown,
-): { ok: true; folder: string | null } | { ok: false; message: string } {
-  if (raw === undefined || raw === null) return { ok: true, folder: null };
-  if (typeof raw !== "string") return { ok: false, message: "folder is a folder id." };
-  const t = raw.trim();
-  if (t === "") return { ok: true, folder: null };
-  if (Array.from(t).length > FOLDER_MAX)
-    return { ok: false, message: "folder is up to 100 characters." };
-  return { ok: true, folder: t };
+/** What a legacy media row can be referenced by: its id, or its storage key (in a path or bare). */
+export type LegacyMediaRefs = {
+  /** media_assets.id -> the replacement value (a drive URI). */
+  byId: ReadonlyMap<string, string>;
+  /** media_assets.storage_key -> the replacement value. */
+  byKey: ReadonlyMap<string, string>;
+};
+
+/** The replacement for one string, or null when it is not a legacy media reference. */
+function legacyReplacement(s: string, refs: LegacyMediaRefs): string | null {
+  const byId = refs.byId.get(s);
+  if (byId !== undefined) return byId;
+  const bare = refs.byKey.get(s);
+  if (bare !== undefined) return bare;
+  const key = mediaKeyFromPath(s);
+  if (key !== null) return refs.byKey.get(key) ?? null;
+  return null;
 }
 
 /**
- * Localized alt text. A plain string is stored under `en`; an object maps locale to text; null or "" clears it. Returns
- * null for a bad value (the route answers 400).
+ * Replaces every legacy media reference in a JSON value (strings at any depth: an id, a storage key, or a URL with
+ * the /content/media/file/ path). `changed` says whether anything was replaced. Pure: the input is not mutated.
  */
-export function parseMediaAlt(
-  raw: unknown,
-): { ok: true; alt: Record<string, string> | null } | { ok: false; message: string } {
-  const bad = { ok: false as const, message: "alt is text of up to 500 characters, or null." };
-  if (raw === null) return { ok: true, alt: null };
-  if (typeof raw === "string") {
-    const t = raw.trim();
-    if (t === "") return { ok: true, alt: null };
-    if (Array.from(t).length > ALT_MAX) return bad;
-    return { ok: true, alt: { en: t } };
+export function rewriteLegacyMedia(
+  value: unknown,
+  refs: LegacyMediaRefs,
+): { value: unknown; changed: boolean } {
+  if (typeof value === "string") {
+    const next = legacyReplacement(value, refs);
+    return next === null ? { value, changed: false } : { value: next, changed: true };
   }
-  if (typeof raw !== "object" || raw === null || Array.isArray(raw)) return bad;
-  const out: Record<string, string> = {};
-  for (const [locale, text] of Object.entries(raw)) {
-    if (typeof text !== "string") return bad;
-    const t = text.trim();
-    if (Array.from(t).length > ALT_MAX) return bad;
-    if (t !== "") out[locale] = t;
+  if (Array.isArray(value)) {
+    let changed = false;
+    const items = value.map((item) => {
+      const r = rewriteLegacyMedia(item, refs);
+      changed = changed || r.changed;
+      return r.value;
+    });
+    return { value: items, changed };
   }
-  return { ok: true, alt: Object.keys(out).length > 0 ? out : null };
-}
-
-/** The upload size check: at most 50 MB. */
-export function mediaSizeOk(size: number): boolean {
-  return Number.isFinite(size) && size >= 0 && size <= MEDIA_MAX_BYTES;
-}
-
-/** A media_assets row as the routes return it. */
-export type MediaRow = {
-  id: string;
-  storage_key: string;
-  mime_type: string;
-  size: number;
-  width: number | null;
-  height: number | null;
-  alt: unknown;
-  created_at: string | Date;
-};
-
-export function mediaAssetView(r: MediaRow) {
-  return {
-    id: r.id,
-    key: r.storage_key,
-    url: mediaFileUrl(r.storage_key),
-    alt: r.alt ?? null,
-    width: r.width ?? null,
-    height: r.height ?? null,
-    mime: r.mime_type,
-    size: r.size,
-    createdAt: new Date(r.created_at).toISOString(),
-  };
+  if (value !== null && typeof value === "object") {
+    let changed = false;
+    const out: Record<string, unknown> = {};
+    for (const [key, item] of Object.entries(value)) {
+      const r = rewriteLegacyMedia(item, refs);
+      changed = changed || r.changed;
+      out[key] = r.value;
+    }
+    return { value: out, changed };
+  }
+  return { value, changed: false };
 }

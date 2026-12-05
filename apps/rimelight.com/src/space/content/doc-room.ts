@@ -21,6 +21,8 @@ import {
   replaceContent as replaceDocContent,
 } from "./collab/index.ts";
 import { getSql } from "#db/index.ts";
+import { allowedDriveUris, CMS_SCOPE, englishText } from "#space/drive-logic.ts";
+import { driveEnv, syncDriveRefs } from "#space/drive.ts";
 import {
   FRAME,
   type FrameType,
@@ -361,6 +363,22 @@ export class DocRoom extends DurableObject {
       }
     }
     await this.flush();
+    // A closed draft (published or discarded) stops counting as a user of its drive files.
+    if (this.meta("kind") === "draft" && this.priorRefs().length > 0) {
+      try {
+        await syncDriveRefs(
+          driveEnv(),
+          "content-draft",
+          this.requireMeta("draft_id"),
+          "",
+          this.priorRefs(),
+          [],
+        );
+        this.setMeta("refs", "[]");
+      } catch (err) {
+        console.error("doc room drive references not released", err);
+      }
+    }
   }
 
   /* ---------- sockets ---------- */
@@ -560,12 +578,45 @@ export class DocRoom extends DurableObject {
       await this.ctx.storage.setAlarm(retryAlarmAt(Date.now()));
       return;
     }
+    try {
+      await this.syncRefs(kind, id, doc);
+    } catch (err) {
+      console.error("doc room drive references not registered", kind, id, err);
+    }
     if (this.changes === captured) {
       this.setMeta("dirty", "0");
     } else {
       // A change arrived during the write; it is not in this snapshot, so the room stays dirty.
       await this.scheduleFlush();
     }
+  }
+
+  /**
+   * Registers the org drive references the document now uses, so a referenced file cannot be deleted under it. Drafts
+   * count too (source content-draft); the main document is the page (content-page). Only org references are kept: a
+   * socket cannot be refused, so the others are dropped here. The references kept last time are the old set.
+   */
+  private async syncRefs(kind: "main" | "draft", id: string, doc: LoroDoc): Promise<void> {
+    const page = exportPage(doc);
+    const prior = this.priorRefs();
+    const next = allowedDriveUris(CMS_SCOPE, page.content);
+    await syncDriveRefs(
+      driveEnv(),
+      kind === "main" ? "content-page" : "content-draft",
+      id,
+      englishText((page.meta as { title?: unknown }).title),
+      prior,
+      next,
+    );
+    this.setMeta("refs", JSON.stringify(next));
+  }
+
+  /** The drive references this room last registered (kept in its storage), or none. */
+  private priorRefs(): string[] {
+    const raw = this.meta("refs");
+    if (raw === null) return [];
+    const parsed: unknown = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed.filter((u): u is string => typeof u === "string") : [];
   }
 
   private async flushIfLastSocket(ws: WebSocket): Promise<void> {

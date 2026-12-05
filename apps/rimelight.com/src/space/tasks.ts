@@ -18,7 +18,59 @@ import {
   notFound,
   readBody,
   serverError,
+  type Sql,
 } from "./canvas-access.ts";
+import { collectDriveUris, driveRefAllowed, type DriveScope } from "./drive-logic.ts";
+import { driveEnv, refusedDriveRef, syncDriveRefs } from "./drive.ts";
+
+/** A notebook is personal content: it may reference the owner's drive and the org drive. */
+const notebookScope = (userId: string): DriveScope => ({ owner: "personal", userId });
+
+/** Every drive reference the entries of one of the caller's notebooks hold, each once. */
+async function notebookUris(sql: Sql, userId: string, notebookId: string): Promise<string[]> {
+  const rows = await sql<{ content: string }[]>`
+    SELECT e.content FROM space_notebook_entries e
+      JOIN space_notebooks n ON n.id = e.notebook_id
+     WHERE e.notebook_id = ${notebookId}::uuid AND n.user_id = ${userId}::text::uuid`;
+  return [...new Set(rows.flatMap((r) => collectDriveUris(r.content)))];
+}
+
+/** The notebook a caller's entry sits in, or null when the caller has no such entry. */
+async function entryNotebook(sql: Sql, userId: string, entryId: string): Promise<string | null> {
+  const rows = await sql<{ notebook_id: string }[]>`
+    SELECT notebook_id::text AS notebook_id FROM space_notebook_entries
+     WHERE id = ${entryId}::uuid AND user_id = ${userId}::text::uuid`;
+  return rows[0]?.notebook_id ?? null;
+}
+
+/**
+ * Registers a notebook's drive references as they now stand (titled by the notebook), dropping the ones in oldUris
+ * that it no longer holds. A deleted notebook holds none. A failure is logged; the save stands.
+ */
+async function syncNotebookRefs(
+  sql: Sql,
+  userId: string,
+  notebookId: string,
+  oldUris: string[],
+): Promise<void> {
+  try {
+    const rows = await sql<{ title: string }[]>`
+      SELECT title FROM space_notebooks WHERE id = ${notebookId}::uuid AND user_id = ${userId}::text::uuid`;
+    const title = rows[0]?.title;
+    const scope = notebookScope(userId);
+    const newUris = title === undefined ? [] : await notebookUris(sql, userId, notebookId);
+    await syncDriveRefs(
+      driveEnv(),
+      "notebook",
+      notebookId,
+      title ?? "",
+      oldUris,
+      newUris.filter((uri) => driveRefAllowed(scope, uri)),
+    );
+  } catch (err) {
+    console.error("space notebook drive references not registered", notebookId, err);
+  }
+}
 
 const PRIORITIES = ["low", "medium", "high", "urgent"] as const;
 const INTERVALS = ["daily", "weekly", "monthly"] as const;
@@ -435,6 +487,8 @@ tasks.post("/notebooks", async (c) => {
   if (body["content"] !== undefined && !isStr(body["content"]))
     return badRequest("content must be a string.");
   const content = isStr(body["content"]) ? body["content"].trim() : "";
+  const refused = refusedDriveRef(notebookScope(who.id), content);
+  if (refused) return refused;
   try {
     const sql = getSql();
     const created = await sql.begin(async (tx) => {
@@ -449,6 +503,7 @@ tasks.post("/notebooks", async (c) => {
       }
       return nb as Row;
     });
+    await syncNotebookRefs(sql, who.id, String(created["id"]), []);
     return json(notebookView(created, content ? 1 : 0), 201);
   } catch (err) {
     console.error("space POST /notebooks failed", err);
@@ -483,6 +538,9 @@ tasks.patch("/notebooks", async (c) => {
        WHERE id = ${id}::uuid AND user_id = ${who.id}::text::uuid
       RETURNING id`;
     if (rows.length === 0) return notFound(NO_NOTEBOOK);
+    if (title !== undefined) {
+      await syncNotebookRefs(sql, who.id, id, await notebookUris(sql, who.id, id));
+    }
     return json({ success: true });
   } catch (err) {
     console.error("space PATCH /notebooks failed", err);
@@ -500,10 +558,12 @@ tasks.delete("/notebooks", async (c) => {
   if (!id) return notFound(NO_NOTEBOOK);
   try {
     const sql = getSql();
+    const before = await notebookUris(sql, who.id, id);
     const rows = await sql`
       DELETE FROM space_notebooks WHERE id = ${id}::uuid AND user_id = ${who.id}::text::uuid
       RETURNING id`;
     if (rows.length === 0) return notFound(NO_NOTEBOOK);
+    await syncNotebookRefs(sql, who.id, id, before);
     return json({ success: true });
   } catch (err) {
     console.error("space DELETE /notebooks failed", err);
@@ -525,8 +585,11 @@ tasks.post("/notebooks/entries", async (c) => {
   if (!notebookId) return notFound(NO_NOTEBOOK);
   const content = isStr(body["content"]) ? body["content"].trim() : "";
   if (!content) return badRequest("Missing content.");
+  const refused = refusedDriveRef(notebookScope(who.id), content);
+  if (refused) return refused;
   try {
     const sql = getSql();
+    const before = await notebookUris(sql, who.id, notebookId);
     const entry = await sql.begin(async (tx) => {
       const owned = await tx`
         SELECT 1 FROM space_notebooks WHERE id = ${notebookId}::uuid AND user_id = ${who.id}::text::uuid`;
@@ -541,6 +604,7 @@ tasks.post("/notebooks/entries", async (c) => {
       return row;
     });
     if (!entry) return notFound(NO_NOTEBOOK);
+    await syncNotebookRefs(sql, who.id, notebookId, before);
     return json(entryView(entry as Row), 201);
   } catch (err) {
     console.error("space POST /notebooks/entries failed", err);
@@ -563,8 +627,14 @@ tasks.patch("/notebooks/entries", async (c) => {
   if (body["content"] !== undefined && !isStr(body["content"]))
     return badRequest("content must be a string.");
   const content = isStr(body["content"]) ? body["content"] : null;
+  if (content !== null) {
+    const refused = refusedDriveRef(notebookScope(who.id), content);
+    if (refused) return refused;
+  }
   try {
     const sql = getSql();
+    const holder = await entryNotebook(sql, who.id, id);
+    const before = holder === null ? [] : await notebookUris(sql, who.id, holder);
     const found = await sql.begin(async (tx) => {
       const rows = await tx`
         UPDATE space_notebook_entries SET content = COALESCE(${content}::text, content), updated_at = now()
@@ -577,6 +647,7 @@ tasks.patch("/notebooks/entries", async (c) => {
       return true;
     });
     if (!found) return notFound(NO_NOTEBOOK);
+    if (holder !== null) await syncNotebookRefs(sql, who.id, holder, before);
     return json({ success: true });
   } catch (err) {
     console.error("space PATCH /notebooks/entries failed", err);
@@ -594,6 +665,8 @@ tasks.delete("/notebooks/entries", async (c) => {
   if (!id) return notFound(NO_NOTEBOOK);
   try {
     const sql = getSql();
+    const holder = await entryNotebook(sql, who.id, id);
+    const before = holder === null ? [] : await notebookUris(sql, who.id, holder);
     const found = await sql.begin(async (tx) => {
       const rows = await tx`
         DELETE FROM space_notebook_entries WHERE id = ${id}::uuid AND user_id = ${who.id}::text::uuid
@@ -605,6 +678,7 @@ tasks.delete("/notebooks/entries", async (c) => {
       return true;
     });
     if (!found) return notFound(NO_NOTEBOOK);
+    if (holder !== null) await syncNotebookRefs(sql, who.id, holder, before);
     return json({ success: true });
   } catch (err) {
     console.error("space DELETE /notebooks/entries failed", err);

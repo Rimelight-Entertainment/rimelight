@@ -7,6 +7,8 @@
 import { Hono } from "hono";
 import { getSql } from "#db/index.ts";
 import { caller, isResponse } from "#space/session.ts";
+import { allowedDriveUris, CMS_SCOPE, collectDriveUris, englishText } from "#space/drive-logic.ts";
+import { driveEnv, syncDriveRefs } from "#space/drive.ts";
 import {
   type AccessLevel,
   apiError,
@@ -153,11 +155,29 @@ export async function publishStaged(
     );
   }
 
+  const previous = await sql<
+    { content: unknown }[]
+  >`SELECT content FROM pages WHERE id = ${draft.pageId}::text::uuid`;
   await sql`UPDATE pages SET content = ${contentJson}::jsonb,
        title = COALESCE(${titleJson}::jsonb, title),
        published_version_id = ${versionId}::text::uuid,
        status = 'published', updated_at = now()
      WHERE id = ${draft.pageId}::text::uuid`;
+  // The org drive files the page now uses are registered (and the ones it dropped unregistered), so they cannot be
+  // deleted out from under the published page. Only org drive references are kept (the scope rule for CMS content).
+  // A failure here is logged; the publish stands.
+  try {
+    await syncDriveRefs(
+      driveEnv(),
+      "content-page",
+      draft.pageId,
+      englishText((snap.meta as { title?: unknown }).title),
+      collectDriveUris(previous[0]?.content ?? null),
+      allowedDriveUris(CMS_SCOPE, snap.content),
+    );
+  } catch (err) {
+    console.error("space publish: drive references not registered", draft.pageId, err);
+  }
   await staged.room.close("published");
   await sql`UPDATE content_drafts SET status = 'Published', version_id = ${versionId}::text::uuid,
        summary = COALESCE(${opts.summary}::text, summary), closed_at = now(), updated_at = now()

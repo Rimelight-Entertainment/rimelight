@@ -1,18 +1,20 @@
 import { describe, expect, it } from "vite-plus/test";
 import {
-  CANVAS_VIDEO_MAX_BYTES,
-  VIDEO_PART_BYTES,
-  assetObjectKey,
   checkImportUrl,
   inspectImage,
   inspectVideo,
   parseRange,
-  parseThumbSize,
-  parseVideoMeta,
   quotaRefusal,
   sha256Hex,
+} from "@rimelight/drive/media";
+import { partCount } from "@rimelight/drive/multipart";
+import {
+  CANVAS_VIDEO_MAX_BYTES,
+  VIDEO_PART_BYTES,
+  assetObjectKey,
+  parseThumbSize,
+  parseVideoMeta,
   thumbObjectKey,
-  videoPartCount,
 } from "../src/space/canvas-image";
 
 const ascii = (s: string): number[] => Array.from(s, (c) => c.charCodeAt(0));
@@ -235,11 +237,11 @@ describe("video (CV-V.1)", () => {
     expect(inspectVideo(bytes(ascii("not a video at all")))).toBeNull();
   });
 
-  it("videoPartCount splits by 64 MB parts", () => {
-    expect(videoPartCount(1)).toBe(1);
-    expect(videoPartCount(VIDEO_PART_BYTES)).toBe(1);
-    expect(videoPartCount(VIDEO_PART_BYTES + 1)).toBe(2);
-    expect(videoPartCount(CANVAS_VIDEO_MAX_BYTES)).toBe(8);
+  it("partCount splits a video by 64 MB parts", () => {
+    expect(partCount(1, VIDEO_PART_BYTES)).toBe(1);
+    expect(partCount(VIDEO_PART_BYTES, VIDEO_PART_BYTES)).toBe(1);
+    expect(partCount(VIDEO_PART_BYTES + 1, VIDEO_PART_BYTES)).toBe(2);
+    expect(partCount(CANVAS_VIDEO_MAX_BYTES, VIDEO_PART_BYTES)).toBe(8);
   });
 
   it("parseVideoMeta checks every field", () => {

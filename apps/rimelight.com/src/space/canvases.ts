@@ -30,7 +30,7 @@ import {
   readBody,
   uuidOr404,
 } from "./canvas-access.ts";
-import { quotaRefusal } from "./canvas-image.ts";
+import { quotaRefusal } from "@rimelight/drive/media";
 import { notifyRoom } from "./canvas-live.ts";
 
 const NO_PERSON = "There is no such person.";

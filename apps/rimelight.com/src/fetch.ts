@@ -75,3 +75,5 @@ export { CanvasRoom } from "./space/canvas-room.ts";
 export { DocRoom } from "./space/content/doc-room.ts";
 export { InboxDO, MailEventsDO } from "@rimelight/mail";
 export { MailTicketRoom } from "./space/mail-ticket-room.ts";
+// Drive (@rimelight/drive): one DriveDO per drive (DRIVE_DO in cloudflare.config.ts).
+export { DriveDO } from "@rimelight/drive/do";

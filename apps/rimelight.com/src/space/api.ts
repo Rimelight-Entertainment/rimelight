@@ -30,6 +30,9 @@ import { caller } from "./session.ts";
 import { mailRoutes, spaceMailHost, sqlStore } from "./mail.ts";
 import { mailTicketsRoom } from "./mail-tickets.ts";
 import mailAdmin from "./mail-admin.ts";
+import driveAdmin from "./drive-admin.ts";
+import { driveRoutes } from "./drive.ts";
+import { publicDriveApi } from "@rimelight/drive/api";
 import { parseWebAppOrigins, webCors } from "./web-cors.ts";
 import releases from "./releases.ts";
 import contentPages from "./content/content-pages.ts";
@@ -42,7 +45,6 @@ import contentPublic from "./content/content-public.ts";
 import contentScope from "./content/content-scope.ts";
 import contentCollections from "./content/content-collections.ts";
 import contentTemplates from "./content/content-templates.ts";
-import contentMedia from "./content/content-media.ts";
 
 const space = new Hono();
 
@@ -84,6 +86,10 @@ space.route(
   }),
 );
 space.route("/", mailAdmin);
+// Drive (@rimelight/drive): the signed-in drive API at /v1/drive, the public file route at /v1/drive-public (no session).
+space.route("/drive", driveRoutes());
+space.route("/drive-public", publicDriveApi());
+space.route("/", driveAdmin);
 space.route("/", releases);
 space.route("/", contentPages);
 space.route("/", contentDrafts);
@@ -95,7 +101,6 @@ space.route("/", contentPublic);
 space.route("/", contentScope);
 space.route("/", contentCollections);
 space.route("/", contentTemplates);
-space.route("/", contentMedia);
 
 /** SHA-256 of the token, the same bytes the Rust backend stores in `sessions.token_hash`. */
 async function hashToken(token: string): Promise<Uint8Array> {

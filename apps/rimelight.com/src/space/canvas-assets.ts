@@ -30,22 +30,24 @@ import {
   uuidOr404,
 } from "./canvas-access.ts";
 import {
+  checkImportUrl,
+  inspectImage,
+  inspectVideo,
+  parseRange,
+  quotaRefusal,
+  sha256Hex,
+  videoExt,
+} from "@rimelight/drive/media";
+import { R2Multipart, partCount } from "@rimelight/drive/multipart";
+import {
   CANVAS_ASSET_MAX_BYTES,
   CANVAS_VIDEO_MAX_BYTES,
   VIDEO_PART_BYTES,
   type VideoMeta,
   assetObjectKey,
-  checkImportUrl,
-  inspectImage,
-  inspectVideo,
-  parseRange,
   parseThumbSize,
   parseVideoMeta,
-  quotaRefusal,
-  sha256Hex,
   thumbObjectKey,
-  videoExt,
-  videoPartCount,
 } from "./canvas-image.ts";
 
 type BlobBindings = { BLOB: R2Bucket };
@@ -471,14 +473,12 @@ canvasAssets.post("/canvases/:id/uploads", async (c) => {
 
     const key = videoKey(canvas.id, meta.sha256, meta.mime);
     if (key === null) return badRequest("The video type is not supported.");
-    const upload = await blobBucket().createMultipartUpload(key, {
-      httpMetadata: { contentType: meta.mime },
-    });
+    const uploadId = await R2Multipart.begin(blobBucket(), key, meta.mime);
     return json(
       {
-        upload_id: upload.uploadId,
+        upload_id: uploadId,
         part_bytes: VIDEO_PART_BYTES,
-        parts: videoPartCount(meta.bytes),
+        parts: partCount(meta.bytes, VIDEO_PART_BYTES),
       },
       201,
     );
@@ -500,7 +500,7 @@ canvasAssets.put("/canvases/:id/uploads/:upload/parts/:n", async (c) => {
     const canvas = await loadCanvas(sql, who.id, c.req.param("id"), "edit");
     if (isResponse(canvas)) return canvas;
     const n = Number(c.req.param("n"));
-    if (!Number.isInteger(n) || n < 1 || n > videoPartCount(CANVAS_VIDEO_MAX_BYTES)) {
+    if (!Number.isInteger(n) || n < 1 || n > partCount(CANVAS_VIDEO_MAX_BYTES, VIDEO_PART_BYTES)) {
       return badRequest("The part number is out of range.");
     }
     const key = videoKey(canvas.id, c.req.query("sha256") ?? "", c.req.query("mime") ?? "");
@@ -513,8 +513,7 @@ canvasAssets.put("/canvases/:id/uploads/:upload/parts/:n", async (c) => {
     }
     const body = c.req.raw.body;
     if (body === null) return badRequest("The part is empty.");
-    const upload = blobBucket().resumeMultipartUpload(key, c.req.param("upload"));
-    const part = await upload.uploadPart(n, body);
+    const part = await R2Multipart.uploadPart(blobBucket(), key, c.req.param("upload"), n, body);
     return json({ part: part.partNumber, etag: part.etag }, 200);
   } catch (err) {
     console.error("space PUT /canvases/:id/uploads/:upload/parts/:n failed", err);
@@ -539,7 +538,7 @@ canvasAssets.post("/canvases/:id/uploads/:upload/complete", async (c) => {
     const meta = videoMetaOr400(body);
     if (isResponse(meta)) return meta;
     const rawParts = body?.["parts"];
-    if (!Array.isArray(rawParts) || rawParts.length !== videoPartCount(meta.bytes)) {
+    if (!Array.isArray(rawParts) || rawParts.length !== partCount(meta.bytes, VIDEO_PART_BYTES)) {
       return badRequest("parts lists every uploaded part with its etag.");
     }
     const parts: R2UploadedPart[] = [];
@@ -554,7 +553,7 @@ canvasAssets.post("/canvases/:id/uploads/:upload/complete", async (c) => {
     if (key === null) return badRequest("The video type is not supported.");
 
     const bucket = blobBucket();
-    const object = await bucket.resumeMultipartUpload(key, c.req.param("upload")).complete(parts);
+    const object = await R2Multipart.complete(bucket, key, c.req.param("upload"), parts);
     const removeObject = async (): Promise<void> => {
       // Only when no asset row points at this key (a finished duplicate shares it).
       if (await assetBySha(sql, canvas.id, meta.sha256)) return;
@@ -617,7 +616,7 @@ canvasAssets.delete("/canvases/:id/uploads/:upload", async (c) => {
     if (isResponse(canvas)) return canvas;
     const key = videoKey(canvas.id, c.req.query("sha256") ?? "", c.req.query("mime") ?? "");
     if (key === null) return badRequest("sha256 and mime name the video being uploaded.");
-    await blobBucket().resumeMultipartUpload(key, c.req.param("upload")).abort();
+    await R2Multipart.abort(blobBucket(), key, c.req.param("upload"));
     return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
   } catch (err) {
     console.error("space DELETE /canvases/:id/uploads/:upload failed", err);

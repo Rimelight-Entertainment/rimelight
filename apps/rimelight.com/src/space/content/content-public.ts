@@ -44,6 +44,7 @@ import { getSql } from "#db/index.ts";
 import { ambientEnv, getAuth0Config } from "#auth/auth0";
 import { getSession } from "#auth/session";
 import { apiError, badRequest, json, type Row, type Sql, UUID } from "#space/canvas-access.ts";
+import { driveEnv, publicEntryMedia } from "#space/drive.ts";
 
 import {
   type PublicTermRef,
@@ -242,8 +243,9 @@ pub.get("/content/public/collections/:collection", async (c) => {
     entryFromRow(r as Row, terms.get(String(r["id"])) ?? [], withContent, roles),
   );
   const filled = await fillEntryMentions(sql, entries, locale);
+  const resolved = await publicEntryMedia(driveEnv(), filled);
   return entriesResponse(
-    { entries: filled, total: Number((count[0] as Row | undefined)?.["n"] ?? 0) },
+    { entries: resolved, total: Number((count[0] as Row | undefined)?.["n"] ?? 0) },
     roles,
   );
 });
@@ -267,12 +269,13 @@ pub.get("/content/public/collections/:collection/:slug{.+}", async (c) => {
       : json({ entry: null }, 404);
   }
   const terms = await termsFor(sql, [String(row["id"])]);
-  const [entry] = await fillEntryMentions(
+  const [filled] = await fillEntryMentions(
     sql,
     [entryFromRow(row, terms.get(String(row["id"])) ?? [], true, roles)],
     locale,
   );
-  if (!entry) return json({ entry: null }, 404);
+  if (!filled) return json({ entry: null }, 404);
+  const [entry] = await publicEntryMedia(driveEnv(), [filled]);
 
   if (asMarkdown) {
     const url = new URL(c.req.url);

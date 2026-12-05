@@ -6,9 +6,13 @@ import { defineConfig } from "drizzle-kit";
  * - the Better Auth tables, by the auth library, which has no drizzle schema in this app.
  */
 const UNMANAGED_TABLES = [
+  "audit_events",
   "bylines",
   "content_search_index",
   "content_types",
+  "drive_role_assignments",
+  "drive_roles",
+  "drive_tags",
   "page_draft_locks",
   "page_drafts",
   "page_taxonomy_terms",

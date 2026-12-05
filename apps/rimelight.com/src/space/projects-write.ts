@@ -14,8 +14,40 @@ import type postgres from "postgres";
 import { getDb } from "#db/index.ts";
 import { caller, isResponse } from "./session.ts";
 import { requireKnownAreas } from "./areas.ts";
+import { allowedDriveUris, collectDriveUris, type DriveScope } from "./drive-logic.ts";
+import { driveEnv, refusedDriveRef, syncDriveRefs } from "./drive.ts";
 
 export type Db = ReturnType<typeof getDb>["$client"];
+
+/** Issue content (issues and their comments) is project content: its project's drive and the org drive. */
+const projectScope = (projectId: string): DriveScope => ({ owner: "project", projectId });
+
+/**
+ * Registers the drive references an issue or comment now holds: the references in newText are upserted under the
+ * source (titled by the issue's summary) and those only in oldText are unregistered. Pass "" as newText to forget
+ * them. A failure is logged; the save stands.
+ */
+async function registerDriveRefs(
+  projectId: string,
+  sourceKind: "issue" | "issue-comment",
+  sourceId: string,
+  title: string,
+  oldText: string,
+  newText: string,
+): Promise<void> {
+  try {
+    await syncDriveRefs(
+      driveEnv(),
+      sourceKind,
+      sourceId,
+      title,
+      collectDriveUris(oldText),
+      allowedDriveUris(projectScope(projectId), newText),
+    );
+  } catch (err) {
+    console.error("space drive references not registered", sourceKind, sourceId, err);
+  }
+}
 type Q = Db | postgres.TransactionSql<{}>;
 // biome-ignore lint/suspicious/noExplicitAny: postgres.js rows are untyped
 type Row = Record<string, any>;
@@ -1030,6 +1062,8 @@ async function createIssue(c: Context): Promise<Response> {
 
   const summary = requiredField("summary", summaryRaw, SUMMARY_MAX);
   const desc = textField("description", description, DESCRIPTION_MAX) ?? "";
+  const refused = refusedDriveRef(projectScope(project.id), desc);
+  if (refused) return refused;
   const issueType = checkIn("type", typeRaw ?? "Task", ISSUE_TYPES);
   const priority = checkIn("priority", priorityRaw ?? "Normal", PRIORITIES);
 
@@ -1087,6 +1121,12 @@ async function createIssue(c: Context): Promise<Response> {
        FROM issues WHERE project_id = ${project.id}::text::uuid AND number = ${n["number"]}::int`;
     return Number(n["number"]);
   });
+  const created =
+    await sql`SELECT id::text AS id FROM issues WHERE project_id = ${project.id}::text::uuid AND number = ${number}::int`;
+  const createdId = created[0]?.["id"];
+  if (typeof createdId === "string") {
+    await registerDriveRefs(project.id, "issue", createdId, summary, "", desc);
+  }
   const issue = await reloadIssue(sql, who.id, project.id, number);
   return Response.json(issue, { status: 201 });
 }
@@ -1150,6 +1190,8 @@ async function updateIssue(c: Context): Promise<Response> {
     if (charCount(description) > DESCRIPTION_MAX) {
       throw invalid("description", `at most ${DESCRIPTION_MAX} characters`);
     }
+    const refused = refusedDriveRef(projectScope(projectId), description);
+    if (refused) return refused;
     values.description = description;
   }
   if (typeRaw !== undefined) values.issue_type = checkIn("type", typeRaw, ISSUE_TYPES);
@@ -1239,6 +1281,14 @@ async function updateIssue(c: Context): Promise<Response> {
       );
     }
   });
+  await registerDriveRefs(
+    projectId,
+    "issue",
+    current.id,
+    values.summary,
+    current.description,
+    values.description,
+  );
   const issue = await reloadIssue(sql, who.id, projectId, number);
   return Response.json(issue, { status: 200 });
 }
@@ -1254,6 +1304,14 @@ async function deleteIssue(c: Context): Promise<Response> {
     await sql`UPDATE issues SET deleted_at = to_timestamp(${now}::bigint), updated_at = to_timestamp(${now}::bigint)
      WHERE id = ${issue.id}::text::uuid AND deleted_at IS NULL`;
   if (changed.count === 0) throw new Error("issue vanished during delete");
+  await registerDriveRefs(
+    loaded.project.id,
+    "issue",
+    issue.id,
+    issue.summary,
+    issue.description,
+    "",
+  );
   return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
 }
 
@@ -1396,7 +1454,7 @@ async function commentForChange(sql: Db, me: Caller, rawIssue: string, rawCommen
   } else if (!canManage(loaded.access)) {
     throw forbidden("Only the author or a project admin can change this comment.");
   }
-  return { issueId: issue.id, found };
+  return { issueId: issue.id, projectId: loaded.project.id, summary: issue.summary, found };
 }
 
 async function createComment(c: Context): Promise<Response> {
@@ -1408,6 +1466,8 @@ async function createComment(c: Context): Promise<Response> {
   requireEdit(loaded.access);
   const body = await readBody(c, ["body"]);
   const text = requiredField("body", reqStr(body, "body"), COMMENT_MAX);
+  const refused = refusedDriveRef(projectScope(loaded.project.id), text);
+  if (refused) return refused;
   const commentId = await sql.begin(async (tx) => {
     const rows = await tx`INSERT INTO comments (issue_id, author_id, body, created_at, updated_at)
        VALUES (${issue.id}::text::uuid, ${who.id}::text::uuid, ${text}::text, to_timestamp(${now}::bigint), to_timestamp(${now}::bigint))
@@ -1416,6 +1476,7 @@ async function createComment(c: Context): Promise<Response> {
     await activity(tx, issue.id, who.id, "comment_added", null, null, null, now);
     return id;
   });
+  await registerDriveRefs(loaded.project.id, "issue-comment", commentId, issue.summary, "", text);
   const comment = await commentById(sql, issue.id, commentId);
   if (!comment) throw new Error("comment vanished after create");
   return Response.json(comment, { status: 201 });
@@ -1426,9 +1487,16 @@ async function updateComment(c: Context): Promise<Response> {
   if (isResponse(who)) return who;
   const sql = getDb().$client;
   const now = nowSecs();
-  const { issueId, found } = await commentForChange(sql, who, param(c, "id"), param(c, "comment"));
+  const { issueId, projectId, summary, found } = await commentForChange(
+    sql,
+    who,
+    param(c, "id"),
+    param(c, "comment"),
+  );
   const body = await readBody(c, ["body"]);
   const text = requiredField("body", reqStr(body, "body"), COMMENT_MAX);
+  const refused = refusedDriveRef(projectScope(projectId), text);
+  if (refused) return refused;
   await sql.begin(async (tx) => {
     const rows = await tx`SELECT body FROM comments
        WHERE id = ${found.id}::text::uuid AND issue_id = ${issueId}::text::uuid AND deleted_at IS NULL FOR UPDATE`;
@@ -1437,6 +1505,7 @@ async function updateComment(c: Context): Promise<Response> {
     await tx`UPDATE comments SET body = ${text}::text, updated_at = to_timestamp(${now}::bigint) WHERE id = ${found.id}::text::uuid`;
     await activity(tx, issueId, who.id, "field_changed", "comment", old, text, now);
   });
+  await registerDriveRefs(projectId, "issue-comment", found.id, summary, found.body, text);
   const updated = await commentById(sql, issueId, found.id);
   if (!updated) throw notFound("There is no such comment.");
   return Response.json(updated, { status: 200 });
@@ -1447,7 +1516,12 @@ async function deleteComment(c: Context): Promise<Response> {
   if (isResponse(who)) return who;
   const sql = getDb().$client;
   const now = nowSecs();
-  const { issueId, found } = await commentForChange(sql, who, param(c, "id"), param(c, "comment"));
+  const { issueId, projectId, summary, found } = await commentForChange(
+    sql,
+    who,
+    param(c, "id"),
+    param(c, "comment"),
+  );
   await sql.begin(async (tx) => {
     const rows = await tx`SELECT body FROM comments
        WHERE id = ${found.id}::text::uuid AND issue_id = ${issueId}::text::uuid AND deleted_at IS NULL FOR UPDATE`;
@@ -1457,6 +1531,7 @@ async function deleteComment(c: Context): Promise<Response> {
        WHERE id = ${found.id}::text::uuid`;
     await activity(tx, issueId, who.id, "field_changed", "comment", old, null, now);
   });
+  await registerDriveRefs(projectId, "issue-comment", found.id, summary, found.body, "");
   return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
 }
 

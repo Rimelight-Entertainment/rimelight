@@ -6,7 +6,7 @@
 import type { Context } from "hono";
 import type postgres from "postgres";
 import type { getSql } from "#db/index.ts";
-import { DEFAULT_PROJECT_QUOTA_BYTES, DEFAULT_USER_QUOTA_BYTES } from "./canvas-image.ts";
+import { CANVAS_QUOTA } from "./limits.ts";
 
 export type Sql = ReturnType<typeof getSql>;
 // biome-ignore lint/suspicious/noExplicitAny: postgres.js rows are untyped
@@ -208,7 +208,7 @@ export async function projectAccess(
 
 export type QuotaScope = "User" | "Project";
 
-/** Bytes used by the scope's live canvases, and the scope's limit: fixed in code, 1 GB per person and 10 GB per project. */
+/** Bytes used by the scope's live canvases, and the scope's limit: set in limits.ts, 1 GiB per person and 10 GiB per project. */
 export async function quotaUsage(
   q: Q,
   scope: QuotaScope,
@@ -224,7 +224,7 @@ export async function quotaUsage(
           WHERE c.project_id = ${subjectId}::text::uuid`;
   return {
     usage: Number(used[0]?.["used"] ?? 0),
-    limit: scope === "User" ? DEFAULT_USER_QUOTA_BYTES : DEFAULT_PROJECT_QUOTA_BYTES,
+    limit: scope === "User" ? CANVAS_QUOTA.userBytes : CANVAS_QUOTA.projectBytes,
   };
 }
 

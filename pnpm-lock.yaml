@@ -219,12 +219,15 @@ importers:
       '@rimelight/cms':
         specifier: workspace:*
         version: link:../../packages/cms
+      '@rimelight/drive':
+        specifier: github:Rimelight-Entertainment/rimelight-native#08fb4094c416cae3fd2bc1f7e798a478be5f13cc&path:/packages/drive
+        version: https://codeload.github.com/Rimelight-Entertainment/rimelight-native/tar.gz/08fb4094c416cae3fd2bc1f7e798a478be5f13cc#path:/packages/drive
       '@rimelight/i18n':
         specifier: workspace:*
         version: link:../../packages/i18n
       '@rimelight/mail':
-        specifier: github:Rimelight-Entertainment/rimelight-native#482c7395424a4490857f05b6b4e248be939c38ee&path:/packages/mail
-        version: https://codeload.github.com/Rimelight-Entertainment/rimelight-native/tar.gz/482c7395424a4490857f05b6b4e248be939c38ee#path:/packages/mail
+        specifier: github:Rimelight-Entertainment/rimelight-native#08fb4094c416cae3fd2bc1f7e798a478be5f13cc&path:/packages/mail
+        version: https://codeload.github.com/Rimelight-Entertainment/rimelight-native/tar.gz/08fb4094c416cae3fd2bc1f7e798a478be5f13cc#path:/packages/mail
       '@rimelight/security':
         specifier: workspace:*
         version: link:../../packages/security
@@ -1294,8 +1297,12 @@ packages:
   '@quansync/fs@1.1.0':
     resolution: {integrity: sha512-qAPG/t3HqML1TlN7sY/pTbEjzFVAKsMjNNMGheyDosro+kT4iw2KCUoHcVdmliwWjorm4elZbgNQyU2eD97eDg==}
 
-  '@rimelight/mail@https://codeload.github.com/Rimelight-Entertainment/rimelight-native/tar.gz/482c7395424a4490857f05b6b4e248be939c38ee#path:/packages/mail':
-    resolution: {gitHosted: true, integrity: sha512-yAeJVgGWTdxXw66AcD5/mk3QPcdJ4IgJmstLDKm5d6E2PbX1gwEG5GtJuJctBnaf4YxgA6sCNh3PrqEa/X5Kjw==, path: /packages/mail, tarball: https://codeload.github.com/Rimelight-Entertainment/rimelight-native/tar.gz/482c7395424a4490857f05b6b4e248be939c38ee}
+  '@rimelight/drive@https://codeload.github.com/Rimelight-Entertainment/rimelight-native/tar.gz/08fb4094c416cae3fd2bc1f7e798a478be5f13cc#path:/packages/drive':
+    resolution: {gitHosted: true, integrity: sha512-tUw8RSEqNdNDIh2KPaBafqU1GlKcDL10THe45KHUYcpJp1ZKwXf4O5U5BCXEqjkTp26e5BDnlwsY08JIeztKaw==, path: /packages/drive, tarball: https://codeload.github.com/Rimelight-Entertainment/rimelight-native/tar.gz/08fb4094c416cae3fd2bc1f7e798a478be5f13cc}
+    version: 0.1.0
+
+  '@rimelight/mail@https://codeload.github.com/Rimelight-Entertainment/rimelight-native/tar.gz/08fb4094c416cae3fd2bc1f7e798a478be5f13cc#path:/packages/mail':
+    resolution: {gitHosted: true, integrity: sha512-tUw8RSEqNdNDIh2KPaBafqU1GlKcDL10THe45KHUYcpJp1ZKwXf4O5U5BCXEqjkTp26e5BDnlwsY08JIeztKaw==, path: /packages/mail, tarball: https://codeload.github.com/Rimelight-Entertainment/rimelight-native/tar.gz/08fb4094c416cae3fd2bc1f7e798a478be5f13cc}
     version: 0.1.0
 
   '@rolldown/binding-android-arm-eabi@1.2.19':
@@ -3516,7 +3523,12 @@ snapshots:
     dependencies:
       quansync: 1.0.0
 
-  '@rimelight/mail@https://codeload.github.com/Rimelight-Entertainment/rimelight-native/tar.gz/482c7395424a4490857f05b6b4e248be939c38ee#path:/packages/mail':
+  '@rimelight/drive@https://codeload.github.com/Rimelight-Entertainment/rimelight-native/tar.gz/08fb4094c416cae3fd2bc1f7e798a478be5f13cc#path:/packages/drive':
+    dependencies:
+      hono: 5.0.0-rc.1
+      zod: 4.6.7
+
+  '@rimelight/mail@https://codeload.github.com/Rimelight-Entertainment/rimelight-native/tar.gz/08fb4094c416cae3fd2bc1f7e798a478be5f13cc#path:/packages/mail':
     dependencies:
       hono: 5.0.0-rc.1
       postal-mime: 4.2.1
