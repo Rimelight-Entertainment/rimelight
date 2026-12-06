@@ -35,6 +35,7 @@ import {
 } from "./content-access.ts";
 import { docRoomStub } from "./content-live.ts";
 import { parseDraftListQuery, selectDrafts } from "./content-drafts-logic.ts";
+import type { PageCollection } from "./content-collections-logic.ts";
 
 export type RoomStub = ReturnType<typeof docRoomStub>;
 
@@ -292,10 +293,10 @@ drafts.get("/content/drafts", async (c) => {
     const rows =
       await sql`SELECT d.id::text AS id, d.page_id::text AS page_id, d.author_id::text AS author_id,
          d.status, d.version_id::text AS version_id, d.summary, d.updated_at,
-         p.slug, p.type, p.title, p.visibility, p.scope_kind, p.scope_id::text AS scope_id
+         p.slug, p.type, p.collection, p.title, p.visibility, p.scope_kind, p.scope_id::text AS scope_id
        FROM content_drafts d
        JOIN pages p ON p.id = d.page_id
-       WHERE p.deleted_at IS NULL AND d.status IN ('Open', 'InReview')
+       WHERE NOT p.is_trashed AND d.status IN ('Open', 'InReview')
        ORDER BY d.updated_at DESC, d.id`;
     const memberRows = await sql`SELECT m.draft_id::text AS draft_id, m.user_id::text AS user_id
        FROM content_draft_members m
@@ -320,6 +321,7 @@ drafts.get("/content/drafts", async (c) => {
       updatedAt: iso(r["updated_at"]),
       slug: r["slug"] as string,
       type: r["type"] as string,
+      collection: r["collection"] as PageCollection,
       title: r["title"],
       visibility: r["visibility"] as string,
       scopeKind: r["scope_kind"] as ContentScope,
@@ -351,6 +353,7 @@ drafts.get("/content/drafts", async (c) => {
           title: d.title,
           slug: d.slug,
           type: d.type,
+          collection: d.collection,
           scope: { kind: d.scopeKind, id: d.scopeId },
           visibility: d.visibility,
         },

@@ -1,3 +1,7 @@
+/** The page collections: each page belongs to one (migration 0016). Team and Department scopes hold wiki pages only. */
+export const PAGE_COLLECTIONS = ["wiki", "blog", "docs", "legal"] as const;
+export type PageCollection = (typeof PAGE_COLLECTIONS)[number];
+
 /**
  * Pure helpers for the collections admin routes (CMS.6, decision 0049): body validation for the content_types table.
  * Kept apart from content-collections.ts so the tests load without the database module.
@@ -19,6 +23,7 @@ export type FieldSchema = { groups: Record<string, unknown>; fields: Record<stri
 
 /** The validated values a route writes. Only the keys present in the body are set. */
 export type CollectionValues = {
+  collection?: PageCollection;
   slug?: string;
   name?: { en: string };
   icon?: string;
@@ -56,6 +61,14 @@ export function parseCollectionBody(
   const has = (k: string) => body[k] !== undefined;
 
   if (mode === "create") {
+    const collection = body["collection"];
+    if (
+      typeof collection !== "string" ||
+      !(PAGE_COLLECTIONS as readonly string[]).includes(collection)
+    ) {
+      return { ok: false, message: "collection is wiki, blog, docs or legal." };
+    }
+    values.collection = collection as PageCollection;
     const slug = body["slug"];
     if (typeof slug !== "string" || !SLUG_RE.test(slug)) {
       return {
@@ -120,9 +133,9 @@ export function parseCollectionBody(
 }
 
 /** The message for a DELETE refused because pages of the type exist (409), or null when the delete may go ahead. */
-export function collectionInUseMessage(pageCount: number): string | null {
+export function pageTypeInUseMessage(pageCount: number): string | null {
   if (pageCount <= 0) return null;
-  return `This collection has ${pageCount} page${pageCount === 1 ? "" : "s"}. Move or delete them first.`;
+  return `This page type has ${pageCount} page${pageCount === 1 ? "" : "s"}. Move or delete them first.`;
 }
 
 /**
@@ -130,13 +143,14 @@ export function collectionInUseMessage(pageCount: number): string | null {
  * features.labelPlural, or the English label when none is stored. `routable` is the stored features.routable (a
  * path pattern or a boolean, true by default); `routablePath` is that pattern when it is a string, else null.
  */
-export function collectionListItem(r: Record<string, unknown>) {
+export function pageTypeListItem(r: Record<string, unknown>) {
   const name = r["name"];
   const features = isPlainObject(r["features"]) ? r["features"] : {};
   const storedPlural = features["labelPlural"];
   const englishLabel = isPlainObject(name) && typeof name["en"] === "string" ? name["en"] : null;
   const routable = features["routable"] ?? true;
   return {
+    collection: r["collection"],
     slug: r["slug"],
     name,
     description: r["description"] ?? null,

@@ -1,7 +1,7 @@
-import { and, asc, desc, eq, inArray, isNull, lte, ne, or, sql, type SQL } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, lte, ne, or, sql, type SQL } from "drizzle-orm";
 import type { BaseBlock } from "../core/types/blocks";
 import type { BylineCredit } from "../core/types/bylines";
-import type { EntryStatus, Localized } from "../core/types/pages";
+import type { EntryStatus, Localized, PageCollection } from "../core/types/pages";
 import type { ResolvedCollection } from "../core/collections/types";
 import {
   defaultProperties,
@@ -53,6 +53,9 @@ export interface EntryContent {
 /** An entry as the services see it. */
 export interface Entry {
   id: string;
+  /** The page collection (wiki, blog, docs, legal) the entry sits in. */
+  pageCollection: PageCollection;
+  /** The entry's page type slug, unique within its page collection. */
   collection: string;
   slug: string;
   status: EntryStatus;
@@ -77,7 +80,8 @@ export interface Entry {
   scheduledAt: Date | null;
   createdAt: Date;
   updatedAt: Date | null;
-  deletedAt: Date | null;
+  isTrashed: boolean;
+  trashedAt: Date | null;
 }
 
 export type EntrySummary = Omit<Entry, "published" | "draft"> & {
@@ -125,6 +129,7 @@ function toSummary(row: any): EntrySummary {
   const title = json<Localized>(row.title, { en: "" });
   return {
     id: row.id,
+    pageCollection: row.collection,
     collection: row.type,
     slug: row.slug,
     status: row.status as EntryStatus,
@@ -144,7 +149,8 @@ function toSummary(row: any): EntrySummary {
     scheduledAt: date(row.scheduledAt),
     createdAt: date(row.createdAt)!,
     updatedAt: date(row.updatedAt),
-    deletedAt: date(row.deletedAt),
+    isTrashed: row.isTrashed === true,
+    trashedAt: date(row.trashedAt),
     excerptTitle: resolveLabel(title) || row.slug,
   };
 }
@@ -179,7 +185,7 @@ export interface ListEntriesOptions {
   /** Only entries whose slug starts with this prefix (wiki/doc trees). */
   slugPrefix?: string;
   taxonomy?: { taxonomy: string; term: string };
-  includeDeleted?: boolean;
+  includeTrashed?: boolean;
   orderBy?: "updated" | "created" | "posted" | "title" | "slug" | "type";
   /** Attach the published `{ blocks, properties }` to each summary (avoids N+1 lookups). */
   includeContent?: boolean;
@@ -198,7 +204,7 @@ export async function listEntries(
 ): Promise<ListEntriesResult> {
   const p = ctx.t.pages;
   const where: SQL[] = [];
-  if (!opts.includeDeleted) where.push(isNull(p.deletedAt));
+  if (!opts.includeTrashed) where.push(eq(p.isTrashed, false));
   if (opts.collection) where.push(eq(p.type, opts.collection));
   if (opts.visibility) where.push(eq(p.visibility, opts.visibility));
   if (opts.status) {
@@ -276,7 +282,7 @@ async function findRow(ctx: CmsContext, idOrSlug: string, collection?: string) {
     const byId = await ctx.db.select().from(p).where(eq(p.id, idOrSlug)).limit(1);
     if (byId[0]) return byId[0];
   }
-  const where = [eq(p.slug, idOrSlug), isNull(p.deletedAt)];
+  const where = [eq(p.slug, idOrSlug), eq(p.isTrashed, false)];
   if (collection) where.push(eq(p.type, collection));
   const bySlug = await ctx.db
     .select()
@@ -308,6 +314,9 @@ export async function getEntry(
 // ─── Create / update / delete ────────────────────────────────────────────────
 
 export interface CreateEntryInput {
+  /** The page collection the entry is created in. */
+  pageCollection: PageCollection;
+  /** The page type slug, within pageCollection. */
   collection: string;
   title: Localized | string;
   slug?: string;
@@ -326,7 +335,7 @@ const localized = (
 
 async function assertSlugFree(ctx: CmsContext, slug: string, exceptId?: string) {
   const p = ctx.t.pages;
-  const where = [eq(p.slug, slug), isNull(p.deletedAt)];
+  const where = [eq(p.slug, slug), eq(p.isTrashed, false)];
   if (exceptId) where.push(ne(p.id, exceptId));
   const clash = await ctx.db
     .select({ id: p.id })
@@ -348,7 +357,7 @@ export async function createEntry(
   actor: CmsActor,
   input: CreateEntryInput,
 ): Promise<Entry> {
-  const collection = await getCollection(ctx, input.collection);
+  const collection = await getCollection(ctx, input.pageCollection, input.collection);
   if (collection.kind === "singleton") {
     const existing = await listEntries(ctx, { collection: collection.slug, limit: 1 });
     if (existing.total > 0)
@@ -391,6 +400,7 @@ export async function createEntry(
     .insert(ctx.t.pages)
     .values({
       slug,
+      collection: collection.pageCollection,
       type: collection.slug,
       status: "draft",
       templateId: input.templateId ?? null,
@@ -457,11 +467,15 @@ export async function updateEntryMeta(
 
   const patch: DraftMeta = {};
   if (input.collection !== undefined && input.collection !== entry.collection) {
-    await getCollection(ctx, input.collection);
+    await getCollection(ctx, entry.pageCollection, input.collection);
     patch.collection = input.collection;
   }
   if (input.slug !== undefined) {
-    const collection = await getCollection(ctx, input.collection ?? entry.collection);
+    const collection = await getCollection(
+      ctx,
+      entry.pageCollection,
+      input.collection ?? entry.collection,
+    );
     const slug = slugify(input.slug);
     checkSlug(collection, slug);
     await assertSlugFree(ctx, slug, entry.id);
@@ -505,7 +519,7 @@ export async function deleteEntry(
   await assertCanEdit(ctx, actor, entry);
   await ctx.db
     .update(ctx.t.pages)
-    .set({ deletedAt: new Date(), status: "archived" })
+    .set({ isTrashed: true, trashedAt: new Date(), status: "archived" })
     .where(eq(ctx.t.pages.id, entry.id));
   await removeEntryFromIndex(ctx, entry.id);
   return { success: true };
@@ -517,7 +531,7 @@ export async function restoreEntry(ctx: CmsContext, actor: CmsActor, id: string)
   await assertSlugFree(ctx, entry.slug, entry.id);
   await ctx.db
     .update(ctx.t.pages)
-    .set({ deletedAt: null, status: "draft", updatedAt: new Date() })
+    .set({ isTrashed: false, trashedAt: null, status: "draft", updatedAt: new Date() })
     .where(eq(ctx.t.pages.id, entry.id));
   return getEntry(ctx, entry.id);
 }
@@ -527,11 +541,12 @@ export async function duplicateEntry(ctx: CmsContext, actor: CmsActor, id: strin
   let slug = `${entry.slug}-copy`;
   for (let i = 2; ; i++) {
     const clash = await findRow(ctx, slug);
-    if (!clash || clash.deletedAt) break;
+    if (!clash || clash.isTrashed) break;
     slug = `${entry.slug}-copy-${i}`;
   }
   const title = Object.fromEntries(Object.entries(entry.title).map(([k, v]) => [k, `${v} (copy)`]));
   return createEntry(ctx, actor, {
+    pageCollection: entry.pageCollection,
     collection: entry.collection,
     title,
     slug,
@@ -683,7 +698,7 @@ export async function saveDraft(
   const guard = validateServerBlockPayload(entry.draft.blocks, next.blocks, actor);
   if (!guard.valid) throw new CmsError(403, guard.reason ?? "Forbidden block change");
 
-  const collection = await getCollection(ctx, entry.collection);
+  const collection = await getCollection(ctx, entry.pageCollection, entry.collection);
   const nesting = validateNesting(ctx, collection, next.blocks);
   if (nesting) throw new CmsError(422, nesting);
   const errors = validateProperties(collection, next.properties, { partial: true });
@@ -748,7 +763,7 @@ function validateNesting(
 // ─── Workflow: review, approve, publish ──────────────────────────────────────
 
 async function workflowFor(ctx: CmsContext, entry: Entry) {
-  const collection = await getCollection(ctx, entry.collection);
+  const collection = await getCollection(ctx, entry.pageCollection, entry.collection);
   const template = entry.templateId
     ? await getTemplate(ctx, entry.templateId).catch(() => null)
     : null;
@@ -944,10 +959,14 @@ export async function publishEntry(
   const now = new Date();
   if (meta) {
     if (meta.slug !== undefined && meta.slug !== entry.slug) {
-      checkSlug(await getCollection(ctx, meta.collection ?? entry.collection), meta.slug);
+      checkSlug(
+        await getCollection(ctx, entry.pageCollection, meta.collection ?? entry.collection),
+        meta.slug,
+      );
       await assertSlugFree(ctx, meta.slug, entry.id);
     }
-    if (meta.collection !== undefined) await getCollection(ctx, meta.collection);
+    if (meta.collection !== undefined)
+      await getCollection(ctx, entry.pageCollection, meta.collection);
     await writeMetaToRow(ctx, entry.id, meta, now);
   }
   await ctx.db
@@ -997,7 +1016,7 @@ export async function scheduleEntry(
 ): Promise<Entry> {
   const entry = await getEntry(ctx, id);
   await assertCanEdit(ctx, actor, entry);
-  const collection = await getCollection(ctx, entry.collection);
+  const collection = await getCollection(ctx, entry.pageCollection, entry.collection);
   if (!collection.features.scheduled)
     throw new CmsError(400, `"${collection.slug}" does not support scheduling`);
   if (at === null) {
@@ -1036,7 +1055,7 @@ export async function publishDueEntries(
   const due = await ctx.db
     .select({ id: p.id })
     .from(p)
-    .where(and(isNull(p.deletedAt), lte(p.scheduledAt, now)))
+    .where(and(eq(p.isTrashed, false), lte(p.scheduledAt, now)))
     .limit(100);
   const published: string[] = [];
   const failed: { id: string; error: string }[] = [];

@@ -41,10 +41,21 @@ export type MentionNode = {
 };
 
 /** What delivery needs from the target of a mention. `public` is true only for a Public, published, undeleted page. */
-export type MentionTarget = { collection: string; slug: string; title: unknown; public: boolean };
+/** A mention's target page. `collection` is its page type; `pageCollection` is its collection (wiki, blog, ...). */
+export type MentionTarget = {
+  collection: string;
+  pageCollection: string;
+  slug: string;
+  title: unknown;
+  public: boolean;
+};
 
 /** A collection (content type) as mentions need it: its explicit colour, and its features (routable). */
 export type CollectionInfo = { color: string | null; features: Record<string, unknown> };
+
+/** The key of a page type in a CollectionInfo map: page types are unique within their collection. */
+export const pageTypeKey = (pageCollection: string, pageType: string) =>
+  `${pageCollection}/${pageType}`;
 
 /* ---------- pure helpers (unit tested: test/space-content-public.test.ts) ---------- */
 
@@ -256,7 +267,9 @@ export function fillMentions<
   const fill = (m: MentionNode): MentionNode => {
     const target = targets.get(m.entryId);
     const collection = target ? target.collection : (m.collection ?? "");
-    const def = collections.get(collection);
+    const def = target
+      ? collections.get(pageTypeKey(target.pageCollection, collection))
+      : undefined;
     const { href: _href, color: _color, ...stored } = m;
     let slug = m.slug;
     let title = m.title;

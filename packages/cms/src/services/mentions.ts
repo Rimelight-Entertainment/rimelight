@@ -49,24 +49,25 @@ export async function resolveMentions<T extends { blocks: BaseBlock[]; propertie
     ctx.db
       .select({
         id: p.id,
+        collection: p.collection,
         type: p.type,
         slug: p.slug,
         title: p.title,
         status: p.status,
-        deletedAt: p.deletedAt,
+        isTrashed: p.isTrashed,
       })
       .from(p)
       .where(inArray(p.id, ids)),
     listCollections(ctx),
   ]);
   const byId = new Map<string, any>(rows.map((r: any) => [String(r.id), r]));
-  const bySlug = new Map(collections.map((c) => [c.slug, c]));
+  const byType = new Map(collections.map((c) => [`${c.pageCollection}/${c.slug}`, c]));
 
   const fill = (m: MentionInlineNode): MentionInlineNode => {
     const row = byId.get(m.entryId);
     const collection = row ? String(row.type) : m.collection;
-    const def = bySlug.get(collection);
-    const live = row && !row.deletedAt && row.status === "published";
+    const def = row ? byType.get(`${String(row.collection)}/${collection}`) : undefined;
+    const live = row && !row.isTrashed && row.status === "published";
     const slug = row ? String(row.slug).replace(/^\/+/, "") : m.slug;
     const rawTitle = row
       ? typeof row.title === "string"

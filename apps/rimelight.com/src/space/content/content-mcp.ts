@@ -22,6 +22,7 @@ import {
   pageFromRow,
 } from "./content-access.ts";
 import { createPageFromInput, pageSummary, pagesInScope, scopeFrom } from "./content-pages.ts";
+import { parseCollection } from "./content-access.ts";
 import { openDraft, openableDraft, publishDraft } from "./content-drafts.ts";
 import { docRoomStub } from "./content-live.ts";
 
@@ -38,11 +39,18 @@ import {
 
 /** The code of each tool in CONTENT_MCP_TOOLS, by name. */
 const runners: Record<string, McpTool["run"]> = {
-  list_collections: async ({ sql }) => {
-    const rows = await sql`SELECT slug, name, description, icon, color, mode
-       FROM content_types ORDER BY slug`;
+  list_page_types: async ({ sql }, args) => {
+    const collection = typeof args?.collection === "string" ? args.collection : null;
+    if (collection !== null && parseCollection(collection) === null) {
+      throw new McpToolError(400, "collection is wiki, blog, docs or legal.");
+    }
+    const rows = await sql`SELECT collection, slug, name, description, icon, color, mode
+       FROM content_types
+       WHERE (${collection}::text IS NULL OR collection = ${collection}::text)
+       ORDER BY collection, slug`;
     return {
-      collections: rows.map((r) => ({
+      pageTypes: rows.map((r) => ({
+        collection: r["collection"],
         slug: r["slug"],
         name: r["name"],
         description: r["description"] ?? null,
@@ -57,7 +65,9 @@ const runners: Record<string, McpTool["run"]> = {
       await pagesInScope(sql, userId, {
         scopeKind: args.scopeKind,
         scopeId: args.scopeId,
+        collection: args.collection,
         type: typeof args.type === "string" ? args.type : null,
+        state: args.state,
       }),
     ),
   get_page: async ({ sql, userId }, args) => {
@@ -80,11 +90,13 @@ const runners: Record<string, McpTool["run"]> = {
     const pattern = `%${q.replace(/[\\%_]/g, (m) => `\\${m}`)}%`;
     const kind = scope?.kind ?? null;
     const scopeId = scope?.id ?? null;
-    const rows = await sql`SELECT id::text AS id, slug, type, title, description, scope_kind,
-         scope_id::text AS scope_id, visibility, status, published_version_id::text AS published_version_id,
-         created_at, updated_at
+    const rows =
+      await sql`SELECT id::text AS id, slug, type, collection, parent_id::text AS parent_id, position,
+         is_archived, is_trashed, title, description, scope_kind, scope_id::text AS scope_id, visibility, status,
+         published_version_id::text AS published_version_id, content, created_by::text AS created_by,
+         (SELECT e.name FROM employees e WHERE e.id = pages.created_by) AS author_name, created_at, updated_at
        FROM pages
-       WHERE deleted_at IS NULL
+       WHERE NOT is_trashed
          AND (${kind}::text IS NULL OR (scope_kind = ${kind}::text
               AND scope_id IS NOT DISTINCT FROM ${scopeId}::text::uuid))
          AND (slug ILIKE ${pattern}::text OR EXISTS (

@@ -2,8 +2,11 @@
  * Rimelight Space page template routes (CMS.6, decision 0049): the page_templates table. Mounted under /v1 by the
  * Space API. Body validation is in content-templates-logic.ts.
  *
- *   GET    /v1/content/templates?collection=  -> { templates: [{ id, slug, title, collection, initialBlocks, ... }] }
- *   POST   /v1/content/templates {slug, title, collection, description?, initialBlocks?, allowedRoles?,
+ * A template is for one page type: its collection and pageType name a row of content_types (the page type's
+ * collection and slug).
+ *
+ *   GET    /v1/content/templates?collection=  -> { templates: [{ id, slug, title, collection, pageType, initialBlocks, ... }] }
+ *   POST   /v1/content/templates {slug, title, collection, pageType, description?, initialBlocks?, allowedRoles?,
  *            requiredPermission?, defaultProperties?}  -> 201 { template }
  *   PATCH  /v1/content/templates/:id {...any of the fields above but slug}  -> { template }
  *   DELETE /v1/content/templates/:id  -> { deleted: true, id }
@@ -23,10 +26,12 @@ import {
   type Row,
   uuidOr404,
 } from "#space/canvas-access.ts";
+import { parseCollection } from "./content-access.ts";
 import { isContentAdmin } from "./content-collections.ts";
 import { parseTemplateBody, templateCollectionFilter } from "./content-templates-logic.ts";
 
 const NO_TEMPLATE = "There is no such template.";
+const NO_PAGE_TYPE = "There is no such page type in that collection.";
 
 /** A template as the routes return it. */
 export function templateView(r: Row) {
@@ -35,7 +40,8 @@ export function templateView(r: Row) {
     slug: r["slug"],
     title: r["title"],
     description: r["description"] ?? null,
-    collection: r["page_type"],
+    collection: r["collection"],
+    pageType: r["page_type"],
     initialBlocks: r["initial_blocks"] ?? [],
     allowedRoles: r["allowed_roles"] ?? [],
     requiredPermission: r["required_permission"] ?? null,
@@ -51,12 +57,17 @@ content.get("/content/templates", async (c) => {
   if (isResponse(who)) return who;
   try {
     const sql = getSql();
-    const collection = templateCollectionFilter(c.req.query("collection"));
+    const raw = templateCollectionFilter(c.req.query("collection"));
+    let collection: string | null = null;
+    if (raw !== null) {
+      collection = parseCollection(raw);
+      if (collection === null) return badRequest("collection is wiki, blog, docs or legal.");
+    }
     const rows =
-      await sql`SELECT id::text AS id, slug, title, description, page_type, initial_blocks, allowed_roles,
+      await sql`SELECT id::text AS id, slug, title, description, collection, page_type, initial_blocks, allowed_roles,
          required_permission, default_properties
        FROM page_templates
-       WHERE (${collection}::text IS NULL OR page_type = ${collection}::text)
+       WHERE (${collection}::text IS NULL OR collection = ${collection}::text)
        ORDER BY slug`;
     return json({ templates: rows.map((r) => templateView(r as Row)) });
   } catch (err) {
@@ -78,19 +89,20 @@ content.post("/content/templates", async (c) => {
     const parsed = parseTemplateBody(body, "create");
     if (!parsed.ok) return badRequest(parsed.message);
     const v = parsed.values;
-    const collections =
-      await sql`SELECT 1 FROM content_types WHERE slug = ${v.pageType as string}::text`;
-    if (collections.length === 0) return badRequest("There is no such collection.");
+    const pageTypes =
+      await sql`SELECT 1 FROM content_types WHERE collection = ${v.collection as string}::text
+         AND slug = ${v.pageType as string}::text`;
+    if (pageTypes.length === 0) return badRequest(NO_PAGE_TYPE);
     try {
       const rows =
-        await sql`INSERT INTO page_templates (slug, title, description, page_type, allowed_roles,
+        await sql`INSERT INTO page_templates (slug, title, description, collection, page_type, allowed_roles,
            required_permission, default_properties, initial_blocks)
          VALUES (${v.slug as string}::text, ${JSON.stringify(v.title)}::jsonb,
            ${v.description === undefined || v.description === null ? null : JSON.stringify(v.description)}::jsonb,
-           ${v.pageType as string}::text, ${JSON.stringify(v.allowedRoles ?? [])}::jsonb,
+           ${v.collection as string}::text, ${v.pageType as string}::text, ${JSON.stringify(v.allowedRoles ?? [])}::jsonb,
            ${v.requiredPermission ?? null}::text, ${JSON.stringify(v.defaultProperties ?? {})}::jsonb,
            ${JSON.stringify(v.initialBlocks ?? [])}::jsonb)
-         RETURNING id::text AS id, slug, title, description, page_type, initial_blocks, allowed_roles,
+         RETURNING id::text AS id, slug, title, description, collection, page_type, initial_blocks, allowed_roles,
            required_permission, default_properties`;
       return json({ template: templateView(rows[0] as Row) }, 201);
     } catch (err) {
@@ -116,7 +128,7 @@ content.patch("/content/templates/:id", async (c) => {
     const id = uuidOr404(c.req.param("id"), NO_TEMPLATE);
     if (typeof id !== "string") return id;
     const existing =
-      await sql`SELECT id::text AS id, slug, title, description, page_type, initial_blocks,
+      await sql`SELECT id::text AS id, slug, title, description, collection, page_type, initial_blocks,
          allowed_roles, required_permission, default_properties
        FROM page_templates WHERE id = ${id}::text::uuid`;
     const row = existing[0] as Row | undefined;
@@ -130,6 +142,7 @@ content.patch("/content/templates/:id", async (c) => {
     const pick = <T>(next: T | undefined, current: T) => (next === undefined ? current : next);
     const title = pick(v.title, row["title"]);
     const description = v.description === undefined ? (row["description"] ?? null) : v.description;
+    const collection = pick(v.collection, row["collection"] as string);
     const pageType = pick(v.pageType, row["page_type"] as string);
     const initialBlocks = pick(v.initialBlocks, row["initial_blocks"]);
     const allowedRoles = pick(v.allowedRoles, row["allowed_roles"]);
@@ -139,14 +152,16 @@ content.patch("/content/templates/:id", async (c) => {
         : v.requiredPermission;
     const defaultProperties = pick(v.defaultProperties, row["default_properties"]);
 
-    if (v.pageType !== undefined) {
-      const collections = await sql`SELECT 1 FROM content_types WHERE slug = ${pageType}::text`;
-      if (collections.length === 0) return badRequest("There is no such collection.");
+    if (v.collection !== undefined || v.pageType !== undefined) {
+      const pageTypes = await sql`SELECT 1 FROM content_types
+         WHERE collection = ${collection}::text AND slug = ${pageType}::text`;
+      if (pageTypes.length === 0) return badRequest(NO_PAGE_TYPE);
     }
 
     const rows = await sql`UPDATE page_templates SET
          title = ${JSON.stringify(title)}::jsonb,
          description = ${description === null ? null : JSON.stringify(description)}::jsonb,
+         collection = ${collection}::text,
          page_type = ${pageType}::text,
          initial_blocks = ${JSON.stringify(initialBlocks)}::jsonb,
          allowed_roles = ${JSON.stringify(allowedRoles)}::jsonb,
@@ -154,7 +169,7 @@ content.patch("/content/templates/:id", async (c) => {
          default_properties = ${JSON.stringify(defaultProperties)}::jsonb,
          updated_at = now()
        WHERE id = ${id}::text::uuid
-       RETURNING id::text AS id, slug, title, description, page_type, initial_blocks, allowed_roles,
+       RETURNING id::text AS id, slug, title, description, collection, page_type, initial_blocks, allowed_roles,
          required_permission, default_properties`;
     return json({ template: templateView(rows[0] as Row) });
   } catch (err) {

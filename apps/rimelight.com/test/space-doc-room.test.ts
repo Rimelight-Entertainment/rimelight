@@ -10,6 +10,7 @@ import {
   encodeEventFrame,
   encodeFrame,
   flushAlarmAt,
+  pageRoomNames,
   parseRoomName,
   retryAlarmAt,
   roomName,
@@ -29,6 +30,16 @@ describe("room names", () => {
   it("parses a valid name back to its kind and id", () => {
     expect(parseRoomName(`draft:${DRAFT}`)).toEqual({ kind: "draft", id: DRAFT });
     expect(parseRoomName(`main:${PAGE}`)).toEqual({ kind: "main", id: PAGE });
+  });
+
+  it("lists a page's main room and one draft room per draft, for a hard delete", () => {
+    const DRAFT_2 = "33333333-3333-4333-8333-333333333333";
+    expect(pageRoomNames(PAGE, [])).toEqual([`main:${PAGE}`]);
+    expect(pageRoomNames(PAGE, [DRAFT, DRAFT_2])).toEqual([
+      `main:${PAGE}`,
+      `draft:${DRAFT}`,
+      `draft:${DRAFT_2}`,
+    ]);
   });
 
   it("refuses an unknown kind, a missing id and a non-uuid id", () => {

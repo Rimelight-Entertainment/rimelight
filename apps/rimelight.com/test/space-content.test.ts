@@ -6,6 +6,8 @@ import {
   filterBlocks,
   type PageFacts,
   pageAccessLevel,
+  pageAuthor,
+  pageFromRow,
 } from "../src/space/content/content-access.ts";
 
 const nobody: PageFacts = {
@@ -21,6 +23,8 @@ const nobody: PageFacts = {
 const TEAM = "11111111-1111-4111-8111-111111111111";
 const DEPT = "22222222-2222-4222-8222-222222222222";
 const PROJECT = "33333333-3333-4333-8333-333333333333";
+const ME = "44444444-4444-4444-8444-444444444444";
+const OTHER = "55555555-5555-4555-8555-555555555555";
 
 describe("pageAccessLevel", () => {
   const cases: [string, PageFacts, string][] = [
@@ -165,5 +169,53 @@ describe("filterBlocks", () => {
     const before = JSON.stringify(blocks);
     filterBlocks(blocks, [], "public");
     expect(JSON.stringify(blocks)).toBe(before);
+  });
+});
+
+describe("pageAuthor", () => {
+  it("is null when no creator is recorded (pages created before migration 0017)", () => {
+    expect(pageAuthor({ createdBy: null, authorName: null })).toBeNull();
+  });
+
+  it("is the creator's id and display name", () => {
+    expect(pageAuthor({ createdBy: ME, authorName: "Ada Lovelace" })).toEqual({
+      id: ME,
+      name: "Ada Lovelace",
+    });
+  });
+});
+
+describe("pageFromRow authorship", () => {
+  const base = {
+    id: OTHER,
+    slug: "about",
+    type: "page",
+    collection: "wiki",
+    parent_id: null,
+    position: 0,
+    is_archived: false,
+    is_trashed: false,
+    title: { en: "About" },
+    description: null,
+    scope_kind: "Company",
+    scope_id: null,
+    visibility: "Internal",
+    status: "draft",
+    published_version_id: null,
+    content: null,
+    created_at: "2026-01-01T00:00:00Z",
+    updated_at: "2026-01-02T00:00:00Z",
+  };
+
+  it("reads created_by and author_name from the row", () => {
+    const page = pageFromRow({ ...base, created_by: ME, author_name: "Ada Lovelace" });
+    expect(page.createdBy).toBe(ME);
+    expect(page.authorName).toBe("Ada Lovelace");
+    expect(pageAuthor(page)).toEqual({ id: ME, name: "Ada Lovelace" });
+  });
+
+  it("maps a legacy row with no creator to a null author", () => {
+    const page = pageFromRow({ ...base, created_by: null, author_name: null });
+    expect(pageAuthor(page)).toBeNull();
   });
 });

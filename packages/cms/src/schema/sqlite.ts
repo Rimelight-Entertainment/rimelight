@@ -10,7 +10,7 @@ import {
   type SQLiteTableWithColumns,
 } from "drizzle-orm/sqlite-core";
 import type { BaseBlock } from "../core/types/blocks";
-import type { EntryStatus, Localized } from "../core/types/pages";
+import type { EntryStatus, Localized, PageCollection } from "../core/types/pages";
 import type { BylineCredit, BylineFieldStored, BylineFieldType } from "../core/types/bylines";
 import type { PageVersionStatus } from "../core/types/versioning";
 import type { TemplateApprovalRules, TemplateRolePermissions } from "../core/types/templates";
@@ -44,7 +44,9 @@ export const pageTemplates: SQLiteTableWithColumns<any> = sqliteTable("page_temp
   slug: text("slug").notNull().unique(),
   title: text("title", { mode: "json" }).$type<Localized>().notNull(),
   description: text("description", { mode: "json" }).$type<Localized>(),
+  /** The page type, unique within the collection. */
   pageType: text("page_type").$type<string>().notNull(),
+  collection: text("collection").$type<PageCollection>().default("wiki").notNull(),
   version: integer("version").default(1).notNull(),
   allowedRoles: text("allowed_roles", { mode: "json" })
     .$type<string[]>()
@@ -157,6 +159,17 @@ export const pages: SQLiteTableWithColumns<any> = sqliteTable(
       .notNull(),
     scopeId: text("scope_id"),
     visibility: text("visibility").$type<"Internal" | "Public">().default("Internal").notNull(),
+    /** The page's collection (migration 0016). Team and Department scopes hold only wiki pages. */
+    collection: text("collection").$type<PageCollection>().default("wiki").notNull(),
+    /** The parent page: wiki and docs pages only, in the same scope and collection. */
+    parentId: text("parent_id"),
+    /** The user who created the page (migration 0017). Pages created before it are NULL. */
+    createdBy: text("created_by"),
+    /** Sort order among siblings. */
+    position: integer("position").default(0).notNull(),
+    isArchived: integer("is_archived", { mode: "boolean" }).default(false).notNull(),
+    isTrashed: integer("is_trashed", { mode: "boolean" }).default(false).notNull(),
+    trashedAt: integer("trashed_at", { mode: "timestamp" }),
     scheduledAt: integer("scheduled_at", { mode: "timestamp" }),
     publishedVersionId: text("published_version_id").references(() => pageVersions.id, {
       onDelete: "set null",
@@ -166,13 +179,8 @@ export const pages: SQLiteTableWithColumns<any> = sqliteTable(
       .$defaultFn(() => new Date())
       .notNull(),
     updatedAt: integer("updated_at", { mode: "timestamp" }).$onUpdate(() => new Date()),
-    deletedAt: integer("deleted_at", { mode: "timestamp" }),
   },
-  (table) => [
-    uniqueIndex("pages_slug_active_unique_idx")
-      .on(table.slug)
-      .where(sql`deleted_at IS NULL`),
-  ],
+  (table) => [uniqueIndex("pages_slug_unique").on(table.slug)],
 );
 
 // 4. Page Drafts
@@ -440,6 +448,7 @@ export const contentTypes: SQLiteTableWithColumns<any> = sqliteTable(
     id: text("id")
       .$defaultFn(() => crypto.randomUUID())
       .primaryKey(),
+    collection: text("collection").$type<PageCollection>().default("wiki").notNull(),
     slug: text("slug").notNull(),
     name: text("name", { mode: "json" }).$type<Localized>().notNull(),
     description: text("description", { mode: "json" }).$type<Localized>(),
@@ -469,7 +478,7 @@ export const contentTypes: SQLiteTableWithColumns<any> = sqliteTable(
       .$defaultFn(() => new Date())
       .$onUpdate(() => new Date()),
   },
-  (table) => [uniqueIndex("content_types_slug_idx").on(table.slug)],
+  (table) => [uniqueIndex("content_types_collection_slug_unique").on(table.collection, table.slug)],
 );
 
 export type ContentType = typeof contentTypes.$inferSelect;

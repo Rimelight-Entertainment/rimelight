@@ -357,6 +357,45 @@ CREATE INDEX IF NOT EXISTS "pages_scope_idx" ON "pages" ("scope_kind", "scope_id
     sql: `DROP TABLE IF EXISTS "cms_users";
 `,
   },
+  {
+    name: "0016_page_collections_and_trash",
+    sql: `ALTER TABLE \`pages\` ADD COLUMN \`collection\` text DEFAULT 'wiki' NOT NULL CHECK (\`collection\` IN ('wiki', 'blog', 'docs', 'legal'));
+--> statement-breakpoint
+ALTER TABLE \`pages\` ADD COLUMN \`parent_id\` text REFERENCES \`pages\`(\`id\`) ON DELETE SET NULL;
+--> statement-breakpoint
+ALTER TABLE \`pages\` ADD COLUMN \`position\` integer DEFAULT 0 NOT NULL;
+--> statement-breakpoint
+ALTER TABLE \`pages\` ADD COLUMN \`is_archived\` integer DEFAULT 0 NOT NULL;
+--> statement-breakpoint
+ALTER TABLE \`pages\` ADD COLUMN \`is_trashed\` integer DEFAULT 0 NOT NULL;
+--> statement-breakpoint
+ALTER TABLE \`pages\` ADD COLUMN \`trashed_at\` integer;
+--> statement-breakpoint
+-- Soft-deleted pages move to the trash, so the 30-day purge can finish them.
+UPDATE \`pages\` SET \`is_trashed\` = 1, \`trashed_at\` = \`deleted_at\` WHERE \`deleted_at\` IS NOT NULL;
+--> statement-breakpoint
+DROP INDEX IF EXISTS \`pages_slug_active_unique_idx\`;
+--> statement-breakpoint
+CREATE UNIQUE INDEX IF NOT EXISTS \`pages_slug_unique\` ON \`pages\` (\`slug\`);
+--> statement-breakpoint
+ALTER TABLE \`pages\` DROP COLUMN \`deleted_at\`;
+--> statement-breakpoint
+ALTER TABLE \`content_types\` ADD COLUMN \`collection\` text DEFAULT 'wiki' NOT NULL CHECK (\`collection\` IN ('wiki', 'blog', 'docs', 'legal'));
+--> statement-breakpoint
+DROP INDEX IF EXISTS \`content_types_slug_unique\`;
+--> statement-breakpoint
+DROP INDEX IF EXISTS \`content_types_slug_idx\`;
+--> statement-breakpoint
+CREATE UNIQUE INDEX IF NOT EXISTS \`content_types_collection_slug_unique\` ON \`content_types\` (\`collection\`, \`slug\`);
+--> statement-breakpoint
+ALTER TABLE \`page_templates\` ADD COLUMN \`collection\` text DEFAULT 'wiki' NOT NULL CHECK (\`collection\` IN ('wiki', 'blog', 'docs', 'legal'));
+`,
+  },
+  {
+    name: "0017_page_created_by",
+    sql: `ALTER TABLE \`pages\` ADD COLUMN \`created_by\` text;
+`,
+  },
 ];
 
 export const PG_CMS_MIGRATIONS = [
@@ -746,6 +785,45 @@ CREATE INDEX IF NOT EXISTS "pages_scope_idx" ON "pages" ("scope_kind", "scope_id
   {
     name: "0015_drop_cms_users",
     sql: `DROP TABLE IF EXISTS "cms_users";
+`,
+  },
+  {
+    name: "0016_page_collections_and_trash",
+    sql: `ALTER TABLE "pages" ADD COLUMN "collection" text DEFAULT 'wiki' NOT NULL;
+--> statement-breakpoint
+ALTER TABLE "pages" ADD CONSTRAINT "pages_collection_check" CHECK ("collection" IN ('wiki', 'blog', 'docs', 'legal'));
+--> statement-breakpoint
+ALTER TABLE "pages" ADD COLUMN "parent_id" uuid REFERENCES "pages" ("id") ON DELETE SET NULL;
+--> statement-breakpoint
+ALTER TABLE "pages" ADD COLUMN "position" integer DEFAULT 0 NOT NULL;
+--> statement-breakpoint
+ALTER TABLE "pages" ADD COLUMN "is_archived" boolean DEFAULT false NOT NULL;
+--> statement-breakpoint
+ALTER TABLE "pages" ADD COLUMN "is_trashed" boolean DEFAULT false NOT NULL;
+--> statement-breakpoint
+ALTER TABLE "pages" ADD COLUMN "trashed_at" timestamp with time zone;
+--> statement-breakpoint
+-- Soft-deleted pages move to the trash, so the 30-day purge can finish them.
+UPDATE "pages" SET "is_trashed" = true, "trashed_at" = "deleted_at" WHERE "deleted_at" IS NOT NULL;
+--> statement-breakpoint
+ALTER TABLE "pages" DROP COLUMN IF EXISTS "deleted_at";
+--> statement-breakpoint
+ALTER TABLE "content_types" ADD COLUMN "collection" text DEFAULT 'wiki' NOT NULL;
+--> statement-breakpoint
+ALTER TABLE "content_types" ADD CONSTRAINT "content_types_collection_check" CHECK ("collection" IN ('wiki', 'blog', 'docs', 'legal'));
+--> statement-breakpoint
+ALTER TABLE "content_types" DROP CONSTRAINT IF EXISTS "content_types_slug_unique";
+--> statement-breakpoint
+ALTER TABLE "content_types" ADD CONSTRAINT "content_types_collection_slug_unique" UNIQUE ("collection", "slug");
+--> statement-breakpoint
+ALTER TABLE "page_templates" ADD COLUMN "collection" text DEFAULT 'wiki' NOT NULL;
+--> statement-breakpoint
+ALTER TABLE "page_templates" ADD CONSTRAINT "page_templates_collection_check" CHECK ("collection" IN ('wiki', 'blog', 'docs', 'legal'));
+`,
+  },
+  {
+    name: "0017_page_created_by",
+    sql: `ALTER TABLE "pages" ADD COLUMN "created_by" uuid;
 `,
   },
 ];

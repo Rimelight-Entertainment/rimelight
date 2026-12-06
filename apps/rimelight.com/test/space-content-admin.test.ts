@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vite-plus/test";
 import {
   parseCollectionBody,
-  collectionInUseMessage,
+  pageTypeInUseMessage,
   SLUG_RE,
 } from "../src/space/content/content-collections-logic.ts";
 import {
@@ -49,10 +49,14 @@ describe("scope move body", () => {
 
 describe("collection body", () => {
   it("validates a create and fills the defaults", () => {
-    const parsed = parseCollectionBody({ slug: "news", label: "News" }, "create");
+    const parsed = parseCollectionBody(
+      { collection: "wiki", slug: "news", label: "News" },
+      "create",
+    );
     expect(parsed).toEqual({
       ok: true,
       values: {
+        collection: "wiki",
         slug: "news",
         name: { en: "News" },
         featuresPatch: { labelPlural: "News" },
@@ -65,6 +69,7 @@ describe("collection body", () => {
   it("keeps labelPlural in features and merges explicit features over it", () => {
     const parsed = parseCollectionBody(
       {
+        collection: "wiki",
         slug: "docs",
         label: "Doc",
         labelPlural: "Docs",
@@ -81,17 +86,31 @@ describe("collection body", () => {
   });
 
   it("rejects a bad slug, label or colour", () => {
-    expect(parseCollectionBody({ slug: "Bad Slug", label: "x" }, "create").ok).toBe(false);
-    expect(parseCollectionBody({ slug: "ok", label: "" }, "create").ok).toBe(false);
-    expect(parseCollectionBody({ slug: "ok", label: "x", color: "red" }, "create").ok).toBe(false);
+    expect(
+      parseCollectionBody({ collection: "wiki", slug: "Bad Slug", label: "x" }, "create").ok,
+    ).toBe(false);
+    expect(parseCollectionBody({ collection: "wiki", slug: "ok", label: "" }, "create").ok).toBe(
+      false,
+    );
+    expect(
+      parseCollectionBody({ collection: "wiki", slug: "ok", label: "x", color: "red" }, "create")
+        .ok,
+    ).toBe(false);
+    expect(parseCollectionBody({ slug: "ok", label: "x" }, "create").ok).toBe(false);
+    expect(parseCollectionBody({ collection: "news", slug: "ok", label: "x" }, "create").ok).toBe(
+      false,
+    );
   });
 
   it("checks fields shape: a fields map is required, groups optional", () => {
     expect(
-      parseCollectionBody({ slug: "a", label: "A", fields: { fields: [] } }, "create").ok,
+      parseCollectionBody(
+        { collection: "wiki", slug: "a", label: "A", fields: { fields: [] } },
+        "create",
+      ).ok,
     ).toBe(false);
     const ok = parseCollectionBody(
-      { slug: "a", label: "A", fields: { fields: { title: {} } } },
+      { collection: "wiki", slug: "a", label: "A", fields: { fields: { title: {} } } },
       "create",
     );
     expect(ok.ok).toBe(true);
@@ -107,11 +126,9 @@ describe("collection body", () => {
   });
 
   it("refuses a delete while pages exist", () => {
-    expect(collectionInUseMessage(0)).toBeNull();
-    expect(collectionInUseMessage(1)).toBe(
-      "This collection has 1 page. Move or delete them first.",
-    );
-    expect(collectionInUseMessage(3)).toContain("3 pages");
+    expect(pageTypeInUseMessage(0)).toBeNull();
+    expect(pageTypeInUseMessage(1)).toBe("This page type has 1 page. Move or delete them first.");
+    expect(pageTypeInUseMessage(3)).toContain("3 pages");
   });
 
   it("uses the slug rule", () => {
@@ -122,28 +139,49 @@ describe("collection body", () => {
 
 describe("template body", () => {
   it("needs slug, title and collection on create", () => {
-    const ok = parseTemplateBody({ slug: "t1", title: "Template", collection: "docs" }, "create");
+    const ok = parseTemplateBody(
+      { slug: "t1", title: "Template", collection: "wiki", pageType: "docs" },
+      "create",
+    );
     expect(ok).toEqual({
       ok: true,
       values: {
         slug: "t1",
         title: { en: "Template" },
+        collection: "wiki",
         pageType: "docs",
         initialBlocks: [],
       },
     });
     expect(parseTemplateBody({ slug: "t1", title: "T" }, "create").ok).toBe(false);
-    expect(parseTemplateBody({ title: "T", collection: "docs" }, "create").ok).toBe(false);
+    expect(
+      parseTemplateBody({ title: "T", collection: "wiki", pageType: "docs" }, "create").ok,
+    ).toBe(false);
+    expect(
+      parseTemplateBody({ slug: "t1", title: "T", collection: "news", pageType: "docs" }, "create")
+        .ok,
+    ).toBe(false);
+    expect(parseTemplateBody({ slug: "t1", title: "T", collection: "wiki" }, "create").ok).toBe(
+      false,
+    );
   });
 
   it("checks initialBlocks entries have a type", () => {
     expect(
-      parseTemplateBody({ slug: "t", title: "T", collection: "c", initialBlocks: [{}] }, "create")
-        .ok,
+      parseTemplateBody(
+        { slug: "t", title: "T", collection: "wiki", pageType: "p", initialBlocks: [{}] },
+        "create",
+      ).ok,
     ).toBe(false);
     expect(
       parseTemplateBody(
-        { slug: "t", title: "T", collection: "c", initialBlocks: [{ type: "TextBlock" }] },
+        {
+          slug: "t",
+          title: "T",
+          collection: "wiki",
+          pageType: "p",
+          initialBlocks: [{ type: "TextBlock" }],
+        },
         "create",
       ).ok,
     ).toBe(true);

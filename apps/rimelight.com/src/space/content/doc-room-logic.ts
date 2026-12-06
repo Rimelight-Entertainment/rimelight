@@ -36,6 +36,11 @@ export function roomName(kind: RoomKind, id: string): string {
   return `${kind}:${id}`;
 }
 
+/** Every room a page owns: its main room and one draft room per draft. */
+export function pageRoomNames(pageId: string, draftIds: readonly string[]): string[] {
+  return [roomName("main", pageId), ...draftIds.map((id) => roomName("draft", id))];
+}
+
 /** The room a name points at, or null when the name is not a valid room name. */
 export function parseRoomName(name: string): RoomRef | null {
   const match = /^(main|draft):(.+)$/.exec(name);

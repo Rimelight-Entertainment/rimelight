@@ -92,18 +92,20 @@ export function optionalObject(args: any, key: string): Record<string, unknown> 
 /** The tools, as tools/list returns them; content-mcp.ts supplies the code for each by name. */
 export const CONTENT_MCP_TOOLS: McpToolMeta[] = [
   {
-    name: "list_collections",
-    description: "List the content types (collections) pages can be created with.",
-    inputSchema: schema({}),
+    name: "list_page_types",
+    description: "List the page types pages can be created with, optionally of one collection.",
+    inputSchema: schema({ collection: str("wiki | blog | docs | legal") }),
   },
   {
     name: "list_pages",
-    description: `List the pages in a scope the caller can view, newest first. ${SCOPE_HINT}`,
+    description: `List the pages in a scope the caller can view, by position then newest first. ${SCOPE_HINT}`,
     inputSchema: schema(
       {
         scopeKind: str("Project | Team | Department | Company"),
         scopeId: str("Project, team or department id (omit for Company)"),
-        type: str("Content type slug to filter by"),
+        collection: str("wiki | blog | docs | legal"),
+        type: str("Page type slug to filter by"),
+        state: str("active (default) | archived | trashed"),
       },
       ["scopeKind"],
     ),
@@ -134,11 +136,13 @@ export const CONTENT_MCP_TOOLS: McpToolMeta[] = [
       {
         scopeKind: str("Project | Team | Department | Company"),
         scopeId: str("Project, team or department id (omit for Company)"),
-        type: str("Content type slug (see list_collections)"),
+        collection: str("wiki | blog | docs | legal (Team and Department pages are wiki)"),
+        type: str("Page type slug (see list_page_types)"),
         slug: str("Lower-case letters, digits and hyphens, 1 to 100 characters"),
         title: str("Page title, 1 to 200 characters"),
+        parent_id: str("Optional parent page id (wiki and docs pages only)"),
       },
-      ["scopeKind", "type", "slug", "title"],
+      ["scopeKind", "collection", "type", "slug", "title"],
     ),
   },
   {

@@ -152,22 +152,26 @@ export class DocRoom extends DurableObject {
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
     void this.ctx.blockConcurrencyWhile(async () => {
-      this.ctx.storage.sql.exec(
-        "CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)",
-      );
-      this.ctx.storage.sql.exec(
-        "CREATE TABLE IF NOT EXISTS snapshot (id INTEGER PRIMARY KEY CHECK (id = 1), bytes BLOB NOT NULL)",
-      );
-      // Small Loro updates appended since the last snapshot; replayed on restart, cleared by each snapshot.
-      this.ctx.storage.sql.exec(
-        "CREATE TABLE IF NOT EXISTS updates (seq INTEGER PRIMARY KEY AUTOINCREMENT, bytes BLOB NOT NULL)",
-      );
-      this.ctx.storage.sql
-        .exec(`CREATE TABLE IF NOT EXISTS tickets (ticket TEXT PRIMARY KEY, data TEXT NOT NULL,
-        expires_at INTEGER NOT NULL)`);
+      this.createTables();
       // Reload the latest snapshot before any request, so a restarted room needs no Postgres.
       this.doc = this.docFromSnapshot();
     });
+  }
+
+  private createTables(): void {
+    this.ctx.storage.sql.exec(
+      "CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)",
+    );
+    this.ctx.storage.sql.exec(
+      "CREATE TABLE IF NOT EXISTS snapshot (id INTEGER PRIMARY KEY CHECK (id = 1), bytes BLOB NOT NULL)",
+    );
+    // Small Loro updates appended since the last snapshot; replayed on restart, cleared by each snapshot.
+    this.ctx.storage.sql.exec(
+      "CREATE TABLE IF NOT EXISTS updates (seq INTEGER PRIMARY KEY AUTOINCREMENT, bytes BLOB NOT NULL)",
+    );
+    this.ctx.storage.sql
+      .exec(`CREATE TABLE IF NOT EXISTS tickets (ticket TEXT PRIMARY KEY, data TEXT NOT NULL,
+        expires_at INTEGER NOT NULL)`);
   }
 
   /* ---------- internal fetch paths (Worker only) ---------- */
@@ -182,6 +186,10 @@ export class DocRoom extends DurableObject {
     }
     if (request.method === "POST" && url.pathname === "/event") {
       return this.event(request);
+    }
+    if (request.method === "POST" && url.pathname === "/purge") {
+      await this.purge();
+      return new Response(null, { status: 204 });
     }
     return new Response("not found", { status: 404 });
   }
@@ -379,6 +387,44 @@ export class DocRoom extends DurableObject {
         console.error("doc room drive references not released", err);
       }
     }
+  }
+
+  /**
+   * Removes the room for good, once its page or draft is hard-deleted: the drive references it holds are released,
+   * its sockets are closed, and its storage is cleared (snapshot, updates, tickets, alarm). Nothing is flushed to
+   * Postgres, because those rows are going. The room stays closed afterwards, so a late socket or event is refused.
+   * If the drive references cannot be released, this throws and keeps the storage, so the purge can be retried.
+   */
+  async purge(): Promise<void> {
+    const kind = this.meta("kind");
+    if (kind === "main" || kind === "draft") {
+      const refs = this.priorRefs();
+      if (refs.length > 0) {
+        await syncDriveRefs(
+          driveEnv(),
+          kind === "main" ? "content-page" : "content-draft",
+          this.requireMeta(kind === "main" ? "page_id" : "draft_id"),
+          "",
+          refs,
+          [],
+        );
+      }
+    }
+    for (const ws of this.ctx.getWebSockets()) {
+      this.sendEvent(ws, { type: "closed", reason: "deleted" });
+      try {
+        ws.close(4000, "closed");
+      } catch {
+        // The socket is already closing.
+      }
+    }
+    await this.ctx.storage.deleteAll();
+    this.doc = null;
+    this.loading = null;
+    this.changes = 0;
+    this.savedVersion = null;
+    this.createTables();
+    this.setMeta("closed", "1");
   }
 
   /* ---------- sockets ---------- */

@@ -17,11 +17,14 @@ beforeEach(async () => {
   cms = createCms({ db: drizzle(binding), dialect: "sqlite" });
   app = createCmsApi({ db: drizzle(binding) });
   // Nothing is built in: scaffold the collections these tests write to from presets.
-  for (const preset of ["blog", "page"])
-    await cms.collections.createCollectionFromPreset(admin, preset);
+  await cms.collections.createCollectionFromPreset(admin, "blog", "blog");
+  await cms.collections.createCollectionFromPreset(admin, "wiki", "page");
 });
 
 const get = (path: string) => app.request(path, { method: "GET" });
+
+/** The page collection each page type in these tests sits in: the blog type in blog, the page type in wiki. */
+const PAGE_COLLECTION: Record<string, "blog" | "wiki"> = { blog: "blog", page: "wiki" };
 
 /** Creates a published entry; `visibility` is set directly, as Space does, since services leave it Internal. */
 async function publish(
@@ -30,7 +33,11 @@ async function publish(
   blocks: unknown[],
   visibility: "Public" | "Internal",
 ): Promise<string> {
-  const entry = await cms.entries.createEntry(admin, { collection, title });
+  const entry = await cms.entries.createEntry(admin, {
+    pageCollection: PAGE_COLLECTION[collection]!,
+    collection,
+    title,
+  });
   await cms.entries.saveDraft(admin, entry.id, { blocks } as any);
   await cms.entries.publishEntry(admin, entry.id);
   const { pages } = cms.ctx.t;

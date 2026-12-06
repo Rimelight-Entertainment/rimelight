@@ -18,6 +18,8 @@ describe("migrator", () => {
       "0013_cms_users_managed_fields",
       "0014_space_scope_and_visibility",
       "0015_drop_cms_users",
+      "0016_page_collections_and_trash",
+      "0017_page_created_by",
     ]);
   });
 

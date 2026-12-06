@@ -150,7 +150,7 @@ describe("MCP protocol", () => {
 describe("content MCP tools", () => {
   it("exposes the Space content tools", () => {
     expect(CONTENT_MCP_TOOLS.map((t) => t.name)).toEqual([
-      "list_collections",
+      "list_page_types",
       "list_pages",
       "get_page",
       "search_pages",

@@ -22,6 +22,7 @@ import {
 } from "./canvas-access.ts";
 import { collectDriveUris, driveRefAllowed, type DriveScope } from "./drive-logic.ts";
 import { driveEnv, refusedDriveRef, syncDriveRefs } from "./drive.ts";
+import { purgeTrashedPages } from "./content/content-pages.ts";
 
 /** A notebook is personal content: it may reference the owner's drive and the org drive. */
 const notebookScope = (userId: string): DriveScope => ({ owner: "personal", userId });
@@ -685,5 +686,35 @@ tasks.delete("/notebooks/entries", async (c) => {
     return serverError();
   }
 });
+
+/** Days a page, note or notebook waits in the trash before the daily purge removes it for good. */
+export const TRASH_RETENTION_DAYS = 30;
+
+/** Removes for good the notes and notebooks trashed before `cutoff` (by updated_at). Notebook entries cascade. */
+export async function purgeTrashedNotes(
+  sql: Sql,
+  cutoff: Date,
+): Promise<{ notes: number; notebooks: number }> {
+  const at = cutoff.toISOString();
+  const notes = await sql`DELETE FROM space_notes
+     WHERE is_trashed AND updated_at < ${at}::timestamptz RETURNING id`;
+  const notebooks = await sql`DELETE FROM space_notebooks
+     WHERE is_trashed AND updated_at < ${at}::timestamptz RETURNING id`;
+  return { notes: notes.length, notebooks: notebooks.length };
+}
+
+/**
+ * The daily trash purge (fetch.ts scheduled, cron 0 4 * * *): pages trashed more than TRASH_RETENTION_DAYS ago, and
+ * notes and notebooks trashed as long ago, are removed for good.
+ */
+export async function runTrashPurge(
+  sql: Sql,
+  now: Date,
+): Promise<{ pages: number; notes: number; notebooks: number }> {
+  const cutoff = new Date(now.getTime() - TRASH_RETENTION_DAYS * 24 * 60 * 60 * 1000);
+  const pages = await purgeTrashedPages(sql, cutoff);
+  const { notes, notebooks } = await purgeTrashedNotes(sql, cutoff);
+  return { pages, notes, notebooks };
+}
 
 export default tasks;

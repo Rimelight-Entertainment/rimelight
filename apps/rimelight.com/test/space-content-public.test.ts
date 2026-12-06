@@ -166,6 +166,7 @@ describe("mentions", () => {
         TARGET_PUBLIC,
         {
           collection: "doc",
+          pageCollection: "wiki",
           slug: "/docs/renamed",
           title: { en: "Current title" },
           public: true,
@@ -173,7 +174,7 @@ describe("mentions", () => {
       ],
     ]);
     const collections = new Map<string, CollectionInfo>([
-      ["doc", { color: "#123456", features: { routable: "/{collection}/{slug}" } }],
+      ["wiki/doc", { color: "#123456", features: { routable: "/{collection}/{slug}" } }],
     ]);
     const [out] = fillMentions(
       [{ blocks: [paragraph(mention(TARGET_PUBLIC))], properties: {} }],
@@ -191,7 +192,13 @@ describe("mentions", () => {
     const targets = new Map<string, MentionTarget>([
       [
         TARGET_INTERNAL,
-        { collection: "doc", slug: "secret-page", title: { en: "Secret" }, public: false },
+        {
+          collection: "doc",
+          pageCollection: "wiki",
+          slug: "secret-page",
+          title: { en: "Secret" },
+          public: false,
+        },
       ],
     ]);
     const [out] = fillMentions(

@@ -1,4 +1,4 @@
-import { and, eq, isNull, sql } from "drizzle-orm";
+import { and, eq, sql } from "drizzle-orm";
 import { createCmsContext, type CmsActor, type CmsContext, type CmsContextInput } from "./context";
 import * as collections from "./collections";
 import * as entries from "./entries";
@@ -45,7 +45,7 @@ async function stats(ctx: CmsContext): Promise<CmsStats> {
   const rows = await ctx.db
     .select({ collection: p.type, status: p.status, n: sql<number>`count(*)` })
     .from(p)
-    .where(isNull(p.deletedAt))
+    .where(eq(p.isTrashed, false))
     .groupBy(p.type, p.status);
   const byCollection: Record<string, Record<string, number>> = {};
   let total = 0;
@@ -60,7 +60,7 @@ async function stats(ctx: CmsContext): Promise<CmsStats> {
   const [scheduled] = await ctx.db
     .select({ n: sql<number>`count(*)` })
     .from(p)
-    .where(and(isNull(p.deletedAt), sql`${p.scheduledAt} is not null`));
+    .where(and(eq(p.isTrashed, false), sql`${p.scheduledAt} is not null`));
   return {
     totalEntries: total,
     byCollection,

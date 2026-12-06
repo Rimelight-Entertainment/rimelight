@@ -10,6 +10,7 @@ import space from "./space/api.ts";
 import { handleRequest } from "virtual:solid-ssr-handler";
 import { handleEmail, runScheduled } from "@rimelight/mail";
 import { activeInboxIds, mailEnv, spaceMailHost, sqlStore } from "./space/mail.ts";
+import { runTrashPurge } from "./space/tasks.ts";
 import { getSql } from "./db/index.ts";
 
 const mailStore = () => sqlStore(getSql());
@@ -50,8 +51,25 @@ const email = async (message: ForwardableEmailMessage, env: Env) => {
   }
 };
 
-// Every 5 minutes (cloudflare.config.ts): send the scheduled drafts of every active inbox.
-const scheduled = async (_controller: ScheduledController, env: Env, ctx: ExecutionContext) => {
+// Daily at 04:00 UTC (cloudflare.config.ts): remove for good what has been in the trash for 30 days (pages, notes, notebooks).
+const CRON_TRASH_PURGE = "0 4 * * *";
+
+// Every 5 minutes (cloudflare.config.ts): send the scheduled drafts of every active inbox. The daily trash purge is the other schedule.
+const scheduled = async (controller: ScheduledController, env: Env, ctx: ExecutionContext) => {
+  if (controller.cron === CRON_TRASH_PURGE) {
+    ctx.waitUntil(
+      (async () => {
+        try {
+          const purged = await runTrashPurge(getSql(), new Date());
+          console.log("Trash purge:", JSON.stringify(purged));
+        } catch (e) {
+          console.error("Trash purge failed:", (e as Error).message, (e as Error).stack);
+          throw e;
+        }
+      })(),
+    );
+    return;
+  }
   ctx.waitUntil(
     (async () => {
       await runScheduled(

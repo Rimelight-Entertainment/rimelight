@@ -3,10 +3,11 @@
  * (packages/cms/src/schema/page_templates.ts). Kept apart from content-templates.ts so the tests load without the
  * database module.
  *
- * Mapping: collection -> page_type, title / description -> localized jsonb, initialBlocks -> initial_blocks.
+ * Mapping: collection -> collection, pageType -> page_type (the page type, unique within its collection), title /
+ * description -> localized jsonb, initialBlocks -> initial_blocks.
  */
 
-import { SLUG_RE } from "./content-collections-logic.ts";
+import { PAGE_COLLECTIONS, type PageCollection, SLUG_RE } from "./content-collections-logic.ts";
 
 const TITLE_MAX = 200;
 
@@ -16,6 +17,7 @@ export type TemplateValues = {
   slug?: string;
   title?: Localized;
   description?: Localized | null;
+  collection?: PageCollection;
   pageType?: string;
   initialBlocks?: Record<string, unknown>[];
   allowedRoles?: string[];
@@ -58,7 +60,7 @@ function blocks(raw: unknown): Record<string, unknown>[] | null {
 }
 
 /**
- * Validates a create (mode "create": slug, title and collection are required) or a partial update (mode "update":
+ * Validates a create (mode "create": slug, title, collection and pageType are required) or a partial update (mode "update":
  * only the sent keys are checked, and the slug is not part of an update).
  */
 export function parseTemplateBody(
@@ -87,9 +89,16 @@ export function parseTemplateBody(
 
   if (mode === "create" || has("collection")) {
     const c = body["collection"];
-    if (typeof c !== "string" || c.trim() === "")
-      return { ok: false, message: "collection is a content type slug." };
-    values.pageType = c.trim();
+    if (typeof c !== "string" || !(PAGE_COLLECTIONS as readonly string[]).includes(c))
+      return { ok: false, message: "collection is wiki, blog, docs or legal." };
+    values.collection = c as PageCollection;
+  }
+
+  if (mode === "create" || has("pageType")) {
+    const t = body["pageType"];
+    if (typeof t !== "string" || t.trim() === "")
+      return { ok: false, message: "pageType is a page type slug." };
+    values.pageType = t.trim();
   }
 
   if (has("description")) {
@@ -139,7 +148,7 @@ export function parseTemplateBody(
   return { ok: true, values };
 }
 
-/** The `collection` query filter: a trimmed slug, or null for every template. */
+/** The `collection` query filter: a trimmed collection name, or null for every template. */
 export function templateCollectionFilter(raw: string | undefined): string | null {
   const t = (raw ?? "").trim();
   return t === "" ? null : t;

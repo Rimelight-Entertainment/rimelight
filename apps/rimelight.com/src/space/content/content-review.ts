@@ -75,7 +75,7 @@ async function loadVersion(
        p.scope_kind, p.scope_id::text AS scope_id
      FROM page_versions v
      JOIN pages p ON p.id = v.page_id
-     WHERE v.id = ${id}::text::uuid AND p.deleted_at IS NULL`;
+     WHERE v.id = ${id}::text::uuid AND NOT p.is_trashed`;
   const row = rows[0] as Row | undefined;
   if (!row) return notFound(NO_VERSION);
   return {

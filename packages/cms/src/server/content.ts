@@ -87,7 +87,7 @@ export function createContentRouter(options: ContentRouterOptions = {}): Content
   async function findPublished(cms: Cms, c: Context, slug: string, collection?: string) {
     const token = c.req.query("preview");
     const entry = await cms.entries.getEntry(slug, collection).catch(() => null);
-    if (!entry || entry.deletedAt || entry.visibility !== "Public") return null;
+    if (!entry || entry.isTrashed || entry.visibility !== "Public") return null;
     if (token) {
       const secret = cms.ctx.previewSecret;
       if (secret && (await verifyPreviewToken(entry.id, token, secret))) {

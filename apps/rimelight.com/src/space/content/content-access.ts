@@ -31,12 +31,18 @@ import {
   uuidOr404,
 } from "#space/canvas-access.ts";
 
+import { PAGE_COLLECTIONS, type PageCollection } from "./content-collections-logic.ts";
+
 export type { Sql } from "#space/canvas-access.ts";
 
 export const NO_PAGE = "There is no such page.";
 export const NO_DRAFT = "There is no such draft.";
 
 export type ContentScope = "Project" | "Team" | "Department" | "Company";
+/** Only wiki and docs pages nest under a parent page. */
+const NESTING_COLLECTIONS: readonly PageCollection[] = ["wiki", "docs"];
+/** Team and Department scopes hold wiki pages only. */
+export const WIKI_ONLY_SCOPES: readonly ContentScope[] = ["Team", "Department"];
 export type Audience = "employee" | "public";
 
 /* ---------- page access (pure) ---------- */
@@ -118,6 +124,30 @@ export function filterBlocks(
   return out;
 }
 
+/* ---------- collections and states (pure) ---------- */
+
+/** A collection name from a request: one of PAGE_COLLECTIONS, or null when it is not one. */
+export function parseCollection(raw: unknown): PageCollection | null {
+  return PAGE_COLLECTIONS.includes(raw as PageCollection) ? (raw as PageCollection) : null;
+}
+
+/**
+ * The page states a list filters by. active: neither archived nor trashed. archived: archived and not trashed.
+ * trashed: trashed (whether or not archived).
+ */
+export type PageState = "active" | "archived" | "trashed";
+
+/** A state name from a request. Absent or blank is "active"; anything but the three states is null. */
+export function parsePageState(raw: unknown): PageState | null {
+  if (raw === undefined || raw === null || raw === "") return "active";
+  return raw === "active" || raw === "archived" || raw === "trashed" ? raw : null;
+}
+
+/** Whether a page in a collection may have a parent page. */
+export function canNest(collection: PageCollection): boolean {
+  return NESTING_COLLECTIONS.includes(collection);
+}
+
 /* ---------- SQL helpers ---------- */
 
 /** The caller's facts for a scope. A missing or inactive employee has no facts, so no access. */
@@ -170,6 +200,11 @@ export type PageRow = {
   id: string;
   slug: string;
   type: string;
+  collection: PageCollection;
+  parentId: string | null;
+  position: number;
+  isArchived: boolean;
+  isTrashed: boolean;
   title: unknown;
   description: unknown;
   scopeKind: ContentScope;
@@ -178,9 +213,21 @@ export type PageRow = {
   status: string;
   publishedVersionId: string | null;
   content: { blocks?: ContentBlock[]; properties?: Record<string, unknown> } | null;
+  /** The creator's user id, NULL for pages created before migration 0017. */
+  createdBy: string | null;
+  /** The creator's display name (employees.name), NULL when there is no creator. */
+  authorName: string | null;
   createdAt: string;
   updatedAt: string;
 };
+
+/** The page's author as the summary shows it: null when no creator is recorded. */
+export function pageAuthor(
+  page: Pick<PageRow, "createdBy" | "authorName">,
+): { id: string; name: string | null } | null {
+  if (page.createdBy === null) return null;
+  return { id: page.createdBy, name: page.authorName };
+}
 
 /** A page row (ids as text, timestamps as ISO strings). `r` is a pages row from pageSelect. */
 export function pageFromRow(r: Row): PageRow {
@@ -188,6 +235,11 @@ export function pageFromRow(r: Row): PageRow {
     id: r["id"] as string,
     slug: r["slug"] as string,
     type: r["type"] as string,
+    collection: r["collection"] as PageCollection,
+    parentId: (r["parent_id"] as string | null) ?? null,
+    position: Number(r["position"] ?? 0),
+    isArchived: r["is_archived"] === true,
+    isTrashed: r["is_trashed"] === true,
     title: r["title"],
     description: r["description"] ?? null,
     scopeKind: r["scope_kind"] as ContentScope,
@@ -196,6 +248,8 @@ export function pageFromRow(r: Row): PageRow {
     status: r["status"] as string,
     publishedVersionId: (r["published_version_id"] as string | null) ?? null,
     content: (r["content"] as PageRow["content"]) ?? null,
+    createdBy: (r["created_by"] as string | null) ?? null,
+    authorName: (r["author_name"] as string | null) ?? null,
     createdAt: new Date(r["created_at"] as string | Date).toISOString(),
     updatedAt: new Date(r["updated_at"] as string | Date).toISOString(),
   };
@@ -210,10 +264,13 @@ export async function loadPage(
 ): Promise<{ page: PageRow; access: AccessLevel } | Response> {
   const id = uuidOr404(rawId, NO_PAGE);
   if (typeof id !== "string") return id;
-  const rows = await sql`SELECT id::text AS id, slug, type, title, description, scope_kind,
-       scope_id::text AS scope_id, visibility, status, published_version_id::text AS published_version_id,
-       content, created_at, updated_at
-     FROM pages WHERE id = ${id}::text::uuid AND deleted_at IS NULL`;
+  // Trashed pages load too: restoring, and the permanent delete, need them.
+  const rows =
+    await sql`SELECT id::text AS id, slug, type, collection, parent_id::text AS parent_id, position,
+       is_archived, is_trashed, title, description, scope_kind, scope_id::text AS scope_id, visibility, status,
+       published_version_id::text AS published_version_id, content, created_by::text AS created_by,
+       (SELECT e.name FROM employees e WHERE e.id = pages.created_by) AS author_name, created_at, updated_at
+     FROM pages WHERE id = ${id}::text::uuid`;
   const row = rows[0] as Row | undefined;
   if (!row) return notFound(NO_PAGE);
   const page = pageFromRow(row);
@@ -277,7 +334,7 @@ export async function loadDraft(sql: Sql, rawId: string): Promise<DraftRow | Res
        p.scope_kind, p.scope_id::text AS scope_id
      FROM content_drafts d
      JOIN pages p ON p.id = d.page_id
-     WHERE d.id = ${id}::text::uuid AND p.deleted_at IS NULL`;
+     WHERE d.id = ${id}::text::uuid AND NOT p.is_trashed`;
   const row = rows[0] as Row | undefined;
   if (!row) return notFound(NO_DRAFT);
   const members = await sql`SELECT user_id::text AS user_id FROM content_draft_members

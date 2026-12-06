@@ -1,5 +1,6 @@
 import { getCurrentLocale } from "@rimelight/i18n";
 import type { BaseBlock } from "../types/blocks";
+import type { PageCollection } from "../types/pages";
 import { createBlockId } from "../blocks/tree";
 import type { CollectionDefinition, FieldDefinition, Label, ResolvedCollection } from "./types";
 import { collectionColor } from "./color";
@@ -21,11 +22,15 @@ export function resolveLabel(
   return label[locale] ?? label["en"] ?? Object.values(label)[0] ?? "";
 }
 
-export function resolveCollection(def: CollectionDefinition): ResolvedCollection {
+export function resolveCollection(
+  def: CollectionDefinition,
+  pageCollection: PageCollection,
+): ResolvedCollection {
   const f = def.features ?? {};
   const w = def.workflow ?? {};
   const resolved: ResolvedCollection = {
     ...def,
+    pageCollection,
     kind: def.kind ?? "document",
     color: collectionColor(def.slug, def.color),
     groups: def.groups ?? {},

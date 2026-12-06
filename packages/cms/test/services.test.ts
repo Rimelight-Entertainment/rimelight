@@ -46,10 +46,13 @@ beforeEach(async () => {
   ({ binding } = createMockD1());
   await migrateCms(binding);
   cms = createCms({ db: drizzle(binding), dialect: "sqlite" });
-  for (const def of [products, handbook]) await cms.collections.createCollection(admin, def);
+  for (const def of [products, handbook])
+    await cms.collections.createCollection(admin, "wiki", def);
   // Nothing is built in: the entry tests below rely on these four being scaffolded from presets.
-  for (const id of ["blog", "doc", "page", "wiki"])
-    await cms.collections.createCollectionFromPreset(admin, id);
+  await cms.collections.createCollectionFromPreset(admin, "blog", "blog");
+  await cms.collections.createCollectionFromPreset(admin, "docs", "doc");
+  await cms.collections.createCollectionFromPreset(admin, "wiki", "page");
+  await cms.collections.createCollectionFromPreset(admin, "wiki", "wiki");
   for (const id of ["category", "tag"]) await cms.taxonomies.createTaxonomyFromPreset(admin, id);
 });
 
@@ -83,7 +86,7 @@ async function freshCms(
   const fresh = createMockD1();
   await migrateCms(fresh.binding);
   const instance = createCms({ db: drizzle(fresh.binding), dialect: "sqlite" });
-  for (const def of definitions) await instance.collections.createCollection(admin, def);
+  for (const def of definitions) await instance.collections.createCollection(admin, "wiki", def);
   return { cms: instance, binding: fresh.binding };
 }
 
@@ -106,10 +109,10 @@ describe("collections", () => {
   it("starts empty: nothing is built in, and only database rows are listed", async () => {
     const bare = await freshCms([]);
     expect(await bare.cms.collections.listCollections()).toEqual([]);
-    await expectError(bare.cms.collections.getCollection("blog"), 404);
+    await expectError(bare.cms.collections.getCollection("wiki", "blog"), 404);
 
     const fresh = await freshCms();
-    await fresh.cms.collections.createCollection(admin, {
+    await fresh.cms.collections.createCollection(admin, "wiki", {
       slug: "recipe",
       label: "Recipe",
       fields: { serves: { type: "number", label: "Serves" } },
@@ -118,37 +121,62 @@ describe("collections", () => {
     expect(slugs).toEqual(["handbook", "product", "recipe"]);
   });
 
+  it("looks a page type up by (collection, slug): the same slug can exist in two collections", async () => {
+    const fresh = await freshCms([]);
+    await fresh.cms.collections.createCollectionFromPreset(admin, "blog", "blog");
+    await fresh.cms.collections.createCollectionFromPreset(admin, "docs", "blog", { slug: "blog" });
+    expect((await fresh.cms.collections.getCollection("blog", "blog")).pageCollection).toBe("blog");
+    expect((await fresh.cms.collections.getCollection("docs", "blog")).pageCollection).toBe("docs");
+    await expectError(fresh.cms.collections.getCollection("legal", "blog"), 404);
+  });
+
   it("scaffolds collections from presets, with overrides and clear errors", async () => {
     const fresh = await freshCms([]);
-    const blog = await fresh.cms.collections.createCollectionFromPreset(admin, "blog");
+    const blog = await fresh.cms.collections.createCollectionFromPreset(admin, "blog", "blog");
     expect(blog).toMatchObject({ slug: "blog", label: { en: "Post" } });
     expect(blog.features.bylines).toBe(true);
-    const news = await fresh.cms.collections.createCollectionFromPreset(admin, "blog", {
+    const news = await fresh.cms.collections.createCollectionFromPreset(admin, "blog", "blog", {
       slug: "news",
     });
     expect(news.slug).toBe("news");
-    await expectError(fresh.cms.collections.createCollectionFromPreset(admin, "nope"), 404);
-    await expectError(fresh.cms.collections.createCollectionFromPreset(admin, ""), 422);
-    await expectError(fresh.cms.collections.createCollectionFromPreset(editor, "page"), 403);
-    await expectError(fresh.cms.collections.createCollectionFromPreset(admin, "blog"), 409);
+    await expectError(fresh.cms.collections.createCollectionFromPreset(admin, "blog", "nope"), 404);
+    await expectError(fresh.cms.collections.createCollectionFromPreset(admin, "blog", ""), 422);
+    await expectError(
+      fresh.cms.collections.createCollectionFromPreset(editor, "wiki", "page"),
+      403,
+    );
+    await expectError(fresh.cms.collections.createCollectionFromPreset(admin, "blog", "blog"), 409);
   });
 
   it("only lets admins edit schemas, and refuses to delete a collection that still has entries", async () => {
-    await expectError(cms.collections.createCollection(editor, { slug: "x", label: "X" }), 403);
-    await cms.collections.updateCollection(admin, "product", { label: "Goods" });
-    expect((await cms.collections.getCollection("product")).label).toEqual({ en: "Goods" });
-    await cms.collections.deleteCollection(admin, "product");
-    await expectError(cms.collections.getCollection("product"), 404);
+    await expectError(
+      cms.collections.createCollection(editor, "wiki", { slug: "x", label: "X" }),
+      403,
+    );
+    await cms.collections.updateCollection(admin, "wiki", "product", { label: "Goods" });
+    expect((await cms.collections.getCollection("wiki", "product")).label).toEqual({
+      en: "Goods",
+    });
+    await cms.collections.deleteCollection(admin, "wiki", "product");
+    await expectError(cms.collections.getCollection("wiki", "product"), 404);
 
-    await cms.entries.createEntry(admin, { collection: "blog", title: "Keep me" });
-    await expectError(cms.collections.deleteCollection(admin, "blog"), 409);
-    expect((await cms.collections.getCollection("blog")).slug).toBe("blog");
+    await cms.entries.createEntry(admin, {
+      pageCollection: "blog",
+      collection: "blog",
+      title: "Keep me",
+    });
+    await expectError(cms.collections.deleteCollection(admin, "blog", "blog"), 409);
+    expect((await cms.collections.getCollection("blog", "blog")).slug).toBe("blog");
   });
 
   it("preflight flags entries whose type has no definition and suggests presets", async () => {
     const fresh = await freshCms([]);
-    await fresh.cms.collections.createCollectionFromPreset(admin, "blog");
-    await fresh.cms.entries.createEntry(admin, { collection: "blog", title: "Old" });
+    await fresh.cms.collections.createCollectionFromPreset(admin, "blog", "blog");
+    await fresh.cms.entries.createEntry(admin, {
+      pageCollection: "blog",
+      collection: "blog",
+      title: "Old",
+    });
     await fresh.binding.prepare("UPDATE pages SET type = 'landing'").run();
     const report = await collectionPreflight(drizzle(fresh.binding));
     expect(report.inDatabase).toEqual([]);
@@ -162,12 +190,14 @@ describe("collections", () => {
 describe("entry lifecycle", () => {
   it("creates drafts that readers cannot see until published", async () => {
     const entry = await cms.entries.createEntry(editor, {
+      pageCollection: "blog",
       collection: "blog",
       title: "Hello World",
       blocks: text("draft"),
     });
     expect(entry.slug).toBe("hello-world");
     expect(entry.status).toBe("draft");
+    expect(entry.pageCollection).toBe("blog");
     expect((await cms.entries.listEntries({ status: "published" })).total).toBe(0);
 
     const published = await cms.entries.publishEntry(editor, entry.id, { changeSummary: "first" });
@@ -191,13 +221,30 @@ describe("entry lifecycle", () => {
   });
 
   it("rejects duplicate slugs and nested slugs in flat collections", async () => {
-    await cms.entries.createEntry(editor, { collection: "blog", title: "Same" });
-    await expectError(cms.entries.createEntry(editor, { collection: "blog", title: "Same" }), 409);
+    await cms.entries.createEntry(editor, {
+      pageCollection: "blog",
+      collection: "blog",
+      title: "Same",
+    });
     await expectError(
-      cms.entries.createEntry(editor, { collection: "blog", title: "x", slug: "a/b" }),
+      cms.entries.createEntry(editor, {
+        pageCollection: "blog",
+        collection: "blog",
+        title: "Same",
+      }),
+      409,
+    );
+    await expectError(
+      cms.entries.createEntry(editor, {
+        pageCollection: "blog",
+        collection: "blog",
+        title: "x",
+        slug: "a/b",
+      }),
       422,
     );
     const doc = await cms.entries.createEntry(editor, {
+      pageCollection: "docs",
       collection: "doc",
       title: "Setup",
       slug: "guides/setup",
@@ -208,6 +255,7 @@ describe("entry lifecycle", () => {
   it("validates typed properties (commerce)", async () => {
     await expectError(
       cms.entries.createEntry(admin, {
+        pageCollection: "wiki",
         collection: "product",
         title: "Shirt",
         properties: { price: 10 },
@@ -215,6 +263,7 @@ describe("entry lifecycle", () => {
       422,
     );
     const shirt = await cms.entries.createEntry(admin, {
+      pageCollection: "wiki",
       collection: "product",
       title: "Shirt",
       properties: { price: { amount: 1999, currency: "USD" }, stock: 3, size: "m" },
@@ -228,7 +277,11 @@ describe("entry lifecycle", () => {
   });
 
   it("enforces block nesting rules", async () => {
-    const e = await cms.entries.createEntry(editor, { collection: "blog", title: "Nest" });
+    const e = await cms.entries.createEntry(editor, {
+      pageCollection: "blog",
+      collection: "blog",
+      title: "Nest",
+    });
     await expectError(
       cms.entries.saveDraft(editor, e.id, {
         blocks: [{ id: crypto.randomUUID(), type: "TabItemBlock", props: { label: "x" } }],
@@ -237,12 +290,17 @@ describe("entry lifecycle", () => {
     );
   });
 
-  it("soft-deletes, frees the slug from listings, and restores", async () => {
-    const e = await cms.entries.createEntry(editor, { collection: "blog", title: "Trash me" });
+  it("moves to the trash, leaves the listings, and restores", async () => {
+    const e = await cms.entries.createEntry(editor, {
+      pageCollection: "blog",
+      collection: "blog",
+      title: "Trash me",
+    });
     await cms.entries.deleteEntry(editor, e.id);
     expect((await cms.entries.listEntries({ collection: "blog" })).total).toBe(0);
     const restored = await cms.entries.restoreEntry(editor, e.id);
-    expect(restored.deletedAt).toBeNull();
+    expect(restored.isTrashed).toBe(false);
+    expect(restored.trashedAt).toBeNull();
     expect(restored.status).toBe("draft");
   });
 });
@@ -250,6 +308,7 @@ describe("entry lifecycle", () => {
 describe("metadata goes through the draft", () => {
   it("keeps live title, slug and description until publish, and discard reverts them", async () => {
     const e = await cms.entries.createEntry(editor, {
+      pageCollection: "blog",
       collection: "blog",
       title: "Live title",
       blocks: text("body"),
@@ -287,7 +346,11 @@ describe("metadata goes through the draft", () => {
   });
 
   it("writes straight through for an entry that has never been published", async () => {
-    const e = await cms.entries.createEntry(editor, { collection: "blog", title: "Unpublished" });
+    const e = await cms.entries.createEntry(editor, {
+      pageCollection: "blog",
+      collection: "blog",
+      title: "Unpublished",
+    });
     const updated = await cms.entries.updateEntryMeta(editor, e.id, { title: "Renamed" });
     expect(updated.title["en"]).toBe("Renamed");
     expect(updated.draft.meta).toBeUndefined();
@@ -296,7 +359,11 @@ describe("metadata goes through the draft", () => {
 
 describe("locks", () => {
   it("blocks other users' saves while a lock is held; admins can take over", async () => {
-    const e = await cms.entries.createEntry(editor, { collection: "blog", title: "Locked" });
+    const e = await cms.entries.createEntry(editor, {
+      pageCollection: "blog",
+      collection: "blog",
+      title: "Locked",
+    });
     expect((await cms.entries.acquireLock(editor, e.id)).ownedByActor).toBe(true);
     const other = await cms.entries.acquireLock(reviewer, e.id);
     expect(other.ownedByActor).toBe(false);
@@ -305,7 +372,11 @@ describe("locks", () => {
   });
 
   it("refuses a save from a stale revision, even by the same user in another tab", async () => {
-    const e = await cms.entries.createEntry(editor, { collection: "blog", title: "Two tabs" });
+    const e = await cms.entries.createEntry(editor, {
+      pageCollection: "blog",
+      collection: "blog",
+      title: "Two tabs",
+    });
     const loadedA = await cms.entries.saveDraft(editor, e.id, { blocks: text("a1") });
     // Tab B loaded the draft after tab A's first save...
     const tabB = loadedA.draftUpdatedAt;
@@ -328,6 +399,7 @@ describe("locks", () => {
 describe("review workflow", () => {
   it("requires an approval from someone other than the author", async () => {
     const e = await cms.entries.createEntry(editor, {
+      pageCollection: "wiki",
       collection: "handbook",
       title: "Policy",
       blocks: text("rules"),
@@ -349,6 +421,7 @@ describe("review workflow", () => {
 
   it("supports rejection with a comment and rollback into the draft", async () => {
     const e = await cms.entries.createEntry(admin, {
+      pageCollection: "blog",
       collection: "blog",
       title: "Roll",
       blocks: text("one"),
@@ -370,6 +443,7 @@ describe("review workflow", () => {
 describe("scheduling", () => {
   it("publishes due entries from the cron handler", async () => {
     const e = await cms.entries.createEntry(admin, {
+      pageCollection: "blog",
       collection: "blog",
       title: "Later",
       blocks: text("soon"),
@@ -390,7 +464,11 @@ describe("scheduling", () => {
 describe("taxonomies, bylines, search, templates", () => {
   it("assigns terms and filters entries by term", async () => {
     const term = await cms.taxonomies.createTerm(admin, "category", { label: "News" });
-    const e = await cms.entries.createEntry(admin, { collection: "blog", title: "Tagged" });
+    const e = await cms.entries.createEntry(admin, {
+      pageCollection: "blog",
+      collection: "blog",
+      title: "Tagged",
+    });
     await cms.entries.publishEntry(admin, e.id);
     await cms.taxonomies.setEntryTerms(admin, e.id, "category", [term.id]);
     const terms = await cms.taxonomies.listTerms("category");
@@ -412,6 +490,7 @@ describe("taxonomies, bylines, search, templates", () => {
 
   it("indexes published entries and finds them (SQLite fallback)", async () => {
     const e = await cms.entries.createEntry(admin, {
+      pageCollection: "wiki",
       collection: "wiki",
       title: "Dragons",
       blocks: text("Fire-breathing lizards"),
@@ -443,10 +522,16 @@ describe("taxonomies, bylines, search, templates", () => {
       ],
     });
     await expectError(
-      cms.entries.createEntry(editor, { collection: "blog", title: "1.0", templateId: tpl.id }),
+      cms.entries.createEntry(editor, {
+        pageCollection: "blog",
+        collection: "blog",
+        title: "1.0",
+        templateId: tpl.id,
+      }),
       403,
     );
     const e = await cms.entries.createEntry(admin, {
+      pageCollection: "blog",
       collection: "blog",
       title: "1.0",
       templateId: tpl.id,
@@ -462,11 +547,13 @@ describe("taxonomies, bylines, search, templates", () => {
 describe("mention titles", () => {
   it("returns each mentioned entry's title in the requested locale, falling back to en", async () => {
     const entry = await cms.entries.createEntry(editor, {
+      pageCollection: "blog",
       collection: "blog",
       title: { en: "Hello", pt: "Olá" },
       blocks: text("x"),
     });
     const other = await cms.entries.createEntry(editor, {
+      pageCollection: "blog",
       collection: "blog",
       title: { en: "Only English" },
       blocks: text("y"),

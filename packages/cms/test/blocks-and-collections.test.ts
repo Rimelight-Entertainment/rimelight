@@ -73,15 +73,18 @@ describe("block registry", () => {
 });
 
 describe("collections", () => {
-  const c = resolveCollection({
-    slug: "product",
-    label: "Product",
-    fields: {
-      price: { type: "currency", label: "Price", required: true },
-      size: { type: "select", label: "Size", options: [{ value: "s", label: "S" }] },
-      name: { type: "text", label: "Name", translatable: true, max: 5 },
+  const c = resolveCollection(
+    {
+      slug: "product",
+      label: "Product",
+      fields: {
+        price: { type: "currency", label: "Price", required: true },
+        size: { type: "select", label: "Size", options: [{ value: "s", label: "S" }] },
+        name: { type: "text", label: "Name", translatable: true, max: 5 },
+      },
     },
-  });
+    "wiki",
+  );
   it("validates field values", () => {
     expect(validateProperties(c, {})).toHaveLength(1);
     expect(validateProperties(c, {}, { partial: true })).toHaveLength(0);

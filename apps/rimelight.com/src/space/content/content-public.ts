@@ -60,13 +60,14 @@ import {
   bylineView,
   mentionIds,
   fillMentions,
+  pageTypeKey,
 } from "./content-public-logic.ts";
 
 type Localized = Record<string, string>;
 
 /* ---------- SQL ---------- */
 
-/** The public filter: deleted_at IS NULL, status = 'published', visibility = 'Public', plus optional type and taxonomy. */
+/** The public filter: not trashed or archived, status = 'published', visibility = 'Public', plus optional type and taxonomy. */
 function publicWhere(
   sql: Sql,
   collection: string | null,
@@ -78,7 +79,7 @@ function publicWhere(
          JOIN taxonomy_terms t ON t.id = ptt.term_id
          WHERE t.taxonomy = ${taxonomy.taxonomy} AND t.slug = ${taxonomy.term})`
     : sql``;
-  return sql`p.deleted_at IS NULL AND p.status = 'published' AND p.visibility = 'Public' ${type} ${term}`;
+  return sql`NOT p.is_trashed AND NOT p.is_archived AND p.status = 'published' AND p.visibility = 'Public' ${type} ${term}`;
 }
 
 /** The ORDER BY of a list. Keys are fixed here, never taken from the query string. */
@@ -136,25 +137,30 @@ async function fillEntryMentions<T extends PublicEntry>(
   const ids = mentionIds(entries);
   if (!ids.length) return entries;
   const [targetRows, collectionRows] = await Promise.all([
-    sql`SELECT p.id::text AS id, p.type, p.slug, p.title, p.status, p.visibility, p.deleted_at
+    sql`SELECT p.id::text AS id, p.type, p.collection, p.slug, p.title, p.status, p.visibility, p.is_trashed,
+        p.is_archived
       FROM pages p WHERE p.id = ANY(${ids}::uuid[])`,
-    sql`SELECT slug, color, features FROM content_types`,
+    sql`SELECT collection, slug, color, features FROM content_types`,
   ]);
   const targets = new Map<string, MentionTarget>(
     targetRows.map((r) => [
       String(r["id"]),
       {
         collection: String(r["type"]),
+        pageCollection: String(r["collection"]),
         slug: String(r["slug"]),
         title: parseJson(r["title"]),
         public:
-          r["deleted_at"] == null && r["status"] === "published" && r["visibility"] === "Public",
+          r["is_trashed"] !== true &&
+          r["is_archived"] !== true &&
+          r["status"] === "published" &&
+          r["visibility"] === "Public",
       },
     ]),
   );
   const collections = new Map<string, CollectionInfo>(
     collectionRows.map((r) => [
-      String(r["slug"]),
+      pageTypeKey(String(r["collection"]), String(r["slug"])),
       {
         color: (r["color"] as string | null) ?? null,
         features: (parseJson(r["features"]) as Record<string, unknown> | null) ?? {},
@@ -323,7 +329,7 @@ pub.get("/content/public/taxonomies/:taxonomy", async (c) => {
       (SELECT count(*)::int FROM page_taxonomy_terms ptt
          JOIN pages p ON p.id = ptt.page_id
          WHERE ptt.term_id = t.id
-           AND p.deleted_at IS NULL AND p.status = 'published' AND p.visibility = 'Public') AS count
+           AND NOT p.is_trashed AND NOT p.is_archived AND p.status = 'published' AND p.visibility = 'Public') AS count
     FROM taxonomy_terms t
     WHERE t.taxonomy = ${c.req.param("taxonomy")}
     ORDER BY t.display_order ASC, t.slug ASC`;
@@ -378,7 +384,7 @@ pub.get("/content/public/search", async (c) => {
     WHERE (s.searchable_text @@ to_tsquery('simple', ${tsq}) OR s.title ILIKE ${`%${query}%`})
       AND s.source_id IN (
         SELECT p.id::text FROM pages p
-        WHERE p.deleted_at IS NULL AND p.status = 'published' AND p.visibility = 'Public')
+        WHERE NOT p.is_trashed AND NOT p.is_archived AND p.status = 'published' AND p.visibility = 'Public')
       ${scope}
     ORDER BY rank DESC, s.updated_at DESC
     LIMIT ${limit}`;

@@ -1,5 +1,5 @@
 import type { BaseBlock } from "../types/blocks";
-import type { Localized } from "../types/pages";
+import type { Localized, PageCollection } from "../types/pages";
 
 /** A label that is either a plain string or a per-locale map (`{ en: "Title" }`). */
 export type Label = string | Localized;
@@ -125,6 +125,8 @@ export interface CollectionDefinition {
 
 /** A collection after defaults are applied. This is what the services consume. */
 export interface ResolvedCollection extends CollectionDefinition {
+  /** The page collection this page type belongs to. A type is unique per (pageCollection, slug). */
+  pageCollection: PageCollection;
   kind: CollectionKind;
   /** Always set: the explicit colour or the derived one. */
   color: string;

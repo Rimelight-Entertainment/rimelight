@@ -1,4 +1,4 @@
-import { and, asc, eq, inArray, isNull, sql } from "drizzle-orm";
+import { and, asc, eq, inArray, sql } from "drizzle-orm";
 import type { TaxonomyDefinition, TaxonomyTerm } from "../core/types/taxonomies";
 import {
   getTaxonomyPreset,
@@ -197,7 +197,7 @@ export async function listTerms(ctx: CmsContext, taxonomy: string): Promise<Taxo
       .from(ptt)
       .innerJoin(p, eq(p.id, ptt.pageId))
       .innerJoin(tt, eq(tt.id, ptt.termId))
-      .where(and(eq(tt.taxonomy, taxonomy), isNull(p.deletedAt), eq(p.status, "published")))
+      .where(and(eq(tt.taxonomy, taxonomy), eq(p.isTrashed, false), eq(p.status, "published")))
       .groupBy(ptt.termId),
   ]);
   const countMap = new Map<string, number>(counts.map((c: any) => [c.termId, Number(c.n)]));

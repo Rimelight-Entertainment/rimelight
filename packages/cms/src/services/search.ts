@@ -12,7 +12,9 @@ import { getEntry, listEntries, type Entry } from "./entries";
  */
 
 export async function indexEntry(ctx: CmsContext, entry: Entry): Promise<void> {
-  const collection = await getCollection(ctx, entry.collection).catch(() => null);
+  const collection = await getCollection(ctx, entry.pageCollection, entry.collection).catch(
+    () => null,
+  );
   if (collection && !collection.features.search) return;
   const s = ctx.t.searchIndex;
   const title = resolveLabel(entry.title) || entry.slug;

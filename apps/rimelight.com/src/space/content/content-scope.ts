@@ -5,6 +5,8 @@
  *   PATCH /v1/content/pages/:id/scope {scopeKind, scopeId}
  *     Needs manage on the page in its current scope, and edit on the target scope (the same rules as pageAccess).
  *     scopeId is null for Company and the id of an existing project, team or department otherwise.
+ *     Team and Department scopes hold wiki pages only: any other collection is refused (400).
+ *     The move clears the page's parent, and the parent of each of its children (a parent must share its scope).
  *     Responds with the page summary (200), or 400, 403, 404, 409 (slug taken in the target scope).
  */
 import { Hono } from "hono";
@@ -20,7 +22,7 @@ import {
   readBody,
   type Row,
 } from "#space/canvas-access.ts";
-import { loadPage, pageAccess, pageFromRow } from "./content-access.ts";
+import { loadPage, pageAccess, pageFromRow, WIKI_ONLY_SCOPES } from "./content-access.ts";
 import { pageSummary } from "./content-pages.ts";
 import { validateScopeMove } from "./content-scope-logic.ts";
 
@@ -38,6 +40,10 @@ content.patch("/content/pages/:id/scope", async (c) => {
     if (body === null) return badRequest("The body must be a JSON object.");
     const move = validateScopeMove(body);
     if (!move.ok) return badRequest(move.message);
+
+    if (WIKI_ONLY_SCOPES.includes(move.kind) && found.page.collection !== "wiki") {
+      return badRequest("Team and Department pages are wiki pages.");
+    }
 
     if (move.kind !== "Company" && move.id !== null) {
       const rows =
@@ -59,10 +65,15 @@ content.patch("/content/pages/:id/scope", async (c) => {
       const rows = await sql`UPDATE pages SET
            scope_kind = ${move.kind}::text,
            scope_id = ${move.id}::text::uuid,
+           parent_id = NULL,
            updated_at = now()
          WHERE id = ${found.page.id}::text::uuid
-         RETURNING id::text AS id, slug, type, title, description, scope_kind, scope_id::text AS scope_id,
-           visibility, status, published_version_id::text AS published_version_id, content, created_at, updated_at`;
+         RETURNING id::text AS id, slug, type, collection, parent_id::text AS parent_id, position,
+           is_archived, is_trashed, title, description, scope_kind, scope_id::text AS scope_id, visibility, status,
+           published_version_id::text AS published_version_id, content, created_by::text AS created_by,
+           (SELECT e.name FROM employees e WHERE e.id = pages.created_by) AS author_name, created_at, updated_at`;
+      // Children keep their scope, so they lose this page as their parent.
+      await sql`UPDATE pages SET parent_id = NULL WHERE parent_id = ${found.page.id}::text::uuid`;
       return json(pageSummary(pageFromRow(rows[0] as Row), target));
     } catch (err) {
       if ((err as { code?: string }).code === "23505") {

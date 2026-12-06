@@ -4,6 +4,9 @@ export type Localized<T = string> = Record<string, T>;
 
 export type EntryStatus = "draft" | "scheduled" | "published" | "archived";
 
+/** The collections a page belongs to (migration 0016). Each collection has its own page types. */
+export type PageCollection = "wiki" | "blog" | "docs" | "legal";
+
 export interface PageMetadata {
   id: string;
   slug: string;
@@ -20,7 +23,8 @@ export interface PageMetadata {
   postedAt?: Date | null;
   createdAt?: Date;
   updatedAt?: Date;
-  deletedAt?: Date | null;
+  isTrashed?: boolean;
+  trashedAt?: Date | null;
 }
 
 export interface PageContent<P = Record<string, any>> {

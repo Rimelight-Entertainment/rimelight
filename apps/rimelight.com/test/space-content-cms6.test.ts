@@ -15,7 +15,7 @@ import {
   templateContent,
   templateIdField,
 } from "../src/space/content/content-templates-logic.ts";
-import { collectionListItem } from "../src/space/content/content-collections-logic.ts";
+import { pageTypeListItem } from "../src/space/content/content-collections-logic.ts";
 
 const ME = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
 const OTHER = "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb";
@@ -236,8 +236,9 @@ describe("templateIdField", () => {
   });
 });
 
-describe("collectionListItem", () => {
+describe("pageTypeListItem", () => {
   const base = {
+    collection: "blog",
     slug: "blog",
     name: { en: "Post" },
     description: null,
@@ -248,7 +249,7 @@ describe("collectionListItem", () => {
   };
 
   it("keeps the stored labelPlural, features and fields", () => {
-    const item = collectionListItem({
+    const item = pageTypeListItem({
       ...base,
       features: { labelPlural: "Posts", routable: "/blog/{slug}" },
     });
@@ -259,17 +260,18 @@ describe("collectionListItem", () => {
     expect(item.routablePath).toBe("/blog/{slug}");
     expect(item.color).toBe("#3b82f6");
     expect(item.icon).toBe("i-lucide-box");
+    expect(item.collection).toBe("blog");
   });
 
   it("falls back to the English label and to routable true", () => {
-    const item = collectionListItem({ ...base, features: {} });
+    const item = pageTypeListItem({ ...base, features: {} });
     expect(item.labelPlural).toBe("Post");
     expect(item.routable).toBe(true);
     expect(item.routablePath).toBeNull();
   });
 
   it("gives empty fields and features when the row has none", () => {
-    const item = collectionListItem({ ...base, field_schema: null, features: null });
+    const item = pageTypeListItem({ ...base, field_schema: null, features: null });
     expect(item.fields).toEqual({ groups: {}, fields: {} });
     expect(item.features).toEqual({});
   });

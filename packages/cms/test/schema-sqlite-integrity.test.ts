@@ -44,7 +44,11 @@ describe("@rimelight/cms - SQLite Schema Integrity and Invariants", () => {
     expect(pages.content).toBeDefined();
     expect(pages.createdAt).toBeDefined();
     expect(pages.updatedAt).toBeDefined();
-    expect(pages.deletedAt).toBeDefined();
+    expect(pages.isTrashed).toBeDefined();
+    expect(pages.trashedAt).toBeDefined();
+    expect(pages.collection).toBeDefined();
+    expect(pages.parentId).toBeDefined();
+    expect(pages.position).toBeDefined();
   });
 
   it("verifies page draft locks schema contains lock lifecycle columns", () => {

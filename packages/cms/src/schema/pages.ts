@@ -1,5 +1,5 @@
-import { sql } from "drizzle-orm";
 import {
+  boolean,
   integer,
   jsonb,
   pgTable,
@@ -10,7 +10,7 @@ import {
   type PgTableWithColumns,
 } from "drizzle-orm/pg-core";
 import type { BaseBlock } from "../core/types/blocks";
-import type { EntryStatus, Localized } from "../core/types/pages";
+import type { EntryStatus, Localized, PageCollection } from "../core/types/pages";
 import type { BylineCredit } from "../core/types/bylines";
 import { pageVersions } from "./page_versions";
 import { pageTemplates } from "./page_templates";
@@ -52,14 +52,20 @@ export const pages: PgTableWithColumns<any> = pgTable(
     scopeId: uuid("scope_id"),
     /** Internal pages are seen only inside Space; Public pages may be read by the website. */
     visibility: text("visibility").$type<"Internal" | "Public">().default("Internal").notNull(),
+    /** The page's collection (migration 0016). Team and Department scopes hold only wiki pages. */
+    collection: text("collection").$type<PageCollection>().default("wiki").notNull(),
+    /** The parent page: wiki and docs pages only, in the same scope and collection. */
+    parentId: uuid("parent_id"),
+    /** The user who created the page (migration 0017). Pages created before it are NULL. */
+    createdBy: uuid("created_by"),
+    /** Sort order among siblings. */
+    position: integer("position").default(0).notNull(),
+    isArchived: boolean("is_archived").default(false).notNull(),
+    isTrashed: boolean("is_trashed").default(false).notNull(),
+    trashedAt: timestamp("trashed_at", { withTimezone: true }),
     postedAt: timestamp("posted_at", { withTimezone: true }),
     createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).$onUpdate(() => new Date()),
-    deletedAt: timestamp("deleted_at", { withTimezone: true }),
   },
-  (table) => [
-    uniqueIndex("pages_slug_active_unique_idx")
-      .on(table.slug)
-      .where(sql`deleted_at IS NULL`),
-  ],
+  (table) => [uniqueIndex("pages_slug_unique").on(table.slug)],
 );

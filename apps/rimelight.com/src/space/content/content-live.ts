@@ -154,6 +154,15 @@ live.get("/content/live/:room", async (c) => {
 });
 
 /**
+ * Clears a document's room for good (see DocRoom.purge), called when its page or draft is hard-deleted. Throws when the
+ * room could not be cleared, so the caller can stop before removing the rows and retry later.
+ */
+export async function purgeDocRoom(name: string): Promise<void> {
+  const res = await docRoomStub(name).fetch("https://doc-room/purge", { method: "POST" });
+  if (!res.ok) throw new Error(`doc room purge failed for ${name}: ${res.status}`);
+}
+
+/**
  * Tells a document's open room about a change. Called after the database change has succeeded. Never throws: a room
  * that cannot be reached is logged, and its sockets learn the new state when they next connect.
  */
