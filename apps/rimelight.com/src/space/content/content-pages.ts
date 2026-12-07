@@ -58,6 +58,7 @@ import {
 import { templateContent, templateIdField } from "./content-templates-logic.ts";
 import { purgeDocRoom } from "./content-live.ts";
 import { pageRoomNames } from "./doc-room-logic.ts";
+import { auditFor } from "../audit.ts";
 
 const SCOPE_KINDS: ContentScope[] = ["Project", "Team", "Department", "Company"];
 const SLUG = /^[a-z0-9][a-z0-9-]{0,99}$/;
@@ -331,6 +332,11 @@ export async function purgeTrashedPages(sql: Sql, cutoff: Date): Promise<number>
 }
 
 const content = new Hono();
+
+// Mutations under these paths are audited (area content). Reads are not recorded.
+const auditContent = auditFor("content");
+content.use("/content/pages", auditContent);
+content.use("/content/pages/:id", auditContent);
 
 /** GET /v1/content/page-types?collection=: the page types, optionally of one collection. */
 content.get("/content/page-types", async (c) => {

@@ -4,14 +4,15 @@
  * Access to an inbox is decided in SQL on every request; the client's ids are never trusted, and an admin gets no extra
  * access to other people's mail.
  *
- * This file has no runtime imports from the Worker runtime or the database. The Postgres client, the Space session and
- * the Worker env are passed in by api.ts and fetch.ts, so the routing and access logic is tested without a database.
+ * Audit events go through recordAudit (./audit.ts), which loads the Postgres client, so tests stub that module. The
+ * Postgres client, the Space session and the Worker env are otherwise passed in by api.ts and fetch.ts.
  */
 import { Hono, type Context } from "hono";
 import { createMailApi, type MailContext } from "@rimelight/mail/api";
 import { notifyStored } from "@rimelight/mail/events";
 import type { Address, InboxId, MailEnv, MailHost, StoredMessage } from "@rimelight/mail/types";
 import type { getSql } from "#db/index.ts";
+import { recordAudit } from "./audit.ts";
 import type { Caller } from "./session.ts";
 import { TICKET_TTL_MS } from "./canvas-room-logic.ts";
 import { isAllowedOrigin } from "./web-cors.ts";
@@ -232,6 +233,20 @@ export function spaceMailHost(opts: { env: MailBindings; makeStore: () => MailSt
     async onStored(inboxId, message: StoredMessage) {
       const users = await opts.makeStore().recipientUserIds(inboxId);
       await notifyStored(mailEnv(opts.env), users, inboxId, message);
+    },
+    async audit(e) {
+      await recordAudit({
+        actorId: e.actorId,
+        area: "mail",
+        action: e.action,
+        targetKind: e.targetKind,
+        targetId: e.targetId,
+        ...(e.inboxId === "" ? {} : { scope: e.inboxId }),
+        detail: e.detail ?? {},
+        ip: e.ip ?? null,
+        userAgent: e.userAgent ?? null,
+        requestId: e.requestId ?? null,
+      });
     },
   };
 }

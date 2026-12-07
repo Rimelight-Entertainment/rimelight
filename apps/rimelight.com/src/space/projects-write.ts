@@ -16,6 +16,7 @@ import { caller, isResponse } from "./session.ts";
 import { requireKnownAreas } from "./areas.ts";
 import { allowedDriveUris, collectDriveUris, type DriveScope } from "./drive-logic.ts";
 import { driveEnv, refusedDriveRef, syncDriveRefs } from "./drive.ts";
+import { auditFor } from "./audit.ts";
 
 export type Db = ReturnType<typeof getDb>["$client"];
 
@@ -1888,6 +1889,26 @@ async function updateSprint(c: Context): Promise<Response> {
 /* ---------- routes ---------- */
 
 const projectsWrite = new Hono();
+
+// Mutations under these paths are audited (area projects). Reads are not recorded.
+const auditProjectsWrite = auditFor("projects");
+projectsWrite.use("/issues/:id", auditProjectsWrite);
+projectsWrite.use("/issues/:id/comments", auditProjectsWrite);
+projectsWrite.use("/issues/:id/comments/:comment", auditProjectsWrite);
+projectsWrite.use("/issues/:id/links", auditProjectsWrite);
+projectsWrite.use("/issues/:id/links/:link", auditProjectsWrite);
+projectsWrite.use("/issues/:id/star", auditProjectsWrite);
+projectsWrite.use("/issues/:id/vote", auditProjectsWrite);
+projectsWrite.use("/issues/:id/work-items", auditProjectsWrite);
+projectsWrite.use("/issues/:id/work-items/:workItem", auditProjectsWrite);
+projectsWrite.use("/projects/:key", auditProjectsWrite);
+projectsWrite.use("/projects/:key/backlog/rank", auditProjectsWrite);
+projectsWrite.use("/projects/:key/issues", auditProjectsWrite);
+projectsWrite.use("/projects/:key/members/:user", auditProjectsWrite);
+projectsWrite.use("/projects/:key/sprints", auditProjectsWrite);
+projectsWrite.use("/projects/:key/sprints/:sprint", auditProjectsWrite);
+projectsWrite.use("/projects/:key/workflow", auditProjectsWrite);
+projectsWrite.use("/projects/:key/workflow/:state", auditProjectsWrite);
 
 projectsWrite.patch("/projects/:key", handle(updateProject));
 projectsWrite.put("/projects/:key/members/:user", handle(setMember));

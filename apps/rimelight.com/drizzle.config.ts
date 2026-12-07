@@ -7,6 +7,7 @@ import { defineConfig } from "drizzle-kit";
  */
 const UNMANAGED_TABLES = [
   "audit_events",
+  "audit_settings",
   "bylines",
   "content_search_index",
   "content_types",

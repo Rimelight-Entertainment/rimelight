@@ -51,12 +51,15 @@ export async function caller(c: Context): Promise<Caller | Response> {
        RETURNING u.id::text AS id, u.email, u.name AS display_name, u.auth0_id AS auth0_sub`;
     const row = rows[0];
     if (!row) return unauthorized();
-    return {
+    const who: Caller = {
       id: row["id"] as string,
       email: row["email"] as string,
       display_name: row["display_name"] as string,
       auth0_sub: (row["auth0_sub"] as string | null) ?? null,
     };
+    // The audit middleware reads the actor from this context variable (audit.ts actorOf).
+    (c as unknown as { set(key: string, value: Caller): void }).set("caller", who);
+    return who;
   } catch (err) {
     console.error("space session check failed", err);
     return serverError();

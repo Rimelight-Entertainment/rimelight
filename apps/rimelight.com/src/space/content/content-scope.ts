@@ -25,8 +25,13 @@ import {
 import { loadPage, pageAccess, pageFromRow, WIKI_ONLY_SCOPES } from "./content-access.ts";
 import { pageSummary } from "./content-pages.ts";
 import { validateScopeMove } from "./content-scope-logic.ts";
+import { auditFor } from "../audit.ts";
 
 const content = new Hono();
+
+// Mutations under these paths are audited (area content). Reads are not recorded.
+const auditContent = auditFor("content");
+content.use("/content/pages/:id/scope", auditContent);
 
 /** PATCH /v1/content/pages/:id/scope {scopeKind, scopeId}: moves a page to another scope. */
 content.patch("/content/pages/:id/scope", async (c) => {

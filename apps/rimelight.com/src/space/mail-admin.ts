@@ -14,6 +14,7 @@
  */
 import { Hono } from "hono";
 import { getDb } from "#db/index.ts";
+import { auditFor } from "./audit.ts";
 import { isResponse } from "./session.ts";
 import {
   ADMIN_DENIED,
@@ -43,6 +44,13 @@ const ADDRESS_TAKEN = "address_taken";
 const NO_STORE = { "Cache-Control": "no-store" };
 
 const mail = new Hono();
+
+// Admin mail changes (inboxes, aliases) are audited under area mail. Reads are not recorded.
+const auditMail = auditFor("mail");
+mail.use("/admin/mail/inboxes", auditMail);
+mail.use("/admin/mail/inboxes/:id", auditMail);
+mail.use("/admin/mail/aliases", auditMail);
+mail.use("/admin/mail/aliases/:id", auditMail);
 
 type InboxOut = {
   id: string;

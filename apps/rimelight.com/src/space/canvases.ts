@@ -32,6 +32,8 @@ import {
 } from "./canvas-access.ts";
 import { quotaRefusal } from "@rimelight/drive/media";
 import { notifyRoom } from "./canvas-live.ts";
+import { auditFor, record } from "./audit.ts";
+import { requestMeta } from "@rimelight/audit";
 
 const NO_PERSON = "There is no such person.";
 const NO_SHARE = "That person has no access.";
@@ -62,6 +64,15 @@ async function quotaView(sql: Q, scope: QuotaScope, subjectId: string) {
 }
 
 const canvases = new Hono();
+
+// Mutations under these paths are audited (area canvas). Reads are not recorded.
+const auditCanvases = auditFor("canvas");
+canvases.use("/canvases", auditCanvases);
+canvases.use("/canvases/:id", auditCanvases);
+canvases.use("/canvases/:id/archive", auditCanvases);
+canvases.use("/canvases/:id/move", auditCanvases);
+canvases.use("/canvases/:id/shares/:user", auditCanvases);
+canvases.use("/canvases/:id/unarchive", auditCanvases);
 
 /**
  * GET /v1/canvases?scope=personal|shared|project&project=KEY&archived=true: the canvases in a list,
@@ -414,6 +425,16 @@ canvases.put("/canvases/:id/shares/:user", async (c) => {
     await sql`INSERT INTO canvas_shares (canvas_id, user_id, role, created_by)
        VALUES (${found.id}::text::uuid, ${target}::text::uuid, ${role}::text, ${who.id}::text::uuid)
        ON CONFLICT (canvas_id, user_id) DO UPDATE SET role = EXCLUDED.role`;
+    await record({
+      actorId: who.id,
+      area: "canvas",
+      action: "canvas.share.grant",
+      targetKind: "canvas",
+      targetId: found.id,
+      ...(found.projectId ? { scope: found.projectId } : {}),
+      detail: { user_id: target, email: person["email"], role, canvas_title: found.title },
+      ...requestMeta(c),
+    });
     await notifyRoom(found.id, { type: "reconnect" });
     return json({
       user_id: target,
@@ -441,6 +462,16 @@ canvases.delete("/canvases/:id/shares/:user", async (c) => {
        WHERE canvas_id = ${found.id}::text::uuid AND user_id = ${target}::text::uuid
        RETURNING user_id`;
     if (removed.length === 0) return notFound(NO_SHARE);
+    await record({
+      actorId: who.id,
+      area: "canvas",
+      action: "canvas.share.revoke",
+      targetKind: "canvas",
+      targetId: found.id,
+      ...(found.projectId ? { scope: found.projectId } : {}),
+      detail: { user_id: target, canvas_title: found.title },
+      ...requestMeta(c),
+    });
     await notifyRoom(found.id, { type: "reconnect" });
     return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
   } catch (err) {

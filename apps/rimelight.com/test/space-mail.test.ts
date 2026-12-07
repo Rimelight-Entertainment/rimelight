@@ -17,6 +17,7 @@ import { mailTickets } from "../src/space/mail-tickets";
 // The mail module reaches the mail package events and outbound modules, which load the Worker runtime. The routing and
 // access logic tested here needs neither, so those modules are replaced with stubs.
 vi.mock("@rimelight/mail/events", () => ({ notifyStored: async () => {} }));
+vi.mock("../src/space/audit", () => ({ recordAudit: async () => {} }));
 vi.mock("@rimelight/mail/outbound", () => ({
   sendingEnabled: () => false,
   sendMail: async () => {

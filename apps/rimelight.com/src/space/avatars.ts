@@ -6,8 +6,13 @@ import { Hono } from "hono";
 import { env } from "cloudflare:workers";
 import { getDb } from "#db/index.ts";
 import { caller, isResponse } from "./session.ts";
+import { auditFor } from "./audit.ts";
 
 const avatars = new Hono();
+
+// Mutations under these paths are audited (area avatars). Reads are not recorded.
+const auditAvatars = auditFor("avatars");
+avatars.use("/me/avatar", auditAvatars);
 
 /** Same limit as rimelight_proto::people::AVATAR_MAX_BYTES (5 MiB). */
 const AVATAR_MAX_BYTES = 5 * 1024 * 1024;

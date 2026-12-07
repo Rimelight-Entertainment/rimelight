@@ -31,6 +31,7 @@ import {
   type PageCollection,
 } from "./content-collections-logic.ts";
 import { parseCollection } from "./content-access.ts";
+import { auditFor } from "../audit.ts";
 
 /** True for a global admin or a content editor. Shared with content-templates.ts. */
 export async function isContentAdmin(sql: Sql, userId: string): Promise<boolean> {
@@ -45,6 +46,11 @@ export function pageTypeView(r: Row) {
 }
 
 const content = new Hono();
+
+// Mutations under these paths are audited (area content). Reads are not recorded.
+const auditContent = auditFor("content");
+content.use("/content/page-types", auditContent);
+content.use("/content/page-types/:collection/:slug", auditContent);
 
 /** POST /v1/content/page-types: creates a page type in a collection. */
 content.post("/content/page-types", async (c) => {

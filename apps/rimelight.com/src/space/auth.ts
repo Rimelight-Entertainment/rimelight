@@ -3,9 +3,12 @@
  * pending.rs and session.rs). Routes: /v1/auth/login, /v1/auth/callback, /v1/auth/exchange,
  * /v1/auth/signout. Employees only; users must already exist in `employees` (provisioned by an admin).
  */
-import { Hono } from "hono";
+import { type Context, Hono } from "hono";
 import { env } from "cloudflare:workers";
+import { requestMeta } from "@rimelight/audit";
 import { getDb } from "#db/index.ts";
+import type { Row } from "./canvas-access.ts";
+import { record } from "./audit.ts";
 import { parseWebAppOrigins } from "./web-cors.ts";
 
 const APP_SCHEME_REDIRECT = "rimelight-space://auth";
@@ -219,6 +222,25 @@ async function verifyAccessToken(
 
 const auth = new Hono();
 
+/** Records one sign-in or sign-out event with the request's address and agent. Never throws. */
+async function audit(
+  action: string,
+  actorId: string | null,
+  detail: Record<string, unknown>,
+  c: Context,
+): Promise<void> {
+  const attempted = detail["userId"] ?? detail["email"];
+  await record({
+    actorId,
+    area: "auth",
+    action,
+    targetKind: "employee",
+    targetId: actorId ?? (typeof attempted === "string" ? attempted : "unknown"),
+    detail,
+    ...requestMeta(c),
+  });
+}
+
 const htmlError = (status: number, message: string) =>
   new Response(`<!doctype html><meta charset="utf-8"><p>${message}</p>`, {
     status,
@@ -284,14 +306,18 @@ auth.get("/callback", async (c) => {
       "This sign-in link is invalid or has expired. Start sign-in again from Rimelight Space.",
     );
 
-  const fail = (code: string) =>
-    c.redirect(
+  // The identity Auth0 vouched for, once the token is read: sign-in failures record it.
+  let attemptedEmail: string | null = null;
+  const fail = async (code: string) => {
+    await audit("signin.failure", null, { reason: code, attemptedEmail }, c);
+    return c.redirect(
       appendQuery(pending.r, [
         ["error", code],
         ["state", pending.s],
       ]),
       302,
     );
+  };
 
   const auth0Error = c.req.query("error");
   if (auth0Error) return fail(auth0Error === "access_denied" ? "access_denied" : "server_error");
@@ -327,6 +353,7 @@ auth.get("/callback", async (c) => {
     return fail("server_error");
   }
   if (!claims) return fail("not_employee");
+  attemptedEmail = claims.email;
 
   try {
     const sql = getDb().$client;
@@ -400,21 +427,38 @@ auth.post("/exchange", async (c) => {
       UPDATE login_codes SET used_at = now()
        WHERE code_hash = ${await sha256(body.code ?? "")} AND used_at IS NULL AND expires_at > now()
    RETURNING user_id::text AS user_id, code_challenge`;
-    const record = spent[0];
-    if (!record) return invalid();
-    if (!(await verifyPkce(body.code_verifier ?? "", record["code_challenge"] as string)))
+    const spentRow = spent[0];
+    if (!spentRow) {
+      await audit("signin.failure", null, { reason: "invalid_code" }, c);
       return invalid();
+    }
+    if (!(await verifyPkce(body.code_verifier ?? "", spentRow["code_challenge"] as string))) {
+      await audit(
+        "signin.failure",
+        null,
+        { reason: "invalid_verifier", userId: spentRow["user_id"] },
+        c,
+      );
+      return invalid();
+    }
 
     const users = await sql`
       SELECT id::text AS id, email, name AS display_name, auth0_id AS auth0_sub
         FROM employees
-       WHERE id = ${record["user_id"] as string}::uuid AND is_active AND deleted_at IS NULL`;
+       WHERE id = ${spentRow["user_id"] as string}::uuid AND is_active AND deleted_at IS NULL`;
     const user = users[0];
-    if (!user)
+    if (!user) {
+      await audit(
+        "signin.failure",
+        null,
+        { reason: "account_inactive", userId: spentRow["user_id"] },
+        c,
+      );
       return c.json(
         { error: "account_inactive", message: "This account is no longer active." },
         403,
       );
+    }
 
     const token = randomToken();
     const expires = Math.floor(Date.now() / 1000) + SESSION_TTL_SECS;
@@ -422,6 +466,7 @@ auth.post("/exchange", async (c) => {
       INSERT INTO sessions (id, user_id, token_hash, created_at, last_used_at, expires_at)
       VALUES (gen_random_uuid(), ${user["id"] as string}::uuid, ${await sha256(token)},
               now(), now(), to_timestamp(${expires}))`;
+    await audit("signin.success", user["id"] as string, { email: user["email"] }, c);
 
     return c.json({
       session_token: token,
@@ -451,7 +496,12 @@ auth.post("/signout", async (c) => {
   }
   try {
     const sql = getDb().$client;
-    await sql`UPDATE sessions SET revoked_at = now() WHERE token_hash = ${await sha256(token.trim())} AND revoked_at IS NULL`;
+    const revoked: Row[] = await sql`
+      UPDATE sessions SET revoked_at = now()
+       WHERE token_hash = ${await sha256(token.trim())} AND revoked_at IS NULL
+   RETURNING user_id::text AS user_id`;
+    const userId = (revoked[0]?.["user_id"] as string | undefined) ?? null;
+    if (userId) await audit("signout", userId, { sessions: revoked.length }, c);
     return c.json({ ok: true });
   } catch (err) {
     console.error("space signout failed", err);

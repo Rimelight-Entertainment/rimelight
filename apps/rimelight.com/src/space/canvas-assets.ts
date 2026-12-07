@@ -49,6 +49,7 @@ import {
   parseVideoMeta,
   thumbObjectKey,
 } from "./canvas-image.ts";
+import { auditFor } from "./audit.ts";
 
 type BlobBindings = { BLOB: R2Bucket };
 
@@ -249,6 +250,17 @@ async function fetchImage(
 }
 
 const canvasAssets = new Hono();
+
+// Mutations under these paths are audited (area canvas). Reads are not recorded.
+const auditCanvasAssets = auditFor("canvas");
+canvasAssets.use("/canvases/:id/assets", auditCanvasAssets);
+canvasAssets.use("/canvases/:id/assets/:asset", auditCanvasAssets);
+canvasAssets.use("/canvases/:id/assets/:asset/thumbs/:px", auditCanvasAssets);
+canvasAssets.use("/canvases/:id/assets/from-url", auditCanvasAssets);
+canvasAssets.use("/canvases/:id/uploads", auditCanvasAssets);
+canvasAssets.use("/canvases/:id/uploads/:upload", auditCanvasAssets);
+canvasAssets.use("/canvases/:id/uploads/:upload/complete", auditCanvasAssets);
+canvasAssets.use("/canvases/:id/uploads/:upload/parts/:n", auditCanvasAssets);
 
 /**
  * POST /v1/canvases/{id}/assets: the body is the image, `X-File-Name` names it (percent-encoded). At most 50 MB.

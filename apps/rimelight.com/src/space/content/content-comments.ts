@@ -32,6 +32,7 @@ import {
   uuidField,
 } from "./content-access.ts";
 import { notifyDoc } from "./content-live.ts";
+import { auditFor } from "../audit.ts";
 
 const NO_COMMENT = "There is no such comment.";
 const BODY_MAX = 10000;
@@ -166,6 +167,13 @@ function cleanBody(raw: unknown): string | null {
 }
 
 const comments = new Hono();
+
+// Mutations under these paths are audited (area content). Reads are not recorded.
+const auditComments = auditFor("content");
+comments.use("/content/comments/:id", auditComments);
+comments.use("/content/comments/:id/reopen", auditComments);
+comments.use("/content/comments/:id/resolve", auditComments);
+comments.use("/content/pages/:id/comments", auditComments);
 
 /** GET /v1/content/pages/:id/comments?draftId=: the page's comments, or one draft's, that the caller may see. */
 comments.get("/content/pages/:id/comments", async (c) => {

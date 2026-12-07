@@ -7,6 +7,7 @@ import type { Context } from "hono";
 import { Hono } from "hono";
 import { getDb } from "#db/index.ts";
 import { caller, isResponse } from "./session.ts";
+import { auditFor } from "./audit.ts";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Row = any;
@@ -29,6 +30,11 @@ class Failure {
 }
 
 const locations = new Hono();
+
+// Mutations under these paths are audited (area locations). Reads are not recorded.
+const auditLocations = auditFor("locations");
+locations.use("/admin/locations", auditLocations);
+locations.use("/admin/locations/:id", auditLocations);
 
 function apiError(status: number, code: string, message: string): Response {
   return Response.json(

@@ -189,7 +189,8 @@ export const spaceDriveHost: DriveHost = {
   },
 
   async audit(e: DriveAuditEvent) {
-    await recordAudit(getSql(), {
+    // The drive host gets no request context, so ip, userAgent and requestId are not recorded for these events.
+    await recordAudit({
       actorId: e.actorId,
       area: "drive",
       action: e.action,

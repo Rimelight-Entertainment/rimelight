@@ -14,6 +14,7 @@ import { driveEnv, okOrThrow, readyDrive, type DriveStub } from "./drive.ts";
 import { ISSUE_REF_SOURCE, folderIdNamed, issueFolderPath, issueRefTitle } from "./drive-logic.ts";
 import { DRIVE_LIMITS } from "./limits.ts";
 import { caller, isResponse } from "./session.ts";
+import { auditFor } from "./audit.ts";
 
 type Sql = ReturnType<typeof getDb>["$client"];
 type Q = Sql | postgres.TransactionSql<{}>;
@@ -301,6 +302,11 @@ function attachmentView(issueKey: string, r: Row) {
 }
 
 const attachments = new Hono();
+
+// Mutations under these paths are audited (area attachments). Reads are not recorded.
+const auditAttachments = auditFor("attachments");
+attachments.use("/issues/:issue/attachments", auditAttachments);
+attachments.use("/issues/:issue/attachments/:attachment", auditAttachments);
 
 /** GET /v1/issues/{key}/attachments: the live attachments, oldest first. Needs view access. */
 attachments.get("/issues/:issue/attachments", async (c) => {

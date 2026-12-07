@@ -9,8 +9,13 @@ import { getDb } from "#db/index.ts";
 import { mediaType, randomHex, sniffImage } from "./avatars.ts";
 import { caller, isResponse } from "./session.ts";
 import { handle, loadProject, requireManage } from "./projects-write.ts";
+import { auditFor } from "./audit.ts";
 
 const projectImages = new Hono();
+
+// Mutations under these paths are audited (area projects). Reads are not recorded.
+const auditProjectImages = auditFor("projects");
+projectImages.use("/projects/:key/image", auditProjectImages);
 
 /** Same limit as the avatars (5 MiB). */
 const IMAGE_MAX_BYTES = 5 * 1024 * 1024;

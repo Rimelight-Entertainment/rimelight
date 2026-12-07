@@ -36,6 +36,7 @@ import {
 import { docRoomStub } from "./content-live.ts";
 import { parseDraftListQuery, selectDrafts } from "./content-drafts-logic.ts";
 import type { PageCollection } from "./content-collections-logic.ts";
+import { auditFor } from "../audit.ts";
 
 export type RoomStub = ReturnType<typeof docRoomStub>;
 
@@ -276,6 +277,14 @@ export async function publishDraft(
 }
 
 const drafts = new Hono();
+
+// Mutations under these paths are audited (area content). Reads are not recorded.
+const auditDrafts = auditFor("content");
+drafts.use("/content/drafts/:id/discard", auditDrafts);
+drafts.use("/content/drafts/:id/members", auditDrafts);
+drafts.use("/content/drafts/:id/members/:userId", auditDrafts);
+drafts.use("/content/drafts/:id/publish", auditDrafts);
+drafts.use("/content/pages/:id/drafts", auditDrafts);
 
 const iso = (v: unknown) => new Date(v as string | Date).toISOString();
 

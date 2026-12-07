@@ -12,6 +12,7 @@
 import { Hono, type Context } from "hono";
 import { getSql } from "#db/index.ts";
 import { ADMIN_DENIED, ROLE_ADMIN, gate } from "./people-admin.ts";
+import { requestMeta } from "@rimelight/audit";
 import { recordAudit } from "./audit.ts";
 import { isResponse } from "./session.ts";
 import {
@@ -57,6 +58,8 @@ const NAME_TAKEN = "name_taken";
 
 const AUDIT_AREA = "drive-admin";
 
+type RequestMeta = ReturnType<typeof requestMeta>;
+
 /**
  * Runs one admin route: the admin gate first, then `run` with the SQL client and the acting employee's id. A database
  * failure is logged and becomes a 500; validation and missing rows are answered by `run` itself.
@@ -64,12 +67,12 @@ const AUDIT_AREA = "drive-admin";
 async function adminRoute(
   c: Context,
   name: string,
-  run: (sql: Sql, actorId: string) => Promise<Response>,
+  run: (sql: Sql, actorId: string, meta: RequestMeta) => Promise<Response>,
 ): Promise<Response> {
   const who = await gate(c, [ROLE_ADMIN], ADMIN_DENIED);
   if (isResponse(who)) return who;
   try {
-    return await run(getSql(), who.id);
+    return await run(getSql(), who.id, requestMeta(c));
   } catch (err) {
     console.error(`space ${name} failed`, err);
     return serverError();
@@ -91,7 +94,7 @@ driveAdmin.get("/admin/drive/roles", (c) =>
 );
 
 driveAdmin.post("/admin/drive/roles", (c) =>
-  adminRoute(c, "POST /admin/drive/roles", async (sql, actorId) => {
+  adminRoute(c, "POST /admin/drive/roles", async (sql, actorId, meta) => {
     const body = await readBody(c);
     if (body === null) return badRequest("The body must be a JSON object.");
     const name = roleNameOf(body["name"]);
@@ -104,7 +107,8 @@ driveAdmin.post("/admin/drive/roles", (c) =>
         VALUES (${name.value}::text, ${perms.value}::text[], false)
         RETURNING id::text AS id, name, permissions, built_in`;
       const role = rows[0] as RoleRow;
-      await recordAudit(sql, {
+      await recordAudit({
+        ...meta,
         actorId,
         area: AUDIT_AREA,
         action: "role.create",
@@ -122,7 +126,7 @@ driveAdmin.post("/admin/drive/roles", (c) =>
 );
 
 driveAdmin.patch("/admin/drive/roles/:id", (c) =>
-  adminRoute(c, "PATCH /admin/drive/roles/:id", async (sql, actorId) => {
+  adminRoute(c, "PATCH /admin/drive/roles/:id", async (sql, actorId, meta) => {
     const id = canonicalUuid(c.req.param("id"));
     if (id === null) return notFound(NO_ROLE);
     const body = await readBody(c);
@@ -144,7 +148,8 @@ driveAdmin.patch("/admin/drive/roles/:id", (c) =>
          WHERE id = ${id}::text::uuid
         RETURNING id::text AS id, name, permissions, built_in`;
       const role = rows[0] as RoleRow;
-      await recordAudit(sql, {
+      await recordAudit({
+        ...meta,
         actorId,
         area: AUDIT_AREA,
         action: "role.update",
@@ -165,7 +170,7 @@ driveAdmin.patch("/admin/drive/roles/:id", (c) =>
 );
 
 driveAdmin.delete("/admin/drive/roles/:id", (c) =>
-  adminRoute(c, "DELETE /admin/drive/roles/:id", async (sql, actorId) => {
+  adminRoute(c, "DELETE /admin/drive/roles/:id", async (sql, actorId, meta) => {
     const id = canonicalUuid(c.req.param("id"));
     if (id === null) return notFound(NO_ROLE);
     const found = await sql<{ built_in: boolean; name: string }[]>`
@@ -185,7 +190,8 @@ driveAdmin.delete("/admin/drive/roles/:id", (c) =>
       );
     }
     await sql`DELETE FROM drive_roles WHERE id = ${id}::text::uuid`;
-    await recordAudit(sql, {
+    await recordAudit({
+      ...meta,
       actorId,
       area: AUDIT_AREA,
       action: "role.delete",
@@ -229,7 +235,7 @@ driveAdmin.get("/admin/drive/assignments", (c) =>
 );
 
 driveAdmin.put("/admin/drive/assignments", (c) =>
-  adminRoute(c, "PUT /admin/drive/assignments", async (sql, actorId) => {
+  adminRoute(c, "PUT /admin/drive/assignments", async (sql, actorId, meta) => {
     const drive = driveParam(c.req.query("drive"));
     if (!drive.ok) return badRequest(drive.message);
     const body = await readBody(c);
@@ -247,7 +253,8 @@ driveAdmin.put("/admin/drive/assignments", (c) =>
       INSERT INTO drive_role_assignments (drive_id, employee_id, role_id)
       VALUES (${drive.value}::text, ${a.value.employeeId}::text::uuid, ${a.value.roleId}::text::uuid)
       ON CONFLICT (drive_id, employee_id) DO UPDATE SET role_id = EXCLUDED.role_id`;
-    await recordAudit(sql, {
+    await recordAudit({
+      ...meta,
       actorId,
       area: AUDIT_AREA,
       action: "assignment.put",
@@ -263,7 +270,7 @@ driveAdmin.put("/admin/drive/assignments", (c) =>
 );
 
 driveAdmin.delete("/admin/drive/assignments", (c) =>
-  adminRoute(c, "DELETE /admin/drive/assignments", async (sql, actorId) => {
+  adminRoute(c, "DELETE /admin/drive/assignments", async (sql, actorId, meta) => {
     const drive = driveParam(c.req.query("drive"));
     if (!drive.ok) return badRequest(drive.message);
     const employee = employeeParam(c.req.query("employee"));
@@ -273,7 +280,8 @@ driveAdmin.delete("/admin/drive/assignments", (c) =>
        WHERE drive_id = ${drive.value}::text AND employee_id = ${employee.value}::text::uuid
       RETURNING role_id::text AS role_id`;
     if (gone.length === 0) return notFound("That person has no role on this drive.");
-    await recordAudit(sql, {
+    await recordAudit({
+      ...meta,
       actorId,
       area: AUDIT_AREA,
       action: "assignment.delete",
@@ -297,7 +305,7 @@ driveAdmin.get("/admin/drive/tags", (c) =>
 );
 
 driveAdmin.post("/admin/drive/tags", (c) =>
-  adminRoute(c, "POST /admin/drive/tags", async (sql, actorId) => {
+  adminRoute(c, "POST /admin/drive/tags", async (sql, actorId, meta) => {
     const body = await readBody(c);
     if (body === null) return badRequest("The body must be a JSON object.");
     const tag = tagOf(body);
@@ -308,7 +316,8 @@ driveAdmin.post("/admin/drive/tags", (c) =>
         VALUES (${tag.value.name}::text, ${tag.value.color}::text, ${tag.value.sort}::int)
         RETURNING id::text AS id, name, color, sort`;
       const created = rows[0] as TagRow;
-      await recordAudit(sql, {
+      await recordAudit({
+        ...meta,
         actorId,
         area: AUDIT_AREA,
         action: "tag.create",
@@ -326,7 +335,7 @@ driveAdmin.post("/admin/drive/tags", (c) =>
 );
 
 driveAdmin.patch("/admin/drive/tags/:id", (c) =>
-  adminRoute(c, "PATCH /admin/drive/tags/:id", async (sql, actorId) => {
+  adminRoute(c, "PATCH /admin/drive/tags/:id", async (sql, actorId, meta) => {
     const id = canonicalUuid(c.req.param("id"));
     if (id === null) return notFound(NO_TAG);
     const body = await readBody(c);
@@ -350,7 +359,8 @@ driveAdmin.patch("/admin/drive/tags/:id", (c) =>
          WHERE id = ${id}::text::uuid
         RETURNING id::text AS id, name, color, sort`;
       const updated = rows[0] as TagRow;
-      await recordAudit(sql, {
+      await recordAudit({
+        ...meta,
         actorId,
         area: AUDIT_AREA,
         action: "tag.update",
@@ -371,13 +381,14 @@ driveAdmin.patch("/admin/drive/tags/:id", (c) =>
 );
 
 driveAdmin.delete("/admin/drive/tags/:id", (c) =>
-  adminRoute(c, "DELETE /admin/drive/tags/:id", async (sql, actorId) => {
+  adminRoute(c, "DELETE /admin/drive/tags/:id", async (sql, actorId, meta) => {
     const id = canonicalUuid(c.req.param("id"));
     if (id === null) return notFound(NO_TAG);
     const gone = await sql<{ name: string }[]>`
       DELETE FROM drive_tags WHERE id = ${id}::text::uuid RETURNING name`;
     if (gone.length === 0) return notFound(NO_TAG);
-    await recordAudit(sql, {
+    await recordAudit({
+      ...meta,
       actorId,
       area: AUDIT_AREA,
       action: "tag.delete",

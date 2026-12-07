@@ -9,7 +9,9 @@
 import type { Context } from "hono";
 import type { TransactionSql } from "postgres";
 import { Hono } from "hono";
+import { requestMeta } from "@rimelight/audit";
 import { getDb } from "#db/index.ts";
+import { auditFor, record } from "./audit.ts";
 import {
   Auth0Error,
   createEmployeeAccount,
@@ -61,6 +63,32 @@ export class Failure {
 }
 
 const admin = new Hono();
+
+// Organisation changes (departments, teams, positions, seats) are audited generically by the middleware, area
+// `org`. Person, role and sign-in changes are audited with richer detail by explicit record calls below.
+const ORG_PATHS = [
+  "/admin/departments",
+  "/admin/departments/*",
+  "/admin/teams",
+  "/admin/teams/*",
+  "/admin/positions",
+  "/admin/positions/*",
+  "/admin/seats",
+  "/admin/seats/*",
+];
+const auditOrg = auditFor("org");
+for (const path of ORG_PATHS) admin.use(path, auditOrg);
+
+/** The Person fields an admin PATCH can change, compared before and after for the audit detail. */
+const PATCHABLE = [
+  "title",
+  "position_id",
+  "department_id",
+  "team_id",
+  "manager_id",
+  "start_date",
+  "is_active",
+] as const;
 
 // ---------------------------------------------------------------------------------------------
 // Errors and small helpers
@@ -1146,6 +1174,25 @@ admin.post("/admin/users", (c) =>
 
     const created = await getPerson(sql, id);
     if (!created) throw new Error("created person not found");
+    await record({
+      actorId: actor.id,
+      area: "people",
+      action: "user.invite",
+      targetKind: "employee",
+      targetId: id,
+      detail: {
+        email,
+        display_name: displayName,
+        title,
+        position_id: positionId,
+        department_id: departmentId,
+        team_id: teamId,
+        manager_id: managerId,
+        start_date: startDate,
+        auth0_account_created: account.created,
+      },
+      ...requestMeta(c),
+    });
     return c.json({ ...profile(created), temporary_password: tempPassword }, 201, {
       "Cache-Control": "no-store",
     });
@@ -1264,6 +1311,32 @@ admin.patch("/admin/users/:id", (c) =>
     if (rows.length === 0) notFound("There is no such person.");
     const updated = await getPerson(sql, id);
     if (!updated) notFound("There is no such person.");
+    const before = current as unknown as Record<string, unknown>;
+    const after = updated as unknown as Record<string, unknown>;
+    const changes: Record<string, { before: unknown; after: unknown }> = {};
+    for (const field of PATCHABLE) {
+      if (before[field] !== after[field]) {
+        changes[field] = { before: before[field], after: after[field] };
+      }
+    }
+    if (Object.keys(changes).length > 0) {
+      const deactivated = changes["is_active"];
+      const action =
+        deactivated === undefined
+          ? "user.update"
+          : after["is_active"] === false
+            ? "user.deactivate"
+            : "user.reactivate";
+      await record({
+        actorId: actor.id,
+        area: "people",
+        action,
+        targetKind: "employee",
+        targetId: id,
+        detail: { email: updated.email, changes },
+        ...requestMeta(c),
+      });
+    }
     return c.json(profile(updated), 200, { "Cache-Control": "no-store" });
   }),
 );
@@ -1373,6 +1446,22 @@ admin.delete("/admin/users/:id", (c) =>
       return str(rows[0]?.auth0_id);
     });
 
+    await record({
+      actorId: actor.id,
+      area: "people",
+      action: "user.delete",
+      targetKind: "employee",
+      targetId: id,
+      detail: {
+        email: current.email,
+        display_name: current.display_name,
+        roles: current.roles,
+        forwarded_to_inbox: forwardTo,
+        auth0_account_deleted: auth0Id !== null,
+      },
+      ...requestMeta(c),
+    });
+
     if (auth0Id !== null) {
       try {
         const token = await managementToken();
@@ -1416,6 +1505,20 @@ async function setRole(c: Context, grant: boolean): Promise<Response> {
   }
   const updated = await getPerson(sql, id);
   if (!updated) notFound("There is no such person.");
+  await record({
+    actorId: actor.id,
+    area: "roles",
+    action: grant ? "role.grant" : "role.revoke",
+    targetKind: "employee",
+    targetId: id,
+    detail: {
+      email: subject.email,
+      role,
+      roles_before: subject.roles,
+      roles_after: updated.roles,
+    },
+    ...requestMeta(c),
+  });
   return c.json(profile(updated), 200, { "Cache-Control": "no-store" });
 }
 

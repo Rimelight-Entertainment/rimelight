@@ -23,6 +23,7 @@ import {
   pageAccess,
 } from "./content-access.ts";
 import { publishStaged, stageDraft } from "./content-drafts.ts";
+import { auditFor } from "../audit.ts";
 
 const NO_VERSION = "There is no such version.";
 
@@ -89,6 +90,11 @@ async function loadVersion(
 }
 
 const review = new Hono();
+
+// Mutations under these paths are audited (area content). Reads are not recorded.
+const auditReview = auditFor("content");
+review.use("/content/versions/:id/approve", auditReview);
+review.use("/content/versions/:id/reject", auditReview);
 
 /** POST /v1/content/versions/:id/approve: record the caller's approval; publish when enough people have approved. */
 review.post("/content/versions/:id/approve", async (c) => {

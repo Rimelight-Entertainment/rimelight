@@ -3,6 +3,10 @@ import { describe, expect, it, vi } from "vite-plus/test";
 // mail-admin.ts and people-admin.ts import the database module, which reads cloudflare:workers. The address rules
 // tested here need no database, so the module is replaced with a stub.
 vi.mock("../src/db/index.ts", () => ({ getDb: () => ({}) }));
+vi.mock("../src/space/audit.ts", () => ({
+  auditFor: () => async (_c: unknown, next: () => Promise<void>) => next(),
+  record: async () => {},
+}));
 vi.mock("../src/space/auth0-management.ts", () => ({
   Auth0Error: class Auth0Error extends Error {},
   createEmployeeAccount: () => Promise.reject(new Error("not called in tests")),

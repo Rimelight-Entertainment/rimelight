@@ -23,6 +23,7 @@ import {
 import { collectDriveUris, driveRefAllowed, type DriveScope } from "./drive-logic.ts";
 import { driveEnv, refusedDriveRef, syncDriveRefs } from "./drive.ts";
 import { purgeTrashedPages } from "./content/content-pages.ts";
+import { auditFor } from "./audit.ts";
 
 /** A notebook is personal content: it may reference the owner's drive and the org drive. */
 const notebookScope = (userId: string): DriveScope => ({ owner: "personal", userId });
@@ -170,6 +171,13 @@ function entryView(r: Row) {
 }
 
 const tasks = new Hono();
+
+// Mutations under these paths are audited (area tasks). Reads are not recorded.
+const auditTasks = auditFor("tasks");
+tasks.use("/notebooks", auditTasks);
+tasks.use("/notebooks/entries", auditTasks);
+tasks.use("/notes", auditTasks);
+tasks.use("/todos", auditTasks);
 
 /* ---------- todos ---------- */
 

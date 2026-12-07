@@ -23,8 +23,13 @@ import {
   validProjectKey,
   withConflict,
 } from "./projects-write.ts";
+import { auditFor } from "./audit.ts";
 
 const projectsCreate = new Hono();
+
+// Mutations under these paths are audited (area projects). Reads are not recorded.
+const auditProjectsCreate = auditFor("projects");
+projectsCreate.use("/projects", auditProjectsCreate);
 
 /** POST /projects: the body is { key, name, description?, lead_id? }. Replies 201 with the project. */
 async function createProject(c: Context): Promise<Response> {

@@ -29,6 +29,7 @@ import {
 import { parseCollection } from "./content-access.ts";
 import { isContentAdmin } from "./content-collections.ts";
 import { parseTemplateBody, templateCollectionFilter } from "./content-templates-logic.ts";
+import { auditFor } from "../audit.ts";
 
 const NO_TEMPLATE = "There is no such template.";
 const NO_PAGE_TYPE = "There is no such page type in that collection.";
@@ -50,6 +51,11 @@ export function templateView(r: Row) {
 }
 
 const content = new Hono();
+
+// Mutations under these paths are audited (area content). Reads are not recorded.
+const auditContent = auditFor("content");
+content.use("/content/templates", auditContent);
+content.use("/content/templates/:id", auditContent);
 
 /** GET /v1/content/templates?collection=: the page templates, optionally of one collection. */
 content.get("/content/templates", async (c) => {
