@@ -59,14 +59,16 @@ export const pageTypeKey = (pageCollection: string, pageType: string) =>
 
 /* ---------- pure helpers (unit tested: test/space-content-public.test.ts) ---------- */
 
-/** A jsonb value as the driver returns it: parsed already, or still text. Anything unparseable passes through. */
-export function parseJson(value: unknown): unknown {
-  if (typeof value !== "string") return value;
-  try {
-    return JSON.parse(value);
-  } catch {
-    return value;
-  }
+/** A jsonb object as the driver returns it (already parsed). Anything else, text included, is `{}`. */
+export function objectOf(value: unknown): Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value)
+    ? (value as Record<string, unknown>)
+    : {};
+}
+
+/** A jsonb array as the driver returns it (already parsed). Anything else, text included, is `[]`. */
+export function arrayOf(value: unknown): unknown[] {
+  return Array.isArray(value) ? value : [];
 }
 
 /** An ISO string for a timestamp, or null. */
@@ -116,7 +118,7 @@ export function entryFromRow(
   withContent = true,
   readerRoles: string[] = [],
 ): PublicEntry {
-  const content = (parseJson(row["content"]) ?? {}) as {
+  const content = objectOf(row["content"]) as {
     blocks?: unknown;
     properties?: Record<string, unknown>;
   };
@@ -128,10 +130,10 @@ export function entryFromRow(
     id: String(row["id"]),
     collection: String(row["type"]),
     slug: String(row["slug"]),
-    title: (parseJson(row["title"]) as Localized | null) ?? { en: "" },
-    description: (parseJson(row["description"]) as Localized | null) ?? null,
-    tags: (parseJson(row["tags"]) as unknown[] | null) ?? [],
-    bylines: (parseJson(row["bylines"]) as unknown[] | null) ?? [],
+    title: (row["title"] as Localized | null) ?? { en: "" },
+    description: (row["description"] as Localized | null) ?? null,
+    tags: arrayOf(row["tags"]),
+    bylines: arrayOf(row["bylines"]),
     publishedAt: isoOrNull(row["posted_at"]),
     updatedAt: isoOrNull(row["updated_at"]),
     blocks,
@@ -142,7 +144,7 @@ export function entryFromRow(
 
 /** A taxonomy term row (with its Public published count) as the CMS term shape. */
 export function termView(row: Row) {
-  const label = parseJson(row["label"]) as Localized | string;
+  const label = row["label"] as Localized | string;
   const count = Number(row["count"] ?? 0);
   return {
     id: String(row["id"]),
@@ -150,7 +152,7 @@ export function termView(row: Row) {
     slug: String(row["slug"]),
     label,
     name: resolveLabel(label),
-    description: (parseJson(row["description"]) as Localized | string | null) ?? null,
+    description: (row["description"] as Localized | string | null) ?? null,
     parentId: (row["parent_id"] as string | null) ?? null,
     displayOrder: Number(row["display_order"] ?? 0),
     count,
@@ -170,10 +172,10 @@ export function bylineView(row: Row) {
     bio: (row["bio"] as string | null) ?? null,
     avatar: (row["avatar"] as string | null) ?? null,
     userId: (row["user_id"] as string | null) ?? null,
-    socials: parseJson(row["socials"]) ?? {},
-    metadata: parseJson(row["metadata"]) ?? {},
+    socials: objectOf(row["socials"]),
+    metadata: objectOf(row["metadata"]),
     isGuest: row["is_guest"] === true || row["is_guest"] === "t",
-    fields: parseJson(row["fields"]) ?? {},
+    fields: objectOf(row["fields"]),
     createdAt: isoOrNull(row["created_at"]),
     updatedAt: isoOrNull(row["updated_at"]),
     deletedAt: isoOrNull(row["deleted_at"]),

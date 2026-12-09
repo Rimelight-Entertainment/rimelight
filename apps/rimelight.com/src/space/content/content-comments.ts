@@ -257,7 +257,7 @@ comments.post("/content/pages/:id/comments", async (c) => {
     const inserted = await sql`INSERT INTO content_comments
          (page_id, draft_id, block_id, anchor, parent_id, author_id, body)
        VALUES (${page.page.id}::text::uuid, ${draftId}::text::uuid, ${blockId}::text,
-         ${anchor}::jsonb, ${parentId}::text::uuid, ${who.id}::text::uuid, ${text}::text)
+         ${anchor}::text::jsonb, ${parentId}::text::uuid, ${who.id}::text::uuid, ${text}::text)
        RETURNING id::text AS id`;
     const created = await loadComment(sql, inserted[0]?.["id"] as string);
     if (created instanceof Response) return created;

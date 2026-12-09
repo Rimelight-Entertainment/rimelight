@@ -265,8 +265,8 @@ export async function createPageFromInput(
     const rows =
       await sql`INSERT INTO pages (slug, type, collection, parent_id, title, content, status, visibility,
          scope_kind, scope_id, template_id, template_version, created_by)
-       VALUES (${slug}::text, ${type}::text, ${collection}::text, ${parent.id}::text::uuid, ${titleJson}::jsonb,
-         ${contentJson}::jsonb, 'draft', 'Internal',
+       VALUES (${slug}::text, ${type}::text, ${collection}::text, ${parent.id}::text::uuid, ${titleJson}::text::jsonb,
+         ${contentJson}::text::jsonb, 'draft', 'Internal',
          ${scope.kind}::text, ${scope.id}::text::uuid, ${tid.id}::text::uuid, ${templateVersion}::int,
          ${userId}::text::uuid)
        RETURNING id::text AS id, slug, type, collection, parent_id::text AS parent_id, position,

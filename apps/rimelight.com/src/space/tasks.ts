@@ -97,18 +97,9 @@ function optInterval(v: unknown): Interval | null | "invalid" {
   return isInterval(v) ? v : "invalid";
 }
 
-/** A tags value from the database: jsonb comes back parsed, but tolerate the text form. */
+/** A tags value from the database. The column is jsonb, so the driver returns it parsed. */
 function tagList(v: unknown): string[] {
-  if (Array.isArray(v)) return v as string[];
-  if (typeof v === "string") {
-    try {
-      const parsed: unknown = JSON.parse(v);
-      return Array.isArray(parsed) ? (parsed as string[]) : [];
-    } catch {
-      return [];
-    }
-  }
-  return [];
+  return Array.isArray(v) ? (v as string[]) : [];
 }
 
 const nullableIso = (v: unknown) => (v == null ? null : iso(v));
@@ -371,7 +362,7 @@ tasks.post("/notes", async (c) => {
     const sql = getSql();
     const rows = await sql`
       INSERT INTO space_notes (user_id, title, content, tags, color, is_pinned)
-      VALUES (${who.id}::text::uuid, ${title}, ${content}, ${JSON.stringify(tags)}::jsonb, ${color}, ${isPinned})
+      VALUES (${who.id}::text::uuid, ${title}, ${content}, ${JSON.stringify(tags)}::text::jsonb, ${color}, ${isPinned})
       RETURNING id::text AS id, title, content, tags, color, is_pinned, is_archived, is_trashed,
                 created_at, updated_at`;
     return json(noteView(rows[0] as Row), 201);
@@ -404,7 +395,7 @@ tasks.patch("/notes", async (c) => {
       UPDATE space_notes SET
              title       = COALESCE(${isStr(title) ? title.trim() : null}::text, title),
              content     = COALESCE(${isStr(content) ? content : null}::text, content),
-             tags        = COALESCE(${isStrArray(tags) ? JSON.stringify(tags) : null}::jsonb, tags),
+             tags        = COALESCE(${isStrArray(tags) ? JSON.stringify(tags) : null}::text::jsonb, tags),
              color       = COALESCE(${isStr(color) ? color : null}::text, color),
              is_pinned   = COALESCE(${isBool(isPinned) ? isPinned : null}::boolean, is_pinned),
              is_archived = COALESCE(${isBool(isArchived) ? isArchived : null}::boolean, is_archived),

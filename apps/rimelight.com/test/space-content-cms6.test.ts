@@ -1,3 +1,6 @@
+import { readFileSync, readdirSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vite-plus/test";
 import {
   draftRolesFor,
@@ -274,5 +277,25 @@ describe("pageTypeListItem", () => {
     const item = pageTypeListItem({ ...base, field_schema: null, features: null });
     expect(item.fields).toEqual({ groups: {}, fields: {} });
     expect(item.features).toEqual({});
+  });
+});
+
+// A JSON.stringify value bound with a bare ::jsonb cast is stored as a JSON string (postgres.js encodes it again).
+// Every such bind goes through ::text::jsonb. Scans the Space sources, so a new site fails here.
+describe("jsonb binds", () => {
+  it("binds JSON.stringify values through ::text::jsonb", () => {
+    const spaceDir = resolve(dirname(fileURLToPath(import.meta.url)), "../src/space");
+    const files: string[] = [];
+    const walk = (dir: string) => {
+      for (const entry of readdirSync(dir, { withFileTypes: true })) {
+        const path = join(dir, entry.name);
+        if (entry.isDirectory()) walk(path);
+        else if (entry.name.endsWith(".ts")) files.push(path);
+      }
+    };
+    walk(spaceDir);
+    const bare = /\}::jsonb\b/;
+    const offenders = files.filter((f) => bare.test(readFileSync(f, "utf8")));
+    expect(offenders).toEqual([]);
   });
 });
