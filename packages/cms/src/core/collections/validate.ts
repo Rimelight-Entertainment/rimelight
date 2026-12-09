@@ -14,12 +14,64 @@ const isEmpty = (v: unknown) =>
   (Array.isArray(v) && v.length === 0) ||
   (typeof v === "object" && !Array.isArray(v) && Object.keys(v as object).length === 0);
 
-function checkScalar(_key: string, field: FieldDefinition, value: unknown): string | null {
+/**
+ * Resolves a `min`/`max` bound. A number is literal; a string names a sibling number prop, and an
+ * unset or non-numeric sibling leaves the bound open.
+ */
+function resolveBound(bound: number | string | undefined, properties: Record<string, unknown>) {
+  if (typeof bound === "number") return bound;
+  if (typeof bound === "string") {
+    const sibling = properties[bound];
+    return typeof sibling === "number" ? sibling : undefined;
+  }
+  return undefined;
+}
+
+function checkScalar(
+  _key: string,
+  field: FieldDefinition,
+  value: unknown,
+  properties: Record<string, unknown>,
+): string | null {
+  const min = resolveBound(field.min, properties);
+  const max = resolveBound(field.max, properties);
   switch (field.type) {
     case "number": {
       if (typeof value !== "number" || Number.isNaN(value)) return "must be a number";
-      if (field.min !== undefined && value < field.min) return `must be ≥ ${field.min}`;
-      if (field.max !== undefined && value > field.max) return `must be ≤ ${field.max}`;
+      if (min !== undefined && value < min) return `must be ≥ ${min}`;
+      if (max !== undefined && value > max) return `must be ≤ ${max}`;
+      return null;
+    }
+    case "list": {
+      if (!Array.isArray(value)) return "must be a list";
+      if (min !== undefined && value.length < min) return `must have at least ${min} items`;
+      if (max !== undefined && value.length > max) return `must have at most ${max} items`;
+      if (field.itemFields) {
+        for (const item of value) {
+          if (typeof item !== "object" || item === null || Array.isArray(item))
+            return "must contain objects";
+          for (const [itemKey, itemField] of Object.entries(field.itemFields)) {
+            const itemValue = (item as Record<string, unknown>)[itemKey];
+            if (isEmpty(itemValue)) {
+              if (itemField.required) return `item is missing ${itemKey}`;
+              continue;
+            }
+            const problem = checkScalar(itemKey, itemField, itemValue, item as Record<string, unknown>);
+            if (problem) return `item ${itemKey} ${problem}`;
+          }
+        }
+      }
+      return null;
+    }
+    case "values": {
+      if (!Array.isArray(value) || !value.every((v) => typeof v === "number" && !Number.isNaN(v)))
+        return "must be a list of numbers";
+      if (field.of) {
+        const list = properties[field.of];
+        if (Array.isArray(list) && list.length !== value.length)
+          return `must have one value per item in ${field.of}`;
+      }
+      if (max !== undefined && value.length > max) return `must have at most ${max} values`;
       return null;
     }
     case "boolean":
@@ -60,8 +112,7 @@ function checkScalar(_key: string, field: FieldDefinition, value: unknown): stri
       if (!Array.isArray(value) || !value.every(isInlineNode))
         return "must be rich text (inline nodes)";
       const length = inlineToPlainText(value).length;
-      if (field.max !== undefined && length > field.max)
-        return `must be at most ${field.max} characters`;
+      if (max !== undefined && length > max) return `must be at most ${max} characters`;
       return null;
     }
     case "json":
@@ -71,8 +122,7 @@ function checkScalar(_key: string, field: FieldDefinition, value: unknown): stri
     default: {
       if (typeof value !== "string") return "must be text";
       if (field.pattern && !new RegExp(field.pattern).test(value)) return "has an invalid format";
-      if (field.max !== undefined && value.length > field.max)
-        return `must be at most ${field.max} characters`;
+      if (max !== undefined && value.length > max) return `must be at most ${max} characters`;
       return null;
     }
   }
@@ -102,7 +152,7 @@ export function validateProperties(
         : [value];
     for (const v of values) {
       if (isEmpty(v)) continue;
-      const problem = checkScalar(key, field, v);
+      const problem = checkScalar(key, field, v, properties);
       if (problem) {
         errors.push({ field: key, message: `${resolveLabel(field.label) || key} ${problem}` });
         break;

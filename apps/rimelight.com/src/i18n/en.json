@@ -516,6 +516,7 @@
       "open-actions": "Open Actions",
       "props": "Props",
       "no-props-to-display": "No props to display.",
+      "radar-chart-empty": "A radar chart needs at least 3 axes.",
       "name": "Name",
       "type": "Type",
       "required": "Required",

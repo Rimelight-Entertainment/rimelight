@@ -516,6 +516,7 @@
       "open-actions": "Abrir acciones",
       "props": "Props",
       "no-props-to-display": "No hay props que mostrar.",
+      "radar-chart-empty": "Un gráfico de radar necesita al menos 3 ejes.",
       "name": "Nombre",
       "type": "Tipo",
       "required": "Obligatorio",

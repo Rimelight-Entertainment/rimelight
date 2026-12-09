@@ -7,19 +7,75 @@ export type PageCollection = (typeof PAGE_COLLECTIONS)[number];
  * Kept apart from content-collections.ts so the tests load without the database module.
  *
  * Column mapping (packages/cms/src/schema/content_types.ts):
- *   slug -> slug (create only; the slug is the URL), label -> name ({ en: label }), icon -> icon, color -> color,
+ *   slug -> slug (the URL; create sets it, update renames it), label -> name ({ en: label }), icon -> icon, color -> color,
  *   features -> features, fields -> field_schema ({ groups, fields }).
  *   labelPlural has no column of its own: it is kept in features.labelPlural (UNSURE: the CMS presets use labelPlural
  *   on the collection, but the content_types table has no column for it).
  */
 
 export const SLUG_RE = /^[a-z0-9][a-z0-9-]{0,99}$/;
+/** The 400 message for a slug that fails SLUG_RE. Shared by create and the slug rename on update. */
+export const SLUG_MESSAGE = "slug is lower-case letters, digits and hyphens, 1 to 100 characters.";
 const LABEL_MAX = 100;
 const ICON_MAX = 100;
 const DEFAULT_ICON = "i-lucide-box";
 const HEX_COLOR = /^#[0-9a-fA-F]{6}$/;
 
 export type FieldSchema = { groups: Record<string, unknown>; fields: Record<string, unknown> };
+
+/** Longest accepted features.routable path pattern. */
+const ROUTABLE_MAX = 200;
+
+/**
+ * Checks the two features keys the native client sends. `routable` is a path pattern starting with "/" (placeholders
+ * {slug} and {collection}, as the CMS entryUrl reads them), or a boolean (false hides nothing extra; true is the
+ * default). `taxonomies` is an array of taxonomy names. Returns a 400 message, or null when both are well formed.
+ * Whether the names exist is checked by the route, against the database (see unknownTaxonomyMessage).
+ */
+export function featuresProblem(features: Record<string, unknown>): string | null {
+  if ("routable" in features) {
+    const routable = features["routable"];
+    if (typeof routable !== "boolean") {
+      if (
+        typeof routable !== "string" ||
+        !routable.startsWith("/") ||
+        routable.length > ROUTABLE_MAX
+      ) {
+        return `features.routable is a path pattern starting with / (such as /blog/{slug}), up to ${ROUTABLE_MAX} characters, or false.`;
+      }
+    }
+  }
+  if ("taxonomies" in features) {
+    const names = features["taxonomies"];
+    if (
+      !Array.isArray(names) ||
+      names.some((n) => typeof n !== "string" || n.trim() === "")
+    ) {
+      return "features.taxonomies is an array of taxonomy names.";
+    }
+  }
+  return null;
+}
+
+/** The 400 message when a requested taxonomy name is not in the taxonomies table, or null when all of them are. */
+export function unknownTaxonomyMessage(requested: string[], known: string[]): string | null {
+  const have = new Set(known);
+  const missing = [...new Set(requested)].filter((name) => !have.has(name));
+  if (missing.length === 0) return null;
+  return `Unknown taxonomy: ${missing.join(", ")}. Use a taxonomy from GET /v1/content/taxonomies.`;
+}
+
+/** A taxonomies row as the Space listing returns it: its name (the slug) and a plain label. */
+export function taxonomyView(r: Record<string, unknown>) {
+  const label = r["label"];
+  let text = "";
+  if (typeof label === "string") text = label;
+  else if (isPlainObject(label)) {
+    const first = label["en"] ?? Object.values(label).find((v) => typeof v === "string");
+    text = typeof first === "string" ? first : "";
+  }
+  return { name: String(r["slug"]), label: text };
+}
 
 /** The validated values a route writes. Only the keys present in the body are set. */
 export type CollectionValues = {
@@ -50,7 +106,7 @@ function label(raw: unknown): string | null {
 
 /**
  * Validates a create (mode "create": slug and label are required, the rest default) or a partial update (mode
- * "update": only the sent keys are checked; the slug is not part of an update). Returns a 400 message on the first
+ * "update": only the sent keys are checked; a sent slug is the new slug, checked as on create). Returns a 400 message on the first
  * problem.
  */
 export function parseCollectionBody(
@@ -71,10 +127,13 @@ export function parseCollectionBody(
     values.collection = collection as PageCollection;
     const slug = body["slug"];
     if (typeof slug !== "string" || !SLUG_RE.test(slug)) {
-      return {
-        ok: false,
-        message: "slug is lower-case letters, digits and hyphens, 1 to 100 characters.",
-      };
+      return { ok: false, message: SLUG_MESSAGE };
+    }
+    values.slug = slug;
+  } else if (has("slug")) {
+    const slug = body["slug"];
+    if (typeof slug !== "string" || !SLUG_RE.test(slug)) {
+      return { ok: false, message: SLUG_MESSAGE };
     }
     values.slug = slug;
   }
@@ -110,6 +169,8 @@ export function parseCollectionBody(
 
   if (has("features")) {
     if (!isPlainObject(body["features"])) return { ok: false, message: "features is an object." };
+    const problem = featuresProblem(body["features"]);
+    if (problem !== null) return { ok: false, message: problem };
     // The features object is merged over the labelPlural set above, so an explicit labelPlural is not lost.
     values.featuresPatch = { ...body["features"], ...values.featuresPatch };
   }

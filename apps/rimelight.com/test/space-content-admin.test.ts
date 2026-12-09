@@ -1,8 +1,12 @@
 import { describe, expect, it } from "vite-plus/test";
 import {
+  featuresProblem,
   parseCollectionBody,
   pageTypeInUseMessage,
+  SLUG_MESSAGE,
   SLUG_RE,
+  taxonomyView,
+  unknownTaxonomyMessage,
 } from "../src/space/content/content-collections-logic.ts";
 import {
   parseTemplateBody,
@@ -117,12 +121,37 @@ describe("collection body", () => {
     if (ok.ok) expect(ok.values.fieldSchema).toEqual({ groups: {}, fields: { title: {} } });
   });
 
-  it("does not allow a slug change on update and needs one field", () => {
+  it("needs one field on update and leaves the slug out when it is not sent", () => {
     expect(parseCollectionBody({ label: "Renamed" }, "update")).toEqual({
       ok: true,
       values: { name: { en: "Renamed" } },
     });
     expect(parseCollectionBody({}, "update").ok).toBe(false);
+  });
+
+  it("takes a new slug on update, checked the same way as on create", () => {
+    expect(parseCollectionBody({ slug: "news-2" }, "update")).toEqual({
+      ok: true,
+      values: { slug: "news-2" },
+    });
+    expect(parseCollectionBody({ slug: "News" }, "update")).toEqual({
+      ok: false,
+      message: SLUG_MESSAGE,
+    });
+    expect(parseCollectionBody({ slug: "-news" }, "update").ok).toBe(false);
+    expect(parseCollectionBody({ slug: "" }, "update").ok).toBe(false);
+    expect(parseCollectionBody({ slug: 7 }, "update").ok).toBe(false);
+    expect(parseCollectionBody({ slug: null }, "update").ok).toBe(false);
+    expect(parseCollectionBody({ slug: "a".repeat(101) }, "update").ok).toBe(false);
+    expect(parseCollectionBody({ slug: "a".repeat(100) }, "update").ok).toBe(true);
+  });
+
+  it("takes a slug with other fields in one update", () => {
+    const parsed = parseCollectionBody({ slug: "news", icon: "i-lucide-newspaper" }, "update");
+    expect(parsed).toEqual({
+      ok: true,
+      values: { slug: "news", icon: "i-lucide-newspaper" },
+    });
   });
 
   it("refuses a delete while pages exist", () => {
@@ -134,6 +163,54 @@ describe("collection body", () => {
   it("uses the slug rule", () => {
     expect(SLUG_RE.test("a-b-1")).toBe(true);
     expect(SLUG_RE.test("-a")).toBe(false);
+  });
+
+  it("accepts a routable path pattern or false in features", () => {
+    const pattern = parseCollectionBody(
+      { collection: "blog", slug: "news", label: "News", features: { routable: "/news/{slug}" } },
+      "create",
+    );
+    expect(pattern.ok).toBe(true);
+    if (pattern.ok) expect(pattern.values.featuresPatch).toEqual({ routable: "/news/{slug}", labelPlural: "News" });
+    expect(parseCollectionBody({ features: { routable: false } }, "update").ok).toBe(true);
+  });
+
+  it("refuses a routable that is not a path pattern", () => {
+    expect(featuresProblem({ routable: "news/{slug}" })).not.toBeNull();
+    expect(featuresProblem({ routable: "" })).not.toBeNull();
+    expect(featuresProblem({ routable: 3 })).not.toBeNull();
+    expect(featuresProblem({ routable: null })).not.toBeNull();
+    expect(featuresProblem({ routable: `/${"x".repeat(200)}` })).not.toBeNull();
+    expect(parseCollectionBody({ features: { routable: "bad" } }, "update").ok).toBe(false);
+  });
+
+  it("accepts taxonomies as an array of names and refuses anything else", () => {
+    expect(featuresProblem({ taxonomies: ["category", "genre"] })).toBeNull();
+    expect(featuresProblem({ taxonomies: [] })).toBeNull();
+    expect(featuresProblem({ taxonomies: true })).not.toBeNull();
+    expect(featuresProblem({ taxonomies: false })).not.toBeNull();
+    expect(featuresProblem({ taxonomies: ["tag", ""] })).not.toBeNull();
+    expect(featuresProblem({ taxonomies: [3] })).not.toBeNull();
+    expect(parseCollectionBody({ features: { taxonomies: true } }, "update").ok).toBe(false);
+  });
+
+  it("names the unknown taxonomies in the 400 message", () => {
+    expect(unknownTaxonomyMessage(["category", "tag"], ["category", "tag", "genre"])).toBeNull();
+    expect(unknownTaxonomyMessage([], [])).toBeNull();
+    expect(unknownTaxonomyMessage(["category", "nope", "nope"], ["category"])).toBe(
+      "Unknown taxonomy: nope. Use a taxonomy from GET /v1/content/taxonomies.",
+    );
+  });
+});
+
+describe("taxonomy view", () => {
+  it("gives the name (slug) and a plain English label", () => {
+    expect(taxonomyView({ slug: "genre", label: { en: "Genre", fr: "Genre FR" } })).toEqual({
+      name: "genre",
+      label: "Genre",
+    });
+    expect(taxonomyView({ slug: "tag", label: "Tag" })).toEqual({ name: "tag", label: "Tag" });
+    expect(taxonomyView({ slug: "x", label: {} })).toEqual({ name: "x", label: "" });
   });
 });
 

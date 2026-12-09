@@ -68,6 +68,11 @@
       "solid": "./src/meta/index.ts",
       "import": "./src/meta/index.ts"
     },
+    "./constants/chart.ts": {
+      "types": "./src/constants/chart.ts",
+      "solid": "./src/constants/chart.ts",
+      "import": "./src/constants/chart.ts"
+    },
     "./fonts": {
       "types": "./dist/fonts.d.mts",
       "solid": "./dist/fonts.mjs",

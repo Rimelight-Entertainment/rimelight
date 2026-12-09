@@ -467,4 +467,53 @@ export const builtinBlocks: BlockDefinition<any>[] = [
       },
     },
   }),
+  defineBlock({
+    type: "RadarChart",
+    label: { en: "Radar chart", es: "Gráfico de radar", pt: "Gráfico radar" },
+    icon: "i-lucide-radar",
+    category: "data",
+    defaultProps: {
+      steps: 5,
+      axes: [
+        { label: "Speed" },
+        { label: "Quality" },
+        { label: "Cost" },
+        { label: "Scope" },
+        { label: "Risk" },
+      ],
+      series: [{ name: "Series 1", values: [4, 3, 5, 2, 3] }],
+    },
+    fields: {
+      steps: {
+        type: "number",
+        label: { en: "Steps", es: "Steps", pt: "Steps" },
+        min: 1,
+        max: 10,
+      },
+      axes: {
+        type: "list",
+        label: { en: "Axes", es: "Axes", pt: "Axes" },
+        min: 3,
+        max: 12,
+        itemFields: {
+          label: { type: "text", label: { en: "Label", es: "Label", pt: "Label" } },
+        },
+      },
+      series: {
+        type: "list",
+        label: { en: "Series", es: "Series", pt: "Series" },
+        min: 1,
+        max: 6,
+        itemFields: {
+          name: { type: "text", label: { en: "Name", es: "Name", pt: "Name" } },
+          values: {
+            type: "values",
+            label: { en: "Values", es: "Values", pt: "Values" },
+            of: "axes",
+            max: "steps",
+          },
+        },
+      },
+    },
+  }),
 ];

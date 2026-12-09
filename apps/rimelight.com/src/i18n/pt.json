@@ -516,6 +516,7 @@
       "open-actions": "Abrir ações",
       "props": "Props",
       "no-props-to-display": "Nenhuma prop para exibir.",
+      "radar-chart-empty": "Um gráfico de radar precisa de pelo menos 3 eixos.",
       "name": "Nome",
       "type": "Tipo",
       "required": "Obrigatório",

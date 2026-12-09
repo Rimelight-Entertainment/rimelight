@@ -1,5 +1,6 @@
 import { ApiDocumentationBlock } from "./ApiDocumentationBlock";
 import { LivePreviewBlock } from "./LivePreviewBlock";
+import { RadarChartBlock } from "./RadarChartBlock";
 
 /**
  * Site renderers for built-in block types whose renderer needs site-only code. Passed to
@@ -8,6 +9,7 @@ import { LivePreviewBlock } from "./LivePreviewBlock";
 export const siteBlockRenderers: Record<string, any> = {
   ApiDocumentationBlock,
   LivePreviewBlock,
+  RadarChart: RadarChartBlock,
 };
 
-export { ApiDocumentationBlock, LivePreviewBlock };
+export { ApiDocumentationBlock, LivePreviewBlock, RadarChartBlock };

@@ -23,7 +23,9 @@ export type FieldType =
   | "reference"
   | "references"
   | "currency"
-  | "json";
+  | "json"
+  | "list"
+  | "values";
 
 export interface FieldOption {
   label: Label;
@@ -52,9 +54,21 @@ export interface FieldDefinition {
    * `{ alt: "alt", caption: "caption" }`. Only props that are still empty are filled.
    */
   autofill?: Record<string, string>;
-  min?: number;
-  max?: number;
+  /**
+   * Lower bound. A number is literal; a string names a sibling number prop whose value is used.
+   * For `list`, the bound applies to the item count.
+   */
+  min?: number | string;
+  /**
+   * Upper bound, same rules as `min`. For `values`, the string form names the sibling number prop
+   * that caps the value count (e.g. the axis count of a radar chart).
+   */
+  max?: number | string;
   pattern?: string;
+  /** `list`: the fields of each item (keyed like `fields`). */
+  itemFields?: Record<string, FieldDefinition>;
+  /** `values`: the sibling `list` prop whose items these values correspond to. */
+  of?: string;
   /** Default ISO currency for `currency` fields. */
   currency?: string;
 }
