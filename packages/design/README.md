@@ -39,7 +39,8 @@ Do not edit the generated files. Change `tokens.json` and regenerate.
 
 # Parity plan: `@rimelight/ui` (Solid) and `rimelight_ui` (Slint)
 
-Status: plan, written 2026-12-08. Nothing in it is built yet. It extends the token work above (audit.md, SCHEMA.md,
+Status: plan, written 2026-12-08. Phase 0 done 2026-12-09 (branch `parity-phase0` in both repos; results in phase 0
+below). It extends the token work above (audit.md, SCHEMA.md,
 rules.md) from colours and sizes to the components themselves: their API, their look and their behaviour.
 
 ## 1. Goal
@@ -656,6 +657,43 @@ Exit: the four spikes render in the native gallery with `ui`/`class` strings fro
 are acceptable. If the resolver costs too much, the fallback is generating per-component Slint style functions at
 build time from the same theme data (same usage, no runtime parsing).
 
+**Results (2026-12-09).** Code in `rimelight-native` branch `parity-phase0`: `rimelight_ui/ui/ui.slint` (the `Ui`, `UiText`
+and `Router` globals, `UiState`, `UiEnv`, `BoxStyle`, `TextStyle`, `Palette`, `Size`), `rimelight_ui_kit::ui` (the
+resolver, the four web themes as data) and `wire_ui!`, `rimelight_ui/ui/spike/` (Button, Card, Modal, DropdownMenu),
+gallery stories `components/spike-button-card` (variants `text`, `stress`) and `components/spike-overlays`.
+
+| Step | Result |
+| ---- | ------ |
+| 1 | Every Slint compile loads a `slint-project.json` (edition 1.19, `named-slots`, `interfaces`): the app and test build scripts, `ui_check`, the gallery interpreter. The two multi-file test crates write one project file per entry into `OUT_DIR`. Workspace clippy is clean. |
+| 2 | All four spikes draw only from `Ui.box`/`Ui.text` and render in the gallery in light and dark. Button matches the web variants, palettes, sizes, icons, loading, block and `ui`/`class` strings. Card renders header, description, body and footer slots. Modal renders scrim, header slot, `@children` body and footer slot. DropdownMenu renders label, icons, kbds, separator, checkbox and disabled rows; the caller's `rows` loop replaces the default. |
+| 3 | Resolver, release build: 156 ns per warm call (500 buttons ≈ 78 µs per full re-resolve), 78 µs for the first cold parse. 13 unit tests. Compiles for `wasm32-unknown-unknown` and `aarch64-linux-android`. Gallery capture (debug, interpreter): 500 resolver-driven buttons add ~1.2 s to a ~4.5 s cold start that is mostly compiling the gallery markup. wasm size and on-device Android not measured. |
+| 4 | Software renderer: weights 400–700, `letter-spacing`, `elide`, `to-uppercase()`, wrap and `line-height-factor` all work. femtovg and skia not compared: headless capture (`take_snapshot`, `slint-viewer --screenshot`) always renders in software, so this needs windowed captures. |
+| 5 | `components.yaml` paths, Media column and statuses fixed; the gallery allow-lists removed. The gallery test sees it after the `rimelight_design` rev bump. |
+
+**Findings that change the design** (questions in section 9):
+
+1. A component that inherits `PopupWindow` exists only while shown, so its own `changed open`/`init` cannot open it,
+   and calling `show()` from its `init` recurses. Section 4.4's "Modal inherits PopupWindow" gives slots but not the web's
+   controlled `open`: the owner must call `show()`/`close()`.
+2. DropdownMenu cannot expose `rows` (a slot cannot be forwarded into a popup). Custom rows compose the exported
+   `DropdownMenuPanel` (the popup, which owns `rows`) with the caller's own trigger. Typed slots have no default, so
+   `trigger` is required; the trigger interface needs a `pressed()` callback so a click right after an outside-click close
+   is not swallowed.
+3. Text inherits from the theme's `root` slot, as CSS text properties do: the resolver folds the root's theme classes
+   before the slot's for `Ui.text`, and components pass the root's `ui.root`/`class` before the slot's string.
+4. Slint's `line-height-factor` multiplies the font's natural line height (Noto Sans: 1.362 em), not the font size. The
+   conversion needs the natural line height per font family as token data (phase 2).
+5. Attribute modifiers (`data-[color]:`, `data-[icon-only]:`) and `divide-*` need named states or variants in the spec.
+6. Slint names the spec's slots in kebab case (`leading-icon`); the resolver matches names ignoring case and `-`.
+   `root` is reserved as an element id and `color` on any component that inherits Rectangle: components do not inherit
+   Rectangle, and the root element gets another id that the geometry dump maps to `root`. `close` clashes with
+   PopupWindow's `close()` (the spike uses `show-close`).
+7. An explicit `min-width`/`min-height` binding replaces the minimum a layout derives from its content; unset sizes must
+   bind `max(style, content.min-*)`. Each component repeats ~20 lines to apply a `BoxStyle`: a shared `UiBox`/`UiText`
+   element belongs in `ui.slint`.
+8. `LayoutAlignment`, `TextWrap`, `TextOverflow` and `TextHorizontalAlignment` are only reachable from Rust through
+   `slint::private_unstable_api` (used by `wire_ui!`); safe only while Slint is pinned.
+
 ### Phase 1: the spec
 
 1. Define the spec format (4.1) and write `SCHEMA.md` sections for it.
@@ -791,5 +829,14 @@ Web names win (D1) unless noted. Slint components are renamed and consumers fixe
 
 ## 9. Open questions for the owner
 
-None open. The questions raised while writing this plan were answered on 2026-12-08 (D8 to D15). New questions found
-during phase 0 and phase 1 go here, and the tier review lists (phase 1) are collected separately.
+From phase 0 (2026-12-09):
+
+- **Q1. Modal-type overlays and `open`.** (a) Keep `inherits PopupWindow` with slots; Slint's API is `show()`/`close()`
+  plus `update-open`, a documented platform difference from the web's controlled `open`. (b) Modal inherits Rectangle with
+  an inline popup holding `@children`; controlled `open` works, and header/footer become exported parts
+  (`ModalHeader`, `ModalFooter`) placed in the content, as anchored overlays already do (4.4).
+- **Q2. DropdownMenu custom rows** through the exported `DropdownMenuPanel` (finding 2): accept as the Slint form of the
+  web's `itemSlot`?
+- **Q3. Rev bump.** Push `rimelight` branch `parity-phase0` so `rimelight-native` can pin it (the catalogue test needs it)?
+
+Earlier questions were answered on 2026-12-08 (D8 to D15). The tier review lists (phase 1) are collected separately.
