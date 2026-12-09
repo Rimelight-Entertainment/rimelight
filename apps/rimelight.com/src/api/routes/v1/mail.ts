@@ -3,7 +3,7 @@ import { and, desc, eq } from "drizzle-orm";
 import { getDb } from "#db";
 import { titleLedgerBatches } from "#db/schema/title-ledger";
 import { titleMail } from "#db/schema/title-mail";
-import { z } from "zod";
+import { type } from "arktype";
 import { t } from "@rimelight/i18n";
 import { currencyCapsFor } from "#api/title-currencies";
 import { itemCapsFor } from "#api/title-items";
@@ -35,27 +35,31 @@ import { playerExists, serverPlayerSchema } from "./server-player";
 const MAX_STACKS = 32;
 const MAX_AMOUNT = 1_000_000_000;
 
-const uuid = z
-  .string()
-  .uuid()
-  .transform((value) => value.toLowerCase());
-const sendSchema = z
-  .object({
-    id: uuid,
-    recipient: uuid,
-    sender: uuid.nullable().default(null),
-    subject: z.string().trim().min(1).max(200),
-    body: z.string().max(5000),
-    items: z
-      .array(z.object({ item: uuid, quantity: z.number().int().min(1).max(MAX_AMOUNT) }))
-      .max(MAX_STACKS),
-    currency: z
-      .array(z.object({ currency: uuid, amount: z.number().int().min(1).max(MAX_AMOUNT) }))
-      .max(MAX_STACKS),
-  })
+const uuid = type("string.uuid").pipe((value) => value.toLowerCase());
+const attachmentAmount = type.keywords.number.integer.atLeast(1).atMost(MAX_AMOUNT);
+const sendSchema = type({
+  id: uuid,
+  recipient: uuid,
+  sender: uuid
+    .or("null | undefined")
+    .pipe((v) => v ?? null)
+    .default(undefined),
+  subject: type("string.trim").to("1 <= string <= 200"),
+  body: "string <= 5000",
+  items: type({ "+": "delete", item: uuid, quantity: attachmentAmount })
+    .array()
+    .atMostLength(MAX_STACKS),
+  currency: type({ "+": "delete", currency: uuid, amount: attachmentAmount })
+    .array()
+    .atMostLength(MAX_STACKS),
+})
   // A letter may be text alone: a message with no attachments debits nothing from its sender.
-  .refine((mail) => mailStacksAreDistinct(mail.items, mail.currency));
-const claimSchema = z.object({ mail: uuid, player: serverPlayerSchema });
+  .narrow(
+    (mail, ctx) =>
+      mailStacksAreDistinct(mail.items, mail.currency) ||
+      ctx.reject({ message: "Mail attachment IDs must be distinct across items and currency" }),
+  );
+const claimSchema = type({ mail: uuid, player: serverPlayerSchema });
 
 const CLAIM_REFUSAL_KEY = {
   unknown: "api.message.mail-unknown",
@@ -141,11 +145,11 @@ mailServerRoutes.post("/titles/:title/mail/server/send", requireGameServer, asyn
   } catch {
     return c.json({ error: "Bad Request", message: t("api.message.body-must-be-json") }, 400);
   }
-  const parsed = sendSchema.safeParse(json);
-  if (!parsed.success) {
+  const parsed = sendSchema(json);
+  if (parsed instanceof type.errors) {
     return c.json({ error: "Bad Request", message: t("api.message.mail-invalid") }, 400);
   }
-  const mail = parsed.data;
+  const mail = parsed;
 
   // Every attachment must name a currency or item the title has a cap for, so nothing can be claimed that the wallet does not know.
   const currencyCaps = currencyCapsFor(title as TitleSlug);
@@ -268,19 +272,19 @@ mailServerRoutes.post("/titles/:title/mail/server/claim", requireGameServer, asy
   } catch {
     return c.json({ error: "Bad Request", message: t("api.message.body-must-be-json") }, 400);
   }
-  const parsed = claimSchema.safeParse(json);
-  if (!parsed.success) {
+  const parsed = claimSchema(json);
+  if (parsed instanceof type.errors) {
     return c.json({ error: "Bad Request", message: t("api.message.mail-invalid") }, 400);
   }
 
-  const claimant = parsed.data.player;
+  const claimant = parsed.player;
   const gameServerId = c.var.gameServerId;
   try {
     const claimed = await getDb().transaction(async (tx) => {
       const [mail] = await tx
         .select()
         .from(titleMail)
-        .where(and(eq(titleMail.id, parsed.data.mail), eq(titleMail.title, title)))
+        .where(and(eq(titleMail.id, parsed.mail), eq(titleMail.title, title)))
         .for("update");
       const refusal = mailClaimRefusal(
         mail ? { recipient: mail.recipientId, claimed: mail.claimedAt !== null } : null,

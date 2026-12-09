@@ -1,3 +1,4 @@
+import { type } from "arktype";
 import { describe, expect, it } from "vite-plus/test";
 import type { TitlePresetRow } from "../src/db/schema/title-presets";
 import {
@@ -15,20 +16,29 @@ const snapshot = {
 
 describe("presetBodySchema", () => {
   it("accepts a name and a two-level snapshot of scalars", () => {
-    const parsed = presetBodySchema.safeParse({ name: "Raid", settings: snapshot });
-    expect(parsed.success).toBe(true);
-    expect(parsed.success && parsed.data.settings).toEqual(snapshot);
+    const parsed = presetBodySchema({ name: "Raid", settings: snapshot });
+    expect(parsed instanceof type.errors).toBe(false);
+    if (!(parsed instanceof type.errors)) {
+      expect(parsed.settings).toEqual(snapshot);
+    }
   });
 
   it("trims the name before the length check", () => {
-    const parsed = presetBodySchema.safeParse({ name: "  Raid  ", settings: {} });
-    expect(parsed.success && parsed.data.name).toBe("Raid");
-    expect(presetBodySchema.safeParse({ name: "   ", settings: {} }).success).toBe(false);
+    const parsed = presetBodySchema({ name: "  Raid  ", settings: {} });
+    expect(parsed instanceof type.errors).toBe(false);
+    if (!(parsed instanceof type.errors)) {
+      expect(parsed.name).toBe("Raid");
+    }
+    expect(presetBodySchema({ name: "   ", settings: {} }) instanceof type.errors).toBe(true);
   });
 
   it("accepts a name of exactly 32 characters and rejects 33", () => {
-    expect(presetBodySchema.safeParse({ name: "a".repeat(32), settings: {} }).success).toBe(true);
-    expect(presetBodySchema.safeParse({ name: "a".repeat(33), settings: {} }).success).toBe(false);
+    expect(presetBodySchema({ name: "a".repeat(32), settings: {} }) instanceof type.errors).toBe(
+      false,
+    );
+    expect(presetBodySchema({ name: "a".repeat(33), settings: {} }) instanceof type.errors).toBe(
+      true,
+    );
   });
 
   it.each([
@@ -40,7 +50,7 @@ describe("presetBodySchema", () => {
     ["invalid key name", { audio: { "master-volume": 1 } }],
     ["string over 256 chars", { audio: { s: "a".repeat(257) } }],
   ])("rejects settings with %s", (_label, settings) => {
-    expect(presetBodySchema.safeParse({ name: "Raid", settings }).success).toBe(false);
+    expect(presetBodySchema({ name: "Raid", settings }) instanceof type.errors).toBe(true);
   });
 });
 

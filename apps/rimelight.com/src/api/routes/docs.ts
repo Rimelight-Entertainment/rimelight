@@ -1,7 +1,69 @@
-import { Hono } from "hono";
+import { Hono, type Context } from "hono";
+import { type } from "arktype";
 import { getDb } from "#db";
 import { componentMetadata } from "#db/schema";
 import { eq, desc } from "drizzle-orm";
+
+const jsonRecord = type("Record<string, unknown>").narrow(
+  (v, ctx) => !Array.isArray(v) || ctx.mustBe("an object"),
+);
+
+export const extractMetadataSchema = type({
+  componentPath: "string > 0",
+});
+
+export const updateMetadataSchema = type({
+  "version?": "string > 0 | undefined",
+  "props?": jsonRecord.or("undefined"),
+  "slots?": jsonRecord.or("undefined"),
+  "emits?": jsonRecord.or("undefined"),
+  "theme?": jsonRecord.or("null | undefined"),
+});
+
+export const renderSchema = type({
+  componentCode: "string > 0",
+  "framework?": "string > 0 | undefined",
+  "height?": "string > 0 | undefined",
+  "width?": "string > 0 | undefined",
+});
+
+export const validatePropsSchema = type({
+  componentName: "string > 0",
+  "props?": jsonRecord.or("undefined"),
+});
+
+export const updateContentSchema = type({
+  "componentName?": "string > 0 | undefined",
+  "version?": "string > 0 | undefined",
+  "framework?": "string > 0 | undefined",
+  "filePath?": "string > 0 | undefined",
+  "props?": jsonRecord.or("undefined"),
+  "slots?": jsonRecord.or("undefined"),
+  "emits?": jsonRecord.or("undefined"),
+  "theme?": jsonRecord.or("null | undefined"),
+});
+
+export const createContentSchema = type({
+  componentName: "string > 0",
+  version: "string > 0",
+  framework: "string > 0",
+  filePath: "string > 0",
+  props: jsonRecord,
+  slots: jsonRecord,
+  emits: jsonRecord,
+  "theme?": jsonRecord.or("null | undefined"),
+});
+
+/** Parses the request body as JSON without throwing. */
+async function readJson(
+  c: Context,
+): Promise<{ ok: true; data: unknown } | { ok: false; error: string }> {
+  try {
+    return { ok: true, data: await c.req.json() };
+  } catch {
+    return { ok: false, error: "Request body must be valid JSON" };
+  }
+}
 
 const docs = new Hono();
 
@@ -27,11 +89,13 @@ docs.get("/metadata/:componentName", async (c) => {
 docs.post("/metadata/extract", async (c) => {
   const db = getDb();
   try {
-    const body = await c.req.json<{ componentPath?: string }>();
-    const componentPath = body.componentPath;
-    if (!componentPath || typeof componentPath !== "string" || componentPath.length === 0) {
-      return c.json({ error: "componentPath is required" }, 400);
+    const raw = await readJson(c);
+    if (!raw.ok) return c.json({ error: raw.error }, 400);
+    const parsed = extractMetadataSchema(raw.data);
+    if (parsed instanceof type.errors) {
+      return c.json({ error: parsed.summary }, 400);
     }
+    const { componentPath } = parsed;
 
     const fs = await import("fs");
     let content = "";
@@ -50,7 +114,7 @@ docs.post("/metadata/extract", async (c) => {
     const slots: Record<string, any> = {};
     const emits: Record<string, any> = {};
 
-    const record = {
+    const record: typeof componentMetadata.$inferInsert = {
       componentName,
       version: "latest",
       framework: "solid",
@@ -88,7 +152,12 @@ docs.put("/metadata/:componentName", async (c) => {
   const db = getDb();
   try {
     const componentName = c.req.param("componentName");
-    const body = await c.req.json<Record<string, any>>();
+    const raw = await readJson(c);
+    if (!raw.ok) return c.json({ error: raw.error }, 400);
+    const parsed = updateMetadataSchema(raw.data);
+    if (parsed instanceof type.errors) {
+      return c.json({ error: parsed.summary }, 400);
+    }
 
     const existing = await db
       .select()
@@ -97,13 +166,15 @@ docs.put("/metadata/:componentName", async (c) => {
       .limit(1);
     if (!existing[0]) return c.json({ error: "Component not found" }, 404);
 
-    const allowedKeys = ["version", "props", "slots", "emits", "theme"];
-    const updateData: Record<string, any> = { updatedAt: new Date() };
-    for (const key of allowedKeys) {
-      if (body[key] !== undefined) {
-        updateData[key] = body[key];
-      }
-    }
+    const { version, props, slots, emits, theme } = parsed;
+    const updateData = {
+      updatedAt: new Date(),
+      ...(version !== undefined ? { version } : {}),
+      ...(props !== undefined ? { props } : {}),
+      ...(slots !== undefined ? { slots } : {}),
+      ...(emits !== undefined ? { emits } : {}),
+      ...(theme !== undefined ? { theme } : {}),
+    };
 
     const result = await db
       .update(componentMetadata)
@@ -130,20 +201,16 @@ docs.delete("/metadata/:componentName", async (c) => {
 
 docs.post("/render", async (c) => {
   try {
-    const body = await c.req.json<{
-      componentCode?: string;
-      framework?: string;
-      height?: string;
-      width?: string;
-    }>();
-    const componentCode = body.componentCode;
-    const framework = body.framework || "solid";
-    const height = body.height || "300px";
-    const width = body.width || "100%";
-
-    if (!componentCode || typeof componentCode !== "string") {
-      return c.json({ error: "componentCode is required" }, 400);
+    const raw = await readJson(c);
+    if (!raw.ok) return c.json({ error: raw.error }, 400);
+    const parsed = renderSchema(raw.data);
+    if (parsed instanceof type.errors) {
+      return c.json({ error: parsed.summary }, 400);
     }
+    const componentCode = parsed.componentCode;
+    const framework = parsed.framework || "solid";
+    const height = parsed.height || "300px";
+    const width = parsed.width || "100%";
 
     return c.json({
       rendered: {
@@ -162,13 +229,13 @@ docs.post("/render", async (c) => {
 docs.post("/validate-props", async (c) => {
   const db = getDb();
   try {
-    const body = await c.req.json<{ componentName?: string; props?: Record<string, any> }>();
-    const componentName = body.componentName;
-    const props = body.props;
-
-    if (!componentName || typeof componentName !== "string") {
-      return c.json({ error: "componentName is required" }, 400);
+    const raw = await readJson(c);
+    if (!raw.ok) return c.json({ error: raw.error }, 400);
+    const parsed = validatePropsSchema(raw.data);
+    if (parsed instanceof type.errors) {
+      return c.json({ error: parsed.summary }, 400);
     }
+    const { componentName, props } = parsed;
 
     const metadata = await db
       .select()
@@ -218,10 +285,26 @@ docs.put("/content/:pageId", async (c) => {
   const db = getDb();
   try {
     const pageId = c.req.param("pageId");
-    const body = await c.req.json<Record<string, any>>();
+    const raw = await readJson(c);
+    if (!raw.ok) return c.json({ error: raw.error }, 400);
+    const parsed = updateContentSchema(raw.data);
+    if (parsed instanceof type.errors) {
+      return c.json({ error: parsed.summary }, 400);
+    }
+    const { componentName, version, framework, filePath, props, slots, emits, theme } = parsed;
     const result = await db
       .update(componentMetadata)
-      .set({ ...body, updatedAt: new Date() })
+      .set({
+        updatedAt: new Date(),
+        ...(componentName !== undefined ? { componentName } : {}),
+        ...(version !== undefined ? { version } : {}),
+        ...(framework !== undefined ? { framework } : {}),
+        ...(filePath !== undefined ? { filePath } : {}),
+        ...(props !== undefined ? { props } : {}),
+        ...(slots !== undefined ? { slots } : {}),
+        ...(emits !== undefined ? { emits } : {}),
+        ...(theme !== undefined ? { theme } : {}),
+      })
       .where(eq(componentMetadata.id, pageId))
       .returning();
     return c.json({ content: result[0] });
@@ -233,8 +316,26 @@ docs.put("/content/:pageId", async (c) => {
 docs.post("/content", async (c) => {
   const db = getDb();
   try {
-    const body = await c.req.json<typeof componentMetadata.$inferInsert>();
-    const result = await db.insert(componentMetadata).values(body).returning();
+    const raw = await readJson(c);
+    if (!raw.ok) return c.json({ error: raw.error }, 400);
+    const parsed = createContentSchema(raw.data);
+    if (parsed instanceof type.errors) {
+      return c.json({ error: parsed.summary }, 400);
+    }
+    const { componentName, version, framework, filePath, props, slots, emits, theme } = parsed;
+    const result = await db
+      .insert(componentMetadata)
+      .values({
+        componentName,
+        version,
+        framework,
+        filePath,
+        props,
+        slots,
+        emits,
+        ...(theme !== undefined ? { theme } : {}),
+      })
+      .returning();
     return c.json({ content: result[0] });
   } catch (err: any) {
     return c.json({ error: err.message }, 500);

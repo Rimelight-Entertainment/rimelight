@@ -3,7 +3,7 @@ import { and, eq } from "drizzle-orm";
 import { getDb } from "#db";
 import { titleCurrencies } from "#db/schema/title-currencies";
 import { titleLedgerBatches, titleLedgerEntries } from "#db/schema/title-ledger";
-import { z } from "zod";
+import { type } from "arktype";
 import { t } from "@rimelight/i18n";
 import { clampBalance, currencyCapsFor } from "#api/title-currencies";
 import { itemCapsFor } from "#api/title-items";
@@ -26,16 +26,17 @@ import { playerExists, serverPlayerSchema } from "./server-player";
  */
 const MAX_ENTRIES = 32;
 
-const entrySchema = z.object({
-  kind: z.enum(["currency", "item"]),
-  id: z.string().uuid(),
-  delta: z.number().int().min(-1_000_000_000).max(1_000_000_000),
-  reason: z.string().trim().min(1).max(500),
+const entrySchema = type({
+  "+": "delete",
+  kind: "'currency' | 'item'",
+  id: "string.uuid",
+  delta: "-1000000000 <= number.integer <= 1000000000",
+  reason: type("string.trim").to("1 <= string <= 500"),
 });
-const applySchema = z.object({
+const applySchema = type({
   player: serverPlayerSchema,
-  requestId: z.string().uuid(),
-  entries: z.array(entrySchema).min(1).max(MAX_ENTRIES),
+  requestId: "string.uuid",
+  entries: entrySchema.array().atLeastLength(1).atMostLength(MAX_ENTRIES),
 });
 
 export const ledgerServerRoutes = new Hono<{
@@ -55,11 +56,11 @@ ledgerServerRoutes.post("/titles/:title/ledger/server/apply", requireGameServer,
   } catch {
     return c.json({ error: "Bad Request", message: t("api.message.body-must-be-json") }, 400);
   }
-  const parsed = applySchema.safeParse(body);
-  if (!parsed.success) {
+  const parsed = applySchema(body);
+  if (parsed instanceof type.errors) {
     return c.json({ error: "Bad Request", message: t("api.message.ledger-invalid") }, 400);
   }
-  const { requestId, entries, player } = parsed.data;
+  const { requestId, entries, player } = parsed;
   const userId = player;
   if (!(await playerExists(getDb(), userId))) {
     return c.json({ error: "Conflict", message: t("api.message.player-unknown") }, 409);
@@ -139,13 +140,13 @@ ledgerServerRoutes.post("/titles/:title/ledger/server/apply", requireGameServer,
   }
 });
 
-const grantExperienceSchema = z.object({
+const grantExperienceSchema = type({
   player: serverPlayerSchema,
-  requestId: z.string().uuid(),
-  proficiency: z.string().uuid(),
-  delta: z.number().int().min(-1_000_000_000).max(1_000_000_000),
-  engramCurrency: z.string().uuid(),
-  engram: z.number().int().min(0).max(1_000_000_000),
+  requestId: "string.uuid",
+  proficiency: "string.uuid",
+  delta: "-1000000000 <= number.integer <= 1000000000",
+  engramCurrency: "string.uuid",
+  engram: "0 <= number.integer <= 1000000000",
 });
 
 /**
@@ -169,19 +170,19 @@ ledgerServerRoutes.post(
     } catch {
       return c.json({ error: "Bad Request", message: t("api.message.body-must-be-json") }, 400);
     }
-    const parsed = grantExperienceSchema.safeParse(body);
+    const parsed = grantExperienceSchema(body);
     if (
-      !parsed.success ||
-      !proficiencyIdsFor(title as TitleSlug).includes(parsed.data.proficiency)
+      parsed instanceof type.errors ||
+      !proficiencyIdsFor(title as TitleSlug).includes(parsed.proficiency)
     ) {
       return c.json({ error: "Bad Request", message: t("api.message.proficiency-unknown") }, 400);
     }
-    const userId = parsed.data.player;
+    const userId = parsed.player;
     if (!(await playerExists(getDb(), userId))) {
       return c.json({ error: "Conflict", message: t("api.message.player-unknown") }, 409);
     }
     const gameServerId = c.var.gameServerId;
-    const { requestId, proficiency, delta, engramCurrency, engram } = parsed.data;
+    const { requestId, proficiency, delta, engramCurrency, engram } = parsed;
     const engramCap = currencyCapsFor(title as TitleSlug)[engramCurrency];
     if (engramCap === undefined) {
       return c.json({ error: "Bad Request", message: t("api.message.ledger-unknown") }, 400);
@@ -302,14 +303,14 @@ ledgerServerRoutes.post(
   },
 );
 
-const heroExperienceGrantSchema = z.object({
+const heroExperienceGrantSchema = type({
   player: serverPlayerSchema,
-  requestId: z.string().uuid(),
-  // The game's hero ids fail zod's strict RFC 4122 uuid() check, so the id is not validated as a uuid here. The game sends
+  requestId: "string.uuid",
+  // The game's hero ids fail strict RFC 4122 uuid checks, so the id is not validated as a uuid here. The game sends
   // uppercase; the catalogue and stored rows are lowercase.
-  heroId: z.string().transform((id) => id.toLowerCase()),
-  amount: z.number().int().min(-1_000_000_000).max(1_000_000_000),
-  pointTag: z.string().min(1),
+  heroId: type("string").pipe((id) => id.toLowerCase()),
+  amount: "-1000000000 <= number.integer <= 1000000000",
+  pointTag: "string >= 1",
 });
 
 /**
@@ -330,27 +331,25 @@ ledgerServerRoutes.post("/titles/:title/heroes/server/grant", requireGameServer,
   } catch {
     return c.json({ error: "Bad Request", message: t("api.message.body-must-be-json") }, 400);
   }
-  const parsed = heroExperienceGrantSchema.safeParse(body);
-  if (!parsed.success || !isHeroExperienceAmount(parsed.data.amount)) {
+  const parsed = heroExperienceGrantSchema(body);
+  if (parsed instanceof type.errors || !isHeroExperienceAmount(parsed.amount)) {
     return c.json({ error: "Bad Request", message: t("api.message.hero-experience-invalid") }, 400);
   }
   const [known] = await getDb()
     .select({ heroId: titleHeroCatalogue.heroId })
     .from(titleHeroCatalogue)
-    .where(
-      and(eq(titleHeroCatalogue.title, title), eq(titleHeroCatalogue.heroId, parsed.data.heroId)),
-    )
+    .where(and(eq(titleHeroCatalogue.title, title), eq(titleHeroCatalogue.heroId, parsed.heroId)))
     .limit(1);
   if (!known) {
     return c.json({ error: "Bad Request", message: t("api.message.hero-experience-invalid") }, 400);
   }
 
-  const userId = parsed.data.player;
+  const userId = parsed.player;
   if (!(await playerExists(getDb(), userId))) {
     return c.json({ error: "Conflict", message: t("api.message.player-unknown") }, 409);
   }
   const gameServerId = c.var.gameServerId;
-  const { requestId, heroId, amount, pointTag } = parsed.data;
+  const { requestId, heroId, amount, pointTag } = parsed;
   const request = { heroId, amount, pointTag };
   const key = and(
     eq(titleHeroes.userId, userId),

@@ -1,5 +1,6 @@
 import { Hono } from "hono";
 import { setCookie, deleteCookie } from "hono/cookie";
+import { type } from "arktype";
 import { decodeJwt } from "#auth/jwt";
 import {
   ambientEnv,
@@ -15,6 +16,21 @@ import {
 import { createSessionToken, getSession } from "#auth/session";
 import { syncAuth0UserToDb } from "#auth/sync-user";
 import { t } from "@rimelight/i18n";
+
+export const headlessLoginSchema = type({
+  "username?": "string | null | undefined",
+  "email?": "string | null | undefined",
+  password: "string > 0",
+});
+
+export const refreshTokenSchema = type({
+  "refresh_token?": "string | null | undefined",
+  "refreshToken?": "string | null | undefined",
+});
+
+const oauthStateSchema = type({
+  "returnTo?": "string | undefined",
+});
 
 const auth0Config = getAuth0Config(ambientEnv());
 const api = new Hono<{ Bindings: Env }>();
@@ -76,15 +92,15 @@ const handleHeadlessLogin = async (c: any) => {
     );
   }
   try {
-    const body = (await c.req.json().catch(() => ({}))) as {
-      username?: string;
-      email?: string;
-      password?: string;
-    };
-    const username = (body.username || body.email || "").trim();
-    const password = body.password;
+    const rawBody: unknown = await c.req.json().catch(() => null);
+    const parsed = headlessLoginSchema(rawBody);
+    if (parsed instanceof type.errors) {
+      return c.json({ error: "Bad Request", message: t("api.message.credentials-required") }, 400);
+    }
+    const username = (parsed.username || parsed.email || "").trim();
+    const password = parsed.password;
 
-    if (!username || !password) {
+    if (!username) {
       return c.json({ error: "Bad Request", message: t("api.message.credentials-required") }, 400);
     }
 
@@ -134,11 +150,15 @@ api.post("/refresh", async (c) => {
     );
   }
   try {
-    const body = (await c.req.json().catch(() => ({}))) as {
-      refresh_token?: string;
-      refreshToken?: string;
-    };
-    const refreshToken = (body.refresh_token || body.refreshToken || "").trim();
+    const rawBody: unknown = await c.req.json().catch(() => null);
+    const parsed = refreshTokenSchema(rawBody);
+    if (parsed instanceof type.errors) {
+      return c.json(
+        { error: "Bad Request", message: t("api.message.refresh-token-required") },
+        400,
+      );
+    }
+    const refreshToken = (parsed.refresh_token || parsed.refreshToken || "").trim();
 
     if (!refreshToken) {
       return c.json(
@@ -199,8 +219,8 @@ api.get("/callback", async (c) => {
   let returnTo = "/";
   if (stateParam) {
     try {
-      const parsed = JSON.parse(atob(stateParam));
-      if (parsed.returnTo && typeof parsed.returnTo === "string") {
+      const parsed = oauthStateSchema(JSON.parse(atob(stateParam)));
+      if (!(parsed instanceof type.errors) && parsed.returnTo) {
         returnTo = parsed.returnTo;
       }
     } catch {}

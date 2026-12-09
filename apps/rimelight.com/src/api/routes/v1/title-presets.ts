@@ -1,19 +1,24 @@
-import { z } from "zod";
+import { type } from "arktype";
 import type { TitlePresetRow } from "#db/schema/title-presets";
 import type { TitleSettingsDocument } from "#db/schema/title-settings";
-import { MAX_BODY_BYTES, NAME } from "./title-settings";
+import { MAX_BODY_BYTES } from "./title-settings";
 
 export const PRESET_SLOTS = 5;
 
 // Structure only: category -> key -> scalar (string, finite number or boolean). Null is not a preset value.
-const presetScalar = z.union([z.string().max(256), z.number(), z.boolean()]);
-export const presetSettingsSchema = z.record(
-  z.string().regex(NAME),
-  z.record(z.string().regex(NAME), presetScalar),
-);
+const presetScalar = type("string <= 256 | number | boolean");
+const presetCategorySchema = type({
+  "+": "reject",
+  "[/^[a-z][a-zA-Z0-9]{0,63}$/]": presetScalar,
+}).narrow((o, ctx) => !Array.isArray(o) || ctx.mustBe("an object"));
 
-export const presetBodySchema = z.object({
-  name: z.string().trim().min(1).max(32),
+export const presetSettingsSchema = type({
+  "+": "reject",
+  "[/^[a-z][a-zA-Z0-9]{0,63}$/]": presetCategorySchema,
+}).narrow((o, ctx) => !Array.isArray(o) || ctx.mustBe("an object"));
+
+export const presetBodySchema = type({
+  name: type("string.trim").to("1 <= string <= 32"),
   settings: presetSettingsSchema,
 });
 

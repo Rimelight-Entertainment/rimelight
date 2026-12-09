@@ -1,3 +1,4 @@
+import { type } from "arktype";
 import { describe, expect, it } from "vite-plus/test";
 import {
   byteLength,
@@ -7,10 +8,10 @@ import {
 
 describe("titleSettingsPatchSchema", () => {
   it("accepts a two-level document of scalars", () => {
-    const ok = titleSettingsPatchSchema.safeParse({
+    const ok = titleSettingsPatchSchema({
       audio: { masterVolume: 0.8, muted: false, label: "x", unset: null },
     });
-    expect(ok.success).toBe(true);
+    expect(ok instanceof type.errors).toBe(false);
   });
 
   it.each([
@@ -23,7 +24,7 @@ describe("titleSettingsPatchSchema", () => {
     ["non-finite number", { audio: { v: Number.POSITIVE_INFINITY } }],
     ["string over 256 chars", { audio: { s: "a".repeat(257) } }],
   ])("rejects %s", (_label, body) => {
-    expect(titleSettingsPatchSchema.safeParse(body).success).toBe(false);
+    expect(titleSettingsPatchSchema(body) instanceof type.errors).toBe(true);
   });
 });
 
