@@ -115,8 +115,13 @@ UPDATE pages SET content = (content #>> '{}')::jsonb
 UPDATE content_comments SET anchor = (anchor #>> '{}')::jsonb
   WHERE jsonb_typeof(anchor) = 'string' AND (anchor #>> '{}') ~ '^\s*[\[{]' AND pg_temp.json_text_is(anchor, 'object');
 
+-- audit_events is append-only: its guard trigger rejects every UPDATE. The owner approved lifting it for this repair
+-- only, inside this transaction, so a failure rolls back with the guard still on. The hash chain stays valid: each hash
+-- was computed over the detail object, and the stored text parses back to that same object.
+ALTER TABLE audit_events DISABLE TRIGGER audit_events_guard_update_delete;
 UPDATE audit_events SET detail = (detail #>> '{}')::jsonb
   WHERE jsonb_typeof(detail) = 'string' AND (detail #>> '{}') ~ '^\s*[\[{]' AND pg_temp.json_text_is(detail, 'object');
+ALTER TABLE audit_events ENABLE TRIGGER audit_events_guard_update_delete;
 
 UPDATE audit_settings SET value = (value #>> '{}')::jsonb
   WHERE jsonb_typeof(value) = 'string' AND (value #>> '{}') ~ '^\s*[\[{]' AND pg_temp.json_text_is(value, 'object');
