@@ -831,12 +831,15 @@ Web names win (D1) unless noted. Slint components are renamed and consumers fixe
 
 From phase 0 (2026-12-09):
 
-- **Q1. Modal-type overlays and `open`.** (a) Keep `inherits PopupWindow` with slots; Slint's API is `show()`/`close()`
-  plus `update-open`, a documented platform difference from the web's controlled `open`. (b) Modal inherits Rectangle with
-  an inline popup holding `@children`; controlled `open` works, and header/footer become exported parts
-  (`ModalHeader`, `ModalFooter`) placed in the content, as anchored overlays already do (4.4).
-- **Q2. DropdownMenu custom rows** through the exported `DropdownMenuPanel` (finding 2): accept as the Slint form of the
-  web's `itemSlot`?
-- **Q3. Rev bump.** Push `rimelight` branch `parity-phase0` so `rimelight-native` can pin it (the catalogue test needs it)?
+- **Q1. Modal-type overlays and `open`.** Owner (2026-12-09): one unified API on both sides; the web API may change
+  to get it (D6). Decide the shape in phase 1. The candidate that works on both: `open` + `update-open` stay (controlled,
+  as today on the web); the overlay holds `@children`/`children` only; header, body and footer are exported parts
+  (`ModalHeader`, `ModalBody`, `ModalFooter`) the caller places in the content, replacing the web's
+  `headerSlot`/`footerSlot`/`bodySlot`/`actionsSlot` props. On Slint the overlay inherits Rectangle with an inline popup
+  (controlled `open` works, finding 1); the same rule covers Slideover, Drawer, Confirm, CommandPalette and the
+  anchored overlays (4.4).
+- **Q2. DropdownMenu custom rows** (finding 2). Owner (2026-12-09): rethink in phase 1, together with Q1, so item
+  overlays (DropdownMenu, ContextMenu, Select, InputMenu) and modal overlays follow one composition rule.
+- **Q3. Rev bump.** Done 2026-12-09: `rimelight` branch `parity-phase0` pushed; `rimelight-native` `parity-phase0` pins it.
 
 Earlier questions were answered on 2026-12-08 (D8 to D15). The tier review lists (phase 1) are collected separately.
