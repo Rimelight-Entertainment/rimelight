@@ -493,7 +493,48 @@ carries them over as-is; the Space-side renderer reads the same bundle.
 conformance test (4.9) fails when a prop has no description or a component has no story, so the docs cannot be thin.
 `*.types.ts` JSDoc is generated from the spec, so editor hovers match the docs.
 
-### 4.11 Spec changes across repos
+### 4.11 App components: harvest and replace
+
+The library is not only what is in `@rimelight/ui` and `rimelight_ui` today. Space, Media and Personal, the shared
+feature packages and rimelight.com each built components of their own, and many duplicate a library component or
+each other. Parity covers them too.
+
+**Inventory (2026-12-09, exported or file-level Slint components; names only, to confirm in phase 1):**
+
+| Where | Components | Count |
+| ----- | ---------- | ----- |
+| Space (`apps/rimelight-space`) | pages, plus `Modal`, `FormField`, `SortHeader`, `StatusTag`, `ToolbarRule`, `FormatButton`, `PanelField`/`PanelRow`/`PanelValue`, `SectionTitle`/`ColumnTitle`/`CellText`, `CountBars`, `RecentIssue`, `HomeRow`, `WorkspaceSwitchRow`, `FocusOverlay`, `SpaceTray`, `UpdateWindow` | 47 |
+| Media (`apps/rimelight-media`, mostly `widgets.slint` and the page files) | `ToolButton`, `StageIconButton`, `ConfirmDialog`, `StatusBar`, `EmptyState`, `ColourLoupe`, `Swatch`, `Handle`, `Chip`, `PickerField`, `Tree`/`TreeRow`, `Section`/`KeyRow`/`FolderRow`, `SettingsModal`, `FileIcon`, `ColumnTitle`, `DetailLine`, `TrackPopup`/`SubtitlePopup`/`SpeedPopup`, `TrimHandle`, `WaveBars`, `Editor`/`MdLine`/`Preview`, `NavButton`, `SetupWindow`, `Tray` | 45 (21 exported) |
+| Personal (`apps/rimelight-personal`) | pages, plus `SettingsModal`, `SettingsSection`, `SettingsSubheader`, `ShortcutInfoRow`, `ProfilePresenceDot`, `PlaceholderPage`, `FocusCard`/`MetronomeCard`/`StretchCard`, `WorkspaceSwitchRow`, `FocusOverlay`, `PersonalTray`, `SetupWindow`, `UpdateWindow` | 31 |
+| `drive_ui` | `DriveToolbar`, `DriveFolderTree`, `DriveGrid`, `DriveList`, `DriveItemMenu`, `DriveInspector`, `DriveUsageBar`, `DriveUploadsPanel`, `DriveDropOverlay`, editors | 12 |
+| `audit_ui` | `AuditSwitch`, `AuditFilterField`, `AuditFilterBar`, `AuditLogTable`/`AuditLogRow`, `AuditBarList`, `AuditExportButtons`, panels and editors | 13 |
+| `canvas_ui` | `CanvasToolButton`, `CanvasChip`, `CanvasBusyChip`, `CanvasHandle`, `CanvasAvatars`, layers and panels | 14 |
+| `mail_ui`, `notebook_ui`, `tasks_ui` | pages, `NoteCardItem`, `TodoRowItem`, `PriorityWord`, `QuickTodoModal` | 11 |
+| rimelight.com (`src/components`) | `AppHeader`, `AppFooter`, `GuidesSidebar`, `WikiSidebar`, `StoreSidebar`, `NewsletterSignup`, `Turnstile`, `ColorTestingMatrix`, OG cards, and `dev/` (`ComponentAuditShell` plus one `*.audit.tsx` per library component at `/dev/components`) | ~20 plus 150 audits |
+
+**Classification.** Every app component gets one of four outcomes:
+
+| Class | Meaning | Examples (first read) |
+| ----- | ------- | --------------------- |
+| **Replace** | A copy of a library component. Delete it and use the library one, with `ui`/`class` strings for the local look. | Media `ConfirmDialog` → Confirm, `EmptyState` → Empty, `ToolButton`/`StageIconButton` → Button with `icon`; Space `Modal` → Modal, `FormField` → FormField, `StatusTag` → Badge, `ToolbarRule` → Separator, `SortHeader` → Table sorting, `CountBars` → BarChart; Personal `ProfilePresenceDot` → PresenceDot, `PlaceholderPage` → Empty; `AuditSwitch` → Switch, `AuditFilterBar` → FilterBar, `AuditLogTable` → Table, `AuditBarList` → BarChart; `DriveUsageBar` → Meter, `DriveFolderTree` → Tree, `DriveItemMenu` → DropdownMenu/ContextMenu, `DriveToolbar` → Toolbar; Media `Tree`/`TreeRow` → Tree; `PriorityWord` → Badge |
+| **Promote** | A generic pattern built in two or more places, or one the library lacks. It moves into the library (both platforms) or the shell, and every copy is replaced. | Settings set (Media `SettingsModal`/`Section`/`KeyRow`, Personal `SettingsModal`/`SettingsSection`/`SettingsSubheader`/`ShortcutInfoRow`); resize `Handle` (Media `Handle`/`TrimHandle`, `CanvasHandle`); status `Chip` (Media `Chip`, `CanvasChip`, `CanvasBusyChip`); key-value rows (Space `PanelField`/`PanelRow`/`PanelValue`, Media `DetailLine`) → DescriptionList; record rows (`HomeRow`, `RecentIssue`, `NoteCardItem`, `TodoRowItem`) → List item parts; file-kind icon (`FileIcon`, drive tiles) → Icon/AttachmentTile; drop zone (`DriveDropOverlay`) → FileUpload; uploads list → FileUpload parts; colour tools (`ColourLoupe`, `Swatch`, `PickerField`) → colour picker set; markdown editor (`Editor`/`MdLine`/`Preview`) against the web Editor; media controls (`WaveBars`, track/subtitle/speed popups) against the web Audio/Video |
+| **Shell** | Native app frame shared by the apps, platform-only (D2) with a reason. Moves into `rimelight_shell`, one copy. | `SetupWindow`, `UpdateWindow`, `FocusOverlay`, `WorkspaceSwitchRow`, `SpaceTray`/`PersonalTray`/Media `Tray` |
+| **Domain** | Feature UI (pages, editors, inspectors, canvas layers). It stays in its app or feature package, but is built only from library and shell parts. | The pages, `CanvasPage` and its layers, `DriveInspector`, `AuditVerifyPanel`, `MailPage`, Personal cards (as Card compositions) |
+
+rimelight.com follows the same rules: `AppHeader`, `AppFooter` and the sidebars become compositions of the library
+Header, Footer, Sidebar and NavigationMenu; `NewsletterSignup`, `Turnstile` and the OG cards stay as site Domain
+components; `ColorTestingMatrix` moves to the gallery's Foundations; `/dev/components` and its audits become the web
+gallery (5.2).
+
+**Rules that keep it from coming back** (checked in `ui_check` for Slint and the web lint):
+
+- App and feature-package markup uses no raw colours, lengths for paint, or font sizes: only `Tokens`, library
+  components and `ui`/`class` strings. Layout lengths for a page's own structure are allowed.
+- An app may not define a component whose name matches a library component or alias (`Modal`, `FormField`, `Chip`,
+  `ConfirmDialog`, `EmptyState`, `StatusBar`, `Tree`…).
+- A pattern found in a second app is promoted, not copied (the review lists in phase 1 record each one).
+
+### 4.12 Spec changes across repos
 
 Spec changes reach `rimelight-native` through the `rimelight_design` git revision. Every spec change that affects
 Slint lands in this repo first; the matching `rimelight-native` change bumps `rev` and fixes all Slint consumers in
@@ -515,8 +556,23 @@ site's `PreviewNode` (`apps/rimelight.com/src/components/docs/DocBlocks.tsx`).
 
 ### 5.2 Web gallery
 
-A new dev-only app, `rimelight/apps/gallery` (Vite + Solid, never deployed publicly). Not a route in rimelight.com,
-which carries auth, i18n routing, the CMS and SSR that a gallery does not need.
+A new app, `rimelight/apps/gallery` (Vite + Solid, static, hosted publicly under D10). Not a route in rimelight.com,
+which carries auth, i18n routing, the CMS and SSR that a gallery does not need. It grows out of the existing
+`/dev/components` page in rimelight.com (`components/dev/ComponentAuditShell.tsx` and one `*.audit.tsx` per
+component, with sandbox, scenarios, checklist and code tabs): the scenarios become spec stories, the sandbox becomes
+the props panel driven by the spec, the checklist becomes the definition of done (phase 5) shown per component, and
+the route in rimelight.com is removed once the gallery replaces it.
+
+**Server rendering and hydration.** The audit pages exist mainly to verify features and catch hydration errors, so the
+gallery renders every story the way rimelight.com does: on the server with Solid's SSR (`@solidjs/web`), then hydrated
+in the browser. A client-only gallery would never see a hydration error.
+
+- Dev: the Vite dev server renders each story request on the server and hydrates it, so hydration warnings show in the
+  browser console while working, as on rimelight.com.
+- Build: every story × variant is prerendered to static HTML (with the hydration script), so the hosted gallery stays
+  static files (D10) and still hydrates real server output.
+- A story can also be opened client-only (`?ssr=off`) to tell a hydration problem from a rendering one.
+- The story page marks itself `data-hydrated` when hydration finishes, so tests know when to check.
 
 - The same frame as the native gallery: sidebar of stories by section (Foundations, Components, Templates, Shell),
   toolbar with theme, locale, viewport (desktop/tablet/phone), text scale (100–200 %), reduced motion and chrome.
@@ -557,7 +613,11 @@ A parity job on both repos' CI (and runnable locally) for every story × variant
    - colour: sampled pixels at part centres and borders within a small ΔE;
    - image: a perceptual diff with anti-aliasing ignored, reported as a heatmap and a score, with a per-story
      threshold that only ratchets down.
-4. Results land in a JSON + HTML report that the Parity view reads.
+4. **Web-only checks**, on the prerendered (SSR) story pages: the run fails on any hydration warning or error, any
+   console error, any uncaught exception, and on a difference between the server HTML and the hydrated DOM (compared
+   after `data-hydrated`, ignoring generated ids). The same pass runs the story's interaction steps (open, select,
+   type, keyboard) where the story defines them, and an axe accessibility check.
+5. Results land in a JSON + HTML report that the Parity view reads.
 
 The `data-part` attribute (web) and element ids (Slint) come from the spec's theme slot names, so the two line up by
 construction.
@@ -605,8 +665,12 @@ build time from the same theme data (same usage, no runtime parsing).
    owner into grouped review lists (one list per tier), not one question at a time.
 4. Mark platform-only components with reasons (D2).
 5. Remove `components.yaml`; the gallery test reads the spec.
+6. App audit (4.11): list every component defined in Space, Media, Personal, the `*_ui` packages and rimelight.com,
+   with what it renders and where it is used; classify each as Replace, Promote, Shell or Domain; add the Promote ones
+   to the spec (and to the tier table below); put the list in the review lists.
 
-Exit: every component has a spec file; the owner has approved the review lists.
+Exit: every library component and every promoted app pattern has a spec file; every app component is classified; the
+owner has approved the review lists.
 
 ### Phase 2: utilities and themes as data
 
@@ -625,7 +689,6 @@ spikes draw entirely from `Ui`.
 1. Generate web prop types, Slint enums/structs/interfaces/globals, icon tables, locale tables.
 2. Conformance tests on both sides (4.9), starting in report mode, so they list every mismatch without failing.
 3. Switch each tier's components to failing mode as the tier is migrated (phase 5).
-
 4. Icons (4.5): build the Rimelight Iconify collection from the 15 non-Lucide icons and the brand logos, pin one
    Lucide version, rename the native Lucide copies to their current Lucide names in every consumer, and generate the
    Slint `Icons` global and SVGs from the JSON.
@@ -649,7 +712,11 @@ Exit: any story can be opened side by side in a browser, and the parity report r
 ### Phase 5: migrate components, tier by tier
 
 Per tier: spec → web change → Slint change → every consumer fixed (rimelight.com, Space, Media, Personal, the `*_ui`
-packages) → stories on both sides → conformance and parity switched to failing for the tier.
+packages) → the app components classified Replace for this tier's components deleted and their uses switched →
+stories on both sides → conformance and parity switched to failing for the tier. Promoted app patterns join the tier
+of the library component closest to them (the Settings set with tier 5, Handle and DescriptionList with tier 4, the
+colour tools and media controls with tier 6). The Shell group (SetupWindow, UpdateWindow, FocusOverlay,
+WorkspaceSwitchRow, Tray) moves into `rimelight_shell` with tier 5.
 
 | Tier | Components                                                                                                           |
 | ---- | -------------------------------------------------------------------------------------------------------------------- |
@@ -680,7 +747,8 @@ Definition of done for one component:
 
 1. Review every platform-only tag.
 2. Conformance and parity in failing mode for all components.
-3. A short contributor guide in this README: how to add or change a component (spec first, regenerate, both sides,
+3. App rules (4.11) in failing mode: no duplicate library names, no raw paint in app or feature-package markup.
+4. A short contributor guide in this README: how to add or change a component (spec first, regenerate, both sides,
    stories, parity).
 
 ## 7. Proposed canonical names
