@@ -64,8 +64,7 @@ async function taxonomyNamesProblem(
   const names = featuresPatch?.["taxonomies"];
   if (!Array.isArray(names) || names.length === 0) return null;
   const requested = names as string[];
-  const rows =
-    await sql`SELECT slug FROM taxonomies WHERE slug = ANY(${requested}::text[])`;
+  const rows = await sql`SELECT slug FROM taxonomies WHERE slug = ANY(${requested}::text[])`;
   return unknownTaxonomyMessage(
     requested,
     rows.map((r) => String((r as Row)["slug"])),

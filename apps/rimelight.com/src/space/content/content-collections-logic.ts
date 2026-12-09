@@ -47,10 +47,7 @@ export function featuresProblem(features: Record<string, unknown>): string | nul
   }
   if ("taxonomies" in features) {
     const names = features["taxonomies"];
-    if (
-      !Array.isArray(names) ||
-      names.some((n) => typeof n !== "string" || n.trim() === "")
-    ) {
+    if (!Array.isArray(names) || names.some((n) => typeof n !== "string" || n.trim() === "")) {
       return "features.taxonomies is an array of taxonomy names.";
     }
   }

@@ -179,9 +179,7 @@ export const RadarChartBlock: Component<RadarChartBlockProps> = (props) => {
             {(axis, i) => {
               const pt = () => pointAt(i(), RADIUS + LABEL_GAP);
               const text = () =>
-                isSingle()
-                  ? `${axis.label} ${clampValue(series()[0]?.values?.[i()])}`
-                  : axis.label;
+                isSingle() ? `${axis.label} ${clampValue(series()[0]?.values?.[i()])}` : axis.label;
               return (
                 <text
                   x={fmt(pt().x)}

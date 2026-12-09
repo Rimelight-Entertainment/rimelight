@@ -171,7 +171,11 @@ describe("collection body", () => {
       "create",
     );
     expect(pattern.ok).toBe(true);
-    if (pattern.ok) expect(pattern.values.featuresPatch).toEqual({ routable: "/news/{slug}", labelPlural: "News" });
+    if (pattern.ok)
+      expect(pattern.values.featuresPatch).toEqual({
+        routable: "/news/{slug}",
+        labelPlural: "News",
+      });
     expect(parseCollectionBody({ features: { routable: false } }, "update").ok).toBe(true);
   });
 
