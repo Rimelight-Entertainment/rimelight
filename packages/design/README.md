@@ -58,23 +58,23 @@ the usage and the result match.
 
 ### Owner decisions (2026-12-08)
 
-| #   | Decision                                                                                                              |
-| --- | --------------------------------------------------------------------------------------------------------------------- |
-| D1  | Spec first. One machine-readable component spec is the source of truth. It starts from the **web vocabulary** (D5 in audit.md), and Slint renames to match. |
-| D2  | Full parity. Every component exists on both sides. A component may be platform-only only when the spec says so and gives a reason (for example the phone/window/browser mockups on the web, the window chrome and tray on native). |
-| D3  | Enforcement: spec, generated code and CI checks on both repos, plus visual parity testing.                          |
-| D4  | Slint's experimental `named-slots` and `interfaces` features are adopted. Slint stays pinned (`=1.19.1`); every Slint upgrade checks the experimental syntax. |
-| D5  | Per-instance customisation uses **the same utility strings on both sides**: `ui: { root: "p-4 bg-elevated" }` and `class: "max-w-md"`. Slint resolves them at run time from the shared tables. |
-| D6  | Nothing is out of scope for change. Either side may be restructured to reach parity. No compatibility layers, aliases or shims: the new API goes in, and every consumer is fixed in the same change (web deprecated Button aliases included). |
-| D7  | Shared components carry no app-specific flags (`on-sidebar`, `ghost-toggle`, `show-x`). A per-app look is a `ui`/`class` string or a composition of exported parts. |
-| D8  | The spec is JSON, one file per component in `spec/components/`.                                                     |
+| #   | Decision                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| --- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| D1  | Spec first. One machine-readable component spec is the source of truth. It starts from the **web vocabulary** (D5 in audit.md), and Slint renames to match.                                                                                                                                                                                                                                                                       |
+| D2  | Full parity. Every component exists on both sides. A component may be platform-only only when the spec says so and gives a reason (for example the phone/window/browser mockups on the web, the window chrome and tray on native).                                                                                                                                                                                                |
+| D3  | Enforcement: spec, generated code and CI checks on both repos, plus visual parity testing.                                                                                                                                                                                                                                                                                                                                        |
+| D4  | Slint's experimental `named-slots` and `interfaces` features are adopted. Slint stays pinned (`=1.19.1`); every Slint upgrade checks the experimental syntax.                                                                                                                                                                                                                                                                     |
+| D5  | Per-instance customisation uses **the same utility strings on both sides**: `ui: { root: "p-4 bg-elevated" }` and `class: "max-w-md"`. Slint resolves them at run time from the shared tables.                                                                                                                                                                                                                                    |
+| D6  | Nothing is out of scope for change. Either side may be restructured to reach parity. No compatibility layers, aliases or shims: the new API goes in, and every consumer is fixed in the same change (web deprecated Button aliases included).                                                                                                                                                                                     |
+| D7  | Shared components carry no app-specific flags (`on-sidebar`, `ghost-toggle`, `show-x`). A per-app look is a `ui`/`class` string or a composition of exported parts.                                                                                                                                                                                                                                                               |
+| D8  | The spec is JSON, one file per component in `spec/components/`.                                                                                                                                                                                                                                                                                                                                                                   |
 | D9  | IconButton folds into Button (`icon` with no label, which requires `tooltip`, on both sides). ButtonGroup and SegmentedControl fold into FieldGroup with Buttons using `active`. Owner rulings of 2026-12-10 add the other folds: Password into Input, Steps into Stepper, DatePicker and DateRangePicker into InputDate, TimePicker into InputTime, TagsInput into InputTags, PinInput into InputPin, and Drawer into Slideover. |
-| D10 | The web gallery is hosted publicly as static files on Cloudflare.                                                    |
-| D11 | Docs pages show the web render live and code tabs for both platforms (TSX and Slint). No Slint preview in the docs; the side-by-side view lives in the gallery. |
-| D12 | The design package stays in the web monorepo. `rimelight-native` keeps the pinned git dependency, with an xtask command for the `rev` bump. |
-| D13 | The Rimelight Iconify collection lives inside this package (`icons/`) and is published with it.                     |
-| D14 | Custom icons follow Lucide's drawing rules, checked by the build. Brand logos are exempt and marked multicolour.      |
-| D15 | Every component in the spec gets an automatic docs page. CMS entries only add prose around it.                      |
+| D10 | The web gallery is hosted publicly as static files on Cloudflare.                                                                                                                                                                                                                                                                                                                                                                 |
+| D11 | Docs pages show the web render live and code tabs for both platforms (TSX and Slint). No Slint preview in the docs; the side-by-side view lives in the gallery.                                                                                                                                                                                                                                                                   |
+| D12 | The design package stays in the web monorepo. `rimelight-native` keeps the pinned git dependency, with an xtask command for the `rev` bump.                                                                                                                                                                                                                                                                                       |
+| D13 | The Rimelight Iconify collection lives inside this package (`icons/`) and is published with it.                                                                                                                                                                                                                                                                                                                                   |
+| D14 | Custom icons follow Lucide's drawing rules, checked by the build. Brand logos are exempt and marked multicolour.                                                                                                                                                                                                                                                                                                                  |
+| D15 | Every component in the spec gets an automatic docs page. CMS entries only add prose around it.                                                                                                                                                                                                                                                                                                                                    |
 
 **Owner decisions (2026-12-10)**
 
@@ -94,18 +94,18 @@ the usage and the result match.
 
 ### Repos and paths
 
-| What                     | Where                                                                                              |
-| ------------------------ | -------------------------------------------------------------------------------------------------- |
-| Web library              | `rimelight/packages/ui` (`@rimelight/ui`, about 150 components in `src/components/<name>/`)        |
-| Web component meta       | `rimelight/packages/ui/src/meta` (extracts props, slots, emits and theme from the sources; `scripts/generate-meta.ts`) |
-| Design tokens and catalogue | `rimelight/packages/design` (this package)                                                      |
-| Slint library            | `rimelight-native/packages/ui/rimelight_ui` (about 70 `.slint` components in `ui/components/`)     |
-| Slint shell parts        | `rimelight-native/packages/ui/rimelight_shell`                                                     |
-| Slint rules in Rust      | `rimelight-native/packages/ui/rimelight_ui_kit`                                                   |
-| Slint compile check      | `rimelight-native/packages/ui_check` (instantiates every component; enforces the shared ScrollView) |
-| Slint gallery            | `rimelight-native/packages/gallery` (interpreter, hot reload, headless `--screenshot`)              |
-| Slint consumers          | Space, Media, Personal (`rimelight-native/apps/*`) and the `*_ui` packages (drive, mail, canvas, audit, notebook, tasks) |
-| Web consumer             | `rimelight/apps/rimelight.com`                                                                     |
+| What                        | Where                                                                                                                    |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Web library                 | `rimelight/packages/ui` (`@rimelight/ui`, about 150 components in `src/components/<name>/`)                              |
+| Web component meta          | `rimelight/packages/ui/src/meta` (extracts props, slots, emits and theme from the sources; `scripts/generate-meta.ts`)   |
+| Design tokens and catalogue | `rimelight/packages/design` (this package)                                                                               |
+| Slint library               | `rimelight-native/packages/ui/rimelight_ui` (about 70 `.slint` components in `ui/components/`)                           |
+| Slint shell parts           | `rimelight-native/packages/ui/rimelight_shell`                                                                           |
+| Slint rules in Rust         | `rimelight-native/packages/ui/rimelight_ui_kit`                                                                          |
+| Slint compile check         | `rimelight-native/packages/ui_check` (instantiates every component; enforces the shared ScrollView)                      |
+| Slint gallery               | `rimelight-native/packages/gallery` (interpreter, hot reload, headless `--screenshot`)                                   |
+| Slint consumers             | Space, Media, Personal (`rimelight-native/apps/*`) and the `*_ui` packages (drive, mail, canvas, audit, notebook, tasks) |
+| Web consumer                | `rimelight/apps/rimelight.com`                                                                                           |
 
 `rimelight-native` takes `rimelight_design` as a git dependency pinned to a commit of this repo
 (`rimelight-native/Cargo.toml`, `rev = "d1231382…"`). The gallery's catalogue test reads `components.yaml` through that
@@ -138,32 +138,32 @@ checkout.
 
 ### How the web library is used (rimelight.com, 2026-12-08)
 
-| Feature                  | Uses | Notes                                                                                              |
-| ------------------------ | ---- | -------------------------------------------------------------------------------------------------- |
-| Slot props (`xSlot`)     | ~250 | Most used: footer 29, leading 28, trailing 24, trigger 22, body 22                                 |
-| Render-function slots    | ~70  | `triggerSlot={(ctx) => …}`, and per-item ones: `itemSlot`, `daySlot`, `monthCellSlot`, `itemLeadingSlot` |
-| `ui={{ slot: "…" }}`     | 68   | Title colour, padding, background, outline, border, radius, height                                 |
-| `class` on components    | 99   | Mostly layout (`w-full`, `max-w-md`, `h-10`, `min-w-44`), some text size                           |
-| `as`                     | 24   | Polymorphic tag                                                                                    |
+| Feature               | Uses | Notes                                                                                                    |
+| --------------------- | ---- | -------------------------------------------------------------------------------------------------------- |
+| Slot props (`xSlot`)  | ~250 | Most used: footer 29, leading 28, trailing 24, trigger 22, body 22                                       |
+| Render-function slots | ~70  | `triggerSlot={(ctx) => …}`, and per-item ones: `itemSlot`, `daySlot`, `monthCellSlot`, `itemLeadingSlot` |
+| `ui={{ slot: "…" }}`  | 68   | Title colour, padding, background, outline, border, radius, height                                       |
+| `class` on components | 99   | Mostly layout (`w-full`, `max-w-md`, `h-10`, `min-w-44`), some text size                                 |
+| `as`                  | 24   | Polymorphic tag                                                                                          |
 
 ## 3. What Slint 1.19.1 can do (verified)
 
 Checked against the `i-slint-compiler-1.19.1` sources and with throw-away probes on `slint-viewer 1.19.1
 --screenshot` (2026-12-08).
 
-| Web feature                                   | Slint way                                                                                         | Verified |
-| --------------------------------------------- | ------------------------------------------------------------------------------------------------- | -------- |
-| Several named slots                           | `slot header; slot footer;` declared, placed as `header {}`, filled as `header << Thing {}`       | probe    |
-| Slot default content                          | `slot header << Text { text: root.title; }`                                                       | probe    |
-| Render-function slot with context             | Typed slot: `slot <TriggerCtx> trigger;` with an `interface`; the host binds `trigger { open: root.open; toggle => {…} }`, the caller's element reads them | probe    |
-| Slots in overlays                             | The overlay **is** the popup: `component Dialog inherits PopupWindow { slot header; slot footer; … }` | probe    |
-| Anchored overlay with a trigger               | Trigger is a typed slot outside the popup; content is `@children` inside an inline `PopupWindow`  | probe    |
-| Per-item slot (`itemSlot`)                    | The item loop sits in a slot's default content; the caller replaces the whole slot with its own loop of the exported item part | probe    |
-| Partial style objects                         | Partial struct literals: missing fields take their default                                        | probe    |
-| Conditional rendering (`<Show>`, link vs button) | `if cond : Element {}`                                                                         | yes      |
-| Open a URL                                    | `Platform.open-url(url)`                                                                          | source   |
-| Runtime lookups (icons, utility strings)      | `pure callback` on a global, implemented in Rust                                                  | known    |
-| Element geometry for tests                    | `i-slint-backend-testing` `ElementHandle::find_by_element_id`, `size()`, `absolute_position()`   | source   |
+| Web feature                                      | Slint way                                                                                                                                                  | Verified |
+| ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
+| Several named slots                              | `slot header; slot footer;` declared, placed as `header {}`, filled as `header << Thing {}`                                                                | probe    |
+| Slot default content                             | `slot header << Text { text: root.title; }`                                                                                                                | probe    |
+| Render-function slot with context                | Typed slot: `slot <TriggerCtx> trigger;` with an `interface`; the host binds `trigger { open: root.open; toggle => {…} }`, the caller's element reads them | probe    |
+| Slots in overlays                                | The overlay **is** the popup: `component Dialog inherits PopupWindow { slot header; slot footer; … }`                                                      | probe    |
+| Anchored overlay with a trigger                  | Trigger is a typed slot outside the popup; content is `@children` inside an inline `PopupWindow`                                                           | probe    |
+| Per-item slot (`itemSlot`)                       | The item loop sits in a slot's default content; the caller replaces the whole slot with its own loop of the exported item part                             | probe    |
+| Partial style objects                            | Partial struct literals: missing fields take their default                                                                                                 | probe    |
+| Conditional rendering (`<Show>`, link vs button) | `if cond : Element {}`                                                                                                                                     | yes      |
+| Open a URL                                       | `Platform.open-url(url)`                                                                                                                                   | source   |
+| Runtime lookups (icons, utility strings)         | `pure callback` on a global, implemented in Rust                                                                                                           | known    |
+| Element geometry for tests                       | `i-slint-backend-testing` `ElementHandle::find_by_element_id`, `size()`, `absolute_position()`                                                             | source   |
 
 Limits that shape the design:
 
@@ -242,36 +242,36 @@ One JSON file per component in `spec/components/`. JSON, so `generate.ts` keeps 
 
 #### Naming rules
 
-| Concept            | Spec / web                       | Slint                                     |
-| ------------------ | -------------------------------- | ----------------------------------------- |
-| Component          | `Button` (file `RLButton`)       | `Button`                                  |
-| Prop               | `leadingIcon`                    | `leading-icon`                            |
-| Slot               | `leading` (web prop `leadingSlot`) | `slot leading;` (filled `leading << …`) |
-| Default slot       | `children`                       | `@children`                               |
-| Event              | `click` (web prop `onClick`)     | `callback click();`                       |
-| Controlled value   | `open` + `onUpdateOpen` (one value; no `defaultX` props, 2026-12-10) | `in-out property <bool> open` + `callback update-open(bool)` |
-| Enum value         | `"solid"`                        | `ButtonVariant.solid`                     |
-| Part               | `RLMenuItem`                     | `MenuItem`                                |
+| Concept          | Spec / web                                                           | Slint                                                        |
+| ---------------- | -------------------------------------------------------------------- | ------------------------------------------------------------ |
+| Component        | `Button` (file `RLButton`)                                           | `Button`                                                     |
+| Prop             | `leadingIcon`                                                        | `leading-icon`                                               |
+| Slot             | `leading` (web prop `leadingSlot`)                                   | `slot leading;` (filled `leading << …`)                      |
+| Default slot     | `children`                                                           | `@children`                                                  |
+| Event            | `click` (web prop `onClick`)                                         | `callback click();`                                          |
+| Controlled value | `open` + `onUpdateOpen` (one value; no `defaultX` props, 2026-12-10) | `in-out property <bool> open` + `callback update-open(bool)` |
+| Enum value       | `"solid"`                                                            | `ButtonVariant.solid`                                        |
+| Part             | `RLMenuItem`                                                         | `MenuItem`                                                   |
 
 The web's `onUpdate:x` pattern maps to one `in-out` property: the Slint caller binds it two-way (`<=>`). Every
 controlled value is one value; the web `defaultX` props are removed (2026-12-10).
 
 #### Type mapping
 
-| Spec type        | TypeScript                     | Slint                                                         |
-| ---------------- | ------------------------------ | ------------------------------------------------------------- |
-| `string`         | `string`                       | `string`                                                      |
-| `bool`           | `boolean`                      | `bool`                                                        |
-| `int` / `float`  | `number`                       | `int` / `float`                                               |
-| `length`         | `number` (px)                  | `length`                                                      |
-| `{ enum: […] }`  | string union                   | generated `enum` (`ButtonVariant`)                            |
-| `palette`        | `"primary" \| … \| "neutral"`  | generated `enum Palette`                                      |
-| `size`           | `"xs" \| … \| "xl"`            | generated `enum Size`                                         |
-| `icon`           | `string` (icon name)           | `string`, resolved by `Icons.icon-for(name)`                  |
-| `[Struct]`       | `Struct[]`                     | `[Struct]` model                                              |
-| `[string]` (also `[int]`, `[float]`, `[bool]`) | `string[]` | `[string]` array (a model of values, e.g. the `value` of InputMenu or CheckboxGroup) |
-| `date`/`time`    | ISO string                     | `string` (ISO), helpers in Rust                               |
-| optional         | `undefined`                    | the spec default (Slint has no undefined); a three-way choice is an enum with `auto` |
+| Spec type                                      | TypeScript                    | Slint                                                                                |
+| ---------------------------------------------- | ----------------------------- | ------------------------------------------------------------------------------------ |
+| `string`                                       | `string`                      | `string`                                                                             |
+| `bool`                                         | `boolean`                     | `bool`                                                                               |
+| `int` / `float`                                | `number`                      | `int` / `float`                                                                      |
+| `length`                                       | `number` (px)                 | `length`                                                                             |
+| `{ enum: […] }`                                | string union                  | generated `enum` (`ButtonVariant`)                                                   |
+| `palette`                                      | `"primary" \| … \| "neutral"` | generated `enum Palette`                                                             |
+| `size`                                         | `"xs" \| … \| "xl"`           | generated `enum Size`                                                                |
+| `icon`                                         | `string` (icon name)          | `string`, resolved by `Icons.icon-for(name)`                                         |
+| `[Struct]`                                     | `Struct[]`                    | `[Struct]` model                                                                     |
+| `[string]` (also `[int]`, `[float]`, `[bool]`) | `string[]`                    | `[string]` array (a model of values, e.g. the `value` of InputMenu or CheckboxGroup) |
+| `date`/`time`                                  | ISO string                    | `string` (ISO), helpers in Rust                                                      |
+| optional                                       | `undefined`                   | the spec default (Slint has no undefined); a three-way choice is an enum with `auto` |
 
 Every prop has a default in the spec. "Unset" means "the default".
 
@@ -292,8 +292,9 @@ property <TextStyle> label-style: Ui.text("button", "label", root.variant-key, r
 Rectangle { background: root-style.background; border-radius: root-style.radius; … }
 ```
 
-  `variant-key` is the variant selection as a string (`"variant=solid color=primary size=md"`), built by one
-  generated function per component.
+`variant-key` is the variant selection as a string (`"variant=solid color=primary size=md"`), built by one
+generated function per component.
+
 - App-wide overrides (the web `UIConfig.ui.<component>` and `UIConfig.icons`) use one JSON shape on both sides. The web
   reads it from the Vite plugin config as today. Slint apps pass the same JSON to `rimelight_ui_kit::ui::configure`.
 - Slint-only geometry that is not style (a popup's anchor gap, a list's virtualisation) stays in the component.
@@ -305,18 +306,18 @@ from `tokens.json`, so `p-4`, `rounded-md`, `bg-elevated`, `text-primary-500` re
 
 **Families** (the final list is fixed in phase 2; each utility is either mapped or marked web-only):
 
-| Family      | Examples                                                         | Slint target                                   |
-| ----------- | ---------------------------------------------------------------- | ---------------------------------------------- |
-| Spacing     | `p-4 px-2 pt-1 gap-2 space-y-2`                                  | layout padding and spacing                     |
-| Margin      | `m-2 mt-4 -ms-px`                                                | root wrapper offset; adds to the preferred size |
-| Sizing      | `w-full w-64 h-10 min-w-44 max-w-md size-6 aspect-video h-[336px]` | width/height/min/max/preferred, stretch       |
-| Colour      | `bg-elevated bg-primary/10 text-muted border-default outline-primary` | brush/colour from roles, palettes and ramps; `/NN` is alpha |
-| Border      | `border border-2 border-x rounded-md rounded-full rounded-t-none` | border width, colour, per-corner radius        |
-| Outline/ring | `outline-2 outline-offset-2 ring ring-inset`                    | an outline rectangle drawn by the component    |
-| Text        | `text-sm font-medium leading-none truncate uppercase text-center` | font size, weight, family, elide, transform, alignment |
-| Effects     | `shadow-md opacity-75 backdrop-blur`                              | drop shadow, opacity, backdrop blur            |
-| Visibility  | `hidden sr-only`                                                  | `visible`, accessible-only text                |
-| Alignment   | `justify-between items-center self-end`                           | layout alignment of the component's own layout |
+| Family       | Examples                                                              | Slint target                                                |
+| ------------ | --------------------------------------------------------------------- | ----------------------------------------------------------- |
+| Spacing      | `p-4 px-2 pt-1 gap-2 space-y-2`                                       | layout padding and spacing                                  |
+| Margin       | `m-2 mt-4 -ms-px`                                                     | root wrapper offset; adds to the preferred size             |
+| Sizing       | `w-full w-64 h-10 min-w-44 max-w-md size-6 aspect-video h-[336px]`    | width/height/min/max/preferred, stretch                     |
+| Colour       | `bg-elevated bg-primary/10 text-muted border-default outline-primary` | brush/colour from roles, palettes and ramps; `/NN` is alpha |
+| Border       | `border border-2 border-x rounded-md rounded-full rounded-t-none`     | border width, colour, per-corner radius                     |
+| Outline/ring | `outline-2 outline-offset-2 ring ring-inset`                          | an outline rectangle drawn by the component                 |
+| Text         | `text-sm font-medium leading-none truncate uppercase text-center`     | font size, weight, family, elide, transform, alignment      |
+| Effects      | `shadow-md opacity-75 backdrop-blur`                                  | drop shadow, opacity, backdrop blur                         |
+| Visibility   | `hidden sr-only`                                                      | `visible`, accessible-only text                             |
+| Alignment    | `justify-between items-center self-end`                               | layout alignment of the component's own layout              |
 
 **Modifiers:** `hover:` `active:` `focus-visible:` `disabled:` `aria-selected:`/`data-[state=open]:` (mapped to
 `selected`, `open`, `checked`, `invalid`), `dark:`, breakpoints `sm: md: lg:` (from the viewport width), group
@@ -385,12 +386,12 @@ export global Ui {
 
 **Options.**
 
-| Option | What it means | Verdict |
-| ------ | ------------- | ------- |
-| A. Keep both as they are, sync by hand | Two icon sets that drift; custom icons missing on the web | No |
+| Option                                                                                            | What it means                                                                                   | Verdict         |
+| ------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | --------------- |
+| A. Keep both as they are, sync by hand                                                            | Two icon sets that drift; custom icons missing on the web                                       | No              |
 | B. Own Iconify collection for custom icons only, Lucide from `@iconify-json/lucide` on both sides | Custom icons get the `rimelight:` prefix; Lucide stays `lucide:`; both sides read the same JSON | **Recommended** |
-| C. One merged `rimelight` collection holding Lucide plus custom | One prefix, but we re-publish Lucide on every Lucide release and hide where an icon comes from | No |
-| D. Publish the custom collection to the public Iconify API | Not needed: UnoCSS and the Slint generator both read the JSON at build time, offline | Optional later |
+| C. One merged `rimelight` collection holding Lucide plus custom                                   | One prefix, but we re-publish Lucide on every Lucide release and hide where an icon comes from  | No              |
+| D. Publish the custom collection to the public Iconify API                                        | Not needed: UnoCSS and the Slint generator both read the JSON at build time, offline            | Optional later  |
 
 **Recommended design (B).**
 
@@ -437,17 +438,17 @@ the gallery: a story variant sets the `UiState` directly through a gallery-only 
 
 ### 4.9 Generated code and checks
 
-| Output                                              | Side  | Check                                                         |
-| --------------------------------------------------- | ----- | ------------------------------------------------------------- |
-| `*.types.ts` prop types with doc comments            | web   | `tsc`; `generate.ts --check` fails when stale                 |
-| Theme data for `defineTheme`                         | web   | stale check                                                   |
-| Utility allow-list and lint rule                     | web   | lint in `vpr check`                                           |
-| `ui/generated/*.slint`: enums, structs, slot interfaces, `Ui`/`UiStrings` globals, variant-key helpers | slint | `ui_check` compiles them |
-| `rimelight_design` Rust: utility tables, theme tables, spec as data | rust | unit tests in the crate                         |
-| Web conformance: meta extractor output vs spec       | web   | `vpr test` fails on any prop, slot, event or default that differs |
-| Slint conformance: `slint-interpreter` `ComponentDefinition` properties and callbacks vs spec | rust | test in `rimelight_gallery` (replaces `catalogue.rs`) |
-| Story coverage: every `done` component has stories on both sides with the same ids | both | gallery tests                     |
-| Visual and geometry parity (section 5)               | both  | parity job                                                    |
+| Output                                                                                                 | Side  | Check                                                             |
+| ------------------------------------------------------------------------------------------------------ | ----- | ----------------------------------------------------------------- |
+| `*.types.ts` prop types with doc comments                                                              | web   | `tsc`; `generate.ts --check` fails when stale                     |
+| Theme data for `defineTheme`                                                                           | web   | stale check                                                       |
+| Utility allow-list and lint rule                                                                       | web   | lint in `vpr check`                                               |
+| `ui/generated/*.slint`: enums, structs, slot interfaces, `Ui`/`UiStrings` globals, variant-key helpers | slint | `ui_check` compiles them                                          |
+| `rimelight_design` Rust: utility tables, theme tables, spec as data                                    | rust  | unit tests in the crate                                           |
+| Web conformance: meta extractor output vs spec                                                         | web   | `vpr test` fails on any prop, slot, event or default that differs |
+| Slint conformance: `slint-interpreter` `ComponentDefinition` properties and callbacks vs spec          | rust  | test in `rimelight_gallery` (replaces `catalogue.rs`)             |
+| Story coverage: every `done` component has stories on both sides with the same ids                     | both  | gallery tests                                                     |
+| Visual and geometry parity (section 5)                                                                 | both  | parity job                                                        |
 
 ### 4.10 Documentation from the spec
 
@@ -465,18 +466,18 @@ with no doc edit.
 
 **What the spec carries for docs** (on top of 4.1):
 
-| Field                | Shown as                                                                                   |
-| -------------------- | ------------------------------------------------------------------------------------------ |
-| `description`, `category`                 | page header, search, navigation                                           |
-| props/slots/events/model/controlled  | API tables with both spellings (`leadingIcon` / `leading-icon`), types, defaults, platform tags |
-| `theme`              | anatomy (the theme slots, which are also the `data-part` names and Slint element ids), the variant matrix rendered live, the theme config to copy |
-| `keyboard`, `a11y`   | keyboard table, accessibility notes, platform gaps                                         |
-| `strings`            | built-in texts and their locale keys                                                       |
-| `tokens` (computed)  | tokens the theme uses, linked to the Foundations pages                                     |
-| `platforms`, `excluded` | availability badges and the reason for an exclusion                                      |
-| `guidance`           | short design guidance written in the spec: when to use, when not, do/don't, related components |
-| `since`, `changes`   | the spec version that added or changed it (from the package version and the git history)  |
-| stories (5.1)        | examples: live web render, Slint render, and generated code for both (TSX and `.slint`)    |
+| Field                               | Shown as                                                                                                                                          |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `description`, `category`           | page header, search, navigation                                                                                                                   |
+| props/slots/events/model/controlled | API tables with both spellings (`leadingIcon` / `leading-icon`), types, defaults, platform tags                                                   |
+| `theme`                             | anatomy (the theme slots, which are also the `data-part` names and Slint element ids), the variant matrix rendered live, the theme config to copy |
+| `keyboard`, `a11y`                  | keyboard table, accessibility notes, platform gaps                                                                                                |
+| `strings`                           | built-in texts and their locale keys                                                                                                              |
+| `tokens` (computed)                 | tokens the theme uses, linked to the Foundations pages                                                                                            |
+| `platforms`, `excluded`             | availability badges and the reason for an exclusion                                                                                               |
+| `guidance`                          | short design guidance written in the spec: when to use, when not, do/don't, related components                                                    |
+| `since`, `changes`                  | the spec version that added or changed it (from the package version and the git history)                                                          |
+| stories (5.1)                       | examples: live web render, Slint render, and generated code for both (TSX and `.slint`)                                                           |
 
 Long-form prose (concepts, patterns, page layouts) stays in the CMS. Per-component prose that would drift with the API
 (`guidance`, descriptions) lives in the spec, next to the API it describes, and is reviewed with it.
@@ -489,15 +490,15 @@ rimelight.com docs today, the Space-hosted CMS later, both galleries, and editor
 **Doc blocks become references.** The CMS keeps a small set of reference blocks that store only a component name and
 options, never the data:
 
-| Block                 | Stores                         | Renders from the bundle                                  |
-| --------------------- | ------------------------------ | -------------------------------------------------------- |
-| `ComponentHeader`     | component                      | name, description, platform badges, since                |
-| `ComponentApi`        | component, section filter      | props, slots, events, model tables                       |
-| `ComponentExamples`   | component, story ids (optional) | stories rendered live on the web, with code tabs for TSX and Slint (D11) |
-| `ComponentAnatomy`    | component                      | parts diagram and variant matrix                         |
-| `ComponentA11y`       | component                      | keyboard and accessibility tables                        |
-| `ComponentGuidance`   | component                      | `guidance`                                               |
-| `TokenTable`, `IconBrowser` | filter                   | foundations                                              |
+| Block                       | Stores                          | Renders from the bundle                                                  |
+| --------------------------- | ------------------------------- | ------------------------------------------------------------------------ |
+| `ComponentHeader`           | component                       | name, description, platform badges, since                                |
+| `ComponentApi`              | component, section filter       | props, slots, events, model tables                                       |
+| `ComponentExamples`         | component, story ids (optional) | stories rendered live on the web, with code tabs for TSX and Slint (D11) |
+| `ComponentAnatomy`          | component                       | parts diagram and variant matrix                                         |
+| `ComponentA11y`             | component                       | keyboard and accessibility tables                                        |
+| `ComponentGuidance`         | component                       | `guidance`                                                               |
+| `TokenTable`, `IconBrowser` | filter                          | foundations                                                              |
 
 These replace `ApiDocumentationBlock` and `ComponentShowcaseBlock`. The database copies of component metadata and
 `api/routes/docs.ts`'s metadata endpoints are removed. A component page can also be generated with no CMS entry at all:
@@ -517,25 +518,25 @@ each other. Parity covers them too.
 
 **Inventory (2026-12-09, exported or file-level Slint components; names only, to confirm in phase 1):**
 
-| Where | Components | Count |
-| ----- | ---------- | ----- |
-| Space (`apps/rimelight-space`) | pages, plus `Modal`, `FormField`, `SortHeader`, `StatusTag`, `ToolbarRule`, `FormatButton`, `PanelField`/`PanelRow`/`PanelValue`, `SectionTitle`/`ColumnTitle`/`CellText`, `CountBars`, `RecentIssue`, `HomeRow`, `WorkspaceSwitchRow`, `FocusOverlay`, `SpaceTray`, `UpdateWindow` | 47 |
-| Media (`apps/rimelight-media`, mostly `widgets.slint` and the page files) | `ToolButton`, `StageIconButton`, `ConfirmDialog`, `StatusBar`, `EmptyState`, `ColourLoupe`, `Swatch`, `Handle`, `Chip`, `PickerField`, `Tree`/`TreeRow`, `Section`/`KeyRow`/`FolderRow`, `SettingsModal`, `FileIcon`, `ColumnTitle`, `DetailLine`, `TrackPopup`/`SubtitlePopup`/`SpeedPopup`, `TrimHandle`, `WaveBars`, `Editor`/`MdLine`/`Preview`, `NavButton`, `SetupWindow`, `Tray` | 45 (21 exported) |
-| Personal (`apps/rimelight-personal`) | pages, plus `SettingsModal`, `SettingsSection`, `SettingsSubheader`, `ShortcutInfoRow`, `ProfilePresenceDot`, `PlaceholderPage`, `FocusCard`/`MetronomeCard`/`StretchCard`, `WorkspaceSwitchRow`, `FocusOverlay`, `PersonalTray`, `SetupWindow`, `UpdateWindow` | 31 |
-| `drive_ui` | `DriveToolbar`, `DriveFolderTree`, `DriveGrid`, `DriveList`, `DriveItemMenu`, `DriveInspector`, `DriveUsageBar`, `DriveUploadsPanel`, `DriveDropOverlay`, editors | 12 |
-| `audit_ui` | `AuditSwitch`, `AuditFilterField`, `AuditFilterBar`, `AuditLogTable`/`AuditLogRow`, `AuditBarList`, `AuditExportButtons`, panels and editors | 13 |
-| `canvas_ui` | `CanvasToolButton`, `CanvasChip`, `CanvasBusyChip`, `CanvasHandle`, `CanvasAvatars`, layers and panels | 14 |
-| `mail_ui`, `notebook_ui`, `tasks_ui` | pages, `NoteCardItem`, `TodoRowItem`, `PriorityWord`, `QuickTodoModal` | 11 |
-| rimelight.com (`src/components`) | `AppHeader`, `AppFooter`, `GuidesSidebar`, `WikiSidebar`, `StoreSidebar`, `NewsletterSignup`, `Turnstile`, `ColorTestingMatrix`, OG cards, and `dev/` (`ComponentAuditShell` plus one `*.audit.tsx` per library component at `/dev/components`) | ~20 plus 150 audits |
+| Where                                                                     | Components                                                                                                                                                                                                                                                                                                                                                                              | Count               |
+| ------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------- |
+| Space (`apps/rimelight-space`)                                            | pages, plus `Modal`, `FormField`, `SortHeader`, `StatusTag`, `ToolbarRule`, `FormatButton`, `PanelField`/`PanelRow`/`PanelValue`, `SectionTitle`/`ColumnTitle`/`CellText`, `CountBars`, `RecentIssue`, `HomeRow`, `WorkspaceSwitchRow`, `FocusOverlay`, `SpaceTray`, `UpdateWindow`                                                                                                     | 47                  |
+| Media (`apps/rimelight-media`, mostly `widgets.slint` and the page files) | `ToolButton`, `StageIconButton`, `ConfirmDialog`, `StatusBar`, `EmptyState`, `ColourLoupe`, `Swatch`, `Handle`, `Chip`, `PickerField`, `Tree`/`TreeRow`, `Section`/`KeyRow`/`FolderRow`, `SettingsModal`, `FileIcon`, `ColumnTitle`, `DetailLine`, `TrackPopup`/`SubtitlePopup`/`SpeedPopup`, `TrimHandle`, `WaveBars`, `Editor`/`MdLine`/`Preview`, `NavButton`, `SetupWindow`, `Tray` | 45 (21 exported)    |
+| Personal (`apps/rimelight-personal`)                                      | pages, plus `SettingsModal`, `SettingsSection`, `SettingsSubheader`, `ShortcutInfoRow`, `ProfilePresenceDot`, `PlaceholderPage`, `FocusCard`/`MetronomeCard`/`StretchCard`, `WorkspaceSwitchRow`, `FocusOverlay`, `PersonalTray`, `SetupWindow`, `UpdateWindow`                                                                                                                         | 31                  |
+| `drive_ui`                                                                | `DriveToolbar`, `DriveFolderTree`, `DriveGrid`, `DriveList`, `DriveItemMenu`, `DriveInspector`, `DriveUsageBar`, `DriveUploadsPanel`, `DriveDropOverlay`, editors                                                                                                                                                                                                                       | 12                  |
+| `audit_ui`                                                                | `AuditSwitch`, `AuditFilterField`, `AuditFilterBar`, `AuditLogTable`/`AuditLogRow`, `AuditBarList`, `AuditExportButtons`, panels and editors                                                                                                                                                                                                                                            | 13                  |
+| `canvas_ui`                                                               | `CanvasToolButton`, `CanvasChip`, `CanvasBusyChip`, `CanvasHandle`, `CanvasAvatars`, layers and panels                                                                                                                                                                                                                                                                                  | 14                  |
+| `mail_ui`, `notebook_ui`, `tasks_ui`                                      | pages, `NoteCardItem`, `TodoRowItem`, `PriorityWord`, `QuickTodoModal`                                                                                                                                                                                                                                                                                                                  | 11                  |
+| rimelight.com (`src/components`)                                          | `AppHeader`, `AppFooter`, `GuidesSidebar`, `WikiSidebar`, `StoreSidebar`, `NewsletterSignup`, `Turnstile`, `ColorTestingMatrix`, OG cards, and `dev/` (`ComponentAuditShell` plus one `*.audit.tsx` per library component at `/dev/components`)                                                                                                                                         | ~20 plus 150 audits |
 
 **Classification.** Every app component gets one of four outcomes:
 
-| Class | Meaning | Examples (first read) |
-| ----- | ------- | --------------------- |
-| **Replace** | A copy of a library component. Delete it and use the library one, with `ui`/`class` strings for the local look. | Media `ConfirmDialog` → Confirm, `EmptyState` → Empty, `ToolButton`/`StageIconButton` → Button with `icon`; Space `Modal` → Modal, `FormField` → FormField, `StatusTag` → Badge, `ToolbarRule` → Separator, `SortHeader` → Table sorting, `CountBars` → BarChart; Personal `ProfilePresenceDot` → PresenceDot, `PlaceholderPage` → Empty; `AuditSwitch` → Switch, `AuditFilterBar` → FilterBar, `AuditLogTable` → Table, `AuditBarList` → BarChart; `DriveUsageBar` → Meter, `DriveFolderTree` → Tree, `DriveItemMenu` → DropdownMenu/ContextMenu, `DriveToolbar` → Toolbar; Media `Tree`/`TreeRow` → Tree; `PriorityWord` → Badge |
+| Class       | Meaning                                                                                                                                                       | Examples (first read)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Replace** | A copy of a library component. Delete it and use the library one, with `ui`/`class` strings for the local look.                                               | Media `ConfirmDialog` → Confirm, `EmptyState` → Empty, `ToolButton`/`StageIconButton` → Button with `icon`; Space `Modal` → Modal, `FormField` → FormField, `StatusTag` → Badge, `ToolbarRule` → Separator, `SortHeader` → Table sorting, `CountBars` → BarChart; Personal `ProfilePresenceDot` → PresenceDot, `PlaceholderPage` → Empty; `AuditSwitch` → Switch, `AuditFilterBar` → FilterBar, `AuditLogTable` → Table, `AuditBarList` → BarChart; `DriveUsageBar` → Meter, `DriveFolderTree` → Tree, `DriveItemMenu` → DropdownMenu/ContextMenu, `DriveToolbar` → Toolbar; Media `Tree`/`TreeRow` → Tree; `PriorityWord` → Badge                                                                                                                                                                                                                      |
 | **Promote** | A generic pattern built in two or more places, or one the library lacks. It moves into the library (both platforms) or the shell, and every copy is replaced. | Settings set (Media `SettingsModal`/`Section`/`KeyRow`, Personal `SettingsModal`/`SettingsSection`/`SettingsSubheader`/`ShortcutInfoRow`); resize `Handle` (Media `Handle`/`TrimHandle`, `CanvasHandle`); status `Chip` (Media `Chip`, `CanvasChip`, `CanvasBusyChip`); key-value rows (Space `PanelField`/`PanelRow`/`PanelValue`, Media `DetailLine`) → DescriptionList; record rows (`HomeRow`, `RecentIssue`, `NoteCardItem`, `TodoRowItem`) → List item parts; file-kind icon (`FileIcon`, drive tiles) → Icon/AttachmentTile; drop zone (`DriveDropOverlay`) → FileUpload; uploads list → FileUpload parts; colour tools (`ColourLoupe`, `Swatch`, `PickerField`) → colour picker set; markdown editor (`Editor`/`MdLine`/`Preview`) against the web Editor; media controls (`WaveBars`, track/subtitle/speed popups) against the web Audio/Video |
-| **Shell** | Native app frame shared by the apps, platform-only (D2) with a reason. Moves into `rimelight_shell`, one copy. | `SetupWindow`, `UpdateWindow`, `FocusOverlay`, `WorkspaceSwitchRow`, `SpaceTray`/`PersonalTray`/Media `Tray` |
-| **Domain** | Feature UI (pages, editors, inspectors, canvas layers). It stays in its app or feature package, but is built only from library and shell parts. | The pages, `CanvasPage` and its layers, `DriveInspector`, `AuditVerifyPanel`, `MailPage`, Personal cards (as Card compositions) |
+| **Shell**   | Native app frame shared by the apps, platform-only (D2) with a reason. Moves into `rimelight_shell`, one copy.                                                | `SetupWindow`, `UpdateWindow`, `FocusOverlay`, `WorkspaceSwitchRow`, `SpaceTray`/`PersonalTray`/Media `Tray`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| **Domain**  | Feature UI (pages, editors, inspectors, canvas layers). It stays in its app or feature package, but is built only from library and shell parts.               | The pages, `CanvasPage` and its layers, `DriveInspector`, `AuditVerifyPanel`, `MailPage`, Personal cards (as Card compositions)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 
 rimelight.com follows the same rules: `AppHeader`, `AppFooter` and the sidebars become compositions of the library
 Header, Footer, Sidebar and NavigationMenu; `NewsletterSignup`, `Turnstile` and the OG cards stay as site Domain
@@ -677,13 +678,13 @@ and `Router` globals, `UiState`, `UiEnv`, `BoxStyle`, `TextStyle`, `Palette`, `S
 resolver, the four web themes as data) and `wire_ui!`, `rimelight_ui/ui/spike/` (Button, Card, Modal, DropdownMenu),
 gallery stories `components/spike-button-card` (variants `text`, `stress`) and `components/spike-overlays`.
 
-| Step | Result |
-| ---- | ------ |
-| 1 | Every Slint compile loads a `slint-project.json` (edition 1.19, `named-slots`, `interfaces`): the app and test build scripts, `ui_check`, the gallery interpreter. The two multi-file test crates write one project file per entry into `OUT_DIR`. Workspace clippy is clean. |
-| 2 | All four spikes draw only from `Ui.box`/`Ui.text` and render in the gallery in light and dark. Button matches the web variants, palettes, sizes, icons, loading, block and `ui`/`class` strings. Card renders header, description, body and footer slots. Modal renders scrim, header slot, `@children` body and footer slot. DropdownMenu renders label, icons, kbds, separator, checkbox and disabled rows; the caller's `rows` loop replaces the default. |
-| 3 | Resolver, release build: 156 ns per warm call (500 buttons ≈ 78 µs per full re-resolve), 78 µs for the first cold parse. 13 unit tests. Compiles for `wasm32-unknown-unknown` and `aarch64-linux-android`. Gallery capture (debug, interpreter): 500 resolver-driven buttons add ~1.2 s to a ~4.5 s cold start that is mostly compiling the gallery markup. wasm size and on-device Android not measured. |
-| 4 | Software renderer: weights 400–700, `letter-spacing`, `elide`, `to-uppercase()`, wrap and `line-height-factor` all work. femtovg and skia not compared: headless capture (`take_snapshot`, `slint-viewer --screenshot`) always renders in software, so this needs windowed captures. |
-| 5 | `components.yaml` paths, Media column and statuses fixed; the gallery allow-lists removed. The gallery test sees it after the `rimelight_design` rev bump. |
+| Step | Result                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1    | Every Slint compile loads a `slint-project.json` (edition 1.19, `named-slots`, `interfaces`): the app and test build scripts, `ui_check`, the gallery interpreter. The two multi-file test crates write one project file per entry into `OUT_DIR`. Workspace clippy is clean.                                                                                                                                                                                |
+| 2    | All four spikes draw only from `Ui.box`/`Ui.text` and render in the gallery in light and dark. Button matches the web variants, palettes, sizes, icons, loading, block and `ui`/`class` strings. Card renders header, description, body and footer slots. Modal renders scrim, header slot, `@children` body and footer slot. DropdownMenu renders label, icons, kbds, separator, checkbox and disabled rows; the caller's `rows` loop replaces the default. |
+| 3    | Resolver, release build: 156 ns per warm call (500 buttons ≈ 78 µs per full re-resolve), 78 µs for the first cold parse. 13 unit tests. Compiles for `wasm32-unknown-unknown` and `aarch64-linux-android`. Gallery capture (debug, interpreter): 500 resolver-driven buttons add ~1.2 s to a ~4.5 s cold start that is mostly compiling the gallery markup. wasm size and on-device Android not measured.                                                    |
+| 4    | Software renderer: weights 400–700, `letter-spacing`, `elide`, `to-uppercase()`, wrap and `line-height-factor` all work. femtovg and skia not compared: headless capture (`take_snapshot`, `slint-viewer --screenshot`) always renders in software, so this needs windowed captures.                                                                                                                                                                         |
+| 5    | `components.yaml` paths, Media column and statuses fixed; the gallery allow-lists removed. The gallery test sees it after the `rimelight_design` rev bump.                                                                                                                                                                                                                                                                                                   |
 
 **Findings that change the design** (questions in section 9):
 
@@ -773,15 +774,64 @@ of the library component closest to them (the Settings set with tier 5, Handle a
 colour tools and media controls with tier 6). The Shell group (SetupWindow, UpdateWindow, FocusOverlay,
 WorkspaceSwitchRow, Tray) moves into `rimelight_shell` with tier 5.
 
-| Tier | Components                                                                                                           |
-| ---- | -------------------------------------------------------------------------------------------------------------------- |
-| 1    | Button, Icon, Link, Badge, Chip, Kbd, Avatar, AvatarGroup, Separator, Spinner, Skeleton, Progress, Meter, Tooltip, Label |
-| 2    | Input, Textarea, InputNumber, InputPin, InputTags, InputDate, InputTime, Select, InputMenu, Checkbox, CheckboxGroup, RadioGroup, Switch, Slider, FormField, Fieldset, FieldGroup, Form, Search |
-| 3    | Popover, HoverCard, DropdownMenu, ContextMenu, Modal, Confirm, Slideover, Toast/Toaster, Banner, Callout, CommandPalette |
-| 4    | Handle, Card, Accordion, Collapsible, Tabs, Table, Tree, Listbox, Pagination, Breadcrumb, NavigationMenu, Stepper, Timeline, Calendar, Empty, Error, ScrollArea, Splitter |
-| 5    | Settings set (SettingsModal, SettingsSection, SettingsRow), Layout: Container, Main, Page and its parts, Header, Footer, Sidebar, Dashboard parts, the Slint shell parts (Rail, StatusBar, TabBar, SplitPane, Tray) |
-| 6    | Remaining shared components: charts, colour picker set, file upload, image/video/audio, carousel, marquee, tour, chat set, editor, prose, rating, knob, gamepad, keyboard, QR code, share, user, … |
+| Tier | Components                                                                                                                                                                                                                                                          |
+| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1    | Button, Icon, Link, Badge, Chip, Kbd, Avatar, AvatarGroup, Separator, Spinner, Skeleton, Progress, Meter, Tooltip, Label                                                                                                                                            |
+| 2    | Input, Textarea, InputNumber, InputPin, InputTags, InputDate, InputTime, Select, InputMenu, Checkbox, CheckboxGroup, RadioGroup, Switch, Slider, FormField, Fieldset, FieldGroup, Form, Search                                                                      |
+| 3    | Popover, HoverCard, DropdownMenu, ContextMenu, Modal, Confirm, Slideover, Toast/Toaster, Banner, Callout, CommandPalette                                                                                                                                            |
+| 4    | Handle, Card, Accordion, Collapsible, Tabs, Table, Tree, Listbox, Pagination, Breadcrumb, NavigationMenu, Stepper, Timeline, Calendar, Empty, Error, ScrollArea, Splitter                                                                                           |
+| 5    | Settings set (SettingsModal, SettingsSection, SettingsRow), Layout: Container, Main, Page and its parts, Header, Footer, Sidebar, Dashboard parts, the Slint shell parts (Rail, StatusBar, TabBar, SplitPane, Tray)                                                 |
+| 6    | Remaining shared components: charts, colour picker set, file upload, image/video/audio, carousel, marquee, tour, chat set, editor, prose, rating, knob, gamepad, keyboard, QR code, share, user, …                                                                  |
 | 7    | Slint-only to web (IconButton, ButtonGroup and SegmentedControl are folded under D9, not tiered): Stat, ActivityFeed, Tile, RecentList, FilterBar, DescriptionList, ViewSwitcher, AttachmentTile, PresenceDot, StatusDot (or merged into a web concept by the spec) |
+
+### Baseline quirks to fix in their tier
+
+In the shipped web, the intended class for each option below never wins. The web resolver and UnoCSS order
+same-family utilities by value, so a utility that loses the cascade stays dead, and the baseline looks as recorded.
+The shared merge now resolves by later-wins, so each tier must decide the intended look. Tier numbers come from the
+table above. "Intended" is the option's own declared class; a tier may instead choose a different look and record it
+in the spec.
+
+- Sidebar (tier 5), `collapsible="icon"`: width stays `w-64`, so it never collapses. Intended: collapses to the icon width.
+- Image (tier 6), default `fit="cover"`: renders `object-contain`; `cover` and `outside` are dead. Intended: default covers the box; `outside` applies.
+- Sidebar (tier 5), `layout="floating"`: height stays `100%` and shadow stays `shadow-sm`. Intended: the floating height and shadow apply.
+- Header (tier 5), `fixed`: renders `sticky`. Banner (tier 3), `fixed`: renders `relative`. Intended: `fixed` positions as named.
+- Input and Textarea (tier 2), `invalid`: the primary focus ring beats the error ring. Intended: the error ring shows when invalid.
+- Input (tier 2), `ghost`: `shadow-none` and `ring-0` are dead. Intended: ghost removes the shadow and ring.
+- Button (tier 1), `link` neutral: `text-muted` loses to `text-[var(--rl-text)]`. Intended: muted text.
+- Avatar (tier 1), neutral fallback and icon: stay `currentColor`; `text-muted` is dead. Intended: muted fallback and icon.
+- Empty (tier 4), `ghost`: keeps `p-6`. Intended: ghost drops the padding.
+- Empty (tier 4), `xl` title: `font-bold` is dead. Intended: bold title at xl.
+- Empty (tier 4), `xl` description: `text-base` is dead. Intended: base text at xl.
+- Empty (tier 4), `xs`, `sm`, `xl` padding and gap: dead. Intended: each size's padding and gap apply.
+- Stepper (tier 4), `vertical` item: stays a centred column with `gap-3`. Intended: vertical items lay out as declared.
+- Stepper (tier 4), `xs` icon: `size-4`. Intended: the xs icon size applies.
+- Stepper (tier 4), `xs` and `sm` wrapper margins: dead. Intended: the margins apply.
+- Stepper (tier 4), `lg` and `xl` text: stays `text-xs`. Intended: the size's text applies.
+- Audio (tier 6), container padding and gap: always `p-5` and `gap-4` for `xs`, `sm`, `md`. Intended: each size's padding and gap.
+- Audio (tier 6), `xs` and `sm` `playIcon`: dead. Intended: the play icon size applies.
+- Audio (tier 6), vertical artwork: width `100%`, height `auto`. Intended: the vertical artwork size applies.
+- BrowserMockup (tier 6), header, controls, dots, navButton, urlIcon sizes below base: dead. Intended: the sizes apply.
+- BrowserMockup (tier 6), `urlBar` `lg` and `xl` font sizes: dead. Intended: the font sizes apply.
+- Chip (tier 1), `xs`, `sm`, `xl` font size: 8px. Intended: each size's font size applies.
+- Carousel (tier 6), `controls="inside"` offsets: dead. Intended: inside offsets apply.
+- Select (tier 2), `ghost` and `link`: `shadow-none` is dead. Intended: ghost and link drop the shadow.
+- Select (tier 2), `layout="icon"`: width stays `100%`, radius stays `md`. Intended: icon layout is its own width and radius.
+- Separator (tier 1), `lg` and `xl` label: `text-sm` wins. Intended: the size's label text applies.
+- NavigationMenu (tier 4), `vertical` `text-lg`: dead. Intended: vertical items use `text-lg`.
+- NavigationMenu (tier 4), panel padding: stays `p-4`. Intended: the panel padding for each layout applies.
+- Compare (tier 6), `solid` and `ghost` `shadow-lg`: dead. Intended: the shadow applies.
+- Breadcrumb (tier 4), `active`: `cursor-pointer` beats the state cursor. Intended: the active state's cursor.
+- InputRating (tier 6), `readonly`: `cursor-pointer` beats the state cursor. Intended: the readonly cursor.
+- Splitter (tier 4), `disabled`: `col-resize` beats the state cursor. Intended: the disabled cursor.
+- CheckboxGroup (tier 2), `layout="table"`: `gap-0` is dead. Intended: the table layout's gap.
+- PageSection (tier 5), `hasTitle` and `hasDescription`: body margin stays `mt-8`. Intended: the margin for each option.
+- Calendar (tier 4), `xs` body spacing: dead. Intended: the spacing applies.
+- DropdownMenu (tier 3), `sm` and `xs` sizes: dead. Intended: the sizes apply.
+- ContextMenu (tier 3), `sm` and `xs` sizes: dead. Intended: the sizes apply.
+- Tabs (tier 4), list `p-0`: dead. Intended: the list padding applies. Vertical trigger stays centred; intended: vertical triggers align to the start.
+- DashboardPanel (tier 5), `shrink-0` beats `flex-1`, so it never shrinks. Possibly intended; decide in tier 5.
+- ChatMessage (tier 6), `from` string options: never applied. Intended: each `from` value applies its look.
 
 Definition of done for one component:
 
@@ -810,45 +860,45 @@ Definition of done for one component:
 
 Web names win (D1) unless noted. Slint components are renamed and consumers fixed.
 
-| Concept                    | Web today        | Slint today                  | Canonical                                       |
-| -------------------------- | ---------------- | ---------------------------- | ----------------------------------------------- |
-| Modal dialog               | Modal            | Dialog                       | Modal                                           |
-| Confirm                    | Confirm          | ConfirmDialog                | Confirm                                         |
-| Side panel                 | Slideover, Drawer | Sheet                       | Slideover (`side`: left, right, top, bottom; Drawer and Sheet folded, 2026-12-10) |
-| Separator                  | Separator        | Divider                      | Separator                                       |
-| Menu                       | DropdownMenu     | Menu                         | DropdownMenu                                    |
-| Combobox                   | InputMenu        | Combobox, Multiselect        | InputMenu (`multiple`)                          |
-| Field                      | FormField        | Field                        | FormField                                       |
-| Empty state                | Empty            | EmptyState                   | Empty                                           |
-| Error state                | Error            | ErrorState                   | Error                                           |
-| Breadcrumbs                | Breadcrumb       | Breadcrumbs                  | Breadcrumb                                      |
-| Tag                        | Chip / Badge     | Tag                          | Chip (removable; Slint Tag renamed) and Badge (static). A corner overlay is Avatar `indicator`. Tag is deleted. |
-| Password                   | Password         | (flag on Input)              | Input with `type` password (`revealable`)      |
-| Segmented control          | FieldGroup + Button | ButtonGroup, SegmentedControl | FieldGroup with Buttons using `active` (D9) |
-| Icon-only button           | Button with `icon` | IconButton                 | Button with `icon`, no label, and `tooltip` (D9) |
-| Steps                      | Steps            | (none)                       | Stepper                                         |
-| Tabs                       | Tabs             | Tabs, ContentTabs            | Tabs (variants)                                 |
-| Number input               | InputNumber      | NumberInput                  | InputNumber                                     |
-| Date and time              | InputDate, InputTime, Calendar | DatePicker, DateRangePicker, TimePicker, CalendarGrid | InputDate (`range`), InputTime, Calendar |
-| Tags and PIN entry         | InputTags, InputPin | (none)                    | InputTags, InputPin (TagsInput and PinInput folded) |
-| Search                     | Search           | SearchField                  | Search                                          |
-| Scroll area                | ScrollArea       | ScrollView (scroll-area.slint) | ScrollArea                                    |
-| Resizable panels           | Splitter         | ResizablePanel, SplitPane    | Splitter                                        |
-| Drag grip                  | (Splitter handle) | Handle, TrimHandle, CanvasHandle | Handle (tier 4)                            |
-| Settings                   | (none)           | SettingsModal, KeyRow, SettingsSection | SettingsModal, SettingsSection, SettingsRow (tier 5) |
-| Accessible name            | `aria-label`     | `accessible-name`            | `ariaLabel` (2026-12-10)                         |
+| Concept            | Web today                      | Slint today                                           | Canonical                                                                                                       |
+| ------------------ | ------------------------------ | ----------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Modal dialog       | Modal                          | Dialog                                                | Modal                                                                                                           |
+| Confirm            | Confirm                        | ConfirmDialog                                         | Confirm                                                                                                         |
+| Side panel         | Slideover, Drawer              | Sheet                                                 | Slideover (`side`: left, right, top, bottom; Drawer and Sheet folded, 2026-12-10)                               |
+| Separator          | Separator                      | Divider                                               | Separator                                                                                                       |
+| Menu               | DropdownMenu                   | Menu                                                  | DropdownMenu                                                                                                    |
+| Combobox           | InputMenu                      | Combobox, Multiselect                                 | InputMenu (`multiple`)                                                                                          |
+| Field              | FormField                      | Field                                                 | FormField                                                                                                       |
+| Empty state        | Empty                          | EmptyState                                            | Empty                                                                                                           |
+| Error state        | Error                          | ErrorState                                            | Error                                                                                                           |
+| Breadcrumbs        | Breadcrumb                     | Breadcrumbs                                           | Breadcrumb                                                                                                      |
+| Tag                | Chip / Badge                   | Tag                                                   | Chip (removable; Slint Tag renamed) and Badge (static). A corner overlay is Avatar `indicator`. Tag is deleted. |
+| Password           | Password                       | (flag on Input)                                       | Input with `type` password (`revealable`)                                                                       |
+| Segmented control  | FieldGroup + Button            | ButtonGroup, SegmentedControl                         | FieldGroup with Buttons using `active` (D9)                                                                     |
+| Icon-only button   | Button with `icon`             | IconButton                                            | Button with `icon`, no label, and `tooltip` (D9)                                                                |
+| Steps              | Steps                          | (none)                                                | Stepper                                                                                                         |
+| Tabs               | Tabs                           | Tabs, ContentTabs                                     | Tabs (variants)                                                                                                 |
+| Number input       | InputNumber                    | NumberInput                                           | InputNumber                                                                                                     |
+| Date and time      | InputDate, InputTime, Calendar | DatePicker, DateRangePicker, TimePicker, CalendarGrid | InputDate (`range`), InputTime, Calendar                                                                        |
+| Tags and PIN entry | InputTags, InputPin            | (none)                                                | InputTags, InputPin (TagsInput and PinInput folded)                                                             |
+| Search             | Search                         | SearchField                                           | Search                                                                                                          |
+| Scroll area        | ScrollArea                     | ScrollView (scroll-area.slint)                        | ScrollArea                                                                                                      |
+| Resizable panels   | Splitter                       | ResizablePanel, SplitPane                             | Splitter                                                                                                        |
+| Drag grip          | (Splitter handle)              | Handle, TrimHandle, CanvasHandle                      | Handle (tier 4)                                                                                                 |
+| Settings           | (none)                         | SettingsModal, KeyRow, SettingsSection                | SettingsModal, SettingsSection, SettingsRow (tier 5)                                                            |
+| Accessible name    | `aria-label`                   | `accessible-name`                                     | `ariaLabel` (2026-12-10)                                                                                        |
 
 ## 8. Risks
 
-| Risk                                                         | Mitigation                                                                                       |
-| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
-| Experimental slot syntax changes in a Slint release          | Slint stays pinned; an upgrade is its own task with a migration of the generated interfaces and the components |
-| Runtime utility resolution is too slow on Android or wasm    | Measured in phase 0; fallback is build-time generated style functions from the same data         |
-| Text renders differently (line height, hinting)              | Geometry is the pass/fail signal; image diffs use thresholds; text metrics checked in phase 0    |
-| The web theme uses CSS features with no Slint equivalent     | Each one becomes a named state or is marked web-only in `utilities.json`, reviewed per component |
-| Large consumer churn across four apps and six UI packages    | One tier at a time; each tier's commit fixes all consumers (D6)                                   |
-| Spec and native drift between `rev` bumps                    | Conformance runs against the pinned spec; a bump fails CI until the Slint side matches           |
-| Accessibility gaps in Slint (no link or dialog role)         | Documented per component in the spec; revisited on each Slint upgrade                            |
+| Risk                                                      | Mitigation                                                                                                     |
+| --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Experimental slot syntax changes in a Slint release       | Slint stays pinned; an upgrade is its own task with a migration of the generated interfaces and the components |
+| Runtime utility resolution is too slow on Android or wasm | Measured in phase 0; fallback is build-time generated style functions from the same data                       |
+| Text renders differently (line height, hinting)           | Geometry is the pass/fail signal; image diffs use thresholds; text metrics checked in phase 0                  |
+| The web theme uses CSS features with no Slint equivalent  | Each one becomes a named state or is marked web-only in `utilities.json`, reviewed per component               |
+| Large consumer churn across four apps and six UI packages | One tier at a time; each tier's commit fixes all consumers (D6)                                                |
+| Spec and native drift between `rev` bumps                 | Conformance runs against the pinned spec; a bump fails CI until the Slint side matches                         |
+| Accessibility gaps in Slint (no link or dialog role)      | Documented per component in the spec; revisited on each Slint upgrade                                          |
 
 ## 9. Open questions for the owner
 

@@ -216,9 +216,9 @@ function keysOf(obj: ts.ObjectLiteralExpression | undefined): string[] {
   );
 }
 
-/** Variant keys from the `defineTheme(name, { variants: { size, variant } })` literal. */
-function themeVariantKeys(sf: ts.SourceFile): { size: string[]; variant: string[] } | undefined {
-  let theme: ts.ObjectLiteralExpression | undefined;
+/** Calls `defineTheme(name, {...})` in a source file, keyed by the literal name. */
+function defineThemeCalls(sf: ts.SourceFile): Map<string, ts.ObjectLiteralExpression> {
+  const calls = new Map<string, ts.ObjectLiteralExpression>();
   walk(sf, (n) => {
     if (
       !ts.isCallExpression(n) ||
@@ -226,9 +226,23 @@ function themeVariantKeys(sf: ts.SourceFile): { size: string[]; variant: string[
       n.expression.text !== "defineTheme"
     )
       return;
-    const arg = n.arguments[1];
-    if (arg && ts.isObjectLiteralExpression(arg)) theme = arg;
+    const [name, arg] = n.arguments;
+    if (name && ts.isStringLiteralLikeNode(name) && arg && ts.isObjectLiteralExpression(arg))
+      calls.set(name.text, arg);
   });
+  return calls;
+}
+
+/**
+ * Variant keys from the `defineTheme(name, { variants: { size, variant } })` literal. With a name,
+ * reads that theme from the generated spec themes; without one, the only theme of a legacy file.
+ */
+function themeVariantKeys(
+  sf: ts.SourceFile,
+  name?: string,
+): { size: string[]; variant: string[] } | undefined {
+  const calls = defineThemeCalls(sf);
+  const theme = name === undefined ? [...calls.values()][0] : calls.get(name);
   if (!theme) return undefined;
   const variants = propertyObject(theme, "variants");
   return {
@@ -265,6 +279,9 @@ function isReservedRead(name: string): boolean {
 }
 
 const COMPONENT_FILES = listSourceFiles(COMPONENTS_DIR);
+const GENERATED_THEMES_FILE = path.join(SRC_DIR, "themes.generated.ts");
+const generatedThemeNames = (): Set<string> =>
+  new Set(defineThemeCalls(parseFile(GENERATED_THEMES_FILE)).keys());
 const PRESET_FILE = path.join(SRC_DIR, "preset.ts");
 const PALETTES_FILE = path.join(SRC_DIR, "constants", "palettes.ts");
 const componentSourceFiles = (): string[] => COMPONENT_FILES.filter((file) => /\.tsx?$/.test(file));
@@ -876,7 +893,7 @@ describe.each(components)("component $folder", (c: ComponentFolder) => {
     expect({
       rl: c.rlFile !== undefined,
       types: c.typesFile !== undefined,
-      theme: c.themeFile !== undefined,
+      theme: c.themeFile !== undefined || generatedThemeNames().has(folder),
     }).toEqual({ rl: true, types: true, theme: true });
   });
 
@@ -978,7 +995,10 @@ describe.each(components)("component $folder", (c: ComponentFolder) => {
   });
 
   it("rule 7: theme variant keys use the canonical sets", () => {
-    const keys = themeVariantKeys(parseFile(must(c.themeFile, `${folder}.theme.ts`)));
+    const keys =
+      c.themeFile !== undefined
+        ? themeVariantKeys(parseFile(c.themeFile))
+        : themeVariantKeys(parseFile(GENERATED_THEMES_FILE), folder);
     expect(keys, "defineTheme(name, { variants }) object literal").toBeDefined();
     expect((keys?.size ?? []).filter((k) => !SIZE_KEYS.includes(k))).toEqual([]);
     expect((keys?.variant ?? []).filter((k) => !VARIANT_KEYS.includes(k))).toEqual([]);
