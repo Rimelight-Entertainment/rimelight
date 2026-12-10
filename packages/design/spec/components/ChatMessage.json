@@ -12,11 +12,7 @@
     {
       "name": "from",
       "type": {
-        "enum": [
-          "user",
-          "assistant",
-          "system"
-        ]
+        "enum": ["user", "assistant", "system"]
       },
       "default": "assistant",
       "description": "Speaker of the message. Drives alignment and styling."
@@ -26,11 +22,9 @@
   "events": [],
   "controlled": [],
   "theme": {
-    "slots": [
-      "root"
-    ],
+    "slots": ["root"],
     "base": {
-      "root": "flex w-full flex-col gap-xs text-sm text-highlighted"
+      "root": "flex w-full flex-col text-sm text-ink"
     },
     "variants": {},
     "compoundVariants": [],

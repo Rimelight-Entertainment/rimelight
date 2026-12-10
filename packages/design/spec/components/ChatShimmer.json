@@ -13,11 +13,9 @@
   "events": [],
   "controlled": [],
   "theme": {
-    "slots": [
-      "root"
-    ],
+    "slots": ["root"],
     "base": {
-      "root": "inline-block animate-pulse bg-gradient-to-r from-muted via-highlighted to-muted bg-clip-text bg-[length:200%_100%] text-transparent"
+      "root": "inline-block animate-pulse bg-gradient-to-r from-muted via-surface-hover to-muted bg-clip-text bg-[length:200%_100%] text-transparent"
     },
     "variants": {},
     "compoundVariants": [],

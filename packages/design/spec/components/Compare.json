@@ -278,19 +278,19 @@
       },
       "variant": {
         "solid": {
-          "handle": "bg-default text-highlighted border-default hover:border-[var(--rl-border)] focus-visible:ring-[var(--rl-ring)]",
+          "handle": "bg-default text-ink border-default hover:border-tone focus-visible:ring-tone",
           "divider": "bg-on-scrim/90 shadow-sm",
-          "beforeLabel": "bg-default/80 backdrop-blur-sm text-highlighted border border-default/50 shadow-sm",
-          "afterLabel": "bg-default/80 backdrop-blur-sm text-highlighted border border-default/50 shadow-sm"
+          "beforeLabel": "bg-default/80 backdrop-blur-sm text-ink border border-default/50 shadow-sm",
+          "afterLabel": "bg-default/80 backdrop-blur-sm text-ink border border-default/50 shadow-sm"
         },
         "outline": {
-          "handle": "bg-default text-[var(--rl-text)] border-2 border-[var(--rl-border)] focus-visible:ring-[var(--rl-ring)]",
-          "divider": "bg-[var(--rl-bg)] shadow-sm",
-          "beforeLabel": "bg-default/90 backdrop-blur-sm text-[var(--rl-text)] border border-[var(--rl-border)]/50 shadow-sm",
-          "afterLabel": "bg-default/90 backdrop-blur-sm text-[var(--rl-text)] border border-[var(--rl-border)]/50 shadow-sm"
+          "handle": "bg-default text-tone border-2 border-tone focus-visible:ring-tone",
+          "divider": "bg-tone shadow-sm",
+          "beforeLabel": "bg-default/90 backdrop-blur-sm text-tone border border-tone/50 shadow-sm",
+          "afterLabel": "bg-default/90 backdrop-blur-sm text-tone border border-tone/50 shadow-sm"
         },
         "subtle": {
-          "handle": "bg-elevated text-muted hover:text-highlighted border border-default/60 focus-visible:ring-[var(--rl-ring)]",
+          "handle": "bg-elevated text-muted hover:text-ink border border-default/60 focus-visible:ring-tone",
           "divider": "bg-accented/80 shadow-xs",
           "beforeLabel": "bg-elevated/80 backdrop-blur-sm text-muted border border-default/40 shadow-xs",
           "afterLabel": "bg-elevated/80 backdrop-blur-sm text-muted border border-default/40 shadow-xs"

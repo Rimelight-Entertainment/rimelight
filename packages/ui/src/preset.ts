@@ -142,6 +142,7 @@ const SHADE_ENTRIES = Object.entries(SHADES);
 // Each one is a theme colour, so `bg-surface-raised`, `text-muted` and `ring-focus` work.
 const ROLE_PATH = /^color\.(surface|text|border|accent|focus|status|disabled)\.(.+)$/;
 const roleKeyFor = (path: string): string | undefined => {
+  if (path === "color.on-scrim") return "on-scrim";
   const m = ROLE_PATH.exec(path);
   if (!m) return undefined;
   const group = m[1]!;
@@ -320,7 +321,7 @@ export function rimelightUiPreset({ colors, icons, fonts, presets = {} }: UIConf
         theme: {
           ...SCALE_THEME,
           spacing: { md: "1rem", ...SCALE_THEME.spacing },
-          colors: { ...themeColors, ...ROLE_COLORS, scrim: "#000000", "on-scrim": "#ffffff" },
+          colors: { ...themeColors, ...ROLE_COLORS, scrim: "#000000" },
         },
       },
     ].filter(Boolean) as Preset[],

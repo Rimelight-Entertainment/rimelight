@@ -329,6 +329,7 @@ pub mod tokens {
             pub const STATUS_NEUTRAL_TEXT: Rgba = Rgba { r: 16, g: 16, b: 20, a: 255 };
             pub const SELECTION: Rgba = Rgba { r: 13, g: 127, b: 255, a: 153 };
             pub const SCRIM: Rgba = Rgba { r: 0, g: 0, b: 0, a: 105 };
+            pub const ON_SCRIM: Rgba = Rgba { r: 255, g: 255, b: 255, a: 255 };
             pub const DISABLED_SURFACE: Rgba = Rgba { r: 243, g: 249, b: 255, a: 255 };
             pub const DISABLED_BORDER: Rgba = Rgba { r: 176, g: 183, b: 195, a: 255 };
             pub const DISABLED_FILL: Rgba = Rgba { r: 176, g: 183, b: 195, a: 255 };
@@ -430,6 +431,7 @@ pub mod tokens {
             pub const STATUS_NEUTRAL_TEXT: Rgba = Rgba { r: 242, g: 241, b: 238, a: 255 };
             pub const SELECTION: Rgba = Rgba { r: 13, g: 127, b: 255, a: 153 };
             pub const SCRIM: Rgba = Rgba { r: 0, g: 0, b: 0, a: 170 };
+            pub const ON_SCRIM: Rgba = Rgba { r: 255, g: 255, b: 255, a: 255 };
             pub const DISABLED_SURFACE: Rgba = Rgba { r: 32, g: 36, b: 44, a: 255 };
             pub const DISABLED_BORDER: Rgba = Rgba { r: 58, g: 65, b: 80, a: 255 };
             pub const DISABLED_FILL: Rgba = Rgba { r: 75, g: 83, b: 98, a: 255 };
@@ -984,6 +986,7 @@ pub mod tokens {
     ("color.status.neutral-text", color::light::STATUS_NEUTRAL_TEXT, color::dark::STATUS_NEUTRAL_TEXT),
     ("color.selection", color::light::SELECTION, color::dark::SELECTION),
     ("color.scrim", color::light::SCRIM, color::dark::SCRIM),
+    ("color.on-scrim", color::light::ON_SCRIM, color::dark::ON_SCRIM),
     ("color.disabled.surface", color::light::DISABLED_SURFACE, color::dark::DISABLED_SURFACE),
     ("color.disabled.border", color::light::DISABLED_BORDER, color::dark::DISABLED_BORDER),
     ("color.disabled.fill", color::light::DISABLED_FILL, color::dark::DISABLED_FILL),

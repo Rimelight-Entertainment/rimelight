@@ -240,6 +240,25 @@
     }
   ],
   "scales": {
+    "container": {
+      "source": "literal",
+      "keys": {
+        "3xs": "16rem",
+        "2xs": "18rem",
+        "xs": "20rem",
+        "sm": "24rem",
+        "md": "28rem",
+        "lg": "32rem",
+        "xl": "36rem",
+        "2xl": "42rem",
+        "3xl": "48rem",
+        "4xl": "56rem",
+        "5xl": "64rem",
+        "6xl": "72rem",
+        "7xl": "80rem"
+      },
+      "note": "max-width container sizes (rem), the web's wind4 container theme. No token; literal rem keeps the CSS identical."
+    },
     "spacing": {
       "source": "space",
       "keys": {
@@ -695,7 +714,8 @@
         "disabled-fill": "color.disabled.fill",
         "disabled-text": "color.disabled.text",
         "selection": "color.selection",
-        "scrim": "color.scrim"
+        "scrim": "color.scrim",
+        "on-scrim": "color.on-scrim"
       },
       "intents": {
         "default": {
@@ -836,6 +856,14 @@
     }
   },
   "groups": {
+    "shadow-xs": { "css": "box-shadow" },
+    "font-numeric": { "css": "font-variant-numeric" },
+    "list-style": { "css": "list-style-type" },
+    "divide-width": { "css": "border-top-width, border-bottom-width" },
+    "stroke-width": { "css": "stroke-width" },
+    "fill": { "css": "fill" },
+    "text-decoration-line": { "css": "text-decoration-line" },
+    "vertical-align": { "css": "vertical-align" },
     "padding": {
       "css": "padding (all sides)"
     },
@@ -1420,6 +1448,8 @@
       "platform": "shared",
       "note": "Padding and margin use the spacing scale (space.* tokens). `px` is the literal 1px keyword.",
       "patterns": [
+        { "keyword": "ml-auto", "group": "margin-left" },
+        { "keyword": "ms-auto", "group": "margin-start" },
         {
           "prefix": "p",
           "values": "spacing",
@@ -1565,6 +1595,7 @@
       "platform": "shared",
       "note": "Width, height and min/max use the spacing scale, and height and size also use the control sizes. Full, auto and fit are keywords.",
       "patterns": [
+        { "prefix": "max-w", "values": "container", "group": "max-width" },
         {
           "prefix": "w",
           "values": "spacing",
@@ -2049,6 +2080,7 @@
         },
         {
           "prefix": "outline-offset",
+          "negative": true,
           "values": "outlineOffset",
           "group": "outline-offset"
         }
@@ -2059,6 +2091,8 @@
       "platform": "shared",
       "note": "Type styles set size, line height, weight and family together. Weight, family, alignment, transform and truncate are shared. Tracking, decoration, italic, wrapping and line clamp are web-only.",
       "patterns": [
+        { "keyword": "tabular-nums", "group": "font-numeric", "platform": "web" },
+        { "keyword": "decoration-none", "group": "text-decoration-line", "platform": "web" },
         {
           "prefix": "text",
           "values": "typeStyle",
@@ -2212,6 +2246,9 @@
       "platform": "shared",
       "note": "Shadow, opacity and backdrop blur. Shadows and blur come from the shadow and blur tokens (layers and amounts). shadow-overlay is the modal shadow.",
       "patterns": [
+        { "keyword": "shadow-xs", "group": "shadow-xs", "platform": "web" },
+        { "keyword": "stroke-2", "group": "stroke-width", "platform": "web" },
+        { "keyword": "fill-none", "group": "fill", "platform": "web" },
         {
           "keyword": "shadow-overlay",
           "group": "shadow"
@@ -2279,6 +2316,8 @@
       "platform": "shared",
       "note": "Display, flex direction, shrink and grow. The owner list does not name display; treated as shared because alignment and grow/shrink need a flex container (confirm).",
       "patterns": [
+        { "keyword": "list-none", "group": "list-style", "platform": "web" },
+        { "keyword": "basis-full", "group": "flex-basis", "platform": "web" },
         {
           "keyword": "flex",
           "group": "display"
@@ -2384,6 +2423,7 @@
       "platform": "shared",
       "note": "Alignment of the component's own layout. content-*, place-*, justify-items and order are web-only.",
       "patterns": [
+        { "keyword": "align-middle", "group": "vertical-align", "platform": "web" },
         {
           "prefix": "justify",
           "values": "justify",
@@ -2436,6 +2476,7 @@
       "platform": "shared",
       "note": "Overflow, cursor, stacking, pointer events, transition, and translate, rotate and scale. Overflow auto/scroll and per-axis overflow are web-only.",
       "patterns": [
+        { "keyword": "divide-y", "group": "divide-width", "platform": "web" },
         {
           "keyword": "overflow-hidden",
           "group": "overflow"
@@ -2714,18 +2755,6 @@
     }
   ],
   "unresolved": [
-    {
-      "family": "colour",
-      "names": [
-        "bg-on-scrim",
-        "text-on-scrim",
-        "border-on-scrim",
-        "ring-on-scrim",
-        "shadow-on-scrim"
-      ],
-      "kind": "role",
-      "note": "on-scrim is hard-coded (#ffffff) in preset.ts and has no token. Owner to add a token or drop it."
-    },
     {
       "family": "colour",
       "names": ["bg-card", "text-card", "border-card"],

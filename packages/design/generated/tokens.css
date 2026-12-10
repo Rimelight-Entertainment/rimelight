@@ -175,6 +175,7 @@
   --rl-color-status-neutral-text: light-dark(#101014, #f2f1ee);
   --rl-color-selection: light-dark(#0d7fff99, #0d7fff99);
   --rl-color-scrim: light-dark(#00000069, #000000aa);
+  --rl-color-on-scrim: light-dark(#ffffff, #ffffff);
   --rl-color-disabled-surface: light-dark(#f3f9ff, #20242c);
   --rl-color-disabled-border: light-dark(#b0b7c3, #3a4150);
   --rl-color-disabled-fill: light-dark(#b0b7c3, #4b5362);

@@ -21,11 +21,9 @@
   "events": [],
   "controlled": [],
   "theme": {
-    "slots": [
-      "root"
-    ],
+    "slots": ["root"],
     "base": {
-      "root": "flex flex-wrap gap-sm"
+      "root": "flex flex-wrap"
     },
     "variants": {},
     "compoundVariants": [],

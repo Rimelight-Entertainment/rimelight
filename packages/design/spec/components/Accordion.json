@@ -17,10 +17,7 @@
     {
       "name": "type",
       "type": {
-        "enum": [
-          "single",
-          "multiple"
-        ]
+        "enum": ["single", "multiple"]
       },
       "default": "single",
       "description": "Whether one or several items may be open."
@@ -54,9 +51,7 @@
       "type": "bool",
       "default": true,
       "description": "Removes closed content from the DOM.",
-      "platforms": [
-        "web"
-      ],
+      "platforms": ["web"],
       "reason": "DOM detail; Slint builds only open content."
     },
     {
@@ -64,9 +59,7 @@
       "type": "string",
       "default": "",
       "description": "Native group name for the details elements.",
-      "platforms": [
-        "web"
-      ],
+      "platforms": ["web"],
       "reason": "DOM detail; native has no details element."
     }
   ],
@@ -74,42 +67,12 @@
     {
       "name": "AccordionItem",
       "fields": [
-        [
-          "value",
-          "string",
-          "",
-          "Identifier. Empty falls back to the index."
-        ],
-        [
-          "label",
-          "string",
-          "",
-          "Trigger text."
-        ],
-        [
-          "icon",
-          "icon",
-          "",
-          "Icon before the label."
-        ],
-        [
-          "trailingIcon",
-          "icon",
-          "",
-          "Overrides the list trailingIcon for this item."
-        ],
-        [
-          "content",
-          "string",
-          "",
-          "Body text when open."
-        ],
-        [
-          "disabled",
-          "bool",
-          false,
-          "Disables this item."
-        ]
+        ["value", "string", "", "Identifier. Empty falls back to the index."],
+        ["label", "string", "", "Trigger text."],
+        ["icon", "icon", "", "Icon before the label."],
+        ["trailingIcon", "icon", "", "Overrides the list trailingIcon for this item."],
+        ["content", "string", "", "Body text when open."],
+        ["disabled", "bool", false, "Disables this item."]
       ]
     }
   ],
@@ -154,23 +117,15 @@
   ],
   "parts": [],
   "theme": {
-    "slots": [
-      "root",
-      "item",
-      "trigger",
-      "body",
-      "leadingIcon",
-      "trailingIcon",
-      "label"
-    ],
+    "slots": ["root", "item", "trigger", "body", "leadingIcon", "trailingIcon", "label"],
     "base": {
       "root": "w-full",
-      "item": "border-b border-default last:border-b-0",
+      "item": "border-b-1 border-default last:border-b-0",
       "trigger": "group flex w-full flex-1 items-center gap-1.5 font-medium text-sm py-3.5 px-4 focus-visible:outline-primary min-w-0 cursor-pointer list-none [&::-webkit-details-marker]:hidden [&::marker]:hidden",
       "body": "overflow-hidden focus:outline-none pt-1 px-4 pb-3.5 text-sm text-muted",
       "leadingIcon": "shrink-0 size-5 text-muted",
       "trailingIcon": "shrink-0 size-5 ms-auto rotate-0 transition-transform duration-200 group-open:rotate-180 text-muted",
-      "label": "text-start break-words text-highlighted"
+      "label": "text-start break-words text-ink"
     },
     "variants": {
       "disabled": {
@@ -183,14 +138,7 @@
     "defaultVariants": {}
   },
   "seed": {
-    "slintProps": [
-      "items",
-      "multiple",
-      "open-index",
-      "open-when-single",
-      "title",
-      "body"
-    ],
+    "slintProps": ["items", "multiple", "open-index", "open-when-single", "title", "body"],
     "notes": "Web single or multiple via type; Slint single via open-index or multiple."
   }
 }

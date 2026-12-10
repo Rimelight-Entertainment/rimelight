@@ -32,9 +32,7 @@
   "events": [
     {
       "name": "openChange",
-      "args": [
-        "open: bool"
-      ],
+      "args": ["open: bool"],
       "description": "Fires when the section opens or closes."
     }
   ],
@@ -46,15 +44,11 @@
     }
   ],
   "theme": {
-    "slots": [
-      "root",
-      "trigger",
-      "body"
-    ],
+    "slots": ["root", "trigger", "body"],
     "base": {
-      "root": "group flex w-full flex-col gap-sm",
-      "trigger": "flex cursor-pointer list-none items-center gap-xs text-sm text-muted select-none",
-      "body": "border-l border-default pl-md text-sm text-muted"
+      "root": "group flex w-full flex-col",
+      "trigger": "flex cursor-pointer list-none items-center text-sm text-muted select-none",
+      "body": "border-l-1 border-default pl-4 text-sm text-muted"
     },
     "variants": {},
     "compoundVariants": [],

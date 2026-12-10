@@ -108,14 +108,14 @@ export const componentMeta: ComponentMetaMap = {
       slots: ["root", "item", "trigger", "body", "leadingIcon", "trailingIcon", "label"],
       base: {
         root: "w-full",
-        item: "border-b border-default last:border-b-0",
+        item: "border-b-1 border-default last:border-b-0",
         trigger:
           "group flex w-full flex-1 items-center gap-1.5 font-medium text-sm py-3.5 px-4 focus-visible:outline-primary min-w-0 cursor-pointer list-none [&::-webkit-details-marker]:hidden [&::marker]:hidden",
         body: "overflow-hidden focus:outline-none pt-1 px-4 pb-3.5 text-sm text-muted",
         leadingIcon: "shrink-0 size-5 text-muted",
         trailingIcon:
           "shrink-0 size-5 ms-auto rotate-0 transition-transform duration-200 group-open:rotate-180 text-muted",
-        label: "text-start break-words text-highlighted",
+        label: "text-start break-words text-ink",
       },
       variants: {
         disabled: {
@@ -533,14 +533,14 @@ export const componentMeta: ComponentMetaMap = {
           "relative aspect-square shrink-0 rounded-xl overflow-hidden bg-elevated/50 flex items-center justify-center",
         artworkItem: "size-full object-cover",
         details: "flex flex-col min-w-0 flex-1 justify-center",
-        title: "font-semibold text-highlighted truncate text-base",
+        title: "font-semibold text-ink truncate text-base",
         description: "text-xs text-muted truncate mt-0.5",
         metaBadge:
           "inline-flex items-center gap-1.5 text-[11px] font-mono text-muted mt-1 select-none",
         metaDivider: "opacity-40",
         actions: "flex items-center gap-1 shrink-0 self-start ml-auto",
         actionButton:
-          "inline-flex items-center justify-center size-8 rounded-lg text-muted hover:text-highlighted hover:bg-elevated/60 active:bg-elevated transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[var(--rl-ring)] no-underline",
+          "inline-flex items-center justify-center size-8 rounded-lg text-muted hover:text-ink hover:bg-elevated/60 active:bg-elevated transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-tone no-underline",
         actionIcon: "size-4",
         timeline: "flex flex-col gap-1.5 w-full",
         progressContainer: "flex items-center gap-2 w-full",
@@ -548,7 +548,7 @@ export const componentMeta: ComponentMetaMap = {
           "relative h-2.5 w-full grow overflow-hidden rounded-full bg-elevated/80 cursor-pointer",
         progressSvg: "h-full w-full overflow-visible pointer-events-none",
         progressRange:
-          "absolute h-full text-[var(--rl-bg)] fill-[var(--rl-bg)] bg-[var(--rl-bg)] rounded-full transition-[width] duration-75",
+          "absolute h-full text-[var(--rl-bg)] fill-[var(--rl-bg)] bg-tone rounded-full transition-[width] duration-75",
         progressInput: "absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10",
         waveformContainer:
           "relative flex items-center h-12 w-full cursor-pointer overflow-hidden rounded-lg transition-colors px-0.5 py-1",
@@ -557,30 +557,30 @@ export const componentMeta: ComponentMetaMap = {
         waveformBarActive: "text-[var(--rl-bg)]",
         timeDisplay:
           "flex items-center justify-between text-[11px] font-mono tabular-nums text-muted w-full px-0.5",
-        timeCurrent: "text-toned font-medium",
+        timeCurrent: "text-ink font-medium",
         timeDuration: "text-muted",
         controls: "grid grid-cols-[1fr_auto_1fr] items-center gap-2 w-full pt-1",
         controlsLeft: "flex items-center gap-1.5 sm:gap-2 justify-start min-w-0",
         controlsCenter: "flex items-center gap-1.5 sm:gap-2 justify-center shrink-0",
         controlsRight: "flex items-center gap-1.5 sm:gap-2 justify-end min-w-0",
         playButton:
-          "inline-flex items-center justify-center shrink-0 rounded-full bg-[var(--rl-bg)] text-inverted hover:bg-[var(--rl-bg-hover)] active:bg-[var(--rl-bg-hover)] transition-all cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--rl-ring)] disabled:opacity-50 disabled:cursor-not-allowed shadow-sm",
+          "inline-flex items-center justify-center shrink-0 rounded-full bg-tone text-on-accent hover:bg-tone-hover active:bg-tone-hover transition-all cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-tone disabled:opacity-50 disabled:cursor-not-allowed shadow-sm",
         playIcon: "size-5",
         skipButton:
-          "relative inline-flex items-center justify-center shrink-0 rounded-lg p-2 text-muted hover:text-highlighted hover:bg-elevated/60 active:bg-elevated transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[var(--rl-ring)] disabled:opacity-50 disabled:cursor-not-allowed",
+          "relative inline-flex items-center justify-center shrink-0 rounded-lg p-2 text-muted hover:text-ink hover:bg-elevated/60 active:bg-elevated transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-tone disabled:opacity-50 disabled:cursor-not-allowed",
         skipIcon: "size-4.5",
         skipBadge:
-          "absolute -bottom-1 text-[8px] font-mono font-bold leading-none select-none text-toned",
+          "absolute -bottom-1 text-[8px] font-mono font-bold leading-none select-none text-ink",
         navButton:
-          "inline-flex items-center justify-center shrink-0 rounded-lg p-2 text-muted hover:text-highlighted hover:bg-elevated/60 active:bg-elevated transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[var(--rl-ring)] disabled:opacity-40 disabled:cursor-not-allowed",
+          "inline-flex items-center justify-center shrink-0 rounded-lg p-2 text-muted hover:text-ink hover:bg-elevated/60 active:bg-elevated transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-tone disabled:opacity-40 disabled:cursor-not-allowed",
         navIcon: "size-4.5",
         repeatButton:
-          "inline-flex items-center justify-center shrink-0 rounded-lg p-2 text-muted hover:text-highlighted hover:bg-elevated/60 active:bg-elevated transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[var(--rl-ring)]",
+          "inline-flex items-center justify-center shrink-0 rounded-lg p-2 text-muted hover:text-ink hover:bg-elevated/60 active:bg-elevated transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-tone",
         repeatButtonActive: "text-primary bg-primary/10",
         repeatIcon: "size-4.5",
         volumeContainer: "relative inline-flex items-center justify-start shrink-0",
         volumeButton:
-          "inline-flex items-center justify-center size-8 rounded-lg text-muted hover:text-highlighted hover:bg-elevated/60 active:bg-elevated transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[var(--rl-ring)]",
+          "inline-flex items-center justify-center size-8 rounded-lg text-muted hover:text-ink hover:bg-elevated/60 active:bg-elevated transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-tone",
         volumeIcon: "size-4.5",
         volumePopover: "flex flex-col items-center gap-1.5 w-9",
         volumeSlider:
@@ -593,18 +593,19 @@ export const componentMeta: ComponentMetaMap = {
         volumeRange:
           "text-[var(--rl-bg)] fill-[var(--rl-bg)] rounded-full transition-all duration-75",
         volumeText:
-          "text-[10px] font-mono font-semibold tabular-nums text-highlighted text-center leading-none",
+          "text-[10px] font-mono font-semibold tabular-nums text-ink text-center leading-none",
         speedContainer: "relative shrink-0 flex items-center",
         speedButton:
-          "inline-flex items-center justify-center px-2 py-1 rounded-md text-[11px] font-mono font-bold text-muted hover:text-highlighted hover:bg-elevated/60 active:bg-elevated transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[var(--rl-ring)]",
+          "inline-flex items-center justify-center px-2 py-1 rounded-md text-[11px] font-mono font-bold text-muted hover:text-ink hover:bg-elevated/60 active:bg-elevated transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-tone",
         speedInput:
-          "w-14 text-xs font-mono px-1 py-0.5 bg-elevated rounded border border-default text-highlighted",
-        playlistContainer: "mt-2 pt-3 border-t border-default/40 flex flex-col gap-1 text-xs",
+          "w-14 text-xs font-mono px-1 py-0.5 bg-elevated rounded border border-default text-ink",
+        playlistContainer: "mt-2 pt-3 border-t-1 border-default/40 flex flex-col gap-1 text-xs",
         playlistHeader: "flex items-center justify-between pb-1",
-        playlistTitle: "text-xs font-bold text-highlighted uppercase tracking-wider text-[10px]",
+        playlistTitle:
+          "font-bold text-ink uppercase tracking-wider text-[10px] [line-height:var(--un-leading,_var(--text-xs-lineHeight))]",
         playlistList: "flex flex-col gap-1 max-h-48 overflow-y-auto pr-1",
         playlistItem:
-          "flex items-center justify-between p-2 rounded-lg cursor-pointer transition-colors text-toned hover:text-highlighted hover:bg-elevated/50",
+          "flex items-center justify-between p-2 rounded-lg cursor-pointer transition-colors text-ink hover:text-ink hover:bg-elevated/50",
         playlistItemActive: "bg-primary/10 text-primary font-bold hover:bg-primary/15",
         playlistItemMain: "flex items-center gap-2 min-w-0",
         playlistItemIndex: "text-[10px] font-mono opacity-60 w-4",
@@ -612,17 +613,18 @@ export const componentMeta: ComponentMetaMap = {
         playlistItemTitle: "truncate text-xs",
         playlistItemDescription: "text-[11px] text-muted truncate",
         playlistItemDuration: "text-[10px] font-mono text-muted tabular-nums ml-2 shrink-0",
-        transcript: "mt-2 pt-3 border-t border-default/40 flex flex-col gap-1.5 text-xs text-muted",
+        transcript:
+          "mt-2 pt-3 border-t-1 border-default/40 flex flex-col gap-1.5 text-xs text-muted",
         transcriptToggle:
-          "inline-flex items-center gap-1 text-xs font-medium text-toned hover:text-highlighted cursor-pointer transition-colors self-start outline-none focus-visible:underline",
+          "inline-flex items-center gap-1 text-xs font-medium text-ink hover:text-ink cursor-pointer transition-colors self-start outline-none focus-visible:underline",
         transcriptIcon: "size-3.5",
         transcriptContent:
-          "text-xs leading-relaxed text-toned bg-elevated/20 p-3 rounded-lg border border-default/40",
+          "text-xs leading-relaxed text-ink bg-elevated/20 p-3 rounded-lg border border-default/40",
       },
       variants: {
         variant: {
           solid: {
-            root: "bg-inverted text-inverted",
+            root: "bg-ink text-on-accent",
           },
           outline: {
             root: "bg-default border border-default shadow-xs",
@@ -634,36 +636,23 @@ export const componentMeta: ComponentMetaMap = {
             root: "bg-elevated/40 border border-default",
           },
         },
-        orientation: {
-          horizontal: {
-            header: "flex items-center gap-4 w-full",
-            artwork: "aspect-square shrink-0 rounded-xl",
-          },
-          vertical: {
-            header: "flex flex-col items-center gap-4 text-center w-full",
-            artwork:
-              "w-full size-auto max-w-xs sm:max-w-sm aspect-square rounded-2xl overflow-hidden shadow-lg border border-default/30",
-            details: "items-center text-center w-full",
-            metaBadge: "mx-auto self-center",
-          },
-        },
         size: {
           xs: {
-            container: "p-2.5 gap-2",
+            container: "",
             artwork: "size-10",
             title: "text-xs",
             playButton: "size-7",
-            playIcon: "size-3.5",
+            playIcon: "",
           },
           sm: {
-            container: "p-3.5 gap-2.5",
+            container: "",
             artwork: "size-12",
             title: "text-xs",
             playButton: "size-9",
-            playIcon: "size-4",
+            playIcon: "",
           },
           md: {
-            container: "p-5 gap-3.5",
+            container: "p-5",
             artwork: "size-16",
             title: "text-sm",
             playButton: "size-11",
@@ -682,6 +671,19 @@ export const componentMeta: ComponentMetaMap = {
             title: "text-base",
             playButton: "size-14",
             playIcon: "size-7",
+          },
+        },
+        orientation: {
+          horizontal: {
+            header: "flex items-center gap-4 w-full",
+            artwork: "aspect-square shrink-0 rounded-xl",
+          },
+          vertical: {
+            header: "flex flex-col items-center gap-4 text-center w-full",
+            artwork:
+              "size-auto w-full max-w-xs sm:max-w-sm aspect-square overflow-hidden shadow-lg border border-default/30",
+            details: "items-center text-center w-full",
+            metaBadge: "mx-auto self-center",
           },
         },
       },
@@ -881,7 +883,7 @@ export const componentMeta: ComponentMetaMap = {
     theme: {
       slots: ["root", "image", "fallback", "icon", "badge", "wrapper", "text", "title", "subtitle"],
       base: {
-        root: "inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle relative text-[var(--rl-text)] bg-elevated",
+        root: "inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle relative text-tone bg-elevated",
         image: "h-full w-full rounded-[inherit] object-cover",
         fallback: "font-medium truncate text-current",
         icon: "shrink-0 text-current",
@@ -914,9 +916,9 @@ export const componentMeta: ComponentMetaMap = {
         {
           color: "neutral",
           class: {
-            root: "bg-elevated text-highlighted",
-            fallback: "text-muted",
-            icon: "text-muted",
+            root: "bg-elevated text-ink",
+            fallback: "",
+            icon: "",
           },
         },
       ],
@@ -1079,19 +1081,19 @@ export const componentMeta: ComponentMetaMap = {
         },
         variant: {
           solid: {
-            root: "bg-[var(--rl-bg)] text-inverted",
+            root: "bg-tone text-on-accent",
           },
           outline: {
-            root: "text-[var(--rl-text)] ring ring-inset ring-[var(--rl-border)]/50",
+            root: "text-tone ring ring-inset ring-[var(--rl-border)]/50",
           },
           soft: {
-            root: "bg-[var(--rl-bg)]/10 text-[var(--rl-text)]",
+            root: "bg-tone/10 text-tone",
           },
           subtle: {
-            root: "bg-[var(--rl-bg)]/10 text-[var(--rl-text)] ring ring-inset ring-[var(--rl-border)]/25",
+            root: "bg-tone/10 text-tone ring ring-inset ring-[var(--rl-border)]/25",
           },
           ghost: {
-            root: "text-[var(--rl-text)] bg-transparent",
+            root: "text-tone bg-transparent",
           },
         },
         size: {
@@ -1128,7 +1130,7 @@ export const componentMeta: ComponentMetaMap = {
           color: "neutral",
           variant: "solid",
           class: {
-            root: "text-inverted bg-inverted",
+            root: "text-on-accent bg-ink",
           },
         },
         {
@@ -1488,7 +1490,7 @@ export const componentMeta: ComponentMetaMap = {
         "close",
       ],
       base: {
-        root: "relative z-10 w-full transition-colors text-inverted bg-[var(--rl-bg)]",
+        root: "relative z-10 w-full transition-colors text-on-accent bg-tone",
         link: "absolute inset-0 focus:outline-none",
         content: "w-full",
         container:
@@ -1496,16 +1498,16 @@ export const componentMeta: ComponentMetaMap = {
         left: "flex min-w-0 items-center justify-start max-lg:invisible",
         center: "flex min-w-0 items-center justify-center gap-1.5",
         right: "flex min-w-0 items-center justify-end gap-1.5",
-        icon: "size-5 shrink-0 inline-flex items-center justify-center text-inverted pointer-events-none",
-        title: "text-sm text-inverted font-medium truncate",
+        icon: "size-5 shrink-0 inline-flex items-center justify-center text-on-accent pointer-events-none",
+        title: "text-sm text-on-accent font-medium truncate",
         actions: "relative flex items-center gap-1.5 shrink-0 isolate",
         close:
-          "relative isolate text-inverted hover:bg-inverted/10 focus-visible:ring-2 focus-visible:ring-current -me-1.5 lg:me-0 transition-colors",
+          "relative isolate text-on-accent hover:bg-ink/10 hover:text-on-accent focus-visible:ring-2 focus-visible:ring-current -me-1.5 lg:me-0 transition-colors",
       },
       variants: {
         contain: {
           true: {
-            container: "mx-auto max-w-90rem",
+            container: "mx-auto max-w-[90rem]",
           },
           false: {
             container: "max-w-none",
@@ -1518,7 +1520,7 @@ export const componentMeta: ComponentMetaMap = {
         },
         fixed: {
           true: {
-            root: "fixed top-0 left-0 right-0 z-50 transition-[top,transform,opacity] duration-300 ease-in-out data-[collapsed]:-translate-y-full",
+            root: "top-0 left-0 right-0 z-50 transition-[top,transform,opacity] duration-300 ease-in-out data-[collapsed]:-translate-y-full",
           },
         },
         to: {
@@ -1531,20 +1533,20 @@ export const componentMeta: ComponentMetaMap = {
         {
           color: "neutral",
           class: {
-            root: "bg-inverted",
+            root: "bg-ink text-on-accent",
           },
         },
         {
           to: true,
           class: {
-            root: "hover:bg-[var(--rl-bg-hover)]",
+            root: "hover:bg-tone-hover",
           },
         },
         {
           color: "neutral",
           to: true,
           class: {
-            root: "hover:bg-inverted/90",
+            root: "hover:bg-ink/90 hover:text-on-accent",
           },
         },
       ],
@@ -1599,7 +1601,7 @@ export const componentMeta: ComponentMetaMap = {
       variants: {
         active: {
           true: {
-            link: "font-semibold cursor-default text-[var(--rl-text)]",
+            link: "font-semibold text-tone",
           },
           false: {
             link: "text-muted font-medium",
@@ -1624,7 +1626,7 @@ export const componentMeta: ComponentMetaMap = {
           color: "neutral",
           active: true,
           class: {
-            link: "text-highlighted",
+            link: "text-ink",
           },
         },
       ],
@@ -1732,26 +1734,119 @@ export const componentMeta: ComponentMetaMap = {
         "body",
       ],
       base: {
-        root: "relative w-full overflow-hidden flex flex-col font-sans text-highlighted bg-default transition-colors",
+        root: "relative w-full overflow-hidden flex flex-col font-sans text-ink bg-default transition-colors",
         header:
-          "flex items-center gap-3 px-4 py-2.5 border-b select-none border-default bg-elevated/40 shrink-0 transition-colors",
+          "flex items-center gap-3 px-4 py-2.5 border-b-1 select-none border-default bg-elevated/40 shrink-0 transition-colors",
         controls: "flex items-center gap-2 shrink-0",
         dotClose: "w-3 h-3 rounded-full transition-opacity duration-150 inline-block shrink-0",
         dotMinimize: "w-3 h-3 rounded-full transition-opacity duration-150 inline-block shrink-0",
         dotMaximize: "w-3 h-3 rounded-full transition-opacity duration-150 inline-block shrink-0",
         navigation: "flex items-center gap-1.5 shrink-0 text-muted",
         navButton:
-          "inline-flex items-center justify-center w-6 h-6 rounded-md transition-colors hover:bg-elevated hover:text-highlighted focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary text-muted",
+          "inline-flex items-center justify-center w-6 h-6 rounded-md transition-colors hover:bg-elevated hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary text-muted",
         urlBar:
-          "flex-1 min-w-0 flex items-center gap-2 px-3 py-1 rounded-md text-xs font-mono bg-default border border-default text-muted transition-colors",
+          "flex-1 min-w-0 flex items-center gap-2 px-3 py-1 text-xs rounded-md [line-height:var(--un-leading,_var(--text-xs-lineHeight))] font-mono bg-default border border-default text-muted transition-colors",
         urlPrefix: "flex items-center gap-1.5 shrink-0 text-dimmed",
         urlIcon: "w-3.5 h-3.5 shrink-0 text-dimmed",
-        urlText: "truncate text-toned font-medium",
+        urlText: "truncate text-ink font-medium",
         urlSuffix: "ml-auto shrink-0 flex items-center text-dimmed",
         actions: "flex items-center gap-2 shrink-0 ml-auto",
         body: "flex-1 w-full min-w-0 bg-default overflow-auto",
       },
       variants: {
+        shadow: {
+          true: {
+            root: "shadow-lg shadow-scrim/5 dark:shadow-scrim/20",
+          },
+          false: {
+            root: "shadow-none",
+          },
+        },
+        size: {
+          xs: {
+            header: "",
+            dotClose: "",
+            dotMinimize: "",
+            dotMaximize: "",
+            controls: "",
+            urlBar: "text-[10px] [line-height:var(--un-leading,_var(--text-xs-lineHeight))]",
+            urlIcon: "",
+            navButton: "",
+            body: "p-2",
+          },
+          sm: {
+            header: "",
+            dotClose: "",
+            dotMinimize: "",
+            dotMaximize: "",
+            controls: "",
+            urlBar: "text-[11px] [line-height:var(--un-leading,_var(--text-xs-lineHeight))]",
+            urlIcon: "",
+            navButton: "",
+            body: "p-3",
+          },
+          md: {
+            header: "px-4 gap-3",
+            dotClose: "w-3 h-3",
+            dotMinimize: "w-3 h-3",
+            dotMaximize: "w-3 h-3",
+            controls: "gap-2",
+            urlBar: "text-xs",
+            urlIcon: "w-3.5 h-3.5",
+            navButton: "w-6 h-6",
+            body: "p-4",
+          },
+          lg: {
+            header: "px-5 py-2.5 gap-3.5",
+            dotClose: "w-3.5 h-3.5",
+            dotMinimize: "w-3.5 h-3.5",
+            dotMaximize: "w-3.5 h-3.5",
+            controls: "gap-2.5",
+            urlBar: "px-3.5 py-1.5",
+            urlIcon: "w-4 h-4",
+            navButton: "w-7 h-7",
+            body: "p-6",
+          },
+          xl: {
+            header: "px-6 py-3.5 gap-4",
+            dotClose: "w-4 h-4",
+            dotMinimize: "w-4 h-4",
+            dotMaximize: "w-4 h-4",
+            controls: "gap-3",
+            urlBar: "px-4 py-2",
+            urlIcon: "w-4.5 h-4.5",
+            navButton: "w-8 h-8",
+            body: "p-8",
+          },
+        },
+        controlsVariant: {
+          color: {
+            dotClose: "bg-error hover:opacity-80",
+            dotMinimize: "bg-warning hover:opacity-80",
+            dotMaximize: "bg-success hover:opacity-80",
+          },
+          monochrome: {
+            dotClose: "bg-ink text-on-accent opacity-60 hover:opacity-100",
+            dotMinimize: "bg-ink text-on-accent opacity-60 hover:opacity-100",
+            dotMaximize: "bg-ink text-on-accent opacity-60 hover:opacity-100",
+          },
+          none: {
+            controls: "hidden",
+          },
+        },
+        padded: {
+          false: {
+            body: "p-0!",
+          },
+        },
+        rounded: {
+          true: {
+            root: "rounded-xl",
+          },
+          false: {
+            root: "rounded-none",
+          },
+        },
         variant: {
           outline: {
             root: "border border-default",
@@ -1779,107 +1874,14 @@ export const componentMeta: ComponentMetaMap = {
             urlBar: "border-default/30 bg-elevated/20",
           },
         },
-        size: {
-          xs: {
-            header: "px-2 py-1 gap-1.5",
-            dotClose: "w-2 h-2",
-            dotMinimize: "w-2 h-2",
-            dotMaximize: "w-2 h-2",
-            controls: "gap-1",
-            urlBar: "px-1.5 py-0.5 text-[10px]",
-            urlIcon: "w-2.5 h-2.5",
-            navButton: "w-4 h-4",
-            body: "p-2",
-          },
-          sm: {
-            header: "px-3 py-1.5 gap-2",
-            dotClose: "w-2.5 h-2.5",
-            dotMinimize: "w-2.5 h-2.5",
-            dotMaximize: "w-2.5 h-2.5",
-            controls: "gap-1.5",
-            urlBar: "px-2 py-0.5 text-[11px]",
-            urlIcon: "w-3 h-3",
-            navButton: "w-5 h-5",
-            body: "p-3",
-          },
-          md: {
-            header: "px-4 py-2 gap-3",
-            dotClose: "w-3 h-3",
-            dotMinimize: "w-3 h-3",
-            dotMaximize: "w-3 h-3",
-            controls: "gap-2",
-            urlBar: "px-3 py-1 text-xs",
-            urlIcon: "w-3.5 h-3.5",
-            navButton: "w-6 h-6",
-            body: "p-4",
-          },
-          lg: {
-            header: "px-5 py-2.5 gap-3.5",
-            dotClose: "w-3.5 h-3.5",
-            dotMinimize: "w-3.5 h-3.5",
-            dotMaximize: "w-3.5 h-3.5",
-            controls: "gap-2.5",
-            urlBar: "px-3.5 py-1.5 text-sm",
-            urlIcon: "w-4 h-4",
-            navButton: "w-7 h-7",
-            body: "p-6",
-          },
-          xl: {
-            header: "px-6 py-3.5 gap-4",
-            dotClose: "w-4 h-4",
-            dotMinimize: "w-4 h-4",
-            dotMaximize: "w-4 h-4",
-            controls: "gap-3",
-            urlBar: "px-4 py-2 text-base",
-            urlIcon: "w-4.5 h-4.5",
-            navButton: "w-8 h-8",
-            body: "p-8",
-          },
-        },
-        controlsVariant: {
-          color: {
-            dotClose: "bg-error hover:opacity-80",
-            dotMinimize: "bg-warning hover:opacity-80",
-            dotMaximize: "bg-success hover:opacity-80",
-          },
-          monochrome: {
-            dotClose: "bg-inverted opacity-60 hover:opacity-100",
-            dotMinimize: "bg-inverted opacity-60 hover:opacity-100",
-            dotMaximize: "bg-inverted opacity-60 hover:opacity-100",
-          },
-          none: {
-            controls: "hidden",
-          },
-        },
-        padded: {
-          false: {
-            body: "p-0!",
-          },
-        },
-        shadow: {
-          true: {
-            root: "shadow-lg shadow-scrim/5 dark:shadow-scrim/20",
-          },
-          false: {
-            root: "shadow-none",
-          },
-        },
-        rounded: {
-          true: {
-            root: "rounded-xl",
-          },
-          false: {
-            root: "rounded-none",
-          },
-        },
       },
       compoundVariants: [
         {
           variant: ["outline", "subtle", "solid"],
           class: {
-            root: "border-[var(--rl-border)]/40 focus-within:border-[var(--rl-border)]/60",
-            header: "border-[var(--rl-border)]/30",
-            urlBar: "border-[var(--rl-border)]/30 focus-within:border-[var(--rl-border)]",
+            root: "border-tone/40 focus-within:border-tone/60",
+            header: "border-tone/30",
+            urlBar: "border-tone/30 focus-within:border-tone",
           },
         },
       ],
@@ -2178,25 +2180,25 @@ export const componentMeta: ComponentMetaMap = {
         },
         variant: {
           solid: {
-            root: "bg-[var(--rl-bg)] text-inverted hover:bg-[var(--rl-bg-hover)] active:bg-[var(--rl-bg-hover)] disabled:bg-[var(--rl-bg)] aria-disabled:bg-[var(--rl-bg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--rl-ring)]",
+            root: "bg-tone text-on-accent hover:bg-tone-hover active:bg-tone-hover disabled:bg-tone aria-disabled:bg-tone focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tone",
           },
           outline: {
-            root: "ring ring-inset ring-[var(--rl-border)]/50 text-[var(--rl-text)] hover:bg-[var(--rl-bg)]/10 active:bg-[var(--rl-bg)]/10 disabled:bg-transparent aria-disabled:bg-transparent focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--rl-ring)]",
+            root: "ring ring-inset ring-[var(--rl-border)]/50 text-tone hover:bg-tone/10 active:bg-tone/10 disabled:bg-transparent aria-disabled:bg-transparent focus:outline-none focus-visible:ring-2 focus-visible:ring-tone",
           },
           soft: {
-            root: "text-[var(--rl-text)] bg-[var(--rl-bg)]/10 hover:bg-[var(--rl-bg)]/15 active:bg-[var(--rl-bg)]/15 focus:outline-none focus-visible:bg-[var(--rl-bg)]/15 disabled:bg-[var(--rl-bg)]/10 aria-disabled:bg-[var(--rl-bg)]/10",
+            root: "text-tone bg-tone/10 hover:bg-tone/15 active:bg-tone/15 focus:outline-none focus-visible:bg-tone/15 disabled:bg-tone/10 aria-disabled:bg-tone/10",
           },
           subtle: {
-            root: "text-[var(--rl-text)] ring ring-inset ring-[var(--rl-border)]/25 bg-[var(--rl-bg)]/10 hover:bg-[var(--rl-bg)]/15 active:bg-[var(--rl-bg)]/15 disabled:bg-[var(--rl-bg)]/10 aria-disabled:bg-[var(--rl-bg)]/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--rl-ring)]",
+            root: "text-tone ring ring-inset ring-[var(--rl-border)]/25 bg-tone/10 hover:bg-tone/15 active:bg-tone/15 disabled:bg-tone/10 aria-disabled:bg-tone/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-tone",
           },
           ghost: {
-            root: "text-[var(--rl-text)] hover:bg-[var(--rl-bg)]/10 active:bg-[var(--rl-bg)]/10 focus:outline-none focus-visible:bg-[var(--rl-bg)]/10 disabled:bg-transparent aria-disabled:bg-transparent",
+            root: "text-tone hover:bg-tone/10 active:bg-tone/10 focus:outline-none focus-visible:bg-tone/10 disabled:bg-transparent aria-disabled:bg-transparent",
           },
           link: {
-            root: "text-[var(--rl-text)] hover:text-[var(--rl-text)]/75 active:text-[var(--rl-text)]/75 disabled:text-[var(--rl-text)] aria-disabled:text-[var(--rl-text)] focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--rl-ring)]",
+            root: "text-tone hover:text-tone/75 active:text-tone/75 disabled:text-tone aria-disabled:text-tone focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-tone",
           },
           unstyled: {
-            root: "cursor-pointer focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--rl-ring)]",
+            root: "cursor-pointer focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tone",
           },
         },
         size: {
@@ -2262,14 +2264,14 @@ export const componentMeta: ComponentMetaMap = {
           color: "neutral",
           variant: "solid",
           class: {
-            root: "text-inverted bg-inverted hover:bg-inverted/90 active:bg-inverted/90 disabled:bg-inverted aria-disabled:bg-inverted focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-inverted",
+            root: "text-on-accent bg-ink hover:bg-ink/90 hover:text-on-accent active:bg-ink/90 active:text-on-accent disabled:bg-ink disabled:text-on-accent aria-disabled:bg-ink aria-disabled:text-on-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-border-strong",
           },
         },
         {
           color: "neutral",
           variant: "outline",
           class: {
-            root: "ring ring-inset ring-accented text-default bg-default hover:bg-elevated active:bg-elevated disabled:bg-default aria-disabled:bg-default focus:outline-none focus-visible:ring-2 focus-visible:ring-inverted",
+            root: "ring ring-inset ring-accented text-default bg-default hover:bg-elevated active:bg-elevated disabled:bg-default aria-disabled:bg-default focus:outline-none focus-visible:ring-2 focus-visible:ring-border-strong",
           },
         },
         {
@@ -2283,7 +2285,7 @@ export const componentMeta: ComponentMetaMap = {
           color: "neutral",
           variant: "subtle",
           class: {
-            root: "ring ring-inset ring-accented text-default bg-elevated hover:bg-accented/75 active:bg-accented/75 disabled:bg-elevated aria-disabled:bg-elevated focus:outline-none focus-visible:ring-2 focus-visible:ring-inverted",
+            root: "ring ring-inset ring-accented text-default bg-elevated hover:bg-accented/75 active:bg-accented/75 disabled:bg-elevated aria-disabled:bg-elevated focus:outline-none focus-visible:ring-2 focus-visible:ring-border-strong",
           },
         },
         {
@@ -2297,7 +2299,7 @@ export const componentMeta: ComponentMetaMap = {
           color: "neutral",
           variant: "link",
           class: {
-            root: "text-muted hover:text-default active:text-default disabled:text-muted aria-disabled:text-muted focus:outline-none focus-visible:ring-inset focus-visible:ring-2 focus-visible:ring-inverted",
+            root: "hover:text-default active:text-default focus:outline-none focus-visible:ring-inset focus-visible:ring-2 focus-visible:ring-border-strong",
           },
         },
         {
@@ -2778,11 +2780,11 @@ export const componentMeta: ComponentMetaMap = {
         gridRow: "grid",
         gridWeekDaysRow: "mb-1 grid w-full grid-cols-7",
         gridBody: "grid",
-        weekDay: "rounded-md text-[var(--rl-text)]",
+        weekDay: "rounded-md text-tone",
         cell: "relative text-center",
         cellTrigger: [
           "m-0.5 relative flex items-center justify-center whitespace-nowrap focus-visible:outline-3 transition",
-          "outline-[var(--rl-ring)]/25",
+          "outline-tone/25",
           "[&[data-disabled]]:text-muted [&[data-unavailable]]:line-through [&[data-unavailable]]:text-muted",
           "[&[data-unavailable]]:pointer-events-none [&[data-today]]:font-semibold",
         ],
@@ -2793,19 +2795,19 @@ export const componentMeta: ComponentMetaMap = {
         variant: {
           solid: {
             cellTrigger:
-              "[&[aria-selected=true]]:bg-[var(--rl-bg)] [&[aria-selected=true]]:text-inverted [&[data-today]:not([aria-selected=true])]:text-[var(--rl-text)] [&[data-highlighted]]:bg-[var(--rl-bg)]/20 hover:[&:not([aria-selected=true])]:bg-[var(--rl-bg)]/20",
+              "[&[aria-selected=true]]:bg-tone [&[aria-selected=true]]:text-on-accent [&[data-today]:not([aria-selected=true])]:text-tone [&[data-highlighted]]:bg-tone/20 hover:[&:not([aria-selected=true])]:bg-tone/20",
           },
           outline: {
             cellTrigger:
-              "[&[aria-selected=true]]:ring [&[aria-selected=true]]:ring-inset [&[aria-selected=true]]:ring-[var(--rl-ring)]/50 [&[aria-selected=true]]:text-[var(--rl-text)] [&[aria-selected=true]]:focus-visible:ring-[var(--rl-ring)] [&[data-today]:not([aria-selected=true])]:text-[var(--rl-text)] [&[data-highlighted]]:bg-[var(--rl-bg)]/10 hover:[&:not([aria-selected=true])]:bg-[var(--rl-bg)]/10",
+              "[&[aria-selected=true]]:ring [&[aria-selected=true]]:ring-inset [&[aria-selected=true]]:ring-tone/50 [&[aria-selected=true]]:text-tone [&[aria-selected=true]]:focus-visible:ring-tone [&[data-today]:not([aria-selected=true])]:text-tone [&[data-highlighted]]:bg-tone/10 hover:[&:not([aria-selected=true])]:bg-tone/10",
           },
           soft: {
             cellTrigger:
-              "[&[aria-selected=true]]:bg-[var(--rl-bg)]/10 [&[aria-selected=true]]:text-[var(--rl-text)] [&[data-today]:not([aria-selected=true])]:text-[var(--rl-text)] [&[data-highlighted]]:bg-[var(--rl-bg)]/20 hover:[&:not([aria-selected=true])]:bg-[var(--rl-bg)]/20",
+              "[&[aria-selected=true]]:bg-tone/10 [&[aria-selected=true]]:text-tone [&[data-today]:not([aria-selected=true])]:text-tone [&[data-highlighted]]:bg-tone/20 hover:[&:not([aria-selected=true])]:bg-tone/20",
           },
           subtle: {
             cellTrigger:
-              "[&[aria-selected=true]]:bg-[var(--rl-bg)]/10 [&[aria-selected=true]]:text-[var(--rl-text)] [&[aria-selected=true]]:ring [&[aria-selected=true]]:ring-inset [&[aria-selected=true]]:ring-[var(--rl-ring)]/25 [&[aria-selected=true]]:focus-visible:ring-[var(--rl-ring)] [&[data-today]:not([aria-selected=true])]:text-[var(--rl-text)] [&[data-highlighted]]:bg-[var(--rl-bg)]/20 hover:[&:not([aria-selected=true])]:bg-[var(--rl-bg)]/20",
+              "[&[aria-selected=true]]:bg-tone/10 [&[aria-selected=true]]:text-tone [&[aria-selected=true]]:ring [&[aria-selected=true]]:ring-inset [&[aria-selected=true]]:ring-tone/25 [&[aria-selected=true]]:focus-visible:ring-tone [&[data-today]:not([aria-selected=true])]:text-tone [&[data-highlighted]]:bg-tone/20 hover:[&:not([aria-selected=true])]:bg-tone/20",
           },
         },
         size: {
@@ -2814,7 +2816,7 @@ export const componentMeta: ComponentMetaMap = {
             cell: "text-xs",
             cellWeek: "text-xs",
             weekDay: "text-[10px]",
-            body: "space-y-2 pt-2",
+            body: "",
           },
           sm: {
             headingLabel: "text-xs",
@@ -2860,8 +2862,8 @@ export const componentMeta: ComponentMetaMap = {
         {
           color: "neutral",
           class: {
-            weekDay: "text-highlighted",
-            cellTrigger: "outline-inverted/25",
+            weekDay: "text-ink",
+            cellTrigger: "outline-border-strong/25",
           },
         },
         {
@@ -2869,7 +2871,7 @@ export const componentMeta: ComponentMetaMap = {
           variant: "solid",
           class: {
             cellTrigger:
-              "[&[aria-selected=true]]:bg-inverted [&[aria-selected=true]]:text-inverted [&[data-today]:not([aria-selected=true])]:text-highlighted [&[data-highlighted]]:bg-inverted/20 hover:[&:not([aria-selected=true])]:bg-inverted/10",
+              "[&[aria-selected=true]]:bg-ink [&[aria-selected=true]]:text-on-accent [&[data-today]:not([aria-selected=true])]:text-ink [&[data-highlighted]]:bg-ink/20 [&[data-highlighted]]:text-on-accent hover:[&:not([aria-selected=true])]:bg-ink/10 hover:[&:not([aria-selected=true])]:text-on-accent",
           },
         },
         {
@@ -2877,7 +2879,7 @@ export const componentMeta: ComponentMetaMap = {
           variant: "outline",
           class: {
             cellTrigger:
-              "[&[aria-selected=true]]:ring [&[aria-selected=true]]:ring-inset [&[aria-selected=true]]:ring-accented [&[aria-selected=true]]:text-default [&[aria-selected=true]]:bg-default [&[aria-selected=true]]:focus-visible:ring-inverted [&[data-today]:not([aria-selected=true])]:text-highlighted [&[data-highlighted]]:bg-inverted/10 hover:[&:not([aria-selected=true])]:bg-inverted/10",
+              "[&[aria-selected=true]]:ring [&[aria-selected=true]]:ring-inset [&[aria-selected=true]]:ring-accented [&[aria-selected=true]]:text-default [&[aria-selected=true]]:bg-default [&[aria-selected=true]]:focus-visible:ring-border-strong [&[data-today]:not([aria-selected=true])]:text-ink [&[data-highlighted]]:bg-ink/10 [&[data-highlighted]]:text-on-accent hover:[&:not([aria-selected=true])]:bg-ink/10 hover:[&:not([aria-selected=true])]:text-on-accent",
           },
         },
         {
@@ -2885,7 +2887,7 @@ export const componentMeta: ComponentMetaMap = {
           variant: "soft",
           class: {
             cellTrigger:
-              "[&[aria-selected=true]]:bg-elevated [&[aria-selected=true]]:text-default [&[data-today]:not([aria-selected=true])]:text-highlighted [&[data-highlighted]]:bg-inverted/20 hover:[&:not([aria-selected=true])]:bg-inverted/10",
+              "[&[aria-selected=true]]:bg-elevated [&[aria-selected=true]]:text-default [&[data-today]:not([aria-selected=true])]:text-ink [&[data-highlighted]]:bg-ink/20 [&[data-highlighted]]:text-on-accent hover:[&:not([aria-selected=true])]:bg-ink/10 hover:[&:not([aria-selected=true])]:text-on-accent",
           },
         },
         {
@@ -2893,7 +2895,7 @@ export const componentMeta: ComponentMetaMap = {
           variant: "subtle",
           class: {
             cellTrigger:
-              "[&[aria-selected=true]]:bg-elevated [&[aria-selected=true]]:text-default [&[aria-selected=true]]:ring [&[aria-selected=true]]:ring-inset [&[aria-selected=true]]:ring-accented [&[aria-selected=true]]:focus-visible:ring-inverted [&[data-today]:not([aria-selected=true])]:text-highlighted [&[data-highlighted]]:bg-inverted/20 hover:[&:not([aria-selected=true])]:bg-inverted/10",
+              "[&[aria-selected=true]]:bg-elevated [&[aria-selected=true]]:text-default [&[aria-selected=true]]:ring [&[aria-selected=true]]:ring-inset [&[aria-selected=true]]:ring-accented [&[aria-selected=true]]:focus-visible:ring-border-strong [&[data-today]:not([aria-selected=true])]:text-ink [&[data-highlighted]]:bg-ink/20 [&[data-highlighted]]:text-on-accent hover:[&:not([aria-selected=true])]:bg-ink/10 hover:[&:not([aria-selected=true])]:text-on-accent",
           },
         },
         {
@@ -3162,16 +3164,16 @@ export const componentMeta: ComponentMetaMap = {
       variants: {
         variant: {
           solid: {
-            root: "bg-[var(--rl-bg)] text-inverted",
+            root: "bg-tone text-on-accent",
           },
           outline: {
-            root: "text-[var(--rl-text)] ring ring-inset ring-[var(--rl-border)]/25",
+            root: "text-tone ring ring-inset ring-[var(--rl-border)]/25",
           },
           soft: {
-            root: "bg-[var(--rl-bg)]/10 text-[var(--rl-text)]",
+            root: "bg-tone/10 text-tone",
           },
           subtle: {
-            root: "bg-[var(--rl-bg)]/10 text-[var(--rl-text)] ring ring-inset ring-[var(--rl-border)]/25",
+            root: "bg-tone/10 text-tone ring ring-inset ring-[var(--rl-border)]/25",
           },
         },
         orientation: {
@@ -3195,28 +3197,28 @@ export const componentMeta: ComponentMetaMap = {
           color: "neutral",
           variant: "solid",
           class: {
-            root: "text-default bg-inverted",
+            root: "text-default bg-ink text-on-accent",
           },
         },
         {
           color: "neutral",
           variant: "outline",
           class: {
-            root: "text-highlighted bg-default ring ring-inset ring-default",
+            root: "text-ink bg-default ring ring-inset ring-default",
           },
         },
         {
           color: "neutral",
           variant: "soft",
           class: {
-            root: "text-highlighted bg-elevated/50",
+            root: "text-ink bg-elevated/50",
           },
         },
         {
           color: "neutral",
           variant: "subtle",
           class: {
-            root: "text-highlighted bg-elevated/50 ring ring-inset ring-accented",
+            root: "text-ink bg-elevated/50 ring ring-inset ring-accented",
           },
         },
       ],
@@ -3359,7 +3361,7 @@ export const componentMeta: ComponentMetaMap = {
       base: {
         root: "relative block rounded-lg overflow-hidden",
         header: "p-4 sm:px-6",
-        title: "text-highlighted font-semibold",
+        title: "text-ink font-semibold",
         description: "mt-1 text-muted text-sm",
         body: "p-4 sm:p-6",
         footer: "p-4 sm:px-6",
@@ -3371,8 +3373,8 @@ export const componentMeta: ComponentMetaMap = {
       variants: {
         variant: {
           solid: {
-            root: "bg-inverted text-inverted",
-            title: "text-inverted",
+            root: "bg-ink text-on-accent",
+            title: "text-on-accent",
             description: "text-dimmed",
           },
           outline: {
@@ -3421,8 +3423,8 @@ export const componentMeta: ComponentMetaMap = {
         container:
           "items-start backface-hidden [transform:var(--rl-carousel-transform,none)] [transition:var(--rl-carousel-transition,none)]",
         item: "min-w-0 shrink-0 basis-full relative",
-        prev: "absolute rounded-full z-10 cursor-pointer p-1.5 bg-default/80 hover:bg-default shadow-md border border-default text-highlighted inline-flex items-center justify-center transition-colors disabled:opacity-40 disabled:pointer-events-none",
-        next: "absolute rounded-full z-10 cursor-pointer p-1.5 bg-default/80 hover:bg-default shadow-md border border-default text-highlighted inline-flex items-center justify-center transition-colors disabled:opacity-40 disabled:pointer-events-none",
+        prev: "absolute rounded-full z-10 cursor-pointer p-1.5 bg-default/80 hover:bg-default shadow-md border border-default text-ink inline-flex items-center justify-center transition-colors disabled:opacity-40 disabled:pointer-events-none",
+        next: "absolute rounded-full z-10 cursor-pointer p-1.5 bg-default/80 hover:bg-default shadow-md border border-default text-ink inline-flex items-center justify-center transition-colors disabled:opacity-40 disabled:pointer-events-none",
         dots: "absolute flex items-center justify-center z-10",
         dot: "cursor-pointer size-1.5 rounded-full bg-muted/60 hover:bg-muted focus-visible:outline-2 focus-visible:outline-primary transition-all border-none p-0 data-[state=active]:bg-primary data-[state=active]:scale-125",
         media: "relative w-full aspect-video select-none pointer-events-none [&>img]:h-full",
@@ -3464,18 +3466,18 @@ export const componentMeta: ComponentMetaMap = {
           orientation: "horizontal",
           controls: "inside",
           class: {
-            prev: "start-3 top-1/2 -translate-y-1/2",
-            next: "end-3 top-1/2 -translate-y-1/2",
-            dots: "inset-x-0 bottom-3 flex-row gap-1.5",
+            prev: "top-1/2 -translate-y-1/2",
+            next: "top-1/2 -translate-y-1/2",
+            dots: "inset-x-0 bottom-3 flex-row",
           },
         },
         {
           orientation: "vertical",
           controls: "inside",
           class: {
-            prev: "top-3 left-1/2 -translate-x-1/2 rotate-90 rtl:-rotate-90",
-            next: "bottom-3 left-1/2 -translate-x-1/2 rotate-90 rtl:-rotate-90",
-            dots: "inset-y-0 end-3 flex-col gap-1.5",
+            prev: "left-1/2 -translate-x-1/2 rotate-90 rtl:-rotate-90",
+            next: "left-1/2 -translate-x-1/2 rotate-90 rtl:-rotate-90",
+            dots: "inset-y-0 end-3 flex-col",
           },
         },
       ],
@@ -3553,14 +3555,14 @@ export const componentMeta: ComponentMetaMap = {
         "legendSwatch",
       ],
       base: {
-        root: "flex flex-col gap-3 p-4 rounded-xl border border-default bg-elevated text-highlighted shadow-sm min-h-[var(--rl-chart-height)]",
-        title: "text-sm font-semibold tracking-tight text-highlighted",
+        root: "flex flex-col gap-3 p-4 rounded-xl border border-default bg-elevated text-ink shadow-sm min-h-[var(--rl-chart-height)]",
+        title: "text-sm font-semibold tracking-tight text-ink",
         container:
           "relative w-full aspect-video flex items-end justify-between gap-1.5 h-[calc(var(--rl-chart-height)-60px)]",
         barItem: "flex flex-col items-center gap-1 flex-1 group",
         barValue:
           "text-[10px] text-muted font-mono opacity-0 group-hover:opacity-100 transition-opacity",
-        bar: "h-full w-full overflow-hidden rounded-t transition-all hover:opacity-85 bg-transparent",
+        bar: "h-full w-full overflow-hidden rounded-t-sm transition-all hover:opacity-85 bg-transparent",
         barSvg: "h-full w-full overflow-visible",
         axis: "text-[10px] text-muted",
         svg: "w-full h-full",
@@ -3572,7 +3574,7 @@ export const componentMeta: ComponentMetaMap = {
         pieLegend: "flex flex-col gap-1.5",
         pieLegendItem: "flex items-center gap-2 text-xs text-muted",
         pieSwatch: "size-3 shrink-0",
-        pieLegendValue: "ml-1 font-mono text-highlighted",
+        pieLegendValue: "ml-1 font-mono text-ink",
         legend: "flex items-center justify-center gap-4 text-xs text-muted",
         legendItem: "flex items-center gap-1.5",
         legendSwatch: "size-2.5 shrink-0",
@@ -3633,7 +3635,7 @@ export const componentMeta: ComponentMetaMap = {
     theme: {
       slots: ["root"],
       base: {
-        root: "flex w-full flex-col gap-xs text-sm text-highlighted",
+        root: "flex w-full flex-col text-sm text-ink",
       },
       variants: {},
       compoundVariants: [],
@@ -3660,7 +3662,7 @@ export const componentMeta: ComponentMetaMap = {
     theme: {
       slots: ["root"],
       base: {
-        root: "flex min-h-0 flex-1 flex-col gap-md overflow-y-auto p-md",
+        root: "flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-4",
       },
       variants: {},
       compoundVariants: [],
@@ -3685,7 +3687,7 @@ export const componentMeta: ComponentMetaMap = {
     theme: {
       slots: ["root"],
       base: {
-        root: "flex flex-wrap gap-sm",
+        root: "flex flex-wrap",
       },
       variants: {},
       compoundVariants: [],
@@ -3760,9 +3762,9 @@ export const componentMeta: ComponentMetaMap = {
     theme: {
       slots: ["root", "input", "footer"],
       base: {
-        root: "flex w-full flex-col gap-sm",
+        root: "flex w-full flex-col",
         input: "w-full",
-        footer: "flex items-center justify-end gap-sm",
+        footer: "flex items-center justify-end",
       },
       variants: {},
       compoundVariants: [],
@@ -3848,9 +3850,9 @@ export const componentMeta: ComponentMetaMap = {
     theme: {
       slots: ["root", "trigger", "body"],
       base: {
-        root: "group flex w-full flex-col gap-sm",
-        trigger: "flex cursor-pointer list-none items-center gap-xs text-sm text-muted select-none",
-        body: "border-l border-default pl-md text-sm text-muted",
+        root: "group flex w-full flex-col",
+        trigger: "flex cursor-pointer list-none items-center text-sm text-muted select-none",
+        body: "border-l-1 border-default pl-4 text-sm text-muted",
       },
       variants: {},
       compoundVariants: [],
@@ -3867,7 +3869,7 @@ export const componentMeta: ComponentMetaMap = {
     theme: {
       slots: ["root"],
       base: {
-        root: "inline-block animate-pulse bg-gradient-to-r from-muted via-highlighted to-muted bg-clip-text bg-[length:200%_100%] text-transparent",
+        root: "inline-block animate-pulse bg-gradient-to-r from-muted via-surface-hover to-muted bg-clip-text bg-[length:200%_100%] text-transparent",
       },
       variants: {},
       compoundVariants: [],
@@ -3907,10 +3909,10 @@ export const componentMeta: ComponentMetaMap = {
       slots: ["root", "trigger", "name", "status", "body"],
       base: {
         root: "group flex w-full flex-col rounded-lg border border-default bg-elevated",
-        trigger: "flex cursor-pointer list-none items-center gap-sm p-sm text-sm select-none",
-        name: "flex-1 font-medium text-highlighted",
+        trigger: "flex cursor-pointer list-none items-center text-sm select-none",
+        name: "flex-1 font-medium text-ink",
         status: "text-xs text-muted",
-        body: "border-t border-default p-sm text-sm text-muted",
+        body: "border-t-1 border-default text-sm text-muted",
       },
       variants: {},
       compoundVariants: [],
@@ -4208,14 +4210,14 @@ export const componentMeta: ComponentMetaMap = {
         },
         highlight: {
           true: {
-            base: "ring-2 ring-inset ring-[var(--rl-ring)] outline-2 outline-solid outline-[var(--rl-ring)] outline-offset-2",
+            base: "ring-2 ring-inset ring-tone outline-2 outline-solid outline-tone outline-offset-2",
           },
         },
         checked: {
           true: {
-            base: "ring-1 ring-inset ring-[var(--rl-ring)] bg-[var(--rl-bg)]",
-            indicator: "bg-[var(--rl-bg)] text-inverted opacity-100",
-            icon: "text-inverted",
+            base: "ring-1 ring-inset ring-tone bg-tone",
+            indicator: "bg-tone text-on-accent opacity-100",
+            icon: "text-on-accent",
           },
           false: {
             indicator: "hidden opacity-0",
@@ -4309,58 +4311,58 @@ export const componentMeta: ComponentMetaMap = {
         {
           layout: "card",
           class: {
-            root: "outline-[var(--rl-ring)]/25 has-focus-visible:outline-3 not-has-disabled:has-focus-visible:border-[var(--rl-border)] has-focus-visible:z-[1]",
+            root: "outline-tone/25 has-focus-visible:outline-3 not-has-disabled:has-focus-visible:border-tone has-focus-visible:z-[1]",
           },
         },
         {
           layout: "card",
           checked: true,
           class: {
-            root: "border-[var(--rl-border)]/50 bg-[var(--rl-bg)]/10",
+            root: "border-tone/50 bg-tone/10",
           },
         },
         {
           layout: "card",
           highlight: true,
           class: {
-            root: "ring-2 ring-[var(--rl-ring)] border-[var(--rl-border)] outline-2 outline-solid outline-[var(--rl-ring)] outline-offset-2",
+            root: "ring-2 ring-tone border-tone outline-2 outline-solid outline-tone outline-offset-2",
           },
         },
         {
           layout: "list",
           hasIndicator: true,
           class: {
-            base: "outline-[var(--rl-ring)]/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-[var(--rl-ring)]",
+            base: "outline-tone/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-tone",
           },
         },
         {
           layout: "list",
           hasIndicator: false,
           class: {
-            root: "outline-[var(--rl-ring)]/25 has-focus-visible:outline-3 not-has-disabled:has-focus-visible:border-[var(--rl-border)] has-focus-visible:z-[1]",
+            root: "outline-tone/25 has-focus-visible:outline-3 not-has-disabled:has-focus-visible:border-tone has-focus-visible:z-[1]",
           },
         },
         {
           hasIndicator: false,
           checked: true,
           class: {
-            icon: "text-[var(--rl-text)]",
+            icon: "text-tone",
           },
         },
         {
           hasIndicator: false,
           highlight: true,
           class: {
-            root: "not-has-disabled:not-has-aria-disabled:border-[var(--rl-border)] not-has-disabled:not-has-aria-disabled:has-data-[state=checked]:border-[var(--rl-border)]",
+            root: "not-has-disabled:not-has-aria-disabled:border-tone not-has-disabled:not-has-aria-disabled:has-data-[state=checked]:border-tone",
           },
         },
         {
           color: "neutral",
           checked: true,
           class: {
-            base: "ring-1 ring-inset ring-inverted bg-inverted",
-            indicator: "bg-inverted text-inverted",
-            icon: "text-inverted",
+            base: "ring-1 ring-inset ring-border-strong bg-ink text-on-accent",
+            indicator: "bg-ink text-on-accent",
+            icon: "text-on-accent",
           },
         },
         {
@@ -4368,7 +4370,7 @@ export const componentMeta: ComponentMetaMap = {
           layout: "card",
           checked: true,
           class: {
-            root: "border-inverted/50 bg-elevated",
+            root: "border-ink/50 bg-elevated",
           },
         },
         {
@@ -4376,7 +4378,7 @@ export const componentMeta: ComponentMetaMap = {
           hasIndicator: false,
           checked: true,
           class: {
-            icon: "text-highlighted",
+            icon: "text-ink",
           },
         },
         {
@@ -4384,14 +4386,14 @@ export const componentMeta: ComponentMetaMap = {
           hasIndicator: false,
           highlight: true,
           class: {
-            root: "not-has-disabled:not-has-aria-disabled:border-inverted not-has-disabled:not-has-aria-disabled:has-data-[state=checked]:border-inverted",
+            root: "not-has-disabled:not-has-aria-disabled:border-ink not-has-disabled:not-has-aria-disabled:has-data-[state=checked]:border-ink",
           },
         },
         {
           color: "neutral",
           highlight: true,
           class: {
-            base: "ring-2 ring-inset ring-inverted outline-2 outline-solid outline-inverted outline-offset-2",
+            base: "ring-2 ring-inset ring-border-strong outline-2 outline-solid outline-border-strong outline-offset-2",
           },
         },
         {
@@ -4399,7 +4401,7 @@ export const componentMeta: ComponentMetaMap = {
           layout: "card",
           highlight: true,
           class: {
-            root: "ring-2 ring-inverted border-inverted outline-2 outline-solid outline-inverted outline-offset-2",
+            root: "ring-2 ring-border-strong border-ink outline-2 outline-solid outline-border-strong outline-offset-2",
           },
         },
       ],
@@ -4483,7 +4485,7 @@ export const componentMeta: ComponentMetaMap = {
         {
           layout: "table",
           class: {
-            item: "outline-[var(--rl-ring)]/25 has-focus-visible:outline-3 not-has-disabled:has-focus-visible:border-[var(--rl-border)] has-focus-visible:z-[1] has-data-[state=checked]:bg-[var(--rl-bg)]/10 has-data-[state=checked]:border-[var(--rl-border)]/50 has-data-[state=checked]:z-[2]",
+            item: "outline-tone/25 has-focus-visible:outline-3 not-has-disabled:has-focus-visible:border-tone has-focus-visible:z-[1] has-data-[state=checked]:bg-tone/10 has-data-[state=checked]:border-tone/50 has-data-[state=checked]:z-[2]",
           },
         },
         {
@@ -4533,7 +4535,7 @@ export const componentMeta: ComponentMetaMap = {
           layout: "table",
           class: {
             item: "first-of-type:rounded-s-lg last-of-type:rounded-e-lg",
-            fieldset: "gap-0 -space-x-px",
+            fieldset: "-space-x-px",
           },
         },
         {
@@ -4541,14 +4543,14 @@ export const componentMeta: ComponentMetaMap = {
           layout: "table",
           class: {
             item: "first-of-type:rounded-t-lg last-of-type:rounded-b-lg",
-            fieldset: "gap-0 -space-y-px",
+            fieldset: "-space-y-px",
           },
         },
         {
           color: "neutral",
           layout: "table",
           class: {
-            item: "has-data-[state=checked]:bg-elevated has-data-[state=checked]:border-inverted/50 has-data-[state=checked]:z-[2]",
+            item: "has-data-[state=checked]:bg-elevated has-data-[state=checked]:border-ink/50 has-data-[state=checked]:z-[2]",
           },
         },
       ],
@@ -4601,16 +4603,16 @@ export const componentMeta: ComponentMetaMap = {
       slots: ["root", "base", "label"],
       base: {
         root: "relative inline-flex items-center justify-center shrink-0",
-        base: "rounded-full ring-2 ring-default flex items-center justify-center text-inverted font-medium bg-[var(--rl-bg,var(--rl-primary))] text-[8px]",
+        base: "rounded-full ring-2 ring-default flex items-center justify-center text-on-accent font-medium bg-tone text-[8px]",
         label: "whitespace-nowrap",
       },
       variants: {
         size: {
           xs: {
-            base: "h-1.5 min-w-1.5 text-[6px] p-0.5",
+            base: "h-1.5 min-w-1.5 p-0.5",
           },
           sm: {
-            base: "h-[7px] min-w-[7px] text-[7px] p-0.5",
+            base: "h-[7px] min-w-[7px] p-0.5",
           },
           md: {
             base: "h-2 min-w-2 text-[8px] p-0.5",
@@ -4619,7 +4621,7 @@ export const componentMeta: ComponentMetaMap = {
             base: "h-[9px] min-w-[9px] text-[9px] p-0.5",
           },
           xl: {
-            base: "h-2.5 min-w-2.5 text-[10px] p-0.5",
+            base: "h-2.5 min-w-2.5 p-0.5",
           },
         },
         position: {
@@ -4646,35 +4648,35 @@ export const componentMeta: ComponentMetaMap = {
         {
           color: "neutral",
           class: {
-            base: "bg-inverted text-default",
+            base: "bg-ink text-on-accent",
           },
         },
         {
           position: "top-right",
           inset: false,
           class: {
-            base: "-translate-y-1/2 translate-x-1/2 transform",
+            base: "-translate-y-1/2 translate-x-1/2",
           },
         },
         {
           position: "bottom-right",
           inset: false,
           class: {
-            base: "translate-y-1/2 translate-x-1/2 transform",
+            base: "translate-y-1/2 translate-x-1/2",
           },
         },
         {
           position: "top-left",
           inset: false,
           class: {
-            base: "-translate-y-1/2 -translate-x-1/2 transform",
+            base: "-translate-y-1/2 -translate-x-1/2",
           },
         },
         {
           position: "bottom-left",
           inset: false,
           class: {
-            base: "translate-y-1/2 -translate-x-1/2 transform",
+            base: "translate-y-1/2 -translate-x-1/2",
           },
         },
       ],
@@ -4877,7 +4879,7 @@ export const componentMeta: ComponentMetaMap = {
         root: "relative block touch-none select-none rounded-lg w-full aspect-square outline-none",
         area: "relative w-full h-full rounded-lg cursor-crosshair bg-muted outline-none [background:var(--rl-area-bg)] [background-repeat:no-repeat] [background-size:100%_100%]",
         thumb:
-          "absolute block size-4 rounded-full border-2 border-on-scrim shadow-md -translate-x-1/2 -translate-y-1/2 left-[var(--rl-thumb-x,0%)] top-[var(--rl-thumb-y,0%)] [background-color:var(--rl-thumb-bg)] cursor-grab active:cursor-grabbing focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--rl-ring)]/50",
+          "absolute block size-4 rounded-full border-2 border-on-scrim shadow-md -translate-x-1/2 -translate-y-1/2 left-[var(--rl-thumb-x,0%)] top-[var(--rl-thumb-y,0%)] [background-color:var(--rl-thumb-bg)] cursor-grab active:cursor-grabbing focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tone/50",
       },
       variants: {
         disabled: {
@@ -5010,11 +5012,11 @@ export const componentMeta: ComponentMetaMap = {
     theme: {
       slots: ["root", "swatch", "input"],
       base: {
-        root: "relative flex items-center border border-default rounded-lg bg-default shadow-sm px-3 py-1.5 focus-within:ring-2 focus-within:ring-[var(--rl-ring)]/50 focus-within:ring-offset-2",
+        root: "relative flex items-center border border-default rounded-lg bg-default shadow-sm px-3 py-1.5 focus-within:ring-2 focus-within:ring-tone/50 focus-within:ring-offset-2",
         swatch:
           "w-5 h-5 rounded border border-default mr-2 shrink-0 shadow-sm [background-color:var(--rl-swatch)]",
         input:
-          "w-full bg-transparent border-0 p-0 text-sm focus:outline-none focus:ring-0 text-highlighted placeholder:text-muted",
+          "w-full bg-transparent border-0 p-0 text-sm focus:outline-none focus:ring-0 text-ink placeholder:text-muted",
       },
       variants: {},
       compoundVariants: [],
@@ -5070,7 +5072,7 @@ export const componentMeta: ComponentMetaMap = {
     theme: {
       slots: ["root", "area", "hue", "field"],
       base: {
-        root: "flex w-full flex-col gap-md",
+        root: "flex w-full flex-col gap-4",
         area: "w-full",
         hue: "w-full",
         field: "w-full",
@@ -5193,7 +5195,7 @@ export const componentMeta: ComponentMetaMap = {
         track:
           "relative h-3 w-full grow rounded-full border border-default bg-muted cursor-pointer outline-none [background:var(--rl-slider-track)]",
         thumb:
-          "absolute block size-5 rounded-full border-2 border-on-scrim shadow-md -translate-x-1/2 -translate-y-1/2 left-[var(--rl-thumb-x,50%)] top-[var(--rl-thumb-y,50%)] [background-color:var(--rl-thumb-bg)] cursor-grab active:cursor-grabbing focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--rl-ring)]/50",
+          "absolute block size-5 rounded-full border-2 border-on-scrim shadow-md -translate-x-1/2 -translate-y-1/2 left-[var(--rl-thumb-x,50%)] top-[var(--rl-thumb-y,50%)] [background-color:var(--rl-thumb-bg)] cursor-grab active:cursor-grabbing focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tone/50",
       },
       variants: {
         disabled: {
@@ -5501,26 +5503,22 @@ export const componentMeta: ComponentMetaMap = {
         },
         variant: {
           solid: {
-            handle:
-              "bg-default text-highlighted border-default shadow-lg hover:border-[var(--rl-border)] focus-visible:ring-[var(--rl-ring)]",
+            handle: "bg-default text-ink border-default hover:border-tone focus-visible:ring-tone",
             divider: "bg-on-scrim/90 shadow-sm",
             beforeLabel:
-              "bg-default/80 backdrop-blur-sm text-highlighted border border-default/50 shadow-sm",
+              "bg-default/80 backdrop-blur-sm text-ink border border-default/50 shadow-sm",
             afterLabel:
-              "bg-default/80 backdrop-blur-sm text-highlighted border border-default/50 shadow-sm",
+              "bg-default/80 backdrop-blur-sm text-ink border border-default/50 shadow-sm",
           },
           outline: {
-            handle:
-              "bg-default text-[var(--rl-text)] border-2 border-[var(--rl-border)] shadow focus-visible:ring-[var(--rl-ring)]",
-            divider: "bg-[var(--rl-bg)] shadow-sm",
-            beforeLabel:
-              "bg-default/90 backdrop-blur-sm text-[var(--rl-text)] border border-[var(--rl-border)]/50 shadow-sm",
-            afterLabel:
-              "bg-default/90 backdrop-blur-sm text-[var(--rl-text)] border border-[var(--rl-border)]/50 shadow-sm",
+            handle: "bg-default text-tone border-2 border-tone focus-visible:ring-tone",
+            divider: "bg-tone shadow-sm",
+            beforeLabel: "bg-default/90 backdrop-blur-sm text-tone border border-tone/50 shadow-sm",
+            afterLabel: "bg-default/90 backdrop-blur-sm text-tone border border-tone/50 shadow-sm",
           },
           subtle: {
             handle:
-              "bg-elevated text-muted hover:text-highlighted border border-default/60 shadow focus-visible:ring-[var(--rl-ring)]",
+              "bg-elevated text-muted hover:text-ink border border-default/60 focus-visible:ring-tone",
             divider: "bg-accented/80 shadow-xs",
             beforeLabel:
               "bg-elevated/80 backdrop-blur-sm text-muted border border-default/40 shadow-xs",
@@ -5529,7 +5527,7 @@ export const componentMeta: ComponentMetaMap = {
           },
           ghost: {
             handle:
-              "bg-on-scrim/20 backdrop-blur-md text-on-scrim border border-on-scrim/30 shadow-lg hover:bg-on-scrim/30 focus-visible:ring-on-scrim",
+              "bg-on-scrim/20 backdrop-blur-md text-on-scrim border border-on-scrim/30 hover:bg-on-scrim/30 focus-visible:ring-on-scrim",
             divider: "bg-on-scrim/70 backdrop-blur-xs",
             beforeLabel:
               "bg-scrim/40 backdrop-blur-md text-on-scrim border border-on-scrim/20 shadow-sm",
@@ -5790,7 +5788,7 @@ export const componentMeta: ComponentMetaMap = {
     theme: {
       slots: ["root"],
       base: {
-        root: "w-full max-w-[var(--rl-container)] mx-auto px-xs sm:px-md md:px-xl lg:px-xl",
+        root: "w-full max-w-[var(--rl-container)] mx-auto sm:px-4",
       },
       variants: {},
       compoundVariants: [],
@@ -6018,13 +6016,13 @@ export const componentMeta: ComponentMetaMap = {
         overlay: "fixed inset-0 z-50 bg-transparent",
         positioner:
           "fixed z-50 pointer-events-auto outline-none left-[var(--rl-menu-x,0px)] top-[var(--rl-menu-y,0px)]",
-        body: "rounded-lg border border-default bg-elevated p-1 text-highlighted shadow-lg ring-1 ring-scrim/5 focus:outline-none flex flex-col gap-0.5 select-none",
+        body: "rounded-lg border border-default bg-elevated p-1 text-ink shadow-lg ring-1 ring-scrim/5 focus:outline-none flex flex-col gap-0.5 select-none",
         submenu: "absolute left-full top-0 ml-1 z-50",
         group: "flex flex-col gap-0.5",
         groupLabel: "px-2 py-1 text-xs font-semibold tracking-wider text-muted select-none",
-        item: "group relative flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-sm text-left outline-none cursor-pointer select-none transition-colors hover:bg-accented hover:text-highlighted data-[highlighted]:bg-accented data-[highlighted]:text-highlighted data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[disabled]:cursor-not-allowed data-[danger]:text-error data-[danger]:hover:bg-error/10 data-[danger]:focus-visible:bg-error/10 data-[danger]:data-[highlighted]:bg-error/10",
+        item: "group relative flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-sm text-left outline-none cursor-pointer select-none transition-colors hover:bg-accented hover:text-ink data-[highlighted]:bg-accented data-[highlighted]:text-ink data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[disabled]:cursor-not-allowed data-[danger]:text-error data-[danger]:hover:bg-error/10 data-[danger]:focus-visible:bg-error/10 data-[danger]:data-[highlighted]:bg-error/10",
         itemLeading:
-          "inline-flex shrink-0 items-center justify-center text-muted group-hover:text-highlighted group-data-[highlighted]:text-highlighted group-data-[danger]:text-error",
+          "inline-flex shrink-0 items-center justify-center text-muted group-hover:text-ink group-data-[highlighted]:text-ink group-data-[danger]:text-error",
         itemLeadingIcon: "shrink-0 size-4",
         itemWrapper: "flex min-w-0 flex-1 flex-col text-left",
         itemLabel: "truncate font-normal leading-tight",
@@ -6035,7 +6033,7 @@ export const componentMeta: ComponentMetaMap = {
           "inline-flex items-center justify-center text-[10px] font-mono opacity-80 bg-muted px-1 py-0.5 rounded border border-default leading-none",
         itemIndicator: "inline-flex shrink-0 items-center justify-center size-4 text-primary",
         itemSubIndicator: "inline-flex shrink-0 items-center justify-center size-4 text-muted",
-        separator: "-mx-1 my-1 h-px border-t border-default",
+        separator: "-mx-1 my-1 h-px border-t-1 border-default",
         itemContainer: "relative w-full",
         sections: "flex flex-col w-full",
       },
@@ -6043,12 +6041,13 @@ export const componentMeta: ComponentMetaMap = {
         size: {
           sm: {
             body: "min-w-36 p-1",
-            groupLabel: "px-1.5 py-1 text-[11px]",
-            item: "px-1.5 py-1 text-xs gap-1.5",
-            itemLeadingIcon: "size-3.5",
+            groupLabel:
+              "py-1 text-[11px] [line-height:var(--un-leading,_var(--text-xs-lineHeight))]",
+            item: "text-xs",
+            itemLeadingIcon: "",
             itemDescription: "text-[11px]",
-            itemIndicator: "size-3.5",
-            itemSubIndicator: "size-3.5",
+            itemIndicator: "",
+            itemSubIndicator: "",
           },
           md: {
             body: "min-w-44 p-1",
@@ -6189,10 +6188,10 @@ export const componentMeta: ComponentMetaMap = {
     theme: {
       slots: ["root", "leading", "icon", "title", "center", "trailing", "toggle"],
       base: {
-        root: "h-16 min-h-16 shrink-0 flex items-center justify-between border-b border-default px-6 py-4 gap-3",
+        root: "h-16 min-h-16 shrink-0 flex items-center justify-between border-b-1 border-default px-6 py-4 gap-3",
         leading: "flex items-center gap-3 min-w-0 h-full",
         icon: "shrink-0 size-5 self-center me-1.5",
-        title: "flex items-center gap-2 font-semibold text-highlighted truncate text-lg",
+        title: "flex items-center gap-2 font-semibold text-ink truncate text-lg",
         center: "hidden lg:flex",
         trailing: "flex items-center shrink-0 gap-1.5",
         toggle: "lg:hidden",
@@ -6241,7 +6240,7 @@ export const componentMeta: ComponentMetaMap = {
     theme: {
       slots: ["root", "header", "body", "footer", "handle"],
       base: {
-        root: "relative flex flex-col min-w-0 h-full min-h-0 lg:not-last:border-e lg:not-last:border-default shrink-0 flex-1",
+        root: "relative flex flex-col min-w-0 h-full min-h-0 lg:not-last:border-e-1 lg:not-last:border-default flex-1 shrink-0",
         header: "shrink-0",
         body: "flex flex-col gap-4 sm:gap-6 flex-1 overflow-y-auto p-4 sm:p-6",
         footer: "shrink-0",
@@ -6316,7 +6315,7 @@ export const componentMeta: ComponentMetaMap = {
         backdrop: "fixed inset-0 bg-default/80 backdrop-blur-sm",
         dialog:
           "relative w-full h-full sm:h-[28rem] sm:max-w-3xl bg-default border border-default sm:rounded-xl shadow-2xl overflow-hidden",
-        header: "flex items-center gap-2 border-b border-default px-4",
+        header: "flex items-center gap-2 border-b-1 border-default px-4",
         icon: "size-5 shrink-0 text-muted",
         input:
           "flex-1 h-12 bg-transparent border-0 outline-none text-default placeholder:text-muted",
@@ -6468,13 +6467,13 @@ export const componentMeta: ComponentMetaMap = {
         root: [
           "group relative hidden lg:flex flex-col h-full min-h-0 shrink-0 transition-[width] duration-300 w-64 min-w-64 max-w-64",
           "data-[collapsed]:w-16 data-[collapsed]:min-w-16 data-[collapsed]:max-w-16 data-[collapsed]:overflow-hidden",
-          "data-[mobile-open]:flex data-[mobile-open]:fixed data-[mobile-open]:inset-y-0 data-[mobile-open]:left-0 data-[mobile-open]:z-50 data-[mobile-open]:w-72 data-[mobile-open]:max-w-[85vw] data-[mobile-open]:bg-default data-[mobile-open]:shadow-2xl data-[mobile-open]:border-e data-[mobile-open]:border-default",
+          "data-[mobile-open]:flex data-[mobile-open]:fixed data-[mobile-open]:inset-y-0 data-[mobile-open]:left-0 data-[mobile-open]:z-50 data-[mobile-open]:w-72 data-[mobile-open]:max-w-[85vw] data-[mobile-open]:bg-default data-[mobile-open]:shadow-2xl data-[mobile-open]:border-e-1 data-[mobile-open]:border-default",
         ],
         header:
-          "h-16 min-h-16 shrink-0 flex items-center gap-3 px-6 py-4 border-b border-default group-data-[collapsed]:justify-center group-data-[collapsed]:items-center group-data-[collapsed]:gap-0 group-data-[collapsed]:px-0",
+          "h-16 min-h-16 shrink-0 flex items-center gap-3 px-6 py-4 border-b-1 border-default group-data-[collapsed]:justify-center group-data-[collapsed]:items-center group-data-[collapsed]:gap-0 group-data-[collapsed]:px-0",
         body: "flex flex-col gap-1 flex-1 overflow-y-auto px-3 py-3 group-data-[collapsed]:items-center group-data-[collapsed]:px-0 group-data-[collapsed]:overflow-hidden",
         footer:
-          "shrink-0 flex items-center gap-1.5 px-3 py-3 border-t border-default/40 group-data-[collapsed]:justify-center group-data-[collapsed]:items-center group-data-[collapsed]:px-0",
+          "shrink-0 flex items-center gap-1.5 px-3 py-3 border-t-1 border-default/40 group-data-[collapsed]:justify-center group-data-[collapsed]:items-center group-data-[collapsed]:px-0",
         overlay:
           "hidden fixed inset-0 z-40 bg-scrim/60 backdrop-blur-sm transition-opacity duration-300 lg:hidden data-[mobile-open]:block",
       },
@@ -6488,10 +6487,10 @@ export const componentMeta: ComponentMetaMap = {
         },
         side: {
           left: {
-            root: "border-e border-default",
+            root: "border-e-1 border-default",
           },
           right: {
-            root: "border-s border-default",
+            root: "border-s-1 border-default",
           },
         },
       },
@@ -6577,7 +6576,7 @@ export const componentMeta: ComponentMetaMap = {
     theme: {
       slots: ["root", "leading", "trailing"],
       base: {
-        root: "shrink-0 flex items-center justify-between border-b border-default px-4 sm:px-6 gap-1.5 overflow-x-auto min-h-[49px]",
+        root: "shrink-0 flex items-center justify-between border-b-1 border-default px-4 sm:px-6 gap-1.5 overflow-x-auto min-h-[49px]",
         leading: "flex items-center gap-1.5",
         trailing: "flex items-center gap-1.5",
       },
@@ -6880,11 +6879,11 @@ export const componentMeta: ComponentMetaMap = {
         size: {
           xs: {
             trigger: "text-xs leading-none px-2 py-1 gap-1",
-            item: "px-1.5 py-1 text-xs gap-1",
+            item: "px-1.5 py-1 text-xs",
           },
           sm: {
             trigger: "text-xs leading-none px-2.5 py-1.5 gap-1.5",
-            item: "px-2 py-1 text-xs gap-1.5",
+            item: "px-2 py-1 text-xs",
           },
           md: {
             trigger: "text-sm leading-none px-2.5 py-1.5 gap-1.5",
@@ -7035,13 +7034,13 @@ export const componentMeta: ComponentMetaMap = {
       variants: {
         size: {
           xs: {
-            root: "p-3 gap-2",
+            root: "",
             avatar: "size-8 text-base",
             title: "text-sm font-semibold",
             description: "text-xs",
           },
           sm: {
-            root: "p-4 gap-3",
+            root: "p-4",
             avatar: "size-9 text-lg",
             title: "text-sm font-semibold",
             description: "text-xs",
@@ -7059,10 +7058,10 @@ export const componentMeta: ComponentMetaMap = {
             description: "text-sm",
           },
           xl: {
-            root: "p-10 gap-6",
+            root: "gap-6",
             avatar: "size-12 text-2xl",
-            title: "text-lg font-bold",
-            description: "text-base",
+            title: "text-lg",
+            description: "",
           },
         },
         variant: {
@@ -7084,7 +7083,7 @@ export const componentMeta: ComponentMetaMap = {
             description: "text-muted",
           },
           ghost: {
-            root: "bg-transparent border border-transparent p-0",
+            root: "bg-transparent border border-transparent",
             description: "text-muted",
           },
         },
@@ -7960,7 +7959,7 @@ export const componentMeta: ComponentMetaMap = {
         },
         fixed: {
           true: {
-            root: "fixed top-0 left-0 right-0 z-50 transition-[top,transform,opacity] duration-300 ease-in-out data-[collapsed]:-translate-y-full",
+            root: "top-0 left-0 right-0 z-50 transition-[top,transform,opacity] duration-300 ease-in-out data-[collapsed]:-translate-y-full",
           },
         },
       },
@@ -8352,7 +8351,7 @@ export const componentMeta: ComponentMetaMap = {
         previewPicture: "max-w-full max-h-[65vh] flex items-center justify-center overflow-hidden",
         previewColorMode:
           "rl-image-color-mode max-w-full max-h-[65vh] relative flex items-center justify-center overflow-hidden",
-        image: "object-contain max-w-full max-h-[65vh] rounded-lg",
+        image: "object-contain object-contain max-w-full max-h-[65vh] rounded-lg",
         divider: "border-default mx-4 mb-3 shrink-0",
         fileInfo: "flex items-center justify-between gap-xl px-4 pb-4 shrink-0",
         infoList: "flex flex-col gap-xs text-sm",
@@ -8374,8 +8373,7 @@ export const componentMeta: ComponentMetaMap = {
       variants: {
         fit: {
           cover: {
-            triggerImage: "object-cover",
-            image: "object-cover",
+            image: "",
           },
           contain: {
             triggerImage: "object-contain",
@@ -8398,8 +8396,7 @@ export const componentMeta: ComponentMetaMap = {
             image: "object-contain",
           },
           outside: {
-            triggerImage: "object-cover",
-            image: "object-cover",
+            image: "",
           },
         },
         colorLayer: {
@@ -8571,7 +8568,7 @@ export const componentMeta: ComponentMetaMap = {
       variants: {
         variant: {
           ghost: {
-            root: "bg-transparent border-none shadow-none focus-within:ring-0",
+            root: "bg-transparent border-none",
           },
         },
         size: {
@@ -8613,7 +8610,7 @@ export const componentMeta: ComponentMetaMap = {
         },
         invalid: {
           true: {
-            root: "border-error focus-within:ring-error/50",
+            root: "border-error",
           },
         },
       },
@@ -9372,7 +9369,7 @@ export const componentMeta: ComponentMetaMap = {
         readonly: {
           true: {
             root: "cursor-default",
-            item: "cursor-default pointer-events-none",
+            item: "pointer-events-none",
           },
         },
         disabled: {
@@ -10950,7 +10947,14 @@ export const componentMeta: ComponentMetaMap = {
           },
         },
       },
-      compoundVariants: [],
+      compoundVariants: [
+        {
+          fullscreen: true,
+          class: {
+            content: "max-h-none",
+          },
+        },
+      ],
       defaultVariants: {
         transition: true,
         fullscreen: false,
@@ -11050,9 +11054,9 @@ export const componentMeta: ComponentMetaMap = {
           vertical: {
             root: "w-full flex-col items-stretch",
             list: "w-full flex-col items-stretch gap-1",
-            link: "w-full justify-start text-lg",
+            link: "w-full justify-start",
             trigger: "justify-between",
-            panel: "flex-col gap-3 p-0 sm:flex-col sm:gap-3 sm:p-0",
+            panel: "flex-col sm:flex-col sm:gap-3",
           },
         },
       },
@@ -11510,7 +11514,7 @@ export const componentMeta: ComponentMetaMap = {
           orientation: "vertical",
           hasTitle: true,
           class: {
-            body: "mt-16",
+            body: "",
           },
         },
         {
@@ -11518,7 +11522,7 @@ export const componentMeta: ComponentMetaMap = {
           orientation: "vertical",
           hasDescription: true,
           class: {
-            body: "mt-16",
+            body: "",
           },
         },
         {
@@ -11526,7 +11530,7 @@ export const componentMeta: ComponentMetaMap = {
           orientation: "vertical",
           hasBody: true,
           class: {
-            footer: "mt-16",
+            footer: "",
           },
         },
       ],
@@ -12601,11 +12605,11 @@ export const componentMeta: ComponentMetaMap = {
           },
           ghost: {
             select:
-              "border-transparent bg-transparent text-highlighted shadow-none hover:bg-elevated focus-within:ring-2 focus-within:ring-[var(--rl-ring)]",
+              "border-transparent bg-transparent text-highlighted hover:bg-elevated focus-within:ring-2 focus-within:ring-[var(--rl-ring)]",
           },
           link: {
             select:
-              "border-transparent bg-transparent text-highlighted shadow-none rounded-none px-0 underline underline-offset-4 focus-within:ring-2 focus-within:ring-[var(--rl-ring)]",
+              "border-transparent bg-transparent text-highlighted rounded-none px-0 underline underline-offset-4 focus-within:ring-2 focus-within:ring-[var(--rl-ring)]",
           },
         },
         layout: {
@@ -12614,7 +12618,7 @@ export const componentMeta: ComponentMetaMap = {
           },
           icon: {
             select:
-              "w-auto rounded-lg focus-within:ring-2 focus-within:ring-[var(--rl-ring)] inline-flex items-center justify-center text-[var(--rl-text)]",
+              "focus-within:ring-2 focus-within:ring-[var(--rl-ring)] inline-flex items-center justify-center text-[var(--rl-text)]",
             chevron: "hidden",
             label: "hidden",
           },
@@ -12823,10 +12827,10 @@ export const componentMeta: ComponentMetaMap = {
             label: "text-sm",
           },
           lg: {
-            label: "text-base",
+            label: "",
           },
           xl: {
-            label: "text-lg",
+            label: "",
           },
         },
         position: {
@@ -13064,23 +13068,23 @@ export const componentMeta: ComponentMetaMap = {
       base: {
         root: "fixed inset-0 z-[1000] flex items-start justify-center pt-[10vh] px-4 bg-scrim/60 backdrop-blur-sm",
         dialog:
-          "bg-elevated border border-default rounded-xl w-full max-w-xl shadow-2xl overflow-hidden flex flex-col text-default",
-        header: "flex items-center justify-between border-b border-default px-5 py-4",
-        title: "text-base font-semibold text-highlighted m-0 leading-none",
+          "bg-elevated border border-default rounded-xl w-full max-w-[576px] shadow-2xl overflow-hidden flex flex-col text-default",
+        header: "flex items-center justify-between border-b-1 border-default px-5 py-4",
+        title: "text-base font-semibold text-ink m-0 leading-none",
         close:
-          "text-muted hover:text-highlighted transition-colors bg-transparent border-0 cursor-pointer p-1 rounded flex items-center justify-center",
+          "text-muted hover:text-ink transition-colors bg-transparent border-0 cursor-pointer p-1 rounded flex items-center justify-center",
         body: "max-h-[380px] overflow-y-auto p-5 flex flex-col gap-6",
         categorySection: "flex flex-col gap-2",
         categoryTitle: "text-xs font-bold uppercase tracking-wider text-primary m-0",
         grid: "flex flex-col gap-3",
-        row: "flex items-center justify-between gap-4 pb-2 border-b border-default/40",
+        row: "flex items-center justify-between gap-4 pb-2 border-b-1 border-default/40",
         info: "flex flex-col gap-0.5",
-        name: "text-sm font-medium text-highlighted",
+        name: "text-sm font-medium text-ink",
         desc: "text-xs text-muted",
         keys: "flex items-center gap-1",
         empty: "text-sm text-muted text-center py-4",
         footer:
-          "bg-muted/50 border-t border-default px-5 py-3 flex items-center justify-end text-xs text-muted",
+          "bg-muted/50 border-t-1 border-default px-5 py-3 flex items-center justify-end text-xs text-muted",
         footerHint: "flex items-center gap-1",
       },
       variants: {},
@@ -13184,7 +13188,7 @@ export const componentMeta: ComponentMetaMap = {
         },
         collapsible: {
           icon: {
-            root: "w-16 [&_[data-slot=item-text]]:hidden [&_[data-slot=item-badge]]:hidden [&_[data-slot=logo-wrapper]]:hidden",
+            root: "[&_[data-slot=item-text]]:hidden [&_[data-slot=item-badge]]:hidden [&_[data-slot=logo-wrapper]]:hidden",
           },
           offcanvas: {
             root: "-translate-x-full data-[open]:translate-x-0",
@@ -13192,7 +13196,7 @@ export const componentMeta: ComponentMetaMap = {
         },
         layout: {
           floating: {
-            root: "m-4 rounded-xl border border-default shadow-md h-[calc(100vh-2rem)] bg-default/95 backdrop-blur",
+            root: "m-4 rounded-xl border border-default bg-default/95 backdrop-blur",
           },
           inset: {
             root: "bg-muted/40 border-none p-2",
@@ -13744,7 +13748,7 @@ export const componentMeta: ComponentMetaMap = {
         disabled: {
           true: {
             root: "opacity-75",
-            handle: "cursor-not-allowed pointer-events-none opacity-50",
+            handle: "pointer-events-none opacity-50",
             handleControl: "cursor-not-allowed opacity-50",
           },
         },
@@ -13883,29 +13887,29 @@ export const componentMeta: ComponentMetaMap = {
             header: "flex-row",
             container: "flex justify-center items-center",
             separator: "top-1/2 -translate-y-1/2 h-0.5",
-            wrapper: "mt-1.5",
+            wrapper: "",
           },
           vertical: {
             header: "flex-col gap-4",
-            item: "flex flex-row text-start items-start gap-3",
-            container: "flex flex-col items-center justify-start h-full",
+            item: "text-start gap-3",
+            container: "flex flex-col items-center h-full",
             separator: "start-1/2 -translate-x-1/2 w-0.5",
           },
         },
         size: {
           xs: {
             trigger: "size-6 text-xs",
-            icon: "size-3",
+            icon: "",
             title: "text-xs",
             description: "text-xs",
-            wrapper: "mt-1",
+            wrapper: "",
           },
           sm: {
             trigger: "size-8 text-sm",
             icon: "size-4",
             title: "text-xs",
             description: "text-xs",
-            wrapper: "mt-1.5",
+            wrapper: "",
           },
           md: {
             trigger: "size-10 text-base",
@@ -13915,15 +13919,15 @@ export const componentMeta: ComponentMetaMap = {
           lg: {
             trigger: "size-12 text-lg",
             icon: "size-6",
-            title: "text-base",
-            description: "text-base",
+            title: "",
+            description: "",
             wrapper: "mt-2.5",
           },
           xl: {
             trigger: "size-14 text-xl",
             icon: "size-7",
-            title: "text-lg",
-            description: "text-lg",
+            title: "",
+            description: "",
             wrapper: "mt-3",
           },
         },
@@ -13933,7 +13937,7 @@ export const componentMeta: ComponentMetaMap = {
           orientation: "horizontal",
           size: "xs",
           class: {
-            separator: "mt-3",
+            separator: "",
           },
         },
         {
@@ -13969,7 +13973,6 @@ export const componentMeta: ComponentMetaMap = {
           size: "xs",
           class: {
             separator: "top-[24px] bottom-[-16px]",
-            item: "gap-1.5",
           },
         },
         {
@@ -13977,7 +13980,6 @@ export const componentMeta: ComponentMetaMap = {
           size: "sm",
           class: {
             separator: "top-[32px] bottom-[-16px]",
-            item: "gap-2",
           },
         },
         {
@@ -13985,7 +13987,6 @@ export const componentMeta: ComponentMetaMap = {
           size: "md",
           class: {
             separator: "top-[40px] bottom-[-16px]",
-            item: "gap-2.5",
           },
         },
         {
@@ -14623,19 +14624,6 @@ export const componentMeta: ComponentMetaMap = {
         panel: "flex-1",
       },
       variants: {
-        variant: {
-          solid: {
-            list: "bg-muted/60 rounded-lg p-1",
-            trigger: "grow rounded-md data-[state=active]:text-highlighted z-10",
-            indicator: "bg-default rounded-md shadow-xs",
-          },
-          link: {
-            list: "bg-transparent border-b border-default p-0 gap-2 -mb-px",
-            trigger: "rounded-md data-[state=active]:text-primary px-3 z-10",
-            indicator:
-              "bg-transparent after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:bg-primary after:rounded-full",
-          },
-        },
         orientation: {
           horizontal: {
             root: "flex-col",
@@ -14644,8 +14632,8 @@ export const componentMeta: ComponentMetaMap = {
           },
           vertical: {
             root: "flex-row gap-6",
-            list: "flex-col items-stretch w-48 border-r border-default p-0",
-            trigger: "justify-start text-left",
+            list: "flex-col items-stretch w-48 border-r border-default",
+            trigger: "text-left",
           },
         },
         size: {
@@ -14668,6 +14656,19 @@ export const componentMeta: ComponentMetaMap = {
           xl: {
             trigger: "text-base leading-none px-3 h-[var(--rl-size-control-xl)] gap-2",
             leadingIcon: "size-5",
+          },
+        },
+        variant: {
+          solid: {
+            list: "bg-muted/60 rounded-lg p-1",
+            trigger: "grow rounded-md data-[state=active]:text-highlighted z-10",
+            indicator: "bg-default rounded-md shadow-xs",
+          },
+          link: {
+            list: "bg-transparent border-b border-default gap-2 -mb-px",
+            trigger: "rounded-md data-[state=active]:text-primary px-3 z-10",
+            indicator:
+              "bg-transparent after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:bg-primary after:rounded-full",
           },
         },
       },
@@ -14826,7 +14827,7 @@ export const componentMeta: ComponentMetaMap = {
         },
         invalid: {
           true: {
-            root: "border-error focus-within:ring-error/50",
+            root: "border-error",
           },
         },
         autoGrow: {

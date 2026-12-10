@@ -139,18 +139,18 @@
       "body"
     ],
     "base": {
-      "root": "relative w-full overflow-hidden flex flex-col font-sans text-highlighted bg-default transition-colors",
-      "header": "flex items-center gap-3 px-4 py-2.5 border-b select-none border-default bg-elevated/40 shrink-0 transition-colors",
+      "root": "relative w-full overflow-hidden flex flex-col font-sans text-ink bg-default transition-colors",
+      "header": "flex items-center gap-3 px-4 py-2.5 border-b-1 select-none border-default bg-elevated/40 shrink-0 transition-colors",
       "controls": "flex items-center gap-2 shrink-0",
       "dotClose": "w-3 h-3 rounded-full transition-opacity duration-150 inline-block shrink-0",
       "dotMinimize": "w-3 h-3 rounded-full transition-opacity duration-150 inline-block shrink-0",
       "dotMaximize": "w-3 h-3 rounded-full transition-opacity duration-150 inline-block shrink-0",
       "navigation": "flex items-center gap-1.5 shrink-0 text-muted",
-      "navButton": "inline-flex items-center justify-center w-6 h-6 rounded-md transition-colors hover:bg-elevated hover:text-highlighted focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary text-muted",
+      "navButton": "inline-flex items-center justify-center w-6 h-6 rounded-md transition-colors hover:bg-elevated hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary text-muted",
       "urlBar": "flex-1 min-w-0 flex items-center gap-2 px-3 py-1 text-xs rounded-md [line-height:var(--un-leading,_var(--text-xs-lineHeight))] font-mono bg-default border border-default text-muted transition-colors",
       "urlPrefix": "flex items-center gap-1.5 shrink-0 text-dimmed",
       "urlIcon": "w-3.5 h-3.5 shrink-0 text-dimmed",
-      "urlText": "truncate text-toned font-medium",
+      "urlText": "truncate text-ink font-medium",
       "urlSuffix": "ml-auto shrink-0 flex items-center text-dimmed",
       "actions": "flex items-center gap-2 shrink-0 ml-auto",
       "body": "flex-1 w-full min-w-0 bg-default overflow-auto"
@@ -229,9 +229,9 @@
           "dotMaximize": "bg-success hover:opacity-80"
         },
         "monochrome": {
-          "dotClose": "bg-inverted opacity-60 hover:opacity-100",
-          "dotMinimize": "bg-inverted opacity-60 hover:opacity-100",
-          "dotMaximize": "bg-inverted opacity-60 hover:opacity-100"
+          "dotClose": "bg-ink text-on-accent opacity-60 hover:opacity-100",
+          "dotMinimize": "bg-ink text-on-accent opacity-60 hover:opacity-100",
+          "dotMaximize": "bg-ink text-on-accent opacity-60 hover:opacity-100"
         },
         "none": {
           "controls": "hidden"
@@ -282,9 +282,9 @@
       {
         "variant": ["outline", "subtle", "solid"],
         "class": {
-          "root": "border-[var(--rl-border)]/40 focus-within:border-[var(--rl-border)]/60",
-          "header": "border-[var(--rl-border)]/30",
-          "urlBar": "border-[var(--rl-border)]/30 focus-within:border-[var(--rl-border)]"
+          "root": "border-tone/40 focus-within:border-tone/60",
+          "header": "border-tone/30",
+          "urlBar": "border-tone/30 focus-within:border-tone"
         }
       }
     ],

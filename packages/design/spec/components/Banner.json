@@ -203,23 +203,23 @@
       "close"
     ],
     "base": {
-      "root": "relative z-10 w-full transition-colors text-inverted bg-[var(--rl-bg)]",
+      "root": "relative z-10 w-full transition-colors text-on-accent bg-tone",
       "link": "absolute inset-0 focus:outline-none",
       "content": "w-full",
       "container": "grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 h-12 px-4 sm:px-6 lg:px-8",
       "left": "flex min-w-0 items-center justify-start max-lg:invisible",
       "center": "flex min-w-0 items-center justify-center gap-1.5",
       "right": "flex min-w-0 items-center justify-end gap-1.5",
-      "icon": "size-5 shrink-0 inline-flex items-center justify-center text-inverted pointer-events-none",
-      "title": "text-sm text-inverted font-medium truncate",
+      "icon": "size-5 shrink-0 inline-flex items-center justify-center text-on-accent pointer-events-none",
+      "title": "text-sm text-on-accent font-medium truncate",
       "actions": "relative flex items-center gap-1.5 shrink-0 isolate",
-      "close": "relative isolate text-inverted hover:bg-inverted/10 focus-visible:ring-2 focus-visible:ring-current -me-1.5 lg:me-0 transition-colors"
+      "close": "relative isolate text-on-accent hover:bg-ink/10 hover:text-on-accent focus-visible:ring-2 focus-visible:ring-current -me-1.5 lg:me-0 transition-colors"
     },
     "variants": {
       "color": "auto",
       "contain": {
         "true": {
-          "container": "mx-auto max-w-90rem"
+          "container": "mx-auto max-w-[90rem]"
         },
         "false": {
           "container": "max-w-none"
@@ -245,20 +245,20 @@
       {
         "color": "neutral",
         "class": {
-          "root": "bg-inverted"
+          "root": "bg-ink text-on-accent"
         }
       },
       {
         "to": true,
         "class": {
-          "root": "hover:bg-[var(--rl-bg-hover)]"
+          "root": "hover:bg-tone-hover"
         }
       },
       {
         "color": "neutral",
         "to": true,
         "class": {
-          "root": "hover:bg-inverted/90"
+          "root": "hover:bg-ink/90 hover:text-on-accent"
         }
       }
     ],

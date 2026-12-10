@@ -33,9 +33,7 @@
   "events": [
     {
       "name": "openChange",
-      "args": [
-        "open: bool"
-      ],
+      "args": ["open: bool"],
       "description": "Fires when the section opens or closes."
     }
   ],
@@ -47,19 +45,13 @@
     }
   ],
   "theme": {
-    "slots": [
-      "root",
-      "trigger",
-      "name",
-      "status",
-      "body"
-    ],
+    "slots": ["root", "trigger", "name", "status", "body"],
     "base": {
       "root": "group flex w-full flex-col rounded-lg border border-default bg-elevated",
-      "trigger": "flex cursor-pointer list-none items-center gap-sm p-sm text-sm select-none",
-      "name": "flex-1 font-medium text-highlighted",
+      "trigger": "flex cursor-pointer list-none items-center text-sm select-none",
+      "name": "flex-1 font-medium text-ink",
       "status": "text-xs text-muted",
-      "body": "border-t border-default p-sm text-sm text-muted"
+      "body": "border-t-1 border-default text-sm text-muted"
     },
     "variants": {},
     "compoundVariants": [],

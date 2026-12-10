@@ -227,14 +227,14 @@
       },
       "highlight": {
         "true": {
-          "base": "ring-2 ring-inset ring-[var(--rl-ring)] outline-2 outline-solid outline-[var(--rl-ring)] outline-offset-2"
+          "base": "ring-2 ring-inset ring-tone outline-2 outline-solid outline-tone outline-offset-2"
         }
       },
       "checked": {
         "true": {
-          "base": "ring-1 ring-inset ring-[var(--rl-ring)] bg-[var(--rl-bg)]",
-          "indicator": "bg-[var(--rl-bg)] text-inverted opacity-100",
-          "icon": "text-inverted"
+          "base": "ring-1 ring-inset ring-tone bg-tone",
+          "indicator": "bg-tone text-on-accent opacity-100",
+          "icon": "text-on-accent"
         },
         "false": {
           "indicator": "hidden opacity-0"
@@ -328,58 +328,58 @@
       {
         "layout": "card",
         "class": {
-          "root": "outline-[var(--rl-ring)]/25 has-focus-visible:outline-3 not-has-disabled:has-focus-visible:border-[var(--rl-border)] has-focus-visible:z-[1]"
+          "root": "outline-tone/25 has-focus-visible:outline-3 not-has-disabled:has-focus-visible:border-tone has-focus-visible:z-[1]"
         }
       },
       {
         "layout": "card",
         "checked": true,
         "class": {
-          "root": "border-[var(--rl-border)]/50 bg-[var(--rl-bg)]/10"
+          "root": "border-tone/50 bg-tone/10"
         }
       },
       {
         "layout": "card",
         "highlight": true,
         "class": {
-          "root": "ring-2 ring-[var(--rl-ring)] border-[var(--rl-border)] outline-2 outline-solid outline-[var(--rl-ring)] outline-offset-2"
+          "root": "ring-2 ring-tone border-tone outline-2 outline-solid outline-tone outline-offset-2"
         }
       },
       {
         "layout": "list",
         "hasIndicator": true,
         "class": {
-          "base": "outline-[var(--rl-ring)]/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-[var(--rl-ring)]"
+          "base": "outline-tone/25 focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-tone"
         }
       },
       {
         "layout": "list",
         "hasIndicator": false,
         "class": {
-          "root": "outline-[var(--rl-ring)]/25 has-focus-visible:outline-3 not-has-disabled:has-focus-visible:border-[var(--rl-border)] has-focus-visible:z-[1]"
+          "root": "outline-tone/25 has-focus-visible:outline-3 not-has-disabled:has-focus-visible:border-tone has-focus-visible:z-[1]"
         }
       },
       {
         "hasIndicator": false,
         "checked": true,
         "class": {
-          "icon": "text-[var(--rl-text)]"
+          "icon": "text-tone"
         }
       },
       {
         "hasIndicator": false,
         "highlight": true,
         "class": {
-          "root": "not-has-disabled:not-has-aria-disabled:border-[var(--rl-border)] not-has-disabled:not-has-aria-disabled:has-data-[state=checked]:border-[var(--rl-border)]"
+          "root": "not-has-disabled:not-has-aria-disabled:border-tone not-has-disabled:not-has-aria-disabled:has-data-[state=checked]:border-tone"
         }
       },
       {
         "color": "neutral",
         "checked": true,
         "class": {
-          "base": "ring-1 ring-inset ring-inverted bg-inverted",
-          "indicator": "bg-inverted text-inverted",
-          "icon": "text-inverted"
+          "base": "ring-1 ring-inset ring-border-strong bg-ink text-on-accent",
+          "indicator": "bg-ink text-on-accent",
+          "icon": "text-on-accent"
         }
       },
       {
@@ -387,7 +387,7 @@
         "layout": "card",
         "checked": true,
         "class": {
-          "root": "border-inverted/50 bg-elevated"
+          "root": "border-ink/50 bg-elevated"
         }
       },
       {
@@ -395,7 +395,7 @@
         "hasIndicator": false,
         "checked": true,
         "class": {
-          "icon": "text-highlighted"
+          "icon": "text-ink"
         }
       },
       {
@@ -403,14 +403,14 @@
         "hasIndicator": false,
         "highlight": true,
         "class": {
-          "root": "not-has-disabled:not-has-aria-disabled:border-inverted not-has-disabled:not-has-aria-disabled:has-data-[state=checked]:border-inverted"
+          "root": "not-has-disabled:not-has-aria-disabled:border-ink not-has-disabled:not-has-aria-disabled:has-data-[state=checked]:border-ink"
         }
       },
       {
         "color": "neutral",
         "highlight": true,
         "class": {
-          "base": "ring-2 ring-inset ring-inverted outline-2 outline-solid outline-inverted outline-offset-2"
+          "base": "ring-2 ring-inset ring-border-strong outline-2 outline-solid outline-border-strong outline-offset-2"
         }
       },
       {
@@ -418,7 +418,7 @@
         "layout": "card",
         "highlight": true,
         "class": {
-          "root": "ring-2 ring-inverted border-inverted outline-2 outline-solid outline-inverted outline-offset-2"
+          "root": "ring-2 ring-border-strong border-ink outline-2 outline-solid outline-border-strong outline-offset-2"
         }
       }
     ],

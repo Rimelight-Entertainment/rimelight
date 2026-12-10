@@ -209,7 +209,7 @@
       {
         "layout": "table",
         "class": {
-          "item": "outline-[var(--rl-ring)]/25 has-focus-visible:outline-3 not-has-disabled:has-focus-visible:border-[var(--rl-border)] has-focus-visible:z-[1] has-data-[state=checked]:bg-[var(--rl-bg)]/10 has-data-[state=checked]:border-[var(--rl-border)]/50 has-data-[state=checked]:z-[2]"
+          "item": "outline-tone/25 has-focus-visible:outline-3 not-has-disabled:has-focus-visible:border-tone has-focus-visible:z-[1] has-data-[state=checked]:bg-tone/10 has-data-[state=checked]:border-tone/50 has-data-[state=checked]:z-[2]"
         }
       },
       {
@@ -274,7 +274,7 @@
         "color": "neutral",
         "layout": "table",
         "class": {
-          "item": "has-data-[state=checked]:bg-elevated has-data-[state=checked]:border-inverted/50 has-data-[state=checked]:z-[2]"
+          "item": "has-data-[state=checked]:bg-elevated has-data-[state=checked]:border-ink/50 has-data-[state=checked]:z-[2]"
         }
       }
     ],

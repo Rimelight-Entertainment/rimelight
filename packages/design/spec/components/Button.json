@@ -249,25 +249,25 @@
       },
       "variant": {
         "solid": {
-          "root": "bg-[var(--rl-bg)] text-inverted hover:bg-[var(--rl-bg-hover)] active:bg-[var(--rl-bg-hover)] disabled:bg-[var(--rl-bg)] aria-disabled:bg-[var(--rl-bg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--rl-ring)]"
+          "root": "bg-tone text-on-accent hover:bg-tone-hover active:bg-tone-hover disabled:bg-tone aria-disabled:bg-tone focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tone"
         },
         "outline": {
-          "root": "ring ring-inset ring-[var(--rl-border)]/50 text-[var(--rl-text)] hover:bg-[var(--rl-bg)]/10 active:bg-[var(--rl-bg)]/10 disabled:bg-transparent aria-disabled:bg-transparent focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--rl-ring)]"
+          "root": "ring ring-inset ring-[var(--rl-border)]/50 text-tone hover:bg-tone/10 active:bg-tone/10 disabled:bg-transparent aria-disabled:bg-transparent focus:outline-none focus-visible:ring-2 focus-visible:ring-tone"
         },
         "soft": {
-          "root": "text-[var(--rl-text)] bg-[var(--rl-bg)]/10 hover:bg-[var(--rl-bg)]/15 active:bg-[var(--rl-bg)]/15 focus:outline-none focus-visible:bg-[var(--rl-bg)]/15 disabled:bg-[var(--rl-bg)]/10 aria-disabled:bg-[var(--rl-bg)]/10"
+          "root": "text-tone bg-tone/10 hover:bg-tone/15 active:bg-tone/15 focus:outline-none focus-visible:bg-tone/15 disabled:bg-tone/10 aria-disabled:bg-tone/10"
         },
         "subtle": {
-          "root": "text-[var(--rl-text)] ring ring-inset ring-[var(--rl-border)]/25 bg-[var(--rl-bg)]/10 hover:bg-[var(--rl-bg)]/15 active:bg-[var(--rl-bg)]/15 disabled:bg-[var(--rl-bg)]/10 aria-disabled:bg-[var(--rl-bg)]/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--rl-ring)]"
+          "root": "text-tone ring ring-inset ring-[var(--rl-border)]/25 bg-tone/10 hover:bg-tone/15 active:bg-tone/15 disabled:bg-tone/10 aria-disabled:bg-tone/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-tone"
         },
         "ghost": {
-          "root": "text-[var(--rl-text)] hover:bg-[var(--rl-bg)]/10 active:bg-[var(--rl-bg)]/10 focus:outline-none focus-visible:bg-[var(--rl-bg)]/10 disabled:bg-transparent aria-disabled:bg-transparent"
+          "root": "text-tone hover:bg-tone/10 active:bg-tone/10 focus:outline-none focus-visible:bg-tone/10 disabled:bg-transparent aria-disabled:bg-transparent"
         },
         "link": {
-          "root": "text-[var(--rl-text)] hover:text-[var(--rl-text)]/75 active:text-[var(--rl-text)]/75 disabled:text-[var(--rl-text)] aria-disabled:text-[var(--rl-text)] focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--rl-ring)]"
+          "root": "text-tone hover:text-tone/75 active:text-tone/75 disabled:text-tone aria-disabled:text-tone focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-tone"
         },
         "unstyled": {
-          "root": "cursor-pointer focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--rl-ring)]"
+          "root": "cursor-pointer focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tone"
         }
       },
       "size": {
@@ -333,14 +333,14 @@
         "color": "neutral",
         "variant": "solid",
         "class": {
-          "root": "text-inverted bg-inverted hover:bg-inverted/90 active:bg-inverted/90 disabled:bg-inverted aria-disabled:bg-inverted focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-inverted"
+          "root": "text-on-accent bg-ink hover:bg-ink/90 hover:text-on-accent active:bg-ink/90 active:text-on-accent disabled:bg-ink disabled:text-on-accent aria-disabled:bg-ink aria-disabled:text-on-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-border-strong"
         }
       },
       {
         "color": "neutral",
         "variant": "outline",
         "class": {
-          "root": "ring ring-inset ring-accented text-default bg-default hover:bg-elevated active:bg-elevated disabled:bg-default aria-disabled:bg-default focus:outline-none focus-visible:ring-2 focus-visible:ring-inverted"
+          "root": "ring ring-inset ring-accented text-default bg-default hover:bg-elevated active:bg-elevated disabled:bg-default aria-disabled:bg-default focus:outline-none focus-visible:ring-2 focus-visible:ring-border-strong"
         }
       },
       {
@@ -354,7 +354,7 @@
         "color": "neutral",
         "variant": "subtle",
         "class": {
-          "root": "ring ring-inset ring-accented text-default bg-elevated hover:bg-accented/75 active:bg-accented/75 disabled:bg-elevated aria-disabled:bg-elevated focus:outline-none focus-visible:ring-2 focus-visible:ring-inverted"
+          "root": "ring ring-inset ring-accented text-default bg-elevated hover:bg-accented/75 active:bg-accented/75 disabled:bg-elevated aria-disabled:bg-elevated focus:outline-none focus-visible:ring-2 focus-visible:ring-border-strong"
         }
       },
       {
@@ -368,7 +368,7 @@
         "color": "neutral",
         "variant": "link",
         "class": {
-          "root": "hover:text-default active:text-default focus:outline-none focus-visible:ring-inset focus-visible:ring-2 focus-visible:ring-inverted"
+          "root": "hover:text-default active:text-default focus:outline-none focus-visible:ring-inset focus-visible:ring-2 focus-visible:ring-border-strong"
         }
       },
       {

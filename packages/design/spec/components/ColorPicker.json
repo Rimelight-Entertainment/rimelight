@@ -57,14 +57,9 @@
     }
   ],
   "theme": {
-    "slots": [
-      "root",
-      "area",
-      "hue",
-      "field"
-    ],
+    "slots": ["root", "area", "hue", "field"],
     "base": {
-      "root": "flex w-full flex-col gap-md",
+      "root": "flex w-full flex-col gap-4",
       "area": "w-full",
       "hue": "w-full",
       "field": "w-full"
@@ -74,13 +69,7 @@
     "defaultVariants": {}
   },
   "seed": {
-    "slintProps": [
-      "color",
-      "presets",
-      "selected",
-      "label",
-      "accessible-name"
-    ],
+    "slintProps": ["color", "presets", "selected", "label", "accessible-name"],
     "notes": "Slint ColorPicker and ColorField share color-picker.slint."
   },
   "parts": [

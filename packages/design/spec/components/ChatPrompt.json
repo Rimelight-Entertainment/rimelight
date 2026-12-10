@@ -86,15 +86,11 @@
     }
   ],
   "theme": {
-    "slots": [
-      "root",
-      "input",
-      "footer"
-    ],
+    "slots": ["root", "input", "footer"],
     "base": {
-      "root": "flex w-full flex-col gap-sm",
+      "root": "flex w-full flex-col",
       "input": "w-full",
-      "footer": "flex items-center justify-end gap-sm"
+      "footer": "flex items-center justify-end"
     },
     "variants": {},
     "compoundVariants": [],

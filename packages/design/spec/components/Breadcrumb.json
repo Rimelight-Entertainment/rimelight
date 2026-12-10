@@ -150,7 +150,7 @@
       "color": "auto",
       "active": {
         "true": {
-          "link": "font-semibold text-[var(--rl-text)]"
+          "link": "font-semibold text-tone"
         },
         "false": {
           "link": "text-muted font-medium"
@@ -176,7 +176,7 @@
         "color": "neutral",
         "active": true,
         "class": {
-          "link": "text-highlighted"
+          "link": "text-ink"
         }
       }
     ],

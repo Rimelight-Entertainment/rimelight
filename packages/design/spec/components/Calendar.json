@@ -351,11 +351,11 @@
       "gridRow": "grid",
       "gridWeekDaysRow": "mb-1 grid w-full grid-cols-7",
       "gridBody": "grid",
-      "weekDay": "rounded-md text-[var(--rl-text)]",
+      "weekDay": "rounded-md text-tone",
       "cell": "relative text-center",
       "cellTrigger": [
         "m-0.5 relative flex items-center justify-center whitespace-nowrap focus-visible:outline-3 transition",
-        "outline-[var(--rl-ring)]/25",
+        "outline-tone/25",
         "[&[data-disabled]]:text-muted [&[data-unavailable]]:line-through [&[data-unavailable]]:text-muted",
         "[&[data-unavailable]]:pointer-events-none [&[data-today]]:font-semibold"
       ],
@@ -366,16 +366,16 @@
       "color": "auto",
       "variant": {
         "solid": {
-          "cellTrigger": "[&[aria-selected=true]]:bg-[var(--rl-bg)] [&[aria-selected=true]]:text-inverted [&[data-today]:not([aria-selected=true])]:text-[var(--rl-text)] [&[data-highlighted]]:bg-[var(--rl-bg)]/20 hover:[&:not([aria-selected=true])]:bg-[var(--rl-bg)]/20"
+          "cellTrigger": "[&[aria-selected=true]]:bg-tone [&[aria-selected=true]]:text-on-accent [&[data-today]:not([aria-selected=true])]:text-tone [&[data-highlighted]]:bg-tone/20 hover:[&:not([aria-selected=true])]:bg-tone/20"
         },
         "outline": {
-          "cellTrigger": "[&[aria-selected=true]]:ring [&[aria-selected=true]]:ring-inset [&[aria-selected=true]]:ring-[var(--rl-ring)]/50 [&[aria-selected=true]]:text-[var(--rl-text)] [&[aria-selected=true]]:focus-visible:ring-[var(--rl-ring)] [&[data-today]:not([aria-selected=true])]:text-[var(--rl-text)] [&[data-highlighted]]:bg-[var(--rl-bg)]/10 hover:[&:not([aria-selected=true])]:bg-[var(--rl-bg)]/10"
+          "cellTrigger": "[&[aria-selected=true]]:ring [&[aria-selected=true]]:ring-inset [&[aria-selected=true]]:ring-tone/50 [&[aria-selected=true]]:text-tone [&[aria-selected=true]]:focus-visible:ring-tone [&[data-today]:not([aria-selected=true])]:text-tone [&[data-highlighted]]:bg-tone/10 hover:[&:not([aria-selected=true])]:bg-tone/10"
         },
         "soft": {
-          "cellTrigger": "[&[aria-selected=true]]:bg-[var(--rl-bg)]/10 [&[aria-selected=true]]:text-[var(--rl-text)] [&[data-today]:not([aria-selected=true])]:text-[var(--rl-text)] [&[data-highlighted]]:bg-[var(--rl-bg)]/20 hover:[&:not([aria-selected=true])]:bg-[var(--rl-bg)]/20"
+          "cellTrigger": "[&[aria-selected=true]]:bg-tone/10 [&[aria-selected=true]]:text-tone [&[data-today]:not([aria-selected=true])]:text-tone [&[data-highlighted]]:bg-tone/20 hover:[&:not([aria-selected=true])]:bg-tone/20"
         },
         "subtle": {
-          "cellTrigger": "[&[aria-selected=true]]:bg-[var(--rl-bg)]/10 [&[aria-selected=true]]:text-[var(--rl-text)] [&[aria-selected=true]]:ring [&[aria-selected=true]]:ring-inset [&[aria-selected=true]]:ring-[var(--rl-ring)]/25 [&[aria-selected=true]]:focus-visible:ring-[var(--rl-ring)] [&[data-today]:not([aria-selected=true])]:text-[var(--rl-text)] [&[data-highlighted]]:bg-[var(--rl-bg)]/20 hover:[&:not([aria-selected=true])]:bg-[var(--rl-bg)]/20"
+          "cellTrigger": "[&[aria-selected=true]]:bg-tone/10 [&[aria-selected=true]]:text-tone [&[aria-selected=true]]:ring [&[aria-selected=true]]:ring-inset [&[aria-selected=true]]:ring-tone/25 [&[aria-selected=true]]:focus-visible:ring-tone [&[data-today]:not([aria-selected=true])]:text-tone [&[data-highlighted]]:bg-tone/20 hover:[&:not([aria-selected=true])]:bg-tone/20"
         }
       },
       "size": {
@@ -431,36 +431,36 @@
       {
         "color": "neutral",
         "class": {
-          "weekDay": "text-highlighted",
-          "cellTrigger": "outline-inverted/25"
+          "weekDay": "text-ink",
+          "cellTrigger": "outline-border-strong/25"
         }
       },
       {
         "color": "neutral",
         "variant": "solid",
         "class": {
-          "cellTrigger": "[&[aria-selected=true]]:bg-inverted [&[aria-selected=true]]:text-inverted [&[data-today]:not([aria-selected=true])]:text-highlighted [&[data-highlighted]]:bg-inverted/20 hover:[&:not([aria-selected=true])]:bg-inverted/10"
+          "cellTrigger": "[&[aria-selected=true]]:bg-ink [&[aria-selected=true]]:text-on-accent [&[data-today]:not([aria-selected=true])]:text-ink [&[data-highlighted]]:bg-ink/20 [&[data-highlighted]]:text-on-accent hover:[&:not([aria-selected=true])]:bg-ink/10 hover:[&:not([aria-selected=true])]:text-on-accent"
         }
       },
       {
         "color": "neutral",
         "variant": "outline",
         "class": {
-          "cellTrigger": "[&[aria-selected=true]]:ring [&[aria-selected=true]]:ring-inset [&[aria-selected=true]]:ring-accented [&[aria-selected=true]]:text-default [&[aria-selected=true]]:bg-default [&[aria-selected=true]]:focus-visible:ring-inverted [&[data-today]:not([aria-selected=true])]:text-highlighted [&[data-highlighted]]:bg-inverted/10 hover:[&:not([aria-selected=true])]:bg-inverted/10"
+          "cellTrigger": "[&[aria-selected=true]]:ring [&[aria-selected=true]]:ring-inset [&[aria-selected=true]]:ring-accented [&[aria-selected=true]]:text-default [&[aria-selected=true]]:bg-default [&[aria-selected=true]]:focus-visible:ring-border-strong [&[data-today]:not([aria-selected=true])]:text-ink [&[data-highlighted]]:bg-ink/10 [&[data-highlighted]]:text-on-accent hover:[&:not([aria-selected=true])]:bg-ink/10 hover:[&:not([aria-selected=true])]:text-on-accent"
         }
       },
       {
         "color": "neutral",
         "variant": "soft",
         "class": {
-          "cellTrigger": "[&[aria-selected=true]]:bg-elevated [&[aria-selected=true]]:text-default [&[data-today]:not([aria-selected=true])]:text-highlighted [&[data-highlighted]]:bg-inverted/20 hover:[&:not([aria-selected=true])]:bg-inverted/10"
+          "cellTrigger": "[&[aria-selected=true]]:bg-elevated [&[aria-selected=true]]:text-default [&[data-today]:not([aria-selected=true])]:text-ink [&[data-highlighted]]:bg-ink/20 [&[data-highlighted]]:text-on-accent hover:[&:not([aria-selected=true])]:bg-ink/10 hover:[&:not([aria-selected=true])]:text-on-accent"
         }
       },
       {
         "color": "neutral",
         "variant": "subtle",
         "class": {
-          "cellTrigger": "[&[aria-selected=true]]:bg-elevated [&[aria-selected=true]]:text-default [&[aria-selected=true]]:ring [&[aria-selected=true]]:ring-inset [&[aria-selected=true]]:ring-accented [&[aria-selected=true]]:focus-visible:ring-inverted [&[data-today]:not([aria-selected=true])]:text-highlighted [&[data-highlighted]]:bg-inverted/20 hover:[&:not([aria-selected=true])]:bg-inverted/10"
+          "cellTrigger": "[&[aria-selected=true]]:bg-elevated [&[aria-selected=true]]:text-default [&[aria-selected=true]]:ring [&[aria-selected=true]]:ring-inset [&[aria-selected=true]]:ring-accented [&[aria-selected=true]]:focus-visible:ring-border-strong [&[data-today]:not([aria-selected=true])]:text-ink [&[data-highlighted]]:bg-ink/20 [&[data-highlighted]]:text-on-accent hover:[&:not([aria-selected=true])]:bg-ink/10 hover:[&:not([aria-selected=true])]:text-on-accent"
         }
       },
       {

@@ -95,7 +95,6 @@ describe("classify: unresolved", () => {
       "text-highlighted",
       "bg-toned",
       "border-inverted",
-      "text-on-scrim",
       "bg-card",
       "bg-surface",
       "bg-danger",
@@ -109,8 +108,9 @@ describe("classify: unresolved", () => {
   it("flags values with no token and measured gaps", () => {
     expect(statusOf("gap-md")).toBe("unresolved");
     expect(statusOf("py-lg")).toBe("unresolved");
-    expect(statusOf("list-none")).toBe("unresolved");
-    expect(statusOf("ms-auto")).toBe("unresolved");
+    expect(statusOf("list-none")).toBe("web-only");
+    expect(statusOf("ms-auto")).toBe("shared");
+    expect(statusOf("text-on-scrim")).toBe("shared");
     expect(statusOf("border-b")).toBe("unresolved");
   });
 
@@ -118,7 +118,7 @@ describe("classify: unresolved", () => {
     expect(statusOf("open:block")).toBe("unresolved");
     expect(statusOf("checked:block")).toBe("unresolved");
     expect(statusOf("aria-expanded:block")).toBe("unresolved");
-    expect(statusOf("tabular-nums")).toBe("unresolved");
+    expect(statusOf("tabular-nums")).toBe("web-only");
     const [result] = classify("text-highlighted", spec);
     expect(result?.reason).toMatch(/legacy-intent/);
   });
@@ -163,15 +163,8 @@ describe("classify: theme entries and the theme report", () => {
     expect(summaries.length).toBeGreaterThan(100);
     const accordion = summaries.find((s) => s.component === "Accordion");
     expect(accordion).toBeDefined();
-    expect(accordion?.counts.unresolved).toBe(4);
-    expect(
-      accordion?.findings.some(
-        (f) =>
-          f.status === "unresolved" &&
-          f.token === "text-highlighted" &&
-          f.location === "base.label",
-      ),
-    ).toBe(true);
+    expect(accordion?.counts.unresolved).toBe(0);
+    expect(accordion?.findings.some((f) => f.status === "unresolved")).toBe(false);
   });
 });
 

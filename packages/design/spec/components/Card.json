@@ -29,12 +29,7 @@
     {
       "name": "variant",
       "type": {
-        "enum": [
-          "solid",
-          "outline",
-          "soft",
-          "subtle"
-        ]
+        "enum": ["solid", "outline", "soft", "subtle"]
       },
       "default": "soft",
       "description": "Surface style. Verify the mapping to Slint CardSurface (raised, sunken) in review."
@@ -50,9 +45,7 @@
       "type": "string",
       "default": "",
       "description": "Link target when href is set.",
-      "platforms": [
-        "web"
-      ],
+      "platforms": ["web"],
       "reason": "Link attributes; Slint has no link role."
     },
     {
@@ -60,9 +53,7 @@
       "type": "string",
       "default": "",
       "description": "Link relationship when href is set.",
-      "platforms": [
-        "web"
-      ],
+      "platforms": ["web"],
       "reason": "Link attributes; Slint has no link role."
     },
     {
@@ -70,9 +61,7 @@
       "type": "string",
       "default": "",
       "description": "ARIA role of the root.",
-      "platforms": [
-        "web"
-      ],
+      "platforms": ["web"],
       "reason": "Web ARIA; Slint has no role system."
     },
     {
@@ -86,9 +75,7 @@
       "type": "string",
       "default": "",
       "description": "Element id describing the root.",
-      "platforms": [
-        "web"
-      ],
+      "platforms": ["web"],
       "reason": "DOM id reference."
     }
   ],
@@ -133,7 +120,7 @@
     "base": {
       "root": "relative block rounded-lg overflow-hidden",
       "header": "p-4 sm:px-6",
-      "title": "text-highlighted font-semibold",
+      "title": "text-ink font-semibold",
       "description": "mt-1 text-muted text-sm",
       "body": "p-4 sm:p-6",
       "footer": "p-4 sm:px-6",
@@ -144,8 +131,8 @@
     "variants": {
       "variant": {
         "solid": {
-          "root": "bg-inverted text-inverted",
-          "title": "text-inverted",
+          "root": "bg-ink text-on-accent",
+          "title": "text-on-accent",
           "description": "text-dimmed"
         },
         "outline": {
@@ -165,10 +152,7 @@
     }
   },
   "seed": {
-    "slintProps": [
-      "title",
-      "surface"
-    ],
+    "slintProps": ["title", "surface"],
     "notes": "Web card is a link-capable content card; Slint is a raised or sunken surface. Media uses this Card from rimelight_ui."
   }
 }
