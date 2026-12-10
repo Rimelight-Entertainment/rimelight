@@ -1,0 +1,29 @@
+{
+  "name": "PageState",
+  "category": "feedback",
+  "platforms": {
+    "web": "planned",
+    "slint": "done"
+  },
+  "excluded": null,
+  "description": "Slint-only switch between loading, empty and error.",
+  "aliases": [],
+  "props": [],
+  "slots": [],
+  "events": [],
+  "theme": null,
+  "seed": {
+    "slintProps": [
+      "state",
+      "icon",
+      "loading-text",
+      "empty-title",
+      "empty-description",
+      "error-title",
+      "error-description",
+      "error-details",
+      "retry-label"
+    ],
+    "notes": "Slint-only switch between loading, empty and error."
+  }
+}

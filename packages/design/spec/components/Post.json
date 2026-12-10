@@ -1,0 +1,156 @@
+{
+  "name": "Post",
+  "category": "marketing",
+  "platforms": {
+    "web": "done",
+    "slint": "planned"
+  },
+  "excluded": null,
+  "description": "Web-only blog card.",
+  "aliases": [],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": null,
+      "description": "The title of the post.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "default": null,
+      "description": "The description of the post.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "date",
+      "type": "string",
+      "default": null,
+      "description": "The date of the post.",
+      "tsType": "string | Date | null | undefined"
+    },
+    {
+      "name": "image",
+      "type": "string",
+      "default": null,
+      "description": "The image of the post, as a URL or an object with a `src`.",
+      "tsType": "string | { src: string } | undefined"
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "default": null,
+      "description": "The link to the post. When set, the root renders as an anchor.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "localize",
+      "type": "string",
+      "default": true,
+      "description": "Localize an internal link for the current locale. Pass a locale code to target that locale, or `false` to keep the href as-is.",
+      "tsType": "boolean | string | undefined"
+    },
+    {
+      "name": "badge",
+      "type": "string",
+      "default": null,
+      "description": "Badge label displayed on the post.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "badgeColor",
+      "type": "string",
+      "default": "primary",
+      "description": "Badge color scheme.",
+      "tsType": "ThemeColor | undefined"
+    }
+  ],
+  "slots": [
+    {
+      "name": "image",
+      "description": "Replaces the image block. Takes precedence over `image`.",
+      "bindings": {}
+    },
+    {
+      "name": "title",
+      "description": "Replaces the title. Takes precedence over `title`.",
+      "bindings": {}
+    },
+    {
+      "name": "description",
+      "description": "Replaces the description. Takes precedence over `description`.",
+      "bindings": {}
+    },
+    {
+      "name": "badge",
+      "description": "Replaces the badge. Takes precedence over `badge` and `badgeColor`.",
+      "bindings": {}
+    },
+    {
+      "name": "date",
+      "description": "Replaces the formatted date. Takes precedence over `date`.",
+      "bindings": {}
+    },
+    {
+      "name": "footer",
+      "description": "Content rendered in the footer below the post body.",
+      "bindings": {}
+    }
+  ],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root",
+      "imageWrapper",
+      "image",
+      "body",
+      "title",
+      "description",
+      "badge",
+      "date",
+      "footer"
+    ],
+    "base": {
+      "root": "group relative flex overflow-hidden transition-all duration-300",
+      "imageWrapper": "relative overflow-hidden aspect-video",
+      "image": "absolute inset-0 w-full h-full object-cover transition-transform duration-500",
+      "body": "flex-1 p-4",
+      "title": "font-bold text-xl line-clamp-2 text-highlighted",
+      "description": "text-muted text-sm mt-1 line-clamp-3",
+      "badge": "mt-2",
+      "date": "text-xs text-dimmed mt-2",
+      "footer": "p-4 border-t border-default"
+    },
+    "variants": {
+      "orientation": {
+        "vertical": {
+          "root": "flex-col"
+        },
+        "horizontal": {
+          "root": "flex-col md:flex-row",
+          "imageWrapper": "w-full md:w-80 md:shrink-0 md:aspect-auto"
+        }
+      },
+      "variant": {
+        "soft": {
+          "root": "bg-elevated rounded-2xl shadow-xl hover:shadow-2xl border border-default",
+          "image": "group-hover:scale-105"
+        },
+        "ghost": {
+          "root": "bg-transparent",
+          "image": "rounded-xl group-hover:opacity-90"
+        }
+      }
+    },
+    "compoundVariants": [],
+    "defaultVariants": {
+      "orientation": "vertical",
+      "variant": "soft"
+    }
+  },
+  "seed": {
+    "slintProps": [],
+    "notes": "Web-only blog card."
+  }
+}

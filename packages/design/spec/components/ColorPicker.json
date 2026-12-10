@@ -1,0 +1,77 @@
+{
+  "name": "ColorPicker",
+  "category": "input",
+  "platforms": {
+    "web": "done",
+    "slint": "done"
+  },
+  "excluded": null,
+  "description": "Slint ColorPicker and ColorField share color-picker.slint.",
+  "aliases": [],
+  "props": [
+    {
+      "name": "value",
+      "type": "string",
+      "default": null,
+      "description": "Controlled hex color. Leave undefined to let the picker manage its own color.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "default": "#ff0000",
+      "description": "Initial hex color when uncontrolled.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "onValueChange",
+      "type": "string",
+      "default": null,
+      "description": "Called with the new hex color on every change.",
+      "tsType": "((value: string) => void) | undefined"
+    },
+    {
+      "name": "disabled",
+      "type": "bool",
+      "default": false,
+      "description": "Disables every control.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "default": "Color picker",
+      "description": "Accessible name for the picker group.",
+      "tsType": "string | undefined"
+    }
+  ],
+  "slots": [],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root",
+      "area",
+      "hue",
+      "field"
+    ],
+    "base": {
+      "root": "flex w-full flex-col gap-md",
+      "area": "w-full",
+      "hue": "w-full",
+      "field": "w-full"
+    },
+    "variants": {},
+    "compoundVariants": [],
+    "defaultVariants": {}
+  },
+  "seed": {
+    "slintProps": [
+      "color",
+      "presets",
+      "selected",
+      "label",
+      "accessible-name"
+    ],
+    "notes": "Slint ColorPicker and ColorField share color-picker.slint."
+  }
+}

@@ -1,0 +1,261 @@
+{
+  "name": "Separator",
+  "category": "layout",
+  "platforms": {
+    "web": "done",
+    "slint": "done"
+  },
+  "excluded": null,
+  "description": "The Slint ToolDivider (a vertical divider for ToolbarRow) is in toolbar.slint, not divider.slint; Media uses that one.",
+  "aliases": [
+    "Divider"
+  ],
+  "props": [
+    {
+      "name": "decorative",
+      "type": "bool",
+      "default": true,
+      "description": "Whether to treat as purely decorative (hides from accessibility tree).",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": null,
+      "description": "Text rendered in the middle of the separator.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "icon",
+      "type": "string",
+      "default": null,
+      "description": "Icon name rendered in the middle of the separator.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "avatar",
+      "type": "string",
+      "default": null,
+      "description": "Avatar props, or an image URL, rendered in the middle of the separator.",
+      "tsType": "RLAvatarProps | string | undefined"
+    }
+  ],
+  "slots": [
+    {
+      "name": "avatar",
+      "description": "Replaces the avatar with custom JSX.",
+      "bindings": {}
+    },
+    {
+      "name": "icon",
+      "description": "Replaces the icon with custom JSX.",
+      "bindings": {}
+    }
+  ],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root",
+      "border",
+      "container",
+      "icon",
+      "avatar",
+      "label"
+    ],
+    "base": {
+      "root": "flex items-center align-center text-center",
+      "border": "border-[var(--rl-border)]",
+      "container": "font-medium text-default flex",
+      "icon": "shrink-0 size-5",
+      "avatar": "shrink-0",
+      "label": "text-sm"
+    },
+    "variants": {
+      "orientation": {
+        "horizontal": {
+          "root": "w-full flex-row",
+          "border": "w-full",
+          "container": "whitespace-nowrap"
+        },
+        "vertical": {
+          "root": "h-full flex-col",
+          "border": "h-full"
+        }
+      },
+      "size": {
+        "xs": {
+          "label": "text-xs"
+        },
+        "sm": {
+          "label": "text-xs"
+        },
+        "md": {
+          "label": "text-sm"
+        },
+        "lg": {
+          "label": "text-base"
+        },
+        "xl": {
+          "label": "text-lg"
+        }
+      },
+      "position": {
+        "start": {
+          "container": "order-first"
+        },
+        "center": {
+          "container": "order-none"
+        },
+        "end": {
+          "container": "order-last"
+        }
+      },
+      "type": {
+        "solid": {
+          "border": "border-solid"
+        },
+        "dashed": {
+          "border": "border-dashed"
+        },
+        "dotted": {
+          "border": "border-dotted"
+        }
+      }
+    },
+    "compoundVariants": [
+      {
+        "color": "neutral",
+        "class": {
+          "border": "border-default"
+        }
+      },
+      {
+        "orientation": "horizontal",
+        "position": "start",
+        "class": {
+          "container": "me-3"
+        }
+      },
+      {
+        "orientation": "horizontal",
+        "position": "center",
+        "class": {
+          "container": "mx-3"
+        }
+      },
+      {
+        "orientation": "horizontal",
+        "position": "end",
+        "class": {
+          "container": "ms-3"
+        }
+      },
+      {
+        "orientation": "vertical",
+        "position": "start",
+        "class": {
+          "container": "mb-2"
+        }
+      },
+      {
+        "orientation": "vertical",
+        "position": "center",
+        "class": {
+          "container": "my-2"
+        }
+      },
+      {
+        "orientation": "vertical",
+        "position": "end",
+        "class": {
+          "container": "mt-2"
+        }
+      },
+      {
+        "orientation": "horizontal",
+        "size": "xs",
+        "class": {
+          "border": "border-t"
+        }
+      },
+      {
+        "orientation": "horizontal",
+        "size": "sm",
+        "class": {
+          "border": "border-t-[2px]"
+        }
+      },
+      {
+        "orientation": "horizontal",
+        "size": "md",
+        "class": {
+          "border": "border-t-[3px]"
+        }
+      },
+      {
+        "orientation": "horizontal",
+        "size": "lg",
+        "class": {
+          "border": "border-t-[4px]"
+        }
+      },
+      {
+        "orientation": "horizontal",
+        "size": "xl",
+        "class": {
+          "border": "border-t-[5px]"
+        }
+      },
+      {
+        "orientation": "vertical",
+        "size": "xs",
+        "class": {
+          "border": "border-s"
+        }
+      },
+      {
+        "orientation": "vertical",
+        "size": "sm",
+        "class": {
+          "border": "border-s-[2px]"
+        }
+      },
+      {
+        "orientation": "vertical",
+        "size": "md",
+        "class": {
+          "border": "border-s-[3px]"
+        }
+      },
+      {
+        "orientation": "vertical",
+        "size": "lg",
+        "class": {
+          "border": "border-s-[4px]"
+        }
+      },
+      {
+        "orientation": "vertical",
+        "size": "xl",
+        "class": {
+          "border": "border-s-[5px]"
+        }
+      }
+    ],
+    "defaultVariants": {
+      "color": "primary",
+      "size": "md",
+      "type": "solid",
+      "orientation": "horizontal",
+      "position": "center"
+    }
+  },
+  "seed": {
+    "slintProps": [
+      "label",
+      "vertical",
+      "on-sidebar"
+    ],
+    "notes": "The Slint ToolDivider (a vertical divider for ToolbarRow) is in toolbar.slint, not divider.slint; Media uses that one."
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "ImageViewer",
+  "category": "media",
+  "platforms": {
+    "web": "planned",
+    "slint": "done"
+  },
+  "excluded": null,
+  "description": "Slint-only lightbox.",
+  "aliases": [],
+  "props": [],
+  "slots": [],
+  "events": [],
+  "theme": null,
+  "seed": {
+    "slintProps": [
+      "images",
+      "current-index",
+      "is-open",
+      "next-label",
+      "previous-label",
+      "close-label"
+    ],
+    "notes": "Slint-only lightbox. Web gallery is a separate grid."
+  }
+}

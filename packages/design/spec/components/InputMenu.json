@@ -1,0 +1,169 @@
+{
+  "name": "InputMenu",
+  "category": "input",
+  "platforms": {
+    "web": "done",
+    "slint": "done"
+  },
+  "excluded": null,
+  "description": "Web input-menu is a filterable menu input.",
+  "aliases": [
+    "Combobox"
+  ],
+  "props": [
+    {
+      "name": "items",
+      "type": "string",
+      "default": "[]",
+      "description": "Selectable options. A string is used as both label and value.",
+      "tsType": "(string | InputMenuItem)[]"
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "default": null,
+      "description": "Controlled value. Omit to let the component manage its own value.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "default": "",
+      "description": "Initial value when uncontrolled.",
+      "tsType": "string"
+    },
+    {
+      "name": "onValueChange",
+      "type": "string",
+      "default": null,
+      "description": "Called with the selected item's value.",
+      "tsType": "(value: string) => void"
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "default": "undefined (falls back to the localized \"Select item...\")",
+      "description": "Text shown in the trigger when no item is selected.",
+      "tsType": "string"
+    },
+    {
+      "name": "disabled",
+      "type": "bool",
+      "default": false,
+      "description": "Disabled state.",
+      "tsType": "boolean"
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "default": null,
+      "description": "Form field name for the hidden input that holds the value.",
+      "tsType": "string"
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": null,
+      "description": "Visible label rendered above the trigger.",
+      "tsType": "string"
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "default": null,
+      "description": "Accessible label applied to the trigger button.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "aria-labelledby",
+      "type": "string",
+      "default": null,
+      "description": "Element ID that labels the trigger button.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "aria-describedby",
+      "type": "string",
+      "default": null,
+      "description": "Element ID that describes the trigger button.",
+      "tsType": "string | undefined"
+    }
+  ],
+  "slots": [],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root",
+      "label",
+      "wrapper",
+      "trigger",
+      "triggerIcon",
+      "input",
+      "content",
+      "items",
+      "item",
+      "itemText",
+      "itemIcon"
+    ],
+    "base": {
+      "root": "relative w-full flex flex-col gap-1.5",
+      "label": "text-sm font-medium text-highlighted",
+      "wrapper": "relative w-full",
+      "trigger": "flex w-full items-center justify-between rounded-md border border-default bg-default shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
+      "triggerIcon": "opacity-50",
+      "input": "flex w-full rounded-md border border-default bg-transparent shadow-sm transition-all placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-primary disabled:cursor-not-allowed disabled:opacity-50",
+      "content": "absolute z-50 min-w-[8rem] overflow-hidden rounded-md border bg-elevated p-1 text-highlighted shadow-md transition-all w-full mt-1 max-h-60 overflow-y-auto",
+      "items": "py-1",
+      "item": "relative flex w-full cursor-default select-none items-center rounded-sm outline-none hover:bg-accented hover:text-highlighted data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+      "itemText": "truncate",
+      "itemIcon": "ml-auto size-4"
+    },
+    "variants": {
+      "size": {
+        "xs": {
+          "trigger": "text-xs leading-none px-2 h-[var(--rl-size-control-xs)]",
+          "input": "text-xs leading-none px-2 h-[var(--rl-size-control-xs)]",
+          "item": "py-1 px-1.5 text-xs"
+        },
+        "sm": {
+          "trigger": "text-xs leading-none px-2.5 h-[var(--rl-size-control-sm)]",
+          "input": "text-xs leading-none px-2.5 h-[var(--rl-size-control-sm)]",
+          "item": "py-1 px-1.5 text-xs"
+        },
+        "md": {
+          "trigger": "text-sm leading-none px-2.5 h-[var(--rl-size-control-md)]",
+          "input": "text-sm leading-none px-2.5 h-[var(--rl-size-control-md)]",
+          "item": "py-1.5 px-2 text-sm"
+        },
+        "lg": {
+          "trigger": "text-sm leading-none px-3 h-[var(--rl-size-control-lg)]",
+          "input": "text-sm leading-none px-3 h-[var(--rl-size-control-lg)]",
+          "item": "py-2 px-2.5 text-sm"
+        },
+        "xl": {
+          "trigger": "text-base leading-none px-3 h-[var(--rl-size-control-xl)]",
+          "input": "text-base leading-none px-3 h-[var(--rl-size-control-xl)]",
+          "item": "py-2.5 px-3 text-base"
+        }
+      }
+    },
+    "compoundVariants": [],
+    "defaultVariants": {
+      "size": "md"
+    }
+  },
+  "seed": {
+    "slintProps": [
+      "options",
+      "value",
+      "placeholder",
+      "filter-placeholder",
+      "no-results-text",
+      "max-visible",
+      "invalid",
+      "size",
+      "enabled"
+    ],
+    "notes": "Web input-menu is a filterable menu input. Slint Combobox opens on click and filters on typing."
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "Stat",
+  "category": "data",
+  "platforms": {
+    "web": "planned",
+    "slint": "done"
+  },
+  "excluded": null,
+  "description": "Slint-only KPI tile.",
+  "aliases": [],
+  "props": [],
+  "slots": [],
+  "events": [],
+  "theme": null,
+  "seed": {
+    "slintProps": [
+      "label",
+      "value",
+      "delta",
+      "direction",
+      "caption"
+    ],
+    "notes": "Slint-only KPI tile. Web Chart and Meter do not cover it."
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "name": "DashboardSidebar",
+  "category": null,
+  "platforms": {
+    "web": "done",
+    "slint": "planned"
+  },
+  "excluded": null,
+  "description": "",
+  "aliases": [],
+  "props": [
+    {
+      "name": "side",
+      "type": {
+        "enum": [
+          "left",
+          "right"
+        ]
+      },
+      "default": "left",
+      "description": "Edge of the layout the sidebar attaches to.",
+      "tsType": "\"left\" | \"right\" | undefined"
+    },
+    {
+      "name": "collapsible",
+      "type": "bool",
+      "default": false,
+      "description": "Enables the collapse toggle, which shrinks the sidebar to icon width (desktop only).",
+      "tsType": "boolean"
+    },
+    {
+      "name": "collapsed",
+      "type": "bool",
+      "default": null,
+      "description": "Controlled collapsed state. Omit to let the component manage it.",
+      "tsType": "boolean"
+    },
+    {
+      "name": "defaultCollapsed",
+      "type": "bool",
+      "default": false,
+      "description": "Initial collapsed state when uncontrolled.",
+      "tsType": "boolean"
+    },
+    {
+      "name": "onCollapseChange",
+      "type": "string",
+      "default": null,
+      "description": "Called when the collapsed state should change.",
+      "tsType": "(collapsed: boolean) => void"
+    },
+    {
+      "name": "openMobile",
+      "type": "bool",
+      "default": null,
+      "description": "Controlled open state of the mobile drawer. Omit to let the component manage it.",
+      "tsType": "boolean"
+    },
+    {
+      "name": "defaultOpenMobile",
+      "type": "bool",
+      "default": false,
+      "description": "Initial open state of the mobile drawer when uncontrolled.",
+      "tsType": "boolean"
+    },
+    {
+      "name": "onOpenMobileChange",
+      "type": "string",
+      "default": null,
+      "description": "Called when the mobile drawer should open or close.",
+      "tsType": "(open: boolean) => void"
+    }
+  ],
+  "slots": [
+    {
+      "name": "header",
+      "description": "Content rendered above the body. Omitted when not provided.",
+      "bindings": {}
+    },
+    {
+      "name": "footer",
+      "description": "Content rendered below the body. Omitted when not provided.",
+      "bindings": {}
+    }
+  ],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root",
+      "header",
+      "body",
+      "footer",
+      "overlay"
+    ],
+    "base": {
+      "root": [
+        "group relative hidden lg:flex flex-col h-full min-h-0 shrink-0 transition-[width] duration-300 w-64 min-w-64 max-w-64",
+        "data-[collapsed]:w-16 data-[collapsed]:min-w-16 data-[collapsed]:max-w-16 data-[collapsed]:overflow-hidden",
+        "data-[mobile-open]:flex data-[mobile-open]:fixed data-[mobile-open]:inset-y-0 data-[mobile-open]:left-0 data-[mobile-open]:z-50 data-[mobile-open]:w-72 data-[mobile-open]:max-w-[85vw] data-[mobile-open]:bg-default data-[mobile-open]:shadow-2xl data-[mobile-open]:border-e data-[mobile-open]:border-default"
+      ],
+      "header": "h-16 min-h-16 shrink-0 flex items-center gap-3 px-6 py-4 border-b border-default group-data-[collapsed]:justify-center group-data-[collapsed]:items-center group-data-[collapsed]:gap-0 group-data-[collapsed]:px-0",
+      "body": "flex flex-col gap-1 flex-1 overflow-y-auto px-3 py-3 group-data-[collapsed]:items-center group-data-[collapsed]:px-0 group-data-[collapsed]:overflow-hidden",
+      "footer": "shrink-0 flex items-center gap-1.5 px-3 py-3 border-t border-default/40 group-data-[collapsed]:justify-center group-data-[collapsed]:items-center group-data-[collapsed]:px-0",
+      "overlay": "hidden fixed inset-0 z-40 bg-scrim/60 backdrop-blur-sm transition-opacity duration-300 lg:hidden data-[mobile-open]:block"
+    },
+    "variants": {
+      "menu": {
+        "true": {
+          "header": "sm:px-6",
+          "body": "sm:px-6",
+          "footer": "sm:px-6"
+        }
+      },
+      "side": {
+        "left": {
+          "root": "border-e border-default"
+        },
+        "right": {
+          "root": "border-s border-default"
+        }
+      }
+    },
+    "compoundVariants": [],
+    "defaultVariants": {
+      "side": "left"
+    }
+  },
+  "seed": {
+    "slintProps": [],
+    "notes": ""
+  }
+}

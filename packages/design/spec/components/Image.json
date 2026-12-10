@@ -1,0 +1,351 @@
+{
+  "name": "Image",
+  "category": "media",
+  "platforms": {
+    "web": "done",
+    "slint": "planned"
+  },
+  "excluded": null,
+  "description": "Web-only responsive image.",
+  "aliases": [],
+  "props": [
+    {
+      "name": "src",
+      "type": "string",
+      "default": null,
+      "description": "Image source URL or metadata object.",
+      "tsType": "string | ImageMetadata | undefined"
+    },
+    {
+      "name": "lightSrc",
+      "type": "string",
+      "default": null,
+      "description": "Source displayed in light color mode.",
+      "tsType": "string | ImageMetadata | undefined"
+    },
+    {
+      "name": "darkSrc",
+      "type": "string",
+      "default": null,
+      "description": "Source displayed in dark color mode.",
+      "tsType": "string | ImageMetadata | undefined"
+    },
+    {
+      "name": "mobileSrc",
+      "type": "string",
+      "default": null,
+      "description": "Source displayed below the breakpoint.",
+      "tsType": "string | ImageMetadata | undefined"
+    },
+    {
+      "name": "desktopSrc",
+      "type": "string",
+      "default": null,
+      "description": "Source displayed at or above the breakpoint.",
+      "tsType": "string | ImageMetadata | undefined"
+    },
+    {
+      "name": "breakpoint",
+      "type": "string",
+      "default": 768,
+      "description": "Breakpoint in pixels between mobile and desktop sources.",
+      "tsType": "number | undefined"
+    },
+    {
+      "name": "formats",
+      "type": "string",
+      "default": null,
+      "description": "Image formats offered to the browser.",
+      "tsType": "string[] | undefined"
+    },
+    {
+      "name": "widths",
+      "type": "string",
+      "default": null,
+      "description": "Image widths offered to the browser.",
+      "tsType": "number[] | undefined"
+    },
+    {
+      "name": "sizes",
+      "type": "string",
+      "default": null,
+      "description": "Responsive sizes attribute.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "densities",
+      "type": "string",
+      "default": null,
+      "description": "Pixel densities offered to the browser.",
+      "tsType": "number[] | undefined"
+    },
+    {
+      "name": "alt",
+      "type": "string",
+      "default": "",
+      "description": "Alternative text describing the image.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "height",
+      "type": "string",
+      "default": null,
+      "description": "Rendered height of the image.",
+      "tsType": "string | number | undefined"
+    },
+    {
+      "name": "width",
+      "type": "string",
+      "default": null,
+      "description": "Rendered width of the image.",
+      "tsType": "string | number | undefined"
+    },
+    {
+      "name": "loading",
+      "type": {
+        "enum": [
+          "eager",
+          "lazy"
+        ]
+      },
+      "default": "lazy",
+      "description": "Native image loading strategy.",
+      "tsType": "\"eager\" | \"lazy\" | undefined"
+    },
+    {
+      "name": "decoding",
+      "type": {
+        "enum": [
+          "async",
+          "auto",
+          "sync"
+        ]
+      },
+      "default": "async",
+      "description": "Native image decoding strategy.",
+      "tsType": "\"async\" | \"auto\" | \"sync\" | undefined"
+    },
+    {
+      "name": "caption",
+      "type": "string",
+      "default": null,
+      "description": "Caption displayed below the image.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "figure",
+      "type": "bool",
+      "default": "Boolean(caption)",
+      "description": "Wrap the image in a figure element.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "lightbox",
+      "type": "bool",
+      "default": true,
+      "description": "Open the image in a lightbox dialog when clicked.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "metadata",
+      "type": "string",
+      "default": null,
+      "description": "Static metadata shown in the lightbox.",
+      "tsType": "{ size?: number; format?: string; dimensions?: { width: number; height: number }; } | undefined"
+    },
+    {
+      "name": "open",
+      "type": "bool",
+      "default": false,
+      "description": "Whether the lightbox dialog is open.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "onOpenChange",
+      "type": "string",
+      "default": null,
+      "description": "Event fired when the lightbox opens or closes.",
+      "tsType": "((open: boolean) => void) | undefined"
+    },
+    {
+      "name": "metaSource",
+      "type": "bool",
+      "default": true,
+      "description": "Show the source row in the lightbox.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "metaFormat",
+      "type": "bool",
+      "default": true,
+      "description": "Show the format row in the lightbox.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "metaDimensions",
+      "type": "bool",
+      "default": true,
+      "description": "Show the dimensions row in the lightbox.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "metaSize",
+      "type": "bool",
+      "default": true,
+      "description": "Show the size row in the lightbox.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "metaAlt",
+      "type": "bool",
+      "default": true,
+      "description": "Show the alt text row in the lightbox.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "metaDownload",
+      "type": "bool",
+      "default": true,
+      "description": "Show the download button in the lightbox.",
+      "tsType": "boolean | undefined"
+    }
+  ],
+  "slots": [
+    {
+      "name": "trigger",
+      "description": "Custom JSX replacing the default trigger.",
+      "bindings": {}
+    },
+    {
+      "name": "caption",
+      "description": "Custom JSX rendered after the caption.",
+      "bindings": {}
+    }
+  ],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root",
+      "figure",
+      "caption",
+      "trigger",
+      "staticTrigger",
+      "triggerImage",
+      "colorMode",
+      "fallback",
+      "fallbackIcon",
+      "fallbackLabel",
+      "dialog",
+      "dialogBody",
+      "preview",
+      "previewPicture",
+      "previewColorMode",
+      "image",
+      "divider",
+      "fileInfo",
+      "infoList",
+      "infoRow",
+      "infoIcon",
+      "infoLabel",
+      "infoValue",
+      "infoSource",
+      "infoAlt",
+      "infoAltEmpty",
+      "download",
+      "downloadIcon",
+      "closeForm",
+      "close",
+      "closeIcon"
+    ],
+    "base": {
+      "root": "relative inline-block group/image overflow-hidden rounded-lg",
+      "figure": "m-0 p-0 inline-flex flex-col max-w-full rounded-[inherit] overflow-hidden",
+      "caption": "mt-2 text-xs text-muted text-center italic",
+      "trigger": "cursor-pointer overflow-hidden rounded-[inherit] block hover:scale-[1.02] active:scale-95 transition-transform duration-300",
+      "staticTrigger": "overflow-hidden rounded-[inherit] block",
+      "triggerImage": "max-w-full h-auto object-cover rounded-[inherit]",
+      "colorMode": "rl-image-color-mode relative flex h-full w-full items-center justify-center overflow-hidden rounded-[inherit] [&>img]:size-full",
+      "fallback": "flex w-full h-full min-h-40 items-center justify-center gap-2 rounded-lg bg-elevated text-muted",
+      "fallbackIcon": "size-8",
+      "fallbackLabel": "text-sm",
+      "dialog": "backdrop:bg-scrim/60 max-w-[98vw] sm:max-w-[95vw] w-fit max-h-[90vh] rounded-xl p-0 overflow-hidden border-0 m-auto",
+      "dialogBody": "flex flex-col bg-default text-highlighted max-h-[90vh]",
+      "preview": "flex-1 min-h-0 flex items-center justify-center p-4 overflow-hidden",
+      "previewPicture": "max-w-full max-h-[65vh] flex items-center justify-center overflow-hidden",
+      "previewColorMode": "rl-image-color-mode max-w-full max-h-[65vh] relative flex items-center justify-center overflow-hidden",
+      "image": "object-contain max-w-full max-h-[65vh] rounded-lg",
+      "divider": "border-default mx-4 mb-3 shrink-0",
+      "fileInfo": "flex items-center justify-between gap-xl px-4 pb-4 shrink-0",
+      "infoList": "flex flex-col gap-xs text-sm",
+      "infoRow": "flex flex-row gap-xs items-center",
+      "infoIcon": "size-4 shrink-0 text-muted",
+      "infoLabel": "text-muted",
+      "infoValue": "text-dimmed",
+      "infoSource": "text-dimmed truncate max-w-[40vw]",
+      "infoAlt": "text-dimmed truncate max-w-[30vw]",
+      "infoAltEmpty": "text-dimmed truncate max-w-[30vw] italic opacity-50",
+      "download": "inline-flex items-center justify-center rounded-md font-medium transition-colors outline-none h-9 px-4 py-2 text-sm gap-2 text-primary hover:bg-primary/10 active:bg-primary/10",
+      "downloadIcon": "size-4 shrink-0",
+      "closeForm": "absolute top-2 right-2",
+      "close": "inline-flex items-center justify-center size-8 rounded-full bg-default/80 hover:bg-accented text-muted hover:text-highlighted transition-colors",
+      "closeIcon": "size-4"
+    },
+    "variants": {
+      "fit": {
+        "cover": {
+          "triggerImage": "object-cover",
+          "image": "object-cover"
+        },
+        "contain": {
+          "triggerImage": "object-contain",
+          "image": "object-contain"
+        },
+        "fill": {
+          "triggerImage": "object-fill",
+          "image": "object-fill"
+        },
+        "none": {
+          "triggerImage": "object-none",
+          "image": "object-none"
+        },
+        "scale-down": {
+          "triggerImage": "object-scale-down",
+          "image": "object-scale-down"
+        },
+        "inside": {
+          "triggerImage": "object-contain",
+          "image": "object-contain"
+        },
+        "outside": {
+          "triggerImage": "object-cover",
+          "image": "object-cover"
+        }
+      },
+      "colorLayer": {
+        "light": {
+          "triggerImage": "rl-img-light",
+          "image": "rl-img-light"
+        },
+        "dark": {
+          "triggerImage": "rl-img-dark hidden",
+          "image": "rl-img-dark hidden"
+        }
+      },
+      "modalZoom": {
+        "on": {
+          "image": "max-w-none max-h-none"
+        }
+      }
+    },
+    "compoundVariants": [],
+    "defaultVariants": {
+      "fit": "cover",
+      "colorLayer": "none",
+      "modalZoom": "off"
+    }
+  },
+  "seed": {
+    "slintProps": [],
+    "notes": "Web-only responsive image."
+  }
+}

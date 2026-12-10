@@ -1,0 +1,24 @@
+{
+  "name": "List",
+  "category": "data",
+  "platforms": {
+    "web": "done",
+    "slint": "done"
+  },
+  "excluded": null,
+  "description": "Web listbox props not extracted from types.",
+  "aliases": [],
+  "props": [],
+  "slots": [],
+  "events": [],
+  "theme": null,
+  "seed": {
+    "slintProps": [
+      "rows",
+      "focus-row",
+      "accessible-name",
+      "forced-state"
+    ],
+    "notes": "Web listbox props not extracted from types. Slint List emits picked(row)."
+  }
+}

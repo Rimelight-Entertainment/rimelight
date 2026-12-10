@@ -1,0 +1,27 @@
+{
+  "name": "Spoiler",
+  "category": "layout",
+  "platforms": {
+    "web": "done",
+    "slint": "planned"
+  },
+  "excluded": null,
+  "description": "Web-only show-more reveal.",
+  "aliases": [],
+  "props": [],
+  "slots": [],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root"
+    ],
+    "base": {},
+    "variants": {},
+    "compoundVariants": [],
+    "defaultVariants": {}
+  },
+  "seed": {
+    "slintProps": [],
+    "notes": "Web-only show-more reveal."
+  }
+}

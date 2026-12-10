@@ -1,0 +1,128 @@
+{
+  "name": "Marquee",
+  "category": "layout",
+  "platforms": {
+    "web": "done",
+    "slint": "planned"
+  },
+  "excluded": null,
+  "description": "Web-only scrolling ticker.",
+  "aliases": [],
+  "props": [
+    {
+      "name": "orientation",
+      "type": {
+        "enum": [
+          "horizontal",
+          "vertical"
+        ]
+      },
+      "default": "horizontal",
+      "description": "Axis of marquee motion. `horizontal` scrolls along x, `vertical` along y.",
+      "tsType": "\"horizontal\" | \"vertical\""
+    },
+    {
+      "name": "reverse",
+      "type": "bool",
+      "default": false,
+      "description": "Reverses the motion direction: right-to-left for horizontal, bottom-to-top for vertical.",
+      "tsType": "boolean"
+    },
+    {
+      "name": "speed",
+      "type": "string",
+      "default": 40,
+      "description": "Speed of animation in seconds (duration of scroll cycle). Omit to use the theme duration (40s).",
+      "tsType": "number"
+    },
+    {
+      "name": "pauseOnHover",
+      "type": "bool",
+      "default": true,
+      "description": "Whether to pause scroll animation while the marquee is hovered.",
+      "tsType": "boolean"
+    },
+    {
+      "name": "gap",
+      "type": "string",
+      "default": null,
+      "description": "Gap between marquee items (e.g. \"1rem\" or 16). Omit to use the theme gap.",
+      "tsType": "string | number"
+    },
+    {
+      "name": "style",
+      "type": "string",
+      "default": null,
+      "description": "The root element owns its styling; `style` is not accepted.",
+      "tsType": "never"
+    }
+  ],
+  "slots": [],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root",
+      "track"
+    ],
+    "base": {
+      "root": "group relative w-full overflow-hidden flex gap-[var(--marquee-gap,1rem)] mask-gradient-to-r",
+      "track": "flex shrink-0 gap-4 items-center animate-marquee [animation-duration:var(--rl-marquee-speed,40s)]"
+    },
+    "variants": {
+      "orientation": {
+        "horizontal": {
+          "root": "flex-row",
+          "track": "flex-row"
+        },
+        "vertical": {
+          "root": "flex-col h-80",
+          "track": "flex-col"
+        }
+      },
+      "pauseOnHover": {
+        "true": {
+          "track": "group-hover:[animation-play-state:paused]"
+        }
+      }
+    },
+    "compoundVariants": [
+      {
+        "orientation": "horizontal",
+        "reverse": false,
+        "class": {
+          "track": "animate-marquee-left"
+        }
+      },
+      {
+        "orientation": "horizontal",
+        "reverse": true,
+        "class": {
+          "track": "animate-marquee-right"
+        }
+      },
+      {
+        "orientation": "vertical",
+        "reverse": false,
+        "class": {
+          "track": "animate-marquee-up"
+        }
+      },
+      {
+        "orientation": "vertical",
+        "reverse": true,
+        "class": {
+          "track": "animate-marquee-down"
+        }
+      }
+    ],
+    "defaultVariants": {
+      "orientation": "horizontal",
+      "reverse": false,
+      "pauseOnHover": true
+    }
+  },
+  "seed": {
+    "slintProps": [],
+    "notes": "Web-only scrolling ticker."
+  }
+}

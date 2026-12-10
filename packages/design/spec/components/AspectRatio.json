@@ -1,0 +1,41 @@
+{
+  "name": "AspectRatio",
+  "category": "layout",
+  "platforms": {
+    "web": "done",
+    "slint": "planned"
+  },
+  "excluded": null,
+  "description": "Web-only.",
+  "aliases": [],
+  "props": [
+    {
+      "name": "ratio",
+      "type": "string",
+      "default": 1,
+      "description": "The aspect ratio fraction/decimal (e.g. 16/9, 4/3, 1). Non-finite or non-positive values fall back to 1 (square).",
+      "tsType": "number"
+    }
+  ],
+  "slots": [],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root",
+      "spacer",
+      "content"
+    ],
+    "base": {
+      "root": "relative w-full overflow-hidden",
+      "spacer": "block h-auto w-full pointer-events-none",
+      "content": "absolute inset-0 h-full w-full object-cover [&>*]:h-full [&>*]:w-full"
+    },
+    "variants": {},
+    "compoundVariants": [],
+    "defaultVariants": {}
+  },
+  "seed": {
+    "slintProps": [],
+    "notes": "Web-only."
+  }
+}

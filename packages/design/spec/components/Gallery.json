@@ -1,0 +1,27 @@
+{
+  "name": "Gallery",
+  "category": "media",
+  "platforms": {
+    "web": "done",
+    "slint": "planned"
+  },
+  "excluded": null,
+  "description": "Web-only image grid.",
+  "aliases": [],
+  "props": [],
+  "slots": [],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root"
+    ],
+    "base": {},
+    "variants": {},
+    "compoundVariants": [],
+    "defaultVariants": {}
+  },
+  "seed": {
+    "slintProps": [],
+    "notes": "Web-only image grid."
+  }
+}

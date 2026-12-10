@@ -1,0 +1,74 @@
+{
+  "name": "AvatarGroup",
+  "category": null,
+  "platforms": {
+    "web": "done",
+    "slint": "planned"
+  },
+  "excluded": null,
+  "description": "",
+  "aliases": [],
+  "props": [
+    {
+      "name": "items",
+      "type": "string",
+      "default": null,
+      "description": "Avatars to render from data. When omitted, the `children` are rendered instead.",
+      "tsType": "AvatarItemData[]"
+    },
+    {
+      "name": "max",
+      "type": "string",
+      "default": null,
+      "description": "Maximum number of avatars to display. The remainder is shown as a `+X` counter. When omitted, every avatar is displayed.",
+      "tsType": "number | undefined"
+    }
+  ],
+  "slots": [],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root",
+      "base",
+      "more"
+    ],
+    "base": {
+      "root": "inline-flex flex-row-reverse justify-end items-center",
+      "base": "relative rounded-full inline-flex shrink-0 aspect-square ring-2 ring-default first:me-0 hover:z-10 transition-transform",
+      "more": "relative rounded-full ring-2 ring-default first:me-0 inline-flex items-center justify-center shrink-0 select-none cursor-default bg-elevated text-muted font-bold hover:z-10 aspect-square"
+    },
+    "variants": {
+      "size": {
+        "xs": {
+          "base": "-me-1.5",
+          "more": "-me-1.5 size-6 text-[9px]"
+        },
+        "sm": {
+          "base": "-me-2",
+          "more": "-me-2 size-7 text-[10px]"
+        },
+        "md": {
+          "base": "-me-2.5",
+          "more": "-me-2.5 size-8 text-[11px]"
+        },
+        "lg": {
+          "base": "-me-3",
+          "more": "-me-3 size-9 text-xs"
+        },
+        "xl": {
+          "base": "-me-3.5",
+          "more": "-me-3.5 size-10 text-xs"
+        }
+      }
+    },
+    "compoundVariants": [],
+    "defaultVariants": {
+      "size": "md",
+      "color": "primary"
+    }
+  },
+  "seed": {
+    "slintProps": [],
+    "notes": ""
+  }
+}

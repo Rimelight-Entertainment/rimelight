@@ -1,0 +1,37 @@
+{
+  "name": "ChatMessages",
+  "category": null,
+  "platforms": {
+    "web": "done",
+    "slint": "planned"
+  },
+  "excluded": null,
+  "description": "",
+  "aliases": [],
+  "props": [
+    {
+      "name": "aria-label",
+      "type": "string",
+      "default": "Messages",
+      "description": "Accessible name for the message log.",
+      "tsType": "string | undefined"
+    }
+  ],
+  "slots": [],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root"
+    ],
+    "base": {
+      "root": "flex min-h-0 flex-1 flex-col gap-md overflow-y-auto p-md"
+    },
+    "variants": {},
+    "compoundVariants": [],
+    "defaultVariants": {}
+  },
+  "seed": {
+    "slintProps": [],
+    "notes": ""
+  }
+}

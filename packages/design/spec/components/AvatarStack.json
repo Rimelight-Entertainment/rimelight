@@ -1,0 +1,23 @@
+{
+  "name": "AvatarStack",
+  "category": "data",
+  "platforms": {
+    "web": "done",
+    "slint": "done"
+  },
+  "excluded": null,
+  "description": "Same concept, overflow count in both.",
+  "aliases": [],
+  "props": [],
+  "slots": [],
+  "events": [],
+  "theme": null,
+  "seed": {
+    "slintProps": [
+      "people",
+      "max",
+      "size"
+    ],
+    "notes": "Same concept, overflow count in both."
+  }
+}

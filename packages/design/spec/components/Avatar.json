@@ -1,0 +1,274 @@
+{
+  "name": "Avatar",
+  "category": "data",
+  "platforms": {
+    "web": "done",
+    "slint": "done"
+  },
+  "excluded": null,
+  "description": "Web has more image-load props; Slint presence dot is built in.",
+  "aliases": [],
+  "props": [
+    {
+      "name": "src",
+      "type": "string",
+      "default": null,
+      "description": "Image URL. When omitted, the fallback content is rendered.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "alt",
+      "type": "string",
+      "default": null,
+      "description": "Alt text for the image. Also used to derive initials when no `text` is given.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "icon",
+      "type": "string",
+      "default": null,
+      "description": "Icon name (built-in name, `set:name`, or `i-<set>-<name>` class) rendered as the fallback content.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "text",
+      "type": "string",
+      "default": null,
+      "description": "Fallback text (e.g. initials) rendered when no image is available. When omitted, initials are derived from `alt`.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "chip",
+      "type": "string",
+      "default": false,
+      "description": "Chip (indicator) configuration. `true` renders an inset chip.",
+      "tsType": "boolean | RLChipProps | undefined"
+    },
+    {
+      "name": "badge",
+      "type": "string",
+      "default": false,
+      "description": "Badge content. A string or number is rendered as text; `true` renders an empty badge.",
+      "tsType": "boolean | string | number | undefined"
+    },
+    {
+      "name": "badgeColor",
+      "type": "string",
+      "default": null,
+      "description": "Badge color. Forwarded to the chip.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "position",
+      "type": {
+        "enum": [
+          "top-right",
+          "bottom-right",
+          "top-left",
+          "bottom-left"
+        ]
+      },
+      "default": "bottom-right",
+      "description": "Corner of the avatar where the badge is placed.",
+      "tsType": "\"top-right\" | \"bottom-right\" | \"top-left\" | \"bottom-left\" | undefined"
+    },
+    {
+      "name": "loading",
+      "type": {
+        "enum": [
+          "lazy",
+          "eager"
+        ]
+      },
+      "default": null,
+      "description": "Image loading strategy.",
+      "tsType": "\"lazy\" | \"eager\" | undefined"
+    },
+    {
+      "name": "referrerpolicy",
+      "type": {
+        "enum": [
+          "",
+          "no-referrer",
+          "no-referrer-when-downgrade",
+          "origin",
+          "origin-when-cross-origin",
+          "same-origin",
+          "strict-origin",
+          "strict-origin-when-cross-origin",
+          "unsafe-url"
+        ]
+      },
+      "default": null,
+      "description": "Referrer policy used when fetching the image.",
+      "tsType": "\"\" | \"no-referrer\" | \"no-referrer-when-downgrade\" | \"origin\" | \"origin-when-cross-origin\" | \"same-origin\" | \"strict-origin\" | \"strict-origin-when-cross-origin\" | \"unsafe-url\" | undefined"
+    },
+    {
+      "name": "crossorigin",
+      "type": {
+        "enum": [
+          "",
+          "anonymous",
+          "use-credentials"
+        ]
+      },
+      "default": null,
+      "description": "CORS setting used when fetching the image.",
+      "tsType": "\"\" | \"anonymous\" | \"use-credentials\" | undefined"
+    },
+    {
+      "name": "decoding",
+      "type": {
+        "enum": [
+          "async",
+          "auto",
+          "sync"
+        ]
+      },
+      "default": null,
+      "description": "Decoding hint for the image.",
+      "tsType": "\"async\" | \"auto\" | \"sync\" | undefined"
+    },
+    {
+      "name": "height",
+      "type": "string",
+      "default": null,
+      "description": "Intrinsic height of the image.",
+      "tsType": "string | number | undefined"
+    },
+    {
+      "name": "width",
+      "type": "string",
+      "default": null,
+      "description": "Intrinsic width of the image.",
+      "tsType": "string | number | undefined"
+    },
+    {
+      "name": "sizes",
+      "type": "string",
+      "default": null,
+      "description": "Sizes attribute of the image.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "srcset",
+      "type": "string",
+      "default": null,
+      "description": "Srcset attribute of the image.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "usemap",
+      "type": "string",
+      "default": null,
+      "description": "Image map name the image uses.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "default": null,
+      "description": "Display name rendered adjacent to the avatar (e.g. \"Daniel Marchi\"). Also used as the accessible name when the avatar has no image.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "subtitle",
+      "type": "string",
+      "default": null,
+      "description": "Secondary description rendered below the title (e.g. \"Lead Developer\").",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "imgProps",
+      "type": "string",
+      "default": null,
+      "description": "Extra attributes forwarded to the `<img>` element.",
+      "tsType": "JSX.ImgHTMLAttributes<HTMLImageElement> | undefined"
+    }
+  ],
+  "slots": [
+    {
+      "name": "icon",
+      "description": "Custom fallback content rendered in place of `icon`.",
+      "bindings": {}
+    },
+    {
+      "name": "fallback",
+      "description": "Custom fallback content rendered in place of the icon and text.",
+      "bindings": {}
+    },
+    {
+      "name": "badge",
+      "description": "Custom badge content rendered inside the chip. Replaces `badge` text.",
+      "bindings": {}
+    }
+  ],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root",
+      "image",
+      "fallback",
+      "icon",
+      "badge",
+      "wrapper",
+      "text",
+      "title",
+      "subtitle"
+    ],
+    "base": {
+      "root": "inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle relative text-[var(--rl-text)] bg-elevated",
+      "image": "h-full w-full rounded-[inherit] object-cover",
+      "fallback": "font-medium truncate text-current",
+      "icon": "shrink-0 text-current",
+      "badge": "leading-none font-medium",
+      "wrapper": "inline-flex items-center gap-3",
+      "text": "flex flex-col leading-tight",
+      "title": "font-medium text-sm text-default leading-tight",
+      "subtitle": "text-xs text-muted leading-tight"
+    },
+    "variants": {
+      "size": {
+        "xs": {
+          "root": "size-6 text-xs"
+        },
+        "sm": {
+          "root": "size-7 text-sm"
+        },
+        "md": {
+          "root": "size-8 text-base"
+        },
+        "lg": {
+          "root": "size-9 text-lg"
+        },
+        "xl": {
+          "root": "size-10 text-xl"
+        }
+      }
+    },
+    "compoundVariants": [
+      {
+        "color": "neutral",
+        "class": {
+          "root": "bg-elevated text-highlighted",
+          "fallback": "text-muted",
+          "icon": "text-muted"
+        }
+      }
+    ],
+    "defaultVariants": {
+      "size": "md",
+      "color": "primary"
+    }
+  },
+  "seed": {
+    "slintProps": [
+      "name",
+      "initials",
+      "source",
+      "size",
+      "presence"
+    ],
+    "notes": "Web has more image-load props; Slint presence dot is built in."
+  }
+}

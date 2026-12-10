@@ -1,0 +1,37 @@
+{
+  "name": "Form",
+  "category": "input",
+  "platforms": {
+    "web": "done",
+    "slint": "done"
+  },
+  "excluded": null,
+  "description": "Thin wrapper on both sides.",
+  "aliases": [],
+  "props": [
+    {
+      "name": "onSubmit",
+      "type": "string",
+      "default": null,
+      "description": "Native submit event on the form element.",
+      "tsType": "(event: Event & { currentTarget: HTMLFormElement }) => void"
+    }
+  ],
+  "slots": [],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root"
+    ],
+    "base": {
+      "root": "space-y-6"
+    },
+    "variants": {},
+    "compoundVariants": [],
+    "defaultVariants": {}
+  },
+  "seed": {
+    "slintProps": [],
+    "notes": "Thin wrapper on both sides."
+  }
+}

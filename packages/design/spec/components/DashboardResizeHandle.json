@@ -1,0 +1,29 @@
+{
+  "name": "DashboardResizeHandle",
+  "category": null,
+  "platforms": {
+    "web": "done",
+    "slint": "planned"
+  },
+  "excluded": null,
+  "description": "",
+  "aliases": [],
+  "props": [],
+  "slots": [],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root"
+    ],
+    "base": {
+      "root": "hidden lg:block touch-none select-none cursor-ew-resize relative before:absolute before:inset-y-0 before:-left-1.5 before:-right-1.5 before:z-1"
+    },
+    "variants": {},
+    "compoundVariants": [],
+    "defaultVariants": {}
+  },
+  "seed": {
+    "slintProps": [],
+    "notes": ""
+  }
+}

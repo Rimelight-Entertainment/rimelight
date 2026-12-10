@@ -1,0 +1,77 @@
+{
+  "name": "Page",
+  "category": "layout",
+  "platforms": {
+    "web": "done",
+    "slint": "planned"
+  },
+  "excluded": null,
+  "description": "Web page folder and its sub-parts (aside, body, header) are merged here.",
+  "aliases": [],
+  "props": [],
+  "slots": [
+    {
+      "name": "leading",
+      "description": "Content rendered in the leading column. The column is only rendered when provided.",
+      "bindings": {}
+    },
+    {
+      "name": "trailing",
+      "description": "Content rendered in the trailing column. The column is only rendered when provided.",
+      "bindings": {}
+    }
+  ],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root",
+      "leading",
+      "center",
+      "trailing"
+    ],
+    "base": {
+      "root": "flex flex-col lg:grid lg:grid-cols-10 lg:gap-10",
+      "leading": "lg:col-span-2",
+      "trailing": "lg:col-span-2 order-first lg:order-last"
+    },
+    "variants": {},
+    "compoundVariants": [
+      {
+        "hasLeading": true,
+        "hasTrailing": true,
+        "class": {
+          "center": "lg:col-span-6"
+        }
+      },
+      {
+        "hasLeading": true,
+        "hasTrailing": false,
+        "class": {
+          "center": "lg:col-span-8"
+        }
+      },
+      {
+        "hasLeading": false,
+        "hasTrailing": true,
+        "class": {
+          "center": "lg:col-span-8"
+        }
+      },
+      {
+        "hasLeading": false,
+        "hasTrailing": false,
+        "class": {
+          "center": "lg:col-span-10"
+        }
+      }
+    ],
+    "defaultVariants": {
+      "hasLeading": false,
+      "hasTrailing": false
+    }
+  },
+  "seed": {
+    "slintProps": [],
+    "notes": "Web page folder and its sub-parts (aside, body, header) are merged here."
+  }
+}

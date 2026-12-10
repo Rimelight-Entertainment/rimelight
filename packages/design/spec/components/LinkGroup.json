@@ -1,0 +1,76 @@
+{
+  "name": "LinkGroup",
+  "category": "navigation",
+  "platforms": {
+    "web": "done",
+    "slint": "planned"
+  },
+  "excluded": null,
+  "description": "Web-only group of links.",
+  "aliases": [],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": null,
+      "description": "The direct text label of the group heading.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "leadingIcon",
+      "type": "string",
+      "default": null,
+      "description": "Leading icon name of the group heading.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "trailingIcon",
+      "type": "string",
+      "default": null,
+      "description": "Trailing icon name of the group heading.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "default": null,
+      "description": "Hyperlink target URL for the group heading.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "links",
+      "type": "string",
+      "default": null,
+      "description": "The links in the group. Each entry takes the full `RLLink` props.",
+      "tsType": "RLLinkProps | RLLinkProps[] | undefined"
+    }
+  ],
+  "slots": [],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root",
+      "title",
+      "heading",
+      "titleLink",
+      "list",
+      "item",
+      "link"
+    ],
+    "base": {
+      "root": "flex flex-col gap-4",
+      "title": "font-bold text-sm uppercase tracking-wider text-dimmed",
+      "heading": "flex items-center gap-1.5",
+      "titleLink": "hover:underline flex items-center gap-1.5",
+      "list": "flex flex-col gap-2",
+      "link": "w-full justify-start text-sm text-muted hover:text-highlighted transition-colors"
+    },
+    "variants": {},
+    "compoundVariants": [],
+    "defaultVariants": {}
+  },
+  "seed": {
+    "slintProps": [],
+    "notes": "Web-only group of links."
+  }
+}

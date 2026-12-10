@@ -1,0 +1,101 @@
+{
+  "name": "DashboardNavbar",
+  "category": null,
+  "platforms": {
+    "web": "done",
+    "slint": "planned"
+  },
+  "excluded": null,
+  "description": "",
+  "aliases": [],
+  "props": [
+    {
+      "name": "icon",
+      "type": "string",
+      "default": null,
+      "description": "Icon name shown before the title. Ignored when `leadingSlot` is provided.",
+      "tsType": "string"
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "default": null,
+      "description": "Title text. Ignored when `titleSlot` is provided.",
+      "tsType": "string"
+    },
+    {
+      "name": "side",
+      "type": {
+        "enum": [
+          "left",
+          "right"
+        ]
+      },
+      "default": "left",
+      "description": "Edge the mobile sidebar toggle sits on.",
+      "tsType": "\"left\" | \"right\""
+    },
+    {
+      "name": "hasToggle",
+      "type": "bool",
+      "default": true,
+      "description": "Shows the mobile sidebar toggle button.",
+      "tsType": "boolean"
+    }
+  ],
+  "slots": [
+    {
+      "name": "leading",
+      "description": "Replaces the whole leading region (icon, title and toggle excluded from the default layout).",
+      "bindings": {}
+    },
+    {
+      "name": "icon",
+      "description": "Replaces the default icon. Ignored when `leadingSlot` is provided.",
+      "bindings": {}
+    },
+    {
+      "name": "title",
+      "description": "Replaces the default title text. Ignored when `leadingSlot` is provided.",
+      "bindings": {}
+    },
+    {
+      "name": "center",
+      "description": "Replaces the center content. Falls back to `children`.",
+      "bindings": {}
+    },
+    {
+      "name": "trailing",
+      "description": "Content rendered at the trailing edge, before the toggle when `side` is `\"right\"`.",
+      "bindings": {}
+    }
+  ],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root",
+      "leading",
+      "icon",
+      "title",
+      "center",
+      "trailing",
+      "toggle"
+    ],
+    "base": {
+      "root": "h-16 min-h-16 shrink-0 flex items-center justify-between border-b border-default px-6 py-4 gap-3",
+      "leading": "flex items-center gap-3 min-w-0 h-full",
+      "icon": "shrink-0 size-5 self-center me-1.5",
+      "title": "flex items-center gap-2 font-semibold text-highlighted truncate text-lg",
+      "center": "hidden lg:flex",
+      "trailing": "flex items-center shrink-0 gap-1.5",
+      "toggle": "lg:hidden"
+    },
+    "variants": {},
+    "compoundVariants": [],
+    "defaultVariants": {}
+  },
+  "seed": {
+    "slintProps": [],
+    "notes": ""
+  }
+}

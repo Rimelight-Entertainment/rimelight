@@ -1,0 +1,25 @@
+{
+  "name": "ButtonGroup",
+  "category": "action",
+  "platforms": {
+    "web": "planned",
+    "slint": "done"
+  },
+  "excluded": null,
+  "description": "Segmented button row.",
+  "aliases": [],
+  "props": [],
+  "slots": [],
+  "events": [],
+  "theme": null,
+  "seed": {
+    "slintProps": [
+      "segments",
+      "variant",
+      "size",
+      "full-width",
+      "forced-focus"
+    ],
+    "notes": "Segmented button row. Slint-only; web has no segmented control."
+  }
+}

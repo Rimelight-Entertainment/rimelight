@@ -1,0 +1,81 @@
+{
+  "name": "ErrorBoundary",
+  "category": "feedback",
+  "platforms": {
+    "web": "done",
+    "slint": "planned"
+  },
+  "excluded": null,
+  "description": "Web-only runtime wrapper.",
+  "aliases": [],
+  "props": [
+    {
+      "name": "resetKey",
+      "type": "string",
+      "default": null,
+      "description": "When this value changes while an error is shown, the boundary resets. Pass the route pathname so navigating away clears the error.",
+      "tsType": "unknown"
+    },
+    {
+      "name": "onError",
+      "type": "string",
+      "default": "console.error",
+      "description": "Called once per caught error, e.g. to report it.",
+      "tsType": "(error: unknown) => void"
+    },
+    {
+      "name": "errorProps",
+      "type": "string",
+      "default": null,
+      "description": "Props forwarded to the default `RLError` (`fullscreen`, `color`, …).",
+      "tsType": "Omit<RLErrorProps, \"error\">"
+    },
+    {
+      "name": "retryLabel",
+      "type": "string",
+      "default": "translated \"Try again\"",
+      "description": "Label of the retry button shown for 5xx errors.",
+      "tsType": "string"
+    },
+    {
+      "name": "homeLabel",
+      "type": "string",
+      "default": "translated \"Go home\"",
+      "description": "Label of the home button.",
+      "tsType": "string"
+    },
+    {
+      "name": "homeHref",
+      "type": "string",
+      "default": "/",
+      "description": "Target of the home button, localized automatically.",
+      "tsType": "string"
+    }
+  ],
+  "slots": [
+    {
+      "name": "default",
+      "description": "Content to protect. Any error thrown while rendering it (including rejected async reads) is caught here.",
+      "bindings": {}
+    },
+    {
+      "name": "fallback",
+      "description": "Fully custom fallback. Receives `{ error, reset }`, where `reset` re-runs the children. When omitted, `RLError` is rendered.",
+      "bindings": {}
+    }
+  ],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root"
+    ],
+    "base": {},
+    "variants": {},
+    "compoundVariants": [],
+    "defaultVariants": {}
+  },
+  "seed": {
+    "slintProps": [],
+    "notes": "Web-only runtime wrapper."
+  }
+}

@@ -1,0 +1,343 @@
+{
+  "name": "Modal",
+  "category": "overlay",
+  "platforms": {
+    "web": "done",
+    "slint": "done"
+  },
+  "excluded": null,
+  "description": "Web confirm folder is merged here (AlertDialog).",
+  "aliases": [
+    "Dialog"
+  ],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": null,
+      "description": "Heading rendered in the default header. Ignored when `titleSlot` or `headerSlot` is set.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "default": null,
+      "description": "Description rendered under the title. Ignored when `descriptionSlot` or `headerSlot` is set.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "open",
+      "type": "bool",
+      "default": null,
+      "description": "Controlled open state. Pair with `onOpenChange`.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "defaultOpen",
+      "type": "bool",
+      "default": null,
+      "description": "Initial open state when uncontrolled.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "size",
+      "type": "string",
+      "default": null,
+      "description": "Width of the dialog content.",
+      "tsType": "ModalSize | undefined"
+    },
+    {
+      "name": "backdrop",
+      "type": "bool",
+      "default": null,
+      "description": "Renders a scrim behind the dialog. Disable it for a fully transparent overlay.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "scrollable",
+      "type": "bool",
+      "default": null,
+      "description": "Lets the overlay scroll so tall dialogs stay reachable.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "transition",
+      "type": "bool",
+      "default": null,
+      "description": "Animates the overlay and content when opening and closing.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "fullscreen",
+      "type": "bool",
+      "default": null,
+      "description": "Stretches the dialog to fill the viewport.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "modal",
+      "type": "bool",
+      "default": null,
+      "description": "When true, the dialog blocks interaction with the page and is announced as modal. When false, the overlay ignores pointer events so outside content stays interactive.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "portal",
+      "type": "string",
+      "default": null,
+      "description": "Renders the dialog into a portal. Pass an element to choose the mount target.",
+      "tsType": "boolean | HTMLElement | undefined"
+    },
+    {
+      "name": "dismissible",
+      "type": "bool",
+      "default": null,
+      "description": "Allows Escape, the close control, and outside clicks to close the dialog.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "lockScroll",
+      "type": "bool",
+      "default": null,
+      "description": "Locks document scrolling while the modal is open.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "unmountOnHide",
+      "type": "bool",
+      "default": null,
+      "description": "Removes the dialog from the DOM while closed instead of hiding it.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "triggerLabel",
+      "type": "string",
+      "default": null,
+      "description": "Label for the default trigger button. Ignored when `triggerSlot` is set.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "role",
+      "type": {
+        "enum": [
+          "dialog",
+          "alertdialog"
+        ]
+      },
+      "default": null,
+      "description": "ARIA role of the dialog element.",
+      "tsType": "\"dialog\" | \"alertdialog\" | undefined"
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "default": null,
+      "description": "",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "aria-labelledby",
+      "type": "string",
+      "default": null,
+      "description": "",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "aria-describedby",
+      "type": "string",
+      "default": null,
+      "description": "",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "onOpenChange",
+      "type": "string",
+      "default": null,
+      "description": "Called whenever the open state changes.",
+      "tsType": "((open: boolean) => void) | undefined"
+    },
+    {
+      "name": "onEnter",
+      "type": "string",
+      "default": null,
+      "description": "Called when the enter transition starts.",
+      "tsType": "(() => void) | undefined"
+    },
+    {
+      "name": "onAfterEnter",
+      "type": "string",
+      "default": null,
+      "description": "Called when the enter transition ends.",
+      "tsType": "(() => void) | undefined"
+    },
+    {
+      "name": "onLeave",
+      "type": "string",
+      "default": null,
+      "description": "Called when the leave transition starts.",
+      "tsType": "(() => void) | undefined"
+    },
+    {
+      "name": "onAfterLeave",
+      "type": "string",
+      "default": null,
+      "description": "Called when the leave transition ends.",
+      "tsType": "(() => void) | undefined"
+    }
+  ],
+  "slots": [
+    {
+      "name": "default",
+      "description": "Body content. Used when `bodySlot` is not set.",
+      "bindings": {}
+    },
+    {
+      "name": "trigger",
+      "description": "Replaces the default trigger button.",
+      "bindings": {}
+    },
+    {
+      "name": "header",
+      "description": "Replaces the whole header.",
+      "bindings": {}
+    },
+    {
+      "name": "title",
+      "description": "Replaces the title.",
+      "bindings": {}
+    },
+    {
+      "name": "description",
+      "description": "Replaces the description.",
+      "bindings": {}
+    },
+    {
+      "name": "actions",
+      "description": "Content rendered on the trailing side of the header, before the close control.",
+      "bindings": {}
+    },
+    {
+      "name": "close",
+      "description": "Replaces the default close control.",
+      "bindings": {}
+    },
+    {
+      "name": "body",
+      "description": "Replaces the body content. Takes precedence over `children`.",
+      "bindings": {}
+    },
+    {
+      "name": "footer",
+      "description": "Footer content rendered below the body.",
+      "bindings": {}
+    }
+  ],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root",
+      "triggerWrapper",
+      "trigger",
+      "overlay",
+      "content",
+      "header",
+      "heading",
+      "body",
+      "footer",
+      "title",
+      "description",
+      "close",
+      "actions"
+    ],
+    "base": {
+      "root": "relative inline-block",
+      "triggerWrapper": "inline-flex cursor-pointer",
+      "overlay": "fixed inset-0 z-50 data-[state=closed]:hidden!",
+      "content": "bg-default flex flex-col focus:outline-none z-50 pointer-events-auto",
+      "header": "flex items-center gap-1.5 p-4 sm:px-6 min-h-14 relative border-b border-default/30",
+      "heading": "flex flex-col gap-1 min-w-0 flex-1",
+      "body": "flex-1 p-4 sm:p-6",
+      "footer": "flex items-center gap-1.5 p-4 sm:px-6 border-t border-default/30",
+      "title": "text-highlighted font-semibold text-base",
+      "description": "mt-1 text-muted text-sm leading-relaxed",
+      "close": "absolute top-4 right-4 end-4",
+      "actions": "flex items-center gap-1.5 ml-auto"
+    },
+    "variants": {
+      "transition": {
+        "true": {
+          "overlay": "transition-opacity duration-200 data-[state=open]:opacity-100 data-[state=closed]:opacity-0",
+          "content": "transition-all duration-200 data-[state=open]:scale-100 data-[state=open]:opacity-100 data-[state=closed]:scale-95 data-[state=closed]:opacity-0"
+        }
+      },
+      "fullscreen": {
+        "true": {
+          "content": "fixed inset-0 rounded-none w-screen h-screen max-w-none max-h-none border-none"
+        },
+        "false": {
+          "content": "w-[calc(100vw-2rem)] max-w-lg rounded-lg shadow-lg ring ring-default"
+        }
+      },
+      "backdrop": {
+        "true": {
+          "overlay": "bg-scrim/60 backdrop-blur-sm"
+        }
+      },
+      "modal": {
+        "false": {
+          "overlay": "pointer-events-none"
+        }
+      },
+      "scrollable": {
+        "true": {
+          "overlay": "overflow-y-auto grid place-items-center p-4 sm:py-8",
+          "content": "relative"
+        },
+        "false": {
+          "overlay": "flex items-center justify-center p-4 sm:p-6",
+          "content": "max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] overflow-hidden",
+          "body": "overflow-y-auto"
+        }
+      },
+      "size": {
+        "xs": {
+          "content": "max-w-xs"
+        },
+        "sm": {
+          "content": "max-w-sm"
+        },
+        "md": {
+          "content": "max-w-lg"
+        },
+        "lg": {
+          "content": "max-w-2xl"
+        },
+        "xl": {
+          "content": "max-w-4xl"
+        }
+      }
+    },
+    "compoundVariants": [],
+    "defaultVariants": {
+      "transition": true,
+      "fullscreen": false,
+      "backdrop": true,
+      "scrollable": false,
+      "modal": true,
+      "size": "md"
+    }
+  },
+  "seed": {
+    "slintProps": [
+      "title",
+      "description",
+      "size",
+      "dismissible",
+      "confirm-label",
+      "cancel-label",
+      "danger",
+      "actions"
+    ],
+    "notes": "Web confirm folder is merged here (AlertDialog). Web modal = Slint Dialog. Media ConfirmDialog is a yes or no dialog with a name."
+  }
+}

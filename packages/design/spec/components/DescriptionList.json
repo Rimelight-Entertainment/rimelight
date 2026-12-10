@@ -1,0 +1,22 @@
+{
+  "name": "DescriptionList",
+  "category": "data",
+  "platforms": {
+    "web": "planned",
+    "slint": "done"
+  },
+  "excluded": null,
+  "description": "Slint-only term and value list.",
+  "aliases": [],
+  "props": [],
+  "slots": [],
+  "events": [],
+  "theme": null,
+  "seed": {
+    "slintProps": [
+      "items",
+      "columns"
+    ],
+    "notes": "Slint-only term and value list."
+  }
+}

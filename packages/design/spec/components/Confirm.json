@@ -1,0 +1,202 @@
+{
+  "name": "Confirm",
+  "category": null,
+  "platforms": {
+    "web": "done",
+    "slint": "planned"
+  },
+  "excluded": null,
+  "description": "",
+  "aliases": [],
+  "props": [
+    {
+      "name": "aria-label",
+      "type": "string",
+      "default": null,
+      "description": "Accessible label for the dialog. Forwarded to the modal.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "aria-labelledby",
+      "type": "string",
+      "default": null,
+      "description": "Element id that labels the dialog. Forwarded to the modal.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "aria-describedby",
+      "type": "string",
+      "default": null,
+      "description": "Element id that describes the dialog. Forwarded to the modal.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "primary",
+      "description": "Intent color of the confirm action button. Use `\"error\"` for destructive actions.",
+      "tsType": "ThemeColor | undefined"
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "default": null,
+      "description": "Title of the confirmation dialog. Use `titleSlot` for JSX.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "default": null,
+      "description": "Explanatory description. Use `descriptionSlot` for JSX.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "actionLabel",
+      "type": "string",
+      "default": "Confirm",
+      "description": "Label for the confirmation action button.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "cancelLabel",
+      "type": "string",
+      "default": "Cancel",
+      "description": "Label for the cancel button.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "triggerLabel",
+      "type": "string",
+      "default": null,
+      "description": "Label of a default trigger button. Rendered only when `triggerSlot` is not set.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "open",
+      "type": "bool",
+      "default": null,
+      "description": "Controlled open state.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "defaultOpen",
+      "type": "bool",
+      "default": false,
+      "description": "Initial open state when uncontrolled.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "size",
+      "type": "string",
+      "default": null,
+      "description": "Dialog width preset. Forwarded to the modal, which defaults to `\"md\"`.",
+      "tsType": "ModalSize | undefined"
+    },
+    {
+      "name": "dismissible",
+      "type": "bool",
+      "default": true,
+      "description": "Whether the dialog can be dismissed by the close button, Escape, or clicking the backdrop. Dismissal is reported as a cancel.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "portal",
+      "type": "string",
+      "default": true,
+      "description": "Render in a portal attached to `document.body` or the given element.",
+      "tsType": "boolean | HTMLElement | undefined"
+    },
+    {
+      "name": "transition",
+      "type": "bool",
+      "default": true,
+      "description": "Enable open/close transitions.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "lockScroll",
+      "type": "bool",
+      "default": true,
+      "description": "Prevents body scrolling while open.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "unmountOnHide",
+      "type": "bool",
+      "default": true,
+      "description": "Keep content mounted in the DOM while hidden.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "onOpenChange",
+      "type": "string",
+      "default": null,
+      "description": "Called whenever the open state changes.",
+      "tsType": "((open: boolean) => void) | undefined"
+    },
+    {
+      "name": "onConfirm",
+      "type": "string",
+      "default": null,
+      "description": "Called when the confirm action button is clicked.",
+      "tsType": "(() => void) | undefined"
+    },
+    {
+      "name": "onCancel",
+      "type": "string",
+      "default": null,
+      "description": "Called when the dialog is cancelled: by the cancel button, the close button, Escape, or the backdrop.",
+      "tsType": "(() => void) | undefined"
+    }
+  ],
+  "slots": [
+    {
+      "name": "default",
+      "description": "Body content.",
+      "bindings": {}
+    },
+    {
+      "name": "trigger",
+      "description": "Trigger content. Replaces the default trigger button built from `triggerLabel`.",
+      "bindings": {}
+    },
+    {
+      "name": "title",
+      "description": "Title content. Takes precedence over the `title` string.",
+      "bindings": {}
+    },
+    {
+      "name": "description",
+      "description": "Description content. Takes precedence over the `description` string.",
+      "bindings": {}
+    },
+    {
+      "name": "footer",
+      "description": "Footer content. Replaces the default Cancel/Confirm row.",
+      "bindings": {}
+    }
+  ],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root",
+      "actions",
+      "cancelButton",
+      "actionButton"
+    ],
+    "base": {
+      "root": "relative inline-block",
+      "actions": "flex items-center justify-between w-full"
+    },
+    "variants": {},
+    "compoundVariants": [],
+    "defaultVariants": {
+      "color": "primary"
+    }
+  },
+  "seed": {
+    "slintProps": [],
+    "notes": ""
+  }
+}

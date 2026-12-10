@@ -1,0 +1,37 @@
+{
+  "name": "ChatPalette",
+  "category": "chat",
+  "platforms": {
+    "web": "done",
+    "slint": "planned"
+  },
+  "excluded": null,
+  "description": "Web-only chat palette.",
+  "aliases": [],
+  "props": [
+    {
+      "name": "aria-label",
+      "type": "string",
+      "default": "Suggestions",
+      "description": "Accessible name for the palette group.",
+      "tsType": "string | undefined"
+    }
+  ],
+  "slots": [],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root"
+    ],
+    "base": {
+      "root": "flex flex-wrap gap-sm"
+    },
+    "variants": {},
+    "compoundVariants": [],
+    "defaultVariants": {}
+  },
+  "seed": {
+    "slintProps": [],
+    "notes": "Web-only chat palette."
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "name": "CommandPalette",
+  "category": "navigation",
+  "platforms": {
+    "web": "done",
+    "slint": "done"
+  },
+  "excluded": null,
+  "description": "Web dashboard-search and its trigger are merged here.",
+  "aliases": [],
+  "props": [],
+  "slots": [],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root"
+    ],
+    "base": {},
+    "variants": {},
+    "compoundVariants": [],
+    "defaultVariants": {}
+  },
+  "seed": {
+    "slintProps": [
+      "query",
+      "rows",
+      "highlight",
+      "empty-text",
+      "search-label",
+      "panel-width"
+    ],
+    "notes": "Web dashboard-search and its trigger are merged here. Slint Ctrl+K opens from any focus."
+  }
+}

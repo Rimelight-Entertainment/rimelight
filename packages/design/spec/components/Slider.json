@@ -1,0 +1,161 @@
+{
+  "name": "Slider",
+  "category": "input",
+  "platforms": {
+    "web": "done",
+    "slint": "done"
+  },
+  "excluded": null,
+  "description": "Web is single-value.",
+  "aliases": [],
+  "props": [
+    {
+      "name": "value",
+      "type": "string",
+      "default": null,
+      "description": "Controlled value. Omit for uncontrolled use.",
+      "tsType": "number | undefined"
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "default": "min",
+      "description": "Initial value when uncontrolled.",
+      "tsType": "number | undefined"
+    },
+    {
+      "name": "onValueChange",
+      "type": "string",
+      "default": null,
+      "description": "Called with the next value on each change.",
+      "tsType": "(value: number) => void"
+    },
+    {
+      "name": "min",
+      "type": "string",
+      "default": 0,
+      "description": "Smallest selectable value.",
+      "tsType": "number | undefined"
+    },
+    {
+      "name": "max",
+      "type": "string",
+      "default": 100,
+      "description": "Largest selectable value.",
+      "tsType": "number | undefined"
+    },
+    {
+      "name": "step",
+      "type": "string",
+      "default": 1,
+      "description": "Distance between selectable values.",
+      "tsType": "number | undefined"
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "default": null,
+      "description": "Form field name for the underlying range input.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "orientation",
+      "type": {
+        "enum": [
+          "horizontal",
+          "vertical"
+        ]
+      },
+      "default": "horizontal",
+      "description": "Axis the slider runs along.",
+      "tsType": "\"horizontal\" | \"vertical\""
+    },
+    {
+      "name": "disabled",
+      "type": "bool",
+      "default": false,
+      "description": "Disables the slider.",
+      "tsType": "boolean"
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "default": null,
+      "description": "Accessible name of the range input.",
+      "tsType": "string"
+    },
+    {
+      "name": "aria-labelledby",
+      "type": "string",
+      "default": null,
+      "description": "Id of the element labelling the range input.",
+      "tsType": "string"
+    },
+    {
+      "name": "aria-describedby",
+      "type": "string",
+      "default": null,
+      "description": "Id of the element describing the range input.",
+      "tsType": "string"
+    }
+  ],
+  "slots": [],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root",
+      "input",
+      "track",
+      "range",
+      "thumb"
+    ],
+    "base": {
+      "root": "relative flex touch-none select-none items-center data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+      "input": "peer absolute inset-0 z-10 h-full w-full cursor-pointer appearance-none opacity-0 disabled:cursor-not-allowed",
+      "track": "relative overflow-hidden rounded-full bg-muted",
+      "range": "absolute bg-[var(--rl-bg)]",
+      "thumb": "pointer-events-none absolute block size-4.5 rounded-full border border-default bg-default shadow transition-all peer-hover:border-[var(--rl-border)] peer-focus-visible:ring-2 peer-focus-visible:ring-[var(--rl-ring)]/50"
+    },
+    "variants": {
+      "orientation": {
+        "horizontal": {
+          "root": "h-5 w-full",
+          "track": "h-1.5 w-full",
+          "range": "left-0 top-0 h-full w-[var(--rl-slider-percent)]",
+          "thumb": "left-[var(--rl-slider-percent)] top-1/2 -translate-x-1/2 -translate-y-1/2"
+        },
+        "vertical": {
+          "root": "h-full w-5 flex-col",
+          "input": "[writing-mode:vertical-lr] [direction:rtl]",
+          "track": "h-full w-1.5",
+          "range": "bottom-0 left-0 w-full h-[var(--rl-slider-percent)]",
+          "thumb": "bottom-[var(--rl-slider-percent)] left-1/2 translate-y-1/2 -translate-x-1/2"
+        }
+      }
+    },
+    "compoundVariants": [],
+    "defaultVariants": {
+      "orientation": "horizontal",
+      "color": "primary"
+    }
+  },
+  "seed": {
+    "slintProps": [
+      "value",
+      "minimum",
+      "maximum",
+      "step",
+      "show-value",
+      "value-suffix",
+      "enabled",
+      "released",
+      "controlled",
+      "on-stage",
+      "show-range",
+      "range-start",
+      "range-end",
+      "range-colour"
+    ],
+    "notes": "Web is single-value. Slint adds a release callback, a trim range (show-range, range-start, range-end), a dark-stage look (on-stage) and controlled, for a value bound from the app; Media's sliders use it."
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "name": "ChatPrompt",
+  "category": "chat",
+  "platforms": {
+    "web": "done",
+    "slint": "planned"
+  },
+  "excluded": null,
+  "description": "Web submit button is merged here.",
+  "aliases": [],
+  "props": [
+    {
+      "name": "value",
+      "type": "string",
+      "default": null,
+      "description": "Controlled text. Leave undefined to let the prompt manage its own text.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "default": "",
+      "description": "Initial text when uncontrolled.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "onValueChange",
+      "type": "string",
+      "default": null,
+      "description": "Called with the new text on every edit, including the clear after a submit.",
+      "tsType": "((value: string) => void) | undefined"
+    },
+    {
+      "name": "onSubmit",
+      "type": "string",
+      "default": null,
+      "description": "Called with the trimmed text when the prompt is submitted. Blank text is never submitted.",
+      "tsType": "((value: string) => void) | undefined"
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "default": "Type a message",
+      "description": "Text shown while the field is empty.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "default": null,
+      "description": "Form field name for the text.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "disabled",
+      "type": "bool",
+      "default": false,
+      "description": "Disables the field and submission.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "default": "Message",
+      "description": "Accessible name for the text field.",
+      "tsType": "string | undefined"
+    }
+  ],
+  "slots": [],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root",
+      "input",
+      "footer"
+    ],
+    "base": {
+      "root": "flex w-full flex-col gap-sm",
+      "input": "w-full",
+      "footer": "flex items-center justify-end gap-sm"
+    },
+    "variants": {},
+    "compoundVariants": [],
+    "defaultVariants": {}
+  },
+  "seed": {
+    "slintProps": [],
+    "notes": "Web submit button is merged here."
+  }
+}

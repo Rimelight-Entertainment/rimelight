@@ -1,0 +1,165 @@
+{
+  "name": "Drawer",
+  "category": null,
+  "platforms": {
+    "web": "done",
+    "slint": "planned"
+  },
+  "excluded": null,
+  "description": "",
+  "aliases": [],
+  "props": [
+    {
+      "name": "open",
+      "type": "bool",
+      "default": null,
+      "description": "Controlled open state.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "defaultOpen",
+      "type": "bool",
+      "default": false,
+      "description": "Initial open state when uncontrolled.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "side",
+      "type": {
+        "enum": [
+          "bottom",
+          "top",
+          "left",
+          "right"
+        ]
+      },
+      "default": "bottom",
+      "description": "Edge of the viewport the drawer attaches to.",
+      "tsType": "\"bottom\" | \"top\" | \"left\" | \"right\" | undefined"
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "default": null,
+      "description": "Main title text. Use `titleSlot` for JSX.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "default": null,
+      "description": "Explanation subtitle. Use `descriptionSlot` for JSX.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "triggerLabel",
+      "type": "string",
+      "default": null,
+      "description": "Label of a default trigger button. Rendered only when `triggerSlot` is not set.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "dismissible",
+      "type": "bool",
+      "default": true,
+      "description": "Whether the drawer can be dismissed by the close button, Escape, or clicking the backdrop.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "lockScroll",
+      "type": "bool",
+      "default": true,
+      "description": "Prevents body scrolling while open.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "onOpenChange",
+      "type": "string",
+      "default": null,
+      "description": "Called whenever the open state changes.",
+      "tsType": "((open: boolean) => void) | undefined"
+    }
+  ],
+  "slots": [
+    {
+      "name": "default",
+      "description": "Body content.",
+      "bindings": {}
+    },
+    {
+      "name": "trigger",
+      "description": "Trigger content. Rendered inside a clickable wrapper that opens the drawer.",
+      "bindings": {}
+    },
+    {
+      "name": "title",
+      "description": "Title content. Takes precedence over the `title` string. Rendered only while open.",
+      "bindings": {}
+    },
+    {
+      "name": "description",
+      "description": "Description content. Takes precedence over the `description` string. Rendered only while open.",
+      "bindings": {}
+    },
+    {
+      "name": "footer",
+      "description": "Footer content. Rendered only while open.",
+      "bindings": {}
+    }
+  ],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root",
+      "trigger",
+      "body",
+      "handle",
+      "header",
+      "title",
+      "description",
+      "footer",
+      "close"
+    ],
+    "base": {
+      "root": "relative inline-block",
+      "body": [
+        "fixed z-50 bg-default p-6 shadow-xl border-default transition-all duration-300 outline-none",
+        "backdrop:bg-scrim/60 backdrop:backdrop-blur-sm",
+        "data-[state=open]:animate-in data-[state=closed]:animate-out"
+      ],
+      "handle": "mx-auto h-1.5 w-[100px] rounded-full bg-muted mb-4",
+      "header": "flex flex-col gap-1.5 mb-4 text-center",
+      "title": "text-lg font-semibold leading-none tracking-tight text-highlighted",
+      "description": "text-sm text-muted leading-relaxed",
+      "footer": "flex flex-col gap-2 mt-6",
+      "close": [
+        "absolute right-4 top-4 rounded-sm opacity-70 transition-opacity hover:opacity-100",
+        "focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 disabled:pointer-events-none"
+      ]
+    },
+    "variants": {
+      "side": {
+        "top": {
+          "body": "inset-x-0 top-0 border-b rounded-b-xl data-[state=open]:slide-in-from-top data-[state=closed]:slide-out-to-top"
+        },
+        "bottom": {
+          "body": "inset-x-0 bottom-0 border-t rounded-t-xl data-[state=open]:slide-in-from-bottom data-[state=closed]:slide-out-to-bottom"
+        },
+        "left": {
+          "body": "inset-y-0 left-0 h-full w-3/4 max-w-sm border-r rounded-r-xl data-[state=open]:slide-in-from-left data-[state=closed]:slide-out-to-left"
+        },
+        "right": {
+          "body": "inset-y-0 right-0 h-full w-3/4 max-w-sm border-l rounded-l-xl data-[state=open]:slide-in-from-right data-[state=closed]:slide-out-to-right"
+        }
+      }
+    },
+    "compoundVariants": [],
+    "defaultVariants": {
+      "side": "bottom"
+    }
+  },
+  "seed": {
+    "slintProps": [],
+    "notes": ""
+  }
+}

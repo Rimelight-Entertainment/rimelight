@@ -1,0 +1,27 @@
+{
+  "name": "Meter",
+  "category": "feedback",
+  "platforms": {
+    "web": "done",
+    "slint": "planned"
+  },
+  "excluded": null,
+  "description": "Web-only gauge.",
+  "aliases": [],
+  "props": [],
+  "slots": [],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root"
+    ],
+    "base": {},
+    "variants": {},
+    "compoundVariants": [],
+    "defaultVariants": {}
+  },
+  "seed": {
+    "slintProps": [],
+    "notes": "Web-only gauge. Slint has no gauge."
+  }
+}

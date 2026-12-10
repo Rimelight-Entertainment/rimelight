@@ -1,0 +1,22 @@
+{
+  "name": "Section",
+  "category": "layout",
+  "platforms": {
+    "web": "done",
+    "slint": "done"
+  },
+  "excluded": null,
+  "description": "Slint Section has no surface.",
+  "aliases": [],
+  "props": [],
+  "slots": [],
+  "events": [],
+  "theme": null,
+  "seed": {
+    "slintProps": [
+      "title",
+      "description"
+    ],
+    "notes": "Slint Section has no surface. Web page-section is a marketing section."
+  }
+}

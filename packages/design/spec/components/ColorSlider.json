@@ -1,0 +1,146 @@
+{
+  "name": "ColorSlider",
+  "category": "input",
+  "platforms": {
+    "web": "done",
+    "slint": "planned"
+  },
+  "excluded": null,
+  "description": "Web-only channel slider.",
+  "aliases": [],
+  "props": [
+    {
+      "name": "channel",
+      "type": "string",
+      "default": null,
+      "description": "Channel the slider controls. Required.",
+      "tsType": "RLColorSliderChannel"
+    },
+    {
+      "name": "colorSpace",
+      "type": "string",
+      "default": "hsl",
+      "description": "Color space the channel is expressed in.",
+      "tsType": "RLColorSliderColorSpace"
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "default": null,
+      "description": "Controlled hex color. Leave undefined for uncontrolled use.",
+      "tsType": "string"
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "default": "DEFAULT_COLOR_HEX",
+      "description": "Initial hex color when uncontrolled.",
+      "tsType": "string"
+    },
+    {
+      "name": "disabled",
+      "type": "bool",
+      "default": false,
+      "description": "Disables pointer and keyboard interaction.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "inverted",
+      "type": "bool",
+      "default": false,
+      "description": "Reverses the direction of the channel along the track.",
+      "tsType": "boolean"
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "default": null,
+      "description": "Form name of the hidden input holding the hex value. No input is rendered when omitted.",
+      "tsType": "string"
+    },
+    {
+      "name": "orientation",
+      "type": {
+        "enum": [
+          "vertical",
+          "horizontal"
+        ]
+      },
+      "default": "horizontal",
+      "description": "Track orientation.",
+      "tsType": "\"vertical\" | \"horizontal\""
+    },
+    {
+      "name": "step",
+      "type": "string",
+      "default": 1,
+      "description": "Keyboard and pointer step size in channel units.",
+      "tsType": "number"
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "default": null,
+      "description": "Accessible name of the slider thumb. Overrides the localized default.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "aria-labelledby",
+      "type": "string",
+      "default": null,
+      "description": "Element id that labels the slider thumb.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "aria-describedby",
+      "type": "string",
+      "default": null,
+      "description": "Element id that describes the slider thumb.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "onValueChange",
+      "type": "string",
+      "default": null,
+      "description": "Called with the new hex color on every change.",
+      "tsType": "(val: string) => void"
+    },
+    {
+      "name": "onValueChangeEnd",
+      "type": "string",
+      "default": null,
+      "description": "Called with the final hex color when a pointer drag or key press ends.",
+      "tsType": "(val: string) => void"
+    }
+  ],
+  "slots": [],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root",
+      "track",
+      "thumb"
+    ],
+    "base": {
+      "root": "relative flex w-full touch-none select-none items-center outline-none",
+      "track": "relative h-3 w-full grow rounded-full border border-default bg-muted cursor-pointer outline-none [background:var(--rl-slider-track)]",
+      "thumb": "absolute block size-5 rounded-full border-2 border-on-scrim shadow-md -translate-x-1/2 -translate-y-1/2 left-[var(--rl-thumb-x,50%)] top-[var(--rl-thumb-y,50%)] [background-color:var(--rl-thumb-bg)] cursor-grab active:cursor-grabbing focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--rl-ring)]/50"
+    },
+    "variants": {
+      "disabled": {
+        "true": {
+          "root": "opacity-50 pointer-events-none"
+        }
+      }
+    },
+    "compoundVariants": [],
+    "defaultVariants": {
+      "color": "primary",
+      "disabled": false
+    }
+  },
+  "seed": {
+    "slintProps": [],
+    "notes": "Web-only channel slider."
+  }
+}

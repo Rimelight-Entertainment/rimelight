@@ -1,0 +1,245 @@
+{
+  "name": "Input",
+  "category": "input",
+  "platforms": {
+    "web": "done",
+    "slint": "done"
+  },
+  "excluded": null,
+  "description": "Web password folder is merged here as type=password.",
+  "aliases": [],
+  "props": [
+    {
+      "name": "autocomplete",
+      "type": "string",
+      "default": null,
+      "description": "Native `autocomplete` hint forwarded to the input element.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "type",
+      "type": {
+        "enum": [
+          "text",
+          "password",
+          "email",
+          "number",
+          "date",
+          "datetime-local",
+          "search",
+          "tel",
+          "url"
+        ]
+      },
+      "default": "text",
+      "description": "Native input type.",
+      "tsType": "\"text\" | \"password\" | \"email\" | \"number\" | \"date\" | \"datetime-local\" | \"search\" | \"tel\" | \"url\""
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "default": "",
+      "description": "The input value.",
+      "tsType": "string | number"
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "default": null,
+      "description": "Placeholder text.",
+      "tsType": "string"
+    },
+    {
+      "name": "disabled",
+      "type": "bool",
+      "default": false,
+      "description": "Disabled state.",
+      "tsType": "boolean"
+    },
+    {
+      "name": "readonly",
+      "type": "bool",
+      "default": false,
+      "description": "Readonly state.",
+      "tsType": "boolean"
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "default": null,
+      "description": "Name for forms.",
+      "tsType": "string"
+    },
+    {
+      "name": "required",
+      "type": "bool",
+      "default": false,
+      "description": "Required field state.",
+      "tsType": "boolean"
+    },
+    {
+      "name": "invalid",
+      "type": "bool",
+      "default": false,
+      "description": "Invalid state. Renders the error ring.",
+      "tsType": "boolean"
+    },
+    {
+      "name": "leadingIcon",
+      "type": "string",
+      "default": null,
+      "description": "Icon name rendered before the input (string icon). Use `leadingSlot` for custom content.",
+      "tsType": "string"
+    },
+    {
+      "name": "trailingIcon",
+      "type": "string",
+      "default": null,
+      "description": "Icon name rendered after the input (string icon). Use `trailingSlot` for custom content.",
+      "tsType": "string"
+    },
+    {
+      "name": "onInput",
+      "type": "string",
+      "default": null,
+      "description": "Native input event handlers and ref.",
+      "tsType": "(e: InputEvent & { currentTarget: HTMLInputElement }) => void"
+    },
+    {
+      "name": "onChange",
+      "type": "string",
+      "default": null,
+      "description": "",
+      "tsType": "(e: Event & { currentTarget: HTMLInputElement }) => void"
+    },
+    {
+      "name": "onBlur",
+      "type": "string",
+      "default": null,
+      "description": "",
+      "tsType": "(e: FocusEvent & { currentTarget: HTMLInputElement }) => void"
+    },
+    {
+      "name": "onFocus",
+      "type": "string",
+      "default": null,
+      "description": "",
+      "tsType": "(e: FocusEvent & { currentTarget: HTMLInputElement }) => void"
+    },
+    {
+      "name": "onKeyDown",
+      "type": "string",
+      "default": null,
+      "description": "",
+      "tsType": "(e: KeyboardEvent & { currentTarget: HTMLInputElement }) => void"
+    },
+    {
+      "name": "ref",
+      "type": "string",
+      "default": null,
+      "description": "",
+      "tsType": "HTMLInputElement | ((el: HTMLInputElement) => void)"
+    }
+  ],
+  "slots": [
+    {
+      "name": "leading",
+      "description": "Content rendered before the input. Replaces `leadingIcon` when present.",
+      "bindings": {}
+    },
+    {
+      "name": "trailing",
+      "description": "Content rendered after the input. Replaces `trailingIcon` when present.",
+      "bindings": {}
+    }
+  ],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root",
+      "input",
+      "leading",
+      "trailing"
+    ],
+    "base": {
+      "root": "relative flex items-center w-full rounded-md border border-default bg-default shadow-sm focus-within:ring-2 focus-within:ring-primary focus-within:ring-offset-2",
+      "input": "w-full bg-transparent outline-none placeholder:text-muted disabled:cursor-not-allowed disabled:opacity-50",
+      "leading": "absolute flex items-center justify-center text-muted",
+      "trailing": "absolute flex items-center justify-center text-muted"
+    },
+    "variants": {
+      "variant": {
+        "ghost": {
+          "root": "bg-transparent border-none shadow-none focus-within:ring-0"
+        }
+      },
+      "size": {
+        "xs": {
+          "input": "text-xs leading-none px-2 h-[var(--rl-size-control-xs)]",
+          "leading": "left-2",
+          "trailing": "right-2"
+        },
+        "sm": {
+          "input": "text-xs leading-none px-2.5 h-[var(--rl-size-control-sm)]",
+          "leading": "left-2.5",
+          "trailing": "right-2.5"
+        },
+        "md": {
+          "input": "text-sm leading-none px-2.5 h-[var(--rl-size-control-md)]",
+          "leading": "left-2.5",
+          "trailing": "right-2.5"
+        },
+        "lg": {
+          "input": "text-sm leading-none px-3 h-[var(--rl-size-control-lg)]",
+          "leading": "left-3",
+          "trailing": "right-3"
+        },
+        "xl": {
+          "input": "text-base leading-none px-3 h-[var(--rl-size-control-xl)]",
+          "leading": "left-3",
+          "trailing": "right-3"
+        }
+      },
+      "hasLeading": {
+        "true": {
+          "input": "pl-9"
+        }
+      },
+      "hasTrailing": {
+        "true": {
+          "input": "pr-9"
+        }
+      },
+      "invalid": {
+        "true": {
+          "root": "border-error focus-within:ring-error/50"
+        }
+      }
+    },
+    "compoundVariants": [],
+    "defaultVariants": {
+      "size": "md",
+      "hasLeading": false,
+      "hasTrailing": false,
+      "invalid": false
+    }
+  },
+  "seed": {
+    "slintProps": [
+      "label",
+      "text",
+      "placeholder",
+      "icon",
+      "leading-icon",
+      "password",
+      "revealed",
+      "clearable",
+      "invalid",
+      "read-only",
+      "size",
+      "trailing-addon",
+      "enabled"
+    ],
+    "notes": "Web password folder is merged here as type=password. Slint password is a flag with reveal and hide labels."
+  }
+}

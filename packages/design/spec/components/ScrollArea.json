@@ -1,0 +1,83 @@
+{
+  "name": "ScrollArea",
+  "category": "layout",
+  "platforms": {
+    "web": "done",
+    "slint": "done"
+  },
+  "excluded": null,
+  "description": "Slint is a token scrollbar over ScrollView.",
+  "aliases": [],
+  "props": [
+    {
+      "name": "orientation",
+      "type": {
+        "enum": [
+          "vertical",
+          "horizontal",
+          "both"
+        ]
+      },
+      "default": "vertical",
+      "description": "Which scrollbars are rendered. `both` renders vertical and horizontal bars.",
+      "tsType": "\"vertical\" | \"horizontal\" | \"both\""
+    },
+    {
+      "name": "scrollHideDelay",
+      "type": "string",
+      "default": 600,
+      "description": "Scrollbar visibility delay in ms.",
+      "tsType": "number"
+    },
+    {
+      "name": "height",
+      "type": "string",
+      "default": null,
+      "description": "Fixed height of the root. Numbers are treated as pixels.",
+      "tsType": "string | number"
+    }
+  ],
+  "slots": [],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root",
+      "viewport",
+      "scrollbar",
+      "thumb"
+    ],
+    "base": {
+      "root": "relative overflow-hidden w-full",
+      "viewport": "h-full w-full rounded-[inherit] overflow-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden",
+      "scrollbar": "absolute flex select-none touch-none p-0.5 bg-transparent transition-[opacity,colors] duration-150 ease-out hover:bg-muted/10 data-[orientation=vertical]:right-0 data-[orientation=vertical]:top-0 data-[orientation=vertical]:bottom-0 data-[orientation=vertical]:w-2.5 data-[orientation=vertical]:flex-col data-[orientation=horizontal]:bottom-0 data-[orientation=horizontal]:left-0 data-[orientation=horizontal]:right-0 data-[orientation=horizontal]:h-2.5 data-[orientation=horizontal]:flex-row",
+      "thumb": "relative flex-1 rounded-full bg-muted border border-default/50 transition-colors hover:bg-accented"
+    },
+    "variants": {
+      "visible": {
+        "true": {
+          "scrollbar": "opacity-100"
+        },
+        "false": {
+          "scrollbar": "opacity-0"
+        }
+      },
+      "sized": {
+        "true": {
+          "root": "h-[var(--rl-scroll-area-height)]"
+        }
+      }
+    },
+    "compoundVariants": [],
+    "defaultVariants": {
+      "visible": false,
+      "sized": false
+    }
+  },
+  "seed": {
+    "slintProps": [
+      "forced-state",
+      "accessible-name"
+    ],
+    "notes": "Slint is a token scrollbar over ScrollView."
+  }
+}

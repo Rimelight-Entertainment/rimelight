@@ -1,0 +1,218 @@
+{
+  "name": "InputRating",
+  "category": null,
+  "platforms": {
+    "web": "done",
+    "slint": "planned"
+  },
+  "excluded": null,
+  "description": "",
+  "aliases": [],
+  "props": [
+    {
+      "name": "size",
+      "type": {
+        "enum": [
+          "xs",
+          "sm",
+          "md",
+          "lg",
+          "xl"
+        ]
+      },
+      "default": "md",
+      "description": "Size of each rating item.",
+      "tsType": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\""
+    },
+    {
+      "name": "orientation",
+      "type": {
+        "enum": [
+          "horizontal",
+          "vertical"
+        ]
+      },
+      "default": "horizontal",
+      "description": "Layout direction of the rating items.",
+      "tsType": "\"horizontal\" | \"vertical\""
+    },
+    {
+      "name": "disabled",
+      "type": "bool",
+      "default": false,
+      "description": "Disabled state. Blocks interaction.",
+      "tsType": "boolean"
+    },
+    {
+      "name": "readonly",
+      "type": "bool",
+      "default": false,
+      "description": "Readonly state. Shows the value without allowing changes.",
+      "tsType": "boolean"
+    },
+    {
+      "name": "required",
+      "type": "bool",
+      "default": false,
+      "description": "Required state. Applies to the hidden form input.",
+      "tsType": "boolean"
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "default": null,
+      "description": "Name for form submission (hidden input).",
+      "tsType": "string"
+    },
+    {
+      "name": "icon",
+      "type": "string",
+      "default": "star",
+      "description": "Icon name (string icon) for filled items.",
+      "tsType": "string"
+    },
+    {
+      "name": "emptyIcon",
+      "type": "string",
+      "default": null,
+      "description": "Icon name (string icon) for empty items. Falls back to `icon`.",
+      "tsType": "string"
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "default": null,
+      "description": "Controlled value. Leave `undefined` for uncontrolled use.",
+      "tsType": "number"
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "default": 0,
+      "description": "Initial value when uncontrolled.",
+      "tsType": "number"
+    },
+    {
+      "name": "onValueChange",
+      "type": "string",
+      "default": null,
+      "description": "Called with the next value when the user changes the rating.",
+      "tsType": "(value: number) => void"
+    },
+    {
+      "name": "length",
+      "type": "string",
+      "default": 5,
+      "description": "Number of rating items.",
+      "tsType": "number"
+    },
+    {
+      "name": "step",
+      "type": "string",
+      "default": 1,
+      "description": "Value increment per step. Use `0.5` for half steps.",
+      "tsType": "number"
+    },
+    {
+      "name": "clearable",
+      "type": "bool",
+      "default": false,
+      "description": "Clicking the current value clears the rating to `0`.",
+      "tsType": "boolean"
+    },
+    {
+      "name": "hoverable",
+      "type": "bool",
+      "default": false,
+      "description": "Previews the value under the pointer on hover.",
+      "tsType": "boolean"
+    }
+  ],
+  "slots": [],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root",
+      "item",
+      "indicator",
+      "icon",
+      "emptyIcon"
+    ],
+    "base": {
+      "root": "inline-flex select-none",
+      "item": [
+        "relative inline-block cursor-pointer select-none rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--rl-ring)]",
+        "transition-all duration-150"
+      ],
+      "indicator": "absolute inset-y-0 left-0 w-[var(--rl-progress)] overflow-hidden outline-none pointer-events-none flex items-center justify-start text-[var(--rl-bg)]",
+      "icon": "block w-[var(--item-size)] h-[var(--item-size)] max-w-none shrink-0",
+      "emptyIcon": "absolute inset-0 overflow-hidden pointer-events-none flex items-center justify-start text-muted"
+    },
+    "variants": {
+      "orientation": {
+        "horizontal": {
+          "root": "flex-row items-center gap-0.5"
+        },
+        "vertical": {
+          "root": "flex-col items-center gap-0.5"
+        }
+      },
+      "size": {
+        "xs": {
+          "item": "size-3"
+        },
+        "sm": {
+          "item": "size-4"
+        },
+        "md": {
+          "item": "size-5"
+        },
+        "lg": {
+          "item": "size-6"
+        },
+        "xl": {
+          "item": "size-7"
+        }
+      },
+      "readonly": {
+        "true": {
+          "root": "cursor-default",
+          "item": "cursor-default pointer-events-none"
+        }
+      },
+      "disabled": {
+        "true": {
+          "root": "opacity-75 cursor-not-allowed",
+          "item": "cursor-not-allowed pointer-events-none"
+        }
+      }
+    },
+    "compoundVariants": [
+      {
+        "color": "neutral",
+        "class": {
+          "indicator": "text-highlighted",
+          "item": "focus-visible:ring-inverted"
+        }
+      },
+      {
+        "readonly": false,
+        "disabled": false,
+        "class": {
+          "item": "hover:scale-110"
+        }
+      }
+    ],
+    "defaultVariants": {
+      "color": "primary",
+      "size": "md",
+      "orientation": "horizontal",
+      "readonly": false,
+      "disabled": false
+    }
+  },
+  "seed": {
+    "slintProps": [],
+    "notes": ""
+  }
+}

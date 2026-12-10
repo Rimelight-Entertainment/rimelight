@@ -1,0 +1,608 @@
+{
+  "name": "Calendar",
+  "category": "input",
+  "platforms": {
+    "web": "done",
+    "slint": "done"
+  },
+  "excluded": null,
+  "description": "Web Calendar is the full grid with range support.",
+  "aliases": [],
+  "props": [
+    {
+      "name": "type",
+      "type": {
+        "enum": [
+          "date",
+          "month",
+          "year"
+        ]
+      },
+      "default": "date",
+      "description": "Picker granularity. `month` and `year` start in the matching picker view.",
+      "tsType": "\"date\" | \"month\" | \"year\""
+    },
+    {
+      "name": "weekdayFormat",
+      "type": "string",
+      "default": "narrow",
+      "description": "Weekday label format in the header row.",
+      "tsType": "WeekdayFormat"
+    },
+    {
+      "name": "weekStartsOn",
+      "type": "string",
+      "default": null,
+      "description": "First day of the week (0 = Sunday). Derived from `locale` when omitted.",
+      "tsType": "WeekStartsOn"
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "default": "en",
+      "description": "BCP 47 locale used for labels and week start.",
+      "tsType": "string"
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "default": null,
+      "description": "Selected value. Providing it makes the calendar controlled.",
+      "tsType": "CalendarModelValue"
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "default": null,
+      "description": "Initial value when uncontrolled.",
+      "tsType": "CalendarModelValue"
+    },
+    {
+      "name": "onValueChange",
+      "type": "string",
+      "default": null,
+      "description": "Called with the next value whenever the selection changes.",
+      "tsType": "(value: CalendarModelValue | undefined) => void"
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "default": null,
+      "description": "Month/year shown in the calendar. Providing it makes the placeholder controlled.",
+      "tsType": "Date"
+    },
+    {
+      "name": "defaultPlaceholder",
+      "type": "string",
+      "default": null,
+      "description": "Initial placeholder when uncontrolled. Falls back to the selected value, then today.",
+      "tsType": "Date"
+    },
+    {
+      "name": "onPlaceholderChange",
+      "type": "string",
+      "default": null,
+      "description": "Called with the next placeholder date whenever navigation changes it.",
+      "tsType": "(date: Date) => void"
+    },
+    {
+      "name": "range",
+      "type": "bool",
+      "default": false,
+      "description": "Select a date range instead of a single date.",
+      "tsType": "boolean"
+    },
+    {
+      "name": "multiple",
+      "type": "bool",
+      "default": false,
+      "description": "Select multiple individual dates.",
+      "tsType": "boolean"
+    },
+    {
+      "name": "preventDeselect",
+      "type": "bool",
+      "default": false,
+      "description": "Prevent clicking the selected date from clearing the selection.",
+      "tsType": "boolean"
+    },
+    {
+      "name": "fixedDate",
+      "type": {
+        "enum": [
+          "start",
+          "end"
+        ]
+      },
+      "default": null,
+      "description": "Keep the start or end of a range fixed while selecting the other end.",
+      "tsType": "\"start\" | \"end\""
+    },
+    {
+      "name": "maximumDays",
+      "type": "string",
+      "default": null,
+      "description": "Maximum number of days allowed in a range.",
+      "tsType": "number"
+    },
+    {
+      "name": "allowNonContiguousRanges",
+      "type": "bool",
+      "default": true,
+      "description": "Allow ranges that span unavailable dates.",
+      "tsType": "boolean"
+    },
+    {
+      "name": "onStartValueChange",
+      "type": "string",
+      "default": null,
+      "description": "Called with the range start while a range is being picked.",
+      "tsType": "(value: Date | undefined) => void"
+    },
+    {
+      "name": "onValidValueChange",
+      "type": "string",
+      "default": null,
+      "description": "Called with a completed, valid range.",
+      "tsType": "(value: { start: Date; end: Date }) => void"
+    },
+    {
+      "name": "disabled",
+      "type": "bool",
+      "default": false,
+      "description": "Disables the whole calendar.",
+      "tsType": "boolean"
+    },
+    {
+      "name": "readonly",
+      "type": "bool",
+      "default": false,
+      "description": "Makes the calendar read-only: navigation works, selection does not.",
+      "tsType": "boolean"
+    },
+    {
+      "name": "minValue",
+      "type": "string",
+      "default": null,
+      "description": "Earliest selectable date.",
+      "tsType": "Date"
+    },
+    {
+      "name": "maxValue",
+      "type": "string",
+      "default": null,
+      "description": "Latest selectable date.",
+      "tsType": "Date"
+    },
+    {
+      "name": "isDateDisabled",
+      "type": "string",
+      "default": null,
+      "description": "Returns true for dates that cannot be selected.",
+      "tsType": "(date: Date) => boolean"
+    },
+    {
+      "name": "isDateUnavailable",
+      "type": "string",
+      "default": null,
+      "description": "Returns true for dates that are shown but unavailable.",
+      "tsType": "(date: Date) => boolean"
+    },
+    {
+      "name": "isMonthDisabled",
+      "type": "string",
+      "default": null,
+      "description": "Returns true for months that cannot be selected in the month picker.",
+      "tsType": "(date: Date) => boolean"
+    },
+    {
+      "name": "isMonthUnavailable",
+      "type": "string",
+      "default": null,
+      "description": "Returns true for months that are unavailable in the month picker.",
+      "tsType": "(date: Date) => boolean"
+    },
+    {
+      "name": "isYearDisabled",
+      "type": "string",
+      "default": null,
+      "description": "Returns true for years that cannot be selected in the year picker.",
+      "tsType": "(date: Date) => boolean"
+    },
+    {
+      "name": "isYearUnavailable",
+      "type": "string",
+      "default": null,
+      "description": "Returns true for years that are unavailable in the year picker.",
+      "tsType": "(date: Date) => boolean"
+    },
+    {
+      "name": "disableDaysOutsideCurrentView",
+      "type": "bool",
+      "default": false,
+      "description": "Hide days that belong to adjacent months.",
+      "tsType": "boolean"
+    },
+    {
+      "name": "fixedWeeks",
+      "type": "bool",
+      "default": true,
+      "description": "Always render six weeks per month so the grid height is stable.",
+      "tsType": "boolean"
+    },
+    {
+      "name": "numberOfMonths",
+      "type": "string",
+      "default": 1,
+      "description": "Number of month grids rendered side by side.",
+      "tsType": "number"
+    },
+    {
+      "name": "pagedNavigation",
+      "type": "bool",
+      "default": false,
+      "description": "Navigate by a full page of months when `numberOfMonths` is greater than 1.",
+      "tsType": "boolean"
+    },
+    {
+      "name": "prevPage",
+      "type": "string",
+      "default": null,
+      "description": "Custom function computing the previous page date.",
+      "tsType": "(date: Date) => Date"
+    },
+    {
+      "name": "nextPage",
+      "type": "string",
+      "default": null,
+      "description": "Custom function computing the next page date.",
+      "tsType": "(date: Date) => Date"
+    },
+    {
+      "name": "initialFocus",
+      "type": "bool",
+      "default": false,
+      "description": "Focus the selected (or today's) day after mount.",
+      "tsType": "boolean"
+    },
+    {
+      "name": "viewControl",
+      "type": "bool",
+      "default": true,
+      "description": "Show the button that cycles between day, month and year views.",
+      "tsType": "boolean"
+    },
+    {
+      "name": "monthControls",
+      "type": "bool",
+      "default": true,
+      "description": "Show the previous and next month buttons in the month and year views.",
+      "tsType": "boolean"
+    },
+    {
+      "name": "yearControls",
+      "type": "bool",
+      "default": true,
+      "description": "Show the previous and next year buttons in the day view.",
+      "tsType": "boolean"
+    },
+    {
+      "name": "prevIcon",
+      "type": "string",
+      "default": "chevron-left",
+      "description": "Icon name for the previous month button (string icon).",
+      "tsType": "string"
+    },
+    {
+      "name": "nextIcon",
+      "type": "string",
+      "default": "chevron-right",
+      "description": "Icon name for the next month button (string icon).",
+      "tsType": "string"
+    },
+    {
+      "name": "calendarLabel",
+      "type": "string",
+      "default": "\"Event Date\" (localized)",
+      "description": "Accessible name of the calendar. The heading is appended to it.",
+      "tsType": "string"
+    }
+  ],
+  "slots": [
+    {
+      "name": "heading",
+      "description": "Content replacing the heading label.",
+      "bindings": {}
+    },
+    {
+      "name": "prev",
+      "description": "Content replacing the previous month (or previous year) button icon.",
+      "bindings": {}
+    },
+    {
+      "name": "next",
+      "description": "Content replacing the next month (or next year) button icon.",
+      "bindings": {}
+    },
+    {
+      "name": "weekDay",
+      "description": "Weekday header cell content. Receives the weekday label.",
+      "bindings": {}
+    },
+    {
+      "name": "day",
+      "description": "Day cell content. Receives the day.",
+      "bindings": {}
+    },
+    {
+      "name": "monthCell",
+      "description": "Month cell content in the month picker. Receives the month and its state.",
+      "bindings": {}
+    },
+    {
+      "name": "yearCell",
+      "description": "Year cell content in the year picker. Receives the year and its state.",
+      "bindings": {}
+    }
+  ],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root",
+      "header",
+      "body",
+      "heading",
+      "headingLabel",
+      "grid",
+      "gridRow",
+      "gridWeekDaysRow",
+      "gridBody",
+      "gridHead",
+      "weekDay",
+      "cell",
+      "day",
+      "monthCell",
+      "yearCell",
+      "cellTrigger",
+      "cellWeek",
+      "srLabel",
+      "prevYear",
+      "prev",
+      "next",
+      "nextYear",
+      "viewControl"
+    ],
+    "base": {
+      "header": "flex items-center justify-between",
+      "body": "flex flex-col space-y-4 pt-4 sm:flex-row sm:space-x-4 sm:space-y-0",
+      "heading": "flex-1 min-w-0 text-center",
+      "headingLabel": "font-medium block truncate p-1.5",
+      "grid": "w-full border-collapse select-none space-y-1 focus:outline-none",
+      "gridRow": "grid",
+      "gridWeekDaysRow": "mb-1 grid w-full grid-cols-7",
+      "gridBody": "grid",
+      "weekDay": "rounded-md text-[var(--rl-text)]",
+      "cell": "relative text-center",
+      "cellTrigger": [
+        "m-0.5 relative flex items-center justify-center whitespace-nowrap focus-visible:outline-3 transition",
+        "outline-[var(--rl-ring)]/25",
+        "[&[data-disabled]]:text-muted [&[data-unavailable]]:line-through [&[data-unavailable]]:text-muted",
+        "[&[data-unavailable]]:pointer-events-none [&[data-today]]:font-semibold"
+      ],
+      "cellWeek": "relative text-center text-muted",
+      "srLabel": "sr-only"
+    },
+    "variants": {
+      "variant": {
+        "solid": {
+          "cellTrigger": "[&[aria-selected=true]]:bg-[var(--rl-bg)] [&[aria-selected=true]]:text-inverted [&[data-today]:not([aria-selected=true])]:text-[var(--rl-text)] [&[data-highlighted]]:bg-[var(--rl-bg)]/20 hover:[&:not([aria-selected=true])]:bg-[var(--rl-bg)]/20"
+        },
+        "outline": {
+          "cellTrigger": "[&[aria-selected=true]]:ring [&[aria-selected=true]]:ring-inset [&[aria-selected=true]]:ring-[var(--rl-ring)]/50 [&[aria-selected=true]]:text-[var(--rl-text)] [&[aria-selected=true]]:focus-visible:ring-[var(--rl-ring)] [&[data-today]:not([aria-selected=true])]:text-[var(--rl-text)] [&[data-highlighted]]:bg-[var(--rl-bg)]/10 hover:[&:not([aria-selected=true])]:bg-[var(--rl-bg)]/10"
+        },
+        "soft": {
+          "cellTrigger": "[&[aria-selected=true]]:bg-[var(--rl-bg)]/10 [&[aria-selected=true]]:text-[var(--rl-text)] [&[data-today]:not([aria-selected=true])]:text-[var(--rl-text)] [&[data-highlighted]]:bg-[var(--rl-bg)]/20 hover:[&:not([aria-selected=true])]:bg-[var(--rl-bg)]/20"
+        },
+        "subtle": {
+          "cellTrigger": "[&[aria-selected=true]]:bg-[var(--rl-bg)]/10 [&[aria-selected=true]]:text-[var(--rl-text)] [&[aria-selected=true]]:ring [&[aria-selected=true]]:ring-inset [&[aria-selected=true]]:ring-[var(--rl-ring)]/25 [&[aria-selected=true]]:focus-visible:ring-[var(--rl-ring)] [&[data-today]:not([aria-selected=true])]:text-[var(--rl-text)] [&[data-highlighted]]:bg-[var(--rl-bg)]/20 hover:[&:not([aria-selected=true])]:bg-[var(--rl-bg)]/20"
+        }
+      },
+      "size": {
+        "xs": {
+          "headingLabel": "text-xs",
+          "cell": "text-xs",
+          "cellWeek": "text-xs",
+          "weekDay": "text-[10px]",
+          "body": "space-y-2 pt-2"
+        },
+        "sm": {
+          "headingLabel": "text-xs",
+          "weekDay": "text-xs",
+          "cellWeek": "text-xs",
+          "cell": "text-xs"
+        },
+        "md": {
+          "headingLabel": "text-sm",
+          "weekDay": "text-xs",
+          "cellWeek": "text-xs",
+          "cell": "text-sm"
+        },
+        "lg": {
+          "headingLabel": "text-sm",
+          "weekDay": "text-sm",
+          "cellWeek": "text-sm",
+          "cell": "text-sm"
+        },
+        "xl": {
+          "headingLabel": "text-base",
+          "weekDay": "text-base",
+          "cellWeek": "text-base",
+          "cell": "text-base"
+        }
+      },
+      "view": {
+        "day": {
+          "gridRow": "grid-cols-7 place-items-center",
+          "cellTrigger": "rounded-full [&[data-outside-view]]:text-muted"
+        },
+        "month": {
+          "gridRow": "grid-cols-4",
+          "cellTrigger": "rounded-md"
+        },
+        "year": {
+          "gridRow": "grid-cols-4",
+          "cellTrigger": "rounded-md"
+        }
+      }
+    },
+    "compoundVariants": [
+      {
+        "color": "neutral",
+        "class": {
+          "weekDay": "text-highlighted",
+          "cellTrigger": "outline-inverted/25"
+        }
+      },
+      {
+        "color": "neutral",
+        "variant": "solid",
+        "class": {
+          "cellTrigger": "[&[aria-selected=true]]:bg-inverted [&[aria-selected=true]]:text-inverted [&[data-today]:not([aria-selected=true])]:text-highlighted [&[data-highlighted]]:bg-inverted/20 hover:[&:not([aria-selected=true])]:bg-inverted/10"
+        }
+      },
+      {
+        "color": "neutral",
+        "variant": "outline",
+        "class": {
+          "cellTrigger": "[&[aria-selected=true]]:ring [&[aria-selected=true]]:ring-inset [&[aria-selected=true]]:ring-accented [&[aria-selected=true]]:text-default [&[aria-selected=true]]:bg-default [&[aria-selected=true]]:focus-visible:ring-inverted [&[data-today]:not([aria-selected=true])]:text-highlighted [&[data-highlighted]]:bg-inverted/10 hover:[&:not([aria-selected=true])]:bg-inverted/10"
+        }
+      },
+      {
+        "color": "neutral",
+        "variant": "soft",
+        "class": {
+          "cellTrigger": "[&[aria-selected=true]]:bg-elevated [&[aria-selected=true]]:text-default [&[data-today]:not([aria-selected=true])]:text-highlighted [&[data-highlighted]]:bg-inverted/20 hover:[&:not([aria-selected=true])]:bg-inverted/10"
+        }
+      },
+      {
+        "color": "neutral",
+        "variant": "subtle",
+        "class": {
+          "cellTrigger": "[&[aria-selected=true]]:bg-elevated [&[aria-selected=true]]:text-default [&[aria-selected=true]]:ring [&[aria-selected=true]]:ring-inset [&[aria-selected=true]]:ring-accented [&[aria-selected=true]]:focus-visible:ring-inverted [&[data-today]:not([aria-selected=true])]:text-highlighted [&[data-highlighted]]:bg-inverted/20 hover:[&:not([aria-selected=true])]:bg-inverted/10"
+        }
+      },
+      {
+        "size": "xs",
+        "view": "day",
+        "class": {
+          "cellTrigger": "size-6"
+        }
+      },
+      {
+        "size": "sm",
+        "view": "day",
+        "class": {
+          "cellTrigger": "size-7"
+        }
+      },
+      {
+        "size": "md",
+        "view": "day",
+        "class": {
+          "cellTrigger": "size-8"
+        }
+      },
+      {
+        "size": "lg",
+        "view": "day",
+        "class": {
+          "cellTrigger": "size-9"
+        }
+      },
+      {
+        "size": "xl",
+        "view": "day",
+        "class": {
+          "cellTrigger": "size-10"
+        }
+      },
+      {
+        "size": "xs",
+        "view": [
+          "month",
+          "year"
+        ],
+        "class": {
+          "cellTrigger": "h-6 px-2"
+        }
+      },
+      {
+        "size": "sm",
+        "view": [
+          "month",
+          "year"
+        ],
+        "class": {
+          "cellTrigger": "h-7 px-2"
+        }
+      },
+      {
+        "size": "md",
+        "view": [
+          "month",
+          "year"
+        ],
+        "class": {
+          "cellTrigger": "h-8 px-3"
+        }
+      },
+      {
+        "size": "lg",
+        "view": [
+          "month",
+          "year"
+        ],
+        "class": {
+          "cellTrigger": "h-9 px-4"
+        }
+      },
+      {
+        "size": "xl",
+        "view": [
+          "month",
+          "year"
+        ],
+        "class": {
+          "cellTrigger": "h-10 px-5"
+        }
+      },
+      {
+        "view": "day",
+        "weekNumbers": true,
+        "class": {
+          "gridRow": "grid-cols-8",
+          "gridWeekDaysRow": "grid-cols-8 [&>*:first-child]:col-start-2"
+        }
+      }
+    ],
+    "defaultVariants": {
+      "size": "md",
+      "color": "primary",
+      "variant": "solid",
+      "view": "day",
+      "weekNumbers": false
+    }
+  },
+  "seed": {
+    "slintProps": [
+      "title",
+      "days",
+      "focus-index",
+      "weekday-labels",
+      "previous-label",
+      "next-label",
+      "accessible-name"
+    ],
+    "notes": "Web Calendar is the full grid with range support. Slint CalendarGrid is the grid only; the picker fields wrap it."
+  }
+}

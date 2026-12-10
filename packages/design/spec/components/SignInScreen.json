@@ -1,0 +1,30 @@
+{
+  "name": "SignInScreen",
+  "category": "shell",
+  "platforms": {
+    "web": "planned",
+    "slint": "done"
+  },
+  "excluded": null,
+  "description": "Slint-only sign-in state screen.",
+  "aliases": [],
+  "props": [],
+  "slots": [],
+  "events": [],
+  "theme": null,
+  "seed": {
+    "slintProps": [
+      "phase",
+      "product-name",
+      "sign-in-label",
+      "cancel-label",
+      "retry-label",
+      "waiting-text",
+      "loading-text",
+      "error-text",
+      "unreachable-title",
+      "unreachable-text"
+    ],
+    "notes": "Slint-only sign-in state screen."
+  }
+}

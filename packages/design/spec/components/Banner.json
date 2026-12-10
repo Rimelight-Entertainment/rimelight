@@ -1,0 +1,310 @@
+{
+  "name": "Banner",
+  "category": "feedback",
+  "platforms": {
+    "web": "done",
+    "slint": "done"
+  },
+  "excluded": null,
+  "description": "Web callout folder is merged here.",
+  "aliases": [],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": "undefined; the children are used as title when unset.",
+      "description": "Title text of the banner. Use `titleSlot` for custom content.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "icon",
+      "type": "string",
+      "default": "undefined; no icon is rendered when unset.",
+      "description": "Icon name (built-in name, `set:name`, or `i-<set>-<name>` class) displayed next to the title. Use `iconSlot` for custom content.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "actions",
+      "type": "string",
+      "default": "undefined; no actions are rendered when unset.",
+      "description": "Action buttons displayed before the close button.",
+      "tsType": "RLButtonProps[] | undefined"
+    },
+    {
+      "name": "dismissible",
+      "type": "bool",
+      "default": false,
+      "description": "Whether the banner shows a close button and can be dismissed. Dismissal hides the banner and persists it when `id` is set.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "closeIcon",
+      "type": "string",
+      "default": "x",
+      "description": "Icon name (built-in name, `set:name`, or `i-<set>-<name>` class) displayed in the close button.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "onDismiss",
+      "type": "string",
+      "default": null,
+      "description": "Called after the banner is dismissed.",
+      "tsType": "(() => void) | undefined"
+    },
+    {
+      "name": "contain",
+      "type": "bool",
+      "default": true,
+      "description": "Whether to contain the banner content within a max-width container.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "sticky",
+      "type": "bool",
+      "default": false,
+      "description": "Whether the banner is sticky at the top of the viewport.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "fixed",
+      "type": "bool",
+      "default": false,
+      "description": "Whether the banner is fixed at the top of the viewport.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "stackIndex",
+      "type": "string",
+      "default": 0,
+      "description": "Position in the header stack.",
+      "tsType": "number | undefined"
+    },
+    {
+      "name": "hideOnScroll",
+      "type": "bool",
+      "default": false,
+      "description": "Whether to hide the banner when scrolling down and show it when scrolling up.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": null,
+      "description": "Link text. When `href` is set the whole banner becomes a link.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "leadingIcon",
+      "type": "string",
+      "default": null,
+      "description": "Icon name (built-in name, `set:name`, or `i-<set>-<name>` class) displayed before the link label.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "trailingIcon",
+      "type": "string",
+      "default": null,
+      "description": "Icon name (built-in name, `set:name`, or `i-<set>-<name>` class) displayed after the link label. Replaces the external icon when set.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "default": null,
+      "description": "URL the banner links to. Setting it makes the banner a link.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "external",
+      "type": "bool",
+      "default": false,
+      "description": "Forces the link to be treated as an external link.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "externalIcon",
+      "type": "string",
+      "default": "external-link",
+      "description": "Icon name (built-in name, `set:name`, or `i-<set>-<name>` class) for the external link indicator.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "noExternalIcon",
+      "type": "bool",
+      "default": false,
+      "description": "Suppresses the automatic external link icon.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "target",
+      "type": "string",
+      "default": null,
+      "description": "Where to open the linked URL. External links default to `\"_blank\"`.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "rel",
+      "type": "string",
+      "default": null,
+      "description": "Relationship of the linked URL. External links default to `\"noopener noreferrer\"`. Set to an empty string to suppress the attribute.",
+      "tsType": "string | null | undefined"
+    },
+    {
+      "name": "active",
+      "type": "bool",
+      "default": null,
+      "description": "Applies active styling to the link.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "disabled",
+      "type": "bool",
+      "default": false,
+      "description": "Disables the link, preventing navigation and applying disabled styling.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "default": null,
+      "description": "Accessible label. For external links \"(opens in a new tab)\" is appended when omitted.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "aria-current",
+      "type": "string",
+      "default": "page",
+      "description": "Value of `aria-current` when the link is the current page.",
+      "tsType": "\"page\" | \"step\" | \"location\" | \"date\" | \"time\" | \"true\" | \"false\" | boolean | undefined"
+    }
+  ],
+  "slots": [
+    {
+      "name": "icon",
+      "description": "Replaces the icon.",
+      "bindings": {}
+    },
+    {
+      "name": "leading",
+      "description": "Content rendered in the left area.",
+      "bindings": {}
+    },
+    {
+      "name": "title",
+      "description": "Replaces the title text.",
+      "bindings": {}
+    },
+    {
+      "name": "center",
+      "description": "Replaces the center area (icon and title).",
+      "bindings": {}
+    },
+    {
+      "name": "trailing",
+      "description": "Content rendered in the right area, before actions and the close button.",
+      "bindings": {}
+    },
+    {
+      "name": "actions",
+      "description": "Replaces the action buttons.",
+      "bindings": {}
+    },
+    {
+      "name": "close",
+      "description": "Replaces the close button.",
+      "bindings": {}
+    }
+  ],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root",
+      "link",
+      "content",
+      "container",
+      "left",
+      "center",
+      "right",
+      "icon",
+      "title",
+      "actions",
+      "close"
+    ],
+    "base": {
+      "root": "relative z-10 w-full transition-colors text-inverted bg-[var(--rl-bg)]",
+      "link": "absolute inset-0 focus:outline-none",
+      "content": "w-full",
+      "container": "grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 h-12 px-4 sm:px-6 lg:px-8",
+      "left": "flex min-w-0 items-center justify-start max-lg:invisible",
+      "center": "flex min-w-0 items-center justify-center gap-1.5",
+      "right": "flex min-w-0 items-center justify-end gap-1.5",
+      "icon": "size-5 shrink-0 inline-flex items-center justify-center text-inverted pointer-events-none",
+      "title": "text-sm text-inverted font-medium truncate",
+      "actions": "relative flex items-center gap-1.5 shrink-0 isolate",
+      "close": "relative isolate text-inverted hover:bg-inverted/10 focus-visible:ring-2 focus-visible:ring-current -me-1.5 lg:me-0 transition-colors"
+    },
+    "variants": {
+      "contain": {
+        "true": {
+          "container": "mx-auto max-w-90rem"
+        },
+        "false": {
+          "container": "max-w-none"
+        }
+      },
+      "sticky": {
+        "true": {
+          "root": "sticky top-0 inset-x-0 z-50 transition-[top,transform] duration-300 ease-in-out data-[collapsed]:-translate-y-full"
+        }
+      },
+      "fixed": {
+        "true": {
+          "root": "fixed top-0 left-0 right-0 z-50 transition-[top,transform,opacity] duration-300 ease-in-out data-[collapsed]:-translate-y-full"
+        }
+      },
+      "to": {
+        "true": {
+          "root": "has-[>a:focus-visible]:outline-2 has-[>a:focus-visible]:outline-solid has-[>a:focus-visible]:outline-current -outline-offset-3"
+        }
+      }
+    },
+    "compoundVariants": [
+      {
+        "color": "neutral",
+        "class": {
+          "root": "bg-inverted"
+        }
+      },
+      {
+        "to": true,
+        "class": {
+          "root": "hover:bg-[var(--rl-bg-hover)]"
+        }
+      },
+      {
+        "color": "neutral",
+        "to": true,
+        "class": {
+          "root": "hover:bg-inverted/90"
+        }
+      }
+    ],
+    "defaultVariants": {
+      "color": "primary",
+      "contain": true,
+      "sticky": false,
+      "fixed": false
+    }
+  },
+  "seed": {
+    "slintProps": [
+      "title",
+      "description",
+      "tone",
+      "action-label",
+      "dismiss-label",
+      "compact"
+    ],
+    "notes": "Web callout folder is merged here. Slint Banner never hides itself; caller removes it. Web banner is a sticky page strip."
+  }
+}

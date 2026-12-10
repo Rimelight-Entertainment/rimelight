@@ -1,0 +1,79 @@
+{
+  "name": "Video",
+  "category": "media",
+  "platforms": {
+    "web": "done",
+    "slint": "planned"
+  },
+  "excluded": null,
+  "description": "Web-only video player.",
+  "aliases": [],
+  "props": [
+    {
+      "name": "src",
+      "type": "string",
+      "default": null,
+      "description": "The URL of the YouTube video to embed.",
+      "tsType": "string"
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "default": "\"YouTube Video Player\" (localized)",
+      "description": "The title of the video. Used as the image alt text and the iframe title.",
+      "tsType": "string"
+    },
+    {
+      "name": "icon",
+      "type": "string",
+      "default": "play",
+      "description": "The name of the icon shown in the play trigger overlay.",
+      "tsType": "string"
+    },
+    {
+      "name": "thumbnail",
+      "type": "string",
+      "default": null,
+      "description": "Thumbnail image URL. When omitted, the YouTube thumbnail for `src` is used.",
+      "tsType": "string"
+    }
+  ],
+  "slots": [
+    {
+      "name": "icon",
+      "description": "Custom content rendered in place of the play icon in the trigger overlay.",
+      "bindings": {}
+    },
+    {
+      "name": "transcript",
+      "description": "Custom transcript content. Rendered below the player. Takes precedence over `children`.",
+      "bindings": {}
+    }
+  ],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root",
+      "trigger",
+      "image",
+      "icon",
+      "iframe",
+      "transcript"
+    ],
+    "base": {
+      "root": "relative aspect-video h-full w-full cursor-pointer overflow-hidden",
+      "trigger": "group absolute inset-0 aspect-video h-full w-full overflow-hidden p-0",
+      "image": "h-full w-full object-cover",
+      "icon": "absolute inset-0 m-auto h-24 w-24 text-on-scrim opacity-75 transition-opacity group-hover:opacity-100",
+      "iframe": "w-full h-full absolute inset-0 border-0",
+      "transcript": "mt-2 text-sm text-muted"
+    },
+    "variants": {},
+    "compoundVariants": [],
+    "defaultVariants": {}
+  },
+  "seed": {
+    "slintProps": [],
+    "notes": "Web-only video player."
+  }
+}

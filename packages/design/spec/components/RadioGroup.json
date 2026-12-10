@@ -1,0 +1,140 @@
+{
+  "name": "RadioGroup",
+  "category": "input",
+  "platforms": {
+    "web": "done",
+    "slint": "done"
+  },
+  "excluded": null,
+  "description": "Slint arrows select and wrap, skipping disabled options.",
+  "aliases": [],
+  "props": [
+    {
+      "name": "items",
+      "type": "string",
+      "default": "[]",
+      "description": "Options to render, in order.",
+      "tsType": "RLRadioGroupItem[]"
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "default": null,
+      "description": "Controlled selected value. `null` means nothing is selected. Omit for uncontrolled use.",
+      "tsType": "string | null | undefined"
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "default": "null",
+      "description": "Initially selected value when uncontrolled.",
+      "tsType": "string | null | undefined"
+    },
+    {
+      "name": "onValueChange",
+      "type": "string",
+      "default": null,
+      "description": "Called with the newly selected value.",
+      "tsType": "(value: string | null) => void"
+    },
+    {
+      "name": "orientation",
+      "type": {
+        "enum": [
+          "horizontal",
+          "vertical"
+        ]
+      },
+      "default": "vertical",
+      "description": "Layout axis of the options.",
+      "tsType": "\"horizontal\" | \"vertical\""
+    },
+    {
+      "name": "disabled",
+      "type": "bool",
+      "default": false,
+      "description": "Disables every option in the group.",
+      "tsType": "boolean"
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "default": null,
+      "description": "Form field name shared by every option. Defaults to a generated unique name.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "default": null,
+      "description": "Accessible name of the group.",
+      "tsType": "string"
+    },
+    {
+      "name": "aria-labelledby",
+      "type": "string",
+      "default": null,
+      "description": "Id of the element labelling the group.",
+      "tsType": "string"
+    },
+    {
+      "name": "aria-describedby",
+      "type": "string",
+      "default": null,
+      "description": "Id of the element describing the group.",
+      "tsType": "string"
+    }
+  ],
+  "slots": [],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root",
+      "item",
+      "input",
+      "control",
+      "indicator",
+      "body",
+      "label",
+      "description"
+    ],
+    "base": {
+      "root": "flex",
+      "item": "group relative flex items-start gap-2 cursor-pointer select-none data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50",
+      "input": "peer sr-only",
+      "control": "relative mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full border border-default bg-default shadow transition-colors peer-hover:border-[var(--rl-border)] peer-focus-visible:ring-2 peer-focus-visible:ring-[var(--rl-ring)]/50",
+      "indicator": "block size-2 rounded-full bg-[var(--rl-bg)] scale-0 transition-transform group-data-[state=checked]:scale-100",
+      "body": "flex flex-col gap-0.5",
+      "label": "text-sm font-medium leading-none",
+      "description": "text-sm text-muted"
+    },
+    "variants": {
+      "orientation": {
+        "horizontal": {
+          "root": "flex-row flex-wrap gap-4"
+        },
+        "vertical": {
+          "root": "flex-col gap-3"
+        }
+      }
+    },
+    "compoundVariants": [],
+    "defaultVariants": {
+      "orientation": "vertical",
+      "color": "primary"
+    }
+  },
+  "seed": {
+    "slintProps": [
+      "options",
+      "value",
+      "selected",
+      "orientation",
+      "label",
+      "invalid",
+      "enabled",
+      "accessible-name"
+    ],
+    "notes": "Slint arrows select and wrap, skipping disabled options."
+  }
+}

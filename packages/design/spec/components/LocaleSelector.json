@@ -1,0 +1,100 @@
+{
+  "name": "LocaleSelector",
+  "category": "action",
+  "platforms": {
+    "web": "done",
+    "slint": "planned"
+  },
+  "excluded": null,
+  "description": "Web-only.",
+  "aliases": [],
+  "props": [
+    {
+      "name": "locales",
+      "type": "string",
+      "default": "every locale configured in @rimelight/i18n",
+      "description": "Locales to show. Accepts codes (`\"en\"`) or `LocaleItem` objects; labels default to each language's own name.",
+      "tsType": "string[] | LocaleItem[]"
+    },
+    {
+      "name": "currentLocale",
+      "type": "string",
+      "default": "the current locale from @rimelight/i18n",
+      "description": "Active locale code, pre-selected in the dropdown.",
+      "tsType": "string"
+    },
+    {
+      "name": "mode",
+      "type": {
+        "enum": [
+          "select",
+          "icon"
+        ]
+      },
+      "default": "select",
+      "description": "Display mode. `icon` renders a compact icon-only trigger.",
+      "tsType": "\"select\" | \"icon\""
+    },
+    {
+      "name": "onValueChange",
+      "type": "string",
+      "default": null,
+      "description": "Called with the selected item before navigation.",
+      "tsType": "(item: LocaleItem) => void"
+    },
+    {
+      "name": "leadingIcon",
+      "type": "string",
+      "default": "globe",
+      "description": "Icon name shown in the trigger.",
+      "tsType": "string"
+    },
+    {
+      "name": "size",
+      "type": "string",
+      "default": "md",
+      "description": "Size scale, forwarded to the select.",
+      "tsType": "RLSelectProps[\"size\"]"
+    },
+    {
+      "name": "variant",
+      "type": "string",
+      "default": "solid",
+      "description": "Visual style, forwarded to the select. `icon` mode defaults to `ghost`.",
+      "tsType": "RLSelectProps[\"variant\"]"
+    }
+  ],
+  "slots": [
+    {
+      "name": "leading",
+      "description": "Custom leading content, rendered in place of `leadingIcon` when present.",
+      "bindings": {}
+    },
+    {
+      "name": "default",
+      "description": "Content rendered after the select.",
+      "bindings": {}
+    }
+  ],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root",
+      "wrapper",
+      "select"
+    ],
+    "base": {
+      "root": "inline-flex flex-col gap-1.5",
+      "wrapper": "relative inline-block"
+    },
+    "variants": {},
+    "compoundVariants": [],
+    "defaultVariants": {
+      "color": "primary"
+    }
+  },
+  "seed": {
+    "slintProps": [],
+    "notes": "Web-only. Slint language pick lives inside the status bar and more drawer, not as a component."
+  }
+}

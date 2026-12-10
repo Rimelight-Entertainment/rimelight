@@ -1,0 +1,72 @@
+{
+  "name": "Footer",
+  "category": "marketing",
+  "platforms": {
+    "web": "done",
+    "slint": "planned"
+  },
+  "excluded": null,
+  "description": "Web-only site footer.",
+  "aliases": [],
+  "props": [
+    {
+      "name": "contain",
+      "type": "bool",
+      "default": false,
+      "description": "Whether to contain the footer content within a max-width container.",
+      "tsType": "boolean"
+    }
+  ],
+  "slots": [
+    {
+      "name": "leading",
+      "description": "Content rendered in the leading area.",
+      "bindings": {}
+    },
+    {
+      "name": "center",
+      "description": "Replaces the center area content. Falls back to `children` when omitted.",
+      "bindings": {}
+    },
+    {
+      "name": "trailing",
+      "description": "Content rendered in the trailing area.",
+      "bindings": {}
+    }
+  ],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root",
+      "container",
+      "leading",
+      "center",
+      "trailing"
+    ],
+    "base": {
+      "root": "py-8 lg:py-12 overflow-hidden text-default",
+      "container": "box-border flex flex-col justify-between gap-xl lg:flex-row lg:items-stretch px-xs sm:px-md md:px-xl lg:px-xl w-full",
+      "leading": "order-last flex flex-col items-center justify-between gap-xl lg:order-1 lg:flex-none lg:items-start",
+      "center": "flex flex-col items-center justify-start lg:order-2 lg:flex-1",
+      "trailing": "order-first flex flex-col items-center justify-between gap-xl lg:order-3 lg:flex-none lg:items-end"
+    },
+    "variants": {
+      "contain": {
+        "true": {
+          "container": "mx-auto max-w-(--rl-container)"
+        },
+        "false": {
+          "container": "w-full"
+        }
+      }
+    },
+    "compoundVariants": [],
+    "defaultVariants": {
+      "contain": false
+    }
+  },
+  "seed": {
+    "slintProps": [],
+    "notes": "Web-only site footer."
+  }
+}

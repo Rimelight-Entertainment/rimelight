@@ -1,0 +1,55 @@
+{
+  "name": "ChatReasoning",
+  "category": "chat",
+  "platforms": {
+    "web": "done",
+    "slint": "planned"
+  },
+  "excluded": null,
+  "description": "Web-only collapsible reasoning trace.",
+  "aliases": [],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": "Reasoning",
+      "description": "Summary text shown on the trigger.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "streaming",
+      "type": "bool",
+      "default": false,
+      "description": "Shows the summary with a shimmer while the model is still reasoning.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "defaultOpen",
+      "type": "bool",
+      "default": false,
+      "description": "Opens the reasoning block on first render.",
+      "tsType": "boolean | undefined"
+    }
+  ],
+  "slots": [],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root",
+      "trigger",
+      "body"
+    ],
+    "base": {
+      "root": "group flex w-full flex-col gap-sm",
+      "trigger": "flex cursor-pointer list-none items-center gap-xs text-sm text-muted select-none",
+      "body": "border-l border-default pl-md text-sm text-muted"
+    },
+    "variants": {},
+    "compoundVariants": [],
+    "defaultVariants": {}
+  },
+  "seed": {
+    "slintProps": [],
+    "notes": "Web-only collapsible reasoning trace."
+  }
+}

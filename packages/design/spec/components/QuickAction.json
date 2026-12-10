@@ -1,0 +1,23 @@
+{
+  "name": "QuickAction",
+  "category": "action",
+  "platforms": {
+    "web": "planned",
+    "slint": "done"
+  },
+  "excluded": null,
+  "description": "Slint-only quick-action launcher for Space.",
+  "aliases": [],
+  "props": [],
+  "slots": [],
+  "events": [],
+  "theme": null,
+  "seed": {
+    "slintProps": [
+      "categories",
+      "item-count",
+      "open-request"
+    ],
+    "notes": "Slint-only quick-action launcher for Space."
+  }
+}

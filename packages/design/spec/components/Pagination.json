@@ -1,0 +1,79 @@
+{
+  "name": "Pagination",
+  "category": "navigation",
+  "platforms": {
+    "web": "done",
+    "slint": "done"
+  },
+  "excluded": null,
+  "description": "Web is 1-based page with totalPages; Slint is 1-based page with total.",
+  "aliases": [],
+  "props": [
+    {
+      "name": "page",
+      "type": "string",
+      "default": null,
+      "description": "The current page (1-indexed). Setting it makes the component controlled.",
+      "tsType": "number | undefined"
+    },
+    {
+      "name": "defaultPage",
+      "type": "string",
+      "default": 1,
+      "description": "The initial page (1-indexed) when uncontrolled.",
+      "tsType": "number | undefined"
+    },
+    {
+      "name": "totalPages",
+      "type": "string",
+      "default": 1,
+      "description": "Total number of pages.",
+      "tsType": "number | undefined"
+    },
+    {
+      "name": "onValueChange",
+      "type": "string",
+      "default": null,
+      "description": "Called with the next page number when the user selects a page.",
+      "tsType": "((page: number) => void) | undefined"
+    }
+  ],
+  "slots": [],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root",
+      "list",
+      "item",
+      "link",
+      "ellipsis"
+    ],
+    "base": {
+      "root": "mx-auto flex w-full justify-center",
+      "list": "flex flex-row items-center gap-1",
+      "link": [
+        "inline-flex items-center justify-center rounded-md text-sm font-medium transition-all size-9 cursor-pointer border border-default bg-default hover:bg-muted text-highlighted decoration-none",
+        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:pointer-events-none disabled:opacity-50"
+      ],
+      "ellipsis": "flex size-9 items-center justify-center text-muted"
+    },
+    "variants": {
+      "active": {
+        "true": {
+          "link": "border-primary bg-primary text-inverted hover:bg-primary/95"
+        }
+      }
+    },
+    "compoundVariants": [],
+    "defaultVariants": {
+      "active": false
+    }
+  },
+  "seed": {
+    "slintProps": [
+      "page",
+      "total"
+    ],
+    "notes": "Web is 1-based page with totalPages; Slint is 1-based page with total."
+  }
+}

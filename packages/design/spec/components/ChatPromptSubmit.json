@@ -1,0 +1,58 @@
+{
+  "name": "ChatPromptSubmit",
+  "category": null,
+  "platforms": {
+    "web": "done",
+    "slint": "planned"
+  },
+  "excluded": null,
+  "description": "",
+  "aliases": [],
+  "props": [
+    {
+      "name": "status",
+      "type": "string",
+      "default": "ready",
+      "description": "Request state. `streaming` shows a stop control; `submitted` shows a loading state.",
+      "tsType": "RLChatStatus | undefined"
+    },
+    {
+      "name": "onStop",
+      "type": "string",
+      "default": null,
+      "description": "Called when the stop control is pressed while `status` is `streaming`.",
+      "tsType": "(() => void) | undefined"
+    },
+    {
+      "name": "disabled",
+      "type": "bool",
+      "default": false,
+      "description": "Disables the button.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "default": "\"Send message\" (or \"Stop generating\" while streaming)",
+      "description": "Accessible name for the button.",
+      "tsType": "string | undefined"
+    }
+  ],
+  "slots": [],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root"
+    ],
+    "base": {
+      "root": "shrink-0 rounded-full"
+    },
+    "variants": {},
+    "compoundVariants": [],
+    "defaultVariants": {}
+  },
+  "seed": {
+    "slintProps": [],
+    "notes": ""
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "name": "Switch",
+  "category": "input",
+  "platforms": {
+    "web": "done",
+    "slint": "done"
+  },
+  "excluded": null,
+  "description": "Slint Switch takes an optional detail line under the label; Media's Toggle wrapper was removed and Media uses the Switch.",
+  "aliases": [],
+  "props": [
+    {
+      "name": "checked",
+      "type": "bool",
+      "default": null,
+      "description": "Whether the switch is on. Omit for uncontrolled use.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "defaultChecked",
+      "type": "bool",
+      "default": false,
+      "description": "Initial state when uncontrolled.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "onValueChange",
+      "type": "string",
+      "default": null,
+      "description": "Called with the next state when the user toggles the switch.",
+      "tsType": "(checked: boolean) => void"
+    },
+    {
+      "name": "disabled",
+      "type": "bool",
+      "default": false,
+      "description": "Disables the switch.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "default": null,
+      "description": "Form field name for the underlying checkbox input.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "default": null,
+      "description": "Form value submitted with `name` when checked.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": null,
+      "description": "Text rendered next to the switch. Falls back to `children` when omitted.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "onChange",
+      "type": "string",
+      "default": null,
+      "description": "Native change event on the underlying checkbox input.",
+      "tsType": "(event: Event & { currentTarget: HTMLInputElement }) => void"
+    }
+  ],
+  "slots": [],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root",
+      "input",
+      "track",
+      "thumb",
+      "label"
+    ],
+    "base": {
+      "root": "inline-flex items-center gap-2 cursor-pointer select-none",
+      "input": "absolute opacity-0 size-0 pointer-events-none peer",
+      "track": [
+        "inline-flex shrink-0 items-center rounded-full border-2 border-transparent bg-muted transition-all peer-focus-visible:ring-2 peer-focus-visible:ring-[var(--rl-ring)]/50 peer-focus-visible:ring-offset-2",
+        "peer-checked:bg-[var(--rl-bg)]",
+        "peer-disabled:cursor-not-allowed peer-disabled:opacity-50"
+      ],
+      "thumb": "pointer-events-none block rounded-full bg-default shadow-lg ring-0 transition-transform duration-200",
+      "label": "text-highlighted leading-none"
+    },
+    "variants": {
+      "size": {
+        "xs": {
+          "track": "h-3 w-6",
+          "thumb": "size-2.5",
+          "label": "text-xs"
+        },
+        "sm": {
+          "track": "h-4 w-7",
+          "thumb": "size-3",
+          "label": "text-xs"
+        },
+        "md": {
+          "track": "h-5 w-9",
+          "thumb": "size-4",
+          "label": "text-sm"
+        },
+        "lg": {
+          "track": "h-6 w-11",
+          "thumb": "size-5",
+          "label": "text-sm"
+        },
+        "xl": {
+          "track": "h-7 w-13",
+          "thumb": "size-6",
+          "label": "text-base"
+        }
+      },
+      "checked": {
+        "true": {
+          "thumb": "translate-x-full"
+        },
+        "false": {
+          "thumb": "translate-x-0"
+        }
+      }
+    },
+    "compoundVariants": [],
+    "defaultVariants": {
+      "color": "primary",
+      "size": "md",
+      "checked": false
+    }
+  },
+  "seed": {
+    "slintProps": [
+      "checked",
+      "label-side",
+      "size",
+      "enabled",
+      "text",
+      "detail"
+    ],
+    "notes": "Slint Switch takes an optional detail line under the label; Media's Toggle wrapper was removed and Media uses the Switch."
+  }
+}

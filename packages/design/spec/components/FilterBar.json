@@ -1,0 +1,25 @@
+{
+  "name": "FilterBar",
+  "category": "data",
+  "platforms": {
+    "web": "planned",
+    "slint": "done"
+  },
+  "excluded": null,
+  "description": "Slint-only search with removable filter chips.",
+  "aliases": [],
+  "props": [],
+  "slots": [],
+  "events": [],
+  "theme": null,
+  "seed": {
+    "slintProps": [
+      "query",
+      "chips",
+      "placeholder",
+      "search-label",
+      "clear-all-label"
+    ],
+    "notes": "Slint-only search with removable filter chips."
+  }
+}

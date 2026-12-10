@@ -1,0 +1,39 @@
+{
+  "name": "DashboardSidebarToggle",
+  "category": null,
+  "platforms": {
+    "web": "done",
+    "slint": "planned"
+  },
+  "excluded": null,
+  "description": "",
+  "aliases": [],
+  "props": [
+    {
+      "name": "icon",
+      "type": "string",
+      "default": "menu",
+      "description": "Icon name shown on the toggle button.",
+      "tsType": "string"
+    }
+  ],
+  "slots": [],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root",
+      "icon"
+    ],
+    "base": {
+      "root": "lg:hidden inline-flex items-center justify-center rounded-md size-8 text-muted hover:text-default hover:bg-muted transition-colors",
+      "icon": "size-5"
+    },
+    "variants": {},
+    "compoundVariants": [],
+    "defaultVariants": {}
+  },
+  "seed": {
+    "slintProps": [],
+    "notes": ""
+  }
+}

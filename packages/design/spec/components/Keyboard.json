@@ -1,0 +1,132 @@
+{
+  "name": "Keyboard",
+  "category": "marketing",
+  "platforms": {
+    "web": "done",
+    "slint": "planned"
+  },
+  "excluded": null,
+  "description": "Web-only on-screen keyboard diagram.",
+  "aliases": [],
+  "props": [
+    {
+      "name": "highlightedKeys",
+      "type": "string",
+      "default": "[]",
+      "description": "Key codes or labels to highlight.",
+      "tsType": "string[] | undefined"
+    },
+    {
+      "name": "groups",
+      "type": "string",
+      "default": "[]",
+      "description": "Groups of keys highlighted with their own color and legend label.",
+      "tsType": "HighlightGroup[] | undefined"
+    },
+    {
+      "name": "keyGap",
+      "type": "string",
+      "default": 8,
+      "description": "Gap between keys in pixels.",
+      "tsType": "number | undefined"
+    },
+    {
+      "name": "sectionGap",
+      "type": "string",
+      "default": 40,
+      "description": "Gap between key sections in pixels.",
+      "tsType": "number | undefined"
+    },
+    {
+      "name": "keySize",
+      "type": "string",
+      "default": 40,
+      "description": "Size of a single key in pixels.",
+      "tsType": "number | undefined"
+    },
+    {
+      "name": "layout",
+      "type": {
+        "enum": [
+          "full",
+          "60"
+        ]
+      },
+      "default": "full",
+      "description": "Keyboard layout: full-size or 60% (no function row or numpad).",
+      "tsType": "\"full\" | \"60\" | undefined"
+    },
+    {
+      "name": "os",
+      "type": {
+        "enum": [
+          "windows",
+          "mac"
+        ]
+      },
+      "default": "windows",
+      "description": "Operating system whose key labels are shown.",
+      "tsType": "\"windows\" | \"mac\" | undefined"
+    },
+    {
+      "name": "highlightColor",
+      "type": "string",
+      "default": "primary theme fill",
+      "description": "Fill color applied to highlighted keys.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "backgroundColor",
+      "type": "string",
+      "default": "transparent",
+      "description": "Fill color of the diagram background. `transparent` hides it.",
+      "tsType": "string | undefined"
+    }
+  ],
+  "slots": [],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root",
+      "container",
+      "svg",
+      "keyGroup",
+      "keyShadow",
+      "keyCapFill",
+      "keyCapFillActive",
+      "keyCapStroke",
+      "keyCapStrokeActive",
+      "keyLabelIdle",
+      "keyLabelActive",
+      "legend",
+      "legendItem",
+      "legendMarker",
+      "legendSwatch",
+      "legendLabel"
+    ],
+    "base": {
+      "root": "flex flex-col items-center p-4 rounded-xl w-full max-w-full my-4 box-border",
+      "container": "w-full flex justify-center",
+      "svg": "w-full h-auto max-w-[56.25rem]",
+      "keyShadow": "fill-default",
+      "keyCapFill": "fill-elevated",
+      "keyCapFillActive": "fill-primary",
+      "keyCapStroke": "stroke-default",
+      "keyCapStrokeActive": "stroke-on-scrim/40",
+      "keyLabelIdle": "font-mono text-[10px] font-semibold pointer-events-none user-select-none fill-highlighted",
+      "keyLabelActive": "font-mono text-[10px] font-semibold pointer-events-none user-select-none fill-on-scrim",
+      "legend": "flex flex-wrap justify-center gap-x-6 gap-y-3 mt-6 w-full",
+      "legendItem": "flex items-center gap-2 m-0 p-0 text-[10px] text-muted uppercase tracking-[0.05em] font-medium whitespace-nowrap leading-none",
+      "legendMarker": "shrink-0 block",
+      "legendSwatch": "fill-primary",
+      "legendLabel": "m-0 p-0 leading-none inline-block"
+    },
+    "variants": {},
+    "compoundVariants": [],
+    "defaultVariants": {}
+  },
+  "seed": {
+    "slintProps": [],
+    "notes": "Web-only on-screen keyboard diagram."
+  }
+}

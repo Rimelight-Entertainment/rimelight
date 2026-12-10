@@ -1,0 +1,25 @@
+{
+  "name": "RadarChart",
+  "category": "data",
+  "platforms": {
+    "web": "planned",
+    "slint": "done"
+  },
+  "excluded": null,
+  "description": "Slint-only radar (spider) chart with one or more series.",
+  "aliases": [],
+  "props": [],
+  "slots": [],
+  "events": [],
+  "theme": null,
+  "seed": {
+    "slintProps": [
+      "axes",
+      "steps",
+      "series",
+      "empty-text",
+      "accessible-name"
+    ],
+    "notes": "Slint-only radar (spider) chart with one or more series. Web Chart has line, bar and donut only."
+  }
+}

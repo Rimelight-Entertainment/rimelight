@@ -1,0 +1,31 @@
+{
+  "name": "Placeholder",
+  "category": "feedback",
+  "platforms": {
+    "web": "done",
+    "slint": "planned"
+  },
+  "excluded": null,
+  "description": "Web-only placeholder block for missing content.",
+  "aliases": [],
+  "props": [],
+  "slots": [],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root",
+      "svg"
+    ],
+    "base": {
+      "root": "relative flex items-center justify-center overflow-hidden rounded-sm border-1 border-dashed border-primary px-4 opacity-75",
+      "svg": "absolute inset-0 h-full w-full stroke-primary/10"
+    },
+    "variants": {},
+    "compoundVariants": [],
+    "defaultVariants": {}
+  },
+  "seed": {
+    "slintProps": [],
+    "notes": "Web-only placeholder block for missing content."
+  }
+}

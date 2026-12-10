@@ -1,0 +1,22 @@
+{
+  "name": "ActivityFeed",
+  "category": "data",
+  "platforms": {
+    "web": "planned",
+    "slint": "done"
+  },
+  "excluded": null,
+  "description": "Slint-only activity list with Load more.",
+  "aliases": [],
+  "props": [],
+  "slots": [],
+  "events": [],
+  "theme": null,
+  "seed": {
+    "slintProps": [
+      "items",
+      "has-more"
+    ],
+    "notes": "Slint-only activity list with Load more."
+  }
+}

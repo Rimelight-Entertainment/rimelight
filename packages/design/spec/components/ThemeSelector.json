@@ -1,0 +1,79 @@
+{
+  "name": "ThemeSelector",
+  "category": "action",
+  "platforms": {
+    "web": "done",
+    "slint": "planned"
+  },
+  "excluded": null,
+  "description": "Web-only.",
+  "aliases": [],
+  "props": [
+    {
+      "name": "mode",
+      "type": {
+        "enum": [
+          "select",
+          "icon"
+        ]
+      },
+      "default": "select",
+      "description": "Display mode. `icon` renders a compact icon-only trigger.",
+      "tsType": "\"select\" | \"icon\" | undefined"
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "primary",
+      "description": "Color of the trigger.",
+      "tsType": "ThemeColor | undefined"
+    },
+    {
+      "name": "size",
+      "type": {
+        "enum": [
+          "xs",
+          "sm",
+          "md",
+          "lg",
+          "xl"
+        ]
+      },
+      "default": "md",
+      "description": "Size of the trigger.",
+      "tsType": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | undefined"
+    },
+    {
+      "name": "onValueChange",
+      "type": "string",
+      "default": null,
+      "description": "Called with the new preference after it is applied.",
+      "tsType": "((theme: ThemePreference) => void) | undefined"
+    }
+  ],
+  "slots": [
+    {
+      "name": "default",
+      "description": "Content rendered after the select.",
+      "bindings": {}
+    }
+  ],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root",
+      "wrapper"
+    ],
+    "base": {
+      "root": "inline-flex flex-col gap-1.5",
+      "wrapper": "relative inline-block"
+    },
+    "variants": {},
+    "compoundVariants": [],
+    "defaultVariants": {}
+  },
+  "seed": {
+    "slintProps": [],
+    "notes": "Web-only. Slint theme pick lives inside the status bar and more drawer."
+  }
+}

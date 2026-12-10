@@ -1,0 +1,89 @@
+{
+  "name": "PackageManagers",
+  "category": "marketing",
+  "platforms": {
+    "web": "done",
+    "slint": "planned"
+  },
+  "excluded": null,
+  "description": "Web-only install command tabs.",
+  "aliases": [],
+  "props": [
+    {
+      "name": "pkg",
+      "type": "string",
+      "default": null,
+      "description": "Package name(s) appended to the command.",
+      "tsType": "string"
+    },
+    {
+      "name": "type",
+      "type": "string",
+      "default": "add",
+      "description": "Command to render for every manager.",
+      "tsType": "CommandType"
+    },
+    {
+      "name": "dev",
+      "type": "bool",
+      "default": false,
+      "description": "Adds the dev flag to `add` commands.",
+      "tsType": "boolean"
+    },
+    {
+      "name": "args",
+      "type": "string",
+      "default": null,
+      "description": "Extra arguments appended to the command.",
+      "tsType": "string"
+    },
+    {
+      "name": "comment",
+      "type": "string",
+      "default": null,
+      "description": "Comment line rendered above the command. `{PKG}` is replaced by the manager name.",
+      "tsType": "string"
+    },
+    {
+      "name": "prefix",
+      "type": "string",
+      "default": null,
+      "description": "Text prepended to the command.",
+      "tsType": "string"
+    },
+    {
+      "name": "managers",
+      "type": "string",
+      "default": "[\"npm\", \"pnpm\", \"yarn\", \"deno\", \"bun\", \"vp\"]",
+      "description": "Managers to show, in order.",
+      "tsType": "Manager[]"
+    }
+  ],
+  "slots": [],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root",
+      "list",
+      "trigger",
+      "content",
+      "codeBlock",
+      "copyButton"
+    ],
+    "base": {
+      "root": "w-full overflow-hidden rounded-xl border border-default bg-elevated/60",
+      "list": "flex flex-wrap items-center gap-1 border-b border-default bg-elevated/80 px-2 pt-2",
+      "trigger": "px-3 py-1.5 text-sm font-semibold rounded-t-lg transition-colors text-muted hover:text-highlighted data-[state=active]:border data-[state=active]:border-b-transparent data-[state=active]:border-default data-[state=active]:bg-default data-[state=active]:text-highlighted",
+      "content": "relative",
+      "codeBlock": "overflow-x-auto bg-muted px-4 py-3 pr-16 text-sm font-mono leading-6 text-highlighted whitespace-pre",
+      "copyButton": "absolute right-2 top-2"
+    },
+    "variants": {},
+    "compoundVariants": [],
+    "defaultVariants": {}
+  },
+  "seed": {
+    "slintProps": [],
+    "notes": "Web-only install command tabs."
+  }
+}

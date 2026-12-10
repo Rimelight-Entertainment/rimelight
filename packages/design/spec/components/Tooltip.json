@@ -1,0 +1,114 @@
+{
+  "name": "Tooltip",
+  "category": "feedback",
+  "platforms": {
+    "web": "done",
+    "slint": "done"
+  },
+  "excluded": null,
+  "description": "Slint shows on focus and hover after a rest, not clamped to the window.",
+  "aliases": [],
+  "props": [
+    {
+      "name": "body",
+      "type": "string",
+      "default": null,
+      "description": "Plain text shown inside the tooltip. Used when `bodySlot` is not set.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "placement",
+      "type": {
+        "enum": [
+          "top",
+          "bottom",
+          "left",
+          "right"
+        ]
+      },
+      "default": "top",
+      "description": "Placement of the tooltip relative to the trigger.",
+      "tsType": "\"top\" | \"bottom\" | \"left\" | \"right\" | undefined"
+    },
+    {
+      "name": "open",
+      "type": "bool",
+      "default": false,
+      "description": "Controlled open state. Hover and focus on the trigger request open changes through `onOpenChange`.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "defaultOpen",
+      "type": "bool",
+      "default": false,
+      "description": "Initial open state when uncontrolled.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "onOpenChange",
+      "type": "string",
+      "default": null,
+      "description": "Called whenever the open state changes through hover or focus.",
+      "tsType": "((open: boolean) => void) | undefined"
+    }
+  ],
+  "slots": [
+    {
+      "name": "default",
+      "description": "Trigger content.",
+      "bindings": {}
+    },
+    {
+      "name": "body",
+      "description": "Tooltip body JSX. Takes precedence over the `body` string.",
+      "bindings": {}
+    }
+  ],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root",
+      "trigger",
+      "content",
+      "body"
+    ],
+    "base": {
+      "root": "relative inline-block",
+      "content": [
+        "absolute z-50 overflow-hidden rounded-md bg-inverted shadow-md animate-in fade-in-0 zoom-in-95",
+        "transition-all duration-150 invisible opacity-0 scale-95 origin-center pointer-events-none",
+        "data-[state=open]:visible data-[state=open]:opacity-100 data-[state=open]:scale-100"
+      ],
+      "body": "px-3 py-1.5 text-xs text-inverted"
+    },
+    "variants": {
+      "placement": {
+        "top": {
+          "content": "bottom-full left-1/2 -translate-x-1/2 mb-1.5"
+        },
+        "bottom": {
+          "content": "top-full left-1/2 -translate-x-1/2 mt-1.5"
+        },
+        "left": {
+          "content": "right-full top-1/2 -translate-y-1/2 mr-1.5"
+        },
+        "right": {
+          "content": "left-full top-1/2 -translate-y-1/2 ml-1.5"
+        }
+      }
+    },
+    "compoundVariants": [],
+    "defaultVariants": {
+      "placement": "top"
+    }
+  },
+  "seed": {
+    "slintProps": [
+      "text",
+      "placement",
+      "shortcut",
+      "forced-open"
+    ],
+    "notes": "Slint shows on focus and hover after a rest, not clamped to the window."
+  }
+}

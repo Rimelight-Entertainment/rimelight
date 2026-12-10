@@ -1,0 +1,88 @@
+{
+  "name": "Collapsible",
+  "category": "layout",
+  "platforms": {
+    "web": "done",
+    "slint": "planned"
+  },
+  "excluded": null,
+  "description": "Web-only single disclosure.",
+  "aliases": [],
+  "props": [
+    {
+      "name": "disabled",
+      "type": "bool",
+      "default": false,
+      "description": "When `true`, prevents the user from interacting with the collapsible.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "defaultOpen",
+      "type": "bool",
+      "default": false,
+      "description": "The open state when initially rendered, when uncontrolled.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "open",
+      "type": "bool",
+      "default": null,
+      "description": "The controlled open state. Pair with `onOpenChange`.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "onOpenChange",
+      "type": "string",
+      "default": null,
+      "description": "Called with the next open state when the user toggles the collapsible.",
+      "tsType": "((open: boolean) => void) | undefined"
+    },
+    {
+      "name": "unmountOnHide",
+      "type": "bool",
+      "default": true,
+      "description": "When `true`, the content is unmounted while closed. When `false`, it stays mounted and is hidden.",
+      "tsType": "boolean | undefined"
+    }
+  ],
+  "slots": [
+    {
+      "name": "trigger",
+      "description": "Trigger element. Receives `{ open }`. When set, `children` renders as the content.",
+      "bindings": {}
+    },
+    {
+      "name": "body",
+      "description": "Body element. Receives `{ open }`. When set, `children` renders as the trigger unless `triggerSlot` is set.",
+      "bindings": {}
+    }
+  ],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root",
+      "trigger",
+      "body"
+    ],
+    "base": {
+      "root": "w-full",
+      "trigger": "w-full",
+      "body": "data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden"
+    },
+    "variants": {
+      "disabled": {
+        "true": {
+          "trigger": "cursor-not-allowed opacity-75"
+        }
+      }
+    },
+    "compoundVariants": [],
+    "defaultVariants": {
+      "disabled": false
+    }
+  },
+  "seed": {
+    "slintProps": [],
+    "notes": "Web-only single disclosure."
+  }
+}

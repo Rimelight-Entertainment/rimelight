@@ -1,0 +1,153 @@
+{
+  "name": "Accordion",
+  "category": "layout",
+  "platforms": {
+    "web": "done",
+    "slint": "done"
+  },
+  "excluded": null,
+  "description": "Web single or multiple via type; Slint single via open-index or multiple.",
+  "aliases": [],
+  "props": [
+    {
+      "name": "items",
+      "type": "string",
+      "default": null,
+      "description": "An array of accordion items to render.",
+      "tsType": "AccordionItem[] | undefined"
+    },
+    {
+      "name": "summary",
+      "type": "string",
+      "default": null,
+      "description": "The summary text displayed when the accordion is collapsed (single-item usage, no `items`).",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "type",
+      "type": {
+        "enum": [
+          "single",
+          "multiple"
+        ]
+      },
+      "default": "single",
+      "description": "Whether one or several items can be open at a time.",
+      "tsType": "\"single\" | \"multiple\" | undefined"
+    },
+    {
+      "name": "collapsible",
+      "type": "bool",
+      "default": true,
+      "description": "When `type` is `\"single\"`, allows closing the open item by clicking its trigger. Ignored when `type` is `\"multiple\"`.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "default": null,
+      "description": "Initially open value(s) when uncontrolled. A string for `type=\"single\"`, an array for `type=\"multiple\"`.",
+      "tsType": "string | string[] | undefined"
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "default": null,
+      "description": "Controlled open value(s). A string for `type=\"single\"`, an array for `type=\"multiple\"`. Pair with `onValueChange`.",
+      "tsType": "string | string[] | undefined"
+    },
+    {
+      "name": "onValueChange",
+      "type": "string",
+      "default": null,
+      "description": "Called with the next open value(s) whenever the user changes them.",
+      "tsType": "((value: AccordionValue) => void) | undefined"
+    },
+    {
+      "name": "trailingIcon",
+      "type": "string",
+      "default": "chevron-down",
+      "description": "Icon name displayed on the right side of each trigger, resolved via RLIcon.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "disabled",
+      "type": "bool",
+      "default": false,
+      "description": "Prevents the user from interacting with the accordion and all its items.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "unmountOnHide",
+      "type": "bool",
+      "default": true,
+      "description": "When `true`, collapsed content is unmounted from the DOM. When `false`, content stays mounted and is hidden natively by the closed `<details>`.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "default": null,
+      "description": "Explicit native group name for the `<details>` items. When omitted no `name` renders, so independent accordions never merge into one native group.",
+      "tsType": "string | undefined"
+    }
+  ],
+  "slots": [
+    {
+      "name": "leading",
+      "description": "Custom leading content per item. Falls back to `item.icon`.",
+      "bindings": {}
+    },
+    {
+      "name": "trailing",
+      "description": "Custom trailing content per item. Falls back to the `trailingIcon` prop or `item.trailingIcon`.",
+      "bindings": {}
+    },
+    {
+      "name": "body",
+      "description": "Custom body content per item. Falls back to `item.content`.",
+      "bindings": {}
+    }
+  ],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root",
+      "item",
+      "trigger",
+      "body",
+      "leadingIcon",
+      "trailingIcon",
+      "label"
+    ],
+    "base": {
+      "root": "w-full",
+      "item": "border-b border-default last:border-b-0",
+      "trigger": "group flex w-full flex-1 items-center gap-1.5 font-medium text-sm py-3.5 px-4 focus-visible:outline-primary min-w-0 cursor-pointer list-none [&::-webkit-details-marker]:hidden [&::marker]:hidden",
+      "body": "overflow-hidden focus:outline-none pt-1 px-4 pb-3.5 text-sm text-muted",
+      "leadingIcon": "shrink-0 size-5 text-muted",
+      "trailingIcon": "shrink-0 size-5 ms-auto rotate-0 transition-transform duration-200 group-open:rotate-180 text-muted",
+      "label": "text-start break-words text-highlighted"
+    },
+    "variants": {
+      "disabled": {
+        "true": {
+          "trigger": "pointer-events-none cursor-not-allowed opacity-50 select-none"
+        }
+      }
+    },
+    "compoundVariants": [],
+    "defaultVariants": {}
+  },
+  "seed": {
+    "slintProps": [
+      "items",
+      "multiple",
+      "open-index",
+      "open-when-single",
+      "title",
+      "body"
+    ],
+    "notes": "Web single or multiple via type; Slint single via open-index or multiple."
+  }
+}

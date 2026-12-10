@@ -1,0 +1,24 @@
+{
+  "name": "ActionRow",
+  "category": "action",
+  "platforms": {
+    "web": "planned",
+    "slint": "done"
+  },
+  "excluded": null,
+  "description": "Confirm and cancel row used beside dialogs and forms.",
+  "aliases": [],
+  "props": [],
+  "slots": [],
+  "events": [],
+  "theme": null,
+  "seed": {
+    "slintProps": [
+      "show-confirm",
+      "confirm-text",
+      "cancel-text",
+      "confirm-enabled"
+    ],
+    "notes": "Confirm and cancel row used beside dialogs and forms. Shared in rimelight_ui (WS4 ST4.2); Media uses this one."
+  }
+}

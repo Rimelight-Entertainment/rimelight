@@ -1,0 +1,26 @@
+{
+  "name": "TabStrip",
+  "category": "shell",
+  "platforms": {
+    "web": "planned",
+    "slint": "done"
+  },
+  "excluded": null,
+  "description": "Browser-style open tabs with drag and pin.",
+  "aliases": [],
+  "props": [],
+  "slots": [],
+  "events": [],
+  "theme": null,
+  "seed": {
+    "slintProps": [
+      "tabs",
+      "active",
+      "pinned-count",
+      "accent-underline",
+      "strip-height",
+      "accessible-name"
+    ],
+    "notes": "Browser-style open tabs with drag and pin. Shell piece, not the content Tabs."
+  }
+}

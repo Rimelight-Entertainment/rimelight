@@ -1,0 +1,44 @@
+{
+  "name": "CopyMarkdown",
+  "category": "action",
+  "platforms": {
+    "web": "done",
+    "slint": "planned"
+  },
+  "excluded": null,
+  "description": "Web-only copy-to-clipboard control for markdown content.",
+  "aliases": [],
+  "props": [
+    {
+      "name": "raw",
+      "type": "string",
+      "default": null,
+      "description": "Raw markdown content copied to the clipboard.",
+      "tsType": "string"
+    },
+    {
+      "name": "onClick",
+      "type": "string",
+      "default": null,
+      "description": "Click handler. Runs after the markdown is copied, so a consumer handler cannot replace the copy.",
+      "tsType": "ButtonClickHandler | undefined"
+    }
+  ],
+  "slots": [],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root"
+    ],
+    "base": {
+      "root": "rl-copy-markdown"
+    },
+    "variants": {},
+    "compoundVariants": [],
+    "defaultVariants": {}
+  },
+  "seed": {
+    "slintProps": [],
+    "notes": "Web-only copy-to-clipboard control for markdown content."
+  }
+}

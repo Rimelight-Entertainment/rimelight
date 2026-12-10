@@ -1,0 +1,207 @@
+{
+  "name": "Link",
+  "category": "navigation",
+  "platforms": {
+    "web": "done",
+    "slint": "done"
+  },
+  "excluded": null,
+  "description": "Slint Link has role button (no link role in Slint).",
+  "aliases": [],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": null,
+      "description": "The text label displayed inside the link. Alternative to passing children.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "leadingIcon",
+      "type": "string",
+      "default": null,
+      "description": "Icon name displayed before the link label.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "trailingIcon",
+      "type": "string",
+      "default": null,
+      "description": "Icon name displayed after the link label. Replaces the external icon when set.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "default": null,
+      "description": "The URL the link points to.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "localize",
+      "type": "string",
+      "default": true,
+      "description": "Localize an internal `href` (one starting with `/`) for the current locale. Pass a locale code to link to that locale instead, or `false` to leave the href as-is. External, relative, API and file paths are never changed.",
+      "tsType": "boolean | string | undefined"
+    },
+    {
+      "name": "external",
+      "type": "bool",
+      "default": false,
+      "description": "Forces the link to be treated as an external link.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "externalIcon",
+      "type": "string",
+      "default": "external-link",
+      "description": "Custom external link icon name.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "noExternalIcon",
+      "type": "bool",
+      "default": false,
+      "description": "Suppress the automatic external link icon.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "target",
+      "type": "string",
+      "default": null,
+      "description": "Where to open the linked URL. External links default to `\"_blank\"`.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "rel",
+      "type": "string",
+      "default": null,
+      "description": "Relationship of the linked URL. External links default to `\"noopener noreferrer\"`. Set to an empty string to suppress the attribute.",
+      "tsType": "string | null | undefined"
+    },
+    {
+      "name": "noRel",
+      "type": "bool",
+      "default": false,
+      "description": "Suppress the `rel` attribute entirely, including the default external-link value.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "current",
+      "type": {
+        "enum": [
+          "page",
+          "step",
+          "location",
+          "date",
+          "time",
+          "true",
+          "false"
+        ]
+      },
+      "default": "page",
+      "description": "Value of `aria-current` when the link is active.",
+      "tsType": "\"page\" | \"step\" | \"location\" | \"date\" | \"time\" | \"true\" | \"false\" | undefined"
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "default": null,
+      "description": "Screen reader accessibility label. When omitted on external links, \"(opens in a new tab)\" is appended automatically.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "active",
+      "type": "bool",
+      "default": false,
+      "description": "Marks the link as the current location. Applies active styling and `aria-current`.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "disabled",
+      "type": "bool",
+      "default": false,
+      "description": "Disables the link. Removes `href` and applies disabled styling and `aria-disabled`.",
+      "tsType": "boolean | undefined"
+    }
+  ],
+  "slots": [
+    {
+      "name": "leading",
+      "description": "Custom JSX rendered before the label. Replaces `leadingIcon`.",
+      "bindings": {}
+    },
+    {
+      "name": "trailing",
+      "description": "Custom JSX rendered after the label. Replaces `trailingIcon` and the external icon.",
+      "bindings": {}
+    }
+  ],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root",
+      "label",
+      "leadingIcon",
+      "trailingIcon",
+      "externalHint"
+    ],
+    "base": {
+      "root": "outline-primary/25 focus-visible:outline-3 rounded-md inline-flex items-center gap-1 leading-none transition-colors",
+      "leadingIcon": "-translate-y-[1.5px]",
+      "trailingIcon": "-translate-y-[1.5px]",
+      "externalHint": "sr-only"
+    },
+    "variants": {
+      "disabled": {
+        "true": {
+          "root": "cursor-not-allowed opacity-75"
+        }
+      }
+    },
+    "compoundVariants": [
+      {
+        "unstyled": false,
+        "active": false,
+        "class": {
+          "root": "text-muted"
+        }
+      },
+      {
+        "unstyled": false,
+        "active": false,
+        "disabled": false,
+        "class": {
+          "root": "hover:text-default"
+        }
+      },
+      {
+        "unstyled": false,
+        "active": true,
+        "class": {
+          "root": "text-primary"
+        }
+      },
+      {
+        "unstyled": false,
+        "active": true,
+        "disabled": false,
+        "class": {
+          "root": "hover:text-primary"
+        }
+      }
+    ],
+    "defaultVariants": {
+      "unstyled": false,
+      "active": false
+    }
+  },
+  "seed": {
+    "slintProps": [
+      "text",
+      "external",
+      "on-sidebar"
+    ],
+    "notes": "Slint Link has role button (no link role in Slint)."
+  }
+}

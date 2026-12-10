@@ -1,0 +1,28 @@
+{
+  "name": "DateRangePicker",
+  "category": "input",
+  "platforms": {
+    "web": "planned",
+    "slint": "done"
+  },
+  "excluded": null,
+  "description": "Slint-only.",
+  "aliases": [],
+  "props": [],
+  "slots": [],
+  "events": [],
+  "theme": null,
+  "seed": {
+    "slintProps": [
+      "days",
+      "focus-index",
+      "placeholder",
+      "range-complete",
+      "text",
+      "title",
+      "weekday-labels",
+      "enabled"
+    ],
+    "notes": "Slint-only. Web Calendar has a range mode but no picker field."
+  }
+}

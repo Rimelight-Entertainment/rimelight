@@ -1,0 +1,151 @@
+{
+  "name": "InputTime",
+  "category": null,
+  "platforms": {
+    "web": "done",
+    "slint": "planned"
+  },
+  "excluded": null,
+  "description": "",
+  "aliases": [],
+  "props": [
+    {
+      "name": "size",
+      "type": "string",
+      "default": "md",
+      "description": "Control size, shared with `RLInput`.",
+      "tsType": "RLInputProps[\"size\"]"
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "default": null,
+      "description": "Time value in `HH:mm` or `HH:mm:ss` format.",
+      "tsType": "string"
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "default": null,
+      "description": "Initial time value for the uncontrolled input.",
+      "tsType": "string"
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "default": null,
+      "description": "Name for forms.",
+      "tsType": "string"
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "default": null,
+      "description": "Placeholder text.",
+      "tsType": "string"
+    },
+    {
+      "name": "disabled",
+      "type": "bool",
+      "default": false,
+      "description": "Disabled state.",
+      "tsType": "boolean"
+    },
+    {
+      "name": "readonly",
+      "type": "bool",
+      "default": false,
+      "description": "Readonly state.",
+      "tsType": "boolean"
+    },
+    {
+      "name": "required",
+      "type": "bool",
+      "default": false,
+      "description": "Required field state.",
+      "tsType": "boolean"
+    },
+    {
+      "name": "min",
+      "type": "string",
+      "default": null,
+      "description": "Earliest selectable time in `HH:mm` or `HH:mm:ss` format.",
+      "tsType": "string"
+    },
+    {
+      "name": "max",
+      "type": "string",
+      "default": null,
+      "description": "Latest selectable time in `HH:mm` or `HH:mm:ss` format.",
+      "tsType": "string"
+    },
+    {
+      "name": "step",
+      "type": "string",
+      "default": null,
+      "description": "Step interval in seconds.",
+      "tsType": "number"
+    },
+    {
+      "name": "onInput",
+      "type": "string",
+      "default": null,
+      "description": "Native `input` event handler.",
+      "tsType": "(e: InputEvent & { currentTarget: HTMLInputElement }) => void"
+    },
+    {
+      "name": "onValueChange",
+      "type": "string",
+      "default": null,
+      "description": "Called with the new value when the user changes the time.",
+      "tsType": "(value: string) => void"
+    },
+    {
+      "name": "onBlur",
+      "type": "string",
+      "default": null,
+      "description": "Native `blur` event handler.",
+      "tsType": "(e: FocusEvent & { currentTarget: HTMLInputElement }) => void"
+    },
+    {
+      "name": "onFocus",
+      "type": "string",
+      "default": null,
+      "description": "Native `focus` event handler.",
+      "tsType": "(e: FocusEvent & { currentTarget: HTMLInputElement }) => void"
+    },
+    {
+      "name": "onKeyDown",
+      "type": "string",
+      "default": null,
+      "description": "Native `keydown` event handler.",
+      "tsType": "(e: KeyboardEvent & { currentTarget: HTMLInputElement }) => void"
+    },
+    {
+      "name": "ref",
+      "type": "string",
+      "default": null,
+      "description": "Element or callback ref for the native input.",
+      "tsType": "HTMLInputElement | ((el: HTMLInputElement) => void)"
+    }
+  ],
+  "slots": [],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root",
+      "input"
+    ],
+    "base": {
+      "root": "w-full",
+      "input": "tabular-nums"
+    },
+    "variants": {},
+    "compoundVariants": [],
+    "defaultVariants": {}
+  },
+  "seed": {
+    "slintProps": [],
+    "notes": ""
+  }
+}

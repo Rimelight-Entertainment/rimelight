@@ -1,0 +1,23 @@
+{
+  "name": "StatusDot",
+  "category": "feedback",
+  "platforms": {
+    "web": "planned",
+    "slint": "done"
+  },
+  "excluded": null,
+  "description": "Slint-only read-only status indicator.",
+  "aliases": [],
+  "props": [],
+  "slots": [],
+  "events": [],
+  "theme": null,
+  "seed": {
+    "slintProps": [
+      "label",
+      "tone",
+      "accessible-name"
+    ],
+    "notes": "Slint-only read-only status indicator."
+  }
+}

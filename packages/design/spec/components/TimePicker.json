@@ -1,0 +1,23 @@
+{
+  "name": "TimePicker",
+  "category": "input",
+  "platforms": {
+    "web": "done",
+    "slint": "done"
+  },
+  "excluded": null,
+  "description": "Web is a native time field; Slint has hour and minute spinners.",
+  "aliases": [],
+  "props": [],
+  "slots": [],
+  "events": [],
+  "theme": null,
+  "seed": {
+    "slintProps": [
+      "hour",
+      "minute",
+      "enabled"
+    ],
+    "notes": "Web is a native time field; Slint has hour and minute spinners."
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "name": "Logo",
+  "category": "marketing",
+  "platforms": {
+    "web": "done",
+    "slint": "planned"
+  },
+  "excluded": null,
+  "description": "Web-only brand logo.",
+  "aliases": [],
+  "props": [
+    {
+      "name": "variant",
+      "type": "string",
+      "default": "logomark",
+      "description": "Logo set key from the UI config `logos` map (e.g. `logomark`, `wordmark`).",
+      "tsType": "string"
+    },
+    {
+      "name": "mode",
+      "type": "string",
+      "default": null,
+      "description": "Logo asset key within the set (e.g. `color`, `black`, `white`). When omitted, the light and dark assets switch automatically.",
+      "tsType": "string"
+    },
+    {
+      "name": "src",
+      "type": "string",
+      "default": null,
+      "description": "Image URL that overrides the configured logo set.",
+      "tsType": "string"
+    },
+    {
+      "name": "alt",
+      "type": "string",
+      "default": "",
+      "description": "Alt text for the logo image. Also used as the root `aria-label`.",
+      "tsType": "string"
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "default": "/",
+      "description": "Link target of the root element. Localized by the link.",
+      "tsType": "string"
+    }
+  ],
+  "slots": [],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root",
+      "image",
+      "lightImage",
+      "darkImage",
+      "icon"
+    ],
+    "base": {
+      "root": "flex items-center justify-center transition-opacity hover:opacity-80 shrink-0 select-none overflow-hidden",
+      "image": "size-full block object-contain shrink-0",
+      "lightImage": "size-full block object-contain shrink-0 [[data-theme=dark]_&]:hidden",
+      "darkImage": "size-full hidden object-contain shrink-0 [[data-theme=dark]_&]:block",
+      "icon": "size-full block shrink-0"
+    },
+    "variants": {},
+    "compoundVariants": [],
+    "defaultVariants": {}
+  },
+  "seed": {
+    "slintProps": [],
+    "notes": "Web-only brand logo."
+  }
+}

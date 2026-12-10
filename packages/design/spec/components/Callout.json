@@ -1,0 +1,255 @@
+{
+  "name": "Callout",
+  "category": null,
+  "platforms": {
+    "web": "done",
+    "slint": "planned"
+  },
+  "excluded": null,
+  "description": "",
+  "aliases": [],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": "undefined; the title is omitted when unset.",
+      "description": "Main title text of the callout. Use `titleSlot` for custom content.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "default": "undefined; the children are used as description when unset.",
+      "description": "Description text of the callout. Use `descriptionSlot` for custom content.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "icon",
+      "type": "string",
+      "default": "undefined; no icon is rendered when unset.",
+      "description": "Icon name (built-in name, `set:name`, or `i-<set>-<name>` class) displayed at the start of the callout.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "avatar",
+      "type": "string",
+      "default": "undefined; no avatar is rendered when unset.",
+      "description": "Avatar configuration, or an image source URL.",
+      "tsType": "{ src: string; alt: string } | string | undefined"
+    },
+    {
+      "name": "actions",
+      "type": "string",
+      "default": "undefined; no actions are rendered when unset.",
+      "description": "Action buttons. Rendered under the content when `orientation` is `vertical`, and next to the close button when `orientation` is `horizontal`.",
+      "tsType": "RLButtonProps[] | undefined"
+    },
+    {
+      "name": "dismissible",
+      "type": "bool",
+      "default": true,
+      "description": "Whether the callout shows a close button and can be dismissed.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "closeIcon",
+      "type": "string",
+      "default": "x",
+      "description": "Icon name (built-in name, `set:name`, or `i-<set>-<name>` class) displayed in the close button.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "open",
+      "type": "bool",
+      "default": "undefined; the callout is uncontrolled.",
+      "description": "Controlled open state. Dismissal sets it to `false` through `onOpenChange`.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "defaultOpen",
+      "type": "bool",
+      "default": true,
+      "description": "Initial open state when uncontrolled.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "onOpenChange",
+      "type": "string",
+      "default": null,
+      "description": "Called whenever the open state changes.",
+      "tsType": "((open: boolean) => void) | undefined"
+    },
+    {
+      "name": "onDismiss",
+      "type": "string",
+      "default": null,
+      "description": "Called after the callout is dismissed by the user.",
+      "tsType": "(() => void) | undefined"
+    },
+    {
+      "name": "orientation",
+      "type": {
+        "enum": [
+          "vertical",
+          "horizontal"
+        ]
+      },
+      "default": "vertical",
+      "description": "Layout of the actions relative to the content.",
+      "tsType": "\"vertical\" | \"horizontal\" | undefined"
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "default": null,
+      "description": "Accessible label of the callout, used when no title is rendered.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "aria-labelledby",
+      "type": "string",
+      "default": null,
+      "description": "Id of the element that labels the callout. Overrides the title id.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "aria-describedby",
+      "type": "string",
+      "default": null,
+      "description": "Id of the element that describes the callout. Overrides the description id.",
+      "tsType": "string | undefined"
+    }
+  ],
+  "slots": [
+    {
+      "name": "icon",
+      "description": "Replaces the leading icon.",
+      "bindings": {}
+    },
+    {
+      "name": "title",
+      "description": "Replaces the title text.",
+      "bindings": {}
+    },
+    {
+      "name": "header",
+      "description": "Replaces the header, rendered between the title and the description.",
+      "bindings": {}
+    },
+    {
+      "name": "description",
+      "description": "Replaces the description text.",
+      "bindings": {}
+    },
+    {
+      "name": "actions",
+      "description": "Replaces the action buttons.",
+      "bindings": {}
+    },
+    {
+      "name": "close",
+      "description": "Replaces the close button.",
+      "bindings": {}
+    },
+    {
+      "name": "avatar",
+      "description": "Replaces the avatar.",
+      "bindings": {}
+    }
+  ],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root",
+      "wrapper",
+      "title",
+      "description",
+      "header",
+      "icon",
+      "avatar",
+      "actions",
+      "close"
+    ],
+    "base": {
+      "root": "relative overflow-hidden w-full rounded-lg p-4 flex gap-2.5",
+      "wrapper": "min-w-0 flex-1 flex flex-col",
+      "title": "text-sm font-medium",
+      "description": "text-sm opacity-90 leading-relaxed",
+      "header": "min-w-0",
+      "icon": "shrink-0 size-5 inline-flex items-center justify-center pointer-events-none",
+      "avatar": "shrink-0",
+      "actions": "flex flex-wrap gap-1.5 shrink-0",
+      "close": "p-0"
+    },
+    "variants": {
+      "variant": {
+        "solid": {
+          "root": "bg-[var(--rl-bg)] text-inverted"
+        },
+        "outline": {
+          "root": "text-[var(--rl-text)] ring ring-inset ring-[var(--rl-border)]/25"
+        },
+        "soft": {
+          "root": "bg-[var(--rl-bg)]/10 text-[var(--rl-text)]"
+        },
+        "subtle": {
+          "root": "bg-[var(--rl-bg)]/10 text-[var(--rl-text)] ring ring-inset ring-[var(--rl-border)]/25"
+        }
+      },
+      "orientation": {
+        "horizontal": {
+          "root": "items-center",
+          "actions": "items-center"
+        },
+        "vertical": {
+          "root": "items-start",
+          "actions": "items-start mt-2.5"
+        }
+      },
+      "hasTitle": {
+        "true": {
+          "description": "mt-1"
+        }
+      }
+    },
+    "compoundVariants": [
+      {
+        "color": "neutral",
+        "variant": "solid",
+        "class": {
+          "root": "text-default bg-inverted"
+        }
+      },
+      {
+        "color": "neutral",
+        "variant": "outline",
+        "class": {
+          "root": "text-highlighted bg-default ring ring-inset ring-default"
+        }
+      },
+      {
+        "color": "neutral",
+        "variant": "soft",
+        "class": {
+          "root": "text-highlighted bg-elevated/50"
+        }
+      },
+      {
+        "color": "neutral",
+        "variant": "subtle",
+        "class": {
+          "root": "text-highlighted bg-elevated/50 ring ring-inset ring-accented"
+        }
+      }
+    ],
+    "defaultVariants": {
+      "color": "primary",
+      "variant": "solid",
+      "orientation": "vertical"
+    }
+  },
+  "seed": {
+    "slintProps": [],
+    "notes": ""
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "PresenceDot",
+  "category": "data",
+  "platforms": {
+    "web": "planned",
+    "slint": "done"
+  },
+  "excluded": null,
+  "description": "Slint-only.",
+  "aliases": [],
+  "props": [],
+  "slots": [],
+  "events": [],
+  "theme": null,
+  "seed": {
+    "slintProps": [
+      "presence",
+      "accessible-name"
+    ],
+    "notes": "Slint-only. Same presence states as Avatar."
+  }
+}

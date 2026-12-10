@@ -1,0 +1,191 @@
+{
+  "name": "Textarea",
+  "category": "input",
+  "platforms": {
+    "web": "done",
+    "slint": "done"
+  },
+  "excluded": null,
+  "description": "Slint auto-grow counts lines in Rust and ignores soft-wrapped lines.",
+  "aliases": [],
+  "props": [
+    {
+      "name": "value",
+      "type": "string",
+      "default": null,
+      "description": "Controlled text value. Omit for uncontrolled use.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "default": "",
+      "description": "Initial text when uncontrolled.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "onValueChange",
+      "type": "string",
+      "default": null,
+      "description": "Called with the next text on each input.",
+      "tsType": "(value: string) => void"
+    },
+    {
+      "name": "invalid",
+      "type": "bool",
+      "default": false,
+      "description": "Shows the error styling.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "default": null,
+      "description": "Text shown while the field is empty.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "disabled",
+      "type": "bool",
+      "default": false,
+      "description": "Disables the field.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "readonly",
+      "type": "bool",
+      "default": false,
+      "description": "Makes the field read-only.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "required",
+      "type": "bool",
+      "default": false,
+      "description": "Marks the field as required.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "default": null,
+      "description": "Form field name.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "rows",
+      "type": "string",
+      "default": 4,
+      "description": "Visible line count. Ignored when `autoGrow` is set.",
+      "tsType": "number | undefined"
+    },
+    {
+      "name": "autoGrow",
+      "type": "bool",
+      "default": false,
+      "description": "Grows the field with its content instead of scrolling.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "ref",
+      "type": "string",
+      "default": null,
+      "description": "Textarea element reference.",
+      "tsType": "HTMLTextAreaElement | ((el: HTMLTextAreaElement) => void)"
+    },
+    {
+      "name": "onInput",
+      "type": "string",
+      "default": null,
+      "description": "Native input event on the textarea.",
+      "tsType": "(event: InputEvent & { currentTarget: HTMLTextAreaElement }) => void"
+    },
+    {
+      "name": "onChange",
+      "type": "string",
+      "default": null,
+      "description": "Native change event on the textarea.",
+      "tsType": "(event: Event & { currentTarget: HTMLTextAreaElement }) => void"
+    },
+    {
+      "name": "onBlur",
+      "type": "string",
+      "default": null,
+      "description": "Native blur event on the textarea.",
+      "tsType": "(event: FocusEvent & { currentTarget: HTMLTextAreaElement }) => void"
+    },
+    {
+      "name": "onFocus",
+      "type": "string",
+      "default": null,
+      "description": "Native focus event on the textarea.",
+      "tsType": "(event: FocusEvent & { currentTarget: HTMLTextAreaElement }) => void"
+    },
+    {
+      "name": "onKeyDown",
+      "type": "string",
+      "default": null,
+      "description": "Native keydown event on the textarea.",
+      "tsType": "(event: KeyboardEvent & { currentTarget: HTMLTextAreaElement }) => void"
+    }
+  ],
+  "slots": [],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root",
+      "textarea"
+    ],
+    "base": {
+      "root": "relative flex items-center w-full rounded-md border border-default bg-default shadow-sm focus-within:ring-2 focus-within:ring-primary focus-within:ring-offset-2",
+      "textarea": "w-full bg-transparent outline-none placeholder:text-muted disabled:cursor-not-allowed disabled:opacity-50"
+    },
+    "variants": {
+      "size": {
+        "xs": {
+          "textarea": "text-xs px-2 py-1 min-h-[var(--rl-size-control-xs)]"
+        },
+        "sm": {
+          "textarea": "text-xs px-2.5 py-1.5 min-h-[var(--rl-size-control-sm)]"
+        },
+        "md": {
+          "textarea": "text-sm px-2.5 py-1.5 min-h-[var(--rl-size-control-md)]"
+        },
+        "lg": {
+          "textarea": "text-sm px-3 py-2 min-h-[var(--rl-size-control-lg)]"
+        },
+        "xl": {
+          "textarea": "text-base px-3 py-2 min-h-[var(--rl-size-control-xl)]"
+        }
+      },
+      "invalid": {
+        "true": {
+          "root": "border-error focus-within:ring-error/50"
+        }
+      },
+      "autoGrow": {
+        "true": {
+          "textarea": "[field-sizing:content] min-h-0"
+        }
+      }
+    },
+    "compoundVariants": [],
+    "defaultVariants": {
+      "size": "md",
+      "invalid": false,
+      "autoGrow": false
+    }
+  },
+  "seed": {
+    "slintProps": [
+      "text",
+      "placeholder",
+      "rows",
+      "max-rows",
+      "read-only",
+      "invalid",
+      "enabled"
+    ],
+    "notes": "Slint auto-grow counts lines in Rust and ignores soft-wrapped lines."
+  }
+}

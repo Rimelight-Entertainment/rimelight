@@ -1,0 +1,178 @@
+{
+  "name": "Splitter",
+  "category": "layout",
+  "platforms": {
+    "web": "done",
+    "slint": "done"
+  },
+  "excluded": null,
+  "description": "Web splitter has collapse and expand; Slint is ratio only.",
+  "aliases": [
+    "ResizablePanel",
+    "SplitPane"
+  ],
+  "props": [
+    {
+      "name": "panels",
+      "type": "string",
+      "default": null,
+      "description": "Declarative panel configurations (constraints, collapse settings, content, and per-panel handle overrides).",
+      "tsType": "readonly (SplitterPanelItem | JSX.Element)[]"
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "default": null,
+      "description": "Controlled panel sizes (pixel numbers like `280` or percentage strings like `'30%'`).",
+      "tsType": "readonly SplitterSize[]"
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "default": null,
+      "description": "Initial uncontrolled panel sizes (pixel numbers like `240` or percentage strings like `'30%'`).",
+      "tsType": "readonly SplitterSize[]"
+    },
+    {
+      "name": "keyboardDelta",
+      "type": "string",
+      "default": "10%",
+      "description": "Step delta applied when resizing a focused handle with arrow keys.",
+      "tsType": "SplitterSize"
+    },
+    {
+      "name": "handles",
+      "type": "string",
+      "default": null,
+      "description": "Optional per-handle configurations indexed by separator position.",
+      "tsType": "readonly SplitterHandleConfig[]"
+    },
+    {
+      "name": "action",
+      "type": "string",
+      "default": "resize",
+      "description": "Default action for all handles unless overridden in `handles` or `panels[i].handle`.",
+      "tsType": "SplitterHandleAction"
+    },
+    {
+      "name": "intersection",
+      "type": "bool",
+      "default": false,
+      "description": "Whether handles expose start/end intersection targets for two-axis corner dragging.",
+      "tsType": "boolean"
+    },
+    {
+      "name": "handleIcon",
+      "type": "string",
+      "default": "\"grip-vertical\" (horizontal) or \"grip-horizontal\" (vertical)",
+      "description": "Icon name rendered inside the default handle control, or `false` to hide the default icon.",
+      "tsType": "string | false"
+    },
+    {
+      "name": "translations",
+      "type": "string",
+      "default": null,
+      "description": "Localized strings override for handle accessibility labels.",
+      "tsType": "SplitterTranslations"
+    },
+    {
+      "name": "onValueChange",
+      "type": "string",
+      "default": null,
+      "description": "Callback fired with exact pixel sizes whenever panel sizes change.",
+      "tsType": "(sizes: number[]) => void"
+    },
+    {
+      "name": "onResizeStart",
+      "type": "string",
+      "default": null,
+      "description": "Callback fired when pointer dragging starts on a handle.",
+      "tsType": "(index: number, sizes: number[]) => void"
+    },
+    {
+      "name": "onResizeEnd",
+      "type": "string",
+      "default": null,
+      "description": "Callback fired when pointer dragging ends on a handle.",
+      "tsType": "(index: number, sizes: number[]) => void"
+    },
+    {
+      "name": "onHandleKeyDown",
+      "type": "string",
+      "default": null,
+      "description": "Callback fired when a key is pressed on a focused handle.",
+      "tsType": "(event: KeyboardEvent, index: number) => void"
+    }
+  ],
+  "slots": [
+    {
+      "name": "handleControl",
+      "description": "Custom handle grip content, or a render function receiving `{ collapsed, dragging, active, index, orientation }`.",
+      "bindings": {}
+    }
+  ],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root",
+      "panel",
+      "handle",
+      "handleControl",
+      "handleIcon",
+      "intersection"
+    ],
+    "base": {
+      "root": "flex w-full h-full overflow-hidden relative select-none",
+      "panel": "relative overflow-auto min-w-0 min-h-0 shrink-0 data-[transitioning]:transition-[flex-basis,width,height] data-[transitioning]:duration-200 data-[transitioning]:ease-out",
+      "handle": "group/handle relative shrink-0 flex items-center justify-center bg-muted hover:bg-primary/50 data-[active]:bg-primary/60 data-[dragging]:bg-primary transition-colors select-none touch-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 z-10",
+      "handleControl": "flex items-center justify-center rounded-sm text-muted/70 group-hover/handle:text-highlighted data-[active]:text-highlighted data-[dragging]:text-primary transition-colors z-10",
+      "handleIcon": "size-3.5 text-muted/60",
+      "intersection": "absolute z-20 hidden pointer-events-none opacity-0 hover:opacity-100 data-[cross]:opacity-100 data-[intersecting]:block data-[intersecting]:pointer-events-auto transition-opacity"
+    },
+    "variants": {
+      "orientation": {
+        "horizontal": {
+          "panel": "[flex-basis:var(--rl-panel-size)] [width:var(--rl-panel-size)]",
+          "root": "flex-row",
+          "handle": "w-1.5 h-full cursor-col-resize border-x border-default/40",
+          "handleControl": "w-3.5 h-7 -mx-1",
+          "intersection": "left-1/2 -translate-x-1/2 w-4 h-4 cursor-move data-[resizable-handle-start-target]:top-0 data-[resizable-handle-end-target]:bottom-0"
+        },
+        "vertical": {
+          "panel": "[flex-basis:var(--rl-panel-size)] [height:var(--rl-panel-size)]",
+          "root": "flex-col",
+          "handle": "h-1.5 w-full cursor-row-resize border-y border-default/40",
+          "handleControl": "h-3.5 w-7 -my-1",
+          "intersection": "top-1/2 -translate-y-1/2 w-4 h-4 cursor-move data-[resizable-handle-start-target]:left-0 data-[resizable-handle-end-target]:right-0"
+        }
+      },
+      "disabled": {
+        "true": {
+          "root": "opacity-75",
+          "handle": "cursor-not-allowed pointer-events-none opacity-50",
+          "handleControl": "cursor-not-allowed opacity-50"
+        }
+      }
+    },
+    "compoundVariants": [],
+    "defaultVariants": {
+      "orientation": "horizontal",
+      "disabled": false,
+      "color": "primary"
+    }
+  },
+  "seed": {
+    "slintProps": [
+      "ratio",
+      "vertical",
+      "min-first",
+      "min-second",
+      "size",
+      "min-size",
+      "max-size",
+      "edge",
+      "accessible-name"
+    ],
+    "notes": "Web splitter has collapse and expand; Slint is ratio only.\n\nWeb dashboard panel and resize handle merged here. Slint handle is one Tab stop."
+  }
+}

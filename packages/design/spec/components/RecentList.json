@@ -1,0 +1,27 @@
+{
+  "name": "RecentList",
+  "category": "navigation",
+  "platforms": {
+    "web": "planned",
+    "slint": "done"
+  },
+  "excluded": null,
+  "description": "Recents list with clear action.",
+  "aliases": [],
+  "props": [],
+  "slots": [],
+  "events": [],
+  "theme": null,
+  "seed": {
+    "slintProps": [
+      "recents",
+      "title",
+      "clear-text",
+      "empty-text",
+      "ink",
+      "muted",
+      "file-kind-styles"
+    ],
+    "notes": "Recents list with clear action. title, clear-text and empty-text are props; file-kind-styles sets each file kind's tile colours and glyph (Media passes its own, the shared look is the default)."
+  }
+}

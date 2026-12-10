@@ -1,0 +1,70 @@
+{
+  "name": "RouteAnnouncer",
+  "category": "feedback",
+  "platforms": {
+    "web": "done",
+    "slint": "planned"
+  },
+  "excluded": null,
+  "description": "Web-only screen-reader route announcement.",
+  "aliases": [],
+  "props": [
+    {
+      "name": "prefix",
+      "type": "string",
+      "default": "translated \"Navigated to\"",
+      "description": "Custom prefix to announce when `document.title` is empty.",
+      "tsType": "string"
+    },
+    {
+      "name": "progress",
+      "type": "string",
+      "default": true,
+      "description": "Whether to display the visual top navigation progress bar during async route transitions. Pass an options object to set the progress bar color, size and class.",
+      "tsType": "boolean | RouteAnnouncerProgressOptions"
+    }
+  ],
+  "slots": [],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root",
+      "announcer",
+      "progressBar",
+      "progressIndicator"
+    ],
+    "base": {
+      "announcer": "sr-only",
+      "progressBar": "fixed top-0 inset-x-0 z-50 pointer-events-none overflow-hidden",
+      "progressIndicator": "h-full w-full animate-pulse bg-[var(--rl-bg)]"
+    },
+    "variants": {
+      "size": {
+        "xs": {
+          "progressBar": "h-0.5"
+        },
+        "sm": {
+          "progressBar": "h-1"
+        },
+        "md": {
+          "progressBar": "h-1.5"
+        },
+        "lg": {
+          "progressBar": "h-2"
+        },
+        "xl": {
+          "progressBar": "h-2.5"
+        }
+      }
+    },
+    "compoundVariants": [],
+    "defaultVariants": {
+      "color": "primary",
+      "size": "md"
+    }
+  },
+  "seed": {
+    "slintProps": [],
+    "notes": "Web-only screen-reader route announcement."
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "name": "ChatShimmer",
+  "category": "chat",
+  "platforms": {
+    "web": "done",
+    "slint": "planned"
+  },
+  "excluded": null,
+  "description": "Web-only streaming placeholder.",
+  "aliases": [],
+  "props": [],
+  "slots": [],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root"
+    ],
+    "base": {
+      "root": "inline-block animate-pulse bg-gradient-to-r from-muted via-highlighted to-muted bg-clip-text bg-[length:200%_100%] text-transparent"
+    },
+    "variants": {},
+    "compoundVariants": [],
+    "defaultVariants": {}
+  },
+  "seed": {
+    "slintProps": [],
+    "notes": "Web-only streaming placeholder."
+  }
+}

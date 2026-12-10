@@ -1,0 +1,174 @@
+{
+  "name": "Card",
+  "category": "layout",
+  "platforms": {
+    "web": "done",
+    "slint": "done"
+  },
+  "excluded": null,
+  "description": "Web card is a link-capable content card; Slint is a raised or sunken surface.",
+  "aliases": [],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": "undefined; the title is omitted when unset.",
+      "description": "Title text of the card header. Use `titleSlot` for custom content.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "default": "undefined; the description is omitted when unset.",
+      "description": "Description text of the card header. Use `descriptionSlot` for custom content.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "mediaSrc",
+      "type": "string",
+      "default": "undefined; no media is rendered when unset.",
+      "description": "Image URL for the media area. Use `mediaSlot` for custom media.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "default": "undefined; the card renders as a `div`.",
+      "description": "Target URL. When set, the card renders as an `a` element.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "target",
+      "type": "string",
+      "default": "undefined; the browser default applies.",
+      "description": "Where to open the linked URL. Only applies when `href` is set.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "rel",
+      "type": "string",
+      "default": "\"noopener noreferrer\" when `target` is `\"_blank\"`, otherwise undefined.",
+      "description": "Relationship of the linked URL. Only applies when `href` is set.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "role",
+      "type": "string",
+      "default": null,
+      "description": "ARIA role of the root element.",
+      "tsType": "JSX.HTMLAttributes<HTMLElement>[\"role\"]"
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "default": null,
+      "description": "Accessible name of the root element.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "aria-labelledby",
+      "type": "string",
+      "default": "the title id when a title is rendered, otherwise undefined.",
+      "description": "Id of the element that labels the root element.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "aria-describedby",
+      "type": "string",
+      "default": "the description id when a description is rendered, otherwise undefined.",
+      "description": "Id of the element that describes the root element.",
+      "tsType": "string | undefined"
+    }
+  ],
+  "slots": [
+    {
+      "name": "header",
+      "description": "Header content. Replaces `title`, `titleSlot`, `description` and `descriptionSlot`.",
+      "bindings": {}
+    },
+    {
+      "name": "title",
+      "description": "Custom title content. Takes precedence over `title`.",
+      "bindings": {}
+    },
+    {
+      "name": "description",
+      "description": "Custom description content. Takes precedence over `description`.",
+      "bindings": {}
+    },
+    {
+      "name": "body",
+      "description": "Body content. Takes precedence over `children`.",
+      "bindings": {}
+    },
+    {
+      "name": "footer",
+      "description": "Footer content.",
+      "bindings": {}
+    },
+    {
+      "name": "media",
+      "description": "Media content. Takes precedence over `mediaSrc`.",
+      "bindings": {}
+    },
+    {
+      "name": "overlay",
+      "description": "Overlay content. Rendered over the card in place of the header, body and footer.",
+      "bindings": {}
+    }
+  ],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root",
+      "header",
+      "title",
+      "description",
+      "body",
+      "footer",
+      "overlay",
+      "media",
+      "image"
+    ],
+    "base": {
+      "root": "relative block rounded-lg overflow-hidden",
+      "header": "p-4 sm:px-6",
+      "title": "text-highlighted font-semibold",
+      "description": "mt-1 text-muted text-sm",
+      "body": "p-4 sm:p-6",
+      "footer": "p-4 sm:px-6",
+      "overlay": "absolute inset-0 z-10 flex flex-col justify-end p-4 sm:p-6 bg-gradient-to-t from-scrim/80 to-transparent text-on-scrim",
+      "media": "relative overflow-hidden",
+      "image": "h-full w-full object-cover"
+    },
+    "variants": {
+      "variant": {
+        "solid": {
+          "root": "bg-inverted text-inverted",
+          "title": "text-inverted",
+          "description": "text-dimmed"
+        },
+        "outline": {
+          "root": "bg-default ring ring-default divide-y divide-default"
+        },
+        "soft": {
+          "root": "bg-elevated/50 divide-y divide-default"
+        },
+        "subtle": {
+          "root": "bg-elevated/50 ring ring-default divide-y divide-default"
+        }
+      }
+    },
+    "compoundVariants": [],
+    "defaultVariants": {
+      "variant": "outline"
+    }
+  },
+  "seed": {
+    "slintProps": [
+      "title",
+      "surface"
+    ],
+    "notes": "Web card is a link-capable content card; Slint is a raised or sunken surface. Media uses this Card from rimelight_ui."
+  }
+}

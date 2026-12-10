@@ -1,0 +1,66 @@
+{
+  "name": "StickySurface",
+  "category": "layout",
+  "platforms": {
+    "web": "done",
+    "slint": "planned"
+  },
+  "excluded": null,
+  "description": "Web-only sticky container.",
+  "aliases": [],
+  "props": [
+    {
+      "name": "stuckShadow",
+      "type": "bool",
+      "default": true,
+      "description": "Whether a shadow is applied once the surface is stuck to the top edge.",
+      "tsType": "boolean"
+    },
+    {
+      "name": "offsetTop",
+      "type": "string",
+      "default": 0,
+      "description": "Pixels offset from top when sticky.",
+      "tsType": "number"
+    },
+    {
+      "name": "zIndex",
+      "type": "string",
+      "default": 10,
+      "description": "Z-index layer depth.",
+      "tsType": "number"
+    },
+    {
+      "name": "style",
+      "type": "string",
+      "default": null,
+      "description": "The root element owns its styling; `style` is not accepted.",
+      "tsType": "never"
+    }
+  ],
+  "slots": [],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root"
+    ],
+    "base": {
+      "root": "sticky top-[var(--rl-sticky-top,0px)]! z-[var(--rl-sticky-z,10)]! self-start transition-all duration-300 [container-type:scroll-state] [container-name:rl-sticky]"
+    },
+    "variants": {
+      "stuckShadow": {
+        "true": {
+          "root": "rl-sticky-shadow"
+        }
+      }
+    },
+    "compoundVariants": [],
+    "defaultVariants": {
+      "stuckShadow": true
+    }
+  },
+  "seed": {
+    "slintProps": [],
+    "notes": "Web-only sticky container."
+  }
+}

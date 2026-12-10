@@ -1,0 +1,57 @@
+{
+  "name": "Icon",
+  "category": "data",
+  "platforms": {
+    "web": "done",
+    "slint": "planned"
+  },
+  "excluded": null,
+  "description": "Slint icons are a function (icon::icon), not a component.",
+  "aliases": [],
+  "props": [
+    {
+      "name": "name",
+      "type": "string",
+      "default": null,
+      "description": "Icon name resolved by the icon registry.",
+      "tsType": "string"
+    }
+  ],
+  "slots": [],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root"
+    ],
+    "base": {
+      "root": "shrink-0 inline-flex items-center justify-center leading-none"
+    },
+    "variants": {
+      "size": {
+        "xs": {
+          "root": "size-3"
+        },
+        "sm": {
+          "root": "size-4"
+        },
+        "md": {
+          "root": "size-5"
+        },
+        "lg": {
+          "root": "size-6"
+        },
+        "xl": {
+          "root": "size-8"
+        }
+      }
+    },
+    "compoundVariants": [],
+    "defaultVariants": {
+      "size": "md"
+    }
+  },
+  "seed": {
+    "slintProps": [],
+    "notes": "Slint icons are a function (icon::icon), not a component."
+  }
+}

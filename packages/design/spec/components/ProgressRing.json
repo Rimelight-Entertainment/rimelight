@@ -1,0 +1,24 @@
+{
+  "name": "ProgressRing",
+  "category": "data",
+  "platforms": {
+    "web": "planned",
+    "slint": "done"
+  },
+  "excluded": null,
+  "description": "Slint-only: a ring with an arc from the top, for one fraction of a goal.",
+  "aliases": [],
+  "props": [],
+  "slots": [],
+  "events": [],
+  "theme": null,
+  "seed": {
+    "slintProps": [
+      "value",
+      "colour",
+      "centre-text",
+      "thickness"
+    ],
+    "notes": "Slint-only: a ring with an arc from the top, for one fraction of a goal. Lives in chart.slint with the other charts."
+  }
+}

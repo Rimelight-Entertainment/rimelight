@@ -1,0 +1,66 @@
+{
+  "name": "DashboardPanel",
+  "category": null,
+  "platforms": {
+    "web": "done",
+    "slint": "planned"
+  },
+  "excluded": null,
+  "description": "",
+  "aliases": [],
+  "props": [
+    {
+      "name": "resizable",
+      "type": "bool",
+      "default": false,
+      "description": "Renders a drag handle after the panel (desktop only).",
+      "tsType": "boolean"
+    }
+  ],
+  "slots": [
+    {
+      "name": "header",
+      "description": "Content rendered above the body. Omitted when not provided.",
+      "bindings": {}
+    },
+    {
+      "name": "body",
+      "description": "Replaces the default body content (`children`).",
+      "bindings": {}
+    },
+    {
+      "name": "footer",
+      "description": "Content rendered below the body. Omitted when not provided.",
+      "bindings": {}
+    },
+    {
+      "name": "handle",
+      "description": "Replaces the default drag handle. Only rendered when `resizable` is set.",
+      "bindings": {}
+    }
+  ],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root",
+      "header",
+      "body",
+      "footer",
+      "handle"
+    ],
+    "base": {
+      "root": "relative flex flex-col min-w-0 h-full min-h-0 lg:not-last:border-e lg:not-last:border-default shrink-0 flex-1",
+      "header": "shrink-0",
+      "body": "flex flex-col gap-4 sm:gap-6 flex-1 overflow-y-auto p-4 sm:p-6",
+      "footer": "shrink-0",
+      "handle": "hidden lg:block touch-none select-none cursor-ew-resize relative before:absolute before:inset-y-0 before:-left-1.5 before:-right-1.5 before:z-1"
+    },
+    "variants": {},
+    "compoundVariants": [],
+    "defaultVariants": {}
+  },
+  "seed": {
+    "slintProps": [],
+    "notes": ""
+  }
+}

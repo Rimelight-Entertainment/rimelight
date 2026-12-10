@@ -1,0 +1,19 @@
+{
+  "name": "PrevNext",
+  "category": "navigation",
+  "platforms": {
+    "web": "done",
+    "slint": "planned"
+  },
+  "excluded": null,
+  "description": "Web-only previous and next pager.",
+  "aliases": [],
+  "props": [],
+  "slots": [],
+  "events": [],
+  "theme": null,
+  "seed": {
+    "slintProps": [],
+    "notes": "Web-only previous and next pager."
+  }
+}

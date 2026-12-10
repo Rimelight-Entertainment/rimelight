@@ -147,3 +147,96 @@ Keys `xs`, `sm`, `md`, `lg`, `xl`, with values 22, 28, 34, 40, 46 px (audit Q9 a
     changed by any of this (`--rl-type-display-font-family` and so on).
 - **Rust:** a `pub mod tokens` with `pub const` values (`Rgba { r, g, b, a }`, `f32` pixels, `u32` ms,
   `[f32; 4]` easings) and a `pub const ROLES: &[(&str, Rgba, Rgba)]` table (name, light, dark).
+
+## Component spec
+
+One JSON file per component in `spec/components/`, named by its canonical name (`Button.json`, `Modal.json`). It is
+plain JSON, so `generate.ts` keeps its no-dependency rule. `scripts/seed-spec.ts` writes the first version of these
+files from `packages/ui/src/meta/generated.ts` (web) and `components.yaml` (status, Slint props, notes). Each file
+holds:
+
+```jsonc
+{
+  "name": "Button",                  // PascalCase; web RLButton, Slint Button
+  "category": "action",
+  "platforms": { "web": "done", "slint": "done" },     // planned | in-progress | done | excluded
+  "excluded": null,                  // or { "platform": "slint", "reason": "…" } (D2)
+  "description": "…",
+  "props": [
+    { "name": "variant", "type": { "enum": ["solid", "outline", "soft", "subtle", "ghost", "link"] }, "default": "solid", "description": "…" },
+    { "name": "color", "type": "palette", "default": "primary" },
+    { "name": "size", "type": "size", "default": "md" },
+    { "name": "label", "type": "string", "default": "" },
+    { "name": "leadingIcon", "type": "icon", "default": "" },
+    { "name": "loading", "type": "bool", "default": false },
+    { "name": "href", "type": "string", "default": "" },
+    { "name": "as", "type": "tag", "platforms": ["web"], "reason": "DOM tag; no meaning outside the DOM" }
+  ],
+  "model": [ ],                      // item structs (MenuItem, TableColumn …): fields, types, defaults
+  "slots": [
+    { "name": "leading", "description": "…" },
+    { "name": "trigger", "context": { "open": "bool", "toggle": "callback()" } },
+    { "name": "rows", "kind": "items", "part": "MenuItem" }
+  ],
+  "events": [ { "name": "click", "args": [] } ],
+  "controlled": [ { "prop": "open", "event": "updateOpen", "default": false } ],
+  "parts": ["ButtonLabel"],          // exported sub-components
+  "theme": { "slots": [ … ], "base": { … }, "variants": { … }, "compoundVariants": [ … ], "defaultVariants": { … } },
+  "keyboard": [ { "keys": "Enter Space", "action": "click" } ],
+  "a11y": { "role": "button", "label": "label or aria-label" },
+  "strings": ["close"]               // built-in texts, keys of the shared locale table
+}
+```
+
+### Naming rules
+
+| Concept            | Spec / web                       | Slint                                     |
+| ------------------ | -------------------------------- | ----------------------------------------- |
+| Component          | `Button` (file `RLButton`)       | `Button`                                  |
+| Prop               | `leadingIcon`                    | `leading-icon`                            |
+| Slot               | `leading` (web prop `leadingSlot`) | `slot leading;` (filled `leading << …`) |
+| Default slot       | `children`                       | `@children`                               |
+| Event              | `click` (web prop `onClick`)     | `callback click();`                       |
+| Controlled value   | `open` + `onUpdateOpen` + `defaultOpen` | `in-out property <bool> open` + `callback update-open(bool)` |
+| Enum value         | `"solid"`                        | `ButtonVariant.solid`                     |
+| Part               | `RLMenuItem`                     | `MenuItem`                                |
+
+The web's `onUpdate:x`/`defaultX` pattern (`controllable.ts`) maps to one `in-out` property: the Slint caller binds it
+two-way (`<=>`) or sets it once, which covers both controlled and uncontrolled use.
+
+### Type mapping
+
+| Spec type        | TypeScript                     | Slint                                                         |
+| ---------------- | ------------------------------ | ------------------------------------------------------------- |
+| `string`         | `string`                       | `string`                                                      |
+| `bool`           | `boolean`                      | `bool`                                                        |
+| `int` / `float`  | `number`                       | `int` / `float`                                               |
+| `length`         | `number` (px)                  | `length`                                                      |
+| `{ enum: […] }`  | string union                   | generated `enum` (`ButtonVariant`)                            |
+| `palette`        | `"primary" \| … \| "neutral"`  | generated `enum Palette`                                      |
+| `size`           | `"xs" \| … \| "xl"`            | generated `enum Size`                                         |
+| `icon`           | `string` (icon name)           | `string`, resolved by `Icons.icon-for(name)`                  |
+| `[Struct]`       | `Struct[]`                     | `[Struct]` model                                              |
+| `date`/`time`    | ISO string                     | `string` (ISO), helpers in Rust                               |
+| optional         | `undefined`                    | the spec default (Slint has no undefined); a three-way choice is an enum with `auto` |
+
+### Defaults
+
+Every prop has a default in the spec. "Unset" means "the default".
+
+### Platform status and exclusion
+
+- `platforms.web` and `platforms.slint` take one of `planned`, `in-progress`, `done`, `excluded`.
+- `excluded` is `null`, or `{ "platform": "slint", "reason": "…" }` for a platform-only component (D2).
+- The seed script never sets `excluded`; every seeded file has `null` until the owner review (Phase 1 step 4).
+
+### Seeded files
+
+Files written by `seed-spec.ts` add two fields to the shape above, so reviewers can reconcile them with the sources:
+
+- `aliases`: yaml names that map to this canonical name (section 7 of the README), empty when none.
+- `seed`: `slintProps` (raw kebab-case Slint prop names from `components.yaml`) and `notes` (the full yaml notes).
+
+Seeded props carry `tsType`, the raw TypeScript type from the meta extractor. A prop whose type is not an unambiguous
+spec type is seeded as `"string"` and keeps its `tsType`; a prop with no meta default has `"default": null`. Both are
+for review, not final values.

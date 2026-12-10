@@ -1,0 +1,26 @@
+{
+  "name": "MoreDrawer",
+  "category": "shell",
+  "platforms": {
+    "web": "planned",
+    "slint": "done"
+  },
+  "excluded": null,
+  "description": "Slint-only overflow drawer of app actions.",
+  "aliases": [],
+  "props": [],
+  "slots": [],
+  "events": [],
+  "theme": null,
+  "seed": {
+    "slintProps": [
+      "areas",
+      "jobs",
+      "language-names",
+      "theme-label",
+      "timer-text",
+      "value"
+    ],
+    "notes": "Slint-only overflow drawer of app actions."
+  }
+}

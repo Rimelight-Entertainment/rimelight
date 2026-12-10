@@ -1,0 +1,45 @@
+{
+  "name": "ChatMessage",
+  "category": "chat",
+  "platforms": {
+    "web": "done",
+    "slint": "planned"
+  },
+  "excluded": null,
+  "description": "Web chat, chat-message and chat-messages folders are merged here.",
+  "aliases": [],
+  "props": [
+    {
+      "name": "from",
+      "type": {
+        "enum": [
+          "user",
+          "assistant",
+          "system"
+        ]
+      },
+      "default": "assistant",
+      "description": "Speaker of the message. Drives alignment and styling.",
+      "tsType": "\"user\" | \"assistant\" | \"system\" | undefined"
+    }
+  ],
+  "slots": [],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root"
+    ],
+    "base": {
+      "root": "flex w-full flex-col gap-xs text-sm text-highlighted"
+    },
+    "variants": {},
+    "compoundVariants": [],
+    "defaultVariants": {
+      "from": "assistant"
+    }
+  },
+  "seed": {
+    "slintProps": [],
+    "notes": "Web chat, chat-message and chat-messages folders are merged here."
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "ShortcutsDialog",
+  "category": "overlay",
+  "platforms": {
+    "web": "done",
+    "slint": "done"
+  },
+  "excluded": null,
+  "description": "Media ShortcutsCtl is a global helper for this dialog, not a component.",
+  "aliases": [],
+  "props": [],
+  "slots": [],
+  "events": [],
+  "theme": null,
+  "seed": {
+    "slintProps": [
+      "title",
+      "label",
+      "keys",
+      "mac-keys",
+      "other-keys",
+      "has-other",
+      "planned"
+    ],
+    "notes": "Media ShortcutsCtl is a global helper for this dialog, not a component."
+  }
+}

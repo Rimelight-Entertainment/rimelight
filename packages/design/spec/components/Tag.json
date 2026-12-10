@@ -1,0 +1,25 @@
+{
+  "name": "Tag",
+  "category": "data",
+  "platforms": {
+    "web": "done",
+    "slint": "done"
+  },
+  "excluded": null,
+  "description": "Chip is Tag.",
+  "aliases": [],
+  "props": [],
+  "slots": [],
+  "events": [],
+  "theme": null,
+  "seed": {
+    "slintProps": [
+      "label",
+      "tone",
+      "removable",
+      "remove-label",
+      "on-sidebar"
+    ],
+    "notes": "Chip is Tag. Slint has tone and a remove button when removable."
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "name": "Toast",
+  "category": "feedback",
+  "platforms": {
+    "web": "done",
+    "slint": "done"
+  },
+  "excluded": null,
+  "description": "Web toaster folder is merged here.",
+  "aliases": [],
+  "props": [
+    {
+      "name": "color",
+      "type": "string",
+      "default": "primary",
+      "description": "Intent color. Drives the icon and styling.",
+      "tsType": "ThemeColor | undefined"
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "default": null,
+      "description": "Main toast title. Use `titleSlot` for JSX.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "default": null,
+      "description": "Description or message. Use `descriptionSlot` for JSX.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "duration",
+      "type": "string",
+      "default": 6000,
+      "description": "Duration in milliseconds. `0` keeps the toast open until dismissed.",
+      "tsType": "number | undefined"
+    },
+    {
+      "name": "dismissible",
+      "type": "bool",
+      "default": true,
+      "description": "Whether the toast can be dismissed by the close button or the timeout. Non-dismissible toasts never time out.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "onDismiss",
+      "type": "string",
+      "default": null,
+      "description": "Called after the toast is dismissed.",
+      "tsType": "(() => void) | undefined"
+    }
+  ],
+  "slots": [
+    {
+      "name": "default",
+      "description": "Toast body content, rendered below the title and description.",
+      "bindings": {}
+    },
+    {
+      "name": "title",
+      "description": "Title content. Takes precedence over the `title` string.",
+      "bindings": {}
+    },
+    {
+      "name": "description",
+      "description": "Description content. Takes precedence over the `description` string.",
+      "bindings": {}
+    },
+    {
+      "name": "actions",
+      "description": "Action content, rendered below the body.",
+      "bindings": {}
+    }
+  ],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root",
+      "icon",
+      "body",
+      "title",
+      "description",
+      "actions",
+      "close"
+    ],
+    "base": {
+      "root": "group pointer-events-auto relative flex w-full items-start justify-between space-x-4 overflow-hidden rounded-md border p-6 pr-8 shadow-lg transition-all border-default bg-default text-highlighted data-[state=closed]:pointer-events-none data-[state=closed]:translate-y-2 data-[state=closed]:opacity-0",
+      "icon": "size-4 shrink-0 mt-0.5",
+      "body": "flex min-w-0 flex-1 flex-col gap-0.5",
+      "title": "text-sm font-semibold",
+      "description": "text-xs opacity-90",
+      "actions": "mt-3 flex items-center justify-end gap-2",
+      "close": "absolute right-2 top-2 opacity-0 transition-opacity group-hover:opacity-100 focus:opacity-100"
+    },
+    "variants": {},
+    "compoundVariants": [
+      {
+        "color": "primary",
+        "class": {
+          "root": "border-[var(--rl-border)]/20 bg-[var(--rl-bg)]/10 text-[var(--rl-text)]"
+        }
+      },
+      {
+        "color": "secondary",
+        "class": {
+          "root": "border-[var(--rl-border)]/20 bg-[var(--rl-bg)]/10 text-[var(--rl-text)]"
+        }
+      },
+      {
+        "color": "info",
+        "class": {
+          "root": "border-[var(--rl-border)]/20 bg-[var(--rl-bg)]/10 text-[var(--rl-text)]"
+        }
+      },
+      {
+        "color": "success",
+        "class": {
+          "root": "border-[var(--rl-border)]/20 bg-[var(--rl-bg)]/10 text-[var(--rl-text)]"
+        }
+      },
+      {
+        "color": "warning",
+        "class": {
+          "root": "border-[var(--rl-border)]/20 bg-[var(--rl-bg)]/10 text-[var(--rl-text)]"
+        }
+      },
+      {
+        "color": "error",
+        "class": {
+          "root": "border-[var(--rl-border)]/20 bg-[var(--rl-bg)]/10 text-[var(--rl-text)]"
+        }
+      },
+      {
+        "color": "commentary",
+        "class": {
+          "root": "border-[var(--rl-border)]/20 bg-[var(--rl-bg)]/10 text-[var(--rl-text)]"
+        }
+      },
+      {
+        "color": "ideation",
+        "class": {
+          "root": "border-[var(--rl-border)]/20 bg-[var(--rl-bg)]/10 text-[var(--rl-text)]"
+        }
+      },
+      {
+        "color": "source",
+        "class": {
+          "root": "border-[var(--rl-border)]/20 bg-[var(--rl-bg)]/10 text-[var(--rl-text)]"
+        }
+      }
+    ],
+    "defaultVariants": {
+      "color": "primary"
+    }
+  },
+  "seed": {
+    "slintProps": [
+      "toasts",
+      "newest",
+      "label",
+      "host-width"
+    ],
+    "notes": "Web toaster folder is merged here. Slint keeps the queue in Rust with F6 focus to newest."
+  }
+}

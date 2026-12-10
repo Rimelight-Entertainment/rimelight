@@ -1,0 +1,230 @@
+{
+  "name": "LayoutGrid",
+  "category": null,
+  "platforms": {
+    "web": "done",
+    "slint": "planned"
+  },
+  "excluded": null,
+  "description": "",
+  "aliases": [],
+  "props": [
+    {
+      "name": "cols",
+      "type": "string",
+      "default": 4,
+      "description": "Number of columns at the base breakpoint.",
+      "tsType": "number"
+    },
+    {
+      "name": "smCols",
+      "type": "string",
+      "default": 4,
+      "description": "Number of columns at the sm breakpoint.",
+      "tsType": "number"
+    },
+    {
+      "name": "mdCols",
+      "type": "string",
+      "default": 8,
+      "description": "Number of columns at the md breakpoint.",
+      "tsType": "number"
+    },
+    {
+      "name": "lgCols",
+      "type": "string",
+      "default": 12,
+      "description": "Number of columns at the lg breakpoint.",
+      "tsType": "number"
+    },
+    {
+      "name": "xlCols",
+      "type": "string",
+      "default": 12,
+      "description": "Number of columns at the xl breakpoint.",
+      "tsType": "number"
+    },
+    {
+      "name": "smBreakpoint",
+      "type": "string",
+      "default": 640,
+      "description": "Minimum viewport width in pixels for the sm breakpoint.",
+      "tsType": "number"
+    },
+    {
+      "name": "mdBreakpoint",
+      "type": "string",
+      "default": 768,
+      "description": "Minimum viewport width in pixels for the md breakpoint.",
+      "tsType": "number"
+    },
+    {
+      "name": "lgBreakpoint",
+      "type": "string",
+      "default": 1024,
+      "description": "Minimum viewport width in pixels for the lg breakpoint.",
+      "tsType": "number"
+    },
+    {
+      "name": "xlBreakpoint",
+      "type": "string",
+      "default": 1280,
+      "description": "Minimum viewport width in pixels for the xl breakpoint.",
+      "tsType": "number"
+    },
+    {
+      "name": "gutter",
+      "type": "string",
+      "default": "[0.75, 1, 1.5, 2, 2]",
+      "description": "Gutter between columns in rem, one value per breakpoint or a single value for all.",
+      "tsType": "number | number[]"
+    },
+    {
+      "name": "margin",
+      "type": "string",
+      "default": "[0.75, 1, 1.5, 2, 2]",
+      "description": "Outer margin in rem, one value per breakpoint or a single value for all.",
+      "tsType": "number | number[]"
+    },
+    {
+      "name": "gridColor",
+      "type": "string",
+      "default": "var(--rl-error-500)",
+      "description": "Color of the main column guides.",
+      "tsType": "string"
+    },
+    {
+      "name": "gridOpacity",
+      "type": "string",
+      "default": 0.1,
+      "description": "Opacity of the main column guide background.",
+      "tsType": "number"
+    },
+    {
+      "name": "maxWidth",
+      "type": "string",
+      "default": "1440px",
+      "description": "Maximum width of the main container in px, or a value containing `vw`.",
+      "tsType": "string"
+    },
+    {
+      "name": "innerMaxWidth",
+      "type": "string",
+      "default": "768px",
+      "description": "Maximum width of the inner (content) region in px, or a value containing `vw`.",
+      "tsType": "string"
+    },
+    {
+      "name": "innerGridColor",
+      "type": "string",
+      "default": "var(--rl-success-500)",
+      "description": "Color of the columns that fall inside the inner region.",
+      "tsType": "string"
+    },
+    {
+      "name": "innerGridOpacity",
+      "type": "string",
+      "default": 0.1,
+      "description": "Opacity of the inner column background.",
+      "tsType": "number"
+    },
+    {
+      "name": "showInnerBackground",
+      "type": "bool",
+      "default": true,
+      "description": "Whether the inner column background is painted.",
+      "tsType": "boolean"
+    },
+    {
+      "name": "showBackground",
+      "type": "bool",
+      "default": true,
+      "description": "Whether the main column background is painted.",
+      "tsType": "boolean"
+    },
+    {
+      "name": "showFullWidth",
+      "type": "bool",
+      "default": true,
+      "description": "Whether full-width columns are drawn outside the main container.",
+      "tsType": "boolean"
+    },
+    {
+      "name": "fullWidthGridColor",
+      "type": "string",
+      "default": "var(--rl-info-500)",
+      "description": "Color of the full-width columns drawn outside the main container.",
+      "tsType": "string"
+    },
+    {
+      "name": "fullWidthGridOpacity",
+      "type": "string",
+      "default": 0.05,
+      "description": "Opacity of the full-width column background.",
+      "tsType": "number"
+    },
+    {
+      "name": "showFullWidthBackground",
+      "type": "bool",
+      "default": true,
+      "description": "Whether the full-width column background is painted.",
+      "tsType": "boolean"
+    },
+    {
+      "name": "zIndex",
+      "type": "string",
+      "default": 1000,
+      "description": "Stacking order of the overlay.",
+      "tsType": "number"
+    },
+    {
+      "name": "shortcut",
+      "type": "string",
+      "default": "meta_shift_g",
+      "description": "Keyboard shortcut that toggles the overlay.",
+      "tsType": "string"
+    },
+    {
+      "name": "devOnly",
+      "type": "bool",
+      "default": true,
+      "description": "Render only in development builds.",
+      "tsType": "boolean"
+    }
+  ],
+  "slots": [],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root",
+      "overlay",
+      "container",
+      "columns",
+      "column",
+      "outerColumn",
+      "indicator",
+      "indicatorBreakpoint",
+      "indicatorDivider",
+      "indicatorColumns"
+    ],
+    "base": {
+      "root": "contents",
+      "overlay": "fixed top-0 left-0 w-full h-full pointer-events-none z-[var(--rl-grid-z-index)]",
+      "container": "relative w-full h-full",
+      "columns": "mx-auto w-full max-w-[1440px] px-xs sm:px-md md:px-xl lg:px-xl gap-xs sm:gap-md md:gap-xl lg:gap-xl h-full box-border grid grid-cols-[repeat(var(--rl-grid-cols),1fr)]",
+      "column": "h-full box-border [border-inline:var(--rl-col-border)] [background-color:var(--rl-col-bg)]",
+      "outerColumn": "absolute top-0 h-full box-border left-[var(--rl-col-left,0px)] w-[var(--rl-col-width,0px)] [border-inline:var(--rl-col-border)] [background-color:var(--rl-col-bg)]",
+      "indicator": "fixed bottom-5 right-5 bg-scrim/85 text-on-scrim px-3 py-1.5 rounded-md font-mono text-[11px] font-bold pointer-events-none border border-on-scrim/15 shadow-lg tracking-wider flex items-center gap-2",
+      "indicatorBreakpoint": "text-info",
+      "indicatorDivider": "opacity-[0.35]",
+      "indicatorColumns": "text-error"
+    },
+    "variants": {},
+    "compoundVariants": [],
+    "defaultVariants": {}
+  },
+  "seed": {
+    "slintProps": [],
+    "notes": ""
+  }
+}

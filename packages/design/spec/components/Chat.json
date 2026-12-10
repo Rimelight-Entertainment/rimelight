@@ -1,0 +1,44 @@
+{
+  "name": "Chat",
+  "category": null,
+  "platforms": {
+    "web": "done",
+    "slint": "planned"
+  },
+  "excluded": null,
+  "description": "",
+  "aliases": [],
+  "props": [
+    {
+      "name": "status",
+      "type": "string",
+      "default": "ready",
+      "description": "Request state of the conversation. `submitted` and `streaming` set `aria-busy`.",
+      "tsType": "RLChatStatus | undefined"
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "default": "Conversation",
+      "description": "Accessible name for the conversation region.",
+      "tsType": "string | undefined"
+    }
+  ],
+  "slots": [],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root"
+    ],
+    "base": {
+      "root": "flex h-full min-h-0 w-full flex-col"
+    },
+    "variants": {},
+    "compoundVariants": [],
+    "defaultVariants": {}
+  },
+  "seed": {
+    "slintProps": [],
+    "notes": ""
+  }
+}

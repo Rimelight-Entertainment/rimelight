@@ -1,0 +1,109 @@
+{
+  "name": "HoverCard",
+  "category": "overlay",
+  "platforms": {
+    "web": "done",
+    "slint": "planned"
+  },
+  "excluded": null,
+  "description": "Web-only hover-triggered card.",
+  "aliases": [],
+  "props": [
+    {
+      "name": "triggerLabel",
+      "type": "string",
+      "default": null,
+      "description": "Label of a default trigger. Rendered only when `triggerSlot` is not set.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "side",
+      "type": {
+        "enum": [
+          "top",
+          "bottom",
+          "left",
+          "right"
+        ]
+      },
+      "default": "bottom",
+      "description": "Edge of the trigger the card attaches to.",
+      "tsType": "\"top\" | \"bottom\" | \"left\" | \"right\" | undefined"
+    },
+    {
+      "name": "open",
+      "type": "bool",
+      "default": false,
+      "description": "Controlled open state. Hover and focus on the trigger request open changes through `onOpenChange`.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "defaultOpen",
+      "type": "bool",
+      "default": false,
+      "description": "Initial open state when uncontrolled.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "onOpenChange",
+      "type": "string",
+      "default": null,
+      "description": "Called whenever the open state changes through hover, focus, or Escape.",
+      "tsType": "((open: boolean) => void) | undefined"
+    }
+  ],
+  "slots": [
+    {
+      "name": "default",
+      "description": "Card body content.",
+      "bindings": {}
+    },
+    {
+      "name": "trigger",
+      "description": "Trigger element. Replaces `triggerLabel`.",
+      "bindings": {}
+    }
+  ],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root",
+      "trigger",
+      "label",
+      "body"
+    ],
+    "base": {
+      "root": "relative inline-block",
+      "label": "cursor-help underline decoration-dotted",
+      "body": [
+        "absolute z-50 w-80 rounded-lg border border-default bg-elevated p-4 text-highlighted shadow-md outline-none",
+        "transition-all duration-200 invisible opacity-0 scale-95 origin-center pointer-events-none",
+        "data-[state=open]:visible data-[state=open]:opacity-100 data-[state=open]:scale-100 data-[state=open]:pointer-events-auto"
+      ]
+    },
+    "variants": {
+      "side": {
+        "top": {
+          "body": "bottom-full left-1/2 -translate-x-1/2 mb-2"
+        },
+        "bottom": {
+          "body": "top-full left-1/2 -translate-x-1/2 mt-2"
+        },
+        "left": {
+          "body": "right-full top-1/2 -translate-y-1/2 mr-2"
+        },
+        "right": {
+          "body": "left-full top-1/2 -translate-y-1/2 ml-2"
+        }
+      }
+    },
+    "compoundVariants": [],
+    "defaultVariants": {
+      "side": "bottom"
+    }
+  },
+  "seed": {
+    "slintProps": [],
+    "notes": "Web-only hover-triggered card."
+  }
+}

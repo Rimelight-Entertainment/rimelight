@@ -1,0 +1,59 @@
+{
+  "name": "ChatTool",
+  "category": "chat",
+  "platforms": {
+    "web": "done",
+    "slint": "planned"
+  },
+  "excluded": null,
+  "description": "Web-only tool-call display.",
+  "aliases": [],
+  "props": [
+    {
+      "name": "toolName",
+      "type": "string",
+      "default": "",
+      "description": "Name of the tool shown in the summary.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "default": "pending",
+      "description": "Execution state, shown as a localized label in the summary.",
+      "tsType": "RLChatToolStatus | undefined"
+    },
+    {
+      "name": "defaultOpen",
+      "type": "bool",
+      "default": false,
+      "description": "Opens the tool details on first render.",
+      "tsType": "boolean | undefined"
+    }
+  ],
+  "slots": [],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root",
+      "trigger",
+      "name",
+      "status",
+      "body"
+    ],
+    "base": {
+      "root": "group flex w-full flex-col rounded-lg border border-default bg-elevated",
+      "trigger": "flex cursor-pointer list-none items-center gap-sm p-sm text-sm select-none",
+      "name": "flex-1 font-medium text-highlighted",
+      "status": "text-xs text-muted",
+      "body": "border-t border-default p-sm text-sm text-muted"
+    },
+    "variants": {},
+    "compoundVariants": [],
+    "defaultVariants": {}
+  },
+  "seed": {
+    "slintProps": [],
+    "notes": "Web-only tool-call display."
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "TabBar",
+  "category": "navigation",
+  "platforms": {
+    "web": "planned",
+    "slint": "done"
+  },
+  "excluded": null,
+  "description": "Slint-only bar of tabs.",
+  "aliases": [],
+  "props": [],
+  "slots": [],
+  "events": [],
+  "theme": null,
+  "seed": {
+    "slintProps": [
+      "items",
+      "selected"
+    ],
+    "notes": "Slint-only bar of tabs."
+  }
+}

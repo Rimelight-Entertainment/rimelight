@@ -1,0 +1,54 @@
+{
+  "name": "Spinner",
+  "category": "feedback",
+  "platforms": {
+    "web": "done",
+    "slint": "done"
+  },
+  "excluded": null,
+  "description": "Same concept.",
+  "aliases": [],
+  "props": [],
+  "slots": [],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root"
+    ],
+    "base": {
+      "root": "animate-spin shrink-0 rounded-full border-2 border-t-transparent text-current border-current"
+    },
+    "variants": {
+      "size": {
+        "xs": {
+          "root": "size-3"
+        },
+        "sm": {
+          "root": "size-4"
+        },
+        "md": {
+          "root": "size-6"
+        },
+        "lg": {
+          "root": "size-8"
+        },
+        "xl": {
+          "root": "size-10"
+        }
+      }
+    },
+    "compoundVariants": [],
+    "defaultVariants": {
+      "color": "primary",
+      "size": "md"
+    }
+  },
+  "seed": {
+    "slintProps": [
+      "size",
+      "running",
+      "ink"
+    ],
+    "notes": "Same concept."
+  }
+}

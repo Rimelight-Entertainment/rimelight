@@ -1,0 +1,49 @@
+{
+  "name": "Date",
+  "category": null,
+  "platforms": {
+    "web": "done",
+    "slint": "planned"
+  },
+  "excluded": null,
+  "description": "",
+  "aliases": [],
+  "props": [
+    {
+      "name": "date",
+      "type": "string",
+      "default": "undefined (required)",
+      "description": "Date to display. Strings and numbers are parsed with the `Date` constructor.",
+      "tsType": "Date | string | number"
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "default": "en-US",
+      "description": "BCP 47 locale used to format the date.",
+      "tsType": "string"
+    },
+    {
+      "name": "options",
+      "type": "string",
+      "default": "{ year: \"numeric\", month: \"short\", day: \"numeric\" }",
+      "description": "`Intl.DateTimeFormat` options used to format the date.",
+      "tsType": "Intl.DateTimeFormatOptions"
+    }
+  ],
+  "slots": [],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root"
+    ],
+    "base": {},
+    "variants": {},
+    "compoundVariants": [],
+    "defaultVariants": {}
+  },
+  "seed": {
+    "slintProps": [],
+    "notes": ""
+  }
+}

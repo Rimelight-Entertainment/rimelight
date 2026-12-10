@@ -1,0 +1,123 @@
+{
+  "name": "Search",
+  "category": "input",
+  "platforms": {
+    "web": "done",
+    "slint": "done"
+  },
+  "excluded": null,
+  "description": "Slint preset over Input.",
+  "aliases": [
+    "SearchField"
+  ],
+  "props": [
+    {
+      "name": "endpoint",
+      "type": "string",
+      "default": "/api/search",
+      "description": "API endpoint queried with `?q=`.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "default": "uiT(\"search.placeholder\")",
+      "description": "Search input placeholder. Falls back to `messages.searchPlaceholder`, then a localized default.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "messages",
+      "type": "string",
+      "default": null,
+      "description": "Custom labels. Each entry falls back to a localized default when omitted.",
+      "tsType": "{ /** @default uiT(\"search.placeholder\") */ searchPlaceholder?: string; /** @default uiT(\"search.no-results\") */ noResultsLabel?: string; /** @default uiT(\"search.site-search\") */ footerBackendHint?: string; } | undefined"
+    },
+    {
+      "name": "open",
+      "type": "bool",
+      "default": null,
+      "description": "Controlled open state of the search dialog. Omit for uncontrolled use.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "defaultOpen",
+      "type": "bool",
+      "default": false,
+      "description": "Initial open state when uncontrolled.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "onOpenChange",
+      "type": "string",
+      "default": null,
+      "description": "Called with the next open state when the dialog opens or closes.",
+      "tsType": "(open: boolean) => void"
+    }
+  ],
+  "slots": [
+    {
+      "name": "trigger",
+      "description": "Replaces the default trigger button. Falls back to `children`, then the search icon button.",
+      "bindings": {}
+    }
+  ],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root",
+      "trigger",
+      "modal",
+      "dialog",
+      "header",
+      "headerIcon",
+      "inputRoot",
+      "input",
+      "inputActions",
+      "loadingIcon",
+      "results",
+      "resultItem",
+      "resultHeader",
+      "resultTitle",
+      "resultBadge",
+      "resultSnippet",
+      "empty",
+      "footer",
+      "footerKeys"
+    ],
+    "base": {
+      "root": "relative inline-block",
+      "trigger": "cursor-pointer",
+      "modal": "fixed inset-0 z-[1000] flex items-start justify-center pt-[10vh] px-4 bg-scrim/60 backdrop-blur-sm",
+      "dialog": "bg-elevated border border-default rounded-xl w-full max-w-xl shadow-2xl overflow-hidden flex flex-col text-default",
+      "header": "flex items-center border-b border-default px-5 py-4 gap-3",
+      "headerIcon": "text-muted size-4 shrink-0",
+      "inputRoot": "relative flex items-center w-full bg-transparent border-none shadow-none p-0 ring-0",
+      "input": "w-full bg-transparent px-3 py-1 text-sm outline-none text-highlighted placeholder:text-muted",
+      "inputActions": "flex items-center gap-2",
+      "loadingIcon": "size-4 animate-spin text-muted",
+      "results": "max-h-[380px] overflow-y-auto p-2 empty:hidden flex flex-col gap-1",
+      "resultItem": "flex flex-col gap-1 p-3 hover:bg-accented rounded-lg transition-colors border border-transparent hover:border-default text-left decoration-none",
+      "resultHeader": "flex items-center justify-between",
+      "resultTitle": "text-sm font-semibold text-highlighted",
+      "resultBadge": "text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-muted text-muted font-mono",
+      "resultSnippet": "text-xs text-muted line-clamp-2 m-0",
+      "empty": "p-6 text-center text-muted text-sm block",
+      "footer": "bg-muted/50 border-t border-default px-5 py-3 flex items-center justify-between text-xs text-muted",
+      "footerKeys": "flex items-center gap-1"
+    },
+    "variants": {},
+    "compoundVariants": [],
+    "defaultVariants": {}
+  },
+  "seed": {
+    "slintProps": [
+      "placeholder",
+      "shortcut-hint",
+      "clear-label",
+      "text",
+      "size",
+      "enabled"
+    ],
+    "notes": "Slint preset over Input. Web uses Input with type search."
+  }
+}

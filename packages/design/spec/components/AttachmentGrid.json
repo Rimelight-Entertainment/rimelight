@@ -1,0 +1,23 @@
+{
+  "name": "AttachmentGrid",
+  "category": "data",
+  "platforms": {
+    "web": "planned",
+    "slint": "done"
+  },
+  "excluded": null,
+  "description": "Slint-only grid of AttachmentTile (same file).",
+  "aliases": [],
+  "props": [],
+  "slots": [],
+  "events": [],
+  "theme": null,
+  "seed": {
+    "slintProps": [
+      "items",
+      "columns",
+      "tile-width"
+    ],
+    "notes": "Slint-only grid of AttachmentTile (same file). Callbacks: open(index) for images, download(index) for other files, delete(index). Web has only the dropzone."
+  }
+}

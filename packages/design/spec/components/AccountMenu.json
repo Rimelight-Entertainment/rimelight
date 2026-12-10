@@ -1,0 +1,24 @@
+{
+  "name": "AccountMenu",
+  "category": "shell",
+  "platforms": {
+    "web": "planned",
+    "slint": "done"
+  },
+  "excluded": null,
+  "description": "Slint-only account menu with presence picker, settings, feedback and sign-out.",
+  "aliases": [],
+  "props": [],
+  "slots": [],
+  "events": [],
+  "theme": null,
+  "seed": {
+    "slintProps": [
+      "user-name",
+      "user-email",
+      "user-initials",
+      "presence"
+    ],
+    "notes": "Slint-only account menu with presence picker, settings, feedback and sign-out. Moved to rimelight_shell (ST2.5b); ProfileMenu is the old name."
+  }
+}

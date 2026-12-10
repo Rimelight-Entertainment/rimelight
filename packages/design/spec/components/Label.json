@@ -1,0 +1,57 @@
+{
+  "name": "Label",
+  "category": "input",
+  "platforms": {
+    "web": "done",
+    "slint": "planned"
+  },
+  "excluded": null,
+  "description": "Web-only standalone label.",
+  "aliases": [],
+  "props": [
+    {
+      "name": "for",
+      "type": "string",
+      "default": null,
+      "description": "Id of the form control this label describes.",
+      "tsType": "string | undefined"
+    }
+  ],
+  "slots": [],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root"
+    ],
+    "base": {
+      "root": "font-medium leading-none text-highlighted peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+    },
+    "variants": {
+      "size": {
+        "xs": {
+          "root": "text-xs"
+        },
+        "sm": {
+          "root": "text-xs"
+        },
+        "md": {
+          "root": "text-sm"
+        },
+        "lg": {
+          "root": "text-sm"
+        },
+        "xl": {
+          "root": "text-base"
+        }
+      }
+    },
+    "compoundVariants": [],
+    "defaultVariants": {
+      "size": "md"
+    }
+  },
+  "seed": {
+    "slintProps": [],
+    "notes": "Web-only standalone label. Slint labels are props on Field and Input."
+  }
+}

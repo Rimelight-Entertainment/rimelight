@@ -1,0 +1,49 @@
+{
+  "name": "Steps",
+  "category": null,
+  "platforms": {
+    "web": "done",
+    "slint": "planned"
+  },
+  "excluded": null,
+  "description": "",
+  "aliases": [],
+  "props": [
+    {
+      "name": "size",
+      "type": {
+        "enum": [
+          "xs",
+          "sm",
+          "md",
+          "lg",
+          "xl"
+        ]
+      },
+      "default": "md",
+      "description": "Controls the size of the step indicators and spacing.",
+      "tsType": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | undefined"
+    }
+  ],
+  "slots": [],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root",
+      "list"
+    ],
+    "base": {
+      "root": "w-full",
+      "list": "rl-steps-list"
+    },
+    "variants": {},
+    "compoundVariants": [],
+    "defaultVariants": {
+      "color": "primary"
+    }
+  },
+  "seed": {
+    "slintProps": [],
+    "notes": ""
+  }
+}

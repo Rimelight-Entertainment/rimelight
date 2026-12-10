@@ -1,0 +1,97 @@
+{
+  "name": "Shortcuts",
+  "category": null,
+  "platforms": {
+    "web": "done",
+    "slint": "planned"
+  },
+  "excluded": null,
+  "description": "",
+  "aliases": [],
+  "props": [
+    {
+      "name": "categories",
+      "type": "string",
+      "default": "{}",
+      "description": "Category labels keyed by category id. Merged over the configured categories.",
+      "tsType": "Record<string, string> | undefined"
+    },
+    {
+      "name": "open",
+      "type": "bool",
+      "default": null,
+      "description": "Controlled open state. When set, the global shortcuts modal store is ignored.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "defaultOpen",
+      "type": "bool",
+      "default": false,
+      "description": "Initial open state when uncontrolled.",
+      "tsType": "boolean | undefined"
+    },
+    {
+      "name": "onOpenChange",
+      "type": "string",
+      "default": null,
+      "description": "Called with the next open state whenever it changes.",
+      "tsType": "((open: boolean) => void) | undefined"
+    },
+    {
+      "name": "portal",
+      "type": "string",
+      "default": true,
+      "description": "Render in a portal attached to `document.body` or the given element. Set to false to render inline.",
+      "tsType": "boolean | HTMLElement | undefined"
+    }
+  ],
+  "slots": [],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root",
+      "dialog",
+      "header",
+      "title",
+      "close",
+      "body",
+      "categorySection",
+      "categoryTitle",
+      "grid",
+      "row",
+      "info",
+      "name",
+      "desc",
+      "keys",
+      "empty",
+      "footer",
+      "footerHint"
+    ],
+    "base": {
+      "root": "fixed inset-0 z-[1000] flex items-start justify-center pt-[10vh] px-4 bg-scrim/60 backdrop-blur-sm",
+      "dialog": "bg-elevated border border-default rounded-xl w-full max-w-xl shadow-2xl overflow-hidden flex flex-col text-default",
+      "header": "flex items-center justify-between border-b border-default px-5 py-4",
+      "title": "text-base font-semibold text-highlighted m-0 leading-none",
+      "close": "text-muted hover:text-highlighted transition-colors bg-transparent border-0 cursor-pointer p-1 rounded flex items-center justify-center",
+      "body": "max-h-[380px] overflow-y-auto p-5 flex flex-col gap-6",
+      "categorySection": "flex flex-col gap-2",
+      "categoryTitle": "text-xs font-bold uppercase tracking-wider text-primary m-0",
+      "grid": "flex flex-col gap-3",
+      "row": "flex items-center justify-between gap-4 pb-2 border-b border-default/40",
+      "info": "flex flex-col gap-0.5",
+      "name": "text-sm font-medium text-highlighted",
+      "desc": "text-xs text-muted",
+      "keys": "flex items-center gap-1",
+      "empty": "text-sm text-muted text-center py-4",
+      "footer": "bg-muted/50 border-t border-default px-5 py-3 flex items-center justify-end text-xs text-muted",
+      "footerHint": "flex items-center gap-1"
+    },
+    "variants": {},
+    "compoundVariants": [],
+    "defaultVariants": {}
+  },
+  "seed": {
+    "slintProps": [],
+    "notes": ""
+  }
+}

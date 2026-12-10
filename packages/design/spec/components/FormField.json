@@ -1,0 +1,144 @@
+{
+  "name": "FormField",
+  "category": "input",
+  "platforms": {
+    "web": "done",
+    "slint": "done"
+  },
+  "excluded": null,
+  "description": "Label, help and error wrapper.",
+  "aliases": [
+    "Field"
+  ],
+  "props": [
+    {
+      "name": "id",
+      "type": "string",
+      "default": "generated",
+      "description": "Id of the wrapped control; the label's `for` points at it.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": null,
+      "description": "Label text. Ignored when `labelSlot` is set.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "default": null,
+      "description": "Helper text under the label. Ignored when `descriptionSlot` is set.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "default": null,
+      "description": "Error message under the control. Ignored when `errorSlot` is set.",
+      "tsType": "string | undefined"
+    },
+    {
+      "name": "required",
+      "type": "bool",
+      "default": false,
+      "description": "Shows a required asterisk next to the label.",
+      "tsType": "boolean | undefined"
+    }
+  ],
+  "slots": [
+    {
+      "name": "label",
+      "description": "Replaces the label text.",
+      "bindings": {}
+    },
+    {
+      "name": "description",
+      "description": "Replaces the description text.",
+      "bindings": {}
+    },
+    {
+      "name": "error",
+      "description": "Replaces the error message.",
+      "bindings": {}
+    },
+    {
+      "name": "help",
+      "description": "Contextual content below the control and error message. Rendered in the `help` slot.",
+      "bindings": {}
+    },
+    {
+      "name": "hint",
+      "description": "Inline annotation at the right of the label row. Rendered in the `hint` slot.",
+      "bindings": {}
+    }
+  ],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root",
+      "header",
+      "label",
+      "required",
+      "description",
+      "control",
+      "error",
+      "help",
+      "hint"
+    ],
+    "base": {
+      "root": "flex flex-col gap-1.5 w-full",
+      "header": "flex items-center justify-between gap-2",
+      "hint": "text-xs text-muted",
+      "label": "font-medium text-highlighted",
+      "required": "ml-0.5 text-error",
+      "description": "text-muted leading-normal",
+      "control": "relative w-full",
+      "error": "font-medium text-error leading-normal",
+      "help": "mt-1"
+    },
+    "variants": {
+      "size": {
+        "xs": {
+          "label": "text-xs",
+          "description": "text-[10px]",
+          "error": "text-[10px]"
+        },
+        "sm": {
+          "label": "text-xs",
+          "description": "text-[10px]",
+          "error": "text-[10px]"
+        },
+        "md": {
+          "label": "text-sm",
+          "description": "text-xs",
+          "error": "text-xs"
+        },
+        "lg": {
+          "label": "text-sm",
+          "description": "text-xs",
+          "error": "text-xs"
+        },
+        "xl": {
+          "label": "text-base",
+          "description": "text-sm",
+          "error": "text-sm"
+        }
+      }
+    },
+    "compoundVariants": [],
+    "defaultVariants": {
+      "size": "md"
+    }
+  },
+  "seed": {
+    "slintProps": [
+      "label",
+      "error",
+      "help",
+      "required"
+    ],
+    "notes": "Label, help and error wrapper. Slint Field and Form share field.slint."
+  }
+}

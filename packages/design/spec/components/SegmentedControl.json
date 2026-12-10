@@ -1,0 +1,26 @@
+{
+  "name": "SegmentedControl",
+  "category": "action",
+  "platforms": {
+    "web": "planned",
+    "slint": "done"
+  },
+  "excluded": null,
+  "description": "One row of segments with one selected.",
+  "aliases": [],
+  "props": [],
+  "slots": [],
+  "events": [],
+  "theme": null,
+  "seed": {
+    "slintProps": [
+      "segments",
+      "selected",
+      "show-labels",
+      "enabled",
+      "accessible-name",
+      "control-height"
+    ],
+    "notes": "One row of segments with one selected. Slint-only; web has no segmented control. Settings and text pages use it. Separate from ButtonGroup."
+  }
+}

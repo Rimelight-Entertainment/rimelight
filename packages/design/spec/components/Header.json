@@ -1,0 +1,126 @@
+{
+  "name": "Header",
+  "category": "shell",
+  "platforms": {
+    "web": "done",
+    "slint": "planned"
+  },
+  "excluded": null,
+  "description": "Web dashboard-navbar is merged here.",
+  "aliases": [],
+  "props": [
+    {
+      "name": "contain",
+      "type": "bool",
+      "default": true,
+      "description": "Whether the header content is constrained to the max-width container.",
+      "tsType": "boolean"
+    },
+    {
+      "name": "sticky",
+      "type": "bool",
+      "default": true,
+      "description": "Whether the header sticks to the top of the viewport when scrolling.",
+      "tsType": "boolean"
+    },
+    {
+      "name": "fixed",
+      "type": "bool",
+      "default": false,
+      "description": "Whether the header is fixed to the viewport. Overrides `sticky`.",
+      "tsType": "boolean"
+    },
+    {
+      "name": "stackIndex",
+      "type": "string",
+      "default": 0,
+      "description": "Stacking order among registered headers.",
+      "tsType": "number"
+    },
+    {
+      "name": "hideOnScroll",
+      "type": "bool",
+      "default": false,
+      "description": "Whether the header collapses when scrolling down.",
+      "tsType": "boolean"
+    },
+    {
+      "name": "layerType",
+      "type": {
+        "enum": [
+          "header",
+          "banner"
+        ]
+      },
+      "default": "header",
+      "description": "Layer role: a regular header or a banner stacked above it.",
+      "tsType": "\"header\" | \"banner\""
+    }
+  ],
+  "slots": [
+    {
+      "name": "leading",
+      "description": "Content rendered in the leading area.",
+      "bindings": {}
+    },
+    {
+      "name": "center",
+      "description": "Replaces the center area content. Falls back to `children` when omitted.",
+      "bindings": {}
+    },
+    {
+      "name": "trailing",
+      "description": "Content rendered in the trailing area.",
+      "bindings": {}
+    }
+  ],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root",
+      "content",
+      "container",
+      "leading",
+      "center",
+      "trailing"
+    ],
+    "base": {
+      "root": "w-full",
+      "content": "w-full",
+      "container": "flex flex-row items-center justify-between gap-xs h-16 md:h-18 px-xs sm:px-md md:px-xl lg:px-xl",
+      "leading": "flex-1 min-w-0 flex items-center justify-start",
+      "center": "flex-none flex items-center justify-center mx-4",
+      "trailing": "flex-1 min-w-0 flex items-center justify-end"
+    },
+    "variants": {
+      "contain": {
+        "true": {
+          "container": "mx-auto max-w-90rem"
+        },
+        "false": {
+          "container": "max-w-none"
+        }
+      },
+      "sticky": {
+        "true": {
+          "root": "sticky top-0 inset-x-0 z-50 transition-[top,transform] duration-300 ease-in-out data-[collapsed]:-translate-y-full"
+        }
+      },
+      "fixed": {
+        "true": {
+          "root": "fixed top-0 left-0 right-0 z-50 transition-[top,transform,opacity] duration-300 ease-in-out data-[collapsed]:-translate-y-full"
+        }
+      }
+    },
+    "compoundVariants": [],
+    "defaultVariants": {
+      "contain": true,
+      "sticky": true,
+      "fixed": false
+    }
+  },
+  "seed": {
+    "slintProps": [],
+    "notes": "Web dashboard-navbar is merged here."
+  }
+}

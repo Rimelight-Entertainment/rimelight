@@ -1,0 +1,44 @@
+{
+  "name": "DashboardToolbar",
+  "category": null,
+  "platforms": {
+    "web": "done",
+    "slint": "planned"
+  },
+  "excluded": null,
+  "description": "",
+  "aliases": [],
+  "props": [],
+  "slots": [
+    {
+      "name": "leading",
+      "description": "Content of the leading region (start edge). Used when `children` is not provided.",
+      "bindings": {}
+    },
+    {
+      "name": "trailing",
+      "description": "Content of the trailing region (end edge). Used when `children` is not provided.",
+      "bindings": {}
+    }
+  ],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root",
+      "leading",
+      "trailing"
+    ],
+    "base": {
+      "root": "shrink-0 flex items-center justify-between border-b border-default px-4 sm:px-6 gap-1.5 overflow-x-auto min-h-[49px]",
+      "leading": "flex items-center gap-1.5",
+      "trailing": "flex items-center gap-1.5"
+    },
+    "variants": {},
+    "compoundVariants": [],
+    "defaultVariants": {}
+  },
+  "seed": {
+    "slintProps": [],
+    "notes": ""
+  }
+}

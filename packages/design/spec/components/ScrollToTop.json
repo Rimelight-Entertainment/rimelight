@@ -1,0 +1,65 @@
+{
+  "name": "ScrollToTop",
+  "category": "action",
+  "platforms": {
+    "web": "done",
+    "slint": "planned"
+  },
+  "excluded": null,
+  "description": "Web-only; shows once the page is scrolled past a threshold.",
+  "aliases": [],
+  "props": [
+    {
+      "name": "threshold",
+      "type": "string",
+      "default": 200,
+      "description": "The scroll distance in pixels after which the button becomes visible.",
+      "tsType": "number | undefined"
+    },
+    {
+      "name": "progressWidth",
+      "type": "string",
+      "default": 6,
+      "description": "The width of the progress ring in pixels.",
+      "tsType": "number | undefined"
+    },
+    {
+      "name": "hasProgress",
+      "type": "bool",
+      "default": true,
+      "description": "Whether to render the scroll progress ring.",
+      "tsType": "boolean | undefined"
+    }
+  ],
+  "slots": [],
+  "events": [],
+  "theme": {
+    "slots": [
+      "root",
+      "button",
+      "progressBase",
+      "track",
+      "progress",
+      "iconContainer",
+      "icon"
+    ],
+    "base": {
+      "root": "fixed bottom-6 right-6 z-50 transition-opacity duration-300 opacity-0 pointer-events-none data-[state=visible]:opacity-100 data-[state=visible]:pointer-events-auto",
+      "button": "size-14 lg:size-12 rounded-full bg-scrim/85",
+      "progressBase": "relative size-full",
+      "track": "absolute inset-0 rounded-full border-solid border-[length:var(--rl-stt-border)] border-[color:var(--rl-stt-track)] bg-scrim",
+      "progress": "absolute inset-0 rounded-full bg-[image:var(--rl-stt-gauge)] [-webkit-mask:var(--rl-stt-mask)] [mask:var(--rl-stt-mask)]",
+      "iconContainer": "absolute inset-0 flex items-center justify-center text-center",
+      "icon": "size-6 text-on-scrim"
+    },
+    "variants": {},
+    "compoundVariants": [],
+    "defaultVariants": {
+      "color": "primary"
+    }
+  },
+  "seed": {
+    "slintProps": [],
+    "notes": "Web-only; shows once the page is scrolled past a threshold."
+  }
+}
