@@ -6,93 +6,123 @@
     "slint": "done"
   },
   "excluded": null,
-  "description": "Web timeline has a date and icon per item; Slint events carry when, title and body.",
+  "description": "Dated entries in order, with an active entry; entries before it show as complete. Items from a model. Slint: timeline.slint.",
   "aliases": [],
   "props": [
     {
       "name": "items",
-      "type": "string",
-      "default": null,
-      "description": "The entries to render.",
-      "tsType": "TimelineItem[] | undefined"
+      "type": "[TimelineItem]",
+      "default": [],
+      "description": "Entries, in order."
     },
     {
-      "name": "size",
-      "type": {
-        "enum": [
-          "xs",
-          "sm",
-          "md",
-          "lg",
-          "xl"
-        ]
-      },
-      "default": "md",
-      "description": "The size of the indicators and spacing.",
-      "tsType": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | undefined"
+      "name": "value",
+      "type": "string",
+      "default": "",
+      "description": "Active entry value. Entries before it are complete. Empty means none."
     },
     {
       "name": "orientation",
       "type": {
         "enum": [
-          "horizontal",
-          "vertical"
+          "vertical",
+          "horizontal"
         ]
       },
       "default": "vertical",
-      "description": "The orientation of the timeline.",
-      "tsType": "\"horizontal\" | \"vertical\" | undefined"
+      "description": "Layout of the entries."
     },
     {
-      "name": "value",
-      "type": "string",
-      "default": null,
-      "description": "Index or value of the active entry. Entries before it are completed.",
-      "tsType": "string | number | undefined"
-    },
-    {
-      "name": "defaultValue",
-      "type": "string",
-      "default": null,
-      "description": "Initial active entry when `value` is not set.",
-      "tsType": "string | number | undefined"
+      "name": "size",
+      "type": "size",
+      "default": "md",
+      "description": "Size of the indicators and spacing."
     },
     {
       "name": "reverse",
       "type": "bool",
       "default": false,
-      "description": "When `true`, entries are laid out in reverse order.",
-      "tsType": "boolean | undefined"
+      "description": "Lays the entries out newest first."
+    }
+  ],
+  "model": [
+    {
+      "name": "TimelineItem",
+      "fields": [
+        [
+          "value",
+          "string",
+          "",
+          "Identifier. Empty falls back to the index."
+        ],
+        [
+          "date",
+          "string",
+          "",
+          "Date text above the title."
+        ],
+        [
+          "title",
+          "string",
+          "",
+          "Entry title."
+        ],
+        [
+          "description",
+          "string",
+          "",
+          "Entry description."
+        ],
+        [
+          "icon",
+          "icon",
+          "",
+          "Icon in the indicator."
+        ],
+        [
+          "avatar",
+          "string",
+          "",
+          "Image URL in the indicator instead of the icon."
+        ]
+      ]
     }
   ],
   "slots": [
     {
       "name": "indicator",
-      "description": "Custom indicator content per entry. Replaces the avatar and icon.",
-      "bindings": {}
+      "description": "Replaces the avatar or icon. Context: item and index.",
+      "kind": "items",
+      "part": "TimelineItem"
     },
     {
       "name": "wrapper",
-      "description": "Custom wrapper content per entry. Replaces the date, title and description.",
-      "bindings": {}
+      "description": "Replaces date, title and description. Context: item and index.",
+      "kind": "items",
+      "part": "TimelineItem"
     },
     {
       "name": "date",
-      "description": "Custom date content per entry. Falls back to `item.date`.",
-      "bindings": {}
+      "description": "Replaces the date text. Falls back to item.date.",
+      "kind": "items",
+      "part": "TimelineItem"
     },
     {
       "name": "title",
-      "description": "Custom title content per entry. Falls back to `item.title`.",
-      "bindings": {}
+      "description": "Replaces the title. Falls back to item.title.",
+      "kind": "items",
+      "part": "TimelineItem"
     },
     {
       "name": "description",
-      "description": "Custom description content per entry. Falls back to `item.description`.",
-      "bindings": {}
+      "description": "Replaces the description. Falls back to item.description.",
+      "kind": "items",
+      "part": "TimelineItem"
     }
   ],
   "events": [],
+  "controlled": [],
+  "parts": [],
   "theme": {
     "slots": [
       "root",

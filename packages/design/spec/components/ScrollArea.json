@@ -6,7 +6,7 @@
     "slint": "done"
   },
   "excluded": null,
-  "description": "Slint is a token scrollbar over ScrollView.",
+  "description": "Scrolling region with overlay scrollbars. Slint: scroll-area.slint ScrollArea over the shared ScrollView (the compile check enforces it).",
   "aliases": [],
   "props": [
     {
@@ -19,26 +19,37 @@
         ]
       },
       "default": "vertical",
-      "description": "Which scrollbars are rendered. `both` renders vertical and horizontal bars.",
-      "tsType": "\"vertical\" | \"horizontal\" | \"both\""
+      "description": "Which scrollbars are shown."
     },
     {
       "name": "scrollHideDelay",
-      "type": "string",
+      "type": "int",
       "default": 600,
-      "description": "Scrollbar visibility delay in ms.",
-      "tsType": "number"
+      "description": "Time in ms before the scrollbars hide. Slint: planned."
     },
     {
       "name": "height",
+      "type": "length",
+      "default": 0,
+      "description": "Fixed height in px. 0 fills the parent."
+    },
+    {
+      "name": "aria-label",
       "type": "string",
-      "default": null,
-      "description": "Fixed height of the root. Numbers are treated as pixels.",
-      "tsType": "string | number"
+      "default": "Scrolling region",
+      "description": "Accessible name of the region."
     }
   ],
-  "slots": [],
+  "model": [],
+  "slots": [
+    {
+      "name": "children",
+      "description": "Scrolled content."
+    }
+  ],
   "events": [],
+  "controlled": [],
+  "parts": [],
   "theme": {
     "slots": [
       "root",

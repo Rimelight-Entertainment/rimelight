@@ -1,90 +1,50 @@
 {
   "name": "Callout",
-  "category": null,
+  "category": "feedback",
   "platforms": {
     "web": "done",
     "slint": "planned"
   },
   "excluded": null,
-  "description": "",
+  "description": "Inline notice in the flow of content: icon, title, description, optional actions and dismiss. Not a page strip (that is Banner). Slint has no Callout yet; build it from the Banner parts.",
   "aliases": [],
   "props": [
     {
       "name": "title",
       "type": "string",
-      "default": "undefined; the title is omitted when unset.",
-      "description": "Main title text of the callout. Use `titleSlot` for custom content.",
-      "tsType": "string | undefined"
-    },
-    {
-      "name": "description",
-      "type": "string",
-      "default": "undefined; the children are used as description when unset.",
-      "description": "Description text of the callout. Use `descriptionSlot` for custom content.",
-      "tsType": "string | undefined"
+      "default": "",
+      "description": "Title. Omitted when empty."
     },
     {
       "name": "icon",
-      "type": "string",
-      "default": "undefined; no icon is rendered when unset.",
-      "description": "Icon name (built-in name, `set:name`, or `i-<set>-<name>` class) displayed at the start of the callout.",
-      "tsType": "string | undefined"
+      "type": "icon",
+      "default": "",
+      "description": "Icon at the start. Empty means none."
     },
     {
       "name": "avatar",
       "type": "string",
-      "default": "undefined; no avatar is rendered when unset.",
-      "description": "Avatar configuration, or an image source URL.",
-      "tsType": "{ src: string; alt: string } | string | undefined"
+      "default": "",
+      "description": "Image URL shown at the start instead of the icon."
     },
     {
-      "name": "actions",
-      "type": "string",
-      "default": "undefined; no actions are rendered when unset.",
-      "description": "Action buttons. Rendered under the content when `orientation` is `vertical`, and next to the close button when `orientation` is `horizontal`.",
-      "tsType": "RLButtonProps[] | undefined"
+      "name": "color",
+      "type": "palette",
+      "default": "primary",
+      "description": "Intent colour."
     },
     {
-      "name": "dismissible",
-      "type": "bool",
-      "default": true,
-      "description": "Whether the callout shows a close button and can be dismissed.",
-      "tsType": "boolean | undefined"
-    },
-    {
-      "name": "closeIcon",
-      "type": "string",
-      "default": "x",
-      "description": "Icon name (built-in name, `set:name`, or `i-<set>-<name>` class) displayed in the close button.",
-      "tsType": "string | undefined"
-    },
-    {
-      "name": "open",
-      "type": "bool",
-      "default": "undefined; the callout is uncontrolled.",
-      "description": "Controlled open state. Dismissal sets it to `false` through `onOpenChange`.",
-      "tsType": "boolean | undefined"
-    },
-    {
-      "name": "defaultOpen",
-      "type": "bool",
-      "default": true,
-      "description": "Initial open state when uncontrolled.",
-      "tsType": "boolean | undefined"
-    },
-    {
-      "name": "onOpenChange",
-      "type": "string",
-      "default": null,
-      "description": "Called whenever the open state changes.",
-      "tsType": "((open: boolean) => void) | undefined"
-    },
-    {
-      "name": "onDismiss",
-      "type": "string",
-      "default": null,
-      "description": "Called after the callout is dismissed by the user.",
-      "tsType": "(() => void) | undefined"
+      "name": "variant",
+      "type": {
+        "enum": [
+          "solid",
+          "outline",
+          "soft",
+          "subtle"
+        ]
+      },
+      "default": "soft",
+      "description": "Surface style."
     },
     {
       "name": "orientation",
@@ -95,69 +55,103 @@
         ]
       },
       "default": "vertical",
-      "description": "Layout of the actions relative to the content.",
-      "tsType": "\"vertical\" | \"horizontal\" | undefined"
+      "description": "Vertical puts actions under the content; horizontal puts them next to the close control."
+    },
+    {
+      "name": "dismissible",
+      "type": "bool",
+      "default": true,
+      "description": "Shows the close control."
+    },
+    {
+      "name": "closeIcon",
+      "type": "icon",
+      "default": "x",
+      "description": "Icon of the close control."
+    },
+    {
+      "name": "open",
+      "type": "bool",
+      "default": true,
+      "description": "Controlled open state. Dismissal sets it to false through `openChange`."
+    },
+    {
+      "name": "defaultOpen",
+      "type": "bool",
+      "default": true,
+      "description": "Initial open state when uncontrolled."
     },
     {
       "name": "aria-label",
       "type": "string",
-      "default": null,
-      "description": "Accessible label of the callout, used when no title is rendered.",
-      "tsType": "string | undefined"
+      "default": "",
+      "description": "Accessible name when no title is rendered."
     },
     {
       "name": "aria-labelledby",
       "type": "string",
-      "default": null,
-      "description": "Id of the element that labels the callout. Overrides the title id.",
-      "tsType": "string | undefined"
+      "default": "",
+      "description": "Element id that labels the callout.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "DOM id reference; Slint uses the title."
     },
     {
       "name": "aria-describedby",
       "type": "string",
-      "default": null,
-      "description": "Id of the element that describes the callout. Overrides the description id.",
-      "tsType": "string | undefined"
+      "default": "",
+      "description": "Element id that describes the callout.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "DOM id reference; Slint uses the description."
     }
   ],
+  "model": [],
   "slots": [
     {
       "name": "icon",
-      "description": "Replaces the leading icon.",
-      "bindings": {}
-    },
-    {
-      "name": "title",
-      "description": "Replaces the title text.",
-      "bindings": {}
+      "description": "Replaces the leading icon."
     },
     {
       "name": "header",
-      "description": "Replaces the header, rendered between the title and the description.",
-      "bindings": {}
-    },
-    {
-      "name": "description",
-      "description": "Replaces the description text.",
-      "bindings": {}
-    },
-    {
-      "name": "actions",
-      "description": "Replaces the action buttons.",
-      "bindings": {}
+      "description": "Replaces the title, between title and description."
     },
     {
       "name": "close",
-      "description": "Replaces the close button.",
-      "bindings": {}
+      "description": "Replaces the close control."
     },
     {
-      "name": "avatar",
-      "description": "Replaces the avatar.",
-      "bindings": {}
+      "name": "children",
+      "description": "Description content."
     }
   ],
-  "events": [],
+  "events": [
+    {
+      "name": "dismiss",
+      "args": [],
+      "description": "Dismissed by the user."
+    },
+    {
+      "name": "action",
+      "args": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "description": "An action button was pressed."
+    }
+  ],
+  "controlled": [
+    {
+      "prop": "open",
+      "event": "openChange",
+      "default": true
+    }
+  ],
+  "parts": [],
   "theme": {
     "slots": [
       "root",

@@ -1,28 +1,14 @@
 {
   "name": "Drawer",
-  "category": null,
+  "category": "overlay",
   "platforms": {
     "web": "done",
     "slint": "planned"
   },
   "excluded": null,
-  "description": "",
+  "description": "Phone bottom sheet (also any edge). Same API as Slideover with `side` defaulting to bottom and a grabber. Slint: Drawer inherits Slideover with side bottom as its default and draws the grabber; see review O-6 for keeping both names.",
   "aliases": [],
   "props": [
-    {
-      "name": "open",
-      "type": "bool",
-      "default": null,
-      "description": "Controlled open state.",
-      "tsType": "boolean | undefined"
-    },
-    {
-      "name": "defaultOpen",
-      "type": "bool",
-      "default": false,
-      "description": "Initial open state when uncontrolled.",
-      "tsType": "boolean | undefined"
-    },
     {
       "name": "side",
       "type": {
@@ -34,80 +20,80 @@
         ]
       },
       "default": "bottom",
-      "description": "Edge of the viewport the drawer attaches to.",
-      "tsType": "\"bottom\" | \"top\" | \"left\" | \"right\" | undefined"
+      "description": "Edge the drawer attaches to."
     },
     {
-      "name": "title",
-      "type": "string",
-      "default": null,
-      "description": "Main title text. Use `titleSlot` for JSX.",
-      "tsType": "string | undefined"
+      "name": "open",
+      "type": "bool",
+      "default": false,
+      "description": "Controlled open state. Bind with `openChange`."
     },
     {
-      "name": "description",
-      "type": "string",
-      "default": null,
-      "description": "Explanation subtitle. Use `descriptionSlot` for JSX.",
-      "tsType": "string | undefined"
-    },
-    {
-      "name": "triggerLabel",
-      "type": "string",
-      "default": null,
-      "description": "Label of a default trigger button. Rendered only when `triggerSlot` is not set.",
-      "tsType": "string | undefined"
+      "name": "defaultOpen",
+      "type": "bool",
+      "default": false,
+      "description": "Initial open state when uncontrolled."
     },
     {
       "name": "dismissible",
       "type": "bool",
       "default": true,
-      "description": "Whether the drawer can be dismissed by the close button, Escape, or clicking the backdrop.",
-      "tsType": "boolean | undefined"
+      "description": "Close control, Escape and scrim press close the drawer."
     },
     {
       "name": "lockScroll",
       "type": "bool",
       "default": true,
-      "description": "Prevents body scrolling while open.",
-      "tsType": "boolean | undefined"
+      "description": "Locks document scrolling.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "DOM scroll lock."
     },
     {
-      "name": "onOpenChange",
+      "name": "aria-label",
       "type": "string",
-      "default": null,
-      "description": "Called whenever the open state changes.",
-      "tsType": "((open: boolean) => void) | undefined"
+      "default": "",
+      "description": "Accessible name when no ModalHeader title is used."
     }
   ],
+  "model": [],
   "slots": [
     {
-      "name": "default",
-      "description": "Body content.",
-      "bindings": {}
-    },
-    {
       "name": "trigger",
-      "description": "Trigger content. Rendered inside a clickable wrapper that opens the drawer.",
-      "bindings": {}
+      "description": "Element in the page that opens the drawer. Typed.",
+      "context": {
+        "open": "bool",
+        "toggle": "callback()"
+      }
     },
     {
-      "name": "title",
-      "description": "Title content. Takes precedence over the `title` string. Rendered only while open.",
-      "bindings": {}
-    },
-    {
-      "name": "description",
-      "description": "Description content. Takes precedence over the `description` string. Rendered only while open.",
-      "bindings": {}
-    },
-    {
-      "name": "footer",
-      "description": "Footer content. Rendered only while open.",
-      "bindings": {}
+      "name": "children",
+      "description": "Drawer content: ModalHeader, ModalBody and ModalFooter placed by the caller."
     }
   ],
-  "events": [],
+  "events": [
+    {
+      "name": "opened",
+      "args": [],
+      "description": "The slide-in ended."
+    },
+    {
+      "name": "closed",
+      "args": [],
+      "description": "The slide-out ended."
+    }
+  ],
+  "controlled": [
+    {
+      "prop": "open",
+      "event": "openChange",
+      "default": false
+    }
+  ],
+  "parts": [
+    "ModalHeader, ModalBody, ModalFooter (shared with Modal)"
+  ],
   "theme": {
     "slots": [
       "root",

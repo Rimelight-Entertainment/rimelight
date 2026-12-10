@@ -6,40 +6,50 @@
     "slint": "done"
   },
   "excluded": null,
-  "description": "Web is 1-based page with totalPages; Slint is 1-based page with total.",
+  "description": "Page controls for a numbered list of pages. Controlled page. Slint: pagination.slint (renames `total` to `totalPages`, `page-changed` to `pageChange`).",
   "aliases": [],
   "props": [
     {
       "name": "page",
-      "type": "string",
-      "default": null,
-      "description": "The current page (1-indexed). Setting it makes the component controlled.",
-      "tsType": "number | undefined"
+      "type": "int",
+      "default": 1,
+      "description": "Current page, 1-based. Controlled: bind with `pageChange`."
     },
     {
       "name": "defaultPage",
-      "type": "string",
+      "type": "int",
       "default": 1,
-      "description": "The initial page (1-indexed) when uncontrolled.",
-      "tsType": "number | undefined"
+      "description": "Initial page when uncontrolled."
     },
     {
       "name": "totalPages",
-      "type": "string",
+      "type": "int",
       "default": 1,
-      "description": "Total number of pages.",
-      "tsType": "number | undefined"
-    },
-    {
-      "name": "onValueChange",
-      "type": "string",
-      "default": null,
-      "description": "Called with the next page number when the user selects a page.",
-      "tsType": "((page: number) => void) | undefined"
+      "description": "Number of pages."
     }
   ],
+  "model": [],
   "slots": [],
-  "events": [],
+  "events": [
+    {
+      "name": "pageChange",
+      "args": [
+        {
+          "name": "page",
+          "type": "int"
+        }
+      ],
+      "description": "The user chose a page."
+    }
+  ],
+  "controlled": [
+    {
+      "prop": "page",
+      "event": "pageChange",
+      "default": 1
+    }
+  ],
+  "parts": [],
   "theme": {
     "slots": [
       "root",

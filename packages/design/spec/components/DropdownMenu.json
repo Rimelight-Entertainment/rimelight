@@ -3,112 +3,150 @@
   "category": "action",
   "platforms": {
     "web": "done",
-    "slint": "done"
+    "slint": "in-progress"
   },
   "excluded": null,
-  "description": "Slint Menu expands submenus one level inline.",
+  "description": "Menu of actions opened from a trigger. Items come from the `items` model; a caller that needs its own rows composes the exported `DropdownMenuPanel` and `MenuItemRow` parts. Anchored overlay (phase 0 spike).",
   "aliases": [
     "Menu"
   ],
   "props": [
     {
       "name": "items",
-      "type": "string",
-      "default": null,
-      "description": "The menu items array (single level or grouped array).",
-      "tsType": "DropdownMenuItem[] | DropdownMenuItem[][] | undefined"
+      "type": "[MenuItem]",
+      "default": [],
+      "description": "Rows of the menu. Separators, labels and checkbox items are rows of type `separator`, `label` and `checkbox`; there are no nested arrays (review O-5)."
     },
     {
-      "name": "label",
-      "type": "string",
-      "default": null,
-      "description": "The trigger button label.",
-      "tsType": "string | undefined"
+      "name": "align",
+      "type": {
+        "enum": [
+          "start",
+          "center",
+          "end"
+        ]
+      },
+      "default": "start",
+      "description": "Horizontal alignment of the menu to the trigger."
     },
     {
-      "name": "icon",
-      "type": "string",
-      "default": null,
-      "description": "Trigger button icon name.",
-      "tsType": "string | undefined"
+      "name": "side",
+      "type": {
+        "enum": [
+          "top",
+          "bottom",
+          "left",
+          "right"
+        ]
+      },
+      "default": "bottom",
+      "description": "Side of the trigger the menu opens on."
+    },
+    {
+      "name": "sideOffset",
+      "type": "length",
+      "default": 4,
+      "description": "Gap between trigger and menu, px. Web default not documented; 4 chosen (review)."
     },
     {
       "name": "hasArrow",
       "type": "bool",
       "default": false,
-      "description": "Display an arrow alongside the menu.",
-      "tsType": "boolean | undefined"
-    },
-    {
-      "name": "body",
-      "type": "string",
-      "default": null,
-      "description": "Content options like align and sideOffset.",
-      "tsType": "DropdownMenuContentOptions | undefined"
+      "description": "Draws an arrow from the menu to the trigger. Not in the Slint spike yet."
     },
     {
       "name": "disabled",
       "type": "bool",
       "default": false,
-      "description": "Disabled state.",
-      "tsType": "boolean | undefined"
+      "description": "Disables the trigger."
     },
     {
       "name": "open",
       "type": "bool",
-      "default": null,
-      "description": "Controlled open state.",
-      "tsType": "boolean | undefined"
+      "default": false,
+      "description": "Controlled open state. Bind with `openChange`."
     },
     {
       "name": "defaultOpen",
       "type": "bool",
       "default": false,
-      "description": "Initial open state when uncontrolled.",
-      "tsType": "boolean | undefined"
+      "description": "Initial open state when uncontrolled."
     },
     {
       "name": "aria-label",
       "type": "string",
-      "default": null,
-      "description": "Accessible name of the trigger button.",
-      "tsType": "string | undefined"
+      "default": "",
+      "description": "Accessible name of the trigger."
     },
     {
       "name": "aria-labelledby",
       "type": "string",
-      "default": null,
-      "description": "Id of the element that labels the trigger button.",
-      "tsType": "string | undefined"
+      "default": "",
+      "description": "Element id that labels the trigger.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "DOM id reference; Slint uses aria-label."
     },
     {
       "name": "aria-describedby",
       "type": "string",
-      "default": null,
-      "description": "Id of the element that describes the trigger button.",
-      "tsType": "string | undefined"
-    },
-    {
-      "name": "onOpenChange",
-      "type": "string",
-      "default": null,
-      "description": "Called whenever the open state changes.",
-      "tsType": "((open: boolean) => void) | undefined"
+      "default": "",
+      "description": "Element id that describes the trigger.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "DOM id reference; Slint uses aria-label."
     }
   ],
+  "model": [],
   "slots": [
     {
-      "name": "default",
-      "description": "Trigger content. Used when `triggerSlot` is not set; takes precedence over `label` and `icon`.",
-      "bindings": {}
-    },
-    {
       "name": "trigger",
-      "description": "Trigger content. Takes precedence over `children`, `label`, and `icon`.",
-      "bindings": {}
+      "description": "Element in the page that opens the menu. Required on Slint (typed slot has no default). Replaces the web label, icon and children trigger props.",
+      "context": {
+        "open": "bool",
+        "toggle": "callback()"
+      }
     }
   ],
-  "events": [],
+  "events": [
+    {
+      "name": "select",
+      "args": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "description": "A row was chosen. Closes the menu unless the row is a checkbox."
+    },
+    {
+      "name": "checkedChange",
+      "args": [
+        {
+          "name": "value",
+          "type": "string"
+        },
+        {
+          "name": "checked",
+          "type": "bool"
+        }
+      ],
+      "description": "A checkbox row changed. The menu stays open."
+    }
+  ],
+  "controlled": [
+    {
+      "prop": "open",
+      "event": "openChange",
+      "default": false
+    }
+  ],
+  "parts": [
+    "DropdownMenuPanel (exported popup with @children, for caller rows)",
+    "MenuItemRow (shared row part, see MenuItem)"
+  ],
   "theme": {
     "slots": [
       "root",

@@ -3,113 +3,109 @@
   "category": "overlay",
   "platforms": {
     "web": "done",
-    "slint": "done"
+    "slint": "in-progress"
   },
   "excluded": null,
-  "description": "Web slideover folder is merged here.",
+  "description": "Edge panel that slides in from one side of the window (a sidebar sheet). Modal family. Uses the Modal parts for its regions. Slint: Sheet renamed to Slideover; `placement` becomes `side`.",
   "aliases": [
     "Sheet"
   ],
   "props": [
     {
       "name": "side",
-      "type": "string",
+      "type": {
+        "enum": [
+          "top",
+          "right",
+          "bottom",
+          "left"
+        ]
+      },
       "default": "left",
-      "description": "Edge the sheet slides in from.",
-      "tsType": "SlideoverSide | undefined"
+      "description": "Edge the panel slides in from. Width or height comes from `class`."
     },
     {
       "name": "open",
       "type": "bool",
-      "default": null,
-      "description": "Controlled open state.",
-      "tsType": "boolean | undefined"
+      "default": false,
+      "description": "Controlled open state. Bind with `openChange`."
     },
     {
       "name": "defaultOpen",
       "type": "bool",
       "default": false,
-      "description": "Initial open state when uncontrolled.",
-      "tsType": "boolean | undefined"
-    },
-    {
-      "name": "title",
-      "type": "string",
-      "default": null,
-      "description": "Title of the sheet. Use `titleSlot` for JSX.",
-      "tsType": "string | undefined"
-    },
-    {
-      "name": "description",
-      "type": "string",
-      "default": null,
-      "description": "Description of the sheet. Use `descriptionSlot` for JSX.",
-      "tsType": "string | undefined"
-    },
-    {
-      "name": "triggerLabel",
-      "type": "string",
-      "default": null,
-      "description": "Label of a default trigger button. Rendered only when `triggerSlot` is not set.",
-      "tsType": "string | undefined"
+      "description": "Initial open state when uncontrolled."
     },
     {
       "name": "dismissible",
       "type": "bool",
       "default": true,
-      "description": "Whether the sheet can be dismissed by the close button, Escape, or clicking the backdrop.",
-      "tsType": "boolean | undefined"
+      "description": "Close control, Escape and scrim press close the panel."
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "default": "",
+      "description": "Accessible name when no ModalHeader title is used."
+    },
+    {
+      "name": "portal",
+      "type": "bool",
+      "default": true,
+      "description": "Renders into a portal.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "DOM portal."
     },
     {
       "name": "unmountOnHide",
       "type": "bool",
       "default": true,
-      "description": "Keep content mounted in the DOM when hidden.",
-      "tsType": "boolean | undefined"
-    },
-    {
-      "name": "portal",
-      "type": "string",
-      "default": true,
-      "description": "Render in a portal attached to `document.body` or the given element. Set to false to render inline.",
-      "tsType": "boolean | HTMLElement | undefined"
-    },
-    {
-      "name": "onOpenChange",
-      "type": "string",
-      "default": null,
-      "description": "Called whenever the open state changes.",
-      "tsType": "((open: boolean) => void) | undefined"
+      "description": "Removes the panel from the DOM while closed.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "DOM detail."
     }
   ],
+  "model": [],
   "slots": [
     {
-      "name": "default",
-      "description": "Body content of the sheet.",
-      "bindings": {}
-    },
-    {
       "name": "trigger",
-      "description": "Trigger element. Replaces the default trigger button.",
-      "bindings": {}
+      "description": "Element in the page that opens the panel. Typed.",
+      "context": {
+        "open": "bool",
+        "toggle": "callback()"
+      }
     },
     {
-      "name": "title",
-      "description": "Title content. Takes precedence over the `title` string.",
-      "bindings": {}
-    },
-    {
-      "name": "description",
-      "description": "Description content. Takes precedence over the `description` string.",
-      "bindings": {}
-    },
-    {
-      "name": "footer",
-      "description": "Footer content rendered below the body.",
-      "bindings": {}
+      "name": "children",
+      "description": "Panel content: ModalHeader, ModalBody and ModalFooter placed by the caller."
     }
   ],
-  "events": [],
+  "events": [
+    {
+      "name": "opened",
+      "args": [],
+      "description": "The slide-in ended."
+    },
+    {
+      "name": "closed",
+      "args": [],
+      "description": "The slide-out ended."
+    }
+  ],
+  "controlled": [
+    {
+      "prop": "open",
+      "event": "openChange",
+      "default": false
+    }
+  ],
+  "parts": [
+    "ModalHeader, ModalBody, ModalFooter (shared with Modal)"
+  ],
   "theme": {
     "slots": [
       "root",

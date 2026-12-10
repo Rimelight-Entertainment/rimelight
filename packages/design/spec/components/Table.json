@@ -3,14 +3,366 @@
   "category": "data",
   "platforms": {
     "web": "done",
-    "slint": "done"
+    "slint": "in-progress"
   },
   "excluded": null,
-  "description": "Web is headless (TanStack-style column definitions).",
+  "description": "Rows and columns with sorting, selection, empty and loading states. Shared core only; the web table has about 60 more props (grouping, pinning, resizing, reordering, editing, virtualisation, export, imperative api). Those are listed as deferred web-only and need owner decisions (review O-12). Slint: table.slint.",
   "aliases": [],
-  "props": [],
-  "slots": [],
-  "events": [],
+  "props": [
+    {
+      "name": "caption",
+      "type": "string",
+      "default": "",
+      "description": "Accessible caption of the table."
+    },
+    {
+      "name": "sortColumn",
+      "type": "string",
+      "default": "",
+      "description": "Column id being sorted. Controlled with `sortChange`."
+    },
+    {
+      "name": "sortDescending",
+      "type": "bool",
+      "default": false,
+      "description": "Sort direction."
+    },
+    {
+      "name": "selected",
+      "type": "[string]",
+      "default": [],
+      "description": "Selected row ids. Controlled with `selectionChange`. Web: rowSelection record."
+    },
+    {
+      "name": "striped",
+      "type": "bool",
+      "default": false,
+      "description": "Alternating row background."
+    },
+    {
+      "name": "bordered",
+      "type": "bool",
+      "default": false,
+      "description": "Cell borders."
+    },
+    {
+      "name": "hoverable",
+      "type": "bool",
+      "default": true,
+      "description": "Highlights the row under the pointer."
+    },
+    {
+      "name": "sticky",
+      "type": {
+        "enum": [
+          "none",
+          "header",
+          "footer",
+          "both"
+        ]
+      },
+      "default": "none",
+      "description": "Keeps the header and/or footer visible while scrolling."
+    },
+    {
+      "name": "loading",
+      "type": "bool",
+      "default": false,
+      "description": "Shows the loading state instead of rows."
+    },
+    {
+      "name": "empty",
+      "type": "string",
+      "default": "No data available",
+      "description": "Text when there are no rows."
+    },
+    {
+      "name": "searchable",
+      "type": "bool",
+      "default": false,
+      "description": "Shows a filter field in the toolbar."
+    },
+    {
+      "name": "searchPlaceholder",
+      "type": "string",
+      "default": "Filter table...",
+      "description": "Placeholder of the filter field."
+    },
+    {
+      "name": "virtualize",
+      "type": "bool",
+      "default": false,
+      "description": "Renders only visible rows. Slint ListView does this natively."
+    },
+    {
+      "name": "grouping",
+      "type": "[string]",
+      "default": [],
+      "description": "Group by column ids.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "Deferred (review O-12). Web only until decided."
+    },
+    {
+      "name": "columnPinning",
+      "type": "object",
+      "default": {},
+      "description": "Pinned columns.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "Deferred (review O-12). Web only until decided."
+    },
+    {
+      "name": "rowPinning",
+      "type": "object",
+      "default": {},
+      "description": "Pinned rows.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "Deferred (review O-12). Web only until decided."
+    },
+    {
+      "name": "columnResizing",
+      "type": "bool",
+      "default": false,
+      "description": "Drag column edges.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "Deferred (review O-12). Web only until decided."
+    },
+    {
+      "name": "columnReordering",
+      "type": "bool",
+      "default": false,
+      "description": "Drag columns to reorder.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "Deferred (review O-12). Web only until decided."
+    },
+    {
+      "name": "rowReordering",
+      "type": "bool",
+      "default": false,
+      "description": "Drag rows to reorder.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "Deferred (review O-12). Web only until decided."
+    },
+    {
+      "name": "editing",
+      "type": "bool",
+      "default": false,
+      "description": "Editable cells.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "Deferred (review O-12). Web only until decided."
+    },
+    {
+      "name": "exportable",
+      "type": "bool",
+      "default": false,
+      "description": "CSV and JSON export menu.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "Deferred (review O-12). Web only until decided."
+    },
+    {
+      "name": "columnVisibility",
+      "type": "object",
+      "default": {},
+      "description": "Show or hide columns.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "Deferred (review O-12). Web only until decided."
+    },
+    {
+      "name": "pagination",
+      "type": "object",
+      "default": {},
+      "description": "Page index and size. Use the Pagination component beside the table instead.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "Deferred (review O-12). Web only until decided."
+    },
+    {
+      "name": "onApi",
+      "type": "callback",
+      "default": "",
+      "description": "Imperative API.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "Web only: an imperative handle has no Slint equivalent."
+    }
+  ],
+  "model": [
+    {
+      "name": "TableColumn",
+      "fields": [
+        [
+          "id",
+          "string",
+          "",
+          "Unique column id."
+        ],
+        [
+          "header",
+          "string",
+          "",
+          "Header text."
+        ],
+        [
+          "field",
+          "string",
+          "",
+          "Row field the cell shows as text."
+        ],
+        [
+          "width",
+          "length",
+          0,
+          "Width in px. 0 sizes to content."
+        ],
+        [
+          "sortable",
+          "bool",
+          false,
+          "The column can be sorted."
+        ]
+      ]
+    },
+    {
+      "name": "TableRow",
+      "fields": [
+        [
+          "id",
+          "string",
+          "",
+          "Unique row id, used by `selected` and events."
+        ],
+        [
+          "cells",
+          "[string]",
+          [],
+          "Cell texts in column order (Slint). Web reads the data object by accessor; the spec maps both."
+        ],
+        [
+          "disabled",
+          "bool",
+          false,
+          "Row cannot be selected."
+        ]
+      ]
+    }
+  ],
+  "slots": [
+    {
+      "name": "toolbar",
+      "description": "Replaces the toolbar above the table."
+    },
+    {
+      "name": "empty",
+      "description": "Replaces the empty text."
+    },
+    {
+      "name": "loading",
+      "description": "Replaces the loading state."
+    },
+    {
+      "name": "cell",
+      "description": "Renders one cell of a column. Context: the row and column.",
+      "kind": "items",
+      "part": "TableCell"
+    },
+    {
+      "name": "expanded",
+      "description": "Content under an expanded row. Web only until decided (review O-12).",
+      "kind": "items",
+      "part": "TableRow"
+    }
+  ],
+  "events": [
+    {
+      "name": "select",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        }
+      ],
+      "description": "A row was picked."
+    },
+    {
+      "name": "rowActivate",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        }
+      ],
+      "description": "A row was activated (Enter or double click)."
+    },
+    {
+      "name": "sortChange",
+      "args": [
+        {
+          "name": "column",
+          "type": "string"
+        },
+        {
+          "name": "descending",
+          "type": "bool"
+        }
+      ],
+      "description": "The user asked to sort."
+    },
+    {
+      "name": "selectionChange",
+      "args": [
+        {
+          "name": "ids",
+          "type": "[string]"
+        }
+      ],
+      "description": "The selection changed."
+    },
+    {
+      "name": "contextMenu",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        }
+      ],
+      "description": "A row was right clicked."
+    }
+  ],
+  "controlled": [
+    {
+      "prop": "sortColumn",
+      "event": "sortChange",
+      "default": ""
+    },
+    {
+      "prop": "selected",
+      "event": "selectionChange",
+      "default": []
+    }
+  ],
+  "parts": [
+    "TableCell",
+    "TableRow"
+  ],
   "theme": {
     "slots": [
       "root",

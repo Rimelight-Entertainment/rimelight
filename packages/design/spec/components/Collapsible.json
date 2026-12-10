@@ -6,58 +6,61 @@
     "slint": "planned"
   },
   "excluded": null,
-  "description": "Web-only single disclosure.",
+  "description": "Single section that shows or hides its content from a trigger. Same behaviour as one Accordion item; Slint has no implementation yet (review O-10: keep or fold into Accordion).",
   "aliases": [],
   "props": [
     {
-      "name": "disabled",
+      "name": "open",
       "type": "bool",
       "default": false,
-      "description": "When `true`, prevents the user from interacting with the collapsible.",
-      "tsType": "boolean | undefined"
+      "description": "Controlled open state. Bind with `openChange`."
     },
     {
       "name": "defaultOpen",
       "type": "bool",
       "default": false,
-      "description": "The open state when initially rendered, when uncontrolled.",
-      "tsType": "boolean | undefined"
+      "description": "Initial open state when uncontrolled."
     },
     {
-      "name": "open",
+      "name": "disabled",
       "type": "bool",
-      "default": null,
-      "description": "The controlled open state. Pair with `onOpenChange`.",
-      "tsType": "boolean | undefined"
-    },
-    {
-      "name": "onOpenChange",
-      "type": "string",
-      "default": null,
-      "description": "Called with the next open state when the user toggles the collapsible.",
-      "tsType": "((open: boolean) => void) | undefined"
+      "default": false,
+      "description": "Prevents toggling."
     },
     {
       "name": "unmountOnHide",
       "type": "bool",
       "default": true,
-      "description": "When `true`, the content is unmounted while closed. When `false`, it stays mounted and is hidden.",
-      "tsType": "boolean | undefined"
+      "description": "Removes the content from the DOM while closed.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "DOM detail."
     }
   ],
+  "model": [],
   "slots": [
     {
       "name": "trigger",
-      "description": "Trigger element. Receives `{ open }`. When set, `children` renders as the content.",
-      "bindings": {}
+      "description": "Element that toggles the content. Typed: receives `open`.",
+      "context": {
+        "open": "bool"
+      }
     },
     {
-      "name": "body",
-      "description": "Body element. Receives `{ open }`. When set, `children` renders as the trigger unless `triggerSlot` is set.",
-      "bindings": {}
+      "name": "children",
+      "description": "Content shown while open."
     }
   ],
   "events": [],
+  "controlled": [
+    {
+      "prop": "open",
+      "event": "openChange",
+      "default": false
+    }
+  ],
+  "parts": [],
   "theme": {
     "slots": [
       "root",

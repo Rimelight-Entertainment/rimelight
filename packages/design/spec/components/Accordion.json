@@ -3,25 +3,17 @@
   "category": "layout",
   "platforms": {
     "web": "done",
-    "slint": "done"
+    "slint": "in-progress"
   },
   "excluded": null,
-  "description": "Web single or multiple via type; Slint single via open-index or multiple.",
+  "description": "Stacked sections that open one at a time or several at once. Items from the `items` model; the open values are a controlled list. Slint: accordion.slint (uses open-index today; moves to `value`).",
   "aliases": [],
   "props": [
     {
       "name": "items",
-      "type": "string",
-      "default": null,
-      "description": "An array of accordion items to render.",
-      "tsType": "AccordionItem[] | undefined"
-    },
-    {
-      "name": "summary",
-      "type": "string",
-      "default": null,
-      "description": "The summary text displayed when the accordion is collapsed (single-item usage, no `items`).",
-      "tsType": "string | undefined"
+      "type": "[AccordionItem]",
+      "default": [],
+      "description": "Sections, in order."
     },
     {
       "name": "type",
@@ -32,84 +24,142 @@
         ]
       },
       "default": "single",
-      "description": "Whether one or several items can be open at a time.",
-      "tsType": "\"single\" | \"multiple\" | undefined"
+      "description": "Whether one or several items may be open."
     },
     {
       "name": "collapsible",
       "type": "bool",
       "default": true,
-      "description": "When `type` is `\"single\"`, allows closing the open item by clicking its trigger. Ignored when `type` is `\"multiple\"`.",
-      "tsType": "boolean | undefined"
-    },
-    {
-      "name": "defaultValue",
-      "type": "string",
-      "default": null,
-      "description": "Initially open value(s) when uncontrolled. A string for `type=\"single\"`, an array for `type=\"multiple\"`.",
-      "tsType": "string | string[] | undefined"
+      "description": "In single mode, the open item can be closed by its trigger."
     },
     {
       "name": "value",
-      "type": "string",
-      "default": null,
-      "description": "Controlled open value(s). A string for `type=\"single\"`, an array for `type=\"multiple\"`. Pair with `onValueChange`.",
-      "tsType": "string | string[] | undefined"
+      "type": "[string]",
+      "default": [],
+      "description": "Open item values. Controlled: bind with `valueChange`. Single mode uses the first value (review O-9: web string form removed)."
     },
     {
-      "name": "onValueChange",
-      "type": "string",
-      "default": null,
-      "description": "Called with the next open value(s) whenever the user changes them.",
-      "tsType": "((value: AccordionValue) => void) | undefined"
+      "name": "defaultValue",
+      "type": "[string]",
+      "default": [],
+      "description": "Initially open values when uncontrolled."
     },
     {
       "name": "trailingIcon",
-      "type": "string",
+      "type": "icon",
       "default": "chevron-down",
-      "description": "Icon name displayed on the right side of each trigger, resolved via RLIcon.",
-      "tsType": "string | undefined"
+      "description": "Icon on the right of each trigger. Overridden per item."
     },
     {
       "name": "disabled",
       "type": "bool",
       "default": false,
-      "description": "Prevents the user from interacting with the accordion and all its items.",
-      "tsType": "boolean | undefined"
+      "description": "Disables the whole accordion."
     },
     {
       "name": "unmountOnHide",
       "type": "bool",
       "default": true,
-      "description": "When `true`, collapsed content is unmounted from the DOM. When `false`, content stays mounted and is hidden natively by the closed `<details>`.",
-      "tsType": "boolean | undefined"
+      "description": "Removes closed content from the DOM.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "DOM detail; Slint builds only open content."
     },
     {
       "name": "name",
       "type": "string",
-      "default": null,
-      "description": "Explicit native group name for the `<details>` items. When omitted no `name` renders, so independent accordions never merge into one native group.",
-      "tsType": "string | undefined"
+      "default": "",
+      "description": "Native group name for the details elements.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "DOM detail; native has no details element."
+    }
+  ],
+  "model": [
+    {
+      "name": "AccordionItem",
+      "fields": [
+        [
+          "value",
+          "string",
+          "",
+          "Identifier. Empty falls back to the index."
+        ],
+        [
+          "label",
+          "string",
+          "",
+          "Trigger text."
+        ],
+        [
+          "icon",
+          "icon",
+          "",
+          "Icon before the label."
+        ],
+        [
+          "trailingIcon",
+          "icon",
+          "",
+          "Overrides the list trailingIcon for this item."
+        ],
+        [
+          "content",
+          "string",
+          "",
+          "Body text when open."
+        ],
+        [
+          "disabled",
+          "bool",
+          false,
+          "Disables this item."
+        ]
+      ]
     }
   ],
   "slots": [
     {
       "name": "leading",
-      "description": "Custom leading content per item. Falls back to `item.icon`.",
-      "bindings": {}
+      "description": "Content before each label. Context: the item and its index.",
+      "kind": "items",
+      "part": "AccordionItem"
     },
     {
       "name": "trailing",
-      "description": "Custom trailing content per item. Falls back to the `trailingIcon` prop or `item.trailingIcon`.",
-      "bindings": {}
+      "description": "Content after each label. Context: the item and its index.",
+      "kind": "items",
+      "part": "AccordionItem"
     },
     {
       "name": "body",
-      "description": "Custom body content per item. Falls back to `item.content`.",
-      "bindings": {}
+      "description": "Content of an open item. Context: the item and its index. Default: item.content.",
+      "kind": "items",
+      "part": "AccordionItem"
     }
   ],
-  "events": [],
+  "events": [
+    {
+      "name": "valueChange",
+      "args": [
+        {
+          "name": "value",
+          "type": "[string]"
+        }
+      ],
+      "description": "The user changed the open items."
+    }
+  ],
+  "controlled": [
+    {
+      "prop": "value",
+      "event": "valueChange",
+      "default": []
+    }
+  ],
+  "parts": [],
   "theme": {
     "slots": [
       "root",

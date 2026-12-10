@@ -3,118 +3,69 @@
   "category": "overlay",
   "platforms": {
     "web": "done",
-    "slint": "done"
+    "slint": "in-progress"
   },
   "excluded": null,
-  "description": "Web confirm folder is merged here (AlertDialog).",
+  "description": "Dialog over the page with a scrim. Modal overlay: the popup holds `@children`, and header, body and footer are the exported parts ModalHeader, ModalBody and ModalFooter. Confirm is a preset of this component. Slint: spike modal.slint and dialog.slint `Dialog`.",
   "aliases": [
     "Dialog"
   ],
   "props": [
     {
-      "name": "title",
-      "type": "string",
-      "default": null,
-      "description": "Heading rendered in the default header. Ignored when `titleSlot` or `headerSlot` is set.",
-      "tsType": "string | undefined"
-    },
-    {
-      "name": "description",
-      "type": "string",
-      "default": null,
-      "description": "Description rendered under the title. Ignored when `descriptionSlot` or `headerSlot` is set.",
-      "tsType": "string | undefined"
+      "name": "size",
+      "type": {
+        "enum": [
+          "xs",
+          "sm",
+          "md",
+          "lg",
+          "xl"
+        ]
+      },
+      "default": "md",
+      "description": "Width preset of the dialog content."
     },
     {
       "name": "open",
       "type": "bool",
-      "default": null,
-      "description": "Controlled open state. Pair with `onOpenChange`.",
-      "tsType": "boolean | undefined"
+      "default": false,
+      "description": "Controlled open state. Bind with `openChange`."
     },
     {
       "name": "defaultOpen",
       "type": "bool",
-      "default": null,
-      "description": "Initial open state when uncontrolled.",
-      "tsType": "boolean | undefined"
-    },
-    {
-      "name": "size",
-      "type": "string",
-      "default": null,
-      "description": "Width of the dialog content.",
-      "tsType": "ModalSize | undefined"
-    },
-    {
-      "name": "backdrop",
-      "type": "bool",
-      "default": null,
-      "description": "Renders a scrim behind the dialog. Disable it for a fully transparent overlay.",
-      "tsType": "boolean | undefined"
-    },
-    {
-      "name": "scrollable",
-      "type": "bool",
-      "default": null,
-      "description": "Lets the overlay scroll so tall dialogs stay reachable.",
-      "tsType": "boolean | undefined"
-    },
-    {
-      "name": "transition",
-      "type": "bool",
-      "default": null,
-      "description": "Animates the overlay and content when opening and closing.",
-      "tsType": "boolean | undefined"
-    },
-    {
-      "name": "fullscreen",
-      "type": "bool",
-      "default": null,
-      "description": "Stretches the dialog to fill the viewport.",
-      "tsType": "boolean | undefined"
-    },
-    {
-      "name": "modal",
-      "type": "bool",
-      "default": null,
-      "description": "When true, the dialog blocks interaction with the page and is announced as modal. When false, the overlay ignores pointer events so outside content stays interactive.",
-      "tsType": "boolean | undefined"
-    },
-    {
-      "name": "portal",
-      "type": "string",
-      "default": null,
-      "description": "Renders the dialog into a portal. Pass an element to choose the mount target.",
-      "tsType": "boolean | HTMLElement | undefined"
+      "default": false,
+      "description": "Initial open state when uncontrolled. Slint: set once."
     },
     {
       "name": "dismissible",
       "type": "bool",
-      "default": null,
-      "description": "Allows Escape, the close control, and outside clicks to close the dialog.",
-      "tsType": "boolean | undefined"
+      "default": true,
+      "description": "Escape, the close control and a scrim press close the dialog."
     },
     {
-      "name": "lockScroll",
+      "name": "backdrop",
       "type": "bool",
-      "default": null,
-      "description": "Locks document scrolling while the modal is open.",
-      "tsType": "boolean | undefined"
+      "default": true,
+      "description": "Draws the scrim. Off gives a transparent overlay that still blocks input."
     },
     {
-      "name": "unmountOnHide",
+      "name": "scrollable",
       "type": "bool",
-      "default": null,
-      "description": "Removes the dialog from the DOM while closed instead of hiding it.",
-      "tsType": "boolean | undefined"
+      "default": false,
+      "description": "Scrolls the overlay so tall dialogs stay reachable."
     },
     {
-      "name": "triggerLabel",
-      "type": "string",
-      "default": null,
-      "description": "Label for the default trigger button. Ignored when `triggerSlot` is set.",
-      "tsType": "string | undefined"
+      "name": "transition",
+      "type": "bool",
+      "default": true,
+      "description": "Animates opening and closing."
+    },
+    {
+      "name": "fullscreen",
+      "type": "bool",
+      "default": false,
+      "description": "Fills the viewport."
     },
     {
       "name": "role",
@@ -124,115 +75,118 @@
           "alertdialog"
         ]
       },
-      "default": null,
-      "description": "ARIA role of the dialog element.",
-      "tsType": "\"dialog\" | \"alertdialog\" | undefined"
+      "default": "dialog",
+      "description": "ARIA role. Confirm uses alertdialog."
     },
     {
       "name": "aria-label",
       "type": "string",
-      "default": null,
-      "description": "",
-      "tsType": "string | undefined"
+      "default": "",
+      "description": "Accessible name of the dialog when no ModalHeader title is used."
     },
     {
       "name": "aria-labelledby",
       "type": "string",
-      "default": null,
-      "description": "",
-      "tsType": "string | undefined"
+      "default": "",
+      "description": "Element id that labels the dialog.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "DOM id reference; Slint names the dialog from the ModalHeader title."
     },
     {
       "name": "aria-describedby",
       "type": "string",
-      "default": null,
-      "description": "",
-      "tsType": "string | undefined"
+      "default": "",
+      "description": "Element id that describes the dialog.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "DOM id reference; Slint uses the ModalHeader description."
     },
     {
-      "name": "onOpenChange",
-      "type": "string",
-      "default": null,
-      "description": "Called whenever the open state changes.",
-      "tsType": "((open: boolean) => void) | undefined"
+      "name": "modal",
+      "type": "bool",
+      "default": true,
+      "description": "Blocks interaction with the page. Non-modal dialogs are not a native popup.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "Native popups are always modal; use Popover or Toast for non-modal content."
     },
     {
-      "name": "onEnter",
-      "type": "string",
-      "default": null,
-      "description": "Called when the enter transition starts.",
-      "tsType": "(() => void) | undefined"
+      "name": "lockScroll",
+      "type": "bool",
+      "default": true,
+      "description": "Locks document scrolling while open.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "DOM scroll lock; native windows have no document scroll."
     },
     {
-      "name": "onAfterEnter",
-      "type": "string",
-      "default": null,
-      "description": "Called when the enter transition ends.",
-      "tsType": "(() => void) | undefined"
+      "name": "portal",
+      "type": "bool",
+      "default": true,
+      "description": "Renders into a portal; pass an element to choose the mount target.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "DOM portal; native popups are top-level."
     },
     {
-      "name": "onLeave",
-      "type": "string",
-      "default": null,
-      "description": "Called when the leave transition starts.",
-      "tsType": "(() => void) | undefined"
-    },
-    {
-      "name": "onAfterLeave",
-      "type": "string",
-      "default": null,
-      "description": "Called when the leave transition ends.",
-      "tsType": "(() => void) | undefined"
+      "name": "unmountOnHide",
+      "type": "bool",
+      "default": true,
+      "description": "Removes the dialog from the DOM while closed.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "DOM detail; native popups exist only while shown."
     }
   ],
+  "model": [],
   "slots": [
     {
-      "name": "default",
-      "description": "Body content. Used when `bodySlot` is not set.",
-      "bindings": {}
-    },
-    {
       "name": "trigger",
-      "description": "Replaces the default trigger button.",
-      "bindings": {}
+      "description": "Element in the page that opens the dialog. Typed: receives `open` and `toggle()`. Replaces triggerLabel and triggerSlot.",
+      "context": {
+        "open": "bool",
+        "toggle": "callback()"
+      }
     },
     {
-      "name": "header",
-      "description": "Replaces the whole header.",
-      "bindings": {}
-    },
-    {
-      "name": "title",
-      "description": "Replaces the title.",
-      "bindings": {}
-    },
-    {
-      "name": "description",
-      "description": "Replaces the description.",
-      "bindings": {}
-    },
-    {
-      "name": "actions",
-      "description": "Content rendered on the trailing side of the header, before the close control.",
-      "bindings": {}
-    },
-    {
-      "name": "close",
-      "description": "Replaces the default close control.",
-      "bindings": {}
-    },
-    {
-      "name": "body",
-      "description": "Replaces the body content. Takes precedence over `children`.",
-      "bindings": {}
-    },
-    {
-      "name": "footer",
-      "description": "Footer content rendered below the body.",
-      "bindings": {}
+      "name": "children",
+      "description": "Dialog content: ModalHeader, ModalBody and ModalFooter placed by the caller. The close control is drawn by Modal when dismissible."
     }
   ],
-  "events": [],
+  "events": [
+    {
+      "name": "opened",
+      "args": [],
+      "description": "The enter transition ended (Slint: shown)."
+    },
+    {
+      "name": "closed",
+      "args": [],
+      "description": "The leave transition ended (Slint: hidden)."
+    }
+  ],
+  "controlled": [
+    {
+      "prop": "open",
+      "event": "openChange",
+      "default": false
+    }
+  ],
+  "parts": [
+    "ModalHeader: props title (string), description (string); @children are trailing actions. Replaces headerSlot, titleSlot, descriptionSlot, actionsSlot.",
+    "ModalBody: @children. Scrolls when the dialog is not scrollable. Replaces bodySlot.",
+    "ModalFooter: @children, placed below the body. Replaces footerSlot."
+  ],
+  "strings": [
+    "close"
+  ],
   "theme": {
     "slots": [
       "root",

@@ -3,89 +3,92 @@
   "category": "feedback",
   "platforms": {
     "web": "done",
-    "slint": "done"
+    "slint": "in-progress"
   },
   "excluded": null,
-  "description": "Web error renders HTTP-like status pages.",
+  "description": "Error page or panel: status, icon, title, description, details and actions. The web reads the thrown error for status and details; Slint takes them as values. Slint: error-state.slint `ErrorState`, renamed to Error.",
   "aliases": [
     "ErrorState"
   ],
   "props": [
     {
       "name": "status",
-      "type": "string",
-      "default": "read from `error` (an `HttpError`), otherwise 500.",
-      "description": "HTTP status code. Picks the default icon, color and title.",
-      "tsType": "number"
-    },
-    {
-      "name": "error",
-      "type": "string",
-      "default": null,
-      "description": "The thrown value. Used for the status, for an exposed `HttpError` message, and for the details panel in development.",
-      "tsType": "unknown"
+      "type": "int",
+      "default": 500,
+      "description": "HTTP-style status. Picks the default icon, colour and title. The web reads it from the error when unset."
     },
     {
       "name": "title",
       "type": "string",
-      "default": "a generic title for the status.",
-      "description": "Title text.",
-      "tsType": "string"
+      "default": "",
+      "description": "Heading. Empty uses a generic title for the status."
     },
     {
       "name": "description",
       "type": "string",
-      "default": "an exposed `HttpError` message, otherwise a generic one for the status.",
-      "description": "Description text.",
-      "tsType": "string"
+      "default": "",
+      "description": "Text under the heading. Empty uses a generic message."
     },
     {
       "name": "icon",
+      "type": "icon",
+      "default": "",
+      "description": "Icon. Empty uses an icon for the status."
+    },
+    {
+      "name": "details",
       "type": "string",
-      "default": "an icon for the status.",
-      "description": "Icon name.",
-      "tsType": "string"
+      "default": "",
+      "description": "Technical detail shown in a collapsible panel. Web: from the error in development."
     },
     {
       "name": "hideStatus",
       "type": "bool",
       "default": false,
-      "description": "Hide the status pill.",
-      "tsType": "boolean"
+      "description": "Hides the status pill."
     },
     {
       "name": "actions",
-      "type": "string",
-      "default": "a single \"Go home\" link to `/` (localized automatically); pass `[]` for none.",
-      "description": "Buttons below the text.",
-      "tsType": "ErrorAction[]"
+      "type": "[ActionButton]",
+      "default": [],
+      "description": "Buttons under the text. Empty means none; the web default is one Go home link."
     },
     {
-      "name": "hasDetails",
-      "type": "bool",
-      "default": "true only in development.",
-      "description": "Show the error message and stack.",
-      "tsType": "boolean"
+      "name": "error",
+      "type": "object",
+      "default": {},
+      "description": "The thrown value.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "Not serialisable; the web reads status and details from it. Slint takes `details`."
     }
   ],
+  "model": [],
   "slots": [
     {
       "name": "icon",
-      "description": "Replaces the icon box.",
-      "bindings": {}
-    },
-    {
-      "name": "actions",
-      "description": "Replaces the action buttons.",
-      "bindings": {}
+      "description": "Replaces the icon box."
     },
     {
       "name": "footer",
-      "description": "Content at the bottom of the card.",
-      "bindings": {}
+      "description": "Content at the bottom of the card."
     }
   ],
-  "events": [],
+  "events": [
+    {
+      "name": "action",
+      "args": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "description": "An action button was pressed."
+    }
+  ],
+  "controlled": [],
+  "parts": [],
   "theme": {
     "slots": [
       "root",

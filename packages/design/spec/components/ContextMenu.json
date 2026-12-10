@@ -6,197 +6,235 @@
     "slint": "done"
   },
   "excluded": null,
-  "description": "Web is positioned by x/y; Slint opens on pointer right press, Menu key or Shift+F10.",
+  "description": "Menu opened by the pointer (right click or long press) on a region. The region is the `trigger` slot. Same MenuItem model and rows as DropdownMenu. Slint: menu.slint ContextMenu.",
   "aliases": [],
   "props": [
     {
-      "name": "as",
-      "type": "string",
-      "default": "div",
-      "description": "Element or component the root should render as.",
-      "tsType": "ValidComponent | undefined"
+      "name": "items",
+      "type": "[MenuItem]",
+      "default": [],
+      "description": "Rows of the menu. Submenus use `children` on a MenuItem of type `item` (Slint: flat list with parent ids)."
     },
     {
       "name": "align",
-      "type": "string",
+      "type": {
+        "enum": [
+          "start",
+          "center",
+          "end"
+        ]
+      },
       "default": "start",
-      "description": "Alignment along the cross axis.",
-      "tsType": "ContextMenuAlign | undefined"
+      "description": "Alignment along the cross axis."
+    },
+    {
+      "name": "placement",
+      "type": {
+        "enum": [
+          "top",
+          "right",
+          "bottom",
+          "left"
+        ]
+      },
+      "default": "right",
+      "description": "Preferred side relative to the pointer."
+    },
+    {
+      "name": "size",
+      "type": "size",
+      "default": "md",
+      "description": "Visual size of the rows."
+    },
+    {
+      "name": "open",
+      "type": "bool",
+      "default": false,
+      "description": "Controlled open state. Bind with `openChange`."
     },
     {
       "name": "defaultOpen",
       "type": "bool",
       "default": false,
-      "description": "Initial open state when uncontrolled.",
-      "tsType": "boolean | undefined"
-    },
-    {
-      "name": "open",
-      "type": "bool",
-      "default": null,
-      "description": "Controlled open state.",
-      "tsType": "boolean | undefined"
-    },
-    {
-      "name": "onOpenChange",
-      "type": "string",
-      "default": null,
-      "description": "Called whenever the open state changes.",
-      "tsType": "((open: boolean) => void) | undefined"
+      "description": "Initial open state when uncontrolled."
     },
     {
       "name": "disabled",
       "type": "bool",
       "default": false,
-      "description": "Whether trigger interactions should be ignored.",
-      "tsType": "boolean | undefined"
+      "description": "Ignores pointer and keyboard opening."
+    },
+    {
+      "name": "longPressDelay",
+      "type": "int",
+      "default": 700,
+      "description": "Long press duration in ms for touch and pen. Slint: planned for phone."
+    },
+    {
+      "name": "checkedIcon",
+      "type": "icon",
+      "default": "check",
+      "description": "Icon for checked checkbox and radio rows."
+    },
+    {
+      "name": "submenuIcon",
+      "type": "icon",
+      "default": "chevron-right",
+      "description": "Icon for rows that open a submenu."
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "default": "",
+      "description": "Accessible name of the region."
     },
     {
       "name": "gutter",
-      "type": "string",
+      "type": "length",
       "default": 0,
-      "description": "Gap between the anchor and the content.",
-      "tsType": "number | undefined"
+      "description": "Gap between anchor and menu. Floating-ui positioning detail.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "Floating-ui positioning detail; Slint positions at the pointer."
     },
     {
-      "name": "id",
-      "type": "string",
-      "default": null,
-      "description": "Unique identifier for the trigger element.",
-      "tsType": "string | undefined"
+      "name": "shift",
+      "type": "length",
+      "default": 0,
+      "description": "Cross-axis offset.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "Floating-ui positioning detail; Slint positions at the pointer."
     },
     {
       "name": "overflowPadding",
-      "type": "string",
+      "type": "length",
       "default": 4,
-      "description": "Padding applied to the overflow area when calculating position.",
-      "tsType": "number | undefined"
-    },
-    {
-      "name": "placement",
-      "type": "string",
-      "default": "right",
-      "description": "Preferred side relative to the anchor.",
-      "tsType": "ContextMenuPlacement | undefined"
+      "description": "Padding inside the viewport when positioning.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "Floating-ui positioning detail; Slint positions at the pointer."
     },
     {
       "name": "preventScroll",
       "type": "bool",
       "default": true,
-      "description": "Whether body scroll should be locked while the menu is open.",
-      "tsType": "boolean | undefined"
-    },
-    {
-      "name": "shift",
-      "type": "string",
-      "default": 0,
-      "description": "Cross-axis or alignment offset relative to the anchor.",
-      "tsType": "number | undefined"
-    },
-    {
-      "name": "size",
-      "type": "string",
-      "default": "md",
-      "description": "Visual size of menu items.",
-      "tsType": "ContextMenuSize | undefined"
-    },
-    {
-      "name": "items",
-      "type": "string",
-      "default": null,
-      "description": "Items rendered in the menu body. Supports flat array, explicit group objects, or array-of-arrays.",
-      "tsType": "ContextMenuItems | undefined"
-    },
-    {
-      "name": "checkedIcon",
-      "type": "string",
-      "default": "check",
-      "description": "Icon name used for checked checkbox and radio items.",
-      "tsType": "string | undefined"
-    },
-    {
-      "name": "submenuIcon",
-      "type": "string",
-      "default": "chevron-right",
-      "description": "Icon name used for submenu trigger items.",
-      "tsType": "string | undefined"
+      "description": "Locks body scroll while open.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "DOM scroll lock; native has no document scroll."
     },
     {
       "name": "portal",
-      "type": "string",
+      "type": "bool",
       "default": true,
-      "description": "Whether to render menu content inside a Portal. Pass an element to portal into it.",
-      "tsType": "boolean | HTMLElement | undefined"
+      "description": "Renders the menu in a portal.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "DOM portal; native menus are always top-level popups."
     },
     {
       "name": "unmountOnHide",
       "type": "bool",
       "default": true,
-      "description": "When `true`, unmounts the menu content when closed.",
-      "tsType": "boolean | undefined"
+      "description": "Removes the content when closed.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "DOM detail; native popups exist only while shown."
     },
     {
-      "name": "longPressDelay",
-      "type": "string",
-      "default": 700,
-      "description": "Long-press duration in milliseconds for touch/pen interactions.",
-      "tsType": "number | undefined"
-    },
-    {
-      "name": "aria-label",
-      "type": "string",
-      "default": null,
-      "description": "Accessible name of the trigger element.",
-      "tsType": "string | undefined"
-    },
-    {
-      "name": "aria-labelledby",
-      "type": "string",
-      "default": null,
-      "description": "Id of the element that labels the trigger element.",
-      "tsType": "string | undefined"
-    },
-    {
-      "name": "aria-describedby",
-      "type": "string",
-      "default": null,
-      "description": "Id of the element that describes the trigger element.",
-      "tsType": "string | undefined"
+      "name": "as",
+      "type": "tag",
+      "default": "div",
+      "description": "Element the root renders as.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "DOM tag; no meaning outside the DOM."
     }
   ],
+  "model": [],
   "slots": [
     {
+      "name": "trigger",
+      "description": "Region that opens the menu on right click or long press. Slint: the region element the menu is attached to."
+    },
+    {
       "name": "top",
-      "description": "Content rendered before the resolved item groups.",
-      "bindings": {}
+      "description": "Content before the rows.",
+      "context": {
+        "open": "bool",
+        "closeMenu": "callback()"
+      }
     },
     {
       "name": "bottom",
-      "description": "Content rendered after the resolved item groups.",
-      "bindings": {}
+      "description": "Content after the rows.",
+      "context": {
+        "open": "bool",
+        "closeMenu": "callback()"
+      }
+    },
+    {
+      "name": "children",
+      "description": "Content after the rows, for content that is not a row (replaces bodySlot)."
     },
     {
       "name": "item",
-      "description": "Renderer for each menu item.",
-      "bindings": {}
-    },
-    {
-      "name": "trigger",
-      "description": "Trigger element when not using `children`.",
-      "bindings": {}
-    },
-    {
-      "name": "body",
-      "description": "Body content rendered after the items, for content that is not expressed as `items`.",
-      "bindings": {}
-    },
-    {
-      "name": "default",
-      "description": "Trigger children.",
-      "bindings": {}
+      "description": "Renders one row. Default: the shared MenuItemRow.",
+      "context": {
+        "item": "MenuItem",
+        "index": "int",
+        "disabled": "bool",
+        "highlighted": "bool",
+        "selected": "bool",
+        "expanded": "bool",
+        "closeMenu": "callback()"
+      }
     }
   ],
-  "events": [],
+  "events": [
+    {
+      "name": "select",
+      "args": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "description": "A row was chosen."
+    },
+    {
+      "name": "checkedChange",
+      "args": [
+        {
+          "name": "value",
+          "type": "string"
+        },
+        {
+          "name": "checked",
+          "type": "bool"
+        }
+      ],
+      "description": "A checkbox or radio row changed."
+    }
+  ],
+  "controlled": [
+    {
+      "prop": "open",
+      "event": "openChange",
+      "default": false
+    }
+  ],
+  "parts": [
+    "MenuItemRow"
+  ],
   "theme": {
     "slots": [
       "root",

@@ -2,15 +2,157 @@
   "name": "CommandPalette",
   "category": "navigation",
   "platforms": {
-    "web": "done",
-    "slint": "done"
+    "web": "in-progress",
+    "slint": "planned"
   },
   "excluded": null,
-  "description": "Web dashboard-search and its trigger are merged here.",
+  "description": "Searchable command list in a modal popup. The web component is a stub (theme only). This is the proposed API; the Slint CommandPalette named in the seed is not in ui/components (review O-8).",
   "aliases": [],
-  "props": [],
-  "slots": [],
-  "events": [],
+  "props": [
+    {
+      "name": "open",
+      "type": "bool",
+      "default": false,
+      "description": "Controlled open state. Bind with `openChange`."
+    },
+    {
+      "name": "defaultOpen",
+      "type": "bool",
+      "default": false,
+      "description": "Initial open state when uncontrolled."
+    },
+    {
+      "name": "query",
+      "type": "string",
+      "default": "",
+      "description": "Search text. Controlled: bind with `queryChange`."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "default": "Type a command or search",
+      "description": "Placeholder of the search field."
+    },
+    {
+      "name": "emptyText",
+      "type": "string",
+      "default": "No results.",
+      "description": "Shown when no item matches."
+    },
+    {
+      "name": "dismissible",
+      "type": "bool",
+      "default": true,
+      "description": "Escape and scrim press close the palette."
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "default": "Command palette",
+      "description": "Accessible name of the dialog."
+    }
+  ],
+  "model": [
+    {
+      "name": "CommandItem",
+      "fields": [
+        [
+          "value",
+          "string",
+          "",
+          "Identifier passed to `select`."
+        ],
+        [
+          "label",
+          "string",
+          "",
+          "Visible text."
+        ],
+        [
+          "icon",
+          "icon",
+          "",
+          "Icon before the label."
+        ],
+        [
+          "description",
+          "string",
+          "",
+          "Second line."
+        ],
+        [
+          "group",
+          "string",
+          "",
+          "Heading the item is listed under. Empty means no group."
+        ],
+        [
+          "kbds",
+          "[string]",
+          [],
+          "Keyboard shortcut keys shown at the end."
+        ],
+        [
+          "disabled",
+          "bool",
+          false,
+          "Not selectable."
+        ]
+      ]
+    }
+  ],
+  "slots": [
+    {
+      "name": "trigger",
+      "description": "Element in the page that opens the palette. Typed.",
+      "context": {
+        "open": "bool",
+        "toggle": "callback()"
+      }
+    },
+    {
+      "name": "header",
+      "description": "Content above the search field."
+    },
+    {
+      "name": "item",
+      "description": "Renders one command. Default: the shared row.",
+      "context": {
+        "item": "CommandItem",
+        "index": "int",
+        "highlighted": "bool"
+      }
+    },
+    {
+      "name": "empty",
+      "description": "Replaces emptyText."
+    }
+  ],
+  "events": [
+    {
+      "name": "select",
+      "args": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "description": "A command was chosen. Closes the palette."
+    }
+  ],
+  "controlled": [
+    {
+      "prop": "open",
+      "event": "openChange",
+      "default": false
+    },
+    {
+      "prop": "query",
+      "event": "queryChange",
+      "default": ""
+    }
+  ],
+  "parts": [],
   "theme": {
     "slots": [
       "root"

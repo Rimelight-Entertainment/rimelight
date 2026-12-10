@@ -6,13 +6,145 @@
     "slint": "done"
   },
   "excluded": null,
-  "description": "Slint collapses by count not width.",
+  "description": "Trail of links showing where the current page sits. Items from a model. Slint: breadcrumbs.slint `Breadcrumbs`, renamed to Breadcrumb.",
   "aliases": [
     "Breadcrumbs"
   ],
-  "props": [],
-  "slots": [],
-  "events": [],
+  "props": [
+    {
+      "name": "items",
+      "type": "[BreadcrumbItem]",
+      "default": [],
+      "description": "Trail, first to last. The last item is the current page by default."
+    },
+    {
+      "name": "separatorIcon",
+      "type": "icon",
+      "default": "chevron-right",
+      "description": "Icon between items."
+    },
+    {
+      "name": "maxVisible",
+      "type": "int",
+      "default": 0,
+      "description": "Most items shown; the middle collapses into an overflow. 0 shows all."
+    },
+    {
+      "name": "labelKey",
+      "type": "string",
+      "default": "label",
+      "description": "Field read as the label.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "Web only: the model has a fixed label field (review)."
+    },
+    {
+      "name": "itemAttrs",
+      "type": "object",
+      "default": {},
+      "description": "Extra attributes per item, such as drag handlers.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "DOM attributes."
+    }
+  ],
+  "model": [
+    {
+      "name": "BreadcrumbItem",
+      "fields": [
+        [
+          "label",
+          "string",
+          "",
+          "Visible text."
+        ],
+        [
+          "icon",
+          "icon",
+          "",
+          "Icon before the label."
+        ],
+        [
+          "href",
+          "string",
+          "",
+          "Link target. Empty renders plain text."
+        ],
+        [
+          "active",
+          "bool",
+          false,
+          "Marks the current page."
+        ],
+        [
+          "disabled",
+          "bool",
+          false,
+          "Disables the link."
+        ],
+        [
+          "external",
+          "bool",
+          false,
+          "Opens as an external link.",
+          "Link attributes; Slint has no link role."
+        ],
+        [
+          "target",
+          "string",
+          "",
+          "Link target attribute.",
+          "Link attributes; Slint has no link role."
+        ]
+      ]
+    }
+  ],
+  "slots": [
+    {
+      "name": "item",
+      "description": "Replaces the whole item. Context: item, index and active.",
+      "kind": "items",
+      "part": "BreadcrumbItem"
+    },
+    {
+      "name": "itemLeading",
+      "description": "Content before the label. Replaces icon and avatar.",
+      "kind": "items",
+      "part": "BreadcrumbItem"
+    },
+    {
+      "name": "itemLabel",
+      "description": "Replaces the label.",
+      "kind": "items",
+      "part": "BreadcrumbItem"
+    },
+    {
+      "name": "itemTrailing",
+      "description": "Content after the label.",
+      "kind": "items",
+      "part": "BreadcrumbItem"
+    },
+    {
+      "name": "separator",
+      "description": "Replaces the separator. Context: item and index (absent for the overflow separator)."
+    }
+  ],
+  "events": [
+    {
+      "name": "select",
+      "args": [
+        {
+          "name": "index",
+          "type": "int"
+        }
+      ],
+      "description": "A non-link item was chosen."
+    }
+  ],
+  "controlled": [],
+  "parts": [],
   "theme": {
     "slots": [
       "root",

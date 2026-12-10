@@ -3,14 +3,151 @@
   "category": "navigation",
   "platforms": {
     "web": "done",
-    "slint": "done"
+    "slint": "in-progress"
   },
   "excluded": null,
-  "description": "Content tabs.",
+  "description": "Row of tabs with one active panel. Items from the `items` model; panels are the item content or the caller's children. Slint: content-tabs.slint exports Tabs, tabs.slint has TabStrip (closable, draggable, pinned tabs are native tab-bar features and move to the tier 5 TabBar, review O-11).",
   "aliases": [],
-  "props": [],
-  "slots": [],
-  "events": [],
+  "props": [
+    {
+      "name": "items",
+      "type": "[TabItem]",
+      "default": [],
+      "description": "Tabs, in order."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "default": "",
+      "description": "Active tab value. Controlled: bind with `valueChange`. Empty falls back to the first tab."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "default": "",
+      "description": "Initially active value when uncontrolled."
+    },
+    {
+      "name": "panels",
+      "type": "bool",
+      "default": true,
+      "description": "Renders each tab's content as its panel. False renders the tab bar only (replaces web `body`)."
+    },
+    {
+      "name": "unmountOnHide",
+      "type": "bool",
+      "default": true,
+      "description": "Removes inactive panels from the DOM.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "DOM detail; Slint builds only the active panel."
+    },
+    {
+      "name": "maxTabs",
+      "type": "int",
+      "default": 0,
+      "description": "Tabs shown before an overflow menu. 0 shows all."
+    },
+    {
+      "name": "variant",
+      "type": "string",
+      "default": "underline",
+      "description": "Tab style. Enum values to be taken from tabs.theme.ts (review)."
+    },
+    {
+      "name": "orientation",
+      "type": {
+        "enum": [
+          "horizontal",
+          "vertical"
+        ]
+      },
+      "default": "horizontal",
+      "description": "Layout of the tab bar."
+    },
+    {
+      "name": "size",
+      "type": "size",
+      "default": "md",
+      "description": "Size of the tab triggers."
+    }
+  ],
+  "model": [
+    {
+      "name": "TabItem",
+      "fields": [
+        [
+          "value",
+          "string",
+          "",
+          "Identifier. Empty falls back to the index."
+        ],
+        [
+          "label",
+          "string",
+          "",
+          "Tab text."
+        ],
+        [
+          "icon",
+          "icon",
+          "",
+          "Icon before the label."
+        ],
+        [
+          "badge",
+          "string",
+          "",
+          "Text after the label."
+        ],
+        [
+          "content",
+          "string",
+          "",
+          "Panel text when panels is true."
+        ],
+        [
+          "disabled",
+          "bool",
+          false,
+          "Disables the tab."
+        ]
+      ]
+    }
+  ],
+  "slots": [
+    {
+      "name": "trigger",
+      "description": "Replaces the default trigger of each tab. Context: the item, its index and whether it is active.",
+      "kind": "items",
+      "part": "TabItem"
+    },
+    {
+      "name": "children",
+      "description": "Panel content of the active tab when panels is false, or any content when the tabs are used as a bar."
+    }
+  ],
+  "events": [
+    {
+      "name": "valueChange",
+      "args": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "description": "The user selected a tab."
+    }
+  ],
+  "controlled": [
+    {
+      "prop": "value",
+      "event": "valueChange",
+      "default": ""
+    }
+  ],
+  "parts": [],
   "theme": {
     "slots": [
       "root",

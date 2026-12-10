@@ -3,78 +3,101 @@
   "category": "feedback",
   "platforms": {
     "web": "done",
-    "slint": "done"
+    "slint": "in-progress"
   },
   "excluded": null,
-  "description": "Web toaster folder is merged here.",
+  "description": "One notification. Data-driven: its text is the toast record (title, description), so it takes string props like Confirm. Shown by Toaster. Slint: ToastItem in toast.slint, exported as Toast.",
   "aliases": [],
   "props": [
     {
-      "name": "color",
-      "type": "string",
-      "default": "primary",
-      "description": "Intent color. Drives the icon and styling.",
-      "tsType": "ThemeColor | undefined"
-    },
-    {
       "name": "title",
       "type": "string",
-      "default": null,
-      "description": "Main toast title. Use `titleSlot` for JSX.",
-      "tsType": "string | undefined"
+      "default": "",
+      "description": "Main line of the toast."
     },
     {
       "name": "description",
       "type": "string",
-      "default": null,
-      "description": "Description or message. Use `descriptionSlot` for JSX.",
-      "tsType": "string | undefined"
+      "default": "",
+      "description": "Second line of the toast."
+    },
+    {
+      "name": "color",
+      "type": "palette",
+      "default": "primary",
+      "description": "Intent colour. Drives the icon and border."
     },
     {
       "name": "duration",
-      "type": "string",
+      "type": "int",
       "default": 6000,
-      "description": "Duration in milliseconds. `0` keeps the toast open until dismissed.",
-      "tsType": "number | undefined"
+      "description": "Time on screen in ms. 0 keeps it until dismissed. Non-dismissible toasts never time out."
     },
     {
       "name": "dismissible",
       "type": "bool",
       "default": true,
-      "description": "Whether the toast can be dismissed by the close button or the timeout. Non-dismissible toasts never time out.",
-      "tsType": "boolean | undefined"
-    },
+      "description": "Shows the close control and allows the timeout to dismiss it."
+    }
+  ],
+  "model": [
     {
-      "name": "onDismiss",
-      "type": "string",
-      "default": null,
-      "description": "Called after the toast is dismissed.",
-      "tsType": "(() => void) | undefined"
+      "name": "ToastItem",
+      "fields": [
+        [
+          "id",
+          "string",
+          "",
+          "Unique id, used by Toaster `dismiss`."
+        ],
+        [
+          "title",
+          "string",
+          "",
+          "Main line."
+        ],
+        [
+          "description",
+          "string",
+          "",
+          "Second line."
+        ],
+        [
+          "color",
+          "palette",
+          "primary",
+          "Intent colour."
+        ],
+        [
+          "duration",
+          "int",
+          6000,
+          "Time on screen in ms."
+        ],
+        [
+          "dismissible",
+          "bool",
+          true,
+          "Can be closed."
+        ]
+      ]
     }
   ],
   "slots": [
     {
-      "name": "default",
-      "description": "Toast body content, rendered below the title and description.",
-      "bindings": {}
-    },
-    {
-      "name": "title",
-      "description": "Title content. Takes precedence over the `title` string.",
-      "bindings": {}
-    },
-    {
-      "name": "description",
-      "description": "Description content. Takes precedence over the `description` string.",
-      "bindings": {}
-    },
-    {
-      "name": "actions",
-      "description": "Action content, rendered below the body.",
-      "bindings": {}
+      "name": "children",
+      "description": "Extra content below the text, for example action buttons."
     }
   ],
-  "events": [],
+  "events": [
+    {
+      "name": "dismissed",
+      "args": [],
+      "description": "Dismissed by the close control or the timeout (web onDismiss)."
+    }
+  ],
+  "controlled": [],
+  "parts": [],
   "theme": {
     "slots": [
       "root",

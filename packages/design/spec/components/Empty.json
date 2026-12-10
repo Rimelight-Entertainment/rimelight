@@ -3,95 +3,86 @@
   "category": "feedback",
   "platforms": {
     "web": "done",
-    "slint": "done"
+    "slint": "in-progress"
   },
   "excluded": null,
-  "description": "Media EmptyState includes a recents list and open/new actions.",
+  "description": "Placeholder for a view with nothing to show: icon or avatar, title, description, actions. Slint: empty-state.slint `EmptyState`, renamed to Empty.",
   "aliases": [
     "EmptyState"
   ],
   "props": [
     {
-      "name": "icon",
+      "name": "title",
       "type": "string",
-      "default": null,
-      "description": "Icon displayed above the title.",
-      "tsType": "string"
+      "default": "",
+      "description": "Heading."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "default": "",
+      "description": "Text under the heading."
+    },
+    {
+      "name": "icon",
+      "type": "icon",
+      "default": "",
+      "description": "Icon above the title. Empty means none."
     },
     {
       "name": "avatar",
       "type": "string",
-      "default": null,
-      "description": "Avatar props rendered above the title when no icon is set.",
-      "tsType": "RLAvatarProps"
+      "default": "",
+      "description": "Image URL above the title when no icon is set."
+    },
+    {
+      "name": "loading",
+      "type": "bool",
+      "default": false,
+      "description": "Shows the loading icon instead of the icon."
     },
     {
       "name": "loadingIcon",
-      "type": "string",
+      "type": "icon",
       "default": "loader-circle",
-      "description": "Icon shown while `loading` is true.",
-      "tsType": "string"
-    },
-    {
-      "name": "title",
-      "type": "string",
-      "default": null,
-      "description": "Title text. Use `titleSlot` for JSX.",
-      "tsType": "string"
-    },
-    {
-      "name": "description",
-      "type": "string",
-      "default": null,
-      "description": "Description text. Use `descriptionSlot` for JSX.",
-      "tsType": "string"
+      "description": "Icon shown while loading."
     },
     {
       "name": "actions",
-      "type": "string",
-      "default": null,
-      "description": "Buttons rendered in the actions area.",
-      "tsType": "EmptyAction[]"
+      "type": "[ActionButton]",
+      "default": [],
+      "description": "Buttons under the text."
     }
   ],
+  "model": [],
   "slots": [
     {
-      "name": "header",
-      "description": "Replaces the header.",
-      "bindings": {}
-    },
-    {
       "name": "leading",
-      "description": "Replaces the leading icon or avatar.",
-      "bindings": {}
-    },
-    {
-      "name": "title",
-      "description": "Replaces the title text.",
-      "bindings": {}
-    },
-    {
-      "name": "description",
-      "description": "Replaces the description text.",
-      "bindings": {}
-    },
-    {
-      "name": "body",
-      "description": "Replaces the body (children).",
-      "bindings": {}
-    },
-    {
-      "name": "actions",
-      "description": "Replaces the actions area.",
-      "bindings": {}
+      "description": "Replaces the icon or avatar."
     },
     {
       "name": "footer",
-      "description": "Footer content.",
-      "bindings": {}
+      "description": "Content at the bottom."
+    },
+    {
+      "name": "children",
+      "description": "Body content under the description."
     }
   ],
-  "events": [],
+  "events": [
+    {
+      "name": "action",
+      "args": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "description": "An action button was pressed."
+    }
+  ],
+  "controlled": [],
+  "parts": [],
   "theme": {
     "slots": [
       "root",

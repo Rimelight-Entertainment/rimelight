@@ -1,16 +1,43 @@
 {
   "name": "Toaster",
-  "category": null,
+  "category": "feedback",
   "platforms": {
     "web": "done",
-    "slint": "planned"
+    "slint": "in-progress"
   },
   "excluded": null,
-  "description": "",
+  "description": "Region that shows the toasts of an app. Web: reads the toast store (addToast/removeToast). Slint: ToastStack, fed a ToastItem model. Owner decision O-7 on whether the web takes a `toasts` prop as well.",
   "aliases": [],
-  "props": [],
+  "props": [
+    {
+      "name": "aria-label",
+      "type": "string",
+      "default": "Notifications",
+      "description": "Accessible name of the region."
+    },
+    {
+      "name": "toasts",
+      "type": "[ToastItem]",
+      "default": [],
+      "description": "Toasts to show. Slint: required. Web: default source is the store (review O-7)."
+    }
+  ],
+  "model": [],
   "slots": [],
-  "events": [],
+  "events": [
+    {
+      "name": "dismiss",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        }
+      ],
+      "description": "A toast was dismissed; the app removes it from the model."
+    }
+  ],
+  "controlled": [],
+  "parts": [],
   "theme": {
     "slots": [
       "root"

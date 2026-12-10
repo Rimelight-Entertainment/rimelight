@@ -6,37 +6,114 @@
     "slint": "planned"
   },
   "excluded": null,
-  "description": "Web-only top-level site nav with panels.",
+  "description": "Site navigation with links and optional mega-menu panels. Slint has no implementation yet. Replaces the web `panels` render map with one `panel` slot (review O-14).",
   "aliases": [],
   "props": [
     {
       "name": "items",
-      "type": "string",
-      "default": null,
-      "description": "Main menu navigation links.",
-      "tsType": "NavigationMenuItem[] | undefined"
+      "type": "[NavigationMenuItem]",
+      "default": [],
+      "description": "Top-level links. Children make a group or a dropdown."
     },
     {
-      "name": "panels",
-      "type": "string",
-      "default": null,
-      "description": "Named mega-menu panels, matched by each item's `panel` key. Horizontal menus show these as mega-menu panels; vertical menus render them inline in the accordion.",
-      "tsType": "Record<string, NavigationMenuPanelRenderer> | undefined"
+      "name": "orientation",
+      "type": {
+        "enum": [
+          "horizontal",
+          "vertical"
+        ]
+      },
+      "default": "horizontal",
+      "description": "Horizontal shows panels as mega menus; vertical shows them inline. Verify against the theme."
+    },
+    {
+      "name": "localize",
+      "type": "bool",
+      "default": true,
+      "description": "Localises internal links.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "Web routing (locale prefixes); Slint has no router here."
+    }
+  ],
+  "model": [
+    {
+      "name": "NavigationMenuItem",
+      "fields": [
+        [
+          "label",
+          "string",
+          "",
+          "Link text, or group title when it has children."
+        ],
+        [
+          "description",
+          "string",
+          "",
+          "Second line in a panel."
+        ],
+        [
+          "icon",
+          "icon",
+          "",
+          "Icon before the label."
+        ],
+        [
+          "href",
+          "string",
+          "",
+          "Link target."
+        ],
+        [
+          "active",
+          "bool",
+          false,
+          "Forces the active state. Empty means follow the current path."
+        ],
+        [
+          "panel",
+          "string",
+          "",
+          "Key the `panel` slot reads to choose content."
+        ],
+        [
+          "children",
+          "[NavigationMenuItem]",
+          [],
+          "Child links. A child with children is a titled group."
+        ]
+      ]
     }
   ],
   "slots": [
     {
       "name": "panel",
-      "description": "Fallback panel renderer for items with no matching entry in `panels`.",
-      "bindings": {}
+      "description": "Mega-menu panel for an item. Context: the item and its index. Shown when the item has children or a panel key.",
+      "kind": "items",
+      "part": "NavigationMenuItem"
     },
     {
       "name": "item",
-      "description": "Custom item renderer. Replaces the link or trigger of an item.",
-      "bindings": {}
+      "description": "Replaces the link or trigger of an item. Context: the item, its index and active.",
+      "kind": "items",
+      "part": "NavigationMenuItem"
     }
   ],
-  "events": [],
+  "events": [
+    {
+      "name": "select",
+      "args": [
+        {
+          "name": "href",
+          "type": "string"
+        }
+      ],
+      "description": "A link was chosen."
+    }
+  ],
+  "controlled": [],
+  "parts": [],
   "theme": {
     "slots": [
       "root",

@@ -3,10 +3,10 @@
   "category": "overlay",
   "platforms": {
     "web": "done",
-    "slint": "done"
+    "slint": "in-progress"
   },
   "excluded": null,
-  "description": "Slint Popover takes height from the caller.",
+  "description": "Anchored panel with arbitrary content, opened from a trigger. Click by default; hover mode belongs to HoverCard. Anchored overlay (see the overlay rule in the review).",
   "aliases": [],
   "props": [
     {
@@ -19,51 +19,82 @@
         ]
       },
       "default": "both",
-      "description": "Which interactions open the popover: `\"click\"`, `\"hover\"`, or `\"both\"`.",
-      "tsType": "\"click\" | \"hover\" | \"both\" | undefined"
+      "description": "Interactions that open the popover. Slint implements click only until the owner decides on hover (review O-3)."
     },
     {
       "name": "open",
       "type": "bool",
-      "default": null,
-      "description": "Controlled open state.",
-      "tsType": "boolean | undefined"
+      "default": false,
+      "description": "Controlled open state. Bind with `openChange`; unset means the popover keeps its own state."
     },
     {
       "name": "defaultOpen",
       "type": "bool",
       "default": false,
-      "description": "Initial open state when uncontrolled.",
-      "tsType": "boolean | undefined"
+      "description": "Initial open state when uncontrolled. Slint: set once."
     },
     {
-      "name": "triggerLabel",
-      "type": "string",
-      "default": null,
-      "description": "Label of a default trigger button. Rendered only when `triggerSlot` is not set.",
-      "tsType": "string | undefined"
+      "name": "align",
+      "type": {
+        "enum": [
+          "start",
+          "center",
+          "end"
+        ]
+      },
+      "default": "start",
+      "description": "Horizontal alignment of the panel to the trigger."
     },
     {
-      "name": "onOpenChange",
+      "name": "side",
+      "type": {
+        "enum": [
+          "top",
+          "bottom",
+          "left",
+          "right"
+        ]
+      },
+      "default": "bottom",
+      "description": "Side of the trigger the panel opens on. Slint flips when there is no room."
+    },
+    {
+      "name": "sideOffset",
+      "type": "length",
+      "default": 4,
+      "description": "Gap between trigger and panel, px. Web default not documented in the source; 4 chosen (review)."
+    },
+    {
+      "name": "aria-label",
       "type": "string",
-      "default": null,
-      "description": "Called whenever the open state changes through a click or outside click.",
-      "tsType": "((open: boolean) => void) | undefined"
+      "default": "",
+      "description": "Accessible name of the panel when it has no visible heading."
     }
   ],
+  "model": [],
   "slots": [
     {
-      "name": "default",
-      "description": "Popover body content.",
-      "bindings": {}
+      "name": "trigger",
+      "description": "Element in the page that opens the popover. Typed: receives `open` and `toggle()`.",
+      "context": {
+        "open": "bool",
+        "toggle": "callback()"
+      }
     },
     {
-      "name": "trigger",
-      "description": "Trigger element. Replaces the default trigger button.",
-      "bindings": {}
+      "name": "children",
+      "description": "Panel content, placed inside the popup (`@children`)."
     }
   ],
   "events": [],
+  "controlled": [
+    {
+      "prop": "open",
+      "event": "openChange",
+      "default": false
+    }
+  ],
+  "parts": [],
   "theme": {
     "slots": [
       "root",

@@ -6,16 +6,9 @@
     "slint": "planned"
   },
   "excluded": null,
-  "description": "Web-only hover-triggered card.",
+  "description": "Card that opens while the trigger is hovered or focused. Anchored overlay; Slint has no implementation yet and would be built on the Popover panel.",
   "aliases": [],
   "props": [
-    {
-      "name": "triggerLabel",
-      "type": "string",
-      "default": null,
-      "description": "Label of a default trigger. Rendered only when `triggerSlot` is not set.",
-      "tsType": "string | undefined"
-    },
     {
       "name": "side",
       "type": {
@@ -27,44 +20,56 @@
         ]
       },
       "default": "bottom",
-      "description": "Edge of the trigger the card attaches to.",
-      "tsType": "\"top\" | \"bottom\" | \"left\" | \"right\" | undefined"
+      "description": "Edge of the trigger the card attaches to."
     },
     {
       "name": "open",
       "type": "bool",
       "default": false,
-      "description": "Controlled open state. Hover and focus on the trigger request open changes through `onOpenChange`.",
-      "tsType": "boolean | undefined"
+      "description": "Controlled open state. Hover and focus request changes through `openChange`."
     },
     {
       "name": "defaultOpen",
       "type": "bool",
       "default": false,
-      "description": "Initial open state when uncontrolled.",
-      "tsType": "boolean | undefined"
+      "description": "Initial open state when uncontrolled."
     },
     {
-      "name": "onOpenChange",
-      "type": "string",
-      "default": null,
-      "description": "Called whenever the open state changes through hover, focus, or Escape.",
-      "tsType": "((open: boolean) => void) | undefined"
+      "name": "align",
+      "type": {
+        "enum": [
+          "start",
+          "center",
+          "end"
+        ]
+      },
+      "default": "center",
+      "description": "Alignment of the card to the trigger."
     }
   ],
+  "model": [],
   "slots": [
     {
-      "name": "default",
-      "description": "Card body content.",
-      "bindings": {}
+      "name": "trigger",
+      "description": "Element in the page that the card attaches to. Typed: receives `open`.",
+      "context": {
+        "open": "bool"
+      }
     },
     {
-      "name": "trigger",
-      "description": "Trigger element. Replaces `triggerLabel`.",
-      "bindings": {}
+      "name": "children",
+      "description": "Card content, placed inside the popup."
     }
   ],
   "events": [],
+  "controlled": [
+    {
+      "prop": "open",
+      "event": "openChange",
+      "default": false
+    }
+  ],
+  "parts": [],
   "theme": {
     "slots": [
       "root",

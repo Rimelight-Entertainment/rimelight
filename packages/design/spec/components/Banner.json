@@ -6,216 +6,237 @@
     "slint": "done"
   },
   "excluded": null,
-  "description": "Web callout folder is merged here.",
+  "description": "Full-width strip with a message and optional actions, dismissible. Inline in the page; placement (sticky, fixed, hide on scroll) belongs to the app shell. Slint: banner.slint.",
   "aliases": [],
   "props": [
     {
       "name": "title",
       "type": "string",
-      "default": "undefined; the children are used as title when unset.",
-      "description": "Title text of the banner. Use `titleSlot` for custom content.",
-      "tsType": "string | undefined"
+      "default": "",
+      "description": "Title of the banner. When empty, children are the title."
     },
     {
       "name": "icon",
-      "type": "string",
-      "default": "undefined; no icon is rendered when unset.",
-      "description": "Icon name (built-in name, `set:name`, or `i-<set>-<name>` class) displayed next to the title. Use `iconSlot` for custom content.",
-      "tsType": "string | undefined"
+      "type": "icon",
+      "default": "",
+      "description": "Icon before the title. Empty means none."
     },
     {
-      "name": "actions",
-      "type": "string",
-      "default": "undefined; no actions are rendered when unset.",
-      "description": "Action buttons displayed before the close button.",
-      "tsType": "RLButtonProps[] | undefined"
+      "name": "color",
+      "type": "palette",
+      "default": "primary",
+      "description": "Intent colour (Slint tone neutral, success, warning, danger, info map to palettes)."
     },
     {
       "name": "dismissible",
       "type": "bool",
       "default": false,
-      "description": "Whether the banner shows a close button and can be dismissed. Dismissal hides the banner and persists it when `id` is set.",
-      "tsType": "boolean | undefined"
+      "description": "Shows the close control and allows dismissal."
     },
     {
       "name": "closeIcon",
-      "type": "string",
+      "type": "icon",
       "default": "x",
-      "description": "Icon name (built-in name, `set:name`, or `i-<set>-<name>` class) displayed in the close button.",
-      "tsType": "string | undefined"
+      "description": "Icon of the close control."
     },
     {
-      "name": "onDismiss",
+      "name": "href",
       "type": "string",
-      "default": null,
-      "description": "Called after the banner is dismissed.",
-      "tsType": "(() => void) | undefined"
+      "default": "",
+      "description": "When set, the banner is a link. Slint: planned, no link role yet (a11y gap)."
+    },
+    {
+      "name": "target",
+      "type": "string",
+      "default": "",
+      "description": "Link target when href is set."
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "default": "",
+      "description": "Accessible name, required when the banner has no title."
     },
     {
       "name": "contain",
       "type": "bool",
       "default": true,
-      "description": "Whether to contain the banner content within a max-width container.",
-      "tsType": "boolean | undefined"
+      "description": "Limits the content to a max-width container.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "Layout of the web page; Slint fills the strip."
     },
     {
       "name": "sticky",
       "type": "bool",
       "default": false,
-      "description": "Whether the banner is sticky at the top of the viewport.",
-      "tsType": "boolean | undefined"
+      "description": "Sticks to the top of the viewport.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "Page placement belongs to the app shell."
     },
     {
       "name": "fixed",
       "type": "bool",
       "default": false,
-      "description": "Whether the banner is fixed at the top of the viewport.",
-      "tsType": "boolean | undefined"
-    },
-    {
-      "name": "stackIndex",
-      "type": "string",
-      "default": 0,
-      "description": "Position in the header stack.",
-      "tsType": "number | undefined"
+      "description": "Fixed to the top of the viewport.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "Page placement belongs to the app shell."
     },
     {
       "name": "hideOnScroll",
       "type": "bool",
       "default": false,
-      "description": "Whether to hide the banner when scrolling down and show it when scrolling up.",
-      "tsType": "boolean | undefined"
+      "description": "Hides on scroll down.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "Page placement belongs to the app shell."
     },
     {
-      "name": "label",
-      "type": "string",
-      "default": null,
-      "description": "Link text. When `href` is set the whole banner becomes a link.",
-      "tsType": "string | undefined"
-    },
-    {
-      "name": "leadingIcon",
-      "type": "string",
-      "default": null,
-      "description": "Icon name (built-in name, `set:name`, or `i-<set>-<name>` class) displayed before the link label.",
-      "tsType": "string | undefined"
-    },
-    {
-      "name": "trailingIcon",
-      "type": "string",
-      "default": null,
-      "description": "Icon name (built-in name, `set:name`, or `i-<set>-<name>` class) displayed after the link label. Replaces the external icon when set.",
-      "tsType": "string | undefined"
-    },
-    {
-      "name": "href",
-      "type": "string",
-      "default": null,
-      "description": "URL the banner links to. Setting it makes the banner a link.",
-      "tsType": "string | undefined"
+      "name": "stackIndex",
+      "type": "int",
+      "default": 0,
+      "description": "Position in the header stack.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "Page placement belongs to the app shell."
     },
     {
       "name": "external",
       "type": "bool",
       "default": false,
-      "description": "Forces the link to be treated as an external link.",
-      "tsType": "boolean | undefined"
-    },
-    {
-      "name": "externalIcon",
-      "type": "string",
-      "default": "external-link",
-      "description": "Icon name (built-in name, `set:name`, or `i-<set>-<name>` class) for the external link indicator.",
-      "tsType": "string | undefined"
-    },
-    {
-      "name": "noExternalIcon",
-      "type": "bool",
-      "default": false,
-      "description": "Suppresses the automatic external link icon.",
-      "tsType": "boolean | undefined"
-    },
-    {
-      "name": "target",
-      "type": "string",
-      "default": null,
-      "description": "Where to open the linked URL. External links default to `\"_blank\"`.",
-      "tsType": "string | undefined"
+      "description": "Marks the link as external.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "Link attributes; Slint has no link role."
     },
     {
       "name": "rel",
       "type": "string",
-      "default": null,
-      "description": "Relationship of the linked URL. External links default to `\"noopener noreferrer\"`. Set to an empty string to suppress the attribute.",
-      "tsType": "string | null | undefined"
+      "default": "",
+      "description": "Relationship of the link.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "Link attributes; Slint has no link role."
     },
     {
       "name": "active",
       "type": "bool",
-      "default": null,
+      "default": false,
       "description": "Applies active styling to the link.",
-      "tsType": "boolean | undefined"
+      "platforms": [
+        "web"
+      ],
+      "reason": "Link state; Slint has no link role."
     },
     {
       "name": "disabled",
       "type": "bool",
       "default": false,
-      "description": "Disables the link, preventing navigation and applying disabled styling.",
-      "tsType": "boolean | undefined"
-    },
+      "description": "Disables the link and dismiss."
+    }
+  ],
+  "model": [
     {
-      "name": "aria-label",
-      "type": "string",
-      "default": null,
-      "description": "Accessible label. For external links \"(opens in a new tab)\" is appended when omitted.",
-      "tsType": "string | undefined"
-    },
-    {
-      "name": "aria-current",
-      "type": "string",
-      "default": "page",
-      "description": "Value of `aria-current` when the link is the current page.",
-      "tsType": "\"page\" | \"step\" | \"location\" | \"date\" | \"time\" | \"true\" | \"false\" | boolean | undefined"
+      "name": "ActionButton",
+      "fields": [
+        [
+          "label",
+          "string",
+          "",
+          "Button text."
+        ],
+        [
+          "icon",
+          "icon",
+          "",
+          "Icon before the label."
+        ],
+        [
+          "color",
+          "palette",
+          "neutral",
+          "Button colour."
+        ],
+        [
+          "variant",
+          {
+            "enum": [
+              "solid",
+              "outline",
+              "soft",
+              "subtle",
+              "ghost",
+              "link"
+            ]
+          },
+          "outline",
+          "Button variant."
+        ],
+        [
+          "href",
+          "string",
+          "",
+          "Renders as a link instead of firing `action`."
+        ],
+        [
+          "value",
+          "string",
+          "",
+          "Passed to the `action` event."
+        ]
+      ]
     }
   ],
   "slots": [
     {
-      "name": "icon",
-      "description": "Replaces the icon.",
-      "bindings": {}
-    },
-    {
       "name": "leading",
-      "description": "Content rendered in the left area.",
-      "bindings": {}
-    },
-    {
-      "name": "title",
-      "description": "Replaces the title text.",
-      "bindings": {}
-    },
-    {
-      "name": "center",
-      "description": "Replaces the center area (icon and title).",
-      "bindings": {}
+      "description": "Content in the left area, before the icon and title."
     },
     {
       "name": "trailing",
-      "description": "Content rendered in the right area, before actions and the close button.",
-      "bindings": {}
+      "description": "Content in the right area, before the actions."
     },
     {
       "name": "actions",
-      "description": "Replaces the action buttons.",
-      "bindings": {}
+      "description": "Replaces the action buttons (the actions model is the default)."
     },
     {
       "name": "close",
-      "description": "Replaces the close button.",
-      "bindings": {}
+      "description": "Replaces the close control."
+    },
+    {
+      "name": "children",
+      "description": "Body text under the title (or the title when `title` is empty)."
     }
   ],
-  "events": [],
+  "events": [
+    {
+      "name": "dismiss",
+      "args": [],
+      "description": "Dismissed by the close control."
+    },
+    {
+      "name": "action",
+      "args": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "description": "An action button was pressed."
+    }
+  ],
+  "controlled": [],
+  "parts": [],
   "theme": {
     "slots": [
       "root",

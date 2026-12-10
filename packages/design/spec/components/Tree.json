@@ -3,89 +3,149 @@
   "category": "navigation",
   "platforms": {
     "web": "done",
-    "slint": "done"
+    "slint": "in-progress"
   },
   "excluded": null,
-  "description": "Slint tree is one Tab stop with roving keys; Slint caller supplies visible rows.",
+  "description": "Nested list with expand and collapse and single selection. Items come as a nested model; Slint flattens them into rows with a depth. Slint: tree.slint (flat rows today).",
   "aliases": [],
   "props": [
     {
       "name": "items",
-      "type": "string",
-      "default": "[]",
-      "description": "The nodes to render.",
-      "tsType": "TreeItem[] | undefined"
+      "type": "[TreeItem]",
+      "default": [],
+      "description": "Root nodes."
     },
     {
       "name": "value",
       "type": "string",
-      "default": null,
-      "description": "Id of the selected node (controlled). `null` or `undefined` means no node is selected.",
-      "tsType": "string | null | undefined"
-    },
-    {
-      "name": "onValueChange",
-      "type": "string",
-      "default": null,
-      "description": "Called with the id of a node when its row is clicked. Disabled nodes do not fire it.",
-      "tsType": "((id: string) => void) | undefined"
+      "default": "",
+      "description": "Selected node id. Controlled: bind with `valueChange`. Empty means none."
     },
     {
       "name": "expanded",
-      "type": "string",
-      "default": null,
-      "description": "Expanded node ids (controlled). Leave undefined to let the tree manage it.",
-      "tsType": "string[] | undefined"
+      "type": "[string]",
+      "default": [],
+      "description": "Expanded node ids. Controlled: bind with `expandedChange`."
     },
     {
       "name": "defaultExpanded",
-      "type": "string",
-      "default": "[]",
-      "description": "Expanded node ids on first render when uncontrolled.",
-      "tsType": "string[] | undefined"
-    },
-    {
-      "name": "onExpandedChange",
-      "type": "string",
-      "default": null,
-      "description": "Called with the new expanded ids when a node opens or closes.",
-      "tsType": "((ids: string[]) => void) | undefined"
-    },
-    {
-      "name": "itemAttrs",
-      "type": "string",
-      "default": null,
-      "description": "Extra attributes for a row, such as drag-and-drop handlers or data attributes.",
-      "tsType": "((item: TreeItem, depth: number) => Record<string, unknown>) | undefined"
+      "type": "[string]",
+      "default": [],
+      "description": "Initially expanded ids when uncontrolled."
     },
     {
       "name": "itemClass",
-      "type": "string",
-      "default": null,
-      "description": "Extra class names for a row.",
-      "tsType": "((item: TreeItem, depth: number) => string | undefined) | undefined"
+      "type": "object",
+      "default": {},
+      "description": "Class per row, as a function of the node.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "Web only: set `class` on the node model instead (review)."
+    },
+    {
+      "name": "itemAttrs",
+      "type": "object",
+      "default": {},
+      "description": "Extra attributes per row, such as drag handlers.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "DOM attributes; native drag uses the row-drop callbacks in phase 6."
     },
     {
       "name": "class",
       "type": "string",
-      "default": null,
-      "description": "Additional class names applied to the root element.",
-      "tsType": "string | undefined"
+      "default": "",
+      "description": "Class on the root (utility string, D5)."
+    }
+  ],
+  "model": [
+    {
+      "name": "TreeItem",
+      "fields": [
+        [
+          "id",
+          "string",
+          "",
+          "Unique id, used by value and expanded."
+        ],
+        [
+          "label",
+          "string",
+          "",
+          "Row text."
+        ],
+        [
+          "icon",
+          "icon",
+          "",
+          "Icon before the label."
+        ],
+        [
+          "disabled",
+          "bool",
+          false,
+          "Cannot be selected."
+        ],
+        [
+          "children",
+          "[TreeItem]",
+          [],
+          "Child nodes. Slint flattens (structs cannot recurse; see review)."
+        ]
+      ]
     }
   ],
   "slots": [
     {
       "name": "item",
-      "description": "Replaces the default row content (icon and label). Receives the node and its depth.",
-      "bindings": {}
+      "description": "Replaces the icon and label of a row. Context: the node and its depth.",
+      "kind": "items",
+      "part": "TreeItemRow"
     },
     {
-      "name": "default",
-      "description": "Content rendered after the items.",
-      "bindings": {}
+      "name": "after",
+      "description": "Content after the items (replaces web children)."
     }
   ],
-  "events": [],
+  "events": [
+    {
+      "name": "valueChange",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        }
+      ],
+      "description": "A node was selected (disabled nodes do not fire it)."
+    },
+    {
+      "name": "expandedChange",
+      "args": [
+        {
+          "name": "ids",
+          "type": "[string]"
+        }
+      ],
+      "description": "A node opened or closed."
+    }
+  ],
+  "controlled": [
+    {
+      "prop": "value",
+      "event": "valueChange",
+      "default": ""
+    },
+    {
+      "prop": "expanded",
+      "event": "expandedChange",
+      "default": []
+    }
+  ],
+  "parts": [
+    "TreeItemRow"
+  ],
   "theme": {
     "slots": [
       "root",

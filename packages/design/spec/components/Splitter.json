@@ -3,10 +3,10 @@
   "category": "layout",
   "platforms": {
     "web": "done",
-    "slint": "done"
+    "slint": "in-progress"
   },
   "excluded": null,
-  "description": "Web splitter has collapse and expand; Slint is ratio only.",
+  "description": "Resizable panels separated by drag handles, with min and max sizes, collapsible panels and keyboard resizing. Slint: ResizablePanel covers one edge; the two-pane SplitPane in the shell is the same feature and merges into Splitter (tier 5 owns the shell).",
   "aliases": [
     "ResizablePanel",
     "SplitPane"
@@ -14,104 +14,207 @@
   "props": [
     {
       "name": "panels",
-      "type": "string",
-      "default": null,
-      "description": "Declarative panel configurations (constraints, collapse settings, content, and per-panel handle overrides).",
-      "tsType": "readonly (SplitterPanelItem | JSX.Element)[]"
+      "type": "[SplitterPanel]",
+      "default": [],
+      "description": "Panels, in order. Content goes in the panel slot."
     },
     {
       "name": "value",
-      "type": "string",
-      "default": null,
-      "description": "Controlled panel sizes (pixel numbers like `280` or percentage strings like `'30%'`).",
-      "tsType": "readonly SplitterSize[]"
+      "type": "[lengthOrPercent]",
+      "default": [],
+      "description": "Panel sizes, px or NN%. Controlled: bind with `valueChange`."
     },
     {
       "name": "defaultValue",
-      "type": "string",
-      "default": null,
-      "description": "Initial uncontrolled panel sizes (pixel numbers like `240` or percentage strings like `'30%'`).",
-      "tsType": "readonly SplitterSize[]"
+      "type": "[lengthOrPercent]",
+      "default": [],
+      "description": "Initial sizes when uncontrolled."
+    },
+    {
+      "name": "orientation",
+      "type": {
+        "enum": [
+          "horizontal",
+          "vertical"
+        ]
+      },
+      "default": "horizontal",
+      "description": "Panels side by side or stacked."
     },
     {
       "name": "keyboardDelta",
-      "type": "string",
+      "type": "lengthOrPercent",
       "default": "10%",
-      "description": "Step delta applied when resizing a focused handle with arrow keys.",
-      "tsType": "SplitterSize"
-    },
-    {
-      "name": "handles",
-      "type": "string",
-      "default": null,
-      "description": "Optional per-handle configurations indexed by separator position.",
-      "tsType": "readonly SplitterHandleConfig[]"
+      "description": "Step for arrow keys on a focused handle."
     },
     {
       "name": "action",
-      "type": "string",
+      "type": {
+        "enum": [
+          "resize",
+          "collapse"
+        ]
+      },
       "default": "resize",
-      "description": "Default action for all handles unless overridden in `handles` or `panels[i].handle`.",
-      "tsType": "SplitterHandleAction"
+      "description": "What a handle does by default."
+    },
+    {
+      "name": "handleIcon",
+      "type": "icon",
+      "default": "",
+      "description": "Icon on the handle. Empty uses grip-vertical or grip-horizontal."
     },
     {
       "name": "intersection",
       "type": "bool",
       "default": false,
-      "description": "Whether handles expose start/end intersection targets for two-axis corner dragging.",
-      "tsType": "boolean"
-    },
-    {
-      "name": "handleIcon",
-      "type": "string",
-      "default": "\"grip-vertical\" (horizontal) or \"grip-horizontal\" (vertical)",
-      "description": "Icon name rendered inside the default handle control, or `false` to hide the default icon.",
-      "tsType": "string | false"
+      "description": "Corner handles that resize both axes.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "Corner dragging is not in the Slint spike; planned."
     },
     {
       "name": "translations",
-      "type": "string",
-      "default": null,
-      "description": "Localized strings override for handle accessibility labels.",
-      "tsType": "SplitterTranslations"
-    },
+      "type": "object",
+      "default": {},
+      "description": "Handle labels.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "Web i18n; use the shared locale table (strings) on both sides (review)."
+    }
+  ],
+  "model": [
     {
-      "name": "onValueChange",
-      "type": "string",
-      "default": null,
-      "description": "Callback fired with exact pixel sizes whenever panel sizes change.",
-      "tsType": "(sizes: number[]) => void"
-    },
-    {
-      "name": "onResizeStart",
-      "type": "string",
-      "default": null,
-      "description": "Callback fired when pointer dragging starts on a handle.",
-      "tsType": "(index: number, sizes: number[]) => void"
-    },
-    {
-      "name": "onResizeEnd",
-      "type": "string",
-      "default": null,
-      "description": "Callback fired when pointer dragging ends on a handle.",
-      "tsType": "(index: number, sizes: number[]) => void"
-    },
-    {
-      "name": "onHandleKeyDown",
-      "type": "string",
-      "default": null,
-      "description": "Callback fired when a key is pressed on a focused handle.",
-      "tsType": "(event: KeyboardEvent, index: number) => void"
+      "name": "SplitterPanel",
+      "fields": [
+        [
+          "id",
+          "string",
+          "",
+          "Identifier."
+        ],
+        [
+          "defaultSize",
+          "lengthOrPercent",
+          "",
+          "Initial size. Empty shares the rest."
+        ],
+        [
+          "min",
+          "lengthOrPercent",
+          0,
+          "Minimum size."
+        ],
+        [
+          "max",
+          "lengthOrPercent",
+          0,
+          "Maximum size. 0 means no maximum."
+        ],
+        [
+          "resizable",
+          "bool",
+          true,
+          "Can be resized by its handle."
+        ],
+        [
+          "collapsible",
+          "bool",
+          false,
+          "Can collapse to collapsibleMin."
+        ],
+        [
+          "collapsibleMin",
+          "lengthOrPercent",
+          0,
+          "Size left when collapsed."
+        ],
+        [
+          "collapsed",
+          "bool",
+          false,
+          "Collapsed state. Controlled per panel."
+        ]
+      ]
     }
   ],
   "slots": [
     {
+      "name": "panel",
+      "description": "Content of a panel. Context: size, percentage, collapsed, resizing and index.",
+      "kind": "items",
+      "part": "SplitterPanel"
+    },
+    {
       "name": "handleControl",
-      "description": "Custom handle grip content, or a render function receiving `{ collapsed, dragging, active, index, orientation }`.",
-      "bindings": {}
+      "description": "Replaces the grip on a handle. Context: collapsed, dragging, active, index, orientation."
     }
   ],
-  "events": [],
+  "events": [
+    {
+      "name": "valueChange",
+      "args": [
+        {
+          "name": "sizes",
+          "type": "[length]"
+        }
+      ],
+      "description": "Panel sizes changed (pixels)."
+    },
+    {
+      "name": "resizeStart",
+      "args": [
+        {
+          "name": "index",
+          "type": "int"
+        }
+      ],
+      "description": "A drag started on a handle."
+    },
+    {
+      "name": "resizeEnd",
+      "args": [
+        {
+          "name": "index",
+          "type": "int"
+        }
+      ],
+      "description": "A drag ended on a handle."
+    },
+    {
+      "name": "collapse",
+      "args": [
+        {
+          "name": "index",
+          "type": "int"
+        }
+      ],
+      "description": "A panel collapsed."
+    },
+    {
+      "name": "expand",
+      "args": [
+        {
+          "name": "index",
+          "type": "int"
+        }
+      ],
+      "description": "A panel expanded."
+    }
+  ],
+  "controlled": [
+    {
+      "prop": "value",
+      "event": "valueChange",
+      "default": []
+    }
+  ],
+  "parts": [
+    "SplitterPanel (model)",
+    "SplitterHandle"
+  ],
   "theme": {
     "slots": [
       "root",

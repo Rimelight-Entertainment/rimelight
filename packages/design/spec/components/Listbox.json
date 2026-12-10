@@ -1,16 +1,116 @@
 {
   "name": "Listbox",
-  "category": null,
+  "category": "navigation",
   "platforms": {
-    "web": "done",
-    "slint": "planned"
+    "web": "in-progress",
+    "slint": "in-progress"
   },
   "excluded": null,
-  "description": "",
+  "description": "Vertical list of selectable rows that scrolls. Web: a stub (theme only). Slint: list.slint `List` (virtualised, keyboard, multi-select with modifiers). Rename to Listbox on both sides (review O-13).",
   "aliases": [],
-  "props": [],
-  "slots": [],
-  "events": [],
+  "props": [
+    {
+      "name": "items",
+      "type": "[ListItem]",
+      "default": [],
+      "description": "Rows, in order."
+    },
+    {
+      "name": "value",
+      "type": "[string]",
+      "default": [],
+      "description": "Selected values. Controlled: bind with `valueChange`."
+    },
+    {
+      "name": "multiple",
+      "type": "bool",
+      "default": false,
+      "description": "Allows several selected rows. Slint: shift and ctrl clicks."
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "default": "",
+      "description": "Accessible name of the list."
+    }
+  ],
+  "model": [
+    {
+      "name": "ListItem",
+      "fields": [
+        [
+          "value",
+          "string",
+          "",
+          "Identifier."
+        ],
+        [
+          "label",
+          "string",
+          "",
+          "Row text."
+        ],
+        [
+          "icon",
+          "icon",
+          "",
+          "Icon before the label."
+        ],
+        [
+          "description",
+          "string",
+          "",
+          "Second line."
+        ],
+        [
+          "disabled",
+          "bool",
+          false,
+          "Not selectable."
+        ]
+      ]
+    }
+  ],
+  "slots": [
+    {
+      "name": "item",
+      "description": "Renders one row. Context: the row, its index and whether it is selected.",
+      "kind": "items",
+      "part": "ListboxItem"
+    }
+  ],
+  "events": [
+    {
+      "name": "valueChange",
+      "args": [
+        {
+          "name": "value",
+          "type": "[string]"
+        }
+      ],
+      "description": "Selection changed."
+    },
+    {
+      "name": "activate",
+      "args": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "description": "Enter or double click on a row."
+    }
+  ],
+  "controlled": [
+    {
+      "prop": "value",
+      "event": "valueChange",
+      "default": []
+    }
+  ],
+  "parts": [
+    "ListboxItem"
+  ],
   "theme": {
     "slots": [
       "root"
