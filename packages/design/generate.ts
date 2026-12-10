@@ -890,6 +890,239 @@ function contrastOutput(checks: Check[]): string {
 }
 
 // ---------------------------------------------------------------------------
+// Utility language check (spec/utilities.json). Runs under --check only: it reads the source, it writes nothing.
+// ---------------------------------------------------------------------------
+
+export interface UtilitySummary {
+  families: number;
+  patterns: number;
+  groups: number;
+  modifiersShared: number;
+  modifiersWeb: number;
+  unresolved: number;
+}
+
+const TOKEN_GROUPS = new Set([
+  "space",
+  "size",
+  "radius",
+  "type",
+  "font",
+  "motion",
+  "shadow",
+  "color",
+  "ramp",
+  "focus",
+  "icon",
+]);
+
+// Resolves a dotted token path (`color.text.primary`, `space.4`) against tokens.json. Returns the node or undefined.
+function tokenNode(tokens: any, path: string): any {
+  let node = tokens;
+  for (const seg of path.split(".")) {
+    if (node === null || typeof node !== "object" || !(seg in node)) return undefined;
+    node = node[seg];
+  }
+  return node;
+}
+
+// Name-level matcher used by the unresolved check: a colour name is a role, an intent, a palette shade or a keyword.
+function colourValueKnown(
+  value: string,
+  roles: Set<string>,
+  intents: Set<string>,
+  palettes: Set<string>,
+  shades: Set<string>,
+): boolean {
+  if (roles.has(value) || intents.has(value) || ["transparent", "current"].includes(value))
+    return true;
+  const m = /^([a-z-]+?)(?:-(\d+))?$/.exec(value);
+  if (!m) return false;
+  if (palettes.has(m[1]!) && (m[2] === undefined || shades.has(m[2]))) return true;
+  return false;
+}
+
+export function checkUtilities(
+  tokensText: string,
+  specPath: string,
+): { errors: string[]; summary: UtilitySummary } {
+  const errors: string[] = [];
+  const err = (msg: string) => errors.push(`utilities.json: ${msg}`);
+  const summary: UtilitySummary = {
+    families: 0,
+    patterns: 0,
+    groups: 0,
+    modifiersShared: 0,
+    modifiersWeb: 0,
+    unresolved: 0,
+  };
+  const tokens = JSON.parse(tokensText);
+  let spec: any;
+  try {
+    spec = JSON.parse(readFileSync(specPath, "utf8"));
+  } catch (e) {
+    err(`does not parse: ${(e as Error).message}`);
+    return { errors, summary };
+  }
+  if (spec.version !== 1) err(`version must be 1, found ${JSON.stringify(spec.version)}`);
+
+  // Scales: every token path must exist in tokens.json; literal values are not checked against tokens.
+  const scales = spec.scales ?? {};
+  const shades = new Set<string>(Array.isArray(scales.colour?.shades) ? scales.colour.shades : []);
+  for (const s of shades)
+    if (!tokenNode(tokens, `shades.${s}`)) err(`colour shade ${s} is not in tokens.shades`);
+  const checkPath = (path: string, where: string) => {
+    const head = path.split(".")[0]!;
+    if (!TOKEN_GROUPS.has(head)) return;
+    const node = tokenNode(tokens, path);
+    if (!node || typeof node !== "object" || !("$value" in node))
+      err(`${where}: token ${path} does not exist in tokens.json`);
+  };
+  for (const [name, scale] of Object.entries<any>(scales)) {
+    if (name === "colour") continue;
+    for (const [key, val] of Object.entries<any>(scale.keys ?? {})) {
+      if (typeof val === "string") checkPath(val, `scales.${name}.${key}`);
+    }
+  }
+  const colour = scales.colour ?? {};
+  const roleKeys = new Set<string>(Object.keys(colour.roles ?? {}));
+  for (const [role, path] of Object.entries<string>(colour.roles ?? {})) {
+    const node = tokenNode(tokens, path);
+    if (!node || node.$type !== "color")
+      err(`colour role ${role} -> ${path} is not a colour token`);
+  }
+  const palettes = new Set<string>(Object.keys(colour.palettes ?? {}));
+  for (const [pal, path] of Object.entries<string>(colour.palettes ?? {})) {
+    if (!tokenNode(tokens, path)) err(`palette ${pal} -> ${path} does not exist in tokens.json`);
+  }
+  for (const [intent, slots] of Object.entries<any>(colour.intents ?? {})) {
+    for (const [slot, role] of Object.entries<string>(slots)) {
+      if (!["text", "bg", "border", "ring"].includes(slot))
+        err(`intent ${intent} has unknown slot ${slot}`);
+      if (!roleKeys.has(role)) err(`intent ${intent}.${slot} refers to unknown role ${role}`);
+    }
+  }
+  for (const [role, def] of Object.entries<any>(colour.paletteRoles ?? {})) {
+    for (const k of ["shade", "darkShade"])
+      if (def[k] !== undefined && !shades.has(def[k]))
+        err(`palette role ${role}.${k} ${def[k]} is not a shade`);
+  }
+  // Font weights must be the weights of some type composite.
+  const typeWeights = new Set<number>();
+  for (const [k, node] of Object.entries<any>(tokens.type ?? {}))
+    if (k !== "$type") typeWeights.add(node.$value?.fontWeight);
+  for (const [k, w] of Object.entries<number>(scales.fontWeight?.keys ?? {}))
+    if (!typeWeights.has(w)) err(`fontWeight ${k}=${w} is not a weight of any type token`);
+
+  // Groups and conflict table.
+  const groups = new Set<string>(Object.keys(spec.groups ?? {}));
+  summary.groups = groups.size;
+  const used = new Set<string>();
+  for (const [g, over] of Object.entries<string[]>(spec.overrides ?? {})) {
+    if (!groups.has(g)) err(`overrides key ${g} is not a group`);
+    for (const h of over) {
+      if (!groups.has(h)) err(`overrides ${g} -> ${h}: ${h} is not a group`);
+      if (h === g) err(`overrides ${g} lists itself`);
+    }
+  }
+
+  // Families and patterns.
+  const familyIds = new Set<string>();
+  const patternKeys = new Map<string, string>();
+  const names = new Map<string, string>();
+  const colourPrefixes = new Set<string>();
+  const shared = new Set<string>();
+  summary.families = Array.isArray(spec.families) ? spec.families.length : 0;
+  for (const fam of spec.families ?? []) {
+    if (familyIds.has(fam.id)) err(`duplicate family id ${fam.id}`);
+    familyIds.add(fam.id);
+    if (!["shared", "web"].includes(fam.platform))
+      err(`family ${fam.id} platform must be shared or web`);
+    for (const p of fam.patterns ?? []) {
+      summary.patterns++;
+      const platform = p.platform ?? fam.platform;
+      const kinds = ["prefix", "keyword", "utility", "match"].filter((k) => p[k] !== undefined);
+      if (kinds.length !== 1)
+        err(`family ${fam.id}: a pattern needs exactly one of prefix, keyword, utility, match`);
+      const key = p.match
+        ? `match:${p.match}`
+        : p.keyword
+          ? `keyword:${p.keyword}`
+          : p.utility
+            ? `utility:${p.utility}`
+            : `prefix:${p.prefix}:${p.kind ?? p.values ?? ""}`;
+      if (patternKeys.has(key))
+        err(`duplicate pattern ${key} (families ${patternKeys.get(key)} and ${fam.id})`);
+      else patternKeys.set(key, fam.id);
+      if (!groups.has(p.group))
+        err(`family ${fam.id}: pattern ${key} uses unknown group ${p.group}`);
+      else used.add(p.group);
+      if (p.match) {
+        try {
+          new RegExp(p.match);
+        } catch (e) {
+          err(`family ${fam.id}: bad regex ${p.match}`);
+        }
+        continue;
+      }
+      if (p.values && !(p.values in scales))
+        err(`family ${fam.id}: pattern ${key} uses unknown scale ${p.values}`);
+      const add = (n: string) => {
+        if (platform !== "shared") return;
+        if (names.has(n) && names.get(n) !== p.group)
+          err(`utility ${n} is claimed by two groups (${names.get(n)} and ${p.group})`);
+        names.set(n, p.group);
+        shared.add(n);
+      };
+      if (p.utility) add(p.utility);
+      if (p.keyword) add(p.keyword);
+      if (p.kind === "colour") {
+        colourPrefixes.add(p.prefix);
+        for (const r of roleKeys) add(`${p.prefix}-${r}`);
+        for (const i of Object.keys(colour.intents ?? {})) add(`${p.prefix}-${i}`);
+        for (const pal of palettes) {
+          add(`${p.prefix}-${pal}`);
+          for (const s of shades) add(`${p.prefix}-${pal}-${s}`);
+          for (const r of Object.keys(colour.paletteRoles ?? {})) add(`${p.prefix}-${pal}-${r}`);
+        }
+        for (const k of colour.keywords ?? []) add(`${p.prefix}-${k}`);
+      } else if (p.prefix && p.values && scales[p.values]) {
+        for (const k of Object.keys(scales[p.values].keys ?? {})) add(`${p.prefix}-${k}`);
+      }
+    }
+  }
+  void used;
+
+  // Modifiers.
+  const modNames = new Set<string>();
+  for (const m of spec.modifiers ?? []) {
+    if (modNames.has(m.name)) err(`duplicate modifier ${m.name}`);
+    modNames.add(m.name);
+    if (m.platform === "shared") summary.modifiersShared++;
+    else if (m.platform === "web") summary.modifiersWeb++;
+    else err(`modifier ${m.name} platform must be shared or web`);
+  }
+
+  // Unresolved names must stay unresolved: a role-type name may not be a known role, intent, palette or shade.
+  const intentKeys = new Set<string>(Object.keys(colour.intents ?? {}));
+  for (const u of spec.unresolved ?? []) {
+    if (!Array.isArray(u.names)) err(`unresolved entry ${u.family} has no names array`);
+    if (!u.kind) err(`unresolved entry ${u.family} has no kind`);
+    summary.unresolved += (u.names ?? []).length;
+    if (!["role", "legacy-intent", "shade", "palette"].includes(u.kind)) continue;
+    for (const n of u.names ?? []) {
+      if (/[*<]/.test(n)) continue; // wildcard or placeholder entries from the brief
+      const m = /^(bg|text|border|ring|outline)-(.+)$/.exec(n);
+      if (!m) continue;
+      const value = m[2]!.replace(/\/\d+$/, "");
+      if (colourValueKnown(value, roleKeys, intentKeys, palettes, shades))
+        err(`unresolved name ${n} resolves to a known colour`);
+    }
+  }
+  return { errors, summary };
+}
+
+// ---------------------------------------------------------------------------
 // CLI
 // ---------------------------------------------------------------------------
 
@@ -963,6 +1196,13 @@ function main(): void {
     for (const c of failing)
       console.error(`FAIL: ${c.label} [${c.theme}] ratio ${c.ratio.toFixed(2)} < ${c.min}`);
     console.log(summary);
+    const utilities = checkUtilities(text, join(HERE, "spec", "utilities.json"));
+    const s = utilities.summary;
+    console.log(
+      `utilities: ${s.families} families, ${s.patterns} patterns, ${s.groups} groups, modifiers ${s.modifiersShared} shared / ${s.modifiersWeb} web-only, ${s.unresolved} unresolved names`,
+    );
+    for (const e of utilities.errors) console.error(e);
+    if (utilities.errors.length > 0) process.exitCode = 1;
     if (differ.length > 0 || failing.length > 0) {
       process.exitCode = 1;
     } else {

@@ -1,0 +1,3151 @@
+{
+  "version": 1,
+  "description": "Utility language for ui and class strings (README 4.3). Shared utilities mean the same on the web (UnoCSS) and in Slint (rimelight_ui_kit::ui). Values come from tokens.json. Web-only utilities are allowed in theme strings, ignored by the Slint resolver, and linted in app ui/class strings.",
+  "source": "tokens.json",
+  "modifiers": [
+    {
+      "name": "hover",
+      "kind": "state",
+      "platform": "shared",
+      "uiState": "hovered"
+    },
+    {
+      "name": "active",
+      "kind": "state",
+      "platform": "shared",
+      "uiState": "pressed"
+    },
+    {
+      "name": "focus",
+      "kind": "state",
+      "platform": "shared",
+      "uiState": "focused",
+      "uiStateAdd": true
+    },
+    {
+      "name": "focus-visible",
+      "kind": "state",
+      "platform": "shared",
+      "uiState": "focus-visible"
+    },
+    {
+      "name": "focus-within",
+      "kind": "state",
+      "platform": "shared",
+      "uiState": "focus-within",
+      "uiStateAdd": true
+    },
+    {
+      "name": "disabled",
+      "kind": "state",
+      "platform": "shared",
+      "uiState": "disabled"
+    },
+    {
+      "name": "aria-disabled",
+      "kind": "state",
+      "platform": "shared",
+      "uiState": "disabled",
+      "note": "same as disabled (owner ruling)"
+    },
+    {
+      "name": "aria-invalid",
+      "kind": "state",
+      "platform": "shared",
+      "uiState": "invalid"
+    },
+    {
+      "name": "aria-selected",
+      "kind": "state",
+      "platform": "shared",
+      "uiState": "selected"
+    },
+    {
+      "name": "data-[state=open]",
+      "kind": "named-state",
+      "platform": "shared",
+      "uiState": "open"
+    },
+    {
+      "name": "data-[state=closed]",
+      "kind": "named-state",
+      "platform": "shared",
+      "uiState": "closed",
+      "uiStateAdd": true
+    },
+    {
+      "name": "data-[state=active]",
+      "kind": "named-state",
+      "platform": "shared",
+      "uiState": "active",
+      "uiStateAdd": true,
+      "note": "tabs and segmented controls; not the same as pressed"
+    },
+    {
+      "name": "data-[state=checked]",
+      "kind": "named-state",
+      "platform": "shared",
+      "uiState": "checked"
+    },
+    {
+      "name": "data-[state=unchecked]",
+      "kind": "named-state",
+      "platform": "shared",
+      "uiState": "unchecked",
+      "uiStateAdd": true
+    },
+    {
+      "name": "data-[state=indeterminate]",
+      "kind": "named-state",
+      "platform": "shared",
+      "uiState": "indeterminate",
+      "uiStateAdd": true
+    },
+    {
+      "name": "data-[state=selected]",
+      "kind": "named-state",
+      "platform": "shared",
+      "uiState": "selected"
+    },
+    {
+      "name": "data-[state=disabled]",
+      "kind": "named-state",
+      "platform": "shared",
+      "uiState": "disabled"
+    },
+    {
+      "name": "dark",
+      "kind": "theme",
+      "platform": "shared",
+      "source": "Tokens.dark (resolved theme choice)"
+    },
+    {
+      "name": "sm",
+      "kind": "viewport",
+      "platform": "shared",
+      "source": "size.breakpoint.phone",
+      "threshold": "640px",
+      "note": "owner to confirm sm = phone breakpoint"
+    },
+    {
+      "name": "md",
+      "kind": "viewport",
+      "platform": "shared",
+      "source": null,
+      "note": "no breakpoint token; owner to set"
+    },
+    {
+      "name": "lg",
+      "kind": "viewport",
+      "platform": "shared",
+      "source": null,
+      "note": "no breakpoint token; owner to set"
+    },
+    {
+      "name": "xl",
+      "kind": "viewport",
+      "platform": "shared",
+      "source": null,
+      "note": "no breakpoint token; owner to set"
+    },
+    {
+      "name": "first",
+      "kind": "position",
+      "platform": "shared",
+      "uiState": "first"
+    },
+    {
+      "name": "last",
+      "kind": "position",
+      "platform": "shared",
+      "uiState": "last"
+    },
+    {
+      "name": "group-<state>",
+      "kind": "group",
+      "platform": "shared",
+      "uiState": "root state of the component",
+      "note": "applies to every slot; any state above can follow group-"
+    },
+    {
+      "name": "!",
+      "kind": "important",
+      "platform": "shared",
+      "note": "suffix form only (hidden!), as presetWind4 writes it"
+    },
+    {
+      "name": "motion-reduce",
+      "kind": "motion",
+      "platform": "shared",
+      "source": "Tokens.reduced-motion"
+    },
+    {
+      "name": "after",
+      "kind": "pseudo",
+      "platform": "web"
+    },
+    {
+      "name": "before",
+      "kind": "pseudo",
+      "platform": "web"
+    },
+    {
+      "name": "placeholder",
+      "kind": "pseudo",
+      "platform": "web"
+    },
+    {
+      "name": "has-*",
+      "kind": "selector",
+      "platform": "web"
+    },
+    {
+      "name": "not-*",
+      "kind": "selector",
+      "platform": "web"
+    },
+    {
+      "name": "peer-*",
+      "kind": "selector",
+      "platform": "web"
+    },
+    {
+      "name": "group/<name>",
+      "kind": "selector",
+      "platform": "web",
+      "note": "named group"
+    },
+    {
+      "name": "[&...]",
+      "kind": "selector",
+      "platform": "web",
+      "note": "arbitrary selector"
+    },
+    {
+      "name": "[prop:value]",
+      "kind": "selector",
+      "platform": "web",
+      "note": "arbitrary property"
+    },
+    {
+      "name": "rtl",
+      "kind": "direction",
+      "platform": "web"
+    },
+    {
+      "name": "data-[<other>]",
+      "kind": "selector",
+      "platform": "web",
+      "note": "data attributes other than the named states"
+    }
+  ],
+  "scales": {
+    "spacing": {
+      "source": "space",
+      "keys": {
+        "0": "space.0",
+        "1": "space.1",
+        "2": "space.2",
+        "3": "space.3",
+        "4": "space.4",
+        "5": "space.5",
+        "6": "space.6",
+        "8": "space.8",
+        "10": "space.10",
+        "12": "space.12",
+        "px": 1
+      },
+      "note": "px is the literal 1px; the other keys are space.* tokens. Negative values: margins, space-x/y, translate, rotate"
+    },
+    "controlSize": {
+      "source": "size.control",
+      "keys": {
+        "control-xs": "size.control.xs",
+        "control-sm": "size.control.sm",
+        "control-md": "size.control.md",
+        "control-lg": "size.control.lg",
+        "control-xl": "size.control.xl"
+      }
+    },
+    "radius": {
+      "source": "radius",
+      "keys": {
+        "none": "radius.none",
+        "r4": "radius.r4",
+        "r6": "radius.r6",
+        "r8": "radius.r8",
+        "control": "radius.control",
+        "surface": "radius.surface",
+        "pill": "radius.pill"
+      }
+    },
+    "borderWidth": {
+      "source": "literal",
+      "keys": {
+        "0": 0,
+        "1": 1,
+        "2": 2,
+        "4": 4,
+        "8": 8
+      },
+      "note": "no border width tokens; literal widths, owner to confirm"
+    },
+    "ringWidth": {
+      "source": "literal",
+      "keys": {
+        "0": 0,
+        "1": 1,
+        "2": 2,
+        "4": 4,
+        "8": 8
+      },
+      "note": "no ring width token; focus.width (2px) is the candidate"
+    },
+    "outlineWidth": {
+      "source": "literal",
+      "keys": {
+        "0": 0,
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "8": 8
+      },
+      "note": "focus.width (2px) and focus.offset (2px) are the focus tokens"
+    },
+    "outlineOffset": {
+      "source": "literal",
+      "keys": {
+        "0": 0,
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4
+      },
+      "note": "focus.offset (2px) is the candidate token"
+    },
+    "typeStyle": {
+      "source": "type",
+      "keys": {
+        "display": "type.display",
+        "title": "type.title",
+        "heading": "type.heading",
+        "subheading": "type.subheading",
+        "body": "type.body",
+        "body-strong": "type.body-strong",
+        "label": "type.label",
+        "caption": "type.caption",
+        "code": "type.code"
+      },
+      "note": "sets font-size, line-height, font-weight and font-family from the composite"
+    },
+    "fontFamily": {
+      "source": "font",
+      "keys": {
+        "sans": "font.sans",
+        "mono": "font.mono",
+        "serif": "font.serif"
+      }
+    },
+    "fontWeight": {
+      "source": "type",
+      "keys": {
+        "normal": 400,
+        "medium": 500,
+        "semibold": 600
+      },
+      "note": "values of the type composites' fontWeight; bold and heavier have no token"
+    },
+    "leading": {
+      "source": null,
+      "keys": {},
+      "note": "no unitless line-height tokens; arbitrary values only"
+    },
+    "lineClamp": {
+      "source": "literal",
+      "keys": {
+        "1": 1,
+        "2": 2,
+        "3": 3
+      }
+    },
+    "tracking": {
+      "source": null,
+      "keys": {},
+      "note": "no letter-spacing tokens; arbitrary values only"
+    },
+    "decoration": {
+      "source": null,
+      "keys": {}
+    },
+    "justify": {
+      "source": "css",
+      "keys": {
+        "start": "flex-start",
+        "end": "flex-end",
+        "center": "center",
+        "between": "space-between",
+        "around": "space-around",
+        "evenly": "space-evenly",
+        "stretch": "stretch",
+        "normal": "normal"
+      }
+    },
+    "alignItems": {
+      "source": "css",
+      "keys": {
+        "start": "flex-start",
+        "end": "flex-end",
+        "center": "center",
+        "baseline": "baseline",
+        "stretch": "stretch"
+      }
+    },
+    "alignSelf": {
+      "source": "css",
+      "keys": {
+        "auto": "auto",
+        "start": "flex-start",
+        "end": "flex-end",
+        "center": "center",
+        "stretch": "stretch"
+      }
+    },
+    "growShrink": {
+      "source": "literal",
+      "keys": {
+        "0": 0,
+        "1": 1
+      }
+    },
+    "order": {
+      "source": "literal",
+      "keys": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "first": -9999,
+        "last": 9999,
+        "none": 0
+      }
+    },
+    "overflowAxis": {
+      "source": "css",
+      "keys": {
+        "hidden": "hidden",
+        "visible": "visible",
+        "auto": "auto",
+        "scroll": "scroll"
+      }
+    },
+    "cursor": {
+      "source": "css",
+      "keys": {
+        "auto": "auto",
+        "default": "default",
+        "pointer": "pointer",
+        "wait": "wait",
+        "text": "text",
+        "move": "move",
+        "help": "help",
+        "not-allowed": "not-allowed",
+        "none": "none",
+        "grab": "grab",
+        "grabbing": "grabbing",
+        "crosshair": "crosshair",
+        "col-resize": "col-resize",
+        "row-resize": "row-resize",
+        "ew-resize": "ew-resize",
+        "ns-resize": "ns-resize"
+      }
+    },
+    "zIndex": {
+      "source": "literal",
+      "keys": {
+        "0": 0,
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "10": 10,
+        "20": 20,
+        "30": 30,
+        "40": 40,
+        "50": 50
+      },
+      "note": "stacking literals; no z tokens"
+    },
+    "opacity": {
+      "source": "literal",
+      "keys": {
+        "0": 0,
+        "5": 5,
+        "10": 10,
+        "15": 15,
+        "20": 20,
+        "25": 25,
+        "30": 30,
+        "40": 40,
+        "50": 50,
+        "60": 60,
+        "70": 70,
+        "75": 75,
+        "80": 80,
+        "85": 85,
+        "90": 90,
+        "95": 95,
+        "100": 100
+      },
+      "note": "percent literals; no opacity tokens"
+    },
+    "duration": {
+      "source": "motion",
+      "keys": {
+        "fast": "motion.fast",
+        "base": "motion.base",
+        "slow": "motion.slow",
+        "loop": "motion.loop"
+      }
+    },
+    "ease": {
+      "source": "motion",
+      "keys": {
+        "standard": "motion.ease-standard",
+        "enter": "motion.ease-enter"
+      }
+    },
+    "translate": {
+      "source": "space",
+      "keys": {
+        "0": "space.0",
+        "1": "space.1",
+        "2": "space.2",
+        "3": "space.3",
+        "4": "space.4",
+        "5": "space.5",
+        "6": "space.6",
+        "8": "space.8",
+        "10": "space.10",
+        "12": "space.12",
+        "full": "100%",
+        "1/2": "50%"
+      }
+    },
+    "rotate": {
+      "source": "literal",
+      "keys": {
+        "0": 0,
+        "45": 45,
+        "90": 90,
+        "180": 180
+      }
+    },
+    "scale": {
+      "source": "literal",
+      "keys": {
+        "0": 0,
+        "50": 0.5,
+        "75": 0.75,
+        "90": 0.9,
+        "95": 0.95,
+        "100": 1,
+        "105": 1.05,
+        "110": 1.1,
+        "125": 1.25,
+        "150": 1.5
+      }
+    },
+    "blendMode": {
+      "source": "css",
+      "keys": {
+        "normal": "normal",
+        "multiply": "multiply",
+        "screen": "screen",
+        "overlay": "overlay"
+      }
+    },
+    "shadow": {
+      "source": "shadow",
+      "keys": {
+        "overlay": "shadow.overlay"
+      }
+    },
+    "colour": {
+      "source": "color (roles) + ramp (palettes)",
+      "roles": {
+        "ink": "color.text.primary",
+        "muted": "color.text.muted",
+        "faint": "color.text.faint",
+        "on-accent": "color.text.on-accent",
+        "surface-base": "color.surface.base",
+        "surface-raised": "color.surface.raised",
+        "surface-sunken": "color.surface.sunken",
+        "surface-overlay": "color.surface.overlay",
+        "surface-hover": "color.surface.hover",
+        "surface-pressed": "color.surface.pressed",
+        "border-subtle": "color.border.subtle",
+        "border-strong": "color.border.strong",
+        "border-track": "color.border.track",
+        "border-input": "color.border.input",
+        "accent": "color.accent.default",
+        "accent-hover": "color.accent.hover",
+        "accent-active": "color.accent.active",
+        "accent-text": "color.accent.text",
+        "accent-fill": "color.accent.fill",
+        "accent-fill-hover": "color.accent.fill-hover",
+        "accent-fill-active": "color.accent.fill-active",
+        "focus": "color.focus.ring",
+        "status-success": "color.status.success",
+        "status-success-surface": "color.status.success-surface",
+        "status-success-border": "color.status.success-border",
+        "status-success-text": "color.status.success-text",
+        "status-warning": "color.status.warning",
+        "status-warning-surface": "color.status.warning-surface",
+        "status-warning-border": "color.status.warning-border",
+        "status-warning-text": "color.status.warning-text",
+        "status-danger": "color.status.danger",
+        "status-danger-active": "color.status.danger-active",
+        "status-danger-surface": "color.status.danger-surface",
+        "status-danger-border": "color.status.danger-border",
+        "status-danger-text": "color.status.danger-text",
+        "status-info": "color.status.info",
+        "status-info-surface": "color.status.info-surface",
+        "status-info-border": "color.status.info-border",
+        "status-info-text": "color.status.info-text",
+        "status-neutral-surface": "color.status.neutral-surface",
+        "status-neutral-border": "color.status.neutral-border",
+        "status-neutral-text": "color.status.neutral-text",
+        "disabled-surface": "color.disabled.surface",
+        "disabled-border": "color.disabled.border",
+        "disabled-fill": "color.disabled.fill",
+        "disabled-text": "color.disabled.text",
+        "selection": "color.selection",
+        "scrim": "color.scrim"
+      },
+      "intents": {
+        "default": {
+          "text": "ink",
+          "bg": "surface-base",
+          "border": "border-subtle",
+          "ring": "focus"
+        },
+        "muted": {
+          "text": "muted",
+          "bg": "surface-hover",
+          "border": "border-subtle",
+          "ring": "focus"
+        },
+        "elevated": {
+          "text": "ink",
+          "bg": "surface-raised",
+          "border": "border-subtle",
+          "ring": "focus"
+        },
+        "accented": {
+          "text": "ink",
+          "bg": "surface-pressed",
+          "border": "border-strong",
+          "ring": "focus"
+        },
+        "dimmed": {
+          "text": "faint",
+          "bg": "surface-sunken",
+          "border": "border-subtle",
+          "ring": "focus"
+        }
+      },
+      "intentsNote": "legacy INTENTS in preset.ts: default, muted, elevated, accented, dimmed resolve through these roles. toned, highlighted and inverted have no role and are unresolved.",
+      "palettes": {
+        "neutral": "ramp.neutral",
+        "primary": "ramp.primary",
+        "secondary": "ramp.secondary",
+        "info": "ramp.info",
+        "success": "ramp.success",
+        "warning": "ramp.warning",
+        "error": "ramp.error",
+        "commentary": "ramp.commentary",
+        "ideation": "ramp.ideation",
+        "source": "ramp.source"
+      },
+      "shades": ["50", "100", "200", "300", "400", "500", "600", "700", "800", "900", "950"],
+      "bareShade": "500",
+      "paletteRoles": {
+        "solid": {
+          "shade": "600",
+          "generated": "p.solid"
+        },
+        "solid-hover": {
+          "shade": "700",
+          "generated": "p.solid-hover"
+        },
+        "text": {
+          "shade": "600",
+          "darkShade": "700",
+          "generated": "p.text"
+        },
+        "soft": {
+          "shade": "100",
+          "generated": "p.soft"
+        },
+        "border": {
+          "shade": "500",
+          "generated": "p.border"
+        }
+      },
+      "keywords": ["transparent", "current"]
+    }
+  },
+  "arbitrary": {
+    "length": {
+      "form": "[<number><unit>]",
+      "units": {
+        "shared": ["px", "%"],
+        "web": ["rem", "em", "vh", "vw"]
+      },
+      "note": "Slint lengths are pixels. px and % are shared; rem, em, vh and vw are web-only."
+    },
+    "percent": {
+      "form": "[<number>%]",
+      "platform": "shared"
+    },
+    "colour": {
+      "form": "[#RGB], [#RGBA], [#RRGGBB] or [#RRGGBBAA]",
+      "platform": "shared",
+      "alpha": "/0-100 (integer percent)",
+      "web": "rgb(), oklch(), hsl() and var(...) are web-only"
+    },
+    "number": {
+      "form": "[<number>]",
+      "platform": "shared",
+      "note": "unitless: opacity, z-index, scale, line-height"
+    },
+    "property": {
+      "form": "[prop:value]",
+      "platform": "web"
+    },
+    "selector": {
+      "form": "[&...]",
+      "platform": "web"
+    }
+  },
+  "groups": {
+    "padding": {
+      "css": "padding (all sides)"
+    },
+    "padding-x": {
+      "css": "padding-left, padding-right"
+    },
+    "padding-y": {
+      "css": "padding-top, padding-bottom"
+    },
+    "padding-top": {
+      "css": "padding-top"
+    },
+    "padding-right": {
+      "css": "padding-right"
+    },
+    "padding-bottom": {
+      "css": "padding-bottom"
+    },
+    "padding-left": {
+      "css": "padding-left"
+    },
+    "padding-start": {
+      "css": "padding-inline-start"
+    },
+    "padding-end": {
+      "css": "padding-inline-end"
+    },
+    "margin": {
+      "css": "margin (all sides)"
+    },
+    "margin-x": {
+      "css": "margin-left, margin-right"
+    },
+    "margin-y": {
+      "css": "margin-top, margin-bottom"
+    },
+    "margin-top": {
+      "css": "margin-top"
+    },
+    "margin-right": {
+      "css": "margin-right"
+    },
+    "margin-bottom": {
+      "css": "margin-bottom"
+    },
+    "margin-left": {
+      "css": "margin-left"
+    },
+    "margin-start": {
+      "css": "margin-inline-start"
+    },
+    "margin-end": {
+      "css": "margin-inline-end"
+    },
+    "gap": {
+      "css": "gap (row and column)"
+    },
+    "gap-x": {
+      "css": "column-gap"
+    },
+    "gap-y": {
+      "css": "row-gap"
+    },
+    "space-x": {
+      "css": "margin-inline-start of children"
+    },
+    "space-y": {
+      "css": "margin-top of children"
+    },
+    "width": {
+      "css": "width"
+    },
+    "height": {
+      "css": "height"
+    },
+    "size": {
+      "css": "width and height"
+    },
+    "min-width": {
+      "css": "min-width"
+    },
+    "max-width": {
+      "css": "max-width"
+    },
+    "min-height": {
+      "css": "min-height"
+    },
+    "max-height": {
+      "css": "max-height"
+    },
+    "aspect-ratio": {
+      "css": "aspect-ratio"
+    },
+    "bg-color": {
+      "css": "background-color"
+    },
+    "text-color": {
+      "css": "color"
+    },
+    "border-color": {
+      "css": "border-color (all sides)"
+    },
+    "border-color-x": {
+      "css": "border-left-color, border-right-color"
+    },
+    "border-color-y": {
+      "css": "border-top-color, border-bottom-color"
+    },
+    "border-color-top": {
+      "css": "border-top-color"
+    },
+    "border-color-right": {
+      "css": "border-right-color"
+    },
+    "border-color-bottom": {
+      "css": "border-bottom-color"
+    },
+    "border-color-left": {
+      "css": "border-left-color"
+    },
+    "border-color-start": {
+      "css": "border-inline-start-color"
+    },
+    "border-color-end": {
+      "css": "border-inline-end-color"
+    },
+    "ring-color": {
+      "css": "ring colour (box-shadow)"
+    },
+    "outline-color": {
+      "css": "outline-color"
+    },
+    "ring-offset-color": {
+      "css": "ring offset colour"
+    },
+    "shadow-color": {
+      "css": "shadow colour"
+    },
+    "fill-color": {
+      "css": "fill"
+    },
+    "stroke-color": {
+      "css": "stroke"
+    },
+    "divide-color": {
+      "css": "colour between children"
+    },
+    "placeholder-color": {
+      "css": "placeholder colour"
+    },
+    "accent-color": {
+      "css": "accent-color"
+    },
+    "caret-color": {
+      "css": "caret-color"
+    },
+    "decoration-color": {
+      "css": "text-decoration-color"
+    },
+    "gradient-from": {
+      "css": "gradient start stop"
+    },
+    "gradient-via": {
+      "css": "gradient middle stop"
+    },
+    "gradient-to": {
+      "css": "gradient end stop"
+    },
+    "border-width": {
+      "css": "border-width (all sides)"
+    },
+    "border-width-x": {
+      "css": "border-left-width, border-right-width"
+    },
+    "border-width-y": {
+      "css": "border-top-width, border-bottom-width"
+    },
+    "border-width-top": {
+      "css": "border-top-width"
+    },
+    "border-width-right": {
+      "css": "border-right-width"
+    },
+    "border-width-bottom": {
+      "css": "border-bottom-width"
+    },
+    "border-width-left": {
+      "css": "border-left-width"
+    },
+    "border-width-start": {
+      "css": "border-inline-start-width"
+    },
+    "border-width-end": {
+      "css": "border-inline-end-width"
+    },
+    "border-style": {
+      "css": "border-style"
+    },
+    "rounded": {
+      "css": "border-radius (all corners)"
+    },
+    "rounded-t": {
+      "css": "top-left and top-right radius"
+    },
+    "rounded-r": {
+      "css": "top-right and bottom-right radius"
+    },
+    "rounded-b": {
+      "css": "bottom-left and bottom-right radius"
+    },
+    "rounded-l": {
+      "css": "top-left and bottom-left radius"
+    },
+    "rounded-s": {
+      "css": "start corners (LTR: top-left, bottom-left)"
+    },
+    "rounded-e": {
+      "css": "end corners (LTR: top-right, bottom-right)"
+    },
+    "rounded-tl": {
+      "css": "border-top-left-radius"
+    },
+    "rounded-tr": {
+      "css": "border-top-right-radius"
+    },
+    "rounded-br": {
+      "css": "border-bottom-right-radius"
+    },
+    "rounded-bl": {
+      "css": "border-bottom-left-radius"
+    },
+    "ring-width": {
+      "css": "ring width (box-shadow spread)"
+    },
+    "ring-inset": {
+      "css": "ring drawn inside"
+    },
+    "ring-offset-width": {
+      "css": "ring offset width"
+    },
+    "outline-width": {
+      "css": "outline-width"
+    },
+    "outline-style": {
+      "css": "outline-style"
+    },
+    "outline-offset": {
+      "css": "outline-offset"
+    },
+    "text-style": {
+      "css": "font-size, line-height, font-weight, font-family (type style)"
+    },
+    "text-size": {
+      "css": "font-size"
+    },
+    "leading": {
+      "css": "line-height"
+    },
+    "font-family": {
+      "css": "font-family"
+    },
+    "font-weight": {
+      "css": "font-weight"
+    },
+    "font-style": {
+      "css": "font-style"
+    },
+    "tracking": {
+      "css": "letter-spacing"
+    },
+    "text-transform": {
+      "css": "text-transform"
+    },
+    "text-align": {
+      "css": "text-align"
+    },
+    "text-overflow": {
+      "css": "text-overflow (truncate: ellipsis, with overflow hidden and nowrap)"
+    },
+    "white-space": {
+      "css": "white-space"
+    },
+    "line-clamp": {
+      "css": "-webkit-line-clamp"
+    },
+    "text-decoration": {
+      "css": "text-decoration-line"
+    },
+    "text-wrap": {
+      "css": "text-wrap, word-break"
+    },
+    "display": {
+      "css": "display (flex, block, hidden, ...)"
+    },
+    "visibility": {
+      "css": "visibility"
+    },
+    "sr-only": {
+      "css": "visually hidden, kept for assistive tech"
+    },
+    "flex": {
+      "css": "flex shorthand"
+    },
+    "grow": {
+      "css": "flex-grow"
+    },
+    "shrink": {
+      "css": "flex-shrink"
+    },
+    "flex-basis": {
+      "css": "flex-basis"
+    },
+    "flex-direction": {
+      "css": "flex-direction"
+    },
+    "flex-wrap": {
+      "css": "flex-wrap"
+    },
+    "justify-content": {
+      "css": "justify-content"
+    },
+    "justify-items": {
+      "css": "justify-items"
+    },
+    "align-items": {
+      "css": "align-items"
+    },
+    "align-self": {
+      "css": "align-self"
+    },
+    "place-content": {
+      "css": "place-content"
+    },
+    "content": {
+      "css": "content"
+    },
+    "grid-cols": {
+      "css": "grid-template-columns"
+    },
+    "col-span": {
+      "css": "grid-column (span, start)"
+    },
+    "order": {
+      "css": "order"
+    },
+    "shadow": {
+      "css": "box-shadow"
+    },
+    "opacity": {
+      "css": "opacity"
+    },
+    "backdrop-blur": {
+      "css": "backdrop-filter blur"
+    },
+    "mix-blend": {
+      "css": "mix-blend-mode"
+    },
+    "overflow": {
+      "css": "overflow (both axes)"
+    },
+    "overflow-x": {
+      "css": "overflow-x"
+    },
+    "overflow-y": {
+      "css": "overflow-y"
+    },
+    "cursor": {
+      "css": "cursor"
+    },
+    "z-index": {
+      "css": "z-index"
+    },
+    "pointer-events": {
+      "css": "pointer-events"
+    },
+    "touch-action": {
+      "css": "touch-action"
+    },
+    "select": {
+      "css": "user-select"
+    },
+    "isolation": {
+      "css": "isolation"
+    },
+    "transition-property": {
+      "css": "transition-property"
+    },
+    "transition-duration": {
+      "css": "transition-duration"
+    },
+    "transition-timing": {
+      "css": "transition-timing-function"
+    },
+    "transition-delay": {
+      "css": "transition-delay"
+    },
+    "animation": {
+      "css": "animation-name and related"
+    },
+    "will-change": {
+      "css": "will-change"
+    },
+    "translate-x": {
+      "css": "translate (x)"
+    },
+    "translate-y": {
+      "css": "translate (y)"
+    },
+    "rotate": {
+      "css": "rotate"
+    },
+    "scale": {
+      "css": "scale"
+    },
+    "position": {
+      "css": "position"
+    },
+    "inset": {
+      "css": "top, right, bottom, left, inset-inline"
+    },
+    "inset-x": {
+      "css": "left and right"
+    },
+    "inset-y": {
+      "css": "top and bottom"
+    },
+    "top": {
+      "css": "top"
+    },
+    "right": {
+      "css": "right"
+    },
+    "bottom": {
+      "css": "bottom"
+    },
+    "left": {
+      "css": "left"
+    },
+    "start": {
+      "css": "inset-inline-start"
+    },
+    "end": {
+      "css": "inset-inline-end"
+    },
+    "scroll-behavior": {
+      "css": "scroll-behavior"
+    },
+    "object-fit": {
+      "css": "object-fit"
+    },
+    "object-position": {
+      "css": "object-position"
+    },
+    "box-sizing": {
+      "css": "box-sizing"
+    },
+    "background-image": {
+      "css": "background-image and background helpers"
+    },
+    "table-border": {
+      "css": "border-collapse, border-spacing"
+    },
+    "backface": {
+      "css": "backface-visibility"
+    },
+    "hook": {
+      "css": "rl-* CSS hook classes and named groups (web only)"
+    }
+  },
+  "overrides": {
+    "padding": [
+      "padding-x",
+      "padding-y",
+      "padding-top",
+      "padding-right",
+      "padding-bottom",
+      "padding-left",
+      "padding-start",
+      "padding-end"
+    ],
+    "padding-x": ["padding-left", "padding-right", "padding-start", "padding-end"],
+    "padding-y": ["padding-top", "padding-bottom"],
+    "margin": [
+      "margin-x",
+      "margin-y",
+      "margin-top",
+      "margin-right",
+      "margin-bottom",
+      "margin-left",
+      "margin-start",
+      "margin-end"
+    ],
+    "margin-x": ["margin-left", "margin-right", "margin-start", "margin-end"],
+    "margin-y": ["margin-top", "margin-bottom"],
+    "gap": ["gap-x", "gap-y"],
+    "size": ["width", "height"],
+    "width": ["size"],
+    "height": ["size"],
+    "border-color": [
+      "border-color-x",
+      "border-color-y",
+      "border-color-top",
+      "border-color-right",
+      "border-color-bottom",
+      "border-color-left",
+      "border-color-start",
+      "border-color-end"
+    ],
+    "border-color-x": ["border-color-left", "border-color-right"],
+    "border-color-y": ["border-color-top", "border-color-bottom"],
+    "border-width": [
+      "border-width-x",
+      "border-width-y",
+      "border-width-top",
+      "border-width-right",
+      "border-width-bottom",
+      "border-width-left",
+      "border-width-start",
+      "border-width-end"
+    ],
+    "border-width-x": ["border-width-left", "border-width-right"],
+    "border-width-y": ["border-width-top", "border-width-bottom"],
+    "rounded": [
+      "rounded-t",
+      "rounded-r",
+      "rounded-b",
+      "rounded-l",
+      "rounded-s",
+      "rounded-e",
+      "rounded-tl",
+      "rounded-tr",
+      "rounded-br",
+      "rounded-bl"
+    ],
+    "rounded-t": ["rounded-tl", "rounded-tr"],
+    "rounded-r": ["rounded-tr", "rounded-br"],
+    "rounded-b": ["rounded-br", "rounded-bl"],
+    "rounded-l": ["rounded-tl", "rounded-bl", "rounded-s"],
+    "rounded-s": ["rounded-tl", "rounded-bl", "rounded-l"],
+    "rounded-e": ["rounded-tr", "rounded-br", "rounded-r"],
+    "text-style": ["text-size", "leading", "font-weight", "font-family"],
+    "text-overflow": ["overflow", "white-space"],
+    "overflow": ["overflow-x", "overflow-y"],
+    "flex": ["grow", "shrink", "flex-basis"],
+    "sr-only": ["display", "visibility"],
+    "inset": ["top", "right", "bottom", "left", "start", "end", "inset-x", "inset-y"],
+    "inset-x": ["left", "right", "start", "end"],
+    "inset-y": ["top", "bottom"]
+  },
+  "families": [
+    {
+      "id": "spacing",
+      "platform": "shared",
+      "note": "Padding and margin use the spacing scale (space.* tokens). `px` is the literal 1px keyword.",
+      "patterns": [
+        {
+          "prefix": "p",
+          "values": "spacing",
+          "group": "padding"
+        },
+        {
+          "prefix": "px",
+          "values": "spacing",
+          "group": "padding-x"
+        },
+        {
+          "prefix": "py",
+          "values": "spacing",
+          "group": "padding-y"
+        },
+        {
+          "prefix": "pt",
+          "values": "spacing",
+          "group": "padding-top"
+        },
+        {
+          "prefix": "pr",
+          "values": "spacing",
+          "group": "padding-right"
+        },
+        {
+          "prefix": "pb",
+          "values": "spacing",
+          "group": "padding-bottom"
+        },
+        {
+          "prefix": "pl",
+          "values": "spacing",
+          "group": "padding-left"
+        },
+        {
+          "prefix": "ps",
+          "values": "spacing",
+          "group": "padding-start"
+        },
+        {
+          "prefix": "pe",
+          "values": "spacing",
+          "group": "padding-end"
+        },
+        {
+          "prefix": "m",
+          "values": "spacing",
+          "group": "margin",
+          "negative": true
+        },
+        {
+          "prefix": "mx",
+          "values": "spacing",
+          "group": "margin-x",
+          "negative": true
+        },
+        {
+          "prefix": "my",
+          "values": "spacing",
+          "group": "margin-y",
+          "negative": true
+        },
+        {
+          "prefix": "mt",
+          "values": "spacing",
+          "group": "margin-top",
+          "negative": true
+        },
+        {
+          "prefix": "mr",
+          "values": "spacing",
+          "group": "margin-right",
+          "negative": true
+        },
+        {
+          "prefix": "mb",
+          "values": "spacing",
+          "group": "margin-bottom",
+          "negative": true
+        },
+        {
+          "prefix": "ml",
+          "values": "spacing",
+          "group": "margin-left",
+          "negative": true
+        },
+        {
+          "prefix": "ms",
+          "values": "spacing",
+          "group": "margin-start",
+          "negative": true
+        },
+        {
+          "prefix": "me",
+          "values": "spacing",
+          "group": "margin-end",
+          "negative": true
+        },
+        {
+          "keyword": "m-auto",
+          "group": "margin"
+        },
+        {
+          "keyword": "mx-auto",
+          "group": "margin-x"
+        },
+        {
+          "keyword": "my-auto",
+          "group": "margin-y"
+        },
+        {
+          "prefix": "gap",
+          "values": "spacing",
+          "group": "gap"
+        },
+        {
+          "prefix": "gap-x",
+          "values": "spacing",
+          "group": "gap-x"
+        },
+        {
+          "prefix": "gap-y",
+          "values": "spacing",
+          "group": "gap-y"
+        },
+        {
+          "prefix": "space-x",
+          "values": "spacing",
+          "group": "space-x",
+          "negative": true
+        },
+        {
+          "prefix": "space-y",
+          "values": "spacing",
+          "group": "space-y",
+          "negative": true
+        }
+      ]
+    },
+    {
+      "id": "sizing",
+      "platform": "shared",
+      "note": "Width, height and min/max use the spacing scale, and height and size also use the control sizes. Full, auto and fit are keywords.",
+      "patterns": [
+        {
+          "prefix": "w",
+          "values": "spacing",
+          "group": "width"
+        },
+        {
+          "prefix": "h",
+          "values": "spacing",
+          "group": "height"
+        },
+        {
+          "prefix": "h",
+          "values": "controlSize",
+          "group": "height"
+        },
+        {
+          "prefix": "size",
+          "values": "spacing",
+          "group": "size"
+        },
+        {
+          "prefix": "size",
+          "values": "controlSize",
+          "group": "size"
+        },
+        {
+          "prefix": "min-w",
+          "values": "spacing",
+          "group": "min-width"
+        },
+        {
+          "prefix": "max-w",
+          "values": "spacing",
+          "group": "max-width"
+        },
+        {
+          "prefix": "min-h",
+          "values": "spacing",
+          "group": "min-height"
+        },
+        {
+          "prefix": "max-h",
+          "values": "spacing",
+          "group": "max-height"
+        },
+        {
+          "keyword": "w-full",
+          "group": "width"
+        },
+        {
+          "keyword": "w-auto",
+          "group": "width"
+        },
+        {
+          "keyword": "w-fit",
+          "group": "width"
+        },
+        {
+          "keyword": "w-screen",
+          "group": "width"
+        },
+        {
+          "keyword": "h-full",
+          "group": "height"
+        },
+        {
+          "keyword": "h-auto",
+          "group": "height"
+        },
+        {
+          "keyword": "h-screen",
+          "group": "height"
+        },
+        {
+          "keyword": "size-full",
+          "group": "size"
+        },
+        {
+          "keyword": "size-auto",
+          "group": "size"
+        },
+        {
+          "keyword": "max-w-none",
+          "group": "max-width"
+        },
+        {
+          "keyword": "max-w-full",
+          "group": "max-width"
+        },
+        {
+          "keyword": "max-h-none",
+          "group": "max-height"
+        },
+        {
+          "keyword": "max-h-full",
+          "group": "max-height"
+        },
+        {
+          "keyword": "aspect-square",
+          "group": "aspect-ratio"
+        },
+        {
+          "keyword": "aspect-video",
+          "group": "aspect-ratio"
+        },
+        {
+          "keyword": "aspect-auto",
+          "group": "aspect-ratio"
+        }
+      ]
+    },
+    {
+      "id": "colour",
+      "platform": "shared",
+      "note": "Colour utilities take a role, an intent, a palette shade, a palette role, or a keyword. `/NN` sets alpha (integer 0-100). A bare palette name means shade 500 (DEFAULT in preset.ts).",
+      "patterns": [
+        {
+          "prefix": "bg",
+          "kind": "colour",
+          "group": "bg-color"
+        },
+        {
+          "prefix": "text",
+          "kind": "colour",
+          "group": "text-color"
+        },
+        {
+          "prefix": "border",
+          "kind": "colour",
+          "group": "border-color"
+        },
+        {
+          "prefix": "border-x",
+          "kind": "colour",
+          "group": "border-color-x"
+        },
+        {
+          "prefix": "border-y",
+          "kind": "colour",
+          "group": "border-color-y"
+        },
+        {
+          "prefix": "border-t",
+          "kind": "colour",
+          "group": "border-color-top"
+        },
+        {
+          "prefix": "border-r",
+          "kind": "colour",
+          "group": "border-color-right"
+        },
+        {
+          "prefix": "border-b",
+          "kind": "colour",
+          "group": "border-color-bottom"
+        },
+        {
+          "prefix": "border-l",
+          "kind": "colour",
+          "group": "border-color-left"
+        },
+        {
+          "prefix": "border-s",
+          "kind": "colour",
+          "group": "border-color-start"
+        },
+        {
+          "prefix": "border-e",
+          "kind": "colour",
+          "group": "border-color-end"
+        },
+        {
+          "prefix": "ring",
+          "kind": "colour",
+          "group": "ring-color"
+        },
+        {
+          "prefix": "ring-offset",
+          "kind": "colour",
+          "group": "ring-offset-color"
+        },
+        {
+          "prefix": "outline",
+          "kind": "colour",
+          "group": "outline-color"
+        },
+        {
+          "prefix": "shadow",
+          "kind": "colour",
+          "group": "shadow-color",
+          "platform": "web"
+        },
+        {
+          "prefix": "fill",
+          "kind": "colour",
+          "group": "fill-color",
+          "platform": "web"
+        },
+        {
+          "prefix": "stroke",
+          "kind": "colour",
+          "group": "stroke-color",
+          "platform": "web"
+        },
+        {
+          "prefix": "divide",
+          "kind": "colour",
+          "group": "divide-color",
+          "platform": "web"
+        },
+        {
+          "prefix": "placeholder",
+          "kind": "colour",
+          "group": "placeholder-color",
+          "platform": "web"
+        },
+        {
+          "prefix": "accent",
+          "kind": "colour",
+          "group": "accent-color",
+          "platform": "web"
+        },
+        {
+          "prefix": "caret",
+          "kind": "colour",
+          "group": "caret-color",
+          "platform": "web"
+        },
+        {
+          "prefix": "decoration",
+          "kind": "colour",
+          "group": "decoration-color",
+          "platform": "web"
+        },
+        {
+          "prefix": "from",
+          "kind": "colour",
+          "group": "gradient-from",
+          "platform": "web"
+        },
+        {
+          "prefix": "via",
+          "kind": "colour",
+          "group": "gradient-via",
+          "platform": "web"
+        },
+        {
+          "prefix": "to",
+          "kind": "colour",
+          "group": "gradient-to",
+          "platform": "web"
+        }
+      ]
+    },
+    {
+      "id": "tone",
+      "platform": "shared",
+      "note": "The component's colour palette (`color` prop). Replaces the five CSS variables that the rl-color-<c> rule sets in preset.ts. Each takes /alpha.",
+      "patterns": [
+        {
+          "utility": "bg-tone",
+          "group": "bg-color",
+          "shade": "500",
+          "replaces": "--rl-bg"
+        },
+        {
+          "utility": "bg-tone-hover",
+          "group": "bg-color",
+          "shade": "600",
+          "replaces": "--rl-bg-hover"
+        },
+        {
+          "utility": "text-tone",
+          "group": "text-color",
+          "shade": "600",
+          "replaces": "--rl-text"
+        },
+        {
+          "utility": "border-tone",
+          "group": "border-color",
+          "shade": "500",
+          "replaces": "--rl-border"
+        },
+        {
+          "utility": "ring-tone",
+          "group": "ring-color",
+          "shade": "500",
+          "replaces": "--rl-ring"
+        },
+        {
+          "utility": "outline-tone",
+          "group": "outline-color",
+          "shade": "500",
+          "replaces": null
+        }
+      ]
+    },
+    {
+      "id": "border",
+      "platform": "shared",
+      "note": "Border width and style, and per-side width. Colour is in `colour` (border-<colour>).",
+      "patterns": [
+        {
+          "keyword": "border",
+          "group": "border-width"
+        },
+        {
+          "prefix": "border",
+          "values": "borderWidth",
+          "group": "border-width"
+        },
+        {
+          "prefix": "border-x",
+          "values": "borderWidth",
+          "group": "border-width-x"
+        },
+        {
+          "prefix": "border-y",
+          "values": "borderWidth",
+          "group": "border-width-y"
+        },
+        {
+          "prefix": "border-t",
+          "values": "borderWidth",
+          "group": "border-width-top"
+        },
+        {
+          "prefix": "border-r",
+          "values": "borderWidth",
+          "group": "border-width-right"
+        },
+        {
+          "prefix": "border-b",
+          "values": "borderWidth",
+          "group": "border-width-bottom"
+        },
+        {
+          "prefix": "border-l",
+          "values": "borderWidth",
+          "group": "border-width-left"
+        },
+        {
+          "prefix": "border-s",
+          "values": "borderWidth",
+          "group": "border-width-start"
+        },
+        {
+          "prefix": "border-e",
+          "values": "borderWidth",
+          "group": "border-width-end"
+        },
+        {
+          "keyword": "border-none",
+          "group": "border-width"
+        },
+        {
+          "keyword": "border-solid",
+          "group": "border-style"
+        },
+        {
+          "keyword": "border-dashed",
+          "group": "border-style",
+          "platform": "web"
+        },
+        {
+          "keyword": "border-dotted",
+          "group": "border-style",
+          "platform": "web"
+        },
+        {
+          "keyword": "border-double",
+          "group": "border-style",
+          "platform": "web"
+        }
+      ]
+    },
+    {
+      "id": "radius",
+      "platform": "shared",
+      "note": "Corner radius from the radius tokens. Side and corner forms use the corner groups.",
+      "patterns": [
+        {
+          "prefix": "rounded",
+          "values": "radius",
+          "group": "rounded"
+        },
+        {
+          "prefix": "rounded-t",
+          "values": "radius",
+          "group": "rounded-t"
+        },
+        {
+          "prefix": "rounded-r",
+          "values": "radius",
+          "group": "rounded-r"
+        },
+        {
+          "prefix": "rounded-b",
+          "values": "radius",
+          "group": "rounded-b"
+        },
+        {
+          "prefix": "rounded-l",
+          "values": "radius",
+          "group": "rounded-l"
+        },
+        {
+          "prefix": "rounded-s",
+          "values": "radius",
+          "group": "rounded-s"
+        },
+        {
+          "prefix": "rounded-e",
+          "values": "radius",
+          "group": "rounded-e"
+        },
+        {
+          "prefix": "rounded-tl",
+          "values": "radius",
+          "group": "rounded-tl"
+        },
+        {
+          "prefix": "rounded-tr",
+          "values": "radius",
+          "group": "rounded-tr"
+        },
+        {
+          "prefix": "rounded-br",
+          "values": "radius",
+          "group": "rounded-br"
+        },
+        {
+          "prefix": "rounded-bl",
+          "values": "radius",
+          "group": "rounded-bl"
+        }
+      ]
+    },
+    {
+      "id": "outline-ring",
+      "platform": "shared",
+      "note": "Outline and ring. The component draws these as an outline rectangle on Slint. Widths are literal (no token).",
+      "patterns": [
+        {
+          "prefix": "ring",
+          "values": "ringWidth",
+          "group": "ring-width"
+        },
+        {
+          "keyword": "ring",
+          "group": "ring-width"
+        },
+        {
+          "keyword": "ring-inset",
+          "group": "ring-inset"
+        },
+        {
+          "prefix": "ring-offset",
+          "values": "ringWidth",
+          "group": "ring-offset-width"
+        },
+        {
+          "prefix": "outline",
+          "values": "outlineWidth",
+          "group": "outline-width"
+        },
+        {
+          "keyword": "outline",
+          "group": "outline-width"
+        },
+        {
+          "keyword": "outline-none",
+          "group": "outline-style"
+        },
+        {
+          "keyword": "outline-solid",
+          "group": "outline-style"
+        },
+        {
+          "prefix": "outline-offset",
+          "values": "outlineOffset",
+          "group": "outline-offset"
+        }
+      ]
+    },
+    {
+      "id": "text",
+      "platform": "shared",
+      "note": "Type styles set size, line height, weight and family together. Weight, family, alignment, transform and truncate are shared. Tracking, decoration, italic, wrapping and line clamp are web-only.",
+      "patterns": [
+        {
+          "prefix": "text",
+          "values": "typeStyle",
+          "group": "text-style"
+        },
+        {
+          "prefix": "font",
+          "values": "fontFamily",
+          "group": "font-family"
+        },
+        {
+          "prefix": "font",
+          "values": "fontWeight",
+          "group": "font-weight"
+        },
+        {
+          "keyword": "truncate",
+          "group": "text-overflow"
+        },
+        {
+          "keyword": "uppercase",
+          "group": "text-transform"
+        },
+        {
+          "keyword": "lowercase",
+          "group": "text-transform"
+        },
+        {
+          "keyword": "capitalize",
+          "group": "text-transform"
+        },
+        {
+          "keyword": "normal-case",
+          "group": "text-transform"
+        },
+        {
+          "keyword": "text-left",
+          "group": "text-align"
+        },
+        {
+          "keyword": "text-center",
+          "group": "text-align"
+        },
+        {
+          "keyword": "text-right",
+          "group": "text-align"
+        },
+        {
+          "keyword": "text-start",
+          "group": "text-align"
+        },
+        {
+          "keyword": "text-end",
+          "group": "text-align"
+        },
+        {
+          "keyword": "text-justify",
+          "group": "text-align"
+        },
+        {
+          "prefix": "leading",
+          "values": "leading",
+          "group": "leading"
+        },
+        {
+          "prefix": "tracking",
+          "values": "tracking",
+          "group": "tracking",
+          "platform": "web"
+        },
+        {
+          "keyword": "italic",
+          "group": "font-style",
+          "platform": "web"
+        },
+        {
+          "keyword": "not-italic",
+          "group": "font-style",
+          "platform": "web"
+        },
+        {
+          "keyword": "underline",
+          "group": "text-decoration",
+          "platform": "web"
+        },
+        {
+          "keyword": "no-underline",
+          "group": "text-decoration",
+          "platform": "web"
+        },
+        {
+          "keyword": "line-through",
+          "group": "text-decoration",
+          "platform": "web"
+        },
+        {
+          "keyword": "whitespace-nowrap",
+          "group": "white-space",
+          "platform": "web"
+        },
+        {
+          "keyword": "whitespace-pre",
+          "group": "white-space",
+          "platform": "web"
+        },
+        {
+          "keyword": "whitespace-normal",
+          "group": "white-space",
+          "platform": "web"
+        },
+        {
+          "keyword": "whitespace-pre-wrap",
+          "group": "white-space",
+          "platform": "web"
+        },
+        {
+          "keyword": "text-wrap",
+          "group": "text-wrap",
+          "platform": "web"
+        },
+        {
+          "keyword": "text-balance",
+          "group": "text-wrap",
+          "platform": "web"
+        },
+        {
+          "keyword": "text-pretty",
+          "group": "text-wrap",
+          "platform": "web"
+        },
+        {
+          "keyword": "break-words",
+          "group": "text-wrap",
+          "platform": "web"
+        },
+        {
+          "prefix": "line-clamp",
+          "values": "lineClamp",
+          "group": "line-clamp",
+          "platform": "web"
+        }
+      ]
+    },
+    {
+      "id": "effects",
+      "platform": "shared",
+      "note": "Shadow, opacity and backdrop blur. Only one shadow token exists, so shadow-overlay is the only named shadow.",
+      "patterns": [
+        {
+          "keyword": "shadow-overlay",
+          "group": "shadow"
+        },
+        {
+          "keyword": "shadow-none",
+          "group": "shadow"
+        },
+        {
+          "prefix": "opacity",
+          "values": "opacity",
+          "group": "opacity"
+        },
+        {
+          "keyword": "backdrop-blur",
+          "group": "backdrop-blur"
+        },
+        {
+          "prefix": "mix-blend",
+          "values": "blendMode",
+          "group": "mix-blend",
+          "platform": "web"
+        }
+      ]
+    },
+    {
+      "id": "visibility",
+      "platform": "shared",
+      "note": "`hidden` is display none, `invisible` keeps the layout, `sr-only` stays reachable by assistive tech.",
+      "patterns": [
+        {
+          "keyword": "hidden",
+          "group": "display"
+        },
+        {
+          "keyword": "visible",
+          "group": "visibility"
+        },
+        {
+          "keyword": "invisible",
+          "group": "visibility"
+        },
+        {
+          "keyword": "sr-only",
+          "group": "sr-only"
+        }
+      ]
+    },
+    {
+      "id": "display",
+      "platform": "shared",
+      "note": "Display, flex direction, shrink and grow. The owner list does not name display; treated as shared because alignment and grow/shrink need a flex container (confirm).",
+      "patterns": [
+        {
+          "keyword": "flex",
+          "group": "display"
+        },
+        {
+          "keyword": "inline-flex",
+          "group": "display"
+        },
+        {
+          "keyword": "block",
+          "group": "display"
+        },
+        {
+          "keyword": "inline-block",
+          "group": "display"
+        },
+        {
+          "keyword": "inline",
+          "group": "display",
+          "platform": "web"
+        },
+        {
+          "keyword": "contents",
+          "group": "display",
+          "platform": "web"
+        },
+        {
+          "keyword": "grid",
+          "group": "display",
+          "platform": "web"
+        },
+        {
+          "keyword": "inline-grid",
+          "group": "display",
+          "platform": "web"
+        },
+        {
+          "keyword": "flex-row",
+          "group": "flex-direction"
+        },
+        {
+          "keyword": "flex-col",
+          "group": "flex-direction"
+        },
+        {
+          "keyword": "flex-row-reverse",
+          "group": "flex-direction"
+        },
+        {
+          "keyword": "flex-col-reverse",
+          "group": "flex-direction"
+        },
+        {
+          "keyword": "flex-wrap",
+          "group": "flex-wrap",
+          "platform": "web"
+        },
+        {
+          "keyword": "flex-nowrap",
+          "group": "flex-wrap",
+          "platform": "web"
+        },
+        {
+          "keyword": "flex-1",
+          "group": "flex"
+        },
+        {
+          "keyword": "flex-auto",
+          "group": "flex"
+        },
+        {
+          "keyword": "flex-none",
+          "group": "flex"
+        },
+        {
+          "keyword": "grow",
+          "group": "grow"
+        },
+        {
+          "prefix": "grow",
+          "values": "growShrink",
+          "group": "grow"
+        },
+        {
+          "keyword": "shrink",
+          "group": "shrink"
+        },
+        {
+          "prefix": "shrink",
+          "values": "growShrink",
+          "group": "shrink"
+        },
+        {
+          "prefix": "basis",
+          "values": "spacing",
+          "group": "flex-basis",
+          "platform": "web"
+        }
+      ]
+    },
+    {
+      "id": "alignment",
+      "platform": "shared",
+      "note": "Alignment of the component's own layout. content-*, place-*, justify-items and order are web-only.",
+      "patterns": [
+        {
+          "prefix": "justify",
+          "values": "justify",
+          "group": "justify-content"
+        },
+        {
+          "prefix": "items",
+          "values": "alignItems",
+          "group": "align-items"
+        },
+        {
+          "prefix": "self",
+          "values": "alignSelf",
+          "group": "align-self"
+        },
+        {
+          "prefix": "justify-items",
+          "values": "alignItems",
+          "group": "justify-items",
+          "platform": "web"
+        },
+        {
+          "prefix": "place-items",
+          "values": "alignItems",
+          "group": "justify-items",
+          "platform": "web"
+        },
+        {
+          "prefix": "place-content",
+          "values": "justify",
+          "group": "place-content",
+          "platform": "web"
+        },
+        {
+          "prefix": "content",
+          "values": "justify",
+          "group": "content",
+          "platform": "web"
+        },
+        {
+          "prefix": "order",
+          "values": "order",
+          "group": "order",
+          "platform": "web"
+        }
+      ]
+    },
+    {
+      "id": "structural",
+      "platform": "shared",
+      "note": "Overflow, cursor, stacking, pointer events, transition, and translate, rotate and scale. Overflow auto/scroll and per-axis overflow are web-only.",
+      "patterns": [
+        {
+          "keyword": "overflow-hidden",
+          "group": "overflow"
+        },
+        {
+          "keyword": "overflow-visible",
+          "group": "overflow"
+        },
+        {
+          "keyword": "overflow-clip",
+          "group": "overflow"
+        },
+        {
+          "keyword": "overflow-auto",
+          "group": "overflow",
+          "platform": "web"
+        },
+        {
+          "keyword": "overflow-scroll",
+          "group": "overflow",
+          "platform": "web"
+        },
+        {
+          "prefix": "overflow-x",
+          "values": "overflowAxis",
+          "group": "overflow-x",
+          "platform": "web"
+        },
+        {
+          "prefix": "overflow-y",
+          "values": "overflowAxis",
+          "group": "overflow-y",
+          "platform": "web"
+        },
+        {
+          "prefix": "cursor",
+          "values": "cursor",
+          "group": "cursor"
+        },
+        {
+          "prefix": "z",
+          "values": "zIndex",
+          "group": "z-index"
+        },
+        {
+          "keyword": "pointer-events-none",
+          "group": "pointer-events"
+        },
+        {
+          "keyword": "pointer-events-auto",
+          "group": "pointer-events"
+        },
+        {
+          "keyword": "transition",
+          "group": "transition-property"
+        },
+        {
+          "keyword": "transition-none",
+          "group": "transition-property"
+        },
+        {
+          "keyword": "transition-colors",
+          "group": "transition-property"
+        },
+        {
+          "keyword": "transition-opacity",
+          "group": "transition-property"
+        },
+        {
+          "keyword": "transition-transform",
+          "group": "transition-property"
+        },
+        {
+          "keyword": "transition-shadow",
+          "group": "transition-property"
+        },
+        {
+          "keyword": "transition-all",
+          "group": "transition-property"
+        },
+        {
+          "prefix": "duration",
+          "values": "duration",
+          "group": "transition-duration"
+        },
+        {
+          "prefix": "ease",
+          "values": "ease",
+          "group": "transition-timing"
+        },
+        {
+          "prefix": "translate-x",
+          "values": "translate",
+          "group": "translate-x",
+          "negative": true
+        },
+        {
+          "prefix": "translate-y",
+          "values": "translate",
+          "group": "translate-y",
+          "negative": true
+        },
+        {
+          "prefix": "rotate",
+          "values": "rotate",
+          "group": "rotate",
+          "negative": true
+        },
+        {
+          "prefix": "scale",
+          "values": "scale",
+          "group": "scale"
+        }
+      ]
+    },
+    {
+      "id": "web-position",
+      "platform": "web",
+      "note": "Positioning and inset. Slint lays out by component, so these never reach Slint.",
+      "patterns": [
+        {
+          "match": "^(static|relative|absolute|fixed|sticky)$",
+          "group": "position"
+        },
+        {
+          "match": "^-?(top|right|bottom|left|start|end|inset|inset-x|inset-y)-.+$",
+          "group": "inset"
+        }
+      ]
+    },
+    {
+      "id": "web-grid",
+      "platform": "web",
+      "note": "Grid and flex wrapping. Slint has no grid (use parts).",
+      "patterns": [
+        {
+          "match": "^(grid-cols|grid-rows)-(\\d+|none|subgrid)$",
+          "group": "grid-cols"
+        },
+        {
+          "match": "^(col-span|col-start|row-start|row-span)-(\\d+|full|auto)$",
+          "group": "col-span"
+        }
+      ]
+    },
+    {
+      "id": "web-misc",
+      "platform": "web",
+      "note": "Other web-only utilities: object-fit, will-change, select, isolation, touch, scroll, content, box sizing, animation keyframes, background images, tables, rl-* hooks, named groups.",
+      "patterns": [
+        {
+          "match": "^object-(contain|cover|fill|none|scale-down)$",
+          "group": "object-fit"
+        },
+        {
+          "match": "^object-(top|bottom|left|right|center)$",
+          "group": "object-position"
+        },
+        {
+          "match": "^will-change-.+$",
+          "group": "will-change"
+        },
+        {
+          "match": "^select-(none|text|all|auto)$",
+          "group": "select"
+        },
+        {
+          "match": "^isolate$",
+          "group": "isolation"
+        },
+        {
+          "match": "^touch-(none|auto|manipulation|pan-x|pan-y)$",
+          "group": "touch-action"
+        },
+        {
+          "match": "^scroll-(auto|smooth)$",
+          "group": "scroll-behavior"
+        },
+        {
+          "match": "^(box-border|box-content)$",
+          "group": "box-sizing"
+        },
+        {
+          "match": "^(animate|slide|fade|zoom)-.+$",
+          "group": "animation"
+        },
+        {
+          "match": "^bg-(gradient-to-[trbl]{1,2}|clip-text|cover|center|no-repeat|repeat)$",
+          "group": "background-image"
+        },
+        {
+          "match": "^(border-collapse|border-separate|border-spacing-\\d+)$",
+          "group": "table-border"
+        },
+        {
+          "match": "^(backface-hidden|backface-visible)$",
+          "group": "backface"
+        },
+        {
+          "match": "^(rl-[\\w-]+|group|group\\/[\\w-]+|peer|container)$",
+          "group": "hook"
+        }
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "family": "colour",
+      "names": [
+        "bg-on-scrim",
+        "text-on-scrim",
+        "border-on-scrim",
+        "ring-on-scrim",
+        "shadow-on-scrim"
+      ],
+      "kind": "role",
+      "note": "on-scrim is hard-coded (#ffffff) in preset.ts and has no token. Owner to add a token or drop it."
+    },
+    {
+      "family": "colour",
+      "names": ["bg-card", "text-card", "border-card"],
+      "kind": "role",
+      "note": "no card role. surface-raised is the nearest role; owner to decide."
+    },
+    {
+      "family": "colour",
+      "names": ["bg-surface", "text-surface", "border-surface"],
+      "kind": "role",
+      "note": "bare surface is not a role. Use surface-base, -raised, -sunken, -overlay, -hover or -pressed."
+    },
+    {
+      "family": "colour",
+      "names": ["bg-danger", "text-danger", "border-danger", "ring-danger"],
+      "kind": "role",
+      "note": "not a role. The role is status-danger (with -surface, -border, -text, -active). No aliases."
+    },
+    {
+      "family": "colour",
+      "names": [
+        "bg-inverted",
+        "text-inverted",
+        "border-inverted",
+        "ring-inverted",
+        "outline-inverted"
+      ],
+      "kind": "legacy-intent",
+      "note": "legacy intent with no role (deprecated in preset.ts). Owner to pick roles."
+    },
+    {
+      "family": "colour",
+      "names": ["bg-toned", "text-toned", "border-toned", "ring-toned"],
+      "kind": "legacy-intent",
+      "note": "legacy intent with no role (deprecated in preset.ts)."
+    },
+    {
+      "family": "colour",
+      "names": ["bg-highlighted", "text-highlighted", "border-highlighted", "ring-highlighted"],
+      "kind": "legacy-intent",
+      "note": "legacy intent with no role (deprecated in preset.ts)."
+    },
+    {
+      "family": "colour",
+      "names": ["bg-grand-tale-*", "text-grand-tale-*", "border-grand-tale-*"],
+      "kind": "palette",
+      "note": "grand-tale-* palettes are not in tokens.json (rimelight.com)."
+    },
+    {
+      "family": "colour",
+      "names": ["bg-neutral-850", "text-neutral-850", "border-neutral-850"],
+      "kind": "shade",
+      "note": "neutral has shades 50 to 950 only."
+    },
+    {
+      "family": "colour",
+      "names": ["<Tailwind default palettes: slate-*, gray-*, zinc-*, red-*, blue-*, ...>"],
+      "kind": "palette",
+      "note": "Tailwind default palettes are not in tokens.json (rimelight.com). Named in the brief, not seen in the spec themes."
+    },
+    {
+      "family": "measured",
+      "prefix": "border",
+      "kind": "colour",
+      "names": [
+        "border-b",
+        "border-e",
+        "border-inverted",
+        "border-l",
+        "border-on-scrim",
+        "border-r",
+        "border-s",
+        "border-t",
+        "border-x",
+        "border-y"
+      ],
+      "note": "colour name with no role, intent or palette shade in tokens.json"
+    },
+    {
+      "family": "measured",
+      "prefix": "gap",
+      "kind": "value",
+      "names": [
+        "gap-0.5",
+        "gap-1.5",
+        "gap-16",
+        "gap-2.5",
+        "gap-3.5",
+        "gap-4.5",
+        "gap-md",
+        "gap-sm",
+        "gap-xl",
+        "gap-xs"
+      ],
+      "note": "value with no token and no literal in the scale"
+    },
+    {
+      "family": "measured",
+      "prefix": "text",
+      "kind": "colour",
+      "names": [
+        "text-2xl",
+        "text-3xl",
+        "text-4xl",
+        "text-5xl",
+        "text-7xl",
+        "text-base",
+        "text-highlighted",
+        "text-inverted",
+        "text-lg",
+        "text-on-scrim",
+        "text-sm",
+        "text-toned",
+        "text-xl",
+        "text-xs"
+      ],
+      "note": "colour name with no role, intent or palette shade in tokens.json"
+    },
+    {
+      "family": "measured",
+      "prefix": "py",
+      "kind": "value",
+      "names": [
+        "py-0.5",
+        "py-1.5",
+        "py-16",
+        "py-2.5",
+        "py-24",
+        "py-3.5",
+        "py-32",
+        "py-40",
+        "py-lg"
+      ],
+      "note": "value with no token and no literal in the scale"
+    },
+    {
+      "family": "measured",
+      "prefix": "list",
+      "kind": "value",
+      "names": ["list-none"],
+      "note": "value with no token and no literal in the scale"
+    },
+    {
+      "family": "measured",
+      "prefix": "pb",
+      "kind": "value",
+      "names": ["pb-2.5", "pb-20", "pb-3.5", "pb-4.5", "pb-5.5", "pb-6.5", "pb-7", "pb-7.5"],
+      "note": "value with no token and no literal in the scale"
+    },
+    {
+      "family": "measured",
+      "prefix": "ms",
+      "kind": "value",
+      "names": ["ms-0.5", "ms-auto"],
+      "note": "value with no token and no literal in the scale"
+    },
+    {
+      "family": "measured",
+      "prefix": "duration",
+      "kind": "value",
+      "names": ["duration-150", "duration-200", "duration-300", "duration-500", "duration-75"],
+      "note": "value with no token and no literal in the scale"
+    },
+    {
+      "family": "measured",
+      "prefix": "rounded",
+      "kind": "value",
+      "names": [
+        "rounded",
+        "rounded-2xl",
+        "rounded-3xl",
+        "rounded-full",
+        "rounded-lg",
+        "rounded-md",
+        "rounded-sm",
+        "rounded-t",
+        "rounded-xl",
+        "rounded-xs"
+      ],
+      "note": "value with no token and no literal in the scale"
+    },
+    {
+      "family": "measured",
+      "prefix": "mt",
+      "kind": "value",
+      "names": ["mt-0.5", "mt-1.5", "mt-16", "mt-2.5", "mt-2xl", "mt-7"],
+      "note": "value with no token and no literal in the scale"
+    },
+    {
+      "family": "measured",
+      "prefix": "ml",
+      "kind": "value",
+      "names": ["ml-0.5", "ml-1.5", "ml-auto"],
+      "note": "value with no token and no literal in the scale"
+    },
+    {
+      "family": "measured",
+      "prefix": "h",
+      "kind": "value",
+      "names": [
+        "h-0.5",
+        "h-1.5",
+        "h-16",
+        "h-18",
+        "h-2.5",
+        "h-20",
+        "h-24",
+        "h-3.5",
+        "h-4.5",
+        "h-7",
+        "h-80",
+        "h-9"
+      ],
+      "note": "value with no token and no literal in the scale"
+    },
+    {
+      "family": "measured",
+      "prefix": "px",
+      "kind": "value",
+      "names": ["px-0.5", "px-1.5", "px-2.5", "px-3.5", "px-md", "px-xl", "px-xs"],
+      "note": "value with no token and no literal in the scale"
+    },
+    {
+      "family": "measured",
+      "prefix": "tabular",
+      "kind": "value",
+      "names": ["tabular-nums"],
+      "note": "value with no token and no literal in the scale"
+    },
+    {
+      "family": "measured",
+      "prefix": "shadow",
+      "kind": "colour",
+      "names": [
+        "shadow",
+        "shadow-2xl",
+        "shadow-inner",
+        "shadow-lg",
+        "shadow-md",
+        "shadow-sm",
+        "shadow-xl",
+        "shadow-xs"
+      ],
+      "note": "colour name with no role, intent or palette shade in tokens.json"
+    },
+    {
+      "family": "measured",
+      "prefix": "size",
+      "kind": "value",
+      "names": [
+        "size-1.5",
+        "size-11",
+        "size-13",
+        "size-14",
+        "size-16",
+        "size-2.5",
+        "size-20",
+        "size-24",
+        "size-3.5",
+        "size-4.5",
+        "size-7",
+        "size-9"
+      ],
+      "note": "value with no token and no literal in the scale"
+    },
+    {
+      "family": "measured",
+      "prefix": "font",
+      "kind": "value",
+      "names": ["font-bold", "font-extrabold", "font-heading"],
+      "note": "value with no token and no literal in the scale"
+    },
+    {
+      "family": "measured",
+      "prefix": "leading",
+      "kind": "value",
+      "names": ["leading-6", "leading-none", "leading-normal", "leading-relaxed", "leading-tight"],
+      "note": "value with no token and no literal in the scale"
+    },
+    {
+      "family": "measured",
+      "prefix": "w",
+      "kind": "value",
+      "names": [
+        "w-0.5",
+        "w-1.5",
+        "w-11",
+        "w-13",
+        "w-14",
+        "w-16",
+        "w-2.5",
+        "w-24",
+        "w-3.5",
+        "w-4.5",
+        "w-48",
+        "w-64",
+        "w-7",
+        "w-72",
+        "w-80",
+        "w-9",
+        "w-max"
+      ],
+      "note": "value with no token and no literal in the scale"
+    },
+    {
+      "family": "measured",
+      "prefix": "my",
+      "kind": "value",
+      "names": ["my-0.5"],
+      "note": "value with no token and no literal in the scale"
+    },
+    {
+      "family": "measured",
+      "prefix": "tracking",
+      "kind": "value",
+      "names": ["tracking-tight", "tracking-wide", "tracking-wider", "tracking-widest"],
+      "note": "value with no token and no literal in the scale"
+    },
+    {
+      "family": "measured",
+      "prefix": "max-h",
+      "kind": "value",
+      "names": ["max-h-48", "max-h-60", "max-h-64", "max-h-screen"],
+      "note": "value with no token and no literal in the scale"
+    },
+    {
+      "family": "measured",
+      "prefix": "bg",
+      "kind": "colour",
+      "names": ["bg-inverted", "bg-on-scrim"],
+      "note": "colour name with no role, intent or palette shade in tokens.json"
+    },
+    {
+      "family": "measured",
+      "prefix": "max-w",
+      "kind": "value",
+      "names": [
+        "max-w-16",
+        "max-w-2xl",
+        "max-w-3xl",
+        "max-w-4xl",
+        "max-w-64",
+        "max-w-90rem",
+        "max-w-lg",
+        "max-w-md",
+        "max-w-sm",
+        "max-w-xl",
+        "max-w-xs"
+      ],
+      "note": "value with no token and no literal in the scale"
+    },
+    {
+      "family": "measured",
+      "prefix": "p",
+      "kind": "value",
+      "names": ["p-0.5", "p-1.5", "p-2.5", "p-3.5", "p-4.5", "p-7", "p-md", "p-sm"],
+      "note": "value with no token and no literal in the scale"
+    },
+    {
+      "family": "measured",
+      "prefix": "align",
+      "kind": "value",
+      "names": ["align-center", "align-middle"],
+      "note": "value with no token and no literal in the scale"
+    },
+    {
+      "family": "measured",
+      "prefix": "-me",
+      "kind": "value",
+      "names": ["-me-1.5", "-me-2.5", "-me-3.5"],
+      "note": "value with no token and no literal in the scale"
+    },
+    {
+      "family": "measured",
+      "prefix": "min-w",
+      "kind": "value",
+      "names": [
+        "min-w-16",
+        "min-w-32",
+        "min-w-36",
+        "min-w-40",
+        "min-w-44",
+        "min-w-52",
+        "min-w-64",
+        "min-w-7",
+        "min-w-full"
+      ],
+      "note": "value with no token and no literal in the scale"
+    },
+    {
+      "family": "measured",
+      "prefix": "ease-in",
+      "kind": "value",
+      "names": ["ease-in-out"],
+      "note": "value with no token and no literal in the scale"
+    },
+    {
+      "family": "measured",
+      "prefix": "decoration",
+      "kind": "colour",
+      "names": ["decoration-dotted", "decoration-none"],
+      "note": "colour name with no role, intent or palette shade in tokens.json"
+    },
+    {
+      "family": "measured",
+      "prefix": "ring",
+      "kind": "colour",
+      "names": ["ring-inverted", "ring-on-scrim"],
+      "note": "colour name with no role, intent or palette shade in tokens.json"
+    },
+    {
+      "family": "measured",
+      "prefix": "m",
+      "kind": "value",
+      "names": ["m-0.5"],
+      "note": "value with no token and no literal in the scale"
+    },
+    {
+      "family": "measured",
+      "prefix": "outline",
+      "kind": "colour",
+      "names": ["outline-inverted"],
+      "note": "colour name with no role, intent or palette shade in tokens.json"
+    },
+    {
+      "family": "measured",
+      "prefix": "divide",
+      "kind": "colour",
+      "names": ["divide-default", "divide-y"],
+      "note": "colour name with no role, intent or palette shade in tokens.json"
+    },
+    {
+      "family": "measured",
+      "prefix": "basis",
+      "kind": "value",
+      "names": ["basis-full"],
+      "note": "value with no token and no literal in the scale"
+    },
+    {
+      "family": "measured",
+      "prefix": "backdrop-blur",
+      "kind": "value",
+      "names": ["backdrop-blur-2xl", "backdrop-blur-md", "backdrop-blur-sm", "backdrop-blur-xs"],
+      "note": "value with no token and no literal in the scale"
+    },
+    {
+      "family": "measured",
+      "prefix": "stroke",
+      "kind": "colour",
+      "names": ["stroke-1", "stroke-2", "stroke-default", "stroke-on-scrim"],
+      "note": "colour name with no role, intent or palette shade in tokens.json"
+    },
+    {
+      "family": "measured",
+      "prefix": "fill",
+      "kind": "colour",
+      "names": ["fill-default", "fill-elevated", "fill-highlighted", "fill-none", "fill-on-scrim"],
+      "note": "colour name with no role, intent or palette shade in tokens.json"
+    },
+    {
+      "family": "measured",
+      "prefix": "pl",
+      "kind": "value",
+      "names": ["pl-9", "pl-md"],
+      "note": "value with no token and no literal in the scale"
+    },
+    {
+      "family": "measured",
+      "prefix": "via",
+      "kind": "colour",
+      "names": ["via-highlighted", "via-inverted"],
+      "note": "colour name with no role, intent or palette shade in tokens.json"
+    },
+    {
+      "family": "measured",
+      "prefix": "gap-y",
+      "kind": "value",
+      "names": ["gap-y-0.5", "gap-y-1.5", "gap-y-24"],
+      "note": "value with no token and no literal in the scale"
+    },
+    {
+      "family": "measured",
+      "prefix": "rounded-s",
+      "kind": "value",
+      "names": ["rounded-s-lg"],
+      "note": "value with no token and no literal in the scale"
+    },
+    {
+      "family": "measured",
+      "prefix": "rounded-e",
+      "kind": "value",
+      "names": ["rounded-e-lg"],
+      "note": "value with no token and no literal in the scale"
+    },
+    {
+      "family": "measured",
+      "prefix": "rounded-t",
+      "kind": "value",
+      "names": ["rounded-t-lg"],
+      "note": "value with no token and no literal in the scale"
+    },
+    {
+      "family": "measured",
+      "prefix": "rounded-b",
+      "kind": "value",
+      "names": ["rounded-b-lg"],
+      "note": "value with no token and no literal in the scale"
+    },
+    {
+      "family": "measured",
+      "prefix": "min-h",
+      "kind": "value",
+      "names": ["min-h-14", "min-h-16", "min-h-40"],
+      "note": "value with no token and no literal in the scale"
+    },
+    {
+      "family": "measured",
+      "prefix": "me",
+      "kind": "value",
+      "names": ["me-1.5"],
+      "note": "value with no token and no literal in the scale"
+    },
+    {
+      "family": "measured",
+      "prefix": "pt",
+      "kind": "value",
+      "names": ["pt-16"],
+      "note": "value with no token and no literal in the scale"
+    },
+    {
+      "family": "measured",
+      "prefix": "max-w-(--rl",
+      "kind": "value",
+      "names": ["max-w-(--rl-container)"],
+      "note": "value with no token and no literal in the scale"
+    },
+    {
+      "family": "measured",
+      "prefix": "flex-shrink",
+      "kind": "value",
+      "names": ["flex-shrink-0"],
+      "note": "value with no token and no literal in the scale"
+    },
+    {
+      "family": "measured",
+      "prefix": "translate-y",
+      "kind": "value",
+      "names": ["translate-y-20"],
+      "note": "value with no token and no literal in the scale"
+    },
+    {
+      "family": "measured",
+      "prefix": "origin",
+      "kind": "value",
+      "names": ["origin-center"],
+      "note": "value with no token and no literal in the scale"
+    },
+    {
+      "family": "measured",
+      "prefix": "pr",
+      "kind": "value",
+      "names": ["pr-11", "pr-16", "pr-9"],
+      "note": "value with no token and no literal in the scale"
+    },
+    {
+      "family": "measured",
+      "prefix": "appearance",
+      "kind": "value",
+      "names": ["appearance-none"],
+      "note": "value with no token and no literal in the scale"
+    },
+    {
+      "family": "measured",
+      "prefix": "user-select",
+      "kind": "value",
+      "names": ["user-select-none"],
+      "note": "value with no token and no literal in the scale"
+    },
+    {
+      "family": "measured",
+      "prefix": "mask-gradient-to",
+      "kind": "value",
+      "names": ["mask-gradient-to-r"],
+      "note": "value with no token and no literal in the scale"
+    },
+    {
+      "family": "measured",
+      "prefix": "s",
+      "kind": "value",
+      "names": ["s-10"],
+      "note": "value with no token and no literal in the scale"
+    },
+    {
+      "family": "measured",
+      "prefix": "heading",
+      "kind": "value",
+      "names": ["heading-3"],
+      "note": "value with no token and no literal in the scale"
+    },
+    {
+      "family": "measured",
+      "prefix": "ease",
+      "kind": "value",
+      "names": ["ease-out"],
+      "note": "value with no token and no literal in the scale"
+    },
+    {
+      "family": "measured",
+      "prefix": "underline-offset",
+      "kind": "value",
+      "names": ["underline-offset-4"],
+      "note": "value with no token and no literal in the scale"
+    },
+    {
+      "family": "measured",
+      "prefix": "ps",
+      "kind": "value",
+      "names": ["ps-9", "ps-xs"],
+      "note": "value with no token and no literal in the scale"
+    },
+    {
+      "family": "measured",
+      "prefix": "pe",
+      "kind": "value",
+      "names": ["pe-5.5", "pe-6.5", "pe-7", "pe-7.5"],
+      "note": "value with no token and no literal in the scale"
+    },
+    {
+      "family": "measured",
+      "prefix": "mb",
+      "kind": "value",
+      "names": ["mb-1.5"],
+      "note": "value with no token and no literal in the scale"
+    },
+    {
+      "family": "measured",
+      "prefix": "mr",
+      "kind": "value",
+      "names": ["mr-1.5"],
+      "note": "value with no token and no literal in the scale"
+    }
+  ],
+  "measurement": {
+    "specs": 181,
+    "themes": 145,
+    "date": "2026-12-10",
+    "tokens": 7373,
+    "shared": 4367,
+    "webOnly": 813,
+    "arbitrary": 544,
+    "unresolved": 1640,
+    "classHook": 9,
+    "uniqueUnresolved": 248
+  }
+}

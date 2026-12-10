@@ -190,36 +190,36 @@ holds:
 
 ### Naming rules
 
-| Concept            | Spec / web                       | Slint                                     |
-| ------------------ | -------------------------------- | ----------------------------------------- |
-| Component          | `Button` (file `RLButton`)       | `Button`                                  |
-| Prop               | `leadingIcon`                    | `leading-icon`                            |
-| Slot               | `leading` (web prop `leadingSlot`) | `slot leading;` (filled `leading << …`) |
-| Default slot       | `children`                       | `@children`                               |
-| Event              | `click` (web prop `onClick`)     | `callback click();`                       |
-| Controlled value   | `open` + `onUpdateOpen` (one value; no `defaultX` props, 2026-12-10) | `in-out property <bool> open` + `callback update-open(bool)` |
-| Enum value         | `"solid"`                        | `ButtonVariant.solid`                     |
-| Part               | `RLMenuItem`                     | `MenuItem`                                |
+| Concept          | Spec / web                                                           | Slint                                                        |
+| ---------------- | -------------------------------------------------------------------- | ------------------------------------------------------------ |
+| Component        | `Button` (file `RLButton`)                                           | `Button`                                                     |
+| Prop             | `leadingIcon`                                                        | `leading-icon`                                               |
+| Slot             | `leading` (web prop `leadingSlot`)                                   | `slot leading;` (filled `leading << …`)                      |
+| Default slot     | `children`                                                           | `@children`                                                  |
+| Event            | `click` (web prop `onClick`)                                         | `callback click();`                                          |
+| Controlled value | `open` + `onUpdateOpen` (one value; no `defaultX` props, 2026-12-10) | `in-out property <bool> open` + `callback update-open(bool)` |
+| Enum value       | `"solid"`                                                            | `ButtonVariant.solid`                                        |
+| Part             | `RLMenuItem`                                                         | `MenuItem`                                                   |
 
 The web's `onUpdate:x` pattern maps to one `in-out` property: the Slint caller binds it two-way (`<=>`). Every
 controlled value is one value; the web `defaultX` props are removed (2026-12-10).
 
 ### Type mapping
 
-| Spec type        | TypeScript                     | Slint                                                         |
-| ---------------- | ------------------------------ | ------------------------------------------------------------- |
-| `string`         | `string`                       | `string`                                                      |
-| `bool`           | `boolean`                      | `bool`                                                        |
-| `int` / `float`  | `number`                       | `int` / `float`                                               |
-| `length`         | `number` (px)                  | `length`                                                      |
-| `{ enum: […] }`  | string union                   | generated `enum` (`ButtonVariant`)                            |
-| `palette`        | `"primary" \| … \| "neutral"`  | generated `enum Palette`                                      |
-| `size`           | `"xs" \| … \| "xl"`            | generated `enum Size`                                         |
-| `icon`           | `string` (icon name)           | `string`, resolved by `Icons.icon-for(name)`                  |
-| `[Struct]`       | `Struct[]`                     | `[Struct]` model                                              |
-| `[string]` (also `[int]`, `[float]`, `[bool]`) | `string[]` | `[string]` array (a model of values, e.g. the `value` of InputMenu or CheckboxGroup) |
-| `date`/`time`    | ISO string                     | `string` (ISO), helpers in Rust                               |
-| optional         | `undefined`                    | the spec default (Slint has no undefined); a three-way choice is an enum with `auto` |
+| Spec type                                      | TypeScript                    | Slint                                                                                |
+| ---------------------------------------------- | ----------------------------- | ------------------------------------------------------------------------------------ |
+| `string`                                       | `string`                      | `string`                                                                             |
+| `bool`                                         | `boolean`                     | `bool`                                                                               |
+| `int` / `float`                                | `number`                      | `int` / `float`                                                                      |
+| `length`                                       | `number` (px)                 | `length`                                                                             |
+| `{ enum: […] }`                                | string union                  | generated `enum` (`ButtonVariant`)                                                   |
+| `palette`                                      | `"primary" \| … \| "neutral"` | generated `enum Palette`                                                             |
+| `size`                                         | `"xs" \| … \| "xl"`           | generated `enum Size`                                                                |
+| `icon`                                         | `string` (icon name)          | `string`, resolved by `Icons.icon-for(name)`                                         |
+| `[Struct]`                                     | `Struct[]`                    | `[Struct]` model                                                                     |
+| `[string]` (also `[int]`, `[float]`, `[bool]`) | `string[]`                    | `[string]` array (a model of values, e.g. the `value` of InputMenu or CheckboxGroup) |
+| `date`/`time`                                  | ISO string                    | `string` (ISO), helpers in Rust                                                      |
+| optional                                       | `undefined`                   | the spec default (Slint has no undefined); a three-way choice is an enum with `auto` |
 
 ### Defaults
 
@@ -251,3 +251,88 @@ Files written by `seed-spec.ts` add one field to the shape above, so reviewers c
 Seeded props carry `tsType`, the raw TypeScript type from the meta extractor. A prop whose type is not an unambiguous
 spec type is seeded as `"string"` and keeps its `tsType`; a prop with no meta default has `"default": null`. Both are
 for review, not final values.
+
+## Utility language: `spec/utilities.json`
+
+`spec/utilities.json` is the source for the `ui` and `class` utility strings (README 4.3). It is hand-edited. The
+values it names come from `tokens.json`; `generate.ts --check` validates it and fails on any error (see below). The web
+resolver and the Slint `Ui` runtime are meant to read this one file; neither reads it yet (phase 2). A utility is **shared** when it means the same on both
+platforms. A **web-only** utility is allowed in theme strings, ignored by the Slint resolver, and linted in app
+`ui`/`class` strings.
+
+```jsonc
+{
+  "version": 1,
+  "modifiers": [ { "name": "hover", "kind": "state", "platform": "shared", "uiState": "hovered" } ],
+  "scales": { "spacing": { "keys": { "4": "space.4", "px": 1 } }, "colour": { ... } },
+  "arbitrary": { "length": { ... }, "colour": { ... } },
+  "groups": { "padding-x": { "css": "padding-left, padding-right" } },
+  "overrides": { "padding": ["padding-x", "padding-y"] },
+  "families": [ { "id": "spacing", "platform": "shared", "patterns": [ ... ] } ],
+  "unresolved": [ { "family": "colour", "names": ["bg-card"], "kind": "role", "note": "..." } ],
+  "measurement": { "specs": 181, "themes": 145, "date": "2026-12-10", "tokens": 7373, "shared": 4367, "webOnly": 813, "arbitrary": 544, "unresolved": 1640 }
+}
+```
+
+- **Modifiers** (`modifiers`): the shared set is `hover active focus focus-visible focus-within disabled aria-disabled
+  aria-invalid aria-selected data-[state=open|closed|active|checked|unchecked|indeterminate|selected|disabled]
+  dark sm md lg xl first last group-<state> ! motion-reduce`. Each names its `uiState` (a `UiState` field). Fields marked
+  `uiStateAdd` are not in the README 4.3 struct yet (focused, focus-within, closed, active, unchecked, indeterminate).
+  The web-only set is `after before placeholder has-* not-* peer-* group/<name> [&...] [prop:value] rtl data-[other]`.
+  `!` is a suffix (`hidden!`), as `presetWind4` writes it; the prefix form is not accepted.
+- **Families and patterns** (`families`): each family has a `platform` (`shared` or `web`). A pattern (or a family
+  without its own `platform`) takes one of four forms:
+  - `prefix` + `values`: `prefix-<key>` for each key of the named scale (`p` + `spacing` gives `p-4`).
+    `negative: true` also accepts `-prefix-<key>`.
+  - `prefix` + `kind: "colour"`: colour names for that prefix (below).
+  - `keyword` or `utility`: one exact name (`truncate`, `bg-tone`).
+  - `match`: a regular expression, used for web-only families.
+    Every pattern names a `group`. `generate.ts --check` rejects a duplicate pattern, an unknown group, and a concrete
+    shared name claimed by two groups.
+- **Scales** (`scales`): a scale maps each key to a token path (`space.4`, `radius.r6`, `type.body`, `motion.fast`,
+  `size.control.md`), or to a literal (`opacity`, `z-index`, `scale`, `border` widths, where no token exists). A
+  literal is not checked against tokens. `fontWeight` values must be weights of a type token. `colour` lists:
+  - `roles`: role name to colour token (`ink` -> `color.text.primary`, `surface-raised` -> `color.surface.raised`).
+    Role names are the `rl-color` role keys in `preset.ts` (`text.primary` is `ink`; `accent.default` is `accent`).
+  - `intents`: `default`, `muted`, `elevated`, `accented`, `dimmed` map each slot (`text`, `bg`, `border`, `ring`) to a
+    role. `toned`, `highlighted` and `inverted` have no role and are listed as unresolved.
+  - `palettes` (ramp tokens), `shades` (`50` to `950`), `paletteRoles` (generated `p.solid`, `p.solid-hover`,
+    `p.text`, `p.soft`, `p.border`), and `keywords` (`transparent`, `current`).
+  - A bare palette name (`bg-primary`) is shade 500, as in `preset.ts`. `/NN` is alpha as an integer percent.
+- **Tone** (`families` id `tone`): the `color` prop's palette. These utilities replace the five CSS variables that the
+  `rl-color-<c>` rule set in `preset.ts`:
+
+  | Old variable    | Utility         | Shade |
+  | --------------- | --------------- | ----- |
+  | `--rl-bg`       | `bg-tone`       | 500   |
+  | `--rl-bg-hover` | `bg-tone-hover` | 600   |
+  | `--rl-text`     | `text-tone`     | 600   |
+  | `--rl-border`   | `border-tone`   | 500   |
+  | `--rl-ring`     | `ring-tone`     | 500   |
+
+  `outline-tone` (500) is new. Each takes `/alpha`. The other `--rl-*` variables (geometry set from JS) stay web-only.
+
+- **Merge** (`groups` and `overrides`): every pattern sets a `group` (the CSS it writes; `groups.<id>.css`). Two
+  utilities conflict when their keys match. The key is the modifier chain, then `!` if important, then the group. Within a
+  key, a later utility removes an earlier one. The `overrides` table adds the rule that a later group removes earlier
+  utilities of the groups it lists: `p` (padding) removes `px` and `py` earlier in the string, and `rounded` removes
+  `rounded-t`, `rounded-tl` and the rest. A group always conflicts with itself. `sr-only` removes `display` and
+  `visibility`. `text-<style>` (type style) removes earlier size, leading, weight and family; a later font utility does
+  not remove the style, so the composite is expanded first. The web merge is this table, not tailwind-merge. The rule
+  is specified here; no resolver implements it yet.
+- **Arbitrary values** (`arbitrary`): `[<n>px]` and `[<n>%]` are shared; `rem`, `em`, `vh`, `vw` are web-only. Colours
+  are shared as hex (`#RGB`, `#RGBA`, `#RRGGBB`, `#RRGGBBAA`) with `/NN` alpha; `rgb()`, `oklch()`, `hsl()` and
+  `var(...)` are web-only. `[&...]` selectors and `[prop:value]` properties are web-only.
+- **Unresolved** (`unresolved`): every name used by a theme or rimelight.com that has no token, role, intent, palette
+  shade or literal. Entries are not aliases and are not added to the scales. An entry is either a named item from the
+  brief (`on-scrim`, `card`, `surface`, `danger`, `grand-tale-*`, `neutral-850`, Tailwind palettes, legacy `toned`,
+  `highlighted`, `inverted`) with a note, or a measured group (`family: "measured"`) from the spec themes. The check
+  verifies that the named colour-role entries still do not resolve. Measurements are a snapshot in `measurement`.
+  Changing a token or scale means re-running the measurement and updating `unresolved`.
+
+`node generate.ts --check` validates the file and prints `utilities: <families> families, <patterns> patterns,
+<groups> groups, modifiers <n> shared / <n> web-only, <n> unresolved names`. It fails when the file does not parse, a
+token path or palette does not exist in `tokens.json`, a role is not a colour token, an intent names an unknown role
+or slot, a font weight is not a type weight, a pattern is duplicated or names an unknown group or scale, a concrete
+shared name is claimed by two groups, an `overrides` entry names an unknown group, or an unresolved colour name
+resolves to a known role.
