@@ -151,8 +151,8 @@ Keys `xs`, `sm`, `md`, `lg`, `xl`, with values 22, 28, 34, 40, 46 px (audit Q9 a
 ## Component spec
 
 One JSON file per component in `spec/components/`, named by its canonical name (`Button.json`, `Modal.json`). It is
-plain JSON, so `generate.ts` keeps its no-dependency rule. `scripts/seed-spec.ts` writes the first version of these
-files from `packages/ui/src/meta/generated.ts` (web) and `components.yaml` (status, Slint props, notes). Each file
+plain JSON, so `generate.ts` keeps its no-dependency rule. The first version of these files was seeded once from the web
+meta and the old catalogue; the spec files are now the source of truth and are edited by hand. Each file
 holds:
 
 ```jsonc

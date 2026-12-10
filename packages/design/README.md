@@ -78,7 +78,7 @@ the usage and the result match.
 
 **Owner decisions (2026-12-10)**
 
-- **No aliases anywhere.** The `aliases` field is gone from the spec, SCHEMA.md and seed-spec.ts. Renames are plain renames. Tag is deleted: Chip is the removable tag (Slint Tag becomes Chip) and Badge is the static label.
+- **No aliases anywhere.** The `aliases` field is gone from the spec, SCHEMA.md. Renames are plain renames. Tag is deleted: Chip is the removable tag (Slint Tag becomes Chip) and Badge is the static label.
 - **Corner overlays move to Avatar.** The web Chip's corner overlay is Avatar's `indicator` prop. Button does not overlay one.
 - **Overlays.** `trigger` is a named slot, `open` is the one controlled value, `@children` is the only content slot in the popup. Header, body and footer are exported parts. Menu rows come from an `items` model, with DropdownMenuPanel and MenuItemRow parts. The web region slots (headerSlot, footerSlot, bodySlot, actionsSlot) and `triggerLabel` are removed.
 - **Mockups** (BrowserMockup, PhoneMockup, WindowMockup) are not excluded; Slint is planned. RouteAnnouncer and ErrorBoundary stay excluded with their reasons.
@@ -711,7 +711,7 @@ gallery stories `components/spike-button-card` (variants `text`, `stress`) and `
 
 ### Phase 1: the spec
 
-**Status (2026-12-10): mostly done.** Steps 1 to 4 and 6 are done: SCHEMA.md is updated, the spec files follow the owner rulings above, and the fold list, mockups, Settings set, Handle and ColorPicker parts are in. Open: step 5 (remove `components.yaml` once the gallery test reads the spec), and the web-only Table props, which the meta extractor does not return yet (see the Table spec).
+**Status (2026-12-10): mostly done.** Steps 1 to 4 and 6 are done: SCHEMA.md is updated, the spec files follow the owner rulings above, and the fold list, mockups, Settings set, Handle and ColorPicker parts are in. Step 5 is done (`components.yaml` and the seed script are removed). Open: the web-only Table props, which the meta extractor does not return yet (see the Table spec).
 
 1. Define the spec format (4.1) and write `SCHEMA.md` sections for it.
 2. Seed one spec file per component: web props, slots and emits from the meta extractor; Slint props from the
