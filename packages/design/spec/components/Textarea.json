@@ -6,131 +6,120 @@
     "slint": "done"
   },
   "excluded": null,
-  "description": "Slint auto-grow counts lines in Rust and ignores soft-wrapped lines.",
+  "description": "A multi-line text field, optionally growing with its content.",
   "aliases": [],
   "props": [
     {
       "name": "value",
       "type": "string",
-      "default": null,
-      "description": "Controlled text value. Omit for uncontrolled use.",
-      "tsType": "string | undefined"
-    },
-    {
-      "name": "defaultValue",
-      "type": "string",
       "default": "",
-      "description": "Initial text when uncontrolled.",
-      "tsType": "string | undefined"
-    },
-    {
-      "name": "onValueChange",
-      "type": "string",
-      "default": null,
-      "description": "Called with the next text on each input.",
-      "tsType": "(value: string) => void"
-    },
-    {
-      "name": "invalid",
-      "type": "bool",
-      "default": false,
-      "description": "Shows the error styling.",
-      "tsType": "boolean | undefined"
+      "description": "Current text. Controlled with `valueChange`."
     },
     {
       "name": "placeholder",
       "type": "string",
-      "default": null,
-      "description": "Text shown while the field is empty.",
-      "tsType": "string | undefined"
-    },
-    {
-      "name": "disabled",
-      "type": "bool",
-      "default": false,
-      "description": "Disables the field.",
-      "tsType": "boolean | undefined"
-    },
-    {
-      "name": "readonly",
-      "type": "bool",
-      "default": false,
-      "description": "Makes the field read-only.",
-      "tsType": "boolean | undefined"
-    },
-    {
-      "name": "required",
-      "type": "bool",
-      "default": false,
-      "description": "Marks the field as required.",
-      "tsType": "boolean | undefined"
+      "default": "",
+      "description": "Hint shown while empty."
     },
     {
       "name": "name",
       "type": "string",
-      "default": null,
-      "description": "Form field name.",
-      "tsType": "string | undefined"
+      "default": "",
+      "description": "Form field name."
     },
     {
       "name": "rows",
-      "type": "string",
+      "type": "int",
       "default": 4,
-      "description": "Visible line count. Ignored when `autoGrow` is set.",
-      "tsType": "number | undefined"
+      "description": "Visible rows. With `autoGrow`, the minimum height."
+    },
+    {
+      "name": "maxRows",
+      "type": "int",
+      "default": 8,
+      "description": "Most rows the field grows to when `autoGrow` is set."
     },
     {
       "name": "autoGrow",
       "type": "bool",
       "default": false,
-      "description": "Grows the field with its content instead of scrolling.",
-      "tsType": "boolean | undefined"
+      "description": "Grows with its content up to `maxRows`."
     },
     {
-      "name": "ref",
-      "type": "string",
-      "default": null,
-      "description": "Textarea element reference.",
-      "tsType": "HTMLTextAreaElement | ((el: HTMLTextAreaElement) => void)"
+      "name": "submitOnEnter",
+      "type": "bool",
+      "default": false,
+      "description": "Enter submits and Shift+Enter inserts a newline. Used by chat composers."
     },
     {
-      "name": "onInput",
-      "type": "string",
-      "default": null,
-      "description": "Native input event on the textarea.",
-      "tsType": "(event: InputEvent & { currentTarget: HTMLTextAreaElement }) => void"
+      "name": "size",
+      "type": "size",
+      "default": "md",
+      "description": "Text size and padding token."
     },
     {
-      "name": "onChange",
-      "type": "string",
-      "default": null,
-      "description": "Native change event on the textarea.",
-      "tsType": "(event: Event & { currentTarget: HTMLTextAreaElement }) => void"
+      "name": "invalid",
+      "type": "bool",
+      "default": false,
+      "description": "Shows the error styling."
     },
     {
-      "name": "onBlur",
-      "type": "string",
-      "default": null,
-      "description": "Native blur event on the textarea.",
-      "tsType": "(event: FocusEvent & { currentTarget: HTMLTextAreaElement }) => void"
+      "name": "disabled",
+      "type": "bool",
+      "default": false,
+      "description": "Blocks editing."
     },
     {
-      "name": "onFocus",
-      "type": "string",
-      "default": null,
-      "description": "Native focus event on the textarea.",
-      "tsType": "(event: FocusEvent & { currentTarget: HTMLTextAreaElement }) => void"
+      "name": "readonly",
+      "type": "bool",
+      "default": false,
+      "description": "Shows the value but blocks editing."
     },
     {
-      "name": "onKeyDown",
+      "name": "required",
+      "type": "bool",
+      "default": false,
+      "description": "Marks the field as required for the form."
+    },
+    {
+      "name": "ariaLabel",
       "type": "string",
-      "default": null,
-      "description": "Native keydown event on the textarea.",
-      "tsType": "(event: KeyboardEvent & { currentTarget: HTMLTextAreaElement }) => void"
+      "default": "",
+      "description": "Accessible name."
     }
   ],
+  "model": [],
   "slots": [],
-  "events": [],
+  "events": [
+    {
+      "name": "valueChange",
+      "args": [
+        "value: string"
+      ],
+      "description": "Fires on each edit."
+    },
+    {
+      "name": "submit",
+      "args": [
+        "value: string"
+      ],
+      "description": "Fires on Enter when `submitOnEnter` is set."
+    },
+    {
+      "name": "cancel",
+      "args": [],
+      "description": "Fires on Escape."
+    }
+  ],
+  "controlled": [
+    {
+      "prop": "value",
+      "event": "valueChange",
+      "default": ""
+    }
+  ],
+  "parts": [],
+  "strings": [],
   "theme": {
     "slots": [
       "root",

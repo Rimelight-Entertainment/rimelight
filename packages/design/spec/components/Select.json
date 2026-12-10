@@ -6,145 +6,161 @@
     "slint": "done"
   },
   "excluded": null,
-  "description": "Slint MultiSelect (multiselect.slint: options, query, summary, toggled) is merged here as the multiple mode.",
+  "description": "A single-choice dropdown. For multiple choices use InputMenu with `multiple`.",
   "aliases": [],
   "props": [
     {
-      "name": "id",
-      "type": "string",
-      "default": null,
-      "description": "Unique ID for the select element.",
-      "tsType": "string | undefined"
-    },
-    {
-      "name": "name",
-      "type": "string",
-      "default": null,
-      "description": "Form field name.",
-      "tsType": "string | undefined"
-    },
-    {
       "name": "value",
       "type": "string",
-      "default": null,
-      "description": "The controlled selected value.",
-      "tsType": "string | number | (string | number)[] | undefined"
+      "default": "",
+      "description": "Value of the selected item. Controlled with `valueChange`."
     },
     {
-      "name": "defaultValue",
-      "type": "string",
-      "default": null,
-      "description": "The initial uncontrolled selected value.",
-      "tsType": "string | number | (string | number)[] | undefined"
+      "name": "items",
+      "type": "[SelectItem]",
+      "default": [],
+      "description": "Choices, in order."
     },
     {
       "name": "placeholder",
       "type": "string",
-      "default": null,
-      "description": "Placeholder option shown when nothing is selected.",
-      "tsType": "string | undefined"
+      "default": "",
+      "description": "Shown when nothing is selected."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "default": "",
+      "description": "Form field name."
+    },
+    {
+      "name": "variant",
+      "type": {
+        "enum": [
+          "solid",
+          "outline",
+          "soft",
+          "subtle",
+          "ghost",
+          "link"
+        ]
+      },
+      "default": "solid",
+      "description": "Visual style."
+    },
+    {
+      "name": "layout",
+      "type": {
+        "enum": [
+          "default",
+          "icon"
+        ]
+      },
+      "default": "default",
+      "description": "`icon` shows only the selected icon in the trigger."
+    },
+    {
+      "name": "color",
+      "type": "palette",
+      "default": "primary",
+      "description": "Palette."
+    },
+    {
+      "name": "size",
+      "type": "size",
+      "default": "md",
+      "description": "Control size token."
+    },
+    {
+      "name": "leadingIcon",
+      "type": "icon",
+      "default": "",
+      "description": "Icon in the trigger, before the label."
     },
     {
       "name": "disabled",
       "type": "bool",
-      "default": null,
-      "description": "Whether the select is disabled.",
-      "tsType": "boolean | undefined"
+      "default": false,
+      "description": "Blocks interaction."
     },
     {
       "name": "required",
       "type": "bool",
-      "default": null,
-      "description": "Whether a value is required.",
-      "tsType": "boolean | undefined"
+      "default": false,
+      "description": "Marks the field as required for the form."
     },
     {
-      "name": "multiple",
+      "name": "invalid",
       "type": "bool",
-      "default": null,
-      "description": "Whether multiple values can be selected.",
-      "tsType": "boolean | undefined"
+      "default": false,
+      "description": "Shows the error styling."
     },
     {
-      "name": "color",
+      "name": "ariaLabel",
       "type": "string",
-      "default": "primary",
-      "description": "Color theme.",
-      "tsType": "ThemeColor | undefined"
-    },
+      "default": "",
+      "description": "Accessible name."
+    }
+  ],
+  "model": [
     {
-      "name": "size",
-      "type": {
-        "enum": [
-          "xs",
-          "sm",
-          "md",
-          "lg",
-          "xl"
-        ]
-      },
-      "default": "md",
-      "description": "Size scale.",
-      "tsType": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | undefined"
-    },
-    {
-      "name": "variant",
-      "type": "string",
-      "default": "solid",
-      "description": "Visual style.",
-      "tsType": "SelectVariant | undefined"
-    },
-    {
-      "name": "layout",
-      "type": "string",
-      "default": "default",
-      "description": "Layout preset. `icon` renders a compact icon-only control.",
-      "tsType": "SelectLayout | undefined"
-    },
-    {
-      "name": "items",
-      "type": "string",
-      "default": null,
-      "description": "Option items. Strings or objects with label/value.",
-      "tsType": "(SelectItem | string)[] | undefined"
-    },
-    {
-      "name": "leadingIcon",
-      "type": "string",
-      "default": null,
-      "description": "Icon name rendered before the selected label.",
-      "tsType": "string | undefined"
-    },
-    {
-      "name": "onChange",
-      "type": "string",
-      "default": null,
-      "description": "Native change event callback.",
-      "tsType": "(e: Event & { currentTarget: HTMLSelectElement }) => void"
-    },
-    {
-      "name": "onBlur",
-      "type": "string",
-      "default": null,
-      "description": "Native blur event callback.",
-      "tsType": "(e: FocusEvent & { currentTarget: HTMLSelectElement }) => void"
-    },
-    {
-      "name": "ref",
-      "type": "string",
-      "default": null,
-      "description": "Ref to the native select element.",
-      "tsType": "HTMLSelectElement | ((el: HTMLSelectElement) => void) | undefined"
+      "name": "SelectItem",
+      "fields": [
+        {
+          "name": "label",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "disabled",
+          "type": "bool",
+          "default": false
+        }
+      ]
     }
   ],
   "slots": [
     {
       "name": "leading",
-      "description": "Custom leading content, rendered in place of `leadingIcon` when present.",
-      "bindings": {}
+      "description": "Custom content before the label. Replaces `leadingIcon`."
+    },
+    {
+      "name": "option",
+      "description": "Custom row for each item. Caller places the row content."
     }
   ],
-  "events": [],
+  "events": [
+    {
+      "name": "valueChange",
+      "args": [
+        "value: string"
+      ],
+      "description": "Fires when the user picks an item."
+    },
+    {
+      "name": "openChange",
+      "args": [
+        "open: bool"
+      ],
+      "description": "Fires when the list opens or closes."
+    }
+  ],
+  "controlled": [
+    {
+      "prop": "value",
+      "event": "valueChange",
+      "default": ""
+    }
+  ],
+  "parts": [],
+  "strings": [
+    "select.placeholder"
+  ],
   "theme": {
     "slots": [
       "root",

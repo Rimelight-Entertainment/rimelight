@@ -6,62 +6,114 @@
     "slint": "done"
   },
   "excluded": null,
-  "description": "Slint preset over Input.",
+  "description": "A search trigger that opens a dialog with a query field and result list.",
   "aliases": [
     "SearchField"
   ],
   "props": [
     {
+      "name": "placeholder",
+      "type": "string",
+      "default": "",
+      "description": "Hint in the query field. Empty uses the locale string."
+    },
+    {
+      "name": "results",
+      "type": "[SearchResult]",
+      "default": [],
+      "description": "Results for the current query. Native apps supply them; the web fills them from `endpoint`."
+    },
+    {
       "name": "endpoint",
       "type": "string",
       "default": "/api/search",
-      "description": "API endpoint queried with `?q=`.",
-      "tsType": "string | undefined"
-    },
-    {
-      "name": "placeholder",
-      "type": "string",
-      "default": "uiT(\"search.placeholder\")",
-      "description": "Search input placeholder. Falls back to `messages.searchPlaceholder`, then a localized default.",
-      "tsType": "string | undefined"
-    },
-    {
-      "name": "messages",
-      "type": "string",
-      "default": null,
-      "description": "Custom labels. Each entry falls back to a localized default when omitted.",
-      "tsType": "{ /** @default uiT(\"search.placeholder\") */ searchPlaceholder?: string; /** @default uiT(\"search.no-results\") */ noResultsLabel?: string; /** @default uiT(\"search.site-search\") */ footerBackendHint?: string; } | undefined"
+      "description": "URL the web fetches results from.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "Web fetches results over HTTP; native gets them through queryChange and results."
     },
     {
       "name": "open",
       "type": "bool",
-      "default": null,
-      "description": "Controlled open state of the search dialog. Omit for uncontrolled use.",
-      "tsType": "boolean | undefined"
-    },
-    {
-      "name": "defaultOpen",
-      "type": "bool",
       "default": false,
-      "description": "Initial open state when uncontrolled.",
-      "tsType": "boolean | undefined"
-    },
+      "description": "Whether the dialog is open. Controlled with `openChange`."
+    }
+  ],
+  "model": [
     {
-      "name": "onOpenChange",
-      "type": "string",
-      "default": null,
-      "description": "Called with the next open state when the dialog opens or closes.",
-      "tsType": "(open: boolean) => void"
+      "name": "SearchResult",
+      "fields": [
+        {
+          "name": "label",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "icon",
+          "type": "icon",
+          "default": ""
+        }
+      ]
     }
   ],
   "slots": [
     {
       "name": "trigger",
-      "description": "Replaces the default trigger button. Falls back to `children`, then the search icon button.",
-      "bindings": {}
+      "description": "Custom trigger content in place of the default search button."
+    },
+    {
+      "name": "empty",
+      "description": "Shown when the query has no results."
     }
   ],
-  "events": [],
+  "events": [
+    {
+      "name": "queryChange",
+      "args": [
+        "query: string"
+      ],
+      "description": "Fires as the query changes."
+    },
+    {
+      "name": "select",
+      "args": [
+        "result: SearchResult"
+      ],
+      "description": "Fires when a result is chosen."
+    },
+    {
+      "name": "openChange",
+      "args": [
+        "open: bool"
+      ],
+      "description": "Fires when the dialog opens or closes."
+    }
+  ],
+  "controlled": [
+    {
+      "prop": "open",
+      "event": "openChange",
+      "default": false
+    }
+  ],
+  "parts": [],
+  "strings": [
+    "search.placeholder",
+    "search.no-results",
+    "search.esc",
+    "search.site-search"
+  ],
   "theme": {
     "slots": [
       "root",

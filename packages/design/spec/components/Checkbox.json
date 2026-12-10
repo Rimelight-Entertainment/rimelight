@@ -6,238 +6,157 @@
     "slint": "done"
   },
   "excluded": null,
-  "description": "Slint indeterminate is check-state mixed.",
+  "description": "A checkbox with optional label and description. Supports an indeterminate state.",
   "aliases": [],
   "props": [
     {
-      "name": "ref",
-      "type": "string",
-      "default": null,
-      "description": "Ref to the native checkbox input element.",
-      "tsType": "HTMLInputElement | ((el: HTMLInputElement) => void) | undefined"
-    },
-    {
-      "name": "as",
-      "type": "string",
-      "default": "label",
-      "description": "The element or component this component should render as.",
-      "tsType": "ValidComponent"
-    },
-    {
-      "name": "label",
-      "type": "string",
-      "default": null,
-      "description": "Text label for the checkbox.",
-      "tsType": "string | undefined"
-    },
-    {
-      "name": "description",
-      "type": "string",
-      "default": null,
-      "description": "Description text rendered below the label.",
-      "tsType": "string | undefined"
-    },
-    {
-      "name": "color",
-      "type": "string",
-      "default": "primary",
-      "description": "Color theme variant.",
-      "tsType": "ThemeColor | undefined"
-    },
-    {
-      "name": "layout",
-      "type": "string",
-      "default": "list",
-      "description": "Layout preset of the checkbox container.",
-      "tsType": "CheckboxLayout | undefined"
-    },
-    {
-      "name": "size",
-      "type": "string",
-      "default": "md",
-      "description": "Size scale of the checkbox.",
-      "tsType": "CheckboxSize | undefined"
-    },
-    {
-      "name": "side",
-      "type": "string",
-      "default": "start",
-      "description": "Edge the checkbox box sits on relative to the label.",
-      "tsType": "CheckboxSide | undefined"
-    },
-    {
-      "name": "hasIndicator",
-      "type": "bool",
-      "default": true,
-      "description": "Whether the checkbox box is rendered. When `false`, `icon` is rendered above the label instead.",
-      "tsType": "boolean | undefined"
-    },
-    {
-      "name": "highlight",
-      "type": "bool",
-      "default": false,
-      "description": "Highlight the ring color like a focus state.",
-      "tsType": "boolean | undefined"
-    },
-    {
-      "name": "icon",
-      "type": "string",
-      "default": "check",
-      "description": "Icon name (built-in name, `set:name`, or `i-<set>-<name>` class) displayed when checked, or above the label when `hasIndicator` is `false`.",
-      "tsType": "string | undefined"
-    },
-    {
-      "name": "indeterminateIcon",
-      "type": "string",
-      "default": "minus",
-      "description": "Icon name (built-in name, `set:name`, or `i-<set>-<name>` class) displayed when the checkbox is indeterminate.",
-      "tsType": "string | undefined"
-    },
-    {
-      "name": "disabled",
-      "type": "bool",
-      "default": null,
-      "description": "When `true`, prevents the user from interacting with the checkbox.",
-      "tsType": "boolean | undefined"
-    },
-    {
-      "name": "required",
-      "type": "bool",
-      "default": null,
-      "description": "When `true`, indicates that the user must set the value before form submission.",
-      "tsType": "boolean | undefined"
-    },
-    {
-      "name": "name",
-      "type": "string",
-      "default": null,
-      "description": "The name of the field. Submitted with its owning form.",
-      "tsType": "string | undefined"
+      "name": "checked",
+      "type": {
+        "enum": [
+          "unchecked",
+          "checked",
+          "indeterminate"
+        ]
+      },
+      "default": "unchecked",
+      "description": "Check state. Controlled with `checkedChange`. Replaces boolean plus \"indeterminate\" (owner decision)."
     },
     {
       "name": "value",
       "type": "string",
       "default": "on",
-      "description": "The value given as data when submitted with a `name`.",
-      "tsType": "string | number | undefined"
+      "description": "Value submitted with the form when checked."
     },
     {
-      "name": "id",
+      "name": "name",
       "type": "string",
-      "default": null,
-      "description": "Unique ID for the input element.",
-      "tsType": "string | undefined"
+      "default": "",
+      "description": "Form field name."
     },
-    {
-      "name": "defaultChecked",
-      "type": "string",
-      "default": null,
-      "description": "The checked state of the checkbox when it is initially rendered (uncontrolled).",
-      "tsType": "boolean | \"indeterminate\" | undefined"
-    },
-    {
-      "name": "checked",
-      "type": "string",
-      "default": null,
-      "description": "The controlled checked state of the checkbox.",
-      "tsType": "boolean | \"indeterminate\" | undefined"
-    },
-    {
-      "name": "indeterminate",
-      "type": "bool",
-      "default": null,
-      "description": "Whether the checkbox is in indeterminate state.",
-      "tsType": "boolean | undefined"
-    },
-    {
-      "name": "autofocus",
-      "type": "string",
-      "default": null,
-      "description": "Whether the checkbox has a `form` owner and the `autofocus` attribute.",
-      "tsType": "boolean | string | undefined"
-    },
-    {
-      "name": "form",
-      "type": "string",
-      "default": null,
-      "description": "ID of the form that owns the checkbox.",
-      "tsType": "string | undefined"
-    },
-    {
-      "name": "formaction",
-      "type": "string",
-      "default": null,
-      "description": "URL the owning form submits to when this checkbox is the submitter.",
-      "tsType": "string | undefined"
-    },
-    {
-      "name": "formenctype",
-      "type": {
-        "enum": [
-          "application/x-www-form-urlencoded",
-          "multipart/form-data",
-          "text/plain"
-        ]
-      },
-      "default": null,
-      "description": "Encoding type used when the owning form is submitted.",
-      "tsType": "\"application/x-www-form-urlencoded\" | \"multipart/form-data\" | \"text/plain\" | undefined"
-    },
-    {
-      "name": "formmethod",
-      "type": {
-        "enum": [
-          "get",
-          "post",
-          "dialog"
-        ]
-      },
-      "default": null,
-      "description": "HTTP method used when the owning form is submitted.",
-      "tsType": "\"get\" | \"post\" | \"dialog\" | undefined"
-    },
-    {
-      "name": "formnovalidate",
-      "type": "string",
-      "default": null,
-      "description": "Bypass form validation when the owning form is submitted.",
-      "tsType": "boolean | string | undefined"
-    },
-    {
-      "name": "formtarget",
-      "type": "string",
-      "default": null,
-      "description": "Browsing context the owning form submits to.",
-      "tsType": "string | undefined"
-    },
-    {
-      "name": "onChange",
-      "type": "string",
-      "default": null,
-      "description": "Native change event handler.",
-      "tsType": "((e: Event & { currentTarget: HTMLInputElement }) => void) | undefined"
-    },
-    {
-      "name": "onCheckedChange",
-      "type": "string",
-      "default": null,
-      "description": "Checked state change callback.",
-      "tsType": "((checked: boolean) => void) | undefined"
-    }
-  ],
-  "slots": [
     {
       "name": "label",
-      "description": "Replaces the label text. Receives the `label` prop.",
-      "bindings": {}
+      "type": "string",
+      "default": "",
+      "description": "Visible label."
     },
     {
       "name": "description",
-      "description": "Replaces the description text. Receives the `description` prop.",
-      "bindings": {}
+      "type": "string",
+      "default": "",
+      "description": "Text under the label."
+    },
+    {
+      "name": "color",
+      "type": "palette",
+      "default": "primary",
+      "description": "Palette for the checked state."
+    },
+    {
+      "name": "size",
+      "type": "size",
+      "default": "md",
+      "description": "Box size token."
+    },
+    {
+      "name": "layout",
+      "type": {
+        "enum": [
+          "list",
+          "card"
+        ]
+      },
+      "default": "list",
+      "description": "Plain row or bordered card."
+    },
+    {
+      "name": "side",
+      "type": {
+        "enum": [
+          "start",
+          "end"
+        ]
+      },
+      "default": "start",
+      "description": "Side of the box relative to the label."
+    },
+    {
+      "name": "hasIndicator",
+      "type": "bool",
+      "default": true,
+      "description": "Shows the check box. Off for label-only selectors."
+    },
+    {
+      "name": "highlight",
+      "type": "bool",
+      "default": false,
+      "description": "Highlights the row when checked."
+    },
+    {
+      "name": "icon",
+      "type": "icon",
+      "default": "check",
+      "description": "Icon drawn when checked."
+    },
+    {
+      "name": "indeterminateIcon",
+      "type": "icon",
+      "default": "minus",
+      "description": "Icon drawn when indeterminate."
+    },
+    {
+      "name": "disabled",
+      "type": "bool",
+      "default": false,
+      "description": "Blocks interaction."
+    },
+    {
+      "name": "required",
+      "type": "bool",
+      "default": false,
+      "description": "Marks the field as required for the form."
+    },
+    {
+      "name": "invalid",
+      "type": "bool",
+      "default": false,
+      "description": "Shows the error styling."
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "default": "",
+      "description": "Accessible name when there is no visible label."
     }
   ],
-  "events": [],
+  "model": [],
+  "slots": [
+    {
+      "name": "label",
+      "description": "Custom label content. Replaces `label`."
+    },
+    {
+      "name": "description",
+      "description": "Custom description content."
+    }
+  ],
+  "events": [
+    {
+      "name": "checkedChange",
+      "args": [
+        "checked: CheckState"
+      ],
+      "description": "Fires when the user toggles the check."
+    }
+  ],
+  "controlled": [
+    {
+      "prop": "checked",
+      "event": "checkedChange",
+      "default": "unchecked"
+    }
+  ],
+  "parts": [],
+  "strings": [],
   "theme": {
     "slots": [
       "root",

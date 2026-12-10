@@ -6,152 +6,120 @@
     "slint": "planned"
   },
   "excluded": null,
-  "description": "",
+  "description": "A date field. With `range`, picks a start and an end date. The calendar popup comes from Calendar.",
   "aliases": [],
   "props": [
     {
-      "name": "size",
-      "type": "string",
-      "default": "md",
-      "description": "Size of the input, matching `RLInput`.",
-      "tsType": "InferThemeProps<typeof RLInputTheme>[\"size\"]"
-    },
-    {
       "name": "value",
       "type": "string",
-      "default": null,
-      "description": "Date value in `YYYY-MM-DD` format.",
-      "tsType": "string"
+      "default": "",
+      "description": "ISO date (YYYY-MM-DD), or the range start. Controlled with `valueChange`."
     },
     {
-      "name": "defaultValue",
+      "name": "valueEnd",
       "type": "string",
-      "default": null,
-      "description": "Initial date value for the uncontrolled input.",
-      "tsType": "string"
+      "default": "",
+      "description": "ISO date of the range end when `range` is set. Controlled with `valueEndChange`."
     },
     {
-      "name": "name",
+      "name": "range",
+      "type": "bool",
+      "default": false,
+      "description": "Picks a start and an end date (folds DateRangePicker, README section 7)."
+    },
+    {
+      "name": "min",
       "type": "string",
-      "default": null,
-      "description": "Name for forms.",
-      "tsType": "string"
+      "default": "",
+      "description": "Earliest allowed ISO date. Empty means none."
+    },
+    {
+      "name": "max",
+      "type": "string",
+      "default": "",
+      "description": "Latest allowed ISO date. Empty means none."
     },
     {
       "name": "placeholder",
       "type": "string",
-      "default": null,
-      "description": "Placeholder text.",
-      "tsType": "string"
+      "default": "",
+      "description": "Hint shown while empty."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "default": "",
+      "description": "Form field name."
+    },
+    {
+      "name": "size",
+      "type": "size",
+      "default": "md",
+      "description": "Control size token."
     },
     {
       "name": "disabled",
       "type": "bool",
       "default": false,
-      "description": "Disabled state.",
-      "tsType": "boolean"
+      "description": "Blocks editing."
     },
     {
       "name": "readonly",
       "type": "bool",
       "default": false,
-      "description": "Readonly state.",
-      "tsType": "boolean"
+      "description": "Shows the value but blocks editing."
     },
     {
       "name": "required",
       "type": "bool",
       "default": false,
-      "description": "Required field state.",
-      "tsType": "boolean"
+      "description": "Marks the field as required for the form."
     },
     {
-      "name": "min",
-      "type": "string",
-      "default": null,
-      "description": "Earliest selectable date in `YYYY-MM-DD` format.",
-      "tsType": "string"
+      "name": "invalid",
+      "type": "bool",
+      "default": false,
+      "description": "Shows the error styling."
     },
     {
-      "name": "max",
+      "name": "ariaLabel",
       "type": "string",
-      "default": null,
-      "description": "Latest selectable date in `YYYY-MM-DD` format.",
-      "tsType": "string"
-    },
-    {
-      "name": "step",
-      "type": "string",
-      "default": null,
-      "description": "Step interval in days.",
-      "tsType": "number"
-    },
-    {
-      "name": "aria-label",
-      "type": "string",
-      "default": null,
-      "description": "Accessible label applied to the input.",
-      "tsType": "string | undefined"
-    },
-    {
-      "name": "aria-labelledby",
-      "type": "string",
-      "default": null,
-      "description": "Element ID that labels the input.",
-      "tsType": "string | undefined"
-    },
-    {
-      "name": "aria-describedby",
-      "type": "string",
-      "default": null,
-      "description": "Element ID that describes the input.",
-      "tsType": "string | undefined"
-    },
-    {
-      "name": "onInput",
-      "type": "string",
-      "default": null,
-      "description": "Native `input` event handler.",
-      "tsType": "(e: InputEvent & { currentTarget: HTMLInputElement }) => void"
-    },
-    {
-      "name": "onValueChange",
-      "type": "string",
-      "default": null,
-      "description": "Called with the new value when the user changes the date.",
-      "tsType": "(value: string) => void"
-    },
-    {
-      "name": "onBlur",
-      "type": "string",
-      "default": null,
-      "description": "Native `blur` event handler.",
-      "tsType": "(e: FocusEvent & { currentTarget: HTMLInputElement }) => void"
-    },
-    {
-      "name": "onFocus",
-      "type": "string",
-      "default": null,
-      "description": "Native `focus` event handler.",
-      "tsType": "(e: FocusEvent & { currentTarget: HTMLInputElement }) => void"
-    },
-    {
-      "name": "onKeyDown",
-      "type": "string",
-      "default": null,
-      "description": "Native `keydown` event handler.",
-      "tsType": "(e: KeyboardEvent & { currentTarget: HTMLInputElement }) => void"
-    },
-    {
-      "name": "ref",
-      "type": "string",
-      "default": null,
-      "description": "Element or callback ref for the native input.",
-      "tsType": "HTMLInputElement | ((el: HTMLInputElement) => void)"
+      "default": "",
+      "description": "Accessible name."
     }
   ],
+  "model": [],
   "slots": [],
-  "events": [],
+  "events": [
+    {
+      "name": "valueChange",
+      "args": [
+        "value: string"
+      ],
+      "description": "Fires when the start date changes."
+    },
+    {
+      "name": "valueEndChange",
+      "args": [
+        "valueEnd: string"
+      ],
+      "description": "Fires when the end date changes (range only)."
+    }
+  ],
+  "controlled": [
+    {
+      "prop": "value",
+      "event": "valueChange",
+      "default": ""
+    },
+    {
+      "prop": "valueEnd",
+      "event": "valueEndChange",
+      "default": ""
+    }
+  ],
+  "parts": [],
+  "strings": [],
   "theme": {
     "slots": [
       "root",

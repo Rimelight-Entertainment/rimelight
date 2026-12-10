@@ -6,123 +6,93 @@
     "slint": "planned"
   },
   "excluded": null,
-  "description": "",
+  "description": "A row of single-character cells for codes (one-time codes, PINs).",
   "aliases": [],
   "props": [
     {
-      "name": "size",
-      "type": "string",
-      "default": "md",
-      "description": "Size of each digit cell, matching `RLInput`.",
-      "tsType": "InferThemeProps<typeof RLInputTheme>[\"size\"]"
-    },
-    {
       "name": "length",
-      "type": "string",
+      "type": "int",
       "default": 4,
-      "description": "Number of digit cells.",
-      "tsType": "number"
-    },
-    {
-      "name": "value",
-      "type": "string",
-      "default": null,
-      "description": "Controlled value. Omit to let the component manage its own value.",
-      "tsType": "string"
-    },
-    {
-      "name": "defaultValue",
-      "type": "string",
-      "default": "",
-      "description": "Initial value when uncontrolled.",
-      "tsType": "string"
-    },
-    {
-      "name": "onValueChange",
-      "type": "string",
-      "default": null,
-      "description": "Called with the new value whenever a digit changes.",
-      "tsType": "(value: string) => void"
-    },
-    {
-      "name": "name",
-      "type": "string",
-      "default": null,
-      "description": "Form field name. Each cell is submitted as `${name}-${index}`.",
-      "tsType": "string"
-    },
-    {
-      "name": "disabled",
-      "type": "bool",
-      "default": false,
-      "description": "Disabled state.",
-      "tsType": "boolean"
-    },
-    {
-      "name": "required",
-      "type": "bool",
-      "default": false,
-      "description": "Required state applied to every cell.",
-      "tsType": "boolean"
+      "description": "Number of cells."
     },
     {
       "name": "type",
       "type": {
         "enum": [
-          "text",
           "numeric",
+          "text",
           "alphanumeric"
         ]
       },
       "default": "numeric",
-      "description": "Accepted characters: digits only, letters and digits, or any text.",
-      "tsType": "\"text\" | \"numeric\" | \"alphanumeric\""
+      "description": "Accepted characters."
     },
     {
-      "name": "aria-label",
+      "name": "value",
       "type": "string",
-      "default": null,
-      "description": "Accessible label for the group of cells. Falls back to the localized \"One-time code\" label.",
-      "tsType": "string | undefined"
+      "default": "",
+      "description": "Entered characters. Controlled with `valueChange`."
     },
     {
-      "name": "aria-labelledby",
+      "name": "name",
       "type": "string",
-      "default": null,
-      "description": "Element ID that labels the group of cells.",
-      "tsType": "string | undefined"
+      "default": "",
+      "description": "Form field name."
     },
     {
-      "name": "aria-describedby",
-      "type": "string",
-      "default": null,
-      "description": "Element ID that describes the group of cells.",
-      "tsType": "string | undefined"
+      "name": "size",
+      "type": "size",
+      "default": "md",
+      "description": "Cell size token."
     },
     {
-      "name": "onInput",
-      "type": "string",
-      "default": null,
-      "description": "Native input event handler, called for each cell.",
-      "tsType": "(e: InputEvent & { currentTarget: HTMLInputElement }) => void"
+      "name": "disabled",
+      "type": "bool",
+      "default": false,
+      "description": "Blocks editing."
     },
     {
-      "name": "onKeyDown",
-      "type": "string",
-      "default": null,
-      "description": "Native keydown event handler, called for each cell.",
-      "tsType": "(e: KeyboardEvent & { currentTarget: HTMLInputElement }) => void"
+      "name": "required",
+      "type": "bool",
+      "default": false,
+      "description": "Marks the field as required for the form."
     },
     {
-      "name": "onComplete",
+      "name": "ariaLabel",
       "type": "string",
-      "default": null,
-      "description": "Called with the full code once every cell is filled.",
-      "tsType": "(value: string) => void"
+      "default": "",
+      "description": "Accessible group name."
     }
   ],
+  "model": [],
   "slots": [],
-  "events": [],
+  "events": [
+    {
+      "name": "valueChange",
+      "args": [
+        "value: string"
+      ],
+      "description": "Fires on each edit."
+    },
+    {
+      "name": "complete",
+      "args": [
+        "value: string"
+      ],
+      "description": "Fires when every cell is filled."
+    }
+  ],
+  "controlled": [
+    {
+      "prop": "value",
+      "event": "valueChange",
+      "default": ""
+    }
+  ],
+  "parts": [],
+  "strings": [
+    "input-pin.label"
+  ],
   "theme": {
     "slots": [
       "root",

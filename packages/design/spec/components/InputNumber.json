@@ -6,147 +6,117 @@
     "slint": "done"
   },
   "excluded": null,
-  "description": "Web value is a number; Slint keeps only number-like text.",
+  "description": "A numeric field with optional stepper buttons and min/max clamping.",
   "aliases": [
     "NumberInput"
   ],
   "props": [
     {
-      "name": "size",
-      "type": "string",
-      "default": "md",
-      "description": "Size of the input, matching `RLInput`.",
-      "tsType": "InferThemeProps<typeof RLInputTheme>[\"size\"]"
-    },
-    {
       "name": "value",
-      "type": "string",
-      "default": null,
-      "description": "Numeric value. Setting it makes the input controlled.",
-      "tsType": "number | undefined"
-    },
-    {
-      "name": "defaultValue",
-      "type": "string",
-      "default": null,
-      "description": "Initial numeric value for the uncontrolled input.",
-      "tsType": "number | undefined"
+      "type": "float",
+      "default": 0,
+      "description": "Current number. Controlled with `valueChange`. An empty field has no equivalent yet (owner decision)."
     },
     {
       "name": "min",
-      "type": "string",
-      "default": null,
-      "description": "Minimum allowed value. Values are clamped to it.",
-      "tsType": "number | undefined"
+      "type": "float",
+      "default": -1000000,
+      "description": "Lowest allowed value. The default is the Slint bound (owner decision: web is unbounded)."
     },
     {
       "name": "max",
-      "type": "string",
-      "default": null,
-      "description": "Maximum allowed value. Values are clamped to it.",
-      "tsType": "number | undefined"
+      "type": "float",
+      "default": 1000000,
+      "description": "Highest allowed value. The default is the Slint bound."
     },
     {
       "name": "step",
-      "type": "string",
+      "type": "float",
       "default": 1,
-      "description": "Increment used by the stepper buttons, arrow keys and mouse wheel.",
-      "tsType": "number | undefined"
-    },
-    {
-      "name": "name",
-      "type": "string",
-      "default": null,
-      "description": "Name for forms.",
-      "tsType": "string"
+      "description": "Amount added or removed by the stepper and arrow keys."
     },
     {
       "name": "placeholder",
       "type": "string",
-      "default": null,
-      "description": "Placeholder text.",
-      "tsType": "string"
+      "default": "",
+      "description": "Hint shown while empty."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "default": "",
+      "description": "Form field name."
+    },
+    {
+      "name": "size",
+      "type": "size",
+      "default": "md",
+      "description": "Control size token."
     },
     {
       "name": "disabled",
       "type": "bool",
       "default": false,
-      "description": "Disabled state.",
-      "tsType": "boolean"
+      "description": "Blocks editing."
     },
     {
       "name": "readonly",
       "type": "bool",
       "default": false,
-      "description": "Readonly state.",
-      "tsType": "boolean"
+      "description": "Shows the value but blocks editing."
     },
     {
       "name": "required",
       "type": "bool",
       "default": false,
-      "description": "Required field state.",
-      "tsType": "boolean"
+      "description": "Marks the field as required for the form."
     },
     {
-      "name": "aria-label",
-      "type": "string",
-      "default": null,
-      "description": "Accessible label applied to the input.",
-      "tsType": "string | undefined"
+      "name": "invalid",
+      "type": "bool",
+      "default": false,
+      "description": "Shows the error styling."
     },
     {
-      "name": "aria-labelledby",
+      "name": "ariaLabel",
       "type": "string",
-      "default": null,
-      "description": "Element ID that labels the input.",
-      "tsType": "string | undefined"
-    },
-    {
-      "name": "aria-describedby",
-      "type": "string",
-      "default": null,
-      "description": "Element ID that describes the input.",
-      "tsType": "string | undefined"
-    },
-    {
-      "name": "onValueChange",
-      "type": "string",
-      "default": null,
-      "description": "Called with the clamped numeric value when it changes.",
-      "tsType": "(value: number) => void"
-    },
-    {
-      "name": "onInput",
-      "type": "string",
-      "default": null,
-      "description": "Native `input` event handler.",
-      "tsType": "(e: InputEvent & { currentTarget: HTMLInputElement }) => void"
-    },
-    {
-      "name": "onBlur",
-      "type": "string",
-      "default": null,
-      "description": "Native `blur` event handler.",
-      "tsType": "(e: FocusEvent & { currentTarget: HTMLInputElement }) => void"
-    },
-    {
-      "name": "onFocus",
-      "type": "string",
-      "default": null,
-      "description": "Native `focus` event handler.",
-      "tsType": "(e: FocusEvent & { currentTarget: HTMLInputElement }) => void"
-    },
-    {
-      "name": "onKeyDown",
-      "type": "string",
-      "default": null,
-      "description": "Native `keydown` event handler.",
-      "tsType": "(e: KeyboardEvent & { currentTarget: HTMLInputElement }) => void"
+      "default": "",
+      "description": "Accessible name."
     }
   ],
+  "model": [],
   "slots": [],
-  "events": [],
+  "events": [
+    {
+      "name": "valueChange",
+      "args": [
+        "value: float"
+      ],
+      "description": "Fires when the value changes by typing, stepping or blur."
+    },
+    {
+      "name": "blur",
+      "args": [],
+      "description": "Fires when the field loses focus."
+    },
+    {
+      "name": "focus",
+      "args": [],
+      "description": "Fires when the field gains focus."
+    }
+  ],
+  "controlled": [
+    {
+      "prop": "value",
+      "event": "valueChange",
+      "default": 0
+    }
+  ],
+  "parts": [],
+  "strings": [
+    "input-number.increase",
+    "input-number.decrease"
+  ],
   "theme": {
     "slots": [
       "root",

@@ -6,127 +6,204 @@
     "slint": "done"
   },
   "excluded": null,
-  "description": "Web label/leadingIcon vs Slint text/leading-icon.",
+  "description": "A clickable control. Renders a `<button>`, or an `<a>` when `href` is set. Icon-only buttons (no label, `icon` set) replace IconButton (D9).",
   "aliases": [],
   "props": [
     {
       "name": "variant",
-      "type": "string",
+      "type": {
+        "enum": [
+          "solid",
+          "outline",
+          "soft",
+          "subtle",
+          "ghost",
+          "link",
+          "unstyled"
+        ]
+      },
       "default": "solid",
-      "description": "Visual variant. `primary`, `secondary` and `danger` are deprecated aliases for `solid`/`outline` with a colour.",
-      "tsType": "ButtonVariants[\"variant\"] | LegacyButtonVariant"
+      "description": "Visual style. The colour comes from `color`. The legacy `primary`/`secondary`/`danger` values are removed (D6)."
+    },
+    {
+      "name": "color",
+      "type": "palette",
+      "default": "primary",
+      "description": "Palette for fill, ring and text."
+    },
+    {
+      "name": "size",
+      "type": "size",
+      "default": "md",
+      "description": "Control height and text size."
+    },
+    {
+      "name": "shape",
+      "type": {
+        "enum": [
+          "rounded",
+          "pill",
+          "square",
+          "bare"
+        ]
+      },
+      "default": "rounded",
+      "description": "`square` is applied automatically to icon-only buttons."
+    },
+    {
+      "name": "justify",
+      "type": {
+        "enum": [
+          "start",
+          "center",
+          "end",
+          "between",
+          "around",
+          "evenly"
+        ]
+      },
+      "default": "center",
+      "description": "Content alignment inside the button."
+    },
+    {
+      "name": "block",
+      "type": "bool",
+      "default": false,
+      "description": "Full width of the parent."
     },
     {
       "name": "label",
       "type": "string",
-      "default": null,
-      "description": "The text label displayed inside the button.",
-      "tsType": "string | undefined"
+      "default": "",
+      "description": "Text. Empty for an icon-only button."
     },
     {
-      "name": "activeColor",
-      "type": "string",
-      "default": null,
-      "description": "Color used when the button is in the active state.",
-      "tsType": "ButtonVariants[\"color\"]"
+      "name": "icon",
+      "type": "icon",
+      "default": "",
+      "description": "Icon for an icon-only button (no `label`). With a label, use `leadingIcon` or `trailingIcon`."
     },
     {
-      "name": "activeVariant",
+      "name": "leadingIcon",
+      "type": "icon",
+      "default": "",
+      "description": "Icon before the label."
+    },
+    {
+      "name": "trailingIcon",
+      "type": "icon",
+      "default": "",
+      "description": "Icon after the label."
+    },
+    {
+      "name": "avatar",
       "type": "string",
-      "default": null,
-      "description": "Variant used when the button is in the active state.",
-      "tsType": "ButtonVariants[\"variant\"]"
+      "default": "",
+      "description": "Image URL shown before the label. Web also accepts an avatar object; see review."
+    },
+    {
+      "name": "tooltip",
+      "type": "string",
+      "default": "",
+      "description": "Tooltip text. Set it on icon-only buttons so the action has a visible name on hover."
     },
     {
       "name": "active",
       "type": "bool",
       "default": false,
-      "description": "Whether the button is in the active state. Applies `activeColor`, `activeVariant`, and `activeClass`.",
-      "tsType": "boolean | undefined"
+      "description": "Toggled-on state (toggles and segmented controls, D9). Applies `activeColor` and `activeVariant`."
     },
     {
-      "name": "shape",
-      "type": "string",
-      "default": "rounded",
-      "description": "Shape of the button. `square` is used automatically for icon-only buttons without a label.",
-      "tsType": "ButtonVariants[\"shape\"]"
+      "name": "activeColor",
+      "type": "palette",
+      "default": "primary",
+      "description": "Colour used while `active`."
     },
     {
-      "name": "icon",
-      "type": "string",
-      "default": null,
-      "description": "Icon name rendered on both sides. Position follows `leading` and `trailing`.",
-      "tsType": "string | undefined"
-    },
-    {
-      "name": "avatar",
-      "type": "string",
-      "default": null,
-      "description": "Display an avatar on the left side.",
-      "tsType": "RLAvatarProps | string | undefined"
-    },
-    {
-      "name": "leading",
-      "type": "bool",
-      "default": false,
-      "description": "When `true`, the leading icon is displayed. Custom JSX goes in `leadingSlot`.",
-      "tsType": "boolean | undefined"
-    },
-    {
-      "name": "leadingIcon",
-      "type": "string",
-      "default": null,
-      "description": "Icon name rendered on the left side.",
-      "tsType": "string | undefined"
-    },
-    {
-      "name": "trailing",
-      "type": "bool",
-      "default": false,
-      "description": "When `true`, the trailing icon is displayed. Custom JSX goes in `trailingSlot`.",
-      "tsType": "boolean | undefined"
-    },
-    {
-      "name": "trailingIcon",
-      "type": "string",
-      "default": null,
-      "description": "Icon name rendered on the right side.",
-      "tsType": "string | undefined"
+      "name": "activeVariant",
+      "type": {
+        "enum": [
+          "solid",
+          "outline",
+          "soft",
+          "subtle",
+          "ghost",
+          "link",
+          "unstyled"
+        ]
+      },
+      "default": "solid",
+      "description": "Variant used while `active`."
     },
     {
       "name": "loading",
       "type": "bool",
       "default": false,
-      "description": "When `true`, the loading icon is displayed and the button is disabled.",
-      "tsType": "boolean | undefined"
+      "description": "Shows the loading icon and disables the button."
     },
     {
       "name": "loadingIcon",
-      "type": "string",
+      "type": "icon",
       "default": "loader-circle",
-      "description": "Icon name shown while `loading` is `true`.",
-      "tsType": "string | undefined"
+      "description": "Icon shown while `loading`."
     },
     {
       "name": "loadingAuto",
       "type": "bool",
       "default": false,
-      "description": "Set loading state automatically based on the `onClick` promise state.",
-      "tsType": "boolean | undefined"
+      "description": "Sets `loading` from the promise returned by the click handler.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "Depends on a JavaScript promise returned by the click handler; native code sets `loading` itself."
     },
     {
-      "name": "activeClass",
-      "type": "string",
-      "default": null,
-      "description": "Class applied when `active` is `true`.",
-      "tsType": "string | undefined"
+      "name": "disabled",
+      "type": "bool",
+      "default": false,
+      "description": "Blocks interaction and applies disabled styling."
     },
     {
-      "name": "inactiveClass",
+      "name": "type",
+      "type": {
+        "enum": [
+          "button",
+          "submit",
+          "reset"
+        ]
+      },
+      "default": "button",
+      "description": "Button type when not a link. `submit` and `reset` only act inside a Form."
+    },
+    {
+      "name": "href",
       "type": "string",
-      "default": null,
-      "description": "Class applied when `active` is `false`.",
-      "tsType": "string | undefined"
+      "default": "",
+      "description": "URL to link to. Renders an `<a>`."
+    },
+    {
+      "name": "target",
+      "type": "string",
+      "default": "",
+      "description": "Link target. External links default to `_blank`."
+    },
+    {
+      "name": "external",
+      "type": "bool",
+      "default": false,
+      "description": "Marks the link as external (adds the external indicator and `rel` defaults)."
+    },
+    {
+      "name": "externalIcon",
+      "type": "icon",
+      "default": "external-link",
+      "description": "Indicator icon for external links. Set to an empty string to hide it."
+    },
+    {
+      "name": "rel",
+      "type": "string",
+      "default": "",
+      "description": "Link `rel`. An empty value means no attribute."
     },
     {
       "name": "current",
@@ -142,134 +219,57 @@
         ]
       },
       "default": "page",
-      "description": "Value of `aria-current` when the link is the current item.",
-      "tsType": "\"page\" | \"step\" | \"location\" | \"date\" | \"time\" | \"true\" | \"false\" | undefined"
-    },
-    {
-      "name": "type",
-      "type": {
-        "enum": [
-          "reset",
-          "submit",
-          "button"
-        ]
-      },
-      "default": "button",
-      "description": "The type of the button when not a link.",
-      "tsType": "\"reset\" | \"submit\" | \"button\" | undefined"
-    },
-    {
-      "name": "onClick",
-      "type": "string",
-      "default": null,
-      "description": "Click handler. Accepts a single handler or an array of handlers.",
-      "tsType": "ButtonClickHandler | ButtonClickHandler[] | undefined"
-    },
-    {
-      "name": "onKeyDown",
-      "type": "string",
-      "default": null,
-      "description": "Key down handler.",
-      "tsType": "((event: KeyboardEvent) => unknown) | undefined"
-    },
-    {
-      "name": "disabled",
-      "type": "bool",
-      "default": false,
-      "description": "Disables the button or link, preventing interaction and applying disabled styling.",
-      "tsType": "boolean | undefined"
-    },
-    {
-      "name": "href",
-      "type": "string",
-      "default": null,
-      "description": "The URL the button links to. When set, renders an `<a>`.",
-      "tsType": "string | undefined"
-    },
-    {
-      "name": "external",
-      "type": "bool",
-      "default": false,
-      "description": "Marks the link as external. Controls `target`/`rel` defaults and the external icon.",
-      "tsType": "boolean | undefined"
+      "description": "Value of `aria-current` when the link is the current item."
     },
     {
       "name": "localize",
-      "type": "string",
+      "type": "bool",
       "default": true,
-      "description": "Localize an internal `href` (one starting with `/`) for the current locale. Pass a locale code to link to that locale instead, or `false` to leave the href as-is.",
-      "tsType": "boolean | string | undefined"
+      "description": "Prefixes internal hrefs with the current locale.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "Web routing only; the native app routes its own locale."
     },
     {
-      "name": "externalIcon",
+      "name": "ariaLabel",
       "type": "string",
-      "default": "external-link",
-      "description": "Icon name used for the external link indicator.",
-      "tsType": "string | undefined"
-    },
-    {
-      "name": "noExternalIcon",
-      "type": "bool",
-      "default": false,
-      "description": "Suppress the external link icon.",
-      "tsType": "boolean | undefined"
-    },
-    {
-      "name": "target",
-      "type": "string",
-      "default": null,
-      "description": "Where to open the linked URL. External links default to `\"_blank\"`.",
-      "tsType": "string | undefined"
-    },
-    {
-      "name": "rel",
-      "type": "string",
-      "default": null,
-      "description": "Relationship of the linked URL. External links default to `\"noopener noreferrer\"`. Set to an empty string to suppress the attribute.",
-      "tsType": "string | null | undefined"
-    },
-    {
-      "name": "noRel",
-      "type": "bool",
-      "default": false,
-      "description": "If `true`, no `rel` attribute is added to the link.",
-      "tsType": "boolean | undefined"
-    },
-    {
-      "name": "aria-label",
-      "type": "string",
-      "default": null,
-      "description": "Accessible label for screen readers.",
-      "tsType": "string | undefined"
-    },
-    {
-      "name": "aria-labelledby",
-      "type": "string",
-      "default": null,
-      "description": "Element ID that labels this button for screen readers.",
-      "tsType": "string | JSX.RemoveAttribute | undefined"
-    },
-    {
-      "name": "ref",
-      "type": "string",
-      "default": null,
-      "description": "Ref callback for the rendered `button` or `a` element.",
-      "tsType": "((el: HTMLElement) => void) | undefined"
+      "default": "",
+      "description": "Accessible name. Web `aria-label`; Slint `accessible-name`."
     }
   ],
+  "model": [],
   "slots": [
     {
+      "name": "children",
+      "description": "Content in place of `label`."
+    },
+    {
       "name": "leading",
-      "description": "Custom JSX rendered in the leading position. Replaces `leadingIcon`.",
-      "bindings": {}
+      "description": "Custom content before the label. Replaces `leadingIcon`."
     },
     {
       "name": "trailing",
-      "description": "Custom JSX rendered in the trailing position. Replaces `trailingIcon`.",
-      "bindings": {}
+      "description": "Custom content after the label. Replaces `trailingIcon`."
     }
   ],
-  "events": [],
+  "events": [
+    {
+      "name": "click",
+      "args": [],
+      "description": "Fires when the button is activated (not while disabled or loading)."
+    },
+    {
+      "name": "keyDown",
+      "args": [
+        "key: string"
+      ],
+      "description": "Fires on a key press while the button has focus."
+    }
+  ],
+  "controlled": [],
+  "parts": [],
+  "strings": [],
   "theme": {
     "slots": [
       "root",

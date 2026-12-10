@@ -6,36 +6,26 @@
     "slint": "done"
   },
   "excluded": null,
-  "description": "Slint arrows select and wrap, skipping disabled options.",
+  "description": "A set of mutually exclusive options.",
   "aliases": [],
   "props": [
     {
       "name": "items",
-      "type": "string",
-      "default": "[]",
-      "description": "Options to render, in order.",
-      "tsType": "RLRadioGroupItem[]"
+      "type": "[RadioItem]",
+      "default": [],
+      "description": "Options, in order."
     },
     {
       "name": "value",
       "type": "string",
-      "default": null,
-      "description": "Controlled selected value. `null` means nothing is selected. Omit for uncontrolled use.",
-      "tsType": "string | null | undefined"
+      "default": "",
+      "description": "Selected value. Empty means nothing is selected. Controlled with `valueChange`."
     },
     {
-      "name": "defaultValue",
+      "name": "name",
       "type": "string",
-      "default": "null",
-      "description": "Initially selected value when uncontrolled.",
-      "tsType": "string | null | undefined"
-    },
-    {
-      "name": "onValueChange",
-      "type": "string",
-      "default": null,
-      "description": "Called with the newly selected value.",
-      "tsType": "(value: string | null) => void"
+      "default": "",
+      "description": "Form field name."
     },
     {
       "name": "orientation",
@@ -46,47 +36,79 @@
         ]
       },
       "default": "vertical",
-      "description": "Layout axis of the options.",
-      "tsType": "\"horizontal\" | \"vertical\""
+      "description": "Direction of the options."
+    },
+    {
+      "name": "color",
+      "type": "palette",
+      "default": "primary",
+      "description": "Palette for the selected option."
     },
     {
       "name": "disabled",
       "type": "bool",
       "default": false,
-      "description": "Disables every option in the group.",
-      "tsType": "boolean"
+      "description": "Blocks interaction."
     },
     {
-      "name": "name",
-      "type": "string",
-      "default": null,
-      "description": "Form field name shared by every option. Defaults to a generated unique name.",
-      "tsType": "string | undefined"
+      "name": "invalid",
+      "type": "bool",
+      "default": false,
+      "description": "Shows the error styling."
     },
     {
-      "name": "aria-label",
+      "name": "ariaLabel",
       "type": "string",
-      "default": null,
-      "description": "Accessible name of the group.",
-      "tsType": "string"
-    },
+      "default": "",
+      "description": "Accessible name of the group."
+    }
+  ],
+  "model": [
     {
-      "name": "aria-labelledby",
-      "type": "string",
-      "default": null,
-      "description": "Id of the element labelling the group.",
-      "tsType": "string"
-    },
-    {
-      "name": "aria-describedby",
-      "type": "string",
-      "default": null,
-      "description": "Id of the element describing the group.",
-      "tsType": "string"
+      "name": "RadioItem",
+      "fields": [
+        {
+          "name": "value",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "disabled",
+          "type": "bool",
+          "default": false
+        }
+      ]
     }
   ],
   "slots": [],
-  "events": [],
+  "events": [
+    {
+      "name": "valueChange",
+      "args": [
+        "value: string"
+      ],
+      "description": "Fires when the selection changes."
+    }
+  ],
+  "controlled": [
+    {
+      "prop": "value",
+      "event": "valueChange",
+      "default": ""
+    }
+  ],
+  "parts": [],
+  "strings": [],
   "theme": {
     "slots": [
       "root",

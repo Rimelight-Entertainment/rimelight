@@ -6,68 +6,89 @@
     "slint": "done"
   },
   "excluded": null,
-  "description": "Slint Switch takes an optional detail line under the label; Media's Toggle wrapper was removed and Media uses the Switch.",
+  "description": "An on/off toggle with optional label and description.",
   "aliases": [],
   "props": [
     {
       "name": "checked",
       "type": "bool",
-      "default": null,
-      "description": "Whether the switch is on. Omit for uncontrolled use.",
-      "tsType": "boolean | undefined"
-    },
-    {
-      "name": "defaultChecked",
-      "type": "bool",
       "default": false,
-      "description": "Initial state when uncontrolled.",
-      "tsType": "boolean | undefined"
+      "description": "On state. Controlled with `checkedChange`."
     },
     {
-      "name": "onValueChange",
+      "name": "name",
       "type": "string",
-      "default": null,
-      "description": "Called with the next state when the user toggles the switch.",
-      "tsType": "(checked: boolean) => void"
+      "default": "",
+      "description": "Form field name."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "",
+      "description": "Visible label."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "default": "",
+      "description": "Text under the label."
+    },
+    {
+      "name": "labelPosition",
+      "type": {
+        "enum": [
+          "start",
+          "end"
+        ]
+      },
+      "default": "end",
+      "description": "Label side relative to the track."
+    },
+    {
+      "name": "color",
+      "type": "palette",
+      "default": "primary",
+      "description": "Palette for the on track."
+    },
+    {
+      "name": "size",
+      "type": "size",
+      "default": "md",
+      "description": "Size token."
     },
     {
       "name": "disabled",
       "type": "bool",
       "default": false,
-      "description": "Disables the switch.",
-      "tsType": "boolean | undefined"
+      "description": "Blocks interaction."
     },
     {
-      "name": "name",
+      "name": "ariaLabel",
       "type": "string",
-      "default": null,
-      "description": "Form field name for the underlying checkbox input.",
-      "tsType": "string | undefined"
-    },
-    {
-      "name": "value",
-      "type": "string",
-      "default": null,
-      "description": "Form value submitted with `name` when checked.",
-      "tsType": "string | undefined"
-    },
-    {
-      "name": "label",
-      "type": "string",
-      "default": null,
-      "description": "Text rendered next to the switch. Falls back to `children` when omitted.",
-      "tsType": "string | undefined"
-    },
-    {
-      "name": "onChange",
-      "type": "string",
-      "default": null,
-      "description": "Native change event on the underlying checkbox input.",
-      "tsType": "(event: Event & { currentTarget: HTMLInputElement }) => void"
+      "default": "",
+      "description": "Accessible name when there is no visible label."
     }
   ],
+  "model": [],
   "slots": [],
-  "events": [],
+  "events": [
+    {
+      "name": "checkedChange",
+      "args": [
+        "checked: bool"
+      ],
+      "description": "Fires when the user toggles the switch."
+    }
+  ],
+  "controlled": [
+    {
+      "prop": "checked",
+      "event": "checkedChange",
+      "default": false
+    }
+  ],
+  "parts": [],
+  "strings": [],
   "theme": {
     "slots": [
       "root",

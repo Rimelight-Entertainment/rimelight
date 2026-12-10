@@ -6,11 +6,46 @@
     "slint": "done"
   },
   "excluded": null,
-  "description": "Slint takes keys as an array because Slint cannot split strings.",
+  "description": "A keyboard key or shortcut. Content is the key text, for example \"Ctrl\" then \"K\" as separate Kbd elements.",
   "aliases": [],
-  "props": [],
-  "slots": [],
+  "props": [
+    {
+      "name": "variant",
+      "type": {
+        "enum": [
+          "solid",
+          "outline",
+          "soft",
+          "subtle"
+        ]
+      },
+      "default": "outline",
+      "description": "Visual style."
+    },
+    {
+      "name": "color",
+      "type": "palette",
+      "default": "primary",
+      "description": "Palette."
+    },
+    {
+      "name": "size",
+      "type": "size",
+      "default": "md",
+      "description": "Size token."
+    }
+  ],
+  "model": [],
+  "slots": [
+    {
+      "name": "children",
+      "description": "The key text. The Slint keys list is replaced by children (review)."
+    }
+  ],
   "events": [],
+  "controlled": [],
+  "parts": [],
+  "strings": [],
   "theme": {
     "slots": [
       "root"

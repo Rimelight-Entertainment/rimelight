@@ -6,53 +6,89 @@
     "slint": "done"
   },
   "excluded": null,
-  "description": "The Slint ToolDivider (a vertical divider for ToolbarRow) is in toolbar.slint, not divider.slint; Media uses that one.",
+  "description": "A rule between content, optionally with a label, icon or avatar in the middle. Decorative by default.",
   "aliases": [
     "Divider"
   ],
   "props": [
     {
+      "name": "orientation",
+      "type": {
+        "enum": [
+          "horizontal",
+          "vertical"
+        ]
+      },
+      "default": "horizontal",
+      "description": "Direction of the rule."
+    },
+    {
       "name": "decorative",
       "type": "bool",
       "default": true,
-      "description": "Whether to treat as purely decorative (hides from accessibility tree).",
-      "tsType": "boolean | undefined"
+      "description": "Hides the rule from assistive tech. Set false when the separator divides regions."
     },
     {
       "name": "label",
       "type": "string",
-      "default": null,
-      "description": "Text rendered in the middle of the separator.",
-      "tsType": "string | undefined"
+      "default": "",
+      "description": "Text in the middle of the rule."
     },
     {
       "name": "icon",
-      "type": "string",
-      "default": null,
-      "description": "Icon name rendered in the middle of the separator.",
-      "tsType": "string | undefined"
+      "type": "icon",
+      "default": "",
+      "description": "Icon in the middle of the rule."
     },
     {
       "name": "avatar",
       "type": "string",
-      "default": null,
-      "description": "Avatar props, or an image URL, rendered in the middle of the separator.",
-      "tsType": "RLAvatarProps | string | undefined"
-    }
-  ],
-  "slots": [
-    {
-      "name": "avatar",
-      "description": "Replaces the avatar with custom JSX.",
-      "bindings": {}
+      "default": "",
+      "description": "Image URL in the middle of the rule."
     },
     {
-      "name": "icon",
-      "description": "Replaces the icon with custom JSX.",
-      "bindings": {}
+      "name": "color",
+      "type": "palette",
+      "default": "primary",
+      "description": "Palette for the rule colour."
+    },
+    {
+      "name": "size",
+      "type": "size",
+      "default": "md",
+      "description": "Size token for the label and icon."
+    },
+    {
+      "name": "type",
+      "type": {
+        "enum": [
+          "solid",
+          "dashed",
+          "dotted"
+        ]
+      },
+      "default": "solid",
+      "description": "Line style."
+    },
+    {
+      "name": "position",
+      "type": {
+        "enum": [
+          "start",
+          "center",
+          "end"
+        ]
+      },
+      "default": "center",
+      "description": "Where the middle item sits."
     }
   ],
+  "model": [],
+  "slots": [],
   "events": [],
+  "controlled": [],
+  "parts": [],
+  "strings": [],
   "theme": {
     "slots": [
       "root",

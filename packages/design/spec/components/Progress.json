@@ -6,26 +6,46 @@
     "slint": "done"
   },
   "excluded": null,
-  "description": "Same concept.",
+  "description": "A determinate or indeterminate progress bar.",
   "aliases": [],
   "props": [
     {
       "name": "value",
-      "type": "string",
+      "type": "float",
       "default": 0,
-      "description": "Current value, clamped into `[0, max]`.",
-      "tsType": "number | undefined"
+      "description": "Current value between 0 and `max`."
     },
     {
       "name": "max",
-      "type": "string",
+      "type": "float",
       "default": 100,
-      "description": "Upper bound of the progress range. Non-finite or non-positive values fall back to 100.",
-      "tsType": "number | undefined"
+      "description": "Value that means complete."
+    },
+    {
+      "name": "indeterminate",
+      "type": "bool",
+      "default": false,
+      "description": "Shows an indeterminate animation; `value` is ignored."
+    },
+    {
+      "name": "color",
+      "type": "palette",
+      "default": "primary",
+      "description": "Palette for the fill."
+    },
+    {
+      "name": "size",
+      "type": "size",
+      "default": "md",
+      "description": "Bar thickness token."
     }
   ],
+  "model": [],
   "slots": [],
   "events": [],
+  "controlled": [],
+  "parts": [],
+  "strings": [],
   "theme": {
     "slots": [
       "root",

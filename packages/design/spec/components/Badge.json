@@ -6,65 +6,87 @@
     "slint": "done"
   },
   "excluded": null,
-  "description": "Slint Badge also covers counts and dots.",
+  "description": "A short static label or count shown inside another element or on its own. Static only; a status dot is StatusDot.",
   "aliases": [],
   "props": [
     {
       "name": "label",
       "type": "string",
-      "default": null,
-      "description": "Text label to display. Alternative to passing children.",
-      "tsType": "string | number | undefined"
+      "default": "",
+      "description": "Badge text. Numbers are passed as text; overflow formatting (for example \"99+\") is the caller's job."
     },
     {
-      "name": "icon",
-      "type": "string",
-      "default": null,
-      "description": "Icon name shown on the side selected by `trailing`. Without `trailing` it is shown on the left.",
-      "tsType": "string | undefined"
+      "name": "color",
+      "type": "palette",
+      "default": "primary",
+      "description": "Palette."
     },
     {
-      "name": "trailing",
-      "type": "bool",
-      "default": false,
-      "description": "When `true`, `icon` is displayed on the right side.",
-      "tsType": "boolean | undefined"
+      "name": "variant",
+      "type": {
+        "enum": [
+          "solid",
+          "outline",
+          "soft",
+          "subtle",
+          "ghost"
+        ]
+      },
+      "default": "solid",
+      "description": "Visual style."
+    },
+    {
+      "name": "size",
+      "type": "size",
+      "default": "md",
+      "description": "Size token."
+    },
+    {
+      "name": "shape",
+      "type": {
+        "enum": [
+          "rounded",
+          "pill",
+          "square"
+        ]
+      },
+      "default": "rounded",
+      "description": "Corner shape."
     },
     {
       "name": "leadingIcon",
-      "type": "string",
-      "default": null,
-      "description": "Icon name displayed on the left side. Takes precedence over `icon`.",
-      "tsType": "string | undefined"
+      "type": "icon",
+      "default": "",
+      "description": "Icon before the label."
     },
     {
       "name": "trailingIcon",
-      "type": "string",
-      "default": null,
-      "description": "Icon name displayed on the right side. Takes precedence over `icon`.",
-      "tsType": "string | undefined"
+      "type": "icon",
+      "default": "",
+      "description": "Icon after the label."
     },
     {
       "name": "avatar",
       "type": "string",
-      "default": null,
-      "description": "Avatar displayed on the left side. A string is used as the image source.",
-      "tsType": "RLAvatarProps | string | undefined"
+      "default": "",
+      "description": "Image URL shown before the label."
     }
   ],
+  "model": [],
   "slots": [
     {
       "name": "leading",
-      "description": "Custom content rendered on the left side. Replaces the leading icon and avatar.",
-      "bindings": {}
+      "description": "Custom content before the label."
     },
     {
       "name": "trailing",
-      "description": "Custom content rendered on the right side. Replaces the trailing icon.",
-      "bindings": {}
+      "description": "Custom content after the label."
     }
   ],
   "events": [],
+  "controlled": [],
+  "parts": [],
+  "strings": [],
   "theme": {
     "slots": [
       "root",

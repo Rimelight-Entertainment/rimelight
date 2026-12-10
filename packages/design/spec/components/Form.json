@@ -6,19 +6,44 @@
     "slint": "done"
   },
   "excluded": null,
-  "description": "Thin wrapper on both sides.",
+  "description": "A form that collects its controls' values and fires submit.",
   "aliases": [],
-  "props": [
+  "props": [],
+  "model": [
     {
-      "name": "onSubmit",
-      "type": "string",
-      "default": null,
-      "description": "Native submit event on the form element.",
-      "tsType": "(event: Event & { currentTarget: HTMLFormElement }) => void"
+      "name": "FormValue",
+      "fields": [
+        {
+          "name": "name",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "default": ""
+        }
+      ]
     }
   ],
-  "slots": [],
-  "events": [],
+  "slots": [
+    {
+      "name": "children",
+      "description": "The form content."
+    }
+  ],
+  "events": [
+    {
+      "name": "submit",
+      "args": [
+        "values: [FormValue]"
+      ],
+      "description": "Fires on submit with each named control's value."
+    }
+  ],
+  "controlled": [],
+  "parts": [],
+  "strings": [],
   "theme": {
     "slots": [
       "root"

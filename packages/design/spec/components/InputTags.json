@@ -6,54 +6,91 @@
     "slint": "planned"
   },
   "excluded": null,
-  "description": "",
+  "description": "A field that turns typed entries into removable tags.",
   "aliases": [],
   "props": [
     {
       "name": "items",
-      "type": "string",
-      "default": "[]",
-      "description": "Tags to display. A string is used as both label and value.",
-      "tsType": "(string | TagItem)[]"
+      "type": "[TagItem]",
+      "default": [],
+      "description": "Tags shown. Controlled with `itemsChange`."
     },
     {
       "name": "displayLimit",
-      "type": "string",
+      "type": "int",
       "default": 4,
-      "description": "Maximum number of tags rendered before the \"+N more\" counter.",
-      "tsType": "number"
+      "description": "Tags shown before the overflow count."
     },
     {
       "name": "hasInput",
       "type": "bool",
       "default": false,
-      "description": "Renders a text input for adding tags.",
-      "tsType": "boolean"
+      "description": "Shows the text entry field after the tags."
     },
     {
       "name": "name",
       "type": "string",
-      "default": null,
-      "description": "Form field name. Each tag is submitted as a hidden input with this name.",
-      "tsType": "string"
+      "default": "",
+      "description": "Form field name for the tag values."
     },
     {
       "name": "placeholder",
       "type": "string",
-      "default": "undefined (falls back to the localized \"Add tag…\")",
-      "description": "Placeholder of the add-tag input.",
-      "tsType": "string"
+      "default": "",
+      "description": "Hint in the entry field. Empty uses the locale string."
     },
     {
-      "name": "onAddTag",
-      "type": "string",
-      "default": null,
-      "description": "Called with the trimmed text when Enter is pressed in the add-tag input.",
-      "tsType": "(tag: string) => void"
+      "name": "color",
+      "type": "palette",
+      "default": "primary",
+      "description": "Palette for tags."
+    }
+  ],
+  "model": [
+    {
+      "name": "TagItem",
+      "fields": [
+        {
+          "name": "label",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "default": ""
+        }
+      ]
     }
   ],
   "slots": [],
-  "events": [],
+  "events": [
+    {
+      "name": "add",
+      "args": [
+        "tag: string"
+      ],
+      "description": "Fires when the user adds a tag."
+    },
+    {
+      "name": "itemsChange",
+      "args": [
+        "items: [TagItem]"
+      ],
+      "description": "Fires when tags are added or removed."
+    }
+  ],
+  "controlled": [
+    {
+      "prop": "items",
+      "event": "itemsChange",
+      "default": []
+    }
+  ],
+  "parts": [],
+  "strings": [
+    "input-tags.placeholder"
+  ],
   "theme": {
     "slots": [
       "root",

@@ -6,26 +6,45 @@
     "slint": "done"
   },
   "excluded": null,
-  "description": "Same concept.",
+  "description": "A placeholder block shown while content loads. With children, it masks them until `loading` is false.",
   "aliases": [],
   "props": [
     {
       "name": "loading",
       "type": "bool",
       "default": true,
-      "description": "Whether the skeleton shimmer is shown instead of the children.",
-      "tsType": "boolean | undefined"
+      "description": "Shows the placeholder over children while true."
+    },
+    {
+      "name": "shape",
+      "type": {
+        "enum": [
+          "circle",
+          "rectangle",
+          "rounded"
+        ]
+      },
+      "default": "rounded",
+      "description": "Shape of the placeholder."
     },
     {
       "name": "fallbackBorderRadius",
-      "type": "string",
-      "default": null,
-      "description": "Border radius in pixels used when a measured child has none.",
-      "tsType": "number | undefined"
+      "type": "length",
+      "default": 0,
+      "description": "Corner radius in px when the measured radius is not available. 0 uses the measured radius."
     }
   ],
-  "slots": [],
+  "model": [],
+  "slots": [
+    {
+      "name": "children",
+      "description": "The content being loaded; masked while `loading`."
+    }
+  ],
   "events": [],
+  "controlled": [],
+  "parts": [],
+  "strings": [],
   "theme": {
     "slots": [
       "root",

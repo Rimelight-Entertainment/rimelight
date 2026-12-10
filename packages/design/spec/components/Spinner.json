@@ -6,11 +6,28 @@
     "slint": "done"
   },
   "excluded": null,
-  "description": "Same concept.",
+  "description": "An indeterminate loading indicator.",
   "aliases": [],
-  "props": [],
+  "props": [
+    {
+      "name": "size",
+      "type": "size",
+      "default": "md",
+      "description": "Size token."
+    },
+    {
+      "name": "color",
+      "type": "palette",
+      "default": "primary",
+      "description": "Palette for the spinner."
+    }
+  ],
+  "model": [],
   "slots": [],
   "events": [],
+  "controlled": [],
+  "parts": [],
+  "strings": [],
   "theme": {
     "slots": [
       "root"

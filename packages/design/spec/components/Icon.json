@@ -6,19 +6,28 @@
     "slint": "planned"
   },
   "excluded": null,
-  "description": "Slint icons are a function (icon::icon), not a component.",
+  "description": "An icon from the shared collections, drawn at a token size. Decorative by default (hidden from assistive tech).",
   "aliases": [],
   "props": [
     {
       "name": "name",
-      "type": "string",
-      "default": null,
-      "description": "Icon name resolved by the icon registry.",
-      "tsType": "string"
+      "type": "icon",
+      "default": "",
+      "description": "Icon name, `set:name` or a Rimelight name. Required."
+    },
+    {
+      "name": "size",
+      "type": "size",
+      "default": "md",
+      "description": "Icon size token."
     }
   ],
+  "model": [],
   "slots": [],
   "events": [],
+  "controlled": [],
+  "parts": [],
+  "strings": [],
   "theme": {
     "slots": [
       "root"

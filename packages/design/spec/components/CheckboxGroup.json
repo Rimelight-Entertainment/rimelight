@@ -6,11 +6,155 @@
     "slint": "planned"
   },
   "excluded": null,
-  "description": "Web-only group.",
+  "description": "A set of checkboxes sharing a value list, laid out as a list, card grid or table.",
   "aliases": [],
-  "props": [],
-  "slots": [],
-  "events": [],
+  "props": [
+    {
+      "name": "items",
+      "type": "[CheckboxItem]",
+      "default": [],
+      "description": "Choices. Fields are fixed: value, label, description, icon (no key remapping)."
+    },
+    {
+      "name": "value",
+      "type": "[string]",
+      "default": [],
+      "description": "Values that are checked. Controlled with `valueChange`."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "",
+      "description": "Group legend."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "default": "",
+      "description": "Form field name."
+    },
+    {
+      "name": "layout",
+      "type": {
+        "enum": [
+          "list",
+          "card",
+          "table"
+        ]
+      },
+      "default": "list",
+      "description": "Row layout."
+    },
+    {
+      "name": "orientation",
+      "type": {
+        "enum": [
+          "horizontal",
+          "vertical"
+        ]
+      },
+      "default": "vertical",
+      "description": "Direction of the items."
+    },
+    {
+      "name": "color",
+      "type": "palette",
+      "default": "primary",
+      "description": "Palette for checked items."
+    },
+    {
+      "name": "size",
+      "type": "size",
+      "default": "md",
+      "description": "Box size token."
+    },
+    {
+      "name": "highlight",
+      "type": "bool",
+      "default": false,
+      "description": "Highlights checked rows."
+    },
+    {
+      "name": "icon",
+      "type": "icon",
+      "default": "",
+      "description": "Default icon for items without their own."
+    },
+    {
+      "name": "max",
+      "type": "int",
+      "default": 0,
+      "description": "Most items that can be checked. 0 means no limit."
+    },
+    {
+      "name": "required",
+      "type": "bool",
+      "default": false,
+      "description": "At least one item must be checked."
+    },
+    {
+      "name": "disabled",
+      "type": "bool",
+      "default": false,
+      "description": "Blocks interaction."
+    }
+  ],
+  "model": [
+    {
+      "name": "CheckboxItem",
+      "fields": [
+        {
+          "name": "value",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "icon",
+          "type": "icon",
+          "default": ""
+        },
+        {
+          "name": "disabled",
+          "type": "bool",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "slots": [
+    {
+      "name": "item",
+      "description": "Custom content for each item row."
+    }
+  ],
+  "events": [
+    {
+      "name": "valueChange",
+      "args": [
+        "value: [string]"
+      ],
+      "description": "Fires when the checked values change."
+    }
+  ],
+  "controlled": [
+    {
+      "prop": "value",
+      "event": "valueChange",
+      "default": []
+    }
+  ],
+  "parts": [],
+  "strings": [],
   "theme": {
     "slots": [
       "root",

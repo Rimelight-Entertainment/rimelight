@@ -6,91 +6,132 @@
     "slint": "done"
   },
   "excluded": null,
-  "description": "Web input-menu is a filterable menu input.",
+  "description": "A combobox: a text field with a filterable list. `multiple` picks several items (folds Multiselect).",
   "aliases": [
     "Combobox"
   ],
   "props": [
     {
-      "name": "items",
-      "type": "string",
-      "default": "[]",
-      "description": "Selectable options. A string is used as both label and value.",
-      "tsType": "(string | InputMenuItem)[]"
-    },
-    {
       "name": "value",
       "type": "string",
-      "default": null,
-      "description": "Controlled value. Omit to let the component manage its own value.",
-      "tsType": "string | undefined"
+      "default": "",
+      "description": "Selected value, or the joined selection when `multiple`. Controlled with `valueChange`. Owner decision: array value for multiple."
     },
     {
-      "name": "defaultValue",
+      "name": "query",
       "type": "string",
       "default": "",
-      "description": "Initial value when uncontrolled.",
-      "tsType": "string"
+      "description": "Text typed in the filter. Controlled with `queryChange`."
     },
     {
-      "name": "onValueChange",
+      "name": "items",
+      "type": "[InputMenuItem]",
+      "default": [],
+      "description": "Choices, in order."
+    },
+    {
+      "name": "multiple",
+      "type": "bool",
+      "default": false,
+      "description": "Allows several selections (Multiselect)."
+    },
+    {
+      "name": "label",
       "type": "string",
-      "default": null,
-      "description": "Called with the selected item's value.",
-      "tsType": "(value: string) => void"
+      "default": "",
+      "description": "Visible label above the field."
     },
     {
       "name": "placeholder",
       "type": "string",
-      "default": "undefined (falls back to the localized \"Select item...\")",
-      "description": "Text shown in the trigger when no item is selected.",
-      "tsType": "string"
+      "default": "",
+      "description": "Shown when nothing is selected."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "default": "",
+      "description": "Form field name."
     },
     {
       "name": "disabled",
       "type": "bool",
       "default": false,
-      "description": "Disabled state.",
-      "tsType": "boolean"
+      "description": "Blocks interaction."
     },
     {
-      "name": "name",
+      "name": "ariaLabel",
       "type": "string",
-      "default": null,
-      "description": "Form field name for the hidden input that holds the value.",
-      "tsType": "string"
-    },
-    {
-      "name": "label",
-      "type": "string",
-      "default": null,
-      "description": "Visible label rendered above the trigger.",
-      "tsType": "string"
-    },
-    {
-      "name": "aria-label",
-      "type": "string",
-      "default": null,
-      "description": "Accessible label applied to the trigger button.",
-      "tsType": "string | undefined"
-    },
-    {
-      "name": "aria-labelledby",
-      "type": "string",
-      "default": null,
-      "description": "Element ID that labels the trigger button.",
-      "tsType": "string | undefined"
-    },
-    {
-      "name": "aria-describedby",
-      "type": "string",
-      "default": null,
-      "description": "Element ID that describes the trigger button.",
-      "tsType": "string | undefined"
+      "default": "",
+      "description": "Accessible name."
     }
   ],
-  "slots": [],
-  "events": [],
+  "model": [
+    {
+      "name": "InputMenuItem",
+      "fields": [
+        {
+          "name": "label",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "icon",
+          "type": "icon",
+          "default": ""
+        },
+        {
+          "name": "disabled",
+          "type": "bool",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "slots": [
+    {
+      "name": "item",
+      "description": "Custom row for each item."
+    }
+  ],
+  "events": [
+    {
+      "name": "valueChange",
+      "args": [
+        "value: string"
+      ],
+      "description": "Fires when the selection changes."
+    },
+    {
+      "name": "queryChange",
+      "args": [
+        "query: string"
+      ],
+      "description": "Fires as the filter text changes."
+    }
+  ],
+  "controlled": [
+    {
+      "prop": "value",
+      "event": "valueChange",
+      "default": ""
+    },
+    {
+      "prop": "query",
+      "event": "queryChange",
+      "default": ""
+    }
+  ],
+  "parts": [],
+  "strings": [
+    "input-menu.placeholder",
+    "input-menu.no-results"
+  ],
   "theme": {
     "slots": [
       "root",

@@ -6,15 +6,20 @@
     "slint": "done"
   },
   "excluded": null,
-  "description": "Slint shows on focus and hover after a rest, not clamped to the window.",
+  "description": "Short text shown on hover or focus of its trigger.",
   "aliases": [],
   "props": [
     {
       "name": "body",
       "type": "string",
-      "default": null,
-      "description": "Plain text shown inside the tooltip. Used when `bodySlot` is not set.",
-      "tsType": "string | undefined"
+      "default": "",
+      "description": "Tooltip text."
+    },
+    {
+      "name": "shortcut",
+      "type": "[string]",
+      "default": [],
+      "description": "Keys shown after the text, one entry per key (for example [\"Ctrl\", \"K\"])."
     },
     {
       "name": "placement",
@@ -27,44 +32,44 @@
         ]
       },
       "default": "top",
-      "description": "Placement of the tooltip relative to the trigger.",
-      "tsType": "\"top\" | \"bottom\" | \"left\" | \"right\" | undefined"
+      "description": "Side of the trigger."
     },
     {
       "name": "open",
       "type": "bool",
       "default": false,
-      "description": "Controlled open state. Hover and focus on the trigger request open changes through `onOpenChange`.",
-      "tsType": "boolean | undefined"
-    },
-    {
-      "name": "defaultOpen",
-      "type": "bool",
-      "default": false,
-      "description": "Initial open state when uncontrolled.",
-      "tsType": "boolean | undefined"
-    },
-    {
-      "name": "onOpenChange",
-      "type": "string",
-      "default": null,
-      "description": "Called whenever the open state changes through hover or focus.",
-      "tsType": "((open: boolean) => void) | undefined"
+      "description": "Whether the tooltip is open. Controlled with `openChange`."
     }
   ],
+  "model": [],
   "slots": [
     {
-      "name": "default",
-      "description": "Trigger content.",
-      "bindings": {}
+      "name": "trigger",
+      "description": "The element the tooltip is attached to. Caller places it."
     },
     {
       "name": "body",
-      "description": "Tooltip body JSX. Takes precedence over the `body` string.",
-      "bindings": {}
+      "description": "Rich content in place of `body`."
     }
   ],
-  "events": [],
+  "events": [
+    {
+      "name": "openChange",
+      "args": [
+        "open: bool"
+      ],
+      "description": "Fires when the tooltip opens or closes."
+    }
+  ],
+  "controlled": [
+    {
+      "prop": "open",
+      "event": "openChange",
+      "default": false
+    }
+  ],
+  "parts": [],
+  "strings": [],
   "theme": {
     "slots": [
       "root",

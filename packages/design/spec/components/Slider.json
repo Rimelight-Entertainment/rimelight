@@ -6,57 +6,32 @@
     "slint": "done"
   },
   "excluded": null,
-  "description": "Web is single-value.",
+  "description": "A single-thumb range input.",
   "aliases": [],
   "props": [
     {
       "name": "value",
-      "type": "string",
-      "default": null,
-      "description": "Controlled value. Omit for uncontrolled use.",
-      "tsType": "number | undefined"
-    },
-    {
-      "name": "defaultValue",
-      "type": "string",
-      "default": "min",
-      "description": "Initial value when uncontrolled.",
-      "tsType": "number | undefined"
-    },
-    {
-      "name": "onValueChange",
-      "type": "string",
-      "default": null,
-      "description": "Called with the next value on each change.",
-      "tsType": "(value: number) => void"
+      "type": "float",
+      "default": 0,
+      "description": "Current value. Controlled with `valueChange`."
     },
     {
       "name": "min",
-      "type": "string",
+      "type": "float",
       "default": 0,
-      "description": "Smallest selectable value.",
-      "tsType": "number | undefined"
+      "description": "Lowest value."
     },
     {
       "name": "max",
-      "type": "string",
+      "type": "float",
       "default": 100,
-      "description": "Largest selectable value.",
-      "tsType": "number | undefined"
+      "description": "Highest value."
     },
     {
       "name": "step",
-      "type": "string",
+      "type": "float",
       "default": 1,
-      "description": "Distance between selectable values.",
-      "tsType": "number | undefined"
-    },
-    {
-      "name": "name",
-      "type": "string",
-      "default": null,
-      "description": "Form field name for the underlying range input.",
-      "tsType": "string | undefined"
+      "description": "Step size."
     },
     {
       "name": "orientation",
@@ -67,40 +42,73 @@
         ]
       },
       "default": "horizontal",
-      "description": "Axis the slider runs along.",
-      "tsType": "\"horizontal\" | \"vertical\""
+      "description": "Direction."
+    },
+    {
+      "name": "color",
+      "type": "palette",
+      "default": "primary",
+      "description": "Palette for the filled track."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "default": "",
+      "description": "Form field name."
+    },
+    {
+      "name": "showValue",
+      "type": "bool",
+      "default": false,
+      "description": "Shows the current value next to the slider."
+    },
+    {
+      "name": "valueSuffix",
+      "type": "string",
+      "default": "",
+      "description": "Unit shown after the value (for example \"%\")."
     },
     {
       "name": "disabled",
       "type": "bool",
       "default": false,
-      "description": "Disables the slider.",
-      "tsType": "boolean"
+      "description": "Blocks interaction."
     },
     {
-      "name": "aria-label",
+      "name": "ariaLabel",
       "type": "string",
-      "default": null,
-      "description": "Accessible name of the range input.",
-      "tsType": "string"
-    },
-    {
-      "name": "aria-labelledby",
-      "type": "string",
-      "default": null,
-      "description": "Id of the element labelling the range input.",
-      "tsType": "string"
-    },
-    {
-      "name": "aria-describedby",
-      "type": "string",
-      "default": null,
-      "description": "Id of the element describing the range input.",
-      "tsType": "string"
+      "default": "",
+      "description": "Accessible name."
     }
   ],
+  "model": [],
   "slots": [],
-  "events": [],
+  "events": [
+    {
+      "name": "valueChange",
+      "args": [
+        "value: float"
+      ],
+      "description": "Fires while dragging."
+    },
+    {
+      "name": "valueCommit",
+      "args": [
+        "value: float"
+      ],
+      "description": "Fires when the user releases the thumb.",
+      "from": "released"
+    }
+  ],
+  "controlled": [
+    {
+      "prop": "value",
+      "event": "valueChange",
+      "default": 0
+    }
+  ],
+  "parts": [],
+  "strings": [],
   "theme": {
     "slots": [
       "root",

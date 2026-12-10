@@ -6,22 +6,46 @@
     "slint": "planned"
   },
   "excluded": null,
-  "description": "Web-only input with addons.",
+  "description": "A row or column of attached controls with shared borders (folds ButtonGroup and SegmentedControl, D9). Buttons inside show the selection with `active`.",
   "aliases": [],
-  "props": [],
+  "props": [
+    {
+      "name": "orientation",
+      "type": {
+        "enum": [
+          "horizontal",
+          "vertical"
+        ]
+      },
+      "default": "horizontal",
+      "description": "Direction. Sets the attached-edge styling on child Buttons."
+    },
+    {
+      "name": "size",
+      "type": "size",
+      "default": "md",
+      "description": "Size passed to children that do not set their own."
+    }
+  ],
+  "model": [],
   "slots": [
     {
+      "name": "children",
+      "description": "The attached controls."
+    },
+    {
       "name": "leading",
-      "description": "Content rendered before the grouped field (e.g. an icon or addon text).",
-      "bindings": {}
+      "description": "Content before the group."
     },
     {
       "name": "trailing",
-      "description": "Content rendered after the grouped field (e.g. an icon or addon text).",
-      "bindings": {}
+      "description": "Content after the group."
     }
   ],
   "events": [],
+  "controlled": [],
+  "parts": [],
+  "strings": [],
   "theme": {
     "slots": [
       "root",

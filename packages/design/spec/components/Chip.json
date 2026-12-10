@@ -6,32 +6,70 @@
     "slint": "planned"
   },
   "excluded": null,
-  "description": "",
+  "description": "A small overlay bubble pinned to a corner of an Avatar or Button (web Chip). Removable tags are not this component; see review (owner decision).",
   "aliases": [],
   "props": [
     {
       "name": "text",
       "type": "string",
-      "default": null,
-      "description": "Display some text or numeric count inside the chip.",
-      "tsType": "string | number | undefined"
+      "default": "",
+      "description": "Bubble text."
     },
     {
       "name": "show",
       "type": "bool",
       "default": true,
-      "description": "Controls the visibility of the chip indicator.",
-      "tsType": "boolean | undefined"
+      "description": "Shows or hides the bubble."
+    },
+    {
+      "name": "color",
+      "type": "palette",
+      "default": "primary",
+      "description": "Palette."
+    },
+    {
+      "name": "size",
+      "type": "size",
+      "default": "md",
+      "description": "Size token."
+    },
+    {
+      "name": "position",
+      "type": {
+        "enum": [
+          "top-right",
+          "bottom-right",
+          "top-left",
+          "bottom-left"
+        ]
+      },
+      "default": "top-right",
+      "description": "Corner of the host."
+    },
+    {
+      "name": "inset",
+      "type": "bool",
+      "default": false,
+      "description": "Places the bubble inside the host corner instead of on its edge."
+    },
+    {
+      "name": "standalone",
+      "type": "bool",
+      "default": false,
+      "description": "Renders without a host (not positioned)."
     }
   ],
+  "model": [],
   "slots": [
     {
       "name": "label",
-      "description": "Replaces the `text` content with custom JSX.",
-      "bindings": {}
+      "description": "Custom content in place of `text`."
     }
   ],
   "events": [],
+  "controlled": [],
+  "parts": [],
+  "strings": [],
   "theme": {
     "slots": [
       "root",

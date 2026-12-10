@@ -6,75 +6,57 @@
     "slint": "done"
   },
   "excluded": null,
-  "description": "Label, help and error wrapper.",
+  "description": "Wraps one control with its label, description, error and help text.",
   "aliases": [
     "Field"
   ],
   "props": [
     {
-      "name": "id",
-      "type": "string",
-      "default": "generated",
-      "description": "Id of the wrapped control; the label's `for` points at it.",
-      "tsType": "string | undefined"
-    },
-    {
       "name": "label",
       "type": "string",
-      "default": null,
-      "description": "Label text. Ignored when `labelSlot` is set.",
-      "tsType": "string | undefined"
+      "default": "",
+      "description": "Label text."
     },
     {
       "name": "description",
       "type": "string",
-      "default": null,
-      "description": "Helper text under the label. Ignored when `descriptionSlot` is set.",
-      "tsType": "string | undefined"
+      "default": "",
+      "description": "Text under the label. Slint `help` maps here."
     },
     {
       "name": "error",
       "type": "string",
-      "default": null,
-      "description": "Error message under the control. Ignored when `errorSlot` is set.",
-      "tsType": "string | undefined"
+      "default": "",
+      "description": "Error message. Replaces the description while set."
     },
     {
       "name": "required",
       "type": "bool",
       "default": false,
-      "description": "Shows a required asterisk next to the label.",
-      "tsType": "boolean | undefined"
+      "description": "Shows the required marker."
+    },
+    {
+      "name": "size",
+      "type": "size",
+      "default": "md",
+      "description": "Label and text size token."
     }
   ],
+  "model": [],
   "slots": [
     {
-      "name": "label",
-      "description": "Replaces the label text.",
-      "bindings": {}
-    },
-    {
-      "name": "description",
-      "description": "Replaces the description text.",
-      "bindings": {}
-    },
-    {
-      "name": "error",
-      "description": "Replaces the error message.",
-      "bindings": {}
-    },
-    {
-      "name": "help",
-      "description": "Contextual content below the control and error message. Rendered in the `help` slot.",
-      "bindings": {}
+      "name": "children",
+      "description": "The control."
     },
     {
       "name": "hint",
-      "description": "Inline annotation at the right of the label row. Rendered in the `hint` slot.",
-      "bindings": {}
+      "description": "Extra text beside the label."
     }
   ],
   "events": [],
+  "controlled": [],
+  "parts": [],
+  "strings": [],
   "theme": {
     "slots": [
       "root",
