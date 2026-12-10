@@ -24,14 +24,23 @@ would produce, or when a contrast check fails.
   "shades": { ... },      // the shade curve shared by every ramp
   "ramp": { ... },        // one entry per palette (D5: ten palettes)
   "color": { ... },       // roles: what a colour is for, per theme
-  "space": { ... },       // dimension tokens
-  "radius": { ... },
+  "space": { ... },       // dimension tokens; space.unit is the 0.25rem base of the numeric scale
+  "radius": { ... },      // r4 r6 r8 control surface pill, plus the rounded-* names (references to them)
   "size": { ... },        // control heights per size, component sizes, breakpoint
   "icon": { ... },
   "font": { ... },        // fontFamily tokens
+  "font-size": { ... },   // text-xs..text-9xl: typography composites (fontSize, lineHeight)
+  "font-weight": { ... }, // thin..black (number)
+  "leading": { ... },     // unitless line-height ratios (float)
+  "tracking": { ... },    // letter-spacing in em
   "type": { ... },        // typography composites
-  "motion": { ... },      // duration and cubicBezier tokens
-  "shadow": { ... },
+  "motion": { ... },      // duration and cubicBezier tokens (durations, eases)
+  "duration": { ... },    // numeric durations in ms: duration-75 .. duration-500
+  "shadow": { ... },      // overlay (one layer) and the layered sm md lg xl 2xl inner
+  "blur": { ... },        // backdrop-blur amounts
+  "breakpoint": { ... },  // sm md lg xl 2xl (rem)
+  "opacity": { ... },     // percent keys, float values
+  "z-index": { ... },     // stacking integers
   "focus": { ... },
   "component": { ... },   // component tokens (toolbar height and so on)
   "extension": { ... },   // named extensions: brand.sidebar, media.stage, file-kind, zoom
@@ -83,12 +92,26 @@ Roles are grouped: `surface`, `text`, `border`, `accent`, `focus`, `status`, `se
 
 ### Dimensions, durations, easings, shadows
 
-- `{ "$type": "dimension", "$value": "34px" }`: pixels only (logical pixels).
+- `{ "$type": "dimension", "$value": "34px" }`: `px` or `rem`. CSS keeps the unit. Slint and Rust get pixels, with
+  1rem = 16px (`ROOT_PX` in `generate.ts`). Use `rem` where the web scales text or spacing with the browser's root size
+  (UnoCSS's own values are rem).
+- A dimension (or shadow, or any same-type token) can be a reference: `{ "$type": "dimension", "$value": "{radius.r4}" }`.
+  The generator resolves it to the named token's value, so the value is never written twice. The reference must name a
+  token of the same type.
 - `{ "$type": "duration", "$value": "120ms" }`.
 - `{ "$type": "cubicBezier", "$value": [0.2, 0, 0, 1] }`.
+- `{ "$type": "float", "$value": 1.25 }`: a unitless decimal (line-height ratios, opacity 0 to 1). CSS keeps the number;
+  Slint and Rust get a `float` / `f32`.
+- `{ "$type": "em", "$value": "0.025em" }`: letter-spacing. CSS keeps `em`; Slint and Rust get the em multiplier.
+- `{ "$type": "number", "$value": 700 }`: an integer (font weight, z-index).
 - `{ "$type": "shadow", "$value": { "offsetX": "0px", "offsetY": "8px", "blur": "24px", "spread": "0px", "color": { "light": "#00000024", "dark": "#0000008C" } } }`.
+  A shadow may instead be a **list of layers**, each with the same fields and an optional `"inset": true`. CSS writes
+  them as one comma-separated custom property. Slint and Rust do not get layered shadows (no shadow type there yet).
+  Alpha is 8-bit hex, so `rgb(0 0 0 / 0.1)` is `#0000001A` (0.1 is not exact in a byte; see the audit note in the
+  scales section).
 - `{ "$type": "fontFamily", "$value": ["Noto Sans", "sans-serif"] }`.
 - `{ "$type": "typography", "$value": { "fontFamily": "{font.sans}", "fontSize": "14px", "lineHeight": "20px", "fontWeight": 400 } }`.
+  A typography `lineHeight` may be a unitless number (`1`), which is a float; `fontFamily` is optional.
 
 ### `size.control`
 
@@ -133,7 +156,9 @@ Keys `xs`, `sm`, `md`, `lg`, `xl`, with values 22, 28, 34, 40, 46 px (audit Q9 a
   - Zoom and text scale, as in Rimelight Space's `Tokens` global: `in-out property <int> zoom-percent: 100`,
     `out property <float> zoom-factor` (`zoom-percent / 100`), `in-out property <int> text-scale-percent: 100` and
     `out property <float> text-factor`. Every length token (`px`, including radii, shadow offset and blur, and type
-    sizes and line heights) is written `Npx * zoom-factor`. `text-factor` is only declared here: the app's `Type` global
+    sizes and line heights) is written `Npx * zoom-factor`; a `rem` token is written in pixels (rem times 16).
+    Unitless ratios (line heights, opacity) and em multipliers (tracking) are `float`. Layered shadows are not emitted.
+    `text-factor` is only declared here: the app's `Type` global
     reads it, so text sizes are multiplied by it outside `Tokens`.
   - Font families: Slint takes one family name, so a `fontFamily` is written as its first list entry (`"Noto Sans"`,
     `"JetBrains Mono"`). CSS keeps the full list (`"Noto Sans", sans-serif`).
@@ -290,8 +315,8 @@ platforms. A **web-only** utility is allowed in theme strings, ignored by the Sl
     Every pattern names a `group`. `generate.ts --check` rejects a duplicate pattern, an unknown group, and a concrete
     shared name claimed by two groups.
 - **Scales** (`scales`): a scale maps each key to a token path (`space.4`, `radius.r6`, `type.body`, `motion.fast`,
-  `size.control.md`), or to a literal (`opacity`, `z-index`, `scale`, `border` widths, where no token exists). A
-  literal is not checked against tokens. `fontWeight` values must be weights of a type token. `colour` lists:
+  `size.control.md`), or to a literal (`scale`, `rotate`, `border` widths, where no token exists). A literal is not
+  checked against tokens. Every type composite's `fontWeight` must be a `font-weight` token. `colour` lists:
   - `roles`: role name to colour token (`ink` -> `color.text.primary`, `surface-raised` -> `color.surface.raised`).
     Role names are the `rl-color` role keys in `preset.ts` (`text.primary` is `ink`; `accent.default` is `accent`).
   - `intents`: `default`, `muted`, `elevated`, `accented`, `dimmed` map each slot (`text`, `bg`, `border`, `ring`) to a
@@ -330,9 +355,32 @@ platforms. A **web-only** utility is allowed in theme strings, ignored by the Sl
   verifies that the named colour-role entries still do not resolve. Measurements are a snapshot in `measurement`.
   Changing a token or scale means re-running the measurement and updating `unresolved`.
 
+### Scale tokens (2026-12-10)
+
+These scales were missing from the tokens, so the web read them from UnoCSS's defaults. They now live in `tokens.json`
+with the values UnoCSS uses (`generated/tokens.json` feeds `preset.ts`):
+
+- **Spacing:** `space.unit` (0.25rem, the UnoCSS base unit) and numeric keys `space.0-5` ... `space.96`. A dot in a key
+  is written `-` (`space.7-5` is 7.5). Named spacing (`md`, `sm`, `xs`, `2xl`, ...) has no token yet.
+- **Radius:** `radius.xs`, `radius.xl`, `radius.2xl`, `radius.3xl`, and references: `sm` = `r4`, `md` = `r6`,
+  `lg` = `r8`, `full` = `pill`, `default` (bare `rounded`) = `sm`.
+- **Font size:** `font-size.xs` .. `font-size.9xl` (typography composites; line height is a px value or a unitless ratio).
+- **Font weight:** `font-weight.thin` .. `font-weight.black`. **Leading:** `leading.none` .. `leading.loose` (float).
+  **Tracking:** `tracking.tighter` .. `tracking.widest` (em).
+- **Shadow:** `shadow.sm`, `md`, `lg`, `xl`, `2xl`, `inner` (layers), `default` (= `sm`). `shadow.overlay` is the modal shadow.
+- **Blur:** `blur.xs` .. `blur.3xl`, `default` (= `sm`). **Breakpoints:** `breakpoint.sm` .. `breakpoint.2xl` (40rem to
+  96rem). `breakpoint.sm` has the same value as `size.breakpoint.phone` (640px); the owner should unify the two.
+- **Durations:** `duration.75`, `150`, `200`, `300`, `500` (ms). **Easings:** `motion.ease-linear`, `ease-in`, `ease-out`,
+  `ease-in-out`. **Opacity:** `opacity.0` .. `opacity.100` (float). **Z-index:** `z-index.0` .. `z-index.50` (integer).
+
+Known differences from UnoCSS (checked against `@unocss/preset-wind4` 66.13.0, root 16px): `radius.sm/md/lg` are
+px (`4px`, `6px`, `8px`) where UnoCSS uses rem, so the web's `rounded-sm/md/lg` do not scale with a changed root font
+size; the alpha of the shadow colours is 8-bit hex (0.1 is `1A`, 0.25 is `40`, 0.05 is `0D`); `ease-linear` is
+`cubic-bezier(0, 0, 1, 1)`; `rounded-full` stays UnoCSS's `calc(infinity * 1px)`, so `radius.full` is not used by the web.
+
 `node generate.ts --check` validates the file and prints `utilities: <families> families, <patterns> patterns,
 <groups> groups, modifiers <n> shared / <n> web-only, <n> unresolved names`. It fails when the file does not parse, a
 token path or palette does not exist in `tokens.json`, a role is not a colour token, an intent names an unknown role
-or slot, a font weight is not a type weight, a pattern is duplicated or names an unknown group or scale, a concrete
+or slot, a type composite uses a weight that is not a font-weight token, a pattern is duplicated or names an unknown group or scale, a concrete
 shared name is claimed by two groups, an `overrides` entry names an unknown group, or an unresolved colour name
 resolves to a known role.

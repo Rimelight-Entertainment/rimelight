@@ -650,9 +650,40 @@ pub mod tokens {
         pub const N_4: f32 = 16.0;
         pub const N_5: f32 = 20.0;
         pub const N_6: f32 = 24.0;
+        pub const N_7: f32 = 28.0;
         pub const N_8: f32 = 32.0;
+        pub const N_9: f32 = 36.0;
         pub const N_10: f32 = 40.0;
+        pub const N_11: f32 = 44.0;
         pub const N_12: f32 = 48.0;
+        pub const N_13: f32 = 52.0;
+        pub const N_14: f32 = 56.0;
+        pub const N_16: f32 = 64.0;
+        pub const N_18: f32 = 72.0;
+        pub const N_20: f32 = 80.0;
+        pub const N_24: f32 = 96.0;
+        pub const N_28: f32 = 112.0;
+        pub const N_32: f32 = 128.0;
+        pub const N_36: f32 = 144.0;
+        pub const N_40: f32 = 160.0;
+        pub const N_44: f32 = 176.0;
+        pub const N_48: f32 = 192.0;
+        pub const N_52: f32 = 208.0;
+        pub const N_56: f32 = 224.0;
+        pub const N_60: f32 = 240.0;
+        pub const N_64: f32 = 256.0;
+        pub const N_72: f32 = 288.0;
+        pub const N_80: f32 = 320.0;
+        pub const N_96: f32 = 384.0;
+        pub const UNIT: f32 = 4.0;
+        pub const N_0_5: f32 = 2.0;
+        pub const N_1_5: f32 = 6.0;
+        pub const N_2_5: f32 = 10.0;
+        pub const N_3_5: f32 = 14.0;
+        pub const N_4_5: f32 = 18.0;
+        pub const N_5_5: f32 = 22.0;
+        pub const N_6_5: f32 = 26.0;
+        pub const N_7_5: f32 = 30.0;
     }
 
     pub mod radius {
@@ -663,6 +694,15 @@ pub mod tokens {
         pub const CONTROL: f32 = 6.0;
         pub const SURFACE: f32 = 6.0;
         pub const PILL: f32 = 9999.0;
+        pub const XS: f32 = 2.0;
+        pub const SM: f32 = 4.0;
+        pub const MD: f32 = 6.0;
+        pub const LG: f32 = 8.0;
+        pub const XL: f32 = 12.0;
+        pub const N_2XL: f32 = 16.0;
+        pub const N_3XL: f32 = 24.0;
+        pub const FULL: f32 = 9999.0;
+        pub const DEFAULT: f32 = 4.0;
     }
 
     pub mod size {
@@ -754,6 +794,10 @@ pub mod tokens {
         pub const LOOP_MS: u32 = 1200;
         pub const EASE_STANDARD: [f32; 4] = [0.2, 0.0, 0.0, 1.0];
         pub const EASE_ENTER: [f32; 4] = [0.3, 0.0, 0.0, 1.0];
+        pub const EASE_LINEAR: [f32; 4] = [0.0, 0.0, 1.0, 1.0];
+        pub const EASE_IN: [f32; 4] = [0.4, 0.0, 1.0, 1.0];
+        pub const EASE_OUT: [f32; 4] = [0.0, 0.0, 0.2, 1.0];
+        pub const EASE_IN_OUT: [f32; 4] = [0.4, 0.0, 0.2, 1.0];
     }
 
     pub mod shadow {
@@ -774,6 +818,124 @@ pub mod tokens {
     pub mod focus {
         pub const WIDTH: f32 = 2.0;
         pub const OFFSET: f32 = 2.0;
+    }
+
+    pub mod font_size {
+        pub const XS_FONT_SIZE: f32 = 12.0;
+        pub const XS_LINE_HEIGHT: f32 = 16.0;
+        pub const SM_FONT_SIZE: f32 = 14.0;
+        pub const SM_LINE_HEIGHT: f32 = 20.0;
+        pub const BASE_FONT_SIZE: f32 = 16.0;
+        pub const BASE_LINE_HEIGHT: f32 = 24.0;
+        pub const LG_FONT_SIZE: f32 = 18.0;
+        pub const LG_LINE_HEIGHT: f32 = 28.0;
+        pub const XL_FONT_SIZE: f32 = 20.0;
+        pub const XL_LINE_HEIGHT: f32 = 28.0;
+        pub const N_2XL_FONT_SIZE: f32 = 24.0;
+        pub const N_2XL_LINE_HEIGHT: f32 = 32.0;
+        pub const N_3XL_FONT_SIZE: f32 = 30.0;
+        pub const N_3XL_LINE_HEIGHT: f32 = 36.0;
+        pub const N_4XL_FONT_SIZE: f32 = 36.0;
+        pub const N_4XL_LINE_HEIGHT: f32 = 40.0;
+        pub const N_5XL_FONT_SIZE: f32 = 48.0;
+        pub const N_5XL_LINE_HEIGHT: f32 = 1.0;
+        pub const N_6XL_FONT_SIZE: f32 = 60.0;
+        pub const N_6XL_LINE_HEIGHT: f32 = 1.0;
+        pub const N_7XL_FONT_SIZE: f32 = 72.0;
+        pub const N_7XL_LINE_HEIGHT: f32 = 1.0;
+        pub const N_8XL_FONT_SIZE: f32 = 96.0;
+        pub const N_8XL_LINE_HEIGHT: f32 = 1.0;
+        pub const N_9XL_FONT_SIZE: f32 = 128.0;
+        pub const N_9XL_LINE_HEIGHT: f32 = 1.0;
+    }
+
+    pub mod font_weight {
+        pub const THIN: u32 = 100;
+        pub const EXTRALIGHT: u32 = 200;
+        pub const LIGHT: u32 = 300;
+        pub const NORMAL: u32 = 400;
+        pub const MEDIUM: u32 = 500;
+        pub const SEMIBOLD: u32 = 600;
+        pub const BOLD: u32 = 700;
+        pub const EXTRABOLD: u32 = 800;
+        pub const BLACK: u32 = 900;
+    }
+
+    pub mod leading {
+        pub const NONE: f32 = 1.0;
+        pub const TIGHT: f32 = 1.25;
+        pub const SNUG: f32 = 1.375;
+        pub const NORMAL: f32 = 1.5;
+        pub const RELAXED: f32 = 1.625;
+        pub const LOOSE: f32 = 2.0;
+    }
+
+    pub mod tracking {
+        pub const TIGHTER: f32 = -0.05;
+        pub const TIGHT: f32 = -0.025;
+        pub const NORMAL: f32 = 0.0;
+        pub const WIDE: f32 = 0.025;
+        pub const WIDER: f32 = 0.05;
+        pub const WIDEST: f32 = 0.1;
+    }
+
+    pub mod z_index {
+        pub const N_0: u32 = 0;
+        pub const N_1: u32 = 1;
+        pub const N_2: u32 = 2;
+        pub const N_3: u32 = 3;
+        pub const N_10: u32 = 10;
+        pub const N_20: u32 = 20;
+        pub const N_30: u32 = 30;
+        pub const N_40: u32 = 40;
+        pub const N_50: u32 = 50;
+    }
+
+    pub mod opacity {
+        pub const N_0: f32 = 0.0;
+        pub const N_5: f32 = 0.05;
+        pub const N_10: f32 = 0.1;
+        pub const N_15: f32 = 0.15;
+        pub const N_20: f32 = 0.2;
+        pub const N_25: f32 = 0.25;
+        pub const N_30: f32 = 0.3;
+        pub const N_40: f32 = 0.4;
+        pub const N_50: f32 = 0.5;
+        pub const N_60: f32 = 0.6;
+        pub const N_70: f32 = 0.7;
+        pub const N_75: f32 = 0.75;
+        pub const N_80: f32 = 0.8;
+        pub const N_85: f32 = 0.85;
+        pub const N_90: f32 = 0.9;
+        pub const N_95: f32 = 0.95;
+        pub const N_100: f32 = 1.0;
+    }
+
+    pub mod duration {
+        pub const N_75_MS: u32 = 75;
+        pub const N_150_MS: u32 = 150;
+        pub const N_200_MS: u32 = 200;
+        pub const N_300_MS: u32 = 300;
+        pub const N_500_MS: u32 = 500;
+    }
+
+    pub mod blur {
+        pub const XS: f32 = 4.0;
+        pub const SM: f32 = 8.0;
+        pub const MD: f32 = 12.0;
+        pub const LG: f32 = 16.0;
+        pub const XL: f32 = 24.0;
+        pub const N_2XL: f32 = 40.0;
+        pub const N_3XL: f32 = 64.0;
+        pub const DEFAULT: f32 = 8.0;
+    }
+
+    pub mod breakpoint {
+        pub const SM: f32 = 640.0;
+        pub const MD: f32 = 768.0;
+        pub const LG: f32 = 1024.0;
+        pub const XL: f32 = 1280.0;
+        pub const N_2XL: f32 = 1536.0;
     }
 
     /// Colour roles: (dotted path, light, dark).

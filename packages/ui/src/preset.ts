@@ -26,6 +26,31 @@ for (const [path, token] of Object.entries(DESIGN)) {
 const fontList = (v: string | string[]): string =>
   (Array.isArray(v) ? v : [v]).map((f) => (/\s/.test(f) ? JSON.stringify(f) : f)).join(", ");
 
+// A layered shadow token (`shadow.sm`): each layer is `[inset] x y blur spread colour`, colours already resolved.
+function shadowLayers(layers: any[]): string {
+  return layers
+    .map(
+      (l) =>
+        `${l.inset ? "inset " : ""}${l.offsetX} ${l.offsetY} ${l.blur} ${l.spread} ${lc(l.color.light)}`,
+    )
+    .join(", ");
+}
+
+// The keys of one token group (`space.4` -> `4`) with their resolved values.
+function tokenScale(group: string): Record<string, any> {
+  const out: Record<string, any> = {};
+  for (const [path, token] of Object.entries(DESIGN)) {
+    if (path.startsWith(`${group}.`)) out[path.slice(group.length + 1)] = token.$value;
+  }
+  return out;
+}
+
+// UnoCSS names the bare utility DEFAULT; the token group calls it `default`.
+const withDefault = ({ default: d, ...rest }: Record<string, any>): Record<string, any> => ({
+  DEFAULT: d,
+  ...rest,
+});
+
 // Role variables (`--rl-color-*`, `--rl-size-*`, `--rl-radius-*`, `--rl-motion-*`, ...),
 // named exactly as generated/tokens.css names them. Ramp entries are handled above.
 const ROLE_LINES: string[] = [];
@@ -40,6 +65,10 @@ for (const [path, token] of Object.entries(DESIGN)) {
       break;
     case "dimension":
     case "number":
+    case "float":
+      ROLE_LINES.push(`${name}: ${v};`);
+      break;
+    case "em":
       ROLE_LINES.push(`${name}: ${v};`);
       break;
     case "duration":
@@ -59,6 +88,11 @@ for (const [path, token] of Object.entries(DESIGN)) {
       }
       break;
     case "shadow":
+      if (Array.isArray(v)) {
+        // Layered shadow (sm, md, ...): one custom property holding every layer.
+        ROLE_LINES.push(`${name}: ${shadowLayers(v)};`);
+        break;
+      }
       ROLE_LINES.push(`${name}-offset-x: ${v.offsetX};`);
       ROLE_LINES.push(`${name}-offset-y: ${v.offsetY};`);
       ROLE_LINES.push(`${name}-blur: ${v.blur};`);
@@ -205,6 +239,44 @@ const ROLE_COLORS = Object.fromEntries(
   Object.entries(ROLE_VARS).map(([key, v]) => [key, `var(${v})`]),
 );
 
+// UnoCSS theme scales, read from generated/tokens.json instead of the UnoCSS defaults. The values are the same
+// (see the comparison in the design package's audit notes). Numeric scales (spacing N, opacity, z-index, duration)
+// need no theme: UnoCSS computes them from the number.
+const bezier = (v: number[]): string => `cubic-bezier(${v.join(", ")})`;
+const stringScale = (group: string): Record<string, string> =>
+  Object.fromEntries(Object.entries(tokenScale(group)).map(([k, v]) => [k, String(v)]));
+const only = (scale: Record<string, any>, keys: string[]): Record<string, any> =>
+  Object.fromEntries(keys.filter((k) => k in scale).map((k) => [k, scale[k]]));
+const SCALE_THEME = {
+  spacing: { DEFAULT: DESIGN["space.unit"]!.$value as string },
+  text: Object.fromEntries(
+    Object.entries(tokenScale("font-size")).map(([k, v]) => [
+      k,
+      { fontSize: v.fontSize as string, lineHeight: String(v.lineHeight) },
+    ]),
+  ),
+  fontWeight: stringScale("font-weight"),
+  leading: stringScale("leading"),
+  tracking: stringScale("tracking"),
+  radius: withDefault(
+    only(tokenScale("radius"), ["none", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "default"]),
+  ),
+  shadow: Object.fromEntries(
+    Object.entries(tokenScale("shadow"))
+      .filter(([, v]) => Array.isArray(v))
+      .map(([k, v]) => [k === "default" ? "DEFAULT" : k, shadowLayers(v)]),
+  ),
+  blur: withDefault(tokenScale("blur")),
+  breakpoint: tokenScale("breakpoint"),
+  ease: {
+    DEFAULT: bezier(DESIGN["motion.ease-in-out"]!.$value),
+    linear: bezier(DESIGN["motion.ease-linear"]!.$value),
+    in: bezier(DESIGN["motion.ease-in"]!.$value),
+    out: bezier(DESIGN["motion.ease-out"]!.$value),
+    "in-out": bezier(DESIGN["motion.ease-in-out"]!.$value),
+  },
+};
+
 export function rimelightUiPreset({ colors, icons, fonts, presets = {} }: UIConfig = {}): Preset {
   const { themeColors, tokenVarLines } = resolveTokens(colors);
   const webFontsPreset =
@@ -228,7 +300,8 @@ export function rimelightUiPreset({ colors, icons, fonts, presets = {} }: UIConf
       {
         name: "rimelight-theme",
         theme: {
-          spacing: { md: "1rem" },
+          ...SCALE_THEME,
+          spacing: { md: "1rem", ...SCALE_THEME.spacing },
           colors: { ...themeColors, ...ROLE_COLORS, scrim: "#000000", "on-scrim": "#ffffff" },
         },
       },

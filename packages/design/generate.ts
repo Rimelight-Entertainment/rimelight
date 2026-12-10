@@ -90,11 +90,25 @@ function parseHex(s: string, where: string): RGBA {
   };
 }
 
+// Root font size that converts rem to pixels for Slint and Rust. CSS keeps rem, so the web still scales with the
+// browser's root font size.
+const ROOT_PX = 16;
+
 function parseDimension(v: unknown, where: string): number {
   const m = typeof v === "string" ? /^(-?\d+(?:\.\d+)?)px$/.exec(v) : null;
   if (!m)
     fail(`${where}: dimension must be a pixel value such as "34px", got ${JSON.stringify(v)}`);
   return Number(m[1]);
+}
+
+// A length token: px, or rem (CSS keeps the unit, Slint and Rust get the pixel value).
+function lengthLeaf(path: string[], v: unknown, where: string): Leaf {
+  const m = typeof v === "string" ? /^(-?\d+(?:\.\d+)?)(px|rem)$/.exec(v) : null;
+  if (!m)
+    fail(
+      `${where}: dimension must be a px or rem value such as "34px" or "0.75rem", got ${JSON.stringify(v)}`,
+    );
+  return { kind: m[2]!, path, value: Number(m[1]) };
 }
 
 function parseDuration(v: unknown, where: string): number {
@@ -419,9 +433,30 @@ export function generate(sourceText: string, sourceLabel: string = "tokens.json"
   }
 
   // --- other token types ----------------------------------------------------
-  const others = tokens.filter(
-    (t) => t.type !== "color" && t.type !== "rimelight.ramp" && t.type !== "rimelight.shade",
-  );
+  // A token whose $value is a reference, "{path}", takes the value of the token it names (same type). Only the
+  // reference is written in tokens.json; the value is not repeated.
+  function deref(t: Token): Token {
+    let cur = t;
+    const seen = new Set<string>();
+    while (typeof cur.value === "string") {
+      const m = /^\{(.+)\}$/.exec(cur.value);
+      if (!m) break;
+      if (seen.has(cur.path)) fail(`${t.path}: reference cycle through ${cur.path}`);
+      seen.add(cur.path);
+      const next = byPath.get(m[1]!);
+      if (!next) fail(`${cur.path}: reference {${m[1]}} does not name a token`);
+      if (next.type !== t.type)
+        fail(`${t.path}: reference {${m[1]}} is a ${next.type}, expected ${t.type}`);
+      cur = next;
+    }
+    return cur;
+  }
+
+  const others = tokens
+    .filter(
+      (t) => t.type !== "color" && t.type !== "rimelight.ramp" && t.type !== "rimelight.shade",
+    )
+    .map((t) => ({ ...t, value: deref(t).value }));
 
   function fontList(v: unknown, where: string): string[] {
     if (typeof v === "string") {
@@ -457,7 +492,7 @@ export function generate(sourceText: string, sourceLabel: string = "tokens.json"
     const base = t.path.split(".").map(kebab);
     switch (t.type) {
       case "dimension":
-        leaves.push({ kind: "px", path: base, value: parseDimension(t.value, t.path) });
+        leaves.push(lengthLeaf(base, t.value, t.path));
         break;
       case "duration":
         leaves.push({ kind: "ms", path: base, value: parseDuration(t.value, t.path) });
@@ -473,6 +508,17 @@ export function generate(sourceText: string, sourceLabel: string = "tokens.json"
       case "fontFamily":
         leaves.push({ kind: "font", path: base, value: fontList(t.value, t.path) });
         break;
+      case "float":
+        if (typeof t.value !== "number") fail(`${t.path}: float must be a number`);
+        leaves.push({ kind: "float", path: base, value: t.value });
+        break;
+      case "em": {
+        const m = typeof t.value === "string" ? /^(-?\d+(?:\.\d+)?)em$/.exec(t.value) : null;
+        if (!m)
+          fail(`${t.path}: em must be a value such as "0.025em", got ${JSON.stringify(t.value)}`);
+        leaves.push({ kind: "em", path: base, value: Number(m[1]) });
+        break;
+      }
       case "typography":
         for (const key of Object.keys(t.value ?? {})) {
           const sub = t.value[key];
@@ -483,11 +529,33 @@ export function generate(sourceText: string, sourceLabel: string = "tokens.json"
           else if (key === "fontWeight") {
             if (typeof sub !== "number") fail(`${where}: fontWeight must be a number`);
             leaves.push({ kind: "int", path, value: sub });
-          } else leaves.push({ kind: "px", path, value: parseDimension(sub, where) });
+          } else if (key === "lineHeight" && typeof sub === "number") {
+            // Unitless line height (a ratio), as UnoCSS writes text-5xl and up.
+            leaves.push({ kind: "float", path, value: sub });
+          } else leaves.push(lengthLeaf(path, sub, where));
         }
         break;
       case "shadow": {
         const v = t.value ?? {};
+        if (Array.isArray(v)) {
+          // A shadow of several layers (sm, md, ...). Each layer: offsets, blur, spread, colour, optional inset.
+          const layers = v.map((layer: any, i: number) => {
+            const where = `${t.path}[${i}]`;
+            return {
+              offsetX: parseDimension(layer.offsetX, `${where}.offsetX`),
+              offsetY: parseDimension(layer.offsetY, `${where}.offsetY`),
+              blur: parseDimension(layer.blur, `${where}.blur`),
+              spread: parseDimension(layer.spread, `${where}.spread`),
+              inset: layer.inset === true,
+              color: {
+                light: sideToRGBA(layer.color?.light, "light", where),
+                dark: sideToRGBA(layer.color?.dark, "dark", where),
+              },
+            };
+          });
+          leaves.push({ kind: "shadow-layers", path: base, value: layers });
+          break;
+        }
         const ox = parseDimension(v.offsetX, `${t.path}.offsetX`);
         const oy = parseDimension(v.offsetY, `${t.path}.offsetY`);
         const blur = parseDimension(v.blur, `${t.path}.blur`);
@@ -612,6 +680,25 @@ function cssOutput(leaves: Leaf[], ramps: string[], shadeOrder: string[]): strin
       case "px":
         lines.push(`  ${name}: ${fmt(l.value)}px;`);
         break;
+      case "rem":
+        lines.push(`  ${name}: ${fmt(l.value)}rem;`);
+        break;
+      case "float":
+        lines.push(`  ${name}: ${fmt(l.value)};`);
+        break;
+      case "em":
+        lines.push(`  ${name}: ${fmt(l.value)}em;`);
+        break;
+      case "shadow-layers":
+        lines.push(
+          `  ${name}: ${l.value
+            .map(
+              (v: any) =>
+                `${v.inset ? "inset " : ""}${fmt(v.offsetX)}px ${fmt(v.offsetY)}px ${fmt(v.blur)}px ${fmt(v.spread)}px light-dark(${hex8(v.color.light)}, ${hex8(v.color.dark)})`,
+            )
+            .join(", ")};`,
+        );
+        break;
       case "ms":
         lines.push(`  ${name}: ${fmt(l.value)}ms;`);
         motion.push(name);
@@ -668,7 +755,16 @@ function jsonOutput(
   for (const t of others) {
     let value: unknown = t.value;
     if (t.type === "typography") {
-      value = { ...t.value, fontFamily: fontList(t.value.fontFamily, t.path) };
+      value =
+        t.value.fontFamily === undefined
+          ? { ...t.value }
+          : { ...t.value, fontFamily: fontList(t.value.fontFamily, t.path) };
+    } else if (t.type === "shadow" && Array.isArray(t.value)) {
+      value = t.value.map((layer: any) => {
+        const light = sideToRGBA(layer.color?.light, "light", t.path);
+        const dark = sideToRGBA(layer.color?.dark, "dark", t.path);
+        return { ...layer, color: { light: hex8(light), dark: hex8(dark) } };
+      });
     } else if (t.type === "shadow") {
       const c = t.value.color ?? {};
       const light = sideToRGBA(c.light, "light", t.path);
@@ -733,7 +829,7 @@ function slintOutput(leaves: Leaf[]): string {
   for (const l of leaves) {
     // Colour names drop the leading "color" group.
     const segs = l.kind === "color" && l.path[0] === "color" ? l.path.slice(1) : l.path;
-    if (l.kind === "shadow") continue;
+    if (l.kind === "shadow" || l.kind === "shadow-layers") continue;
     const id = spaceName(l.path.join(".")) ?? slintId(segs);
     if (ids.has(id)) fail(`internal: two tokens map to the Slint name ${id}`);
     ids.add(id);
@@ -746,6 +842,14 @@ function slintOutput(leaves: Leaf[]): string {
       case "px":
         // Every length is multiplied by the interface zoom, as Space's codegen does.
         lines.push(`    out property <length> ${id}: ${fmt(l.value)}px * zoom-factor;`);
+        break;
+      case "rem":
+        lines.push(`    out property <length> ${id}: ${fmt(l.value * ROOT_PX)}px * zoom-factor;`);
+        break;
+      case "float":
+      case "em":
+        // Unitless ratios (line height, opacity) and em multipliers (tracking) are plain floats in Slint.
+        lines.push(`    out property <float> ${id}: ${fmt(l.value)};`);
         break;
       case "ms":
         lines.push(`    out property <duration> ${id}: reduced-motion ? 0ms : ${fmt(l.value)}ms;`);
@@ -802,7 +906,12 @@ function rustOutput(leaves: Leaf[]): string {
         break;
       }
       case "px":
+      case "float":
+      case "em":
         g.plain.push(`pub const ${rustIdent(rest)}: f32 = ${fmtF32(l.value)};`);
+        break;
+      case "rem":
+        g.plain.push(`pub const ${rustIdent(rest)}: f32 = ${fmtF32(l.value * ROOT_PX)};`);
         break;
       case "ms": {
         let name = rustIdent(rest);
@@ -822,6 +931,7 @@ function rustOutput(leaves: Leaf[]): string {
         g.plain.push(`pub const ${rustIdent(rest)}: u32 = ${l.value};`);
         break;
       case "shadow":
+      case "shadow-layers":
         break;
       default:
         fail(`internal: unknown leaf kind ${l.kind}`);
@@ -914,6 +1024,15 @@ const TOKEN_GROUPS = new Set([
   "ramp",
   "focus",
   "icon",
+  "font-size",
+  "font-weight",
+  "leading",
+  "tracking",
+  "z-index",
+  "opacity",
+  "duration",
+  "blur",
+  "breakpoint",
 ]);
 
 // Resolves a dotted token path (`color.text.primary`, `space.4`) against tokens.json. Returns the node or undefined.
@@ -1007,12 +1126,15 @@ export function checkUtilities(
       if (def[k] !== undefined && !shades.has(def[k]))
         err(`palette role ${role}.${k} ${def[k]} is not a shade`);
   }
-  // Font weights must be the weights of some type composite.
-  const typeWeights = new Set<number>();
-  for (const [k, node] of Object.entries<any>(tokens.type ?? {}))
-    if (k !== "$type") typeWeights.add(node.$value?.fontWeight);
-  for (const [k, w] of Object.entries<number>(scales.fontWeight?.keys ?? {}))
-    if (!typeWeights.has(w)) err(`fontWeight ${k}=${w} is not a weight of any type token`);
+  // Every weight a type composite uses must be a font-weight token (the fontWeight scale keys are checked above).
+  const weightTokens = new Set<number>(
+    Object.values<any>(tokens["font-weight"] ?? {}).map((node) => node.$value),
+  );
+  for (const [k, node] of Object.entries<any>(tokens.type ?? {})) {
+    const w = node.$value?.fontWeight;
+    if (w !== undefined && !weightTokens.has(w))
+      err(`type ${k} uses weight ${w}, which is not a font-weight token`);
+  }
 
   // Groups and conflict table.
   const groups = new Set<string>(Object.keys(spec.groups ?? {}));

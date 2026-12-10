@@ -123,30 +123,30 @@
       "name": "sm",
       "kind": "viewport",
       "platform": "shared",
-      "source": "size.breakpoint.phone",
-      "threshold": "640px",
-      "note": "owner to confirm sm = phone breakpoint"
+      "source": "breakpoint.sm",
+      "threshold": "40rem",
+      "note": "Same value as size.breakpoint.phone (640px). Owner to unify the two tokens."
     },
     {
       "name": "md",
       "kind": "viewport",
       "platform": "shared",
-      "source": null,
-      "note": "no breakpoint token; owner to set"
+      "source": "breakpoint.md",
+      "threshold": "48rem"
     },
     {
       "name": "lg",
       "kind": "viewport",
       "platform": "shared",
-      "source": null,
-      "note": "no breakpoint token; owner to set"
+      "source": "breakpoint.lg",
+      "threshold": "64rem"
     },
     {
       "name": "xl",
       "kind": "viewport",
       "platform": "shared",
-      "source": null,
-      "note": "no breakpoint token; owner to set"
+      "source": "breakpoint.xl",
+      "threshold": "80rem"
     },
     {
       "name": "first",
@@ -250,12 +250,42 @@
         "4": "space.4",
         "5": "space.5",
         "6": "space.6",
+        "7": "space.7",
         "8": "space.8",
+        "9": "space.9",
         "10": "space.10",
+        "11": "space.11",
         "12": "space.12",
-        "px": 1
+        "13": "space.13",
+        "14": "space.14",
+        "16": "space.16",
+        "18": "space.18",
+        "20": "space.20",
+        "24": "space.24",
+        "28": "space.28",
+        "32": "space.32",
+        "36": "space.36",
+        "40": "space.40",
+        "44": "space.44",
+        "48": "space.48",
+        "52": "space.52",
+        "56": "space.56",
+        "60": "space.60",
+        "64": "space.64",
+        "72": "space.72",
+        "80": "space.80",
+        "96": "space.96",
+        "px": 1,
+        "0.5": "space.0-5",
+        "1.5": "space.1-5",
+        "2.5": "space.2-5",
+        "3.5": "space.3-5",
+        "4.5": "space.4-5",
+        "5.5": "space.5-5",
+        "6.5": "space.6-5",
+        "7.5": "space.7-5"
       },
-      "note": "px is the literal 1px; the other keys are space.* tokens. Negative values: margins, space-x/y, translate, rotate"
+      "note": "px is the literal 1px; the other keys are space.* tokens (space.unit is the 0.25rem base). Numeric utilities in UnoCSS are calc(var(--spacing) * N), so the base unit is what the web reads. Negative values: margins, space-x/y, translate, rotate. Named spacing (md, sm, xs, xl, 2xl, ...) has no token yet."
     },
     "controlSize": {
       "source": "size.control",
@@ -276,8 +306,17 @@
         "r8": "radius.r8",
         "control": "radius.control",
         "surface": "radius.surface",
-        "pill": "radius.pill"
-      }
+        "pill": "radius.pill",
+        "xs": "radius.xs",
+        "sm": "radius.sm",
+        "md": "radius.md",
+        "lg": "radius.lg",
+        "xl": "radius.xl",
+        "2xl": "radius.2xl",
+        "3xl": "radius.3xl",
+        "full": "radius.full"
+      },
+      "note": "r4, r6, r8 are the existing tokens; sm, md, lg are references to them. default (bare rounded) is in tokens and reached by the rounded keyword."
     },
     "borderWidth": {
       "source": "literal",
@@ -348,18 +387,31 @@
       }
     },
     "fontWeight": {
-      "source": "type",
+      "source": "font-weight",
       "keys": {
-        "normal": 400,
-        "medium": 500,
-        "semibold": 600
+        "thin": "font-weight.thin",
+        "extralight": "font-weight.extralight",
+        "light": "font-weight.light",
+        "normal": "font-weight.normal",
+        "medium": "font-weight.medium",
+        "semibold": "font-weight.semibold",
+        "bold": "font-weight.bold",
+        "extrabold": "font-weight.extrabold",
+        "black": "font-weight.black"
       },
-      "note": "values of the type composites' fontWeight; bold and heavier have no token"
+      "note": "font-weight tokens. Every type composite weight must be one of them."
     },
     "leading": {
-      "source": null,
-      "keys": {},
-      "note": "no unitless line-height tokens; arbitrary values only"
+      "source": "leading",
+      "keys": {
+        "none": "leading.none",
+        "tight": "leading.tight",
+        "snug": "leading.snug",
+        "normal": "leading.normal",
+        "relaxed": "leading.relaxed",
+        "loose": "leading.loose"
+      },
+      "note": "unitless line-height ratios. Numeric leading (leading-6) has no token yet."
     },
     "lineClamp": {
       "source": "literal",
@@ -370,9 +422,16 @@
       }
     },
     "tracking": {
-      "source": null,
-      "keys": {},
-      "note": "no letter-spacing tokens; arbitrary values only"
+      "source": "tracking",
+      "keys": {
+        "tighter": "tracking.tighter",
+        "tight": "tracking.tight",
+        "normal": "tracking.normal",
+        "wide": "tracking.wide",
+        "wider": "tracking.wider",
+        "widest": "tracking.widest"
+      },
+      "note": "letter-spacing in em."
     },
     "decoration": {
       "source": null,
@@ -460,57 +519,67 @@
       }
     },
     "zIndex": {
-      "source": "literal",
+      "source": "z-index",
       "keys": {
-        "0": 0,
-        "1": 1,
-        "2": 2,
-        "3": 3,
-        "10": 10,
-        "20": 20,
-        "30": 30,
-        "40": 40,
-        "50": 50
+        "0": "z-index.0",
+        "1": "z-index.1",
+        "2": "z-index.2",
+        "3": "z-index.3",
+        "10": "z-index.10",
+        "20": "z-index.20",
+        "30": "z-index.30",
+        "40": "z-index.40",
+        "50": "z-index.50"
       },
-      "note": "stacking literals; no z tokens"
+      "note": "stacking tokens (integers)."
     },
     "opacity": {
-      "source": "literal",
+      "source": "opacity",
       "keys": {
-        "0": 0,
-        "5": 5,
-        "10": 10,
-        "15": 15,
-        "20": 20,
-        "25": 25,
-        "30": 30,
-        "40": 40,
-        "50": 50,
-        "60": 60,
-        "70": 70,
-        "75": 75,
-        "80": 80,
-        "85": 85,
-        "90": 90,
-        "95": 95,
-        "100": 100
+        "0": "opacity.0",
+        "5": "opacity.5",
+        "10": "opacity.10",
+        "15": "opacity.15",
+        "20": "opacity.20",
+        "25": "opacity.25",
+        "30": "opacity.30",
+        "40": "opacity.40",
+        "50": "opacity.50",
+        "60": "opacity.60",
+        "70": "opacity.70",
+        "75": "opacity.75",
+        "80": "opacity.80",
+        "85": "opacity.85",
+        "90": "opacity.90",
+        "95": "opacity.95",
+        "100": "opacity.100"
       },
-      "note": "percent literals; no opacity tokens"
+      "note": "opacity tokens: percent keys, unitless values."
     },
     "duration": {
       "source": "motion",
       "keys": {
+        "75": "duration.75",
+        "150": "duration.150",
+        "200": "duration.200",
+        "300": "duration.300",
+        "500": "duration.500",
         "fast": "motion.fast",
         "base": "motion.base",
         "slow": "motion.slow",
         "loop": "motion.loop"
-      }
+      },
+      "note": "motion.fast/base/slow/loop, plus numeric durations in ms."
     },
     "ease": {
       "source": "motion",
       "keys": {
         "standard": "motion.ease-standard",
-        "enter": "motion.ease-enter"
+        "enter": "motion.ease-enter",
+        "linear": "motion.ease-linear",
+        "in": "motion.ease-in",
+        "out": "motion.ease-out",
+        "in-out": "motion.ease-in-out"
       }
     },
     "translate": {
@@ -566,8 +635,15 @@
     "shadow": {
       "source": "shadow",
       "keys": {
-        "overlay": "shadow.overlay"
-      }
+        "overlay": "shadow.overlay",
+        "sm": "shadow.sm",
+        "md": "shadow.md",
+        "lg": "shadow.lg",
+        "xl": "shadow.xl",
+        "2xl": "shadow.2xl",
+        "inner": "shadow.inner"
+      },
+      "note": "Layered shadows. The bare shadow keyword is shadow.default."
     },
     "colour": {
       "source": "color (roles) + ramp (palettes)",
@@ -692,6 +768,38 @@
         }
       },
       "keywords": ["transparent", "current"]
+    },
+    "fontSize": {
+      "source": "font-size",
+      "keys": {
+        "xs": "font-size.xs",
+        "sm": "font-size.sm",
+        "base": "font-size.base",
+        "lg": "font-size.lg",
+        "xl": "font-size.xl",
+        "2xl": "font-size.2xl",
+        "3xl": "font-size.3xl",
+        "4xl": "font-size.4xl",
+        "5xl": "font-size.5xl",
+        "6xl": "font-size.6xl",
+        "7xl": "font-size.7xl",
+        "8xl": "font-size.8xl",
+        "9xl": "font-size.9xl"
+      },
+      "note": "font-size and line-height, from the text composites."
+    },
+    "blur": {
+      "source": "blur",
+      "keys": {
+        "xs": "blur.xs",
+        "sm": "blur.sm",
+        "md": "blur.md",
+        "lg": "blur.lg",
+        "xl": "blur.xl",
+        "2xl": "blur.2xl",
+        "3xl": "blur.3xl"
+      },
+      "note": "backdrop-blur amounts. The bare backdrop-blur keyword is blur.default."
     }
   },
   "arbitrary": {
@@ -1863,6 +1971,10 @@
           "prefix": "rounded-bl",
           "values": "radius",
           "group": "rounded-bl"
+        },
+        {
+          "keyword": "rounded",
+          "group": "rounded"
         }
       ]
     },
@@ -1922,6 +2034,11 @@
           "prefix": "text",
           "values": "typeStyle",
           "group": "text-style"
+        },
+        {
+          "prefix": "text",
+          "values": "fontSize",
+          "group": "text-size"
         },
         {
           "prefix": "font",
@@ -2064,7 +2181,7 @@
     {
       "id": "effects",
       "platform": "shared",
-      "note": "Shadow, opacity and backdrop blur. Only one shadow token exists, so shadow-overlay is the only named shadow.",
+      "note": "Shadow, opacity and backdrop blur. Shadows and blur come from the shadow and blur tokens (layers and amounts). shadow-overlay is the modal shadow.",
       "patterns": [
         {
           "keyword": "shadow-overlay",
@@ -2088,6 +2205,20 @@
           "values": "blendMode",
           "group": "mix-blend",
           "platform": "web"
+        },
+        {
+          "keyword": "shadow",
+          "group": "shadow"
+        },
+        {
+          "prefix": "shadow",
+          "values": "shadow",
+          "group": "shadow"
+        },
+        {
+          "prefix": "backdrop-blur",
+          "values": "blur",
+          "group": "backdrop-blur"
         }
       ]
     },
@@ -2576,57 +2707,21 @@
       "family": "measured",
       "prefix": "gap",
       "kind": "value",
-      "names": [
-        "gap-0.5",
-        "gap-1.5",
-        "gap-16",
-        "gap-2.5",
-        "gap-3.5",
-        "gap-4.5",
-        "gap-md",
-        "gap-sm",
-        "gap-xl",
-        "gap-xs"
-      ],
+      "names": ["gap-md", "gap-sm", "gap-xl", "gap-xs"],
       "note": "value with no token and no literal in the scale"
     },
     {
       "family": "measured",
       "prefix": "text",
       "kind": "colour",
-      "names": [
-        "text-2xl",
-        "text-3xl",
-        "text-4xl",
-        "text-5xl",
-        "text-7xl",
-        "text-base",
-        "text-highlighted",
-        "text-inverted",
-        "text-lg",
-        "text-on-scrim",
-        "text-sm",
-        "text-toned",
-        "text-xl",
-        "text-xs"
-      ],
+      "names": ["text-highlighted", "text-inverted", "text-on-scrim", "text-toned"],
       "note": "colour name with no role, intent or palette shade in tokens.json"
     },
     {
       "family": "measured",
       "prefix": "py",
       "kind": "value",
-      "names": [
-        "py-0.5",
-        "py-1.5",
-        "py-16",
-        "py-2.5",
-        "py-24",
-        "py-3.5",
-        "py-32",
-        "py-40",
-        "py-lg"
-      ],
+      "names": ["py-lg"],
       "note": "value with no token and no literal in the scale"
     },
     {
@@ -2638,82 +2733,37 @@
     },
     {
       "family": "measured",
-      "prefix": "pb",
-      "kind": "value",
-      "names": ["pb-2.5", "pb-20", "pb-3.5", "pb-4.5", "pb-5.5", "pb-6.5", "pb-7", "pb-7.5"],
-      "note": "value with no token and no literal in the scale"
-    },
-    {
-      "family": "measured",
       "prefix": "ms",
       "kind": "value",
-      "names": ["ms-0.5", "ms-auto"],
-      "note": "value with no token and no literal in the scale"
-    },
-    {
-      "family": "measured",
-      "prefix": "duration",
-      "kind": "value",
-      "names": ["duration-150", "duration-200", "duration-300", "duration-500", "duration-75"],
+      "names": ["ms-auto"],
       "note": "value with no token and no literal in the scale"
     },
     {
       "family": "measured",
       "prefix": "rounded",
       "kind": "value",
-      "names": [
-        "rounded",
-        "rounded-2xl",
-        "rounded-3xl",
-        "rounded-full",
-        "rounded-lg",
-        "rounded-md",
-        "rounded-sm",
-        "rounded-t",
-        "rounded-xl",
-        "rounded-xs"
-      ],
+      "names": ["rounded-t"],
       "note": "value with no token and no literal in the scale"
     },
     {
       "family": "measured",
       "prefix": "mt",
       "kind": "value",
-      "names": ["mt-0.5", "mt-1.5", "mt-16", "mt-2.5", "mt-2xl", "mt-7"],
+      "names": ["mt-2xl"],
       "note": "value with no token and no literal in the scale"
     },
     {
       "family": "measured",
       "prefix": "ml",
       "kind": "value",
-      "names": ["ml-0.5", "ml-1.5", "ml-auto"],
-      "note": "value with no token and no literal in the scale"
-    },
-    {
-      "family": "measured",
-      "prefix": "h",
-      "kind": "value",
-      "names": [
-        "h-0.5",
-        "h-1.5",
-        "h-16",
-        "h-18",
-        "h-2.5",
-        "h-20",
-        "h-24",
-        "h-3.5",
-        "h-4.5",
-        "h-7",
-        "h-80",
-        "h-9"
-      ],
+      "names": ["ml-auto"],
       "note": "value with no token and no literal in the scale"
     },
     {
       "family": "measured",
       "prefix": "px",
       "kind": "value",
-      "names": ["px-0.5", "px-1.5", "px-2.5", "px-3.5", "px-md", "px-xl", "px-xs"],
+      "names": ["px-md", "px-xl", "px-xs"],
       "note": "value with no token and no literal in the scale"
     },
     {
@@ -2727,96 +2777,35 @@
       "family": "measured",
       "prefix": "shadow",
       "kind": "colour",
-      "names": [
-        "shadow",
-        "shadow-2xl",
-        "shadow-inner",
-        "shadow-lg",
-        "shadow-md",
-        "shadow-sm",
-        "shadow-xl",
-        "shadow-xs"
-      ],
+      "names": ["shadow-xs"],
       "note": "colour name with no role, intent or palette shade in tokens.json"
-    },
-    {
-      "family": "measured",
-      "prefix": "size",
-      "kind": "value",
-      "names": [
-        "size-1.5",
-        "size-11",
-        "size-13",
-        "size-14",
-        "size-16",
-        "size-2.5",
-        "size-20",
-        "size-24",
-        "size-3.5",
-        "size-4.5",
-        "size-7",
-        "size-9"
-      ],
-      "note": "value with no token and no literal in the scale"
     },
     {
       "family": "measured",
       "prefix": "font",
       "kind": "value",
-      "names": ["font-bold", "font-extrabold", "font-heading"],
+      "names": ["font-heading"],
       "note": "value with no token and no literal in the scale"
     },
     {
       "family": "measured",
       "prefix": "leading",
       "kind": "value",
-      "names": ["leading-6", "leading-none", "leading-normal", "leading-relaxed", "leading-tight"],
+      "names": ["leading-6"],
       "note": "value with no token and no literal in the scale"
     },
     {
       "family": "measured",
       "prefix": "w",
       "kind": "value",
-      "names": [
-        "w-0.5",
-        "w-1.5",
-        "w-11",
-        "w-13",
-        "w-14",
-        "w-16",
-        "w-2.5",
-        "w-24",
-        "w-3.5",
-        "w-4.5",
-        "w-48",
-        "w-64",
-        "w-7",
-        "w-72",
-        "w-80",
-        "w-9",
-        "w-max"
-      ],
-      "note": "value with no token and no literal in the scale"
-    },
-    {
-      "family": "measured",
-      "prefix": "my",
-      "kind": "value",
-      "names": ["my-0.5"],
-      "note": "value with no token and no literal in the scale"
-    },
-    {
-      "family": "measured",
-      "prefix": "tracking",
-      "kind": "value",
-      "names": ["tracking-tight", "tracking-wide", "tracking-wider", "tracking-widest"],
+      "names": ["w-max"],
       "note": "value with no token and no literal in the scale"
     },
     {
       "family": "measured",
       "prefix": "max-h",
       "kind": "value",
-      "names": ["max-h-48", "max-h-60", "max-h-64", "max-h-screen"],
+      "names": ["max-h-screen"],
       "note": "value with no token and no literal in the scale"
     },
     {
@@ -2831,11 +2820,9 @@
       "prefix": "max-w",
       "kind": "value",
       "names": [
-        "max-w-16",
         "max-w-2xl",
         "max-w-3xl",
         "max-w-4xl",
-        "max-w-64",
         "max-w-90rem",
         "max-w-lg",
         "max-w-md",
@@ -2849,7 +2836,7 @@
       "family": "measured",
       "prefix": "p",
       "kind": "value",
-      "names": ["p-0.5", "p-1.5", "p-2.5", "p-3.5", "p-4.5", "p-7", "p-md", "p-sm"],
+      "names": ["p-md", "p-sm"],
       "note": "value with no token and no literal in the scale"
     },
     {
@@ -2861,33 +2848,9 @@
     },
     {
       "family": "measured",
-      "prefix": "-me",
-      "kind": "value",
-      "names": ["-me-1.5", "-me-2.5", "-me-3.5"],
-      "note": "value with no token and no literal in the scale"
-    },
-    {
-      "family": "measured",
       "prefix": "min-w",
       "kind": "value",
-      "names": [
-        "min-w-16",
-        "min-w-32",
-        "min-w-36",
-        "min-w-40",
-        "min-w-44",
-        "min-w-52",
-        "min-w-64",
-        "min-w-7",
-        "min-w-full"
-      ],
-      "note": "value with no token and no literal in the scale"
-    },
-    {
-      "family": "measured",
-      "prefix": "ease-in",
-      "kind": "value",
-      "names": ["ease-in-out"],
+      "names": ["min-w-full"],
       "note": "value with no token and no literal in the scale"
     },
     {
@@ -2903,13 +2866,6 @@
       "kind": "colour",
       "names": ["ring-inverted", "ring-on-scrim"],
       "note": "colour name with no role, intent or palette shade in tokens.json"
-    },
-    {
-      "family": "measured",
-      "prefix": "m",
-      "kind": "value",
-      "names": ["m-0.5"],
-      "note": "value with no token and no literal in the scale"
     },
     {
       "family": "measured",
@@ -2934,13 +2890,6 @@
     },
     {
       "family": "measured",
-      "prefix": "backdrop-blur",
-      "kind": "value",
-      "names": ["backdrop-blur-2xl", "backdrop-blur-md", "backdrop-blur-sm", "backdrop-blur-xs"],
-      "note": "value with no token and no literal in the scale"
-    },
-    {
-      "family": "measured",
       "prefix": "stroke",
       "kind": "colour",
       "names": ["stroke-1", "stroke-2", "stroke-default", "stroke-on-scrim"],
@@ -2957,7 +2906,7 @@
       "family": "measured",
       "prefix": "pl",
       "kind": "value",
-      "names": ["pl-9", "pl-md"],
+      "names": ["pl-md"],
       "note": "value with no token and no literal in the scale"
     },
     {
@@ -2966,62 +2915,6 @@
       "kind": "colour",
       "names": ["via-highlighted", "via-inverted"],
       "note": "colour name with no role, intent or palette shade in tokens.json"
-    },
-    {
-      "family": "measured",
-      "prefix": "gap-y",
-      "kind": "value",
-      "names": ["gap-y-0.5", "gap-y-1.5", "gap-y-24"],
-      "note": "value with no token and no literal in the scale"
-    },
-    {
-      "family": "measured",
-      "prefix": "rounded-s",
-      "kind": "value",
-      "names": ["rounded-s-lg"],
-      "note": "value with no token and no literal in the scale"
-    },
-    {
-      "family": "measured",
-      "prefix": "rounded-e",
-      "kind": "value",
-      "names": ["rounded-e-lg"],
-      "note": "value with no token and no literal in the scale"
-    },
-    {
-      "family": "measured",
-      "prefix": "rounded-t",
-      "kind": "value",
-      "names": ["rounded-t-lg"],
-      "note": "value with no token and no literal in the scale"
-    },
-    {
-      "family": "measured",
-      "prefix": "rounded-b",
-      "kind": "value",
-      "names": ["rounded-b-lg"],
-      "note": "value with no token and no literal in the scale"
-    },
-    {
-      "family": "measured",
-      "prefix": "min-h",
-      "kind": "value",
-      "names": ["min-h-14", "min-h-16", "min-h-40"],
-      "note": "value with no token and no literal in the scale"
-    },
-    {
-      "family": "measured",
-      "prefix": "me",
-      "kind": "value",
-      "names": ["me-1.5"],
-      "note": "value with no token and no literal in the scale"
-    },
-    {
-      "family": "measured",
-      "prefix": "pt",
-      "kind": "value",
-      "names": ["pt-16"],
-      "note": "value with no token and no literal in the scale"
     },
     {
       "family": "measured",
@@ -3049,13 +2942,6 @@
       "prefix": "origin",
       "kind": "value",
       "names": ["origin-center"],
-      "note": "value with no token and no literal in the scale"
-    },
-    {
-      "family": "measured",
-      "prefix": "pr",
-      "kind": "value",
-      "names": ["pr-11", "pr-16", "pr-9"],
       "note": "value with no token and no literal in the scale"
     },
     {
@@ -3095,13 +2981,6 @@
     },
     {
       "family": "measured",
-      "prefix": "ease",
-      "kind": "value",
-      "names": ["ease-out"],
-      "note": "value with no token and no literal in the scale"
-    },
-    {
-      "family": "measured",
       "prefix": "underline-offset",
       "kind": "value",
       "names": ["underline-offset-4"],
@@ -3111,28 +2990,7 @@
       "family": "measured",
       "prefix": "ps",
       "kind": "value",
-      "names": ["ps-9", "ps-xs"],
-      "note": "value with no token and no literal in the scale"
-    },
-    {
-      "family": "measured",
-      "prefix": "pe",
-      "kind": "value",
-      "names": ["pe-5.5", "pe-6.5", "pe-7", "pe-7.5"],
-      "note": "value with no token and no literal in the scale"
-    },
-    {
-      "family": "measured",
-      "prefix": "mb",
-      "kind": "value",
-      "names": ["mb-1.5"],
-      "note": "value with no token and no literal in the scale"
-    },
-    {
-      "family": "measured",
-      "prefix": "mr",
-      "kind": "value",
-      "names": ["mr-1.5"],
+      "names": ["ps-xs"],
       "note": "value with no token and no literal in the scale"
     }
   ],
