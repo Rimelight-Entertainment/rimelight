@@ -7,7 +7,6 @@
   },
   "excluded": null,
   "description": "A text label bound to a form control by id.",
-  "aliases": [],
   "props": [
     {
       "name": "for",

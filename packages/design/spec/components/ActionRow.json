@@ -8,7 +8,6 @@
   },
   "excluded": null,
   "description": "Confirm and cancel row used beside dialogs and forms.",
-  "aliases": [],
   "props": [],
   "slots": [],
   "events": [],

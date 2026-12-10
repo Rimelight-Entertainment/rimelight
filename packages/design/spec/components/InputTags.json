@@ -6,8 +6,7 @@
     "slint": "planned"
   },
   "excluded": null,
-  "description": "A field that turns typed entries into removable tags.",
-  "aliases": [],
+  "description": "A field that turns typed entries into removable tags (folds TagsInput). Each tag is a Chip.",
   "props": [
     {
       "name": "items",
@@ -44,6 +43,24 @@
       "type": "palette",
       "default": "primary",
       "description": "Palette for tags."
+    },
+    {
+      "name": "size",
+      "type": "size",
+      "default": "md",
+      "description": "Field height and text size."
+    },
+    {
+      "name": "disabled",
+      "type": "bool",
+      "default": false,
+      "description": "Not editable."
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "default": "",
+      "description": "Accessible name of the field."
     }
   ],
   "model": [

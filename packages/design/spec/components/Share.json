@@ -8,7 +8,6 @@
   },
   "excluded": null,
   "description": "Web share button; no typed props in the types file.",
-  "aliases": [],
   "props": [],
   "slots": [],
   "events": [],

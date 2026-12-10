@@ -8,7 +8,6 @@
   },
   "excluded": null,
   "description": "Web listbox props not extracted from types.",
-  "aliases": [],
   "props": [],
   "slots": [],
   "events": [],

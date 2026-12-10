@@ -18,7 +18,7 @@ Class key: **Replace** = copy of a library component; delete it and use the libr
 **Promote** = a shared pattern or one the library lacks; it moves into the library and every copy merges. **Shell** =
 native window or frame; moves to `rimelight_shell`, one copy. **Domain** = feature UI, built only from library and shell parts.
 
-Library names checked (Slint `rimelight_ui`; there is no Slint `Badge`, the part is `Tag`): Accordion, ActionRow,
+Library names checked (Slint `rimelight_ui`; there is no Slint `Badge`, the part is `Tag`; 2026-12-10: `Tag` is renamed `Chip`, `Sheet` becomes `Slideover`, and the folds in README section 7 apply): Accordion, ActionRow,
 AttachmentGrid, AttachmentTile, Avatar, AvatarStack, BarChart, Button, ButtonGroup, Card, CalendarGrid, Checkbox, ColorField,
 ColorPicker, Combobox, CommandPalette, ConfirmDialog, ContextMenu, DatePicker, DescriptionList, Divider, DropdownMenu,
 EmptyState, ErrorState, Field, FileKindTile, FilterBar, Form, IconButton, ImageViewer, Input, List, Modal, ModalDialog,
@@ -56,7 +56,7 @@ Clashes with library names (4.11 rule: an app may not define a name matching a l
 | `ConfirmDialog` | `ConfirmDialog` | Media `apps/desktop/ui/widgets.slint:85` | Replace (12 uses) |
 | `EmptyState` | `EmptyState` | Media `apps/desktop/ui/widgets.slint:260` | Replace (23 uses) |
 | `StatusBar` | `StatusBar` | Media `apps/desktop/ui/widgets.slint:153` | Replace (10 uses) |
-| `Chip` (alias in 4.11 rule) | none; `Tag` is the library part | Media `apps/desktop/ui/image_page.slint:62` | Replace with `Tag`, delete |
+| `Chip` (no aliases, 2026-12-10) | none; `Chip` is the removable tag (Slint `Tag`) | Media `apps/desktop/ui/image_page.slint:62` | Replace with `Badge` (static), delete |
 
 Other names used by two or more app files (not library clashes, but they must become one copy): `AppWindow` (3 apps,
 each its own root window, allowed), `PanelField` (2 Space files), `ColumnTitle` (Space, Media), `SetupWindow` (Media,
@@ -87,9 +87,9 @@ Personal), `UpdateWindow` (Space, Personal), `WorkspaceSwitchRow` (Space, Person
 | Modal | areas/content/ui/home.slint:88 | modal dialog (private copy) | 0 | Replace | `Modal`. Clash, delete the copy |
 | ContentHomePage | areas/content/ui/home.slint:124 | content home | 2 | Domain | page |
 | ToolbarRule | areas/content/ui/page.slint:62 | rule in a toolbar | 0 | Replace | `Divider`; `class` "bg-border" |
-| FormatButton | areas/content/ui/page.slint:69 | format toggle | 0 | Replace | `Button` with `active` in a `ButtonGroup` (D9) |
+| FormatButton | areas/content/ui/page.slint:69 | format toggle | 0 | Replace | `Button` with `active` in a `FieldGroup` (D9) |
 | PanelField | areas/content/ui/page.slint:103 | label over input in side panel | 1 | Replace | `Field`. Same name as the projects copy (merge) |
-| StatusTag | areas/content/ui/page.slint:116 | status label | 0 | Replace | `Tag` (static); colour via `class` |
+| StatusTag | areas/content/ui/page.slint:116 | status label | 0 | Replace | `Badge` (static); colour via `class` |
 | ContentPageView | areas/content/ui/page.slint:139 | content editor page | 2 | Domain | page |
 | ContentReviewsPage | areas/content/ui/reviews.slint:23 | reviews | 2 | Domain | page |
 | HomeRow | areas/home/ui/home.slint:56 | row in a recent list | 0 | Replace | `RecentRow` inside `RecentList` |
@@ -142,7 +142,7 @@ Personal), `UpdateWindow` (Space, Personal), `WorkspaceSwitchRow` (Space, Person
 | HomePage | home.slint:8 | home | 3 | Domain | page (Space also has `HomePage`) |
 | Swatch | image_page.slint:17 | colour swatch | 0 | Promote | colour picker set (`ColorPicker` swatches) |
 | Handle | image_page.slint:35 | drag handle | 1 | Promote | resize handle (`SplitPane` / `ResizablePanel`) |
-| Chip | image_page.slint:62 | status chip | 1 | Replace | `Tag`. Clash, delete |
+| Chip | image_page.slint:62 | status chip | 1 | Replace | `Badge`. Clash, delete |
 | PickerField | image_page.slint:90 | colour field | 0 | Replace | `ColorField` |
 | ImagePage | image_page.slint:112 | image page | 1 | Domain | page |
 | TrackRow | media_page.slint:17 | row in track popup | 0 | Promote | media controls (web Audio/Video) |
@@ -166,8 +166,8 @@ Personal), `UpdateWindow` (Space, Personal), `WorkspaceSwitchRow` (Space, Person
 | Tree | text_page.slint:283 | file tree | 13 | Replace | `Tree`. Clash, delete |
 | TextPage | text_page.slint:303 | text page | 1 | Domain | page |
 | VoicePage | voice_page.slint:16 | voice page | 1 | Domain | page |
-| ToolButton | widgets.slint:31 | icon button (inherits `IconButton`) | 8 | Replace | `IconButton` / Button with `icon` |
-| StageIconButton | widgets.slint:37 | icon button on the stage | 3 | Replace | `IconButton`; `class` for stage colours |
+| ToolButton | widgets.slint:31 | icon button (inherits `IconButton`) | 8 | Replace | Button with `icon` and `tooltip` (D9) |
+| StageIconButton | widgets.slint:37 | icon button on the stage | 3 | Replace | Button with `icon`; `class` for stage colours |
 | ConfirmDialog | widgets.slint:85 | confirm dialog | 12 | Replace | `ConfirmDialog`. Clash, delete |
 | StatusBar | widgets.slint:153 | status bar | 10 | Replace | `StatusBar`. Clash, delete |
 | ColourLoupe | widgets.slint:214 | colour loupe | 2 | Promote | colour picker set (`ColorPicker` parts) |
@@ -267,9 +267,9 @@ Personal), `UpdateWindow` (Space, Personal), `WorkspaceSwitchRow` (Space, Person
 | CanvasPoppedOut | ui/canvas-overlays.slint:729 | popped-out canvas frame | 1 | Shell | popout frame (with `CanvasPopout`) |
 | CanvasPopout | ui/canvas-popout.slint:19 | popout window | 7 | Shell | popout frame |
 | CanvasHandle | ui/canvas.slint:31 | resize handle | 0 | Promote | resize handle (with `Handle`, `TrimHandle`) |
-| CanvasChip | ui/canvas.slint:40 | status chip | 0 | Replace | `Tag` |
-| CanvasBusyChip | ui/canvas.slint:61 | busy chip | 0 | Promote | `Tag` + `Spinner` (busy state) |
-| CanvasToolButton | ui/canvas.slint:101 | tool icon button (inherits `IconButton`) | 0 | Replace | `IconButton` |
+| CanvasChip | ui/canvas.slint:40 | status chip | 0 | Replace | `Badge` |
+| CanvasBusyChip | ui/canvas.slint:61 | busy chip | 0 | Promote | `Badge` + `Spinner` (busy state) |
+| CanvasToolButton | ui/canvas.slint:101 | tool icon button (inherits `IconButton`) | 0 | Replace | Button with `icon` and `tooltip` |
 | CanvasPage | ui/canvas.slint:112 | canvas page | 8 | Domain | page |
 
 ### `packages/audit_ui`
@@ -279,7 +279,7 @@ Personal), `UpdateWindow` (Space, Personal), `WorkspaceSwitchRow` (Space, Person
 | AuditFilterField | ui/audit.slint:188 | filter input | 0 | Replace | `Field` inside `FilterBar` |
 | AuditFilterBar | ui/audit.slint:213 | filter bar | 2 | Replace | `FilterBar` |
 | AuditSavedFilters | ui/audit.slint:320 | saved filters row | 2 | Domain | composes `Button` |
-| AuditExportButtons | ui/audit.slint:356 | export buttons | 2 | Replace | `ButtonGroup` |
+| AuditExportButtons | ui/audit.slint:356 | export buttons | 2 | Replace | `FieldGroup` with Buttons using `active` |
 | AuditVerifyPanel | ui/audit.slint:392 | hash-chain verify panel | 2 | Domain | feature |
 | AuditSwitch | ui/audit.slint:421 | switch row | 2 | Replace | `Switch` |
 | AuditEventDetail | ui/audit.slint:441 | event detail | 0 | Domain | composes `DescriptionList` |
@@ -307,7 +307,7 @@ Personal), `UpdateWindow` (Space, Personal), `WorkspaceSwitchRow` (Space, Person
 
 | Name | File (line) | Renders | Used in | Class | Target / note |
 | ---- | ----------- | ------- | ------: | ----- | ------------- |
-| PriorityWord | ui/todos.slint:41 | priority label | 0 | Replace | `Tag` |
+| PriorityWord | ui/todos.slint:41 | priority label | 0 | Replace | `Badge` |
 | TodoRowItem | ui/todos.slint:53 | todo row | 0 | Replace | `ActionRow` with `Checkbox` |
 | TodoSection | ui/todos.slint:174 | todo section | 0 | Domain | composes `Section` |
 | TodosPage | ui/todos.slint:205 | todos page | 5 | Domain | page |
@@ -361,7 +361,7 @@ Each entry names the target and the copies that merge into it.
 | P4 | Media controls | Media `TrackRow`, `TrackPopup`, `SubtitlePopup`, `SpeedPopup`, `WaveBars` | web Audio and Video parts; `DropdownMenu` for popups |
 | P5 | Markdown editor | Media `Editor`, `MdLine`, `Preview` | web `Editor` (and `Prose` for the preview) |
 | P6 | File upload | Drive `DriveUploadsPanel` (list), `DriveDropOverlay` (drop zone) | new `FileUpload` (drop zone + list parts) in `rimelight_ui`; web `FileUpload` |
-| P7 | Busy chip | `CanvasBusyChip` | `Tag` with a busy state (`Spinner`) |
+| P7 | Busy chip | `CanvasBusyChip` | `Badge` with a busy state (`Spinner`) |
 | P8 | Feature duplicates | Space and Personal `AssetsPage`, `AssetsDialogs` | `drive_ui` (one copy) |
 | P9 | Shell duplicates | `WorkspaceSwitchRow` (2), `FocusOverlay` (2), `UpdateWindow` (2), `SetupWindow` (2), `BackendUpdateOverlay`, trays (3), popout frames (2) | `rimelight_shell` (one copy each) |
 
@@ -376,8 +376,8 @@ above and are not promotions.
   `TodoRowItem` to `ActionRow`. Only shapes the library cannot express stay Promote.
 - `CountBars` and `AuditBarList` are Replace to `BarChart`. `AuditLogTable` and `SortHeader` are Replace to `Table`.
 - `FormField` (Space) is Replace to `Field`. `PlaceholderPage` is Replace to `EmptyState`. `ProfilePresenceDot` is Replace to `PresenceDot`.
-- `ToolButton`, `StageIconButton`, `CanvasToolButton` are Replace to `IconButton`.
-- Slint has no `Badge`. The library part is `Tag`. The web canonical in section 7 is `Badge` (static) or `Chip` (removable).
+- `ToolButton`, `StageIconButton`, `CanvasToolButton` are Replace to Button with `icon` and `tooltip` (IconButton folded, D9).
+- Slint `Tag` is renamed `Chip` (removable). `Badge` is the static label (2026-12-10). Section 7 has the same split.
   Decision 3 below.
 - The 4.11 Domain list missed `CanvasPoppedOut`, `RecBar` and `SnipWindow` (native windows, kept Domain or Shell as shown).
 
@@ -388,10 +388,10 @@ Grouped. Each has a recommendation. The top 10 are marked with a leading number.
 ### Clashes and naming
 
 1. **Delete the six app copies that clash with library names** (`Modal`, `Tree`, `Section`, `ConfirmDialog`, `EmptyState`,
-   `StatusBar`) and the `Chip` alias. **Recommendation: yes.** These are the 4.11 rule. Media uses `EmptyState` 23 times and
+   `StatusBar`) and the `Chip` name clash. **Recommendation: yes.** These are the 4.11 rule. Media uses `EmptyState` 23 times and
    `ConfirmDialog` 12 times, so the swap is mechanical.
 2. **Slint `Tag` vs web `Chip`/`Badge`.** The library has `Tag`; section 7 says `Chip` or `Badge`. **Recommendation:** add
-   `Badge` (static) and `Chip` (removable) in Slint, and keep `Tag` as an alias for one release. This matches section 7.
+   `Badge` (static) and `Chip` (removable) in Slint, and no aliases (2026-12-10): `Tag` is renamed `Chip`. This matches section 7.
 
 ### Promote
 

@@ -8,19 +8,12 @@
   },
   "excluded": null,
   "description": "Web-only before and after slider.",
-  "aliases": [],
   "props": [
     {
       "name": "value",
       "type": "float",
-      "default": null,
-      "description": "The current value / position of the divider as a percentage (0 to 100). Controlled mode when provided."
-    },
-    {
-      "name": "defaultValue",
-      "type": "float",
       "default": 50,
-      "description": "The initial default value / position of the divider (0 to 100)."
+      "description": "The current value / position of the divider as a percentage (0 to 100). Controlled mode when provided."
     },
     {
       "name": "min",
@@ -163,17 +156,10 @@
       "description": ""
     },
     {
-      "name": "aria-label",
+      "name": "ariaLabel",
       "type": "string",
       "default": null,
       "description": "Accessible name for the slider handle.",
-      "tsType": "string"
-    },
-    {
-      "name": "aria-labelledby",
-      "type": "string",
-      "default": null,
-      "description": "Id of the element that labels the slider handle.",
       "tsType": "string"
     },
     {
@@ -222,7 +208,7 @@
     {
       "prop": "value",
       "event": "updateValue",
-      "default": null
+      "default": 50
     }
   ],
   "theme": {

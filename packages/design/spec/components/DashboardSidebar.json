@@ -8,7 +8,6 @@
   },
   "excluded": null,
   "description": "",
-  "aliases": [],
   "props": [
     {
       "name": "side",
@@ -30,26 +29,14 @@
     {
       "name": "collapsed",
       "type": "bool",
-      "default": null,
-      "description": "Controlled collapsed state. Omit to let the component manage it."
-    },
-    {
-      "name": "defaultCollapsed",
-      "type": "bool",
       "default": false,
-      "description": "Initial collapsed state when uncontrolled."
+      "description": "Controlled collapsed state. Omit to let the component manage it."
     },
     {
       "name": "openMobile",
       "type": "bool",
-      "default": null,
-      "description": "Controlled open state of the mobile drawer. Omit to let the component manage it."
-    },
-    {
-      "name": "defaultOpenMobile",
-      "type": "bool",
       "default": false,
-      "description": "Initial open state of the mobile drawer when uncontrolled."
+      "description": "Controlled open state of the mobile drawer. Omit to let the component manage it."
     },
     {
       "name": "menu",
@@ -112,7 +99,7 @@
     {
       "prop": "openMobile",
       "event": "updateOpenMobile",
-      "default": null
+      "default": false
     }
   ],
   "theme": {

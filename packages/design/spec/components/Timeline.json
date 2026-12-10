@@ -7,7 +7,6 @@
   },
   "excluded": null,
   "description": "Dated entries in order, with an active entry; entries before it show as complete. Items from a model. Slint: timeline.slint.",
-  "aliases": [],
   "props": [
     {
       "name": "items",

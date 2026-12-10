@@ -6,8 +6,7 @@
     "slint": "planned"
   },
   "excluded": null,
-  "description": "A row of single-character cells for codes (one-time codes, PINs).",
-  "aliases": [],
+  "description": "A row of single-character cells for codes (one-time codes, PINs). Folds PinInput.",
   "props": [
     {
       "name": "length",

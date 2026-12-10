@@ -8,7 +8,6 @@
   },
   "excluded": null,
   "description": "Web-only typography wrapper.",
-  "aliases": [],
   "props": [],
   "slots": [],
   "events": [],

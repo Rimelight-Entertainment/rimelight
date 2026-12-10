@@ -7,7 +7,6 @@
   },
   "excluded": null,
   "description": "Full-width strip with a message and optional actions, dismissible. Inline in the page; placement (sticky, fixed, hide on scroll) belongs to the app shell. Slint: banner.slint.",
-  "aliases": [],
   "props": [
     {
       "name": "title",
@@ -52,7 +51,7 @@
       "description": "Link target when href is set."
     },
     {
-      "name": "aria-label",
+      "name": "ariaLabel",
       "type": "string",
       "default": "",
       "description": "Accessible name, required when the banner has no title."

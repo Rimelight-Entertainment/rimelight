@@ -7,9 +7,6 @@
   },
   "excluded": null,
   "description": "Dialog over the page with a scrim. Modal overlay: the popup holds `@children`, and header, body and footer are the exported parts ModalHeader, ModalBody and ModalFooter. Confirm is a preset of this component. Slint: spike modal.slint and dialog.slint `Dialog`.",
-  "aliases": [
-    "Dialog"
-  ],
   "props": [
     {
       "name": "size",
@@ -30,12 +27,6 @@
       "type": "bool",
       "default": false,
       "description": "Controlled open state. Bind with `openChange`."
-    },
-    {
-      "name": "defaultOpen",
-      "type": "bool",
-      "default": false,
-      "description": "Initial open state when uncontrolled. Slint: set once."
     },
     {
       "name": "dismissible",
@@ -79,20 +70,10 @@
       "description": "ARIA role. Confirm uses alertdialog."
     },
     {
-      "name": "aria-label",
+      "name": "ariaLabel",
       "type": "string",
       "default": "",
       "description": "Accessible name of the dialog when no ModalHeader title is used."
-    },
-    {
-      "name": "aria-labelledby",
-      "type": "string",
-      "default": "",
-      "description": "Element id that labels the dialog.",
-      "platforms": [
-        "web"
-      ],
-      "reason": "DOM id reference; Slint names the dialog from the ModalHeader title."
     },
     {
       "name": "aria-describedby",
@@ -149,7 +130,7 @@
   "slots": [
     {
       "name": "trigger",
-      "description": "Element in the page that opens the dialog. Typed: receives `open` and `toggle()`. Replaces triggerLabel and triggerSlot.",
+      "description": "Element in the page that opens the dialog. Typed: receives `open` and `toggle()`.",
       "context": {
         "open": "bool",
         "toggle": "callback()"
@@ -180,9 +161,9 @@
     }
   ],
   "parts": [
-    "ModalHeader: props title (string), description (string); @children are trailing actions. Replaces headerSlot, titleSlot, descriptionSlot, actionsSlot.",
-    "ModalBody: @children. Scrolls when the dialog is not scrollable. Replaces bodySlot.",
-    "ModalFooter: @children, placed below the body. Replaces footerSlot."
+    "ModalHeader: props title (string), description (string); @children are trailing actions.",
+    "ModalBody: @children. Scrolls when the dialog is not scrollable.",
+    "ModalFooter: @children, placed below the body."
   ],
   "strings": [
     "close"

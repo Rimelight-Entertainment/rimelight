@@ -8,7 +8,6 @@
   },
   "excluded": null,
   "description": "Browser-style open tabs with drag and pin.",
-  "aliases": [],
   "props": [],
   "slots": [],
   "events": [],

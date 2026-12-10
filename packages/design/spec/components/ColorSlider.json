@@ -8,7 +8,6 @@
   },
   "excluded": null,
   "description": "Web-only channel slider.",
-  "aliases": [],
   "props": [
     {
       "name": "channel",
@@ -29,12 +28,6 @@
       "type": "string",
       "default": null,
       "description": "Controlled hex color. Leave undefined for uncontrolled use."
-    },
-    {
-      "name": "defaultValue",
-      "type": "string",
-      "default": null,
-      "description": "Initial hex color when uncontrolled."
     },
     {
       "name": "disabled",
@@ -72,17 +65,10 @@
       "description": "Keyboard and pointer step size in channel units."
     },
     {
-      "name": "aria-label",
+      "name": "ariaLabel",
       "type": "string",
       "default": null,
       "description": "Accessible name of the slider thumb. Overrides the localized default.",
-      "tsType": "string | undefined"
-    },
-    {
-      "name": "aria-labelledby",
-      "type": "string",
-      "default": null,
-      "description": "Element id that labels the slider thumb.",
       "tsType": "string | undefined"
     },
     {

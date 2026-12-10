@@ -3,11 +3,10 @@
   "category": "data",
   "platforms": {
     "web": "done",
-    "slint": "done"
+    "slint": "in-progress"
   },
   "excluded": null,
-  "description": "A user picture, or initials or an icon when there is no picture. Can show an overlay chip and a badge.",
-  "aliases": [],
+  "description": "A user picture, or initials or an icon when there is no picture. Corner overlays: `badge` marks the corner with a count or status; `indicator` shows a short text bubble on a corner (the old web Chip overlay).",
   "props": [
     {
       "name": "src",
@@ -70,13 +69,13 @@
       "description": "Palette for the badge."
     },
     {
-      "name": "chip",
-      "type": "bool",
-      "default": false,
-      "description": "Shows a Chip on the corner of the avatar."
+      "name": "indicator",
+      "type": "string",
+      "default": "",
+      "description": "Short text bubble on a corner of the avatar, for example a count or a role. Empty shows none."
     },
     {
-      "name": "chipPosition",
+      "name": "indicatorPosition",
       "type": {
         "enum": [
           "top-right",
@@ -85,8 +84,14 @@
           "bottom-left"
         ]
       },
-      "default": "bottom-right",
-      "description": "Corner for the chip."
+      "default": "top-right",
+      "description": "Corner the indicator sits on."
+    },
+    {
+      "name": "indicatorColor",
+      "type": "palette",
+      "default": "primary",
+      "description": "Colour of the indicator."
     }
   ],
   "model": [],
@@ -160,6 +165,6 @@
       "size",
       "presence"
     ],
-    "notes": "Web has more image-load props; Slint presence dot is built in."
+    "notes": "Web has more image-load props; Slint presence dot is built in.\n\nindicator (2026-12-10, from the web Chip overlay) is not in Slint yet."
   }
 }

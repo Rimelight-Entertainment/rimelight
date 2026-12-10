@@ -7,7 +7,6 @@
   },
   "excluded": null,
   "description": "A short static label or count shown inside another element or on its own. Static only; a status dot is StatusDot.",
-  "aliases": [],
   "props": [
     {
       "name": "label",

@@ -7,7 +7,6 @@
   },
   "excluded": null,
   "description": "One notification. Data-driven: its text is the toast record (title, description), so it takes string props like Confirm. Shown by Toaster. Slint: ToastItem in toast.slint, exported as Toast.",
-  "aliases": [],
   "props": [
     {
       "name": "title",

@@ -8,7 +8,6 @@
   },
   "excluded": null,
   "description": "Slint-only grid of AttachmentTile (same file).",
-  "aliases": [],
   "props": [],
   "slots": [],
   "events": [],

@@ -8,7 +8,6 @@
   },
   "excluded": null,
   "description": "",
-  "aliases": [],
   "props": [
     {
       "name": "status",
@@ -31,7 +30,7 @@
       "tsType": "(() => void) | undefined"
     },
     {
-      "name": "aria-label",
+      "name": "ariaLabel",
       "type": "string",
       "default": "\"Send message\" (or \"Stop generating\" while streaming)",
       "description": "Accessible name for the button.",

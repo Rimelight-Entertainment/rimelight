@@ -8,7 +8,6 @@
   },
   "excluded": null,
   "description": "Slint-only icon rail for app sections.",
-  "aliases": [],
   "props": [],
   "slots": [],
   "events": [],

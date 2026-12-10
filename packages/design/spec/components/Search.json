@@ -7,9 +7,6 @@
   },
   "excluded": null,
   "description": "A search trigger that opens a dialog with a query field and result list.",
-  "aliases": [
-    "SearchField"
-  ],
   "props": [
     {
       "name": "placeholder",

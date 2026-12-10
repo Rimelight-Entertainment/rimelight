@@ -11,7 +11,6 @@
     "reason": "Announces client-side (SPA) route changes to screen readers. Native apps have no client-side routes; window titles and focus handle this."
   },
   "description": "Web-only screen-reader route announcement.",
-  "aliases": [],
   "props": [
     {
       "name": "prefix",

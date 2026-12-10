@@ -183,7 +183,7 @@ holds:
   "parts": ["ButtonLabel"],          // exported sub-components
   "theme": { "slots": [ … ], "base": { … }, "variants": { … }, "compoundVariants": [ … ], "defaultVariants": { … } },
   "keyboard": [ { "keys": "Enter Space", "action": "click" } ],
-  "a11y": { "role": "button", "label": "label or aria-label" },
+  "a11y": { "role": "button", "label": "label or ariaLabel" },
   "strings": ["close"]               // built-in texts, keys of the shared locale table
 }
 ```
@@ -197,12 +197,12 @@ holds:
 | Slot               | `leading` (web prop `leadingSlot`) | `slot leading;` (filled `leading << …`) |
 | Default slot       | `children`                       | `@children`                               |
 | Event              | `click` (web prop `onClick`)     | `callback click();`                       |
-| Controlled value   | `open` + `onUpdateOpen` + `defaultOpen` | `in-out property <bool> open` + `callback update-open(bool)` |
+| Controlled value   | `open` + `onUpdateOpen` (one value; no `defaultX` props, 2026-12-10) | `in-out property <bool> open` + `callback update-open(bool)` |
 | Enum value         | `"solid"`                        | `ButtonVariant.solid`                     |
 | Part               | `RLMenuItem`                     | `MenuItem`                                |
 
-The web's `onUpdate:x`/`defaultX` pattern (`controllable.ts`) maps to one `in-out` property: the Slint caller binds it
-two-way (`<=>`) or sets it once, which covers both controlled and uncontrolled use.
+The web's `onUpdate:x` pattern maps to one `in-out` property: the Slint caller binds it two-way (`<=>`). Every
+controlled value is one value; the web `defaultX` props are removed (2026-12-10).
 
 ### Type mapping
 
@@ -217,12 +217,24 @@ two-way (`<=>`) or sets it once, which covers both controlled and uncontrolled u
 | `size`           | `"xs" \| … \| "xl"`            | generated `enum Size`                                         |
 | `icon`           | `string` (icon name)           | `string`, resolved by `Icons.icon-for(name)`                  |
 | `[Struct]`       | `Struct[]`                     | `[Struct]` model                                              |
+| `[string]` (also `[int]`, `[float]`, `[bool]`) | `string[]` | `[string]` array (a model of values, e.g. the `value` of InputMenu or CheckboxGroup) |
 | `date`/`time`    | ISO string                     | `string` (ISO), helpers in Rust                               |
 | optional         | `undefined`                    | the spec default (Slint has no undefined); a three-way choice is an enum with `auto` |
 
 ### Defaults
 
 Every prop has a default in the spec. "Unset" means "the default".
+
+### Rules (owner decisions, 2026-12-10)
+
+- **No aliases.** A spec has no `aliases` field. A renamed concept takes its new name and the old name is removed in the same change.
+- **One controlled value.** `defaultX` props are removed. The controlled prop's `default` is its initial value.
+- **Icons.** `icon` on Button means icon-only: it needs `tooltip` and no `label`. A labelled button uses `leadingIcon` or `trailingIcon`.
+- **Accessible name.** `ariaLabel` is the one accessible-name prop.
+- **Overlays.** `trigger` is a named slot and `open` is the controlled value. `@children` is the only content slot in the popup. Header, body and footer are exported parts (ModalHeader, ModalBody, ModalFooter). Menu rows come from an `items` model, with the DropdownMenuPanel and MenuItemRow parts for custom rows. Web region slots (headerSlot, footerSlot, bodySlot, actionsSlot) and `triggerLabel` are not part of the API.
+- **Slint-pending props.** A prop that is on the web but not yet on Slint is kept in the spec with `"slint": "planned"` on the prop. It is not web-only (D2).
+- **Checkbox.** `checked` is `unchecked`, `checked` or `indeterminate`.
+- **Status.** Only RouteAnnouncer and ErrorBoundary are excluded. The mockups, chat set and marketing blocks are planned on Slint.
 
 ### Platform status and exclusion
 
@@ -232,9 +244,8 @@ Every prop has a default in the spec. "Unset" means "the default".
 
 ### Seeded files
 
-Files written by `seed-spec.ts` add two fields to the shape above, so reviewers can reconcile them with the sources:
+Files written by `seed-spec.ts` add one field to the shape above, so reviewers can reconcile them with the sources:
 
-- `aliases`: yaml names that map to this canonical name (section 7 of the README), empty when none.
 - `seed`: `slintProps` (raw kebab-case Slint prop names from `components.yaml`) and `notes` (the full yaml notes).
 
 Seeded props carry `tsType`, the raw TypeScript type from the meta extractor. A prop whose type is not an unambiguous

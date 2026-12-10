@@ -7,7 +7,6 @@
   },
   "excluded": null,
   "description": "A multi-line text field, optionally growing with its content.",
-  "aliases": [],
   "props": [
     {
       "name": "value",

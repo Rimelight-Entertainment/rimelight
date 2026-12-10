@@ -6,8 +6,7 @@
     "slint": "done"
   },
   "excluded": null,
-  "description": "Ordered steps with an active step and optional panels. Controlled value. Slint: stepper.slint.",
-  "aliases": [],
+  "description": "Ordered steps with an active step and optional panels. Controlled value. Folds Steps: there is no separate Steps component. Slint: stepper.slint.",
   "props": [
     {
       "name": "items",
@@ -20,12 +19,6 @@
       "type": "string",
       "default": "",
       "description": "Active step value. Controlled: bind with `valueChange`. Empty means the first step."
-    },
-    {
-      "name": "defaultValue",
-      "type": "string",
-      "default": "",
-      "description": "Initially active value when uncontrolled."
     },
     {
       "name": "linear",

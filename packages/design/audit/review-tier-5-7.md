@@ -15,7 +15,7 @@ Tiers 1-4 files were not touched. Every file in scope now has `tier` and `catego
 | 6 | 47 | Charts, colour set, FileUpload/AttachmentGrid, media, chat set, editor, marketing, Share, QrCode, User, Tour, Marquee |
 | 7 | 12 | Slint-only: Stat, ActivityFeed, Tile, RecentList, FilterBar, DescriptionList, ViewSwitcher, FileTile, PresenceDot, StatusDot, ActionRow, QuickAction |
 
-Platform-only marks (`excluded`): 5 (see the list at the end).
+Platform-only marks (`excluded`): 5 (see the list at the end). Superseded 2026-12-10: the three mockups are not excluded, so 2 remain (RouteAnnouncer and ErrorBoundary).
 
 Props: 403 props across the 126 files. 108 of them keep type `string` with the raw TypeScript type in `tsType`
 (object types, `Omit<...>`, unions of primitives, model types). These need a type decision per component.
@@ -37,13 +37,13 @@ Decided:
 - Page and its parts (Container, Main, Page, PageHeader, PageBody, PageAside, PageSection), Section, Surround,
   StickySurface, AspectRatio, Grid, LayoutGrid: category layout, parity kept.
 - Header, Footer, Sidebar, Toolbar and the Dashboard parts: category shell or layout, parity kept.
-- Slint shell parts (Rail, StatusBar, TabBar) and page templates (ListPage, BoardPage, DetailPage), SignInScreen,
+- Slint shell parts (Rail, StatusBar, TabBar) and page templates (ListPage, BoardPage, DetailPage; 2026-12-10: not library components, spec files deleted), SignInScreen,
   AccountMenu: web `planned`, parity kept (they are not platform-only).
 
 Owner:
 1. Dashboard* (10 files): web-only today, no Slint twin. Recommendation: keep parity (Slint `planned`). Confirm the
    Dashboard names stay (no canonical name in section 7).
-2. Page/ListPage/BoardPage/DetailPage: four page-level layouts. Recommendation: keep, and decide if the Slint
+2. Page/ListPage/BoardPage/DetailPage: four page-level layouts. Superseded 2026-12-10: not library components; their spec files are deleted. Earlier recommendation: keep, and decide if the Slint
    templates are library parts or stay in `rimelight_shell`. The README shell group says tier 5.
 3. Footer and Header have no zero-prop problem but Header has 6 props and Sidebar 7. Confirm the slot names
    (`leading`, `trailing`, ...) before the Slint side is built.
@@ -65,7 +65,7 @@ Owner:
    These look like site content (rimelight.com) rather than app UI. Recommendation: keep in the library at `planned`
    and confirm with the owner whether they belong in the site package instead. No exclusion set, because the native
    meaning (a card or a price table) exists.
-3. Mockups (BrowserMockup, PhoneMockup, WindowMockup): excluded on Slint, see the list below. Owner confirms.
+3. Mockups (BrowserMockup, PhoneMockup, WindowMockup): excluded on Slint, see the list below. Superseded 2026-12-10: not excluded; Slint planned.
 4. Image, Video, Audio: Audio has 43 props from source, Image 30. Recommendation: keep, and split the playback
    props into a model or theme in phase 5 if the list grows.
 5. Editor and Prose: parity kept (Media already has a markdown editor, so native meaning exists).
@@ -95,16 +95,16 @@ These are not platform-only. They are recorded because the spec files still exis
 | TagsInput | InputTags | section 7 |
 | PinInput | InputPin | section 7 (web name is input-pin) |
 | Tag | Chip (removable) or Badge (static) | section 7 |
-| MoreDrawer | Drawer (phone bottom sheet) | section 7 |
+| MoreDrawer | Drawer (phone bottom sheet); superseded 2026-12-10: Drawer is folded into Slideover, and MoreDrawer's own fold is still open | section 7 |
 | LocaleSelector, ThemeSelector | Select | recommendation only |
 
 ## Platform-only marks (`excluded`, D2): owner confirmation
 
 | Component | Platform | Reason as written in the spec |
 | --------- | -------- | ----------------------------- |
-| BrowserMockup | slint | Draws a browser window frame around web content. A native app is already a window; there is no browser chrome to mock. |
-| PhoneMockup | slint | Draws a phone device frame around a screen. Desktop native apps have no phone device frame to mock. |
-| WindowMockup | slint | Draws a desktop window frame around a screenshot. Native apps are real windows; the mock would be a window inside a window. |
+| BrowserMockup | slint (superseded 2026-12-10: not excluded) | Draws a browser window frame around web content. A native app is already a window; there is no browser chrome to mock. |
+| PhoneMockup | slint (superseded 2026-12-10: not excluded) | Draws a phone device frame around a screen. Desktop native apps have no phone device frame to mock. |
+| WindowMockup | slint (superseded 2026-12-10: not excluded) | Draws a desktop window frame around a screenshot. Native apps are real windows; the mock would be a window inside a window. |
 | RouteAnnouncer | slint | Announces client-side (SPA) route changes to screen readers. Native apps have no client-side routes; window titles and focus handle this. |
 | ErrorBoundary | slint | Solid render-error boundary that replaces a failed subtree. Slint has no render tree errors to catch; Rust errors are handled by the app shell. |
 
@@ -132,7 +132,7 @@ Spoiler, Tag, TagsInput, TimePicker, Toolbar, Tour, User, Watermark.
 
 1. Approve the five platform-only marks above.
 2. Chat set and marketing blocks: keep parity, or site-only (tier 6).
-3. Approve the fold list (IconButton, ButtonGroup, SegmentedControl, Date*, TimePicker, TagsInput, PinInput, Tag,
+3. Fold list approved 2026-12-10 (MoreDrawer is not in it). Original request: approve the fold list (IconButton, ButtonGroup, SegmentedControl, Date*, TimePicker, TagsInput, PinInput, Tag,
    MoreDrawer).
 4. Confirm the Dashboard shell parts and the page templates as library parts (tier 5).
 5. Confirm the 108 fallback-typed props get real types (object and model types) in phase 5, file by file.

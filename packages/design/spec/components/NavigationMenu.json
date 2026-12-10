@@ -7,7 +7,6 @@
   },
   "excluded": null,
   "description": "Site navigation with links and optional mega-menu panels. Slint has no implementation yet. Replaces the web `panels` render map with one `panel` slot (review O-14).",
-  "aliases": [],
   "props": [
     {
       "name": "items",

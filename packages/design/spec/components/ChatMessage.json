@@ -8,7 +8,6 @@
   },
   "excluded": null,
   "description": "Web chat, chat-message and chat-messages folders are merged here.",
-  "aliases": [],
   "props": [
     {
       "name": "from",

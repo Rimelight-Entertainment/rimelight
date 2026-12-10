@@ -8,7 +8,6 @@
   },
   "excluded": null,
   "description": "Web-only on-screen keyboard diagram.",
-  "aliases": [],
   "props": [
     {
       "name": "highlightedKeys",

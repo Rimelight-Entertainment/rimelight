@@ -7,7 +7,6 @@
   },
   "excluded": null,
   "description": "A row or column of attached controls with shared borders (folds ButtonGroup and SegmentedControl, D9). Buttons inside show the selection with `active`.",
-  "aliases": [],
   "props": [
     {
       "name": "orientation",

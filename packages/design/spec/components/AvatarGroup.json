@@ -7,7 +7,6 @@
   },
   "excluded": null,
   "description": "A row of overlapping avatars with an overflow count.",
-  "aliases": [],
   "props": [
     {
       "name": "items",

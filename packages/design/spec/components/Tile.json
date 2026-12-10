@@ -8,7 +8,6 @@
   },
   "excluded": null,
   "description": "Launch tile with a keyboard hint.",
-  "aliases": [],
   "props": [],
   "slots": [],
   "events": [],

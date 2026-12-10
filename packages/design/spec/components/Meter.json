@@ -7,7 +7,6 @@
   },
   "excluded": null,
   "description": "A value within a known range (native meter semantics). The web component currently has no props; this is the canonical API both sides must implement (owner decision, see review).",
-  "aliases": [],
   "props": [
     {
       "name": "value",

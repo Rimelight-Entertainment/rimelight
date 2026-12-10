@@ -8,7 +8,6 @@
   },
   "excluded": null,
   "description": "Web-only single plan card.",
-  "aliases": [],
   "props": [],
   "slots": [],
   "events": [],

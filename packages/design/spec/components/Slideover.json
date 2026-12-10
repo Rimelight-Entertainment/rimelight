@@ -6,10 +6,7 @@
     "slint": "in-progress"
   },
   "excluded": null,
-  "description": "Edge panel that slides in from one side of the window (a sidebar sheet). Modal family. Uses the Modal parts for its regions. Slint: Sheet renamed to Slideover; `placement` becomes `side`.",
-  "aliases": [
-    "Sheet"
-  ],
+  "description": "Edge panel that slides in from one side of the window: `side` is left (default), right, top or bottom. On a phone the bottom side draws a grabber. Folds Drawer (2026-12-10). Modal family; uses the Modal parts for its regions.",
   "props": [
     {
       "name": "side",
@@ -31,19 +28,13 @@
       "description": "Controlled open state. Bind with `openChange`."
     },
     {
-      "name": "defaultOpen",
-      "type": "bool",
-      "default": false,
-      "description": "Initial open state when uncontrolled."
-    },
-    {
       "name": "dismissible",
       "type": "bool",
       "default": true,
       "description": "Close control, Escape and scrim press close the panel."
     },
     {
-      "name": "aria-label",
+      "name": "ariaLabel",
       "type": "string",
       "default": "",
       "description": "Accessible name when no ModalHeader title is used."
@@ -170,6 +161,6 @@
       "dismissible",
       "actions"
     ],
-    "notes": "Web slideover folder is merged here. Slint placement is right, left or bottom."
+    "notes": "Web slideover and drawer folders are merged here. Slint Sheet is renamed to Slideover and `placement` becomes `side`; the bottom side draws the Drawer grabber. Sheet is gone."
   }
 }

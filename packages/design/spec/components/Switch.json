@@ -7,7 +7,6 @@
   },
   "excluded": null,
   "description": "An on/off toggle with optional label and description.",
-  "aliases": [],
   "props": [
     {
       "name": "checked",

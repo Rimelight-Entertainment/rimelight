@@ -7,9 +7,6 @@
   },
   "excluded": null,
   "description": "A combobox: a text field with a filterable list. `multiple` picks several items (folds Multiselect).",
-  "aliases": [
-    "Combobox"
-  ],
   "props": [
     {
       "name": "value",
@@ -33,7 +30,7 @@
       "name": "multiple",
       "type": "bool",
       "default": false,
-      "description": "Allows several selections (Multiselect)."
+      "description": "Allows several selections. `value` then holds every selected value (folds Multiselect)."
     },
     {
       "name": "label",
@@ -93,12 +90,7 @@
       ]
     }
   ],
-  "slots": [
-    {
-      "name": "item",
-      "description": "Custom row for each item."
-    }
-  ],
+  "slots": [],
   "events": [
     {
       "name": "valueChange",
@@ -205,6 +197,6 @@
       "size",
       "enabled"
     ],
-    "notes": "Web input-menu is a filterable menu input. Slint Combobox opens on click and filters on typing."
+    "notes": "Web input-menu is a filterable menu input. Slint Combobox opens on click and filters on typing.\n\nMultiple selection is `multiple` on InputMenu (moved from Select, 2026-12-10)."
   }
 }

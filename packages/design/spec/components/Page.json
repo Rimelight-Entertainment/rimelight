@@ -8,7 +8,6 @@
   },
   "excluded": null,
   "description": "Web page folder and its sub-parts (aside, body, header) are merged here.",
-  "aliases": [],
   "props": [],
   "slots": [
     {

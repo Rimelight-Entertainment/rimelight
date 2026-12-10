@@ -8,7 +8,6 @@
   },
   "excluded": null,
   "description": "Web-only tool-call display.",
-  "aliases": [],
   "props": [
     {
       "name": "toolName",
@@ -24,15 +23,29 @@
       "tsType": "RLChatToolStatus | undefined"
     },
     {
-      "name": "defaultOpen",
+      "name": "open",
       "type": "bool",
       "default": false,
-      "description": "Opens the tool details on first render."
+      "description": "Whether the section is expanded. Controlled with `openChange`."
     }
   ],
   "slots": [],
-  "events": [],
-  "controlled": [],
+  "events": [
+    {
+      "name": "openChange",
+      "args": [
+        "open: bool"
+      ],
+      "description": "Fires when the section opens or closes."
+    }
+  ],
+  "controlled": [
+    {
+      "prop": "open",
+      "event": "openChange",
+      "default": false
+    }
+  ],
   "theme": {
     "slots": [
       "root",

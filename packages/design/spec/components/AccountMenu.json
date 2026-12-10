@@ -8,7 +8,6 @@
   },
   "excluded": null,
   "description": "Slint-only account menu with presence picker, settings, feedback and sign-out.",
-  "aliases": [],
   "props": [],
   "slots": [],
   "events": [],

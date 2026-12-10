@@ -8,7 +8,6 @@
   },
   "excluded": null,
   "description": "Web dashboard-navbar is merged here.",
-  "aliases": [],
   "props": [
     {
       "name": "contain",

@@ -8,7 +8,6 @@
   },
   "excluded": null,
   "description": "",
-  "aliases": [],
   "props": [
     {
       "name": "categories",
@@ -20,14 +19,8 @@
     {
       "name": "open",
       "type": "bool",
-      "default": null,
-      "description": "Controlled open state. When set, the global shortcuts modal store is ignored."
-    },
-    {
-      "name": "defaultOpen",
-      "type": "bool",
       "default": false,
-      "description": "Initial open state when uncontrolled."
+      "description": "Controlled open state. When set, the global shortcuts modal store is ignored."
     },
     {
       "name": "portal",
@@ -61,7 +54,7 @@
     {
       "prop": "open",
       "event": "updateOpen",
-      "default": null
+      "default": false
     }
   ],
   "theme": {

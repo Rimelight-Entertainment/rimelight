@@ -8,7 +8,6 @@
   },
   "excluded": null,
   "description": "Web-only blog card.",
-  "aliases": [],
   "props": [
     {
       "name": "title",

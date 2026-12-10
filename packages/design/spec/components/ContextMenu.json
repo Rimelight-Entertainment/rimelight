@@ -7,7 +7,6 @@
   },
   "excluded": null,
   "description": "Menu opened by the pointer (right click or long press) on a region. The region is the `trigger` slot. Same MenuItem model and rows as DropdownMenu. Slint: menu.slint ContextMenu.",
-  "aliases": [],
   "props": [
     {
       "name": "items",
@@ -53,12 +52,6 @@
       "description": "Controlled open state. Bind with `openChange`."
     },
     {
-      "name": "defaultOpen",
-      "type": "bool",
-      "default": false,
-      "description": "Initial open state when uncontrolled."
-    },
-    {
       "name": "disabled",
       "type": "bool",
       "default": false,
@@ -83,7 +76,7 @@
       "description": "Icon for rows that open a submenu."
     },
     {
-      "name": "aria-label",
+      "name": "ariaLabel",
       "type": "string",
       "default": "",
       "description": "Accessible name of the region."
@@ -166,37 +159,8 @@
       "description": "Region that opens the menu on right click or long press. Slint: the region element the menu is attached to."
     },
     {
-      "name": "top",
-      "description": "Content before the rows.",
-      "context": {
-        "open": "bool",
-        "closeMenu": "callback()"
-      }
-    },
-    {
-      "name": "bottom",
-      "description": "Content after the rows.",
-      "context": {
-        "open": "bool",
-        "closeMenu": "callback()"
-      }
-    },
-    {
       "name": "children",
-      "description": "Content after the rows, for content that is not a row (replaces bodySlot)."
-    },
-    {
-      "name": "item",
-      "description": "Renders one row. Default: the shared MenuItemRow.",
-      "context": {
-        "item": "MenuItem",
-        "index": "int",
-        "disabled": "bool",
-        "highlighted": "bool",
-        "selected": "bool",
-        "expanded": "bool",
-        "closeMenu": "callback()"
-      }
+      "description": "Content in the popup, after the rows, for content that is not a row."
     }
   ],
   "events": [

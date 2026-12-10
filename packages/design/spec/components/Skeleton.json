@@ -7,7 +7,6 @@
   },
   "excluded": null,
   "description": "A placeholder block shown while content loads. With children, it masks them until `loading` is false.",
-  "aliases": [],
   "props": [
     {
       "name": "loading",

@@ -7,10 +7,6 @@
   },
   "excluded": null,
   "description": "Resizable panels separated by drag handles, with min and max sizes, collapsible panels and keyboard resizing. Slint: ResizablePanel covers one edge; the two-pane SplitPane in the shell is the same feature and merges into Splitter (tier 5 owns the shell).",
-  "aliases": [
-    "ResizablePanel",
-    "SplitPane"
-  ],
   "props": [
     {
       "name": "panels",
@@ -23,12 +19,6 @@
       "type": "[lengthOrPercent]",
       "default": [],
       "description": "Panel sizes, px or NN%. Controlled: bind with `valueChange`."
-    },
-    {
-      "name": "defaultValue",
-      "type": "[lengthOrPercent]",
-      "default": [],
-      "description": "Initial sizes when uncontrolled."
     },
     {
       "name": "orientation",
@@ -213,7 +203,7 @@
   ],
   "parts": [
     "SplitterPanel (model)",
-    "SplitterHandle"
+    "Handle (shared drag grip, see Handle)"
   ],
   "theme": {
     "slots": [

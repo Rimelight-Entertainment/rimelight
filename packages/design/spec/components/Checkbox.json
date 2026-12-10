@@ -6,8 +6,7 @@
     "slint": "done"
   },
   "excluded": null,
-  "description": "A checkbox with optional label and description. Supports an indeterminate state.",
-  "aliases": [],
+  "description": "A checkbox with optional label and description. `checked` is one controlled value: unchecked, checked or indeterminate.",
   "props": [
     {
       "name": "checked",
@@ -19,7 +18,7 @@
         ]
       },
       "default": "unchecked",
-      "description": "Check state. Controlled with `checkedChange`. Replaces boolean plus \"indeterminate\" (owner decision)."
+      "description": "Check state. Controlled with `checkedChange`. Replaces the old boolean `checked` and `indeterminate` props (2026-12-10)."
     },
     {
       "name": "value",
@@ -243,12 +242,17 @@
         }
       },
       "checked": {
-        "true": {
+        "checked": {
           "base": "ring-1 ring-inset ring-[var(--rl-ring)] bg-[var(--rl-bg)]",
           "indicator": "bg-[var(--rl-bg)] text-inverted opacity-100",
           "icon": "text-inverted"
         },
-        "false": {
+        "indeterminate": {
+          "base": "ring-1 ring-inset ring-[var(--rl-ring)] bg-[var(--rl-bg)]",
+          "indicator": "bg-[var(--rl-bg)] text-inverted opacity-100",
+          "icon": "text-inverted"
+        },
+        "unchecked": {
           "indicator": "hidden opacity-0"
         }
       }
@@ -345,7 +349,14 @@
       },
       {
         "layout": "card",
-        "checked": true,
+        "checked": "checked",
+        "class": {
+          "root": "border-[var(--rl-border)]/50 bg-[var(--rl-bg)]/10"
+        }
+      },
+      {
+        "layout": "card",
+        "checked": "indeterminate",
         "class": {
           "root": "border-[var(--rl-border)]/50 bg-[var(--rl-bg)]/10"
         }
@@ -373,7 +384,14 @@
       },
       {
         "hasIndicator": false,
-        "checked": true,
+        "checked": "checked",
+        "class": {
+          "icon": "text-[var(--rl-text)]"
+        }
+      },
+      {
+        "hasIndicator": false,
+        "checked": "indeterminate",
         "class": {
           "icon": "text-[var(--rl-text)]"
         }
@@ -387,7 +405,16 @@
       },
       {
         "color": "neutral",
-        "checked": true,
+        "checked": "checked",
+        "class": {
+          "base": "ring-1 ring-inset ring-inverted bg-inverted",
+          "indicator": "bg-inverted text-inverted",
+          "icon": "text-inverted"
+        }
+      },
+      {
+        "color": "neutral",
+        "checked": "indeterminate",
         "class": {
           "base": "ring-1 ring-inset ring-inverted bg-inverted",
           "indicator": "bg-inverted text-inverted",
@@ -397,7 +424,15 @@
       {
         "color": "neutral",
         "layout": "card",
-        "checked": true,
+        "checked": "checked",
+        "class": {
+          "root": "border-inverted/50 bg-elevated"
+        }
+      },
+      {
+        "color": "neutral",
+        "layout": "card",
+        "checked": "indeterminate",
         "class": {
           "root": "border-inverted/50 bg-elevated"
         }
@@ -405,7 +440,15 @@
       {
         "color": "neutral",
         "hasIndicator": false,
-        "checked": true,
+        "checked": "checked",
+        "class": {
+          "icon": "text-highlighted"
+        }
+      },
+      {
+        "color": "neutral",
+        "hasIndicator": false,
+        "checked": "indeterminate",
         "class": {
           "icon": "text-highlighted"
         }
@@ -441,7 +484,7 @@
       "layout": "list",
       "side": "start",
       "hasIndicator": true,
-      "checked": false
+      "checked": "unchecked"
     }
   },
   "seed": {

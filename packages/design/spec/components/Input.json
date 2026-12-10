@@ -6,8 +6,7 @@
     "slint": "done"
   },
   "excluded": null,
-  "description": "A single-line text field. `type` covers text, email, number, search, tel and url; dates have their own InputDate and password has Password.",
-  "aliases": [],
+  "description": "A single-line text field. `type` covers text, email, number, search, tel, url and password (folds Password). `revealable` shows the reveal toggle for password. Dates have InputDate and times InputTime.",
   "props": [
     {
       "name": "type",
@@ -89,6 +88,12 @@
       "description": "Shows a clear button while the field has text."
     },
     {
+      "name": "revealable",
+      "type": "bool",
+      "default": true,
+      "description": "With type password, shows the reveal toggle."
+    },
+    {
       "name": "disabled",
       "type": "bool",
       "default": false,
@@ -116,7 +121,7 @@
       "name": "ariaLabel",
       "type": "string",
       "default": "",
-      "description": "Accessible name. Web `aria-label`; Slint `accessible-name`."
+      "description": "Accessible name. Web `ariaLabel`; Slint `accessible-name`."
     }
   ],
   "model": [],

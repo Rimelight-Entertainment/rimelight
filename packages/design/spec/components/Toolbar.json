@@ -8,7 +8,6 @@
   },
   "excluded": null,
   "description": "Web is a slot container; Slint is roving-focus items with icon labels.",
-  "aliases": [],
   "props": [],
   "slots": [],
   "events": [],

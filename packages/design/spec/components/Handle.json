@@ -1,0 +1,70 @@
+{
+  "name": "Handle",
+  "category": "layout",
+  "tier": 4,
+  "platforms": {
+    "web": "planned",
+    "slint": "planned"
+  },
+  "excluded": null,
+  "description": "A drag grip between two resizable regions. Splitter uses it as its handle part. Folds the Media resize handles (Handle, TrimHandle, CanvasHandle) into one library part.",
+  "props": [
+    {
+      "name": "orientation",
+      "type": {
+        "enum": [
+          "horizontal",
+          "vertical"
+        ]
+      },
+      "default": "vertical",
+      "description": "Direction the grip moves: vertical for a column divider."
+    },
+    {
+      "name": "size",
+      "type": "size",
+      "default": "md",
+      "description": "Grip size."
+    },
+    {
+      "name": "disabled",
+      "type": "bool",
+      "default": false,
+      "description": "Not draggable."
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "default": "",
+      "description": "Accessible name, for example 'Resize panels'."
+    }
+  ],
+  "model": [],
+  "slots": [],
+  "events": [
+    {
+      "name": "dragStart",
+      "args": [],
+      "description": "Fires when dragging or keyboard resizing starts."
+    },
+    {
+      "name": "drag",
+      "args": [
+        "delta: length"
+      ],
+      "description": "Movement since the last event, in px."
+    },
+    {
+      "name": "dragEnd",
+      "args": [],
+      "description": "Fires when dragging or keyboard resizing ends."
+    }
+  ],
+  "controlled": [],
+  "parts": [],
+  "theme": null,
+  "seed": {
+    "slintProps": [],
+    "notes": "New in 2026-12-10 (app audit P2). Slint: Splitter's handle is one Tab stop; Media's handles merge here."
+  }
+}

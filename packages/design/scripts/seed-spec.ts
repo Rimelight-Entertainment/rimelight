@@ -2,7 +2,7 @@
 //
 // Sources:
 //   packages/ui/src/meta/generated.ts  web props, slots, emits and theme (meta extractor output)
-//   components.yaml                    per-platform status, Slint props, notes, category, aliases
+//   components.yaml                    per-platform status, Slint props, notes, category
 //
 // Usage (from packages/design):  node scripts/seed-spec.ts
 // Output is deterministic: fixed top-level key order, 2-space indent, trailing newline.
@@ -34,14 +34,13 @@ const CANONICAL: Record<string, string> = {
   ScrollView: "ScrollArea",
   ResizablePanel: "Splitter",
   SplitPane: "Splitter",
-  // Sheet is Slideover (edge panel) or Drawer (phone bottom sheet); section 7 names both.
-  // It is recorded on Slideover only; the choice is per use and needs owner review.
+  // Sheet and Drawer fold into Slideover (owner rulings 2026-12-10). The output has no aliases.
   Sheet: "Slideover",
 };
 
 // ---------------------------------------------------------------------------
 // Minimal parser for the flow-style values in components.yaml
-// (`web: { status: done, props: [a, b] }`, `aliases: [x]`, `notes: "text"`).
+// (`web: { status: done, props: [a, b] }`, `notes: "text"`).
 // ---------------------------------------------------------------------------
 
 type Flow = string | Flow[] | { [key: string]: Flow };
@@ -124,7 +123,6 @@ interface YamlPlatform {
 
 interface YamlRow {
   name: string;
-  aliases: string[];
   category: string;
   web: YamlPlatform;
   slint: YamlPlatform;
@@ -158,7 +156,6 @@ function parseYaml(text: string): YamlRow[] {
   }
   return blocks.map((b) => ({
     name: b.name,
-    aliases: asList(parseFlow(b.keys.aliases ?? "")),
     category: asStr(parseFlow(b.keys.category ?? "")),
     web: toPlatform(parseFlow(b.keys.web ?? "")),
     slint: toPlatform(parseFlow(b.keys.slint ?? "")),
@@ -253,7 +250,6 @@ function firstSentence(notes: string): string {
 interface Concept {
   name: string;
   rows: YamlRow[];
-  aliases: Set<string>;
   meta: MetaComponent | undefined;
 }
 
@@ -264,7 +260,7 @@ const concepts = new Map<string, Concept>();
 const concept = (name: string): Concept => {
   let c = concepts.get(name);
   if (!c) {
-    c = { name, rows: [], aliases: new Set(), meta: undefined };
+    c = { name, rows: [], meta: undefined };
     concepts.set(name, c);
   }
   return c;
@@ -275,7 +271,6 @@ for (const r of rows) {
   const canon = CANONICAL[r.name] ?? r.name;
   const c = concept(canon);
   c.rows.push(r);
-  if (canon !== r.name) c.aliases.add(r.name);
 }
 
 function buildSpec(c: Concept) {
@@ -291,7 +286,6 @@ function buildSpec(c: Concept) {
     platforms,
     excluded: null,
     description: notes.length > 0 ? firstSentence(notes[0]) : "",
-    aliases: [...c.aliases].sort(),
     props: c.meta ? c.meta.props.map(mapProp) : [],
     slots: c.meta
       ? c.meta.slots.map((s) => ({ name: s.name, description: s.description, bindings: s.bindings }))
@@ -323,17 +317,16 @@ for (const c of specs) {
 
 const yamlOnly = specs.filter((c) => c.meta === undefined).map((c) => c.name);
 const metaOnly = specs.filter((c) => c.rows.length === 0).map((c) => c.name);
-const aliasesAbsent = Object.keys(CANONICAL).filter((k) => !rows.some((r) => r.name === k));
+const renamesAbsent = Object.keys(CANONICAL).filter((k) => !rows.some((r) => r.name === k));
 const badStatus = rows.flatMap((r) =>
   [r.web.status, r.slint.status].filter((s) => s !== "done" && s !== "none").map((s) => `${r.name}:${s}`),
 );
 
 console.log(`wrote ${specs.length} files to ${join("spec", "components")}`);
 console.log(`yaml rows: ${rows.length}, meta components: ${metaList.length}`);
-console.log(`aliased into canonical files: ${[...concepts.values()].reduce((n, c) => n + c.aliases.size, 0)}`);
 console.log(`yaml concepts missing from meta (${yamlOnly.length}): ${yamlOnly.join(", ")}`);
 console.log(`meta components missing from yaml (${metaOnly.length}): ${metaOnly.join(", ")}`);
-console.log(`CANONICAL entries with no yaml row (${aliasesAbsent.length}): ${aliasesAbsent.join(", ")}`);
+console.log(`CANONICAL entries with no yaml row (${renamesAbsent.length}): ${renamesAbsent.join(", ")}`);
 console.log(`props typed "string" by fallback: ${fallbackTypes}; props with no default: ${noDefault}`);
 if (badStatus.length > 0) console.log(`unexpected yaml statuses (mapped to planned): ${badStatus.join(", ")}`);
 process.exitCode = 0;

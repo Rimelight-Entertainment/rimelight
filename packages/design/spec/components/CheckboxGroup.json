@@ -7,7 +7,6 @@
   },
   "excluded": null,
   "description": "A set of checkboxes sharing a value list, laid out as a list, card grid or table.",
-  "aliases": [],
   "props": [
     {
       "name": "items",

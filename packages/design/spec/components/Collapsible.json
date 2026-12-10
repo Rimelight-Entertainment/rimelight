@@ -7,19 +7,12 @@
   },
   "excluded": null,
   "description": "Single section that shows or hides its content from a trigger. Same behaviour as one Accordion item; Slint has no implementation yet (review O-10: keep or fold into Accordion).",
-  "aliases": [],
   "props": [
     {
       "name": "open",
       "type": "bool",
       "default": false,
       "description": "Controlled open state. Bind with `openChange`."
-    },
-    {
-      "name": "defaultOpen",
-      "type": "bool",
-      "default": false,
-      "description": "Initial open state when uncontrolled."
     },
     {
       "name": "disabled",

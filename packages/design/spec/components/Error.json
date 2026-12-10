@@ -7,9 +7,6 @@
   },
   "excluded": null,
   "description": "Error page or panel: status, icon, title, description, details and actions. The web reads the thrown error for status and details; Slint takes them as values. Slint: error-state.slint `ErrorState`, renamed to Error.",
-  "aliases": [
-    "ErrorState"
-  ],
   "props": [
     {
       "name": "status",

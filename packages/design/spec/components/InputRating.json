@@ -8,7 +8,6 @@
   },
   "excluded": null,
   "description": "",
-  "aliases": [],
   "props": [
     {
       "name": "size",
@@ -66,14 +65,8 @@
     {
       "name": "value",
       "type": "float",
-      "default": null,
-      "description": "Controlled value. Leave `undefined` for uncontrolled use."
-    },
-    {
-      "name": "defaultValue",
-      "type": "float",
       "default": 0,
-      "description": "Initial value when uncontrolled."
+      "description": "Controlled value. Leave `undefined` for uncontrolled use."
     },
     {
       "name": "length",
@@ -124,7 +117,7 @@
     {
       "prop": "value",
       "event": "updateValue",
-      "default": null
+      "default": 0
     }
   ],
   "theme": {

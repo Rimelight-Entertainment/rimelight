@@ -7,7 +7,6 @@
   },
   "excluded": null,
   "description": "Searchable command list in a modal popup. The web component is a stub (theme only). This is the proposed API; the Slint CommandPalette named in the seed is not in ui/components (review O-8).",
-  "aliases": [],
   "props": [
     {
       "name": "open",
@@ -16,16 +15,16 @@
       "description": "Controlled open state. Bind with `openChange`."
     },
     {
-      "name": "defaultOpen",
-      "type": "bool",
-      "default": false,
-      "description": "Initial open state when uncontrolled."
-    },
-    {
       "name": "query",
       "type": "string",
       "default": "",
       "description": "Search text. Controlled: bind with `queryChange`."
+    },
+    {
+      "name": "items",
+      "type": "[CommandItem]",
+      "default": [],
+      "description": "Rows of the list, from the CommandItem model."
     },
     {
       "name": "placeholder",
@@ -46,7 +45,7 @@
       "description": "Escape and scrim press close the palette."
     },
     {
-      "name": "aria-label",
+      "name": "ariaLabel",
       "type": "string",
       "default": "Command palette",
       "description": "Accessible name of the dialog."
@@ -104,28 +103,15 @@
   "slots": [
     {
       "name": "trigger",
-      "description": "Element in the page that opens the palette. Typed.",
+      "description": "Element that opens the palette. Typed: receives `open` and `toggle()`.",
       "context": {
         "open": "bool",
         "toggle": "callback()"
       }
     },
     {
-      "name": "header",
-      "description": "Content above the search field."
-    },
-    {
-      "name": "item",
-      "description": "Renders one command. Default: the shared row.",
-      "context": {
-        "item": "CommandItem",
-        "index": "int",
-        "highlighted": "bool"
-      }
-    },
-    {
-      "name": "empty",
-      "description": "Replaces emptyText."
+      "name": "children",
+      "description": "Content below the list, such as a footer hint."
     }
   ],
   "events": [
@@ -152,7 +138,9 @@
       "default": ""
     }
   ],
-  "parts": [],
+  "parts": [
+    "CommandItemRow: one row of the list (label, description, shortcut keys)."
+  ],
   "theme": {
     "slots": [
       "root"

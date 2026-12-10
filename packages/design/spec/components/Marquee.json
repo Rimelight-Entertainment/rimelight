@@ -8,7 +8,6 @@
   },
   "excluded": null,
   "description": "Web-only scrolling ticker.",
-  "aliases": [],
   "props": [
     {
       "name": "orientation",

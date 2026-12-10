@@ -8,7 +8,6 @@
   },
   "excluded": null,
   "description": "Web-only floating action fan-out.",
-  "aliases": [],
   "props": [],
   "slots": [],
   "events": [],

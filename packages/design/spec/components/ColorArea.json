@@ -8,7 +8,6 @@
   },
   "excluded": null,
   "description": "Web-only two-axis colour pad.",
-  "aliases": [],
   "props": [
     {
       "name": "colorSpace",
@@ -22,12 +21,6 @@
       "type": "string",
       "default": null,
       "description": "Controlled hex color. Leave undefined for uncontrolled use."
-    },
-    {
-      "name": "defaultValue",
-      "type": "string",
-      "default": null,
-      "description": "Initial hex color when uncontrolled."
     },
     {
       "name": "disabled",
@@ -68,17 +61,10 @@
       "description": "Form name of the hidden input holding the y channel value. No input is rendered when omitted."
     },
     {
-      "name": "aria-label",
+      "name": "ariaLabel",
       "type": "string",
       "default": null,
       "description": "Accessible name of the thumb. Overrides the localized default.",
-      "tsType": "string | undefined"
-    },
-    {
-      "name": "aria-labelledby",
-      "type": "string",
-      "default": null,
-      "description": "Element id that labels the thumb.",
       "tsType": "string | undefined"
     },
     {

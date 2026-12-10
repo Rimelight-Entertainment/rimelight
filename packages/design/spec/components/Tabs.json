@@ -7,7 +7,6 @@
   },
   "excluded": null,
   "description": "Row of tabs with one active panel. Items from the `items` model; panels are the item content or the caller's children. Slint: content-tabs.slint exports Tabs, tabs.slint has TabStrip (closable, draggable, pinned tabs are native tab-bar features and move to the tier 5 TabBar, review O-11).",
-  "aliases": [],
   "props": [
     {
       "name": "items",
@@ -20,12 +19,6 @@
       "type": "string",
       "default": "",
       "description": "Active tab value. Controlled: bind with `valueChange`. Empty falls back to the first tab."
-    },
-    {
-      "name": "defaultValue",
-      "type": "string",
-      "default": "",
-      "description": "Initially active value when uncontrolled."
     },
     {
       "name": "panels",

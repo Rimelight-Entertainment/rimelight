@@ -11,7 +11,6 @@
     "reason": "Solid render-error boundary that replaces a failed subtree. Slint has no render tree errors to catch; Rust errors are handled by the app shell."
   },
   "description": "Web-only runtime wrapper.",
-  "aliases": [],
   "props": [
     {
       "name": "resetKey",

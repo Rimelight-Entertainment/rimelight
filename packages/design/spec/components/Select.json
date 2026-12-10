@@ -7,7 +7,6 @@
   },
   "excluded": null,
   "description": "A single-choice dropdown. For multiple choices use InputMenu with `multiple`.",
-  "aliases": [],
   "props": [
     {
       "name": "value",
@@ -128,10 +127,6 @@
     {
       "name": "leading",
       "description": "Custom content before the label. Replaces `leadingIcon`."
-    },
-    {
-      "name": "option",
-      "description": "Custom row for each item. Caller places the row content."
     }
   ],
   "events": [
@@ -346,6 +341,6 @@
       "enabled",
       "row-height"
     ],
-    "notes": "Slint MultiSelect (multiselect.slint: options, query, summary, toggled) is merged here as the multiple mode. Web multiple is a prop."
+    "notes": "Single choice only. Slint MultiSelect folds into InputMenu (`multiple`), not here."
   }
 }

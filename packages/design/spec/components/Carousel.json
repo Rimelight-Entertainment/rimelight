@@ -8,7 +8,6 @@
   },
   "excluded": null,
   "description": "Web-only slide carousel.",
-  "aliases": [],
   "props": [
     {
       "name": "items",

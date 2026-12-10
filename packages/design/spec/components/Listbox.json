@@ -7,7 +7,6 @@
   },
   "excluded": null,
   "description": "Vertical list of selectable rows that scrolls. Web: a stub (theme only). Slint: list.slint `List` (virtualised, keyboard, multi-select with modifiers). Rename to Listbox on both sides (review O-13).",
-  "aliases": [],
   "props": [
     {
       "name": "items",
@@ -28,7 +27,7 @@
       "description": "Allows several selected rows. Slint: shift and ctrl clicks."
     },
     {
-      "name": "aria-label",
+      "name": "ariaLabel",
       "type": "string",
       "default": "",
       "description": "Accessible name of the list."

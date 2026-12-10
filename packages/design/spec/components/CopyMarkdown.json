@@ -8,7 +8,6 @@
   },
   "excluded": null,
   "description": "Web-only copy-to-clipboard control for markdown content.",
-  "aliases": [],
   "props": [
     {
       "name": "raw",

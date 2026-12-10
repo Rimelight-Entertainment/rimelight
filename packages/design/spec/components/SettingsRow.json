@@ -1,0 +1,46 @@
+{
+  "name": "SettingsRow",
+  "category": "layout",
+  "tier": 5,
+  "platforms": {
+    "web": "planned",
+    "slint": "planned"
+  },
+  "excluded": null,
+  "description": "One setting: a label and an optional description, with its control as the children (a Switch, Select, Button or Chip). Also covers keyboard shortcut rows (Media KeyRow, Personal ShortcutInfoRow merged here).",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": "",
+      "description": "Name of the setting."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "default": "",
+      "description": "Second line under the label."
+    },
+    {
+      "name": "kbds",
+      "type": "[string]",
+      "default": [],
+      "description": "Keyboard keys shown in a key column, for shortcut rows."
+    }
+  ],
+  "model": [],
+  "slots": [
+    {
+      "name": "children",
+      "description": "The control of the setting."
+    }
+  ],
+  "events": [],
+  "controlled": [],
+  "parts": [],
+  "theme": null,
+  "seed": {
+    "slintProps": [],
+    "notes": "New in 2026-12-10 (settings set, P1). Merges Media KeyRow with Personal ShortcutInfoRow."
+  }
+}

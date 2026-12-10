@@ -6,8 +6,7 @@
     "slint": "done"
   },
   "excluded": null,
-  "description": "A clickable control. Renders a `<button>`, or an `<a>` when `href` is set. Icon-only buttons (no label, `icon` set) replace IconButton (D9).",
-  "aliases": [],
+  "description": "A clickable control. Renders a `<button>`, or an `<a>` when `href` is set. Icon-only button: `icon` with no `label`, which requires `tooltip` (replaces IconButton, D9). A labelled button uses `leadingIcon` or `trailingIcon`. A corner indicator is not a Button prop; it is Avatar's `indicator`.",
   "props": [
     {
       "name": "variant",
@@ -81,7 +80,7 @@
       "name": "icon",
       "type": "icon",
       "default": "",
-      "description": "Icon for an icon-only button (no `label`). With a label, use `leadingIcon` or `trailingIcon`."
+      "description": "Icon-only button when `label` is empty. Requires `tooltip`. A labelled button uses `leadingIcon` or `trailingIcon`."
     },
     {
       "name": "leadingIcon",
@@ -105,7 +104,7 @@
       "name": "tooltip",
       "type": "string",
       "default": "",
-      "description": "Tooltip text. Set it on icon-only buttons so the action has a visible name on hover."
+      "description": "Text shown on hover and focus. Required when the button is icon-only (`icon` with no `label`)."
     },
     {
       "name": "active",
@@ -235,7 +234,7 @@
       "name": "ariaLabel",
       "type": "string",
       "default": "",
-      "description": "Accessible name. Web `aria-label`; Slint `accessible-name`."
+      "description": "Accessible name. Web `ariaLabel`; Slint `accessible-name`."
     }
   ],
   "model": [],
@@ -557,6 +556,6 @@
       "ghost-toggle",
       "on-sidebar"
     ],
-    "notes": "Web label/leadingIcon vs Slint text/leading-icon. Variants: Slint primary/secondary/ghost/danger/link; Media has no Button of its own (it uses this one). ST3.3 (web): the web Button already uses the D5 vocabulary (variant solid/outline/soft/subtle/ghost/link/unstyled, colour from the palettes, size xs-xl, defaults solid/primary/md). The web had no primary/secondary/danger variants; consumers passed them, so they are now deprecated aliases (solid+primary, outline+neutral, solid+error). Slint and Media still use the old names: change them under WS2, not here."
+    "notes": "Web label/leadingIcon vs Slint text/leading-icon. Variants: Slint primary/secondary/ghost/danger/link; Media has no Button of its own (it uses this one). ST3.3 (web): the web Button already uses the D5 vocabulary (variant solid/outline/soft/subtle/ghost/link/unstyled, colour from the palettes, size xs-xl, defaults solid/primary/md). The old primary/secondary/danger names are removed, not aliased (D6). The replacements are solid+primary, outline+neutral and solid+error. Slint and Media move to the new names in the same change."
   }
 }

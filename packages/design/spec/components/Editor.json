@@ -7,8 +7,7 @@
     "slint": "planned"
   },
   "excluded": null,
-  "description": "Web-only rich text editor; no typed props extracted.",
-  "aliases": [],
+  "description": "Rich text editor. Web is done; a Slint twin is planned (tier 6).",
   "props": [],
   "slots": [],
   "events": [],

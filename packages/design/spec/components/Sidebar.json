@@ -8,7 +8,6 @@
   },
   "excluded": null,
   "description": "Web dashboard sidebar and its toggle and group parts are merged here.",
-  "aliases": [],
   "props": [
     {
       "name": "items",

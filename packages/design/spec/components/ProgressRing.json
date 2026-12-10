@@ -8,7 +8,6 @@
   },
   "excluded": null,
   "description": "Slint-only: a ring with an arc from the top, for one fraction of a goal.",
-  "aliases": [],
   "props": [],
   "slots": [],
   "events": [],

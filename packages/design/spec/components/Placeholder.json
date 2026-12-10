@@ -8,7 +8,6 @@
   },
   "excluded": null,
   "description": "Web-only placeholder block for missing content.",
-  "aliases": [],
   "props": [],
   "slots": [],
   "events": [],

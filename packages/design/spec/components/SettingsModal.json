@@ -1,0 +1,90 @@
+{
+  "name": "SettingsModal",
+  "category": "overlay",
+  "tier": 5,
+  "platforms": {
+    "web": "planned",
+    "slint": "planned"
+  },
+  "excluded": null,
+  "description": "Settings dialog: a Modal preset with a title and the SettingsSection parts as its content. Folds the Media and Personal SettingsModal (2026-12-10). Same overlay rules as Modal.",
+  "props": [
+    {
+      "name": "open",
+      "type": "bool",
+      "default": false,
+      "description": "Whether the dialog is open. Controlled with `openChange`."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "default": "Settings",
+      "description": "Title shown in the header."
+    },
+    {
+      "name": "size",
+      "type": {
+        "enum": [
+          "sm",
+          "md",
+          "lg",
+          "xl"
+        ]
+      },
+      "default": "lg",
+      "description": "Dialog width."
+    },
+    {
+      "name": "dismissible",
+      "type": "bool",
+      "default": true,
+      "description": "Closes on Escape, the close control or a scrim click."
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "default": "Settings",
+      "description": "Accessible name of the dialog."
+    }
+  ],
+  "model": [],
+  "slots": [
+    {
+      "name": "trigger",
+      "description": "Element that opens the dialog. Typed: receives `open` and `toggle()`.",
+      "context": {
+        "open": "bool",
+        "toggle": "callback()"
+      }
+    },
+    {
+      "name": "children",
+      "description": "The SettingsSection parts."
+    }
+  ],
+  "events": [
+    {
+      "name": "openChange",
+      "args": [
+        "open: bool"
+      ],
+      "description": "Fires when the dialog opens or closes."
+    }
+  ],
+  "controlled": [
+    {
+      "prop": "open",
+      "event": "openChange",
+      "default": false
+    }
+  ],
+  "parts": [
+    "SettingsSection",
+    "SettingsRow"
+  ],
+  "theme": null,
+  "seed": {
+    "slintProps": [],
+    "notes": "New in 2026-12-10 (settings set, P1). Media SettingsModal and Personal SettingsModal merge here."
+  }
+}

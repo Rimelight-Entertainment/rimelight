@@ -8,11 +8,44 @@
   },
   "excluded": null,
   "description": "Web-only search dialog with results and an endpoint.",
-  "aliases": [],
-  "props": [],
-  "slots": [],
-  "events": [],
-  "controlled": [],
+  "props": [
+    {
+      "name": "open",
+      "type": "bool",
+      "default": false,
+      "description": "Whether the dialog is open. Controlled with `openChange`."
+    }
+  ],
+  "slots": [
+    {
+      "name": "trigger",
+      "description": "Element that opens the dialog. Typed: receives `open` and `toggle()`.",
+      "context": {
+        "open": "bool",
+        "toggle": "callback()"
+      }
+    },
+    {
+      "name": "children",
+      "description": "Dialog content: the search field and results."
+    }
+  ],
+  "events": [
+    {
+      "name": "openChange",
+      "args": [
+        "open: bool"
+      ],
+      "description": "Fires when the dialog opens or closes."
+    }
+  ],
+  "controlled": [
+    {
+      "prop": "open",
+      "event": "openChange",
+      "default": false
+    }
+  ],
   "theme": null,
   "seed": {
     "slintProps": [],

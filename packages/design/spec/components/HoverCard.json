@@ -7,7 +7,6 @@
   },
   "excluded": null,
   "description": "Card that opens while the trigger is hovered or focused. Anchored overlay; Slint has no implementation yet and would be built on the Popover panel.",
-  "aliases": [],
   "props": [
     {
       "name": "side",
@@ -27,12 +26,6 @@
       "type": "bool",
       "default": false,
       "description": "Controlled open state. Hover and focus request changes through `openChange`."
-    },
-    {
-      "name": "defaultOpen",
-      "type": "bool",
-      "default": false,
-      "description": "Initial open state when uncontrolled."
     },
     {
       "name": "align",

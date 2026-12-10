@@ -7,7 +7,6 @@
   },
   "excluded": null,
   "description": "An indeterminate loading indicator.",
-  "aliases": [],
   "props": [
     {
       "name": "size",

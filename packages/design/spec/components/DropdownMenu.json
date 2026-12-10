@@ -7,9 +7,6 @@
   },
   "excluded": null,
   "description": "Menu of actions opened from a trigger. Items come from the `items` model; a caller that needs its own rows composes the exported `DropdownMenuPanel` and `MenuItemRow` parts. Anchored overlay (phase 0 spike).",
-  "aliases": [
-    "Menu"
-  ],
   "props": [
     {
       "name": "items",
@@ -67,26 +64,10 @@
       "description": "Controlled open state. Bind with `openChange`."
     },
     {
-      "name": "defaultOpen",
-      "type": "bool",
-      "default": false,
-      "description": "Initial open state when uncontrolled."
-    },
-    {
-      "name": "aria-label",
+      "name": "ariaLabel",
       "type": "string",
       "default": "",
       "description": "Accessible name of the trigger."
-    },
-    {
-      "name": "aria-labelledby",
-      "type": "string",
-      "default": "",
-      "description": "Element id that labels the trigger.",
-      "platforms": [
-        "web"
-      ],
-      "reason": "DOM id reference; Slint uses aria-label."
     },
     {
       "name": "aria-describedby",

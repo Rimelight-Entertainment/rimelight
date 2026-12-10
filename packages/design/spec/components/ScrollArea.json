@@ -7,7 +7,6 @@
   },
   "excluded": null,
   "description": "Scrolling region with overlay scrollbars. Slint: scroll-area.slint ScrollArea over the shared ScrollView (the compile check enforces it).",
-  "aliases": [],
   "props": [
     {
       "name": "orientation",
@@ -34,7 +33,7 @@
       "description": "Fixed height in px. 0 fills the parent."
     },
     {
-      "name": "aria-label",
+      "name": "ariaLabel",
       "type": "string",
       "default": "Scrolling region",
       "description": "Accessible name of the region."

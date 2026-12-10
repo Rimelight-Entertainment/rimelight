@@ -7,7 +7,6 @@
   },
   "excluded": null,
   "description": "Surface that groups a header, media, body and footer. Non-overlay: named slots are allowed. Slint: card.slint has title and body only today.",
-  "aliases": [],
   "props": [
     {
       "name": "title",
@@ -77,20 +76,10 @@
       "reason": "Web ARIA; Slint has no role system."
     },
     {
-      "name": "aria-label",
+      "name": "ariaLabel",
       "type": "string",
       "default": "",
       "description": "Accessible name of the root."
-    },
-    {
-      "name": "aria-labelledby",
-      "type": "string",
-      "default": "",
-      "description": "Element id labelling the root.",
-      "platforms": [
-        "web"
-      ],
-      "reason": "DOM id reference."
     },
     {
       "name": "aria-describedby",

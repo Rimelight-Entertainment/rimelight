@@ -68,13 +68,27 @@ the usage and the result match.
 | D6  | Nothing is out of scope for change. Either side may be restructured to reach parity. No compatibility layers, aliases or shims: the new API goes in, and every consumer is fixed in the same change (web deprecated Button aliases included). |
 | D7  | Shared components carry no app-specific flags (`on-sidebar`, `ghost-toggle`, `show-x`). A per-app look is a `ui`/`class` string or a composition of exported parts. |
 | D8  | The spec is JSON, one file per component in `spec/components/`.                                                     |
-| D9  | IconButton folds into Button (`icon` with no label, plus a `tooltip` prop on both sides). ButtonGroup and SegmentedControl fold into FieldGroup with Buttons using `active`. |
+| D9  | IconButton folds into Button (`icon` with no label, which requires `tooltip`, on both sides). ButtonGroup and SegmentedControl fold into FieldGroup with Buttons using `active`. Owner rulings of 2026-12-10 add the other folds: Password into Input, Steps into Stepper, DatePicker and DateRangePicker into InputDate, TimePicker into InputTime, TagsInput into InputTags, PinInput into InputPin, and Drawer into Slideover. |
 | D10 | The web gallery is hosted publicly as static files on Cloudflare.                                                    |
 | D11 | Docs pages show the web render live and code tabs for both platforms (TSX and Slint). No Slint preview in the docs; the side-by-side view lives in the gallery. |
 | D12 | The design package stays in the web monorepo. `rimelight-native` keeps the pinned git dependency, with an xtask command for the `rev` bump. |
 | D13 | The Rimelight Iconify collection lives inside this package (`icons/`) and is published with it.                     |
 | D14 | Custom icons follow Lucide's drawing rules, checked by the build. Brand logos are exempt and marked multicolour.      |
 | D15 | Every component in the spec gets an automatic docs page. CMS entries only add prose around it.                      |
+
+**Owner decisions (2026-12-10)**
+
+- **No aliases anywhere.** The `aliases` field is gone from the spec, SCHEMA.md and seed-spec.ts. Renames are plain renames. Tag is deleted: Chip is the removable tag (Slint Tag becomes Chip) and Badge is the static label.
+- **Corner overlays move to Avatar.** The web Chip's corner overlay is Avatar's `indicator` prop. Button does not overlay one.
+- **Overlays.** `trigger` is a named slot, `open` is the one controlled value, `@children` is the only content slot in the popup. Header, body and footer are exported parts. Menu rows come from an `items` model, with DropdownMenuPanel and MenuItemRow parts. The web region slots (headerSlot, footerSlot, bodySlot, actionsSlot) and `triggerLabel` are removed.
+- **Mockups** (BrowserMockup, PhoneMockup, WindowMockup) are not excluded; Slint is planned. RouteAnnouncer and ErrorBoundary stay excluded with their reasons.
+- **Folds** as in D9. ListPage, BoardPage and DetailPage are app Domain compositions, not library components.
+- **Checkbox** `checked` is one enum (unchecked, checked, indeterminate). `defaultValue` and `defaultOpen` are removed everywhere. `ariaLabel` is the one accessible-name prop.
+- **Arrays.** SCHEMA.md gains a `[string]` array value type. `multiple` is on InputMenu, not Select.
+- **Slideover** absorbs Drawer through `side` (left, right, top, bottom). Sheet is gone.
+- **Table.** The web-only props stay in the spec with Slint status planned, and "deferred" is no longer used.
+- **Chat set and marketing blocks** are not excluded (Slint planned). Dashboard shell parts stay library parts (tier 5).
+- **Promoted:** Settings set (SettingsModal, SettingsSection, SettingsRow; tier 5), Handle (tier 4), ColorPicker parts (tier 6), FileUpload (tier 6, Slint planned), Editor Slint twin (tier 6). Shell parts (WorkspaceSwitchRow, FocusOverlay, UpdateWindow, SetupWindow, Tray) are platform-only and have no spec file.
 
 ## 2. Where things stand
 
@@ -221,7 +235,7 @@ One JSON file per component in `spec/components/`. JSON, so `generate.ts` keeps 
   "parts": ["ButtonLabel"],          // exported sub-components
   "theme": { "slots": [ … ], "base": { … }, "variants": { … }, "compoundVariants": [ … ], "defaultVariants": { … } },
   "keyboard": [ { "keys": "Enter Space", "action": "click" } ],
-  "a11y": { "role": "button", "label": "label or aria-label" },
+  "a11y": { "role": "button", "label": "label or ariaLabel" },
   "strings": ["close"]               // built-in texts, keys of the shared locale table
 }
 ```
@@ -235,12 +249,12 @@ One JSON file per component in `spec/components/`. JSON, so `generate.ts` keeps 
 | Slot               | `leading` (web prop `leadingSlot`) | `slot leading;` (filled `leading << …`) |
 | Default slot       | `children`                       | `@children`                               |
 | Event              | `click` (web prop `onClick`)     | `callback click();`                       |
-| Controlled value   | `open` + `onUpdateOpen` + `defaultOpen` | `in-out property <bool> open` + `callback update-open(bool)` |
+| Controlled value   | `open` + `onUpdateOpen` (one value; no `defaultX` props, 2026-12-10) | `in-out property <bool> open` + `callback update-open(bool)` |
 | Enum value         | `"solid"`                        | `ButtonVariant.solid`                     |
 | Part               | `RLMenuItem`                     | `MenuItem`                                |
 
-The web's `onUpdate:x`/`defaultX` pattern (`controllable.ts`) maps to one `in-out` property: the Slint caller binds it
-two-way (`<=>`) or sets it once, which covers both controlled and uncontrolled use.
+The web's `onUpdate:x` pattern maps to one `in-out` property: the Slint caller binds it two-way (`<=>`). Every
+controlled value is one value; the web `defaultX` props are removed (2026-12-10).
 
 #### Type mapping
 
@@ -255,6 +269,7 @@ two-way (`<=>`) or sets it once, which covers both controlled and uncontrolled u
 | `size`           | `"xs" \| … \| "xl"`            | generated `enum Size`                                         |
 | `icon`           | `string` (icon name)           | `string`, resolved by `Icons.icon-for(name)`                  |
 | `[Struct]`       | `Struct[]`                     | `[Struct]` model                                              |
+| `[string]` (also `[int]`, `[float]`, `[bool]`) | `string[]` | `[string]` array (a model of values, e.g. the `value` of InputMenu or CheckboxGroup) |
 | `date`/`time`    | ISO string                     | `string` (ISO), helpers in Rust                               |
 | optional         | `undefined`                    | the spec default (Slint has no undefined); a three-way choice is an enum with `auto` |
 
@@ -452,7 +467,7 @@ with no doc edit.
 
 | Field                | Shown as                                                                                   |
 | -------------------- | ------------------------------------------------------------------------------------------ |
-| `description`, `category`, `aliases` | page header, search, navigation                                           |
+| `description`, `category`                 | page header, search, navigation                                           |
 | props/slots/events/model/controlled  | API tables with both spellings (`leadingIcon` / `leading-icon`), types, defaults, platform tags |
 | `theme`              | anatomy (the theme slots, which are also the `data-part` names and Slint element ids), the variant matrix rendered live, the theme config to copy |
 | `keyboard`, `a11y`   | keyboard table, accessibility notes, platform gaps                                         |
@@ -531,7 +546,7 @@ gallery (5.2).
 
 - App and feature-package markup uses no raw colours, lengths for paint, or font sizes: only `Tokens`, library
   components and `ui`/`class` strings. Layout lengths for a page's own structure are allowed.
-- An app may not define a component whose name matches a library component or alias (`Modal`, `FormField`, `Chip`,
+- An app may not define a component whose name matches a library component (`Modal`, `FormField`, `Chip`,
   `ConfirmDialog`, `EmptyState`, `StatusBar`, `Tree`…).
 - A pattern found in a second app is promoted, not copied (the review lists in phase 1 record each one).
 
@@ -696,6 +711,8 @@ gallery stories `components/spike-button-card` (variants `text`, `stress`) and `
 
 ### Phase 1: the spec
 
+**Status (2026-12-10): mostly done.** Steps 1 to 4 and 6 are done: SCHEMA.md is updated, the spec files follow the owner rulings above, and the fold list, mockups, Settings set, Handle and ColorPicker parts are in. Open: step 5 (remove `components.yaml` once the gallery test reads the spec), and the web-only Table props, which the meta extractor does not return yet (see the Table spec).
+
 1. Define the spec format (4.1) and write `SCHEMA.md` sections for it.
 2. Seed one spec file per component: web props, slots and emits from the meta extractor; Slint props from the
    interpreter's `ComponentDefinition`; status and notes from `components.yaml`.
@@ -759,12 +776,12 @@ WorkspaceSwitchRow, Tray) moves into `rimelight_shell` with tier 5.
 | Tier | Components                                                                                                           |
 | ---- | -------------------------------------------------------------------------------------------------------------------- |
 | 1    | Button, Icon, Link, Badge, Chip, Kbd, Avatar, AvatarGroup, Separator, Spinner, Skeleton, Progress, Meter, Tooltip, Label |
-| 2    | Input, Textarea, InputNumber, Password, InputPin, InputTags, InputDate, InputTime, Select, InputMenu, Checkbox, CheckboxGroup, RadioGroup, Switch, Slider, FormField, Fieldset, FieldGroup, Form, Search |
-| 3    | Popover, HoverCard, DropdownMenu, ContextMenu, Modal, Confirm, Slideover, Drawer, Toast/Toaster, Banner, Callout, CommandPalette |
-| 4    | Card, Accordion, Collapsible, Tabs, Table, Tree, Listbox, Pagination, Breadcrumb, NavigationMenu, Stepper, Steps, Timeline, Calendar, Empty, Error, ScrollArea, Splitter |
-| 5    | Layout: Container, Main, Page and its parts, Header, Footer, Sidebar, Dashboard parts, the Slint shell parts (Rail, StatusBar, TabBar, SplitPane, Tray) |
+| 2    | Input, Textarea, InputNumber, InputPin, InputTags, InputDate, InputTime, Select, InputMenu, Checkbox, CheckboxGroup, RadioGroup, Switch, Slider, FormField, Fieldset, FieldGroup, Form, Search |
+| 3    | Popover, HoverCard, DropdownMenu, ContextMenu, Modal, Confirm, Slideover, Toast/Toaster, Banner, Callout, CommandPalette |
+| 4    | Handle, Card, Accordion, Collapsible, Tabs, Table, Tree, Listbox, Pagination, Breadcrumb, NavigationMenu, Stepper, Timeline, Calendar, Empty, Error, ScrollArea, Splitter |
+| 5    | Settings set (SettingsModal, SettingsSection, SettingsRow), Layout: Container, Main, Page and its parts, Header, Footer, Sidebar, Dashboard parts, the Slint shell parts (Rail, StatusBar, TabBar, SplitPane, Tray) |
 | 6    | Remaining shared components: charts, colour picker set, file upload, image/video/audio, carousel, marquee, tour, chat set, editor, prose, rating, knob, gamepad, keyboard, QR code, share, user, … |
-| 7    | Slint-only to web (IconButton, ButtonGroup and SegmentedControl fold into tier 1 and 2 under D9): Stat, ActivityFeed, Tile, RecentList, FilterBar, DescriptionList, ViewSwitcher, AttachmentTile, PresenceDot, StatusDot (or merged into a web concept by the spec) |
+| 7    | Slint-only to web (IconButton, ButtonGroup and SegmentedControl are folded under D9, not tiered): Stat, ActivityFeed, Tile, RecentList, FilterBar, DescriptionList, ViewSwitcher, AttachmentTile, PresenceDot, StatusDot (or merged into a web concept by the spec) |
 
 Definition of done for one component:
 
@@ -779,7 +796,7 @@ Definition of done for one component:
 - [ ] No app-specific flags; old names and aliases gone; every consumer updated.
 - [ ] Every prop, slot and event has a description; `guidance` written; the generated docs page shows the API,
       anatomy, a11y and the examples for both platforms with no hand-written data.
-- [ ] Icons are `set:name` names from the shared collections or spec aliases.
+- [ ] Icons are `set:name` names from the shared collections or icon names in the spec.
 
 ### Phase 6: close-out
 
@@ -797,7 +814,7 @@ Web names win (D1) unless noted. Slint components are renamed and consumers fixe
 | -------------------------- | ---------------- | ---------------------------- | ----------------------------------------------- |
 | Modal dialog               | Modal            | Dialog                       | Modal                                           |
 | Confirm                    | Confirm          | ConfirmDialog                | Confirm                                         |
-| Side panel                 | Slideover, Drawer | Sheet                       | Slideover (edge panel), Drawer (phone bottom sheet) |
+| Side panel                 | Slideover, Drawer | Sheet                       | Slideover (`side`: left, right, top, bottom; Drawer and Sheet folded, 2026-12-10) |
 | Separator                  | Separator        | Divider                      | Separator                                       |
 | Menu                       | DropdownMenu     | Menu                         | DropdownMenu                                    |
 | Combobox                   | InputMenu        | Combobox, Multiselect        | InputMenu (`multiple`)                          |
@@ -805,15 +822,21 @@ Web names win (D1) unless noted. Slint components are renamed and consumers fixe
 | Empty state                | Empty            | EmptyState                   | Empty                                           |
 | Error state                | Error            | ErrorState                   | Error                                           |
 | Breadcrumbs                | Breadcrumb       | Breadcrumbs                  | Breadcrumb                                      |
-| Tag                        | Chip / Badge     | Tag                          | Chip (removable) or Badge (static), per use     |
+| Tag                        | Chip / Badge     | Tag                          | Chip (removable; Slint Tag renamed) and Badge (static). A corner overlay is Avatar `indicator`. Tag is deleted. |
+| Password                   | Password         | (flag on Input)              | Input with `type` password (`revealable`)      |
 | Segmented control          | FieldGroup + Button | ButtonGroup, SegmentedControl | FieldGroup with Buttons using `active` (D9) |
 | Icon-only button           | Button with `icon` | IconButton                 | Button with `icon`, no label, and `tooltip` (D9) |
+| Steps                      | Steps            | (none)                       | Stepper                                         |
 | Tabs                       | Tabs             | Tabs, ContentTabs            | Tabs (variants)                                 |
 | Number input               | InputNumber      | NumberInput                  | InputNumber                                     |
 | Date and time              | InputDate, InputTime, Calendar | DatePicker, DateRangePicker, TimePicker, CalendarGrid | InputDate (`range`), InputTime, Calendar |
+| Tags and PIN entry         | InputTags, InputPin | (none)                    | InputTags, InputPin (TagsInput and PinInput folded) |
 | Search                     | Search           | SearchField                  | Search                                          |
 | Scroll area                | ScrollArea       | ScrollView (scroll-area.slint) | ScrollArea                                    |
 | Resizable panels           | Splitter         | ResizablePanel, SplitPane    | Splitter                                        |
+| Drag grip                  | (Splitter handle) | Handle, TrimHandle, CanvasHandle | Handle (tier 4)                            |
+| Settings                   | (none)           | SettingsModal, KeyRow, SettingsSection | SettingsModal, SettingsSection, SettingsRow (tier 5) |
+| Accessible name            | `aria-label`     | `accessible-name`            | `ariaLabel` (2026-12-10)                         |
 
 ## 8. Risks
 
@@ -841,5 +864,7 @@ From phase 0 (2026-12-09):
 - **Q2. DropdownMenu custom rows** (finding 2). Owner (2026-12-09): rethink in phase 1, together with Q1, so item
   overlays (DropdownMenu, ContextMenu, Select, InputMenu) and modal overlays follow one composition rule.
 - **Q3. Rev bump.** Done 2026-12-09: `rimelight` branch `parity-phase0` pushed; `rimelight-native` `parity-phase0` pins it.
+
+Q1 and Q2 were answered on 2026-12-10: the overlay rule and the item-overlay rule are in the owner decisions above.
 
 Earlier questions were answered on 2026-12-08 (D8 to D15). The tier review lists (phase 1) are collected separately.

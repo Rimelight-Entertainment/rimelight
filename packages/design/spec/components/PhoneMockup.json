@@ -4,14 +4,10 @@
   "tier": 6,
   "platforms": {
     "web": "done",
-    "slint": "excluded"
+    "slint": "planned"
   },
-  "excluded": {
-    "platform": "slint",
-    "reason": "Draws a phone device frame around a screen. Desktop native apps have no phone device frame to mock."
-  },
+  "excluded": null,
   "description": "Web-only phone frame.",
-  "aliases": [],
   "props": [],
   "slots": [],
   "events": [],

@@ -7,7 +7,6 @@
   },
   "excluded": null,
   "description": "Month grid for choosing dates, with a day, month and year view. The shared core is listed; the web has about 30 more props (render maps, function-based availability, page navigation). Those are web only until decided (review O-16). Slint: calendar-grid.slint `CalendarGrid`, renamed to Calendar.",
-  "aliases": [],
   "props": [
     {
       "name": "type",
@@ -178,7 +177,7 @@
       "description": "Icon of the next button."
     },
     {
-      "name": "aria-label",
+      "name": "ariaLabel",
       "type": "string",
       "default": "Event Date",
       "description": "Accessible name. The heading is appended."

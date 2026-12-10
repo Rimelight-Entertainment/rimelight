@@ -42,9 +42,9 @@ Format: props after (seed count) | events | controlled | decisions. "Owner" mark
 | Icon | 2 (1) | none | none | `name` required, `size` added. Owner: none. |
 | Link | 13 (15) | click | none | `text` becomes `label`. Added `active`, `disabled`, `current`. `on-sidebar` removed (D7). `localize` web-only. |
 | Badge | 8 (6) | none | none | Static label only. Slint `count`/`max` removed (owner 22). `dot` moves to StatusDot (tier 7). |
-| Chip | 7 (2) | none | none | Kept as the web overlay bubble (corner of Avatar/Button). Slint Tag's removable chip has no place in this spec. Owner: 1. |
+| Chip | 7 (2) | none | none | Superseded 2026-12-10: Chip is the removable tag (Slint Tag renamed); the web corner overlay moved to Avatar `indicator`. |
 | Kbd | 3 (0) | none | none | Variant, colour, size from the theme. Keys are children; Slint `keys` list replaced (owner 18). |
-| Avatar | 12 (20) | none | none | HTML image attributes dropped (`srcset`, `sizes`, `height`, `width`, `crossorigin`, `decoding`, `referrerpolicy`, `usemap`, `imgProps`, `loading`). `initials` becomes `text`. Chip and badge kept as strings/booleans, not objects. Owner: 16. |
+| Avatar | 12 (20) | none | none | HTML image attributes dropped (`srcset`, `sizes`, `height`, `width`, `crossorigin`, `decoding`, `referrerpolicy`, `usemap`, `imgProps`, `loading`). `initials` becomes `text`. Superseded 2026-12-10: `chip` and `chipPosition` are replaced by `indicator`. Badge kept as strings/booleans, not objects. Owner: 16. |
 | AvatarGroup | 4 (2) | none | none | `items` is a model (`AvatarItem`). `max` 0 means all (Slint default 4 changes; owner 21). |
 | Separator | 9 (4) | none | none | Slint `Divider` renamed to Separator (README section 7). `position` and `type` from the theme. `on-sidebar` removed (D7). |
 | Spinner | 2 (0) | none | none | `size` and `color` only. Slint `running` and `ink` removed or mapped to `color` (D7). |
@@ -61,7 +61,7 @@ Format: props after (seed count) | events | controlled | decisions. "Owner" mark
 | Input | 15 (17) | valueChange, submit, focus, blur | value | `type` keeps text/password/email/number/search/tel/url; `date` and `datetime-local` removed (InputDate, InputTime). `read-only` becomes `readonly`. `clearable` added (Slint). `trailing-addon` (Slint) not carried. Strings: clear, show/hide password. Owner: 9. |
 | Textarea | 13 (17) | valueChange, submit, cancel | value | `defaultValue` removed (owner 8). `rows` default 4 (web) kept, Slint default 3 changes. `maxRows` (Slint) added. `submitOnEnter` (Slint) added. |
 | InputNumber | 12 (19) | valueChange, blur, focus | value | `value` default 0. `min`/`max` defaults use the Slint bounds (owner 6). `defaultValue` removed. |
-| Password | 9 (0) | valueChange, submit | value | Thin wrapper on web; kept as its own spec. Recommended fold into Input (owner 5). |
+| Password | 9 (0) | valueChange, submit | value | Thin wrapper on web. Folded into Input (2026-12-10, owner 5); spec file deleted. |
 | InputPin | 8 (15) | valueChange, complete | value | `defaultValue` removed. Event `onComplete` becomes `complete`. |
 | InputTags | 6 (6) | add, itemsChange | items | `items` is a model (`TagItem`); string entries removed (owner 23). `hasInput` kept (controls the entry field). |
 | InputDate | 13 (20) | valueChange, valueEndChange | value, valueEnd | `range` added (README 7: DateRangePicker folds in). `step` removed (no date meaning). `defaultValue` removed. Calendar popup belongs to Calendar (tier 4). |
@@ -116,7 +116,7 @@ Ordered by impact. Recommendation first.
 ### Behaviour and naming
 
 15. **Search results source.** Recommend `results` (model `SearchResult`) shared; the web fills it from `endpoint`, native fills it from `queryChange`. `endpoint` stays web-only.
-16. **Avatar chip and badge.** Recommend `badge` text and `chip` boolean stay as the shared API; the web `chip`/`badge` object forms are removed.
+16. **Avatar chip and badge.** Superseded 2026-12-10: `chip` is replaced by `indicator`. Earlier recommendation: `badge` text and `chip` boolean stay as the shared API; the web `chip`/`badge` object forms are removed.
 17. **Button `avatar`.** Web accepts an object. Recommend string URL only (Slint has `image`, not an object).
 18. **Kbd keys.** Recommend children (text nodes) instead of a Slint `keys` list.
 19. **`forced-state` and test hooks.** Recommend removing them from the component API and moving state control into the gallery harness.
@@ -127,12 +127,12 @@ Ordered by impact. Recommendation first.
 
 ### Scope and structure
 
-24. **Spec files outside these tiers.** IconButton, ButtonGroup and SegmentedControl spec files still exist and fold into Button and FieldGroup (D9). Not edited here (outside tiers 1 and 2). Recommend delete them at their tier 7 step after consumers move.
+24. **Spec files outside these tiers.** IconButton, ButtonGroup and SegmentedControl spec files still exist and fold into Button and FieldGroup (D9). Superseded 2026-12-10: the three files are deleted. Not edited here (outside tiers 1 and 2). Recommend delete them at their tier 7 step after consumers move.
 25. **Implicit `ui` and `class`.** Every web component takes `ui` and `class` (D5) through the theme setup. They are not listed per component. Recommend: the generator adds them to every component, so the spec lists only real props.
 
 ## 6. Not done in this step (follow-ups)
 
-- **Theme blocks.** Not edited. Known mismatches: Checkbox and Switch theme variant `checked` still uses `true|false` (needs `unchecked|checked|indeterminate` after owner 2); Checkbox theme `layout` has `card` only; Button theme uses `variant` keys that now match. Each theme key must match a prop name; check during the tier 1 and 2 build.
+- **Theme blocks.** Not edited. Known mismatches: Superseded 2026-12-10: Checkbox theme variant `checked` now uses `unchecked|checked|indeterminate`; Switch keeps `true|false` (it has no indeterminate state); Checkbox theme `layout` has `card` only; Button theme uses `variant` keys that now match. Each theme key must match a prop name; check during the tier 1 and 2 build.
 - **`guidance`.** The definition of done asks for it per component. Not written.
 - **Slint renames.** Every Slint rename in section 3 (`text` to `label`, `enabled` to `disabled` with inverted sense, `full-width` to `block`, `initials` to `text`, `checkable` to `active`, `help` to `description`, `Divider` to `Separator`, `Tag` to `Chip` per owner 1, `keys` to children, `changed` to `valueChange`/`queryChange`, `released` to `valueCommit`) is Slint work in the native repo, not this step.
 - **Consumers.** The web and Slint consumers of every dropped prop and renamed event must be fixed in the same change (D6). Not done.

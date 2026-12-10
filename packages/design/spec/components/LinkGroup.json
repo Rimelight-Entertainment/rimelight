@@ -8,7 +8,6 @@
   },
   "excluded": null,
   "description": "Web-only group of links.",
-  "aliases": [],
   "props": [
     {
       "name": "label",

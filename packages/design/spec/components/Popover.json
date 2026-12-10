@@ -7,7 +7,6 @@
   },
   "excluded": null,
   "description": "Anchored panel with arbitrary content, opened from a trigger. Click by default; hover mode belongs to HoverCard. Anchored overlay (see the overlay rule in the review).",
-  "aliases": [],
   "props": [
     {
       "name": "mode",
@@ -26,12 +25,6 @@
       "type": "bool",
       "default": false,
       "description": "Controlled open state. Bind with `openChange`; unset means the popover keeps its own state."
-    },
-    {
-      "name": "defaultOpen",
-      "type": "bool",
-      "default": false,
-      "description": "Initial open state when uncontrolled. Slint: set once."
     },
     {
       "name": "align",
@@ -65,7 +58,7 @@
       "description": "Gap between trigger and panel, px. Web default not documented in the source; 4 chosen (review)."
     },
     {
-      "name": "aria-label",
+      "name": "ariaLabel",
       "type": "string",
       "default": "",
       "description": "Accessible name of the panel when it has no visible heading."

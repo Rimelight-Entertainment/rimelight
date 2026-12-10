@@ -8,7 +8,6 @@
   },
   "excluded": null,
   "description": "Hex text field on the Slint side; web also takes a channel.",
-  "aliases": [],
   "props": [
     {
       "name": "channel",
@@ -23,12 +22,6 @@
       "default": "hsl",
       "description": "Color space used to read and write `channel`.",
       "tsType": "RLColorFieldColorSpace"
-    },
-    {
-      "name": "defaultValue",
-      "type": "string",
-      "default": null,
-      "description": "Uncontrolled initial hex value."
     },
     {
       "name": "value",
@@ -79,17 +72,10 @@
       "description": "Increment used by arrow keys and the mouse wheel. Shift multiplies it by 10."
     },
     {
-      "name": "aria-label",
+      "name": "ariaLabel",
       "type": "string",
       "default": null,
       "description": "Accessible name of the text input. Use when the field has no visible label.",
-      "tsType": "string | undefined"
-    },
-    {
-      "name": "aria-labelledby",
-      "type": "string",
-      "default": null,
-      "description": "Element id that labels the text input.",
       "tsType": "string | undefined"
     },
     {

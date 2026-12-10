@@ -8,7 +8,6 @@
   },
   "excluded": null,
   "description": "Slint-only read-only status indicator.",
-  "aliases": [],
   "props": [],
   "slots": [],
   "events": [],

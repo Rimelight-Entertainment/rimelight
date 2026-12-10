@@ -7,7 +7,6 @@
   },
   "excluded": null,
   "description": "An icon from the shared collections, drawn at a token size. Decorative by default (hidden from assistive tech).",
-  "aliases": [],
   "props": [
     {
       "name": "name",

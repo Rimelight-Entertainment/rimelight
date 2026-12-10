@@ -8,19 +8,12 @@
   },
   "excluded": null,
   "description": "Web submit button is merged here.",
-  "aliases": [],
   "props": [
     {
       "name": "value",
       "type": "string",
-      "default": null,
-      "description": "Controlled text. Leave undefined to let the prompt manage its own text."
-    },
-    {
-      "name": "defaultValue",
-      "type": "string",
       "default": "",
-      "description": "Initial text when uncontrolled."
+      "description": "Controlled text. Leave undefined to let the prompt manage its own text."
     },
     {
       "name": "placeholder",
@@ -55,7 +48,7 @@
       "tsType": "((value: string) => void) | undefined"
     },
     {
-      "name": "aria-label",
+      "name": "ariaLabel",
       "type": "string",
       "default": "Message",
       "description": "Accessible name for the text field.",
@@ -89,7 +82,7 @@
     {
       "prop": "value",
       "event": "updateValue",
-      "default": null
+      "default": ""
     }
   ],
   "theme": {

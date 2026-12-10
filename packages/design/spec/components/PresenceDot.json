@@ -8,7 +8,6 @@
   },
   "excluded": null,
   "description": "Slint-only.",
-  "aliases": [],
   "props": [],
   "slots": [],
   "events": [],

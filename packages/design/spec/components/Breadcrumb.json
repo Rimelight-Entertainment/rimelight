@@ -7,9 +7,6 @@
   },
   "excluded": null,
   "description": "Trail of links showing where the current page sits. Items from a model. Slint: breadcrumbs.slint `Breadcrumbs`, renamed to Breadcrumb.",
-  "aliases": [
-    "Breadcrumbs"
-  ],
   "props": [
     {
       "name": "items",

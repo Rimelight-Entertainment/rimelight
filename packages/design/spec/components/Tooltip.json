@@ -7,7 +7,6 @@
   },
   "excluded": null,
   "description": "Short text shown on hover or focus of its trigger.",
-  "aliases": [],
   "props": [
     {
       "name": "body",

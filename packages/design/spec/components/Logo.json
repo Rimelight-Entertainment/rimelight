@@ -8,7 +8,6 @@
   },
   "excluded": null,
   "description": "Web-only brand logo.",
-  "aliases": [],
   "props": [
     {
       "name": "variant",
@@ -32,7 +31,7 @@
       "name": "alt",
       "type": "string",
       "default": "",
-      "description": "Alt text for the logo image. Also used as the root `aria-label`."
+      "description": "Alt text for the logo image. Also used as the root accessible name."
     },
     {
       "name": "href",

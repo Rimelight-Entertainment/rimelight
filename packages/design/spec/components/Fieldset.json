@@ -7,7 +7,6 @@
   },
   "excluded": null,
   "description": "Groups related controls under one legend.",
-  "aliases": [],
   "props": [
     {
       "name": "label",

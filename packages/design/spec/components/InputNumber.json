@@ -7,9 +7,6 @@
   },
   "excluded": null,
   "description": "A numeric field with optional stepper buttons and min/max clamping.",
-  "aliases": [
-    "NumberInput"
-  ],
   "props": [
     {
       "name": "value",

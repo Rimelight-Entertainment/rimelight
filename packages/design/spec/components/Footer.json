@@ -8,7 +8,6 @@
   },
   "excluded": null,
   "description": "Web-only site footer.",
-  "aliases": [],
   "props": [
     {
       "name": "contain",

@@ -8,10 +8,9 @@
   },
   "excluded": null,
   "description": "",
-  "aliases": [],
   "props": [
     {
-      "name": "aria-label",
+      "name": "ariaLabel",
       "type": "string",
       "default": "Messages",
       "description": "Accessible name for the message log.",

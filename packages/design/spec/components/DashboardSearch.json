@@ -8,19 +8,12 @@
   },
   "excluded": null,
   "description": "",
-  "aliases": [],
   "props": [
     {
       "name": "open",
       "type": "bool",
-      "default": null,
-      "description": "Controlled open state of the search dialog. Omit to let the component manage it."
-    },
-    {
-      "name": "defaultOpen",
-      "type": "bool",
       "default": false,
-      "description": "Initial open state when uncontrolled."
+      "description": "Controlled open state of the search dialog. Omit to let the component manage it."
     },
     {
       "name": "onOpenChange",
@@ -47,7 +40,7 @@
     {
       "prop": "open",
       "event": "updateOpen",
-      "default": null
+      "default": false
     }
   ],
   "theme": {

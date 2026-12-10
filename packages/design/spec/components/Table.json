@@ -6,8 +6,7 @@
     "slint": "in-progress"
   },
   "excluded": null,
-  "description": "Rows and columns with sorting, selection, empty and loading states. Shared core only; the web table has about 60 more props (grouping, pinning, resizing, reordering, editing, virtualisation, export, imperative api). Those are listed as deferred web-only and need owner decisions (review O-12). Slint: table.slint.",
-  "aliases": [],
+  "description": "Rows and columns with sorting, selection, empty and loading states. The web table's further props (grouping, pinning, resizing, reordering, editing, export, column visibility, pagination, imperative API) stay in this spec with Slint status planned until parity (review O-12). Slint: table.slint.",
   "props": [
     {
       "name": "caption",
@@ -99,100 +98,70 @@
       "type": "[string]",
       "default": [],
       "description": "Group by column ids.",
-      "platforms": [
-        "web"
-      ],
-      "reason": "Deferred (review O-12). Web only until decided."
+      "slint": "planned"
     },
     {
       "name": "columnPinning",
       "type": "object",
       "default": {},
       "description": "Pinned columns.",
-      "platforms": [
-        "web"
-      ],
-      "reason": "Deferred (review O-12). Web only until decided."
+      "slint": "planned"
     },
     {
       "name": "rowPinning",
       "type": "object",
       "default": {},
       "description": "Pinned rows.",
-      "platforms": [
-        "web"
-      ],
-      "reason": "Deferred (review O-12). Web only until decided."
+      "slint": "planned"
     },
     {
       "name": "columnResizing",
       "type": "bool",
       "default": false,
       "description": "Drag column edges.",
-      "platforms": [
-        "web"
-      ],
-      "reason": "Deferred (review O-12). Web only until decided."
+      "slint": "planned"
     },
     {
       "name": "columnReordering",
       "type": "bool",
       "default": false,
       "description": "Drag columns to reorder.",
-      "platforms": [
-        "web"
-      ],
-      "reason": "Deferred (review O-12). Web only until decided."
+      "slint": "planned"
     },
     {
       "name": "rowReordering",
       "type": "bool",
       "default": false,
       "description": "Drag rows to reorder.",
-      "platforms": [
-        "web"
-      ],
-      "reason": "Deferred (review O-12). Web only until decided."
+      "slint": "planned"
     },
     {
       "name": "editing",
       "type": "bool",
       "default": false,
       "description": "Editable cells.",
-      "platforms": [
-        "web"
-      ],
-      "reason": "Deferred (review O-12). Web only until decided."
+      "slint": "planned"
     },
     {
       "name": "exportable",
       "type": "bool",
       "default": false,
       "description": "CSV and JSON export menu.",
-      "platforms": [
-        "web"
-      ],
-      "reason": "Deferred (review O-12). Web only until decided."
+      "slint": "planned"
     },
     {
       "name": "columnVisibility",
       "type": "object",
       "default": {},
       "description": "Show or hide columns.",
-      "platforms": [
-        "web"
-      ],
-      "reason": "Deferred (review O-12). Web only until decided."
+      "slint": "planned"
     },
     {
       "name": "pagination",
       "type": "object",
       "default": {},
       "description": "Page index and size. Use the Pagination component beside the table instead.",
-      "platforms": [
-        "web"
-      ],
-      "reason": "Deferred (review O-12). Web only until decided."
+      "slint": "planned"
     },
     {
       "name": "onApi",
@@ -606,6 +575,6 @@
       "forced-state",
       "accessible-name"
     ],
-    "notes": "Web is headless (TanStack-style column definitions). Slint is row data with sort and selection in Rust."
+    "notes": "Web is headless (TanStack-style column definitions). Slint is row data with sort and selection in Rust. Slint status planned for every prop past the shared core: grouping, columnPinning, rowPinning, columnResizing, columnReordering, rowReordering, editing, exportable, columnVisibility, pagination, onApi. Gap: the meta extractor returns no props for Table, so the web-only props still need re-extraction into this file."
   }
 }

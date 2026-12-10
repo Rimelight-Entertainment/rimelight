@@ -8,10 +8,9 @@
   },
   "excluded": null,
   "description": "Web-only chat palette.",
-  "aliases": [],
   "props": [
     {
-      "name": "aria-label",
+      "name": "ariaLabel",
       "type": "string",
       "default": "Suggestions",
       "description": "Accessible name for the palette group.",

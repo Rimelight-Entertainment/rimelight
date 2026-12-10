@@ -8,7 +8,6 @@
   },
   "excluded": null,
   "description": "Web merges the rating folder and input-rating.",
-  "aliases": [],
   "props": [],
   "slots": [],
   "events": [],

@@ -8,7 +8,6 @@
   },
   "excluded": null,
   "description": "Web-only audio player.",
-  "aliases": [],
   "props": [
     {
       "name": "src",

@@ -8,7 +8,6 @@
   },
   "excluded": null,
   "description": "Web-only heading index.",
-  "aliases": [],
   "props": [
     {
       "name": "headings",

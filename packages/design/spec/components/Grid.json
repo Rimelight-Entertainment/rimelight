@@ -8,7 +8,6 @@
   },
   "excluded": null,
   "description": "Web grid folder is merged here.",
-  "aliases": [],
   "props": [
     {
       "name": "cols",

@@ -1,0 +1,42 @@
+{
+  "name": "SettingsSection",
+  "category": "layout",
+  "tier": 5,
+  "platforms": {
+    "web": "planned",
+    "slint": "planned"
+  },
+  "excluded": null,
+  "description": "A titled group of settings rows. Folds the Media and Personal settings sections and the settings subheader (2026-12-10).",
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": "",
+      "description": "Heading of the section."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "default": "",
+      "description": "Text under the heading."
+    }
+  ],
+  "model": [],
+  "slots": [
+    {
+      "name": "children",
+      "description": "The SettingsRow parts of the section."
+    }
+  ],
+  "events": [],
+  "controlled": [],
+  "parts": [
+    "SettingsRow"
+  ],
+  "theme": null,
+  "seed": {
+    "slintProps": [],
+    "notes": "New in 2026-12-10 (settings set, P1). Media SettingsSection look: title in the heading type, detail in caption."
+  }
+}

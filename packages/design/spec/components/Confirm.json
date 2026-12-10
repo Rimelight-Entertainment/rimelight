@@ -7,7 +7,6 @@
   },
   "excluded": null,
   "description": "Preset of Modal for a yes or no question. Its text is fixed anatomy (title, description, two buttons), so it takes string props; it has no slots for those regions. Slint: dialog.slint ConfirmDialog.",
-  "aliases": [],
   "props": [
     {
       "name": "title",
@@ -60,12 +59,6 @@
       "description": "Controlled open state. Bind with `openChange`."
     },
     {
-      "name": "defaultOpen",
-      "type": "bool",
-      "default": false,
-      "description": "Initial open state when uncontrolled."
-    },
-    {
       "name": "dismissible",
       "type": "bool",
       "default": true,
@@ -78,20 +71,10 @@
       "description": "Animates opening and closing."
     },
     {
-      "name": "aria-label",
+      "name": "ariaLabel",
       "type": "string",
       "default": "",
       "description": "Accessible name, forwarded to the dialog."
-    },
-    {
-      "name": "aria-labelledby",
-      "type": "string",
-      "default": "",
-      "description": "Element id that labels the dialog.",
-      "platforms": [
-        "web"
-      ],
-      "reason": "DOM id reference; Slint uses the title."
     },
     {
       "name": "aria-describedby",

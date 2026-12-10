@@ -8,7 +8,6 @@
   },
   "excluded": null,
   "description": "Web-only previous and next pager.",
-  "aliases": [],
   "props": [],
   "slots": [],
   "events": [],

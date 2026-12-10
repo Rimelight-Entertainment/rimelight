@@ -8,7 +8,6 @@
   },
   "excluded": null,
   "description": "Media ShortcutsCtl is a global helper for this dialog, not a component.",
-  "aliases": [],
   "props": [],
   "slots": [],
   "events": [],

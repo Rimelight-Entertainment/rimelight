@@ -4,14 +4,10 @@
   "tier": 6,
   "platforms": {
     "web": "done",
-    "slint": "excluded"
+    "slint": "planned"
   },
-  "excluded": {
-    "platform": "slint",
-    "reason": "Draws a browser window frame around web content. A native app is already a window; there is no browser chrome to mock."
-  },
+  "excluded": null,
   "description": "Web-only device frame.",
-  "aliases": [],
   "props": [
     {
       "name": "controls",

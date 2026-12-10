@@ -8,7 +8,6 @@
   },
   "excluded": null,
   "description": "Slint StatusBar is a frame with no props; the app composes its parts (StatusButton, StatusPin, StatusZoom, StatusLanguage, StatusJobs, StatusTimer, StatusClock) in its row.",
-  "aliases": [],
   "props": [],
   "slots": [],
   "events": [],

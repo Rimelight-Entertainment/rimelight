@@ -7,7 +7,6 @@
   },
   "excluded": null,
   "description": "Inline notice in the flow of content: icon, title, description, optional actions and dismiss. Not a page strip (that is Banner). Slint has no Callout yet; build it from the Banner parts.",
-  "aliases": [],
   "props": [
     {
       "name": "title",
@@ -76,26 +75,10 @@
       "description": "Controlled open state. Dismissal sets it to false through `openChange`."
     },
     {
-      "name": "defaultOpen",
-      "type": "bool",
-      "default": true,
-      "description": "Initial open state when uncontrolled."
-    },
-    {
-      "name": "aria-label",
+      "name": "ariaLabel",
       "type": "string",
       "default": "",
       "description": "Accessible name when no title is rendered."
-    },
-    {
-      "name": "aria-labelledby",
-      "type": "string",
-      "default": "",
-      "description": "Element id that labels the callout.",
-      "platforms": [
-        "web"
-      ],
-      "reason": "DOM id reference; Slint uses the title."
     },
     {
       "name": "aria-describedby",

@@ -7,9 +7,6 @@
   },
   "excluded": null,
   "description": "Placeholder for a view with nothing to show: icon or avatar, title, description, actions. Slint: empty-state.slint `EmptyState`, renamed to Empty.",
-  "aliases": [
-    "EmptyState"
-  ],
   "props": [
     {
       "name": "title",

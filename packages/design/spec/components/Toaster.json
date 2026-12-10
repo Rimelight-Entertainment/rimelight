@@ -7,10 +7,9 @@
   },
   "excluded": null,
   "description": "Region that shows the toasts of an app. Web: reads the toast store (addToast/removeToast). Slint: ToastStack, fed a ToastItem model. Owner decision O-7 on whether the web takes a `toasts` prop as well.",
-  "aliases": [],
   "props": [
     {
-      "name": "aria-label",
+      "name": "ariaLabel",
       "type": "string",
       "default": "Notifications",
       "description": "Accessible name of the region."

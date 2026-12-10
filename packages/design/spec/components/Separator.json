@@ -7,9 +7,6 @@
   },
   "excluded": null,
   "description": "A rule between content, optionally with a label, icon or avatar in the middle. Decorative by default.",
-  "aliases": [
-    "Divider"
-  ],
   "props": [
     {
       "name": "orientation",

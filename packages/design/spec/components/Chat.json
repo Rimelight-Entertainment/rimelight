@@ -8,7 +8,6 @@
   },
   "excluded": null,
   "description": "",
-  "aliases": [],
   "props": [
     {
       "name": "status",
@@ -18,7 +17,7 @@
       "tsType": "RLChatStatus | undefined"
     },
     {
-      "name": "aria-label",
+      "name": "ariaLabel",
       "type": "string",
       "default": "Conversation",
       "description": "Accessible name for the conversation region.",

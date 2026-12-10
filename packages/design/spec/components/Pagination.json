@@ -7,19 +7,12 @@
   },
   "excluded": null,
   "description": "Page controls for a numbered list of pages. Controlled page. Slint: pagination.slint (renames `total` to `totalPages`, `page-changed` to `pageChange`).",
-  "aliases": [],
   "props": [
     {
       "name": "page",
       "type": "int",
       "default": 1,
       "description": "Current page, 1-based. Controlled: bind with `pageChange`."
-    },
-    {
-      "name": "defaultPage",
-      "type": "int",
-      "default": 1,
-      "description": "Initial page when uncontrolled."
     },
     {
       "name": "totalPages",

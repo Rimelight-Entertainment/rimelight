@@ -8,7 +8,6 @@
   },
   "excluded": null,
   "description": "Web-only macOS-style dock.",
-  "aliases": [],
   "props": [],
   "slots": [],
   "events": [],

@@ -8,7 +8,6 @@
   },
   "excluded": null,
   "description": "Recents list with clear action.",
-  "aliases": [],
   "props": [],
   "slots": [],
   "events": [],

@@ -6,8 +6,7 @@
     "slint": "planned"
   },
   "excluded": null,
-  "description": "A date field. With `range`, picks a start and an end date. The calendar popup comes from Calendar.",
-  "aliases": [],
+  "description": "A date field. With `range`, picks a start and an end date (folds DatePicker and DateRangePicker). The calendar popup comes from Calendar.",
   "props": [
     {
       "name": "value",
@@ -25,7 +24,7 @@
       "name": "range",
       "type": "bool",
       "default": false,
-      "description": "Picks a start and an end date (folds DateRangePicker, README section 7)."
+      "description": "Picks a start and an end date (folds DateRangePicker)."
     },
     {
       "name": "min",

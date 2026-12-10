@@ -6,8 +6,7 @@
     "slint": "planned"
   },
   "excluded": null,
-  "description": "A time-of-day field (HH:MM, 24-hour).",
-  "aliases": [],
+  "description": "A time-of-day field (HH:MM, 24-hour). Folds TimePicker.",
   "props": [
     {
       "name": "value",

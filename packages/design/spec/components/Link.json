@@ -7,7 +7,6 @@
   },
   "excluded": null,
   "description": "Text-styled navigation to a URL or a click action. Use Button with `href` for a button-shaped link.",
-  "aliases": [],
   "props": [
     {
       "name": "label",
@@ -99,7 +98,7 @@
       "name": "ariaLabel",
       "type": "string",
       "default": "",
-      "description": "Accessible name. Web `aria-label`; Slint `accessible-name`."
+      "description": "Accessible name. Web `ariaLabel`; Slint `accessible-name`."
     }
   ],
   "model": [],

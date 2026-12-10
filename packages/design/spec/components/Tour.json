@@ -8,7 +8,6 @@
   },
   "excluded": null,
   "description": "Web-only guided onboarding.",
-  "aliases": [],
   "props": [],
   "slots": [],
   "events": [],

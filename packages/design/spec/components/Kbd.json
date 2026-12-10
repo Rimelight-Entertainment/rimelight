@@ -7,7 +7,6 @@
   },
   "excluded": null,
   "description": "A keyboard key or shortcut. Content is the key text, for example \"Ctrl\" then \"K\" as separate Kbd elements.",
-  "aliases": [],
   "props": [
     {
       "name": "variant",

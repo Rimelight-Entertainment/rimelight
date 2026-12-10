@@ -8,7 +8,6 @@
   },
   "excluded": null,
   "description": "Web-only rotary control.",
-  "aliases": [],
   "props": [],
   "slots": [],
   "events": [],

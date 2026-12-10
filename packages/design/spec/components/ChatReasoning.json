@@ -8,7 +8,6 @@
   },
   "excluded": null,
   "description": "Web-only collapsible reasoning trace.",
-  "aliases": [],
   "props": [
     {
       "name": "label",
@@ -23,15 +22,29 @@
       "description": "Shows the summary with a shimmer while the model is still reasoning."
     },
     {
-      "name": "defaultOpen",
+      "name": "open",
       "type": "bool",
       "default": false,
-      "description": "Opens the reasoning block on first render."
+      "description": "Whether the section is expanded. Controlled with `openChange`."
     }
   ],
   "slots": [],
-  "events": [],
-  "controlled": [],
+  "events": [
+    {
+      "name": "openChange",
+      "args": [
+        "open: bool"
+      ],
+      "description": "Fires when the section opens or closes."
+    }
+  ],
+  "controlled": [
+    {
+      "prop": "open",
+      "event": "openChange",
+      "default": false
+    }
+  ],
   "theme": {
     "slots": [
       "root",

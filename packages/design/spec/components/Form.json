@@ -7,7 +7,6 @@
   },
   "excluded": null,
   "description": "A form that collects its controls' values and fires submit.",
-  "aliases": [],
   "props": [],
   "model": [
     {

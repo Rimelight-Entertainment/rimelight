@@ -8,7 +8,6 @@
   },
   "excluded": null,
   "description": "Web-only streaming placeholder.",
-  "aliases": [],
   "props": [],
   "slots": [],
   "events": [],

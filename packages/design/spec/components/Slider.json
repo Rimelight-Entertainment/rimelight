@@ -7,7 +7,6 @@
   },
   "excluded": null,
   "description": "A single-thumb range input.",
-  "aliases": [],
   "props": [
     {
       "name": "value",

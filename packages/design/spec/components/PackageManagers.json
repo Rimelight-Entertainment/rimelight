@@ -8,7 +8,6 @@
   },
   "excluded": null,
   "description": "Web-only install command tabs.",
-  "aliases": [],
   "props": [
     {
       "name": "pkg",

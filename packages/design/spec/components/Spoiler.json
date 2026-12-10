@@ -8,7 +8,6 @@
   },
   "excluded": null,
   "description": "Web-only show-more reveal.",
-  "aliases": [],
   "props": [],
   "slots": [],
   "events": [],

@@ -7,20 +7,13 @@
     "slint": "done"
   },
   "excluded": null,
-  "description": "Slint ColorPicker and ColorField share color-picker.slint.",
-  "aliases": [],
+  "description": "Slint ColorPicker and ColorField share color-picker.slint. The colour tools of Media are parts: ColorSwatch and ColorLoupe.",
   "props": [
     {
       "name": "value",
       "type": "string",
-      "default": null,
-      "description": "Controlled hex color. Leave undefined to let the picker manage its own color."
-    },
-    {
-      "name": "defaultValue",
-      "type": "string",
       "default": "#ff0000",
-      "description": "Initial hex color when uncontrolled."
+      "description": "Controlled hex color. Leave undefined to let the picker manage its own color."
     },
     {
       "name": "disabled",
@@ -36,7 +29,7 @@
       "tsType": "((value: string) => void) | undefined"
     },
     {
-      "name": "aria-label",
+      "name": "ariaLabel",
       "type": "string",
       "default": "Color picker",
       "description": "Accessible name for the picker group.",
@@ -60,7 +53,7 @@
     {
       "prop": "value",
       "event": "updateValue",
-      "default": null
+      "default": "#ff0000"
     }
   ],
   "theme": {
@@ -89,5 +82,9 @@
       "accessible-name"
     ],
     "notes": "Slint ColorPicker and ColorField share color-picker.slint."
-  }
+  },
+  "parts": [
+    "ColorSwatch: one preset colour cell (Media Swatch). Props: color (string), selected (bool), ariaLabel.",
+    "ColorLoupe: magnifier readout of the colour under the pointer (Media ColourLoupe). Props: color (string)."
+  ]
 }

@@ -7,7 +7,6 @@
   },
   "excluded": null,
   "description": "A determinate or indeterminate progress bar.",
-  "aliases": [],
   "props": [
     {
       "name": "value",
