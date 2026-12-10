@@ -125,7 +125,7 @@
       "platform": "shared",
       "source": "breakpoint.sm",
       "threshold": "40rem",
-      "note": "Same value as size.breakpoint.phone (640px). Owner to unify the two tokens."
+      "note": "Source of size.breakpoint.phone, which references it (40rem, 640px at the 16px root)."
     },
     {
       "name": "md",

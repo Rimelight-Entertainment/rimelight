@@ -89,8 +89,16 @@ for (const [path, token] of Object.entries(DESIGN)) {
       break;
     case "shadow":
       if (Array.isArray(v)) {
-        // Layered shadow (sm, md, ...): one custom property holding every layer.
-        ROLE_LINES.push(`${name}: ${shadowLayers(v)};`);
+        // Layered shadow (sm, md, ...): one custom property holding every layer, each colour per theme as
+        // generated/tokens.css writes it. The UnoCSS theme keeps the light colour only (shadowLayers above).
+        ROLE_LINES.push(
+          `${name}: ${v
+            .map(
+              (l: any) =>
+                `${l.inset ? "inset " : ""}${l.offsetX} ${l.offsetY} ${l.blur} ${l.spread} light-dark(${lc(l.color.light)}, ${lc(l.color.dark)})`,
+            )
+            .join(", ")};`,
+        );
         break;
       }
       ROLE_LINES.push(`${name}-offset-x: ${v.offsetX};`);

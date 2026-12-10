@@ -79,8 +79,12 @@ Roles are grouped: `surface`, `text`, `border`, `accent`, `focus`, `status`, `se
 }
 ```
 
-- `$value` is always `{ "light": X, "dark": X }`. Each `X` is either a hex string (`#RRGGBB` or `#RRGGBBAA`) or a
-  reference in braces: `{ramp.<palette>.<shade>}`, or `{color.<group>.<role>}` for another role.
+- `$value` is always `{ "light": X, "dark": X }`. Each `X` is one of: a hex string (`#RRGGBB` or `#RRGGBBAA`), a CSS
+  `rgb(r g b / a)` string (channels 0 to 255, alpha a decimal from 0 to 1, such as `rgb(0 0 0 / 0.1)`), or a reference
+  in braces: `{ramp.<palette>.<shade>}`, or `{color.<group>.<role>}` for another role.
+- Alpha in `rgb()` is exact. CSS and `generated/tokens.json` write it as given (`rgb(0 0 0 / 0.1)`). Slint and Rust
+  get the nearest 8-bit alpha (`round(a * 255)`, so 0.1 is `1A`). A hex colour keeps its 8-bit alpha everywhere, and
+  its CSS and JSON text is unchanged.
 - Shade `"0"` means pure white and `"1000"` pure black, for every ramp.
 - References resolve after gamut mapping and pins.
 - Per-palette roles for component colours (D5) are generated, not written: for each palette `p` the generator emits
@@ -107,16 +111,17 @@ Roles are grouped: `surface`, `text`, `border`, `accent`, `focus`, `status`, `se
 - `{ "$type": "shadow", "$value": { "offsetX": "0px", "offsetY": "8px", "blur": "24px", "spread": "0px", "color": { "light": "#00000024", "dark": "#0000008C" } } }`.
   A shadow may instead be a **list of layers**, each with the same fields and an optional `"inset": true`. CSS writes
   them as one comma-separated custom property. Slint and Rust do not get layered shadows (no shadow type there yet).
-  Alpha is 8-bit hex, so `rgb(0 0 0 / 0.1)` is `#0000001A` (0.1 is not exact in a byte; see the audit note in the
-  scales section).
+  Shadow colours use the `rgb(r g b / a)` form, so the alpha is exact: the layered shadows `sm`, `md`, `lg`, `xl` use
+  `rgb(0 0 0 / 0.1)`, `2xl` uses `0.25` and `inner` uses `0.05`, the values UnoCSS writes. `overlay` keeps its hex
+  values.
 - `{ "$type": "fontFamily", "$value": ["Noto Sans", "sans-serif"] }`.
 - `{ "$type": "typography", "$value": { "fontFamily": "{font.sans}", "fontSize": "14px", "lineHeight": "20px", "fontWeight": 400 } }`.
   A typography `lineHeight` may be a unitless number (`1`), which is a float; `fontFamily` is optional.
 
 ### `size.control`
 
-Keys `xs`, `sm`, `md`, `lg`, `xl`, with values 22, 28, 34, 40, 46 px (audit Q9 and Q10). `size.breakpoint.phone` is
-640 px (audit Q19).
+Keys `xs`, `sm`, `md`, `lg`, `xl`, with values 22, 28, 34, 40, 46 px (audit Q9 and Q10). `size.breakpoint.phone` is a
+reference to `breakpoint.sm` (40rem, 640 px at the 16px root; audit Q19). `breakpoint.sm` is the source value.
 
 ### Contrast checks: `$extensions.rimelight.contrast`
 
@@ -362,21 +367,33 @@ with the values UnoCSS uses (`generated/tokens.json` feeds `preset.ts`):
 
 - **Spacing:** `space.unit` (0.25rem, the UnoCSS base unit) and numeric keys `space.0-5` ... `space.96`. A dot in a key
   is written `-` (`space.7-5` is 7.5). Named spacing (`md`, `sm`, `xs`, `2xl`, ...) has no token yet.
-- **Radius:** `radius.xs`, `radius.xl`, `radius.2xl`, `radius.3xl`, and references: `sm` = `r4`, `md` = `r6`,
-  `lg` = `r8`, `full` = `pill`, `default` (bare `rounded`) = `sm`.
+- **Radius:** `radius.r4` (0.25rem), `r6` (0.375rem), `r8` (0.5rem) and `radius.xs`, `xl`, `2xl`, `3xl`, in rem. References:
+  `sm` = `r4`, `md` = `r6`, `lg` = `r8`, `full` = `pill`, `default` (bare `rounded`) = `sm`.
 - **Font size:** `font-size.xs` .. `font-size.9xl` (typography composites; line height is a px value or a unitless ratio).
 - **Font weight:** `font-weight.thin` .. `font-weight.black`. **Leading:** `leading.none` .. `leading.loose` (float).
   **Tracking:** `tracking.tighter` .. `tracking.widest` (em).
 - **Shadow:** `shadow.sm`, `md`, `lg`, `xl`, `2xl`, `inner` (layers), `default` (= `sm`). `shadow.overlay` is the modal shadow.
 - **Blur:** `blur.xs` .. `blur.3xl`, `default` (= `sm`). **Breakpoints:** `breakpoint.sm` .. `breakpoint.2xl` (40rem to
-  96rem). `breakpoint.sm` has the same value as `size.breakpoint.phone` (640px); the owner should unify the two.
+  96rem). `breakpoint.sm` is the source for `size.breakpoint.phone`, which references it: one value, 40rem.
 - **Durations:** `duration.75`, `150`, `200`, `300`, `500` (ms). **Easings:** `motion.ease-linear`, `ease-in`, `ease-out`,
   `ease-in-out`. **Opacity:** `opacity.0` .. `opacity.100` (float). **Z-index:** `z-index.0` .. `z-index.50` (integer).
 
-Known differences from UnoCSS (checked against `@unocss/preset-wind4` 66.13.0, root 16px): `radius.sm/md/lg` are
-px (`4px`, `6px`, `8px`) where UnoCSS uses rem, so the web's `rounded-sm/md/lg` do not scale with a changed root font
-size; the alpha of the shadow colours is 8-bit hex (0.1 is `1A`, 0.25 is `40`, 0.05 is `0D`); `ease-linear` is
-`cubic-bezier(0, 0, 1, 1)`; `rounded-full` stays UnoCSS's `calc(infinity * 1px)`, so `radius.full` is not used by the web.
+Known differences from UnoCSS (checked against `@unocss/preset-wind4` 66.13.0, root 16px): `ease-linear` is
+`cubic-bezier(0, 0, 1, 1)` (the same curve, spelled out); `rounded-full` stays UnoCSS's `calc(infinity * 1px)`, so
+`radius.full` is not used by the web. Radii `sm`, `md`, `lg` (rem) and the shadow alphas now match UnoCSS exactly.
+
+### Changes of 2026-12-10
+
+- **Radius in rem.** `radius.r4`, `r6` and `r8` are `0.25rem`, `0.375rem` and `0.5rem`, so `sm`, `md`, `lg` and `default`
+  scale with the browser's root font size, as UnoCSS's do. CSS keeps the rem. Slint and Rust get the pixel value at the
+  16px root (`4px`, `6px`, `8px`), as before. The only consumers were the generated outputs and UnoCSS, which takes the
+  value as it is; nothing in `packages/ui` depends on the px form. `radius.control` and `radius.surface` stay `6px`
+  (not in this change).
+- **Colour alpha as a float.** A colour side may be `rgb(r g b / a)` with a decimal alpha (see `color`). Used for the
+  layered shadows, so `shadow.sm` through `inner` match UnoCSS's alpha exactly. The contrast check composites with the
+  exact alpha.
+- **One breakpoint value.** `breakpoint.sm` (40rem) is the source. `size.breakpoint.phone` references it, so the value is
+  written once. CSS `--rl-size-breakpoint-phone` is now `40rem`; Slint and Rust still get 640 px.
 
 `node generate.ts --check` validates the file and prints `utilities: <families> families, <patterns> patterns,
 <groups> groups, modifiers <n> shared / <n> web-only, <n> unresolved names`. It fails when the file does not parse, a

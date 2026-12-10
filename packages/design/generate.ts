@@ -23,7 +23,10 @@ export interface RGBA {
   r: number;
   g: number;
   b: number;
+  // 8-bit alpha, used by Slint and Rust and by the contrast maths when alpha is not exact.
   a: number;
+  // Exact alpha (0 to 1) when the token wrote one as rgb(r g b / a). CSS and JSON write it exactly.
+  alpha?: number;
 }
 
 export interface Pair {
@@ -71,6 +74,11 @@ function toByte(v: number): number {
   return Math.round(Math.min(1, Math.max(0, v)) * 255);
 }
 
+// Colour text for CSS and the JSON output: rgb() with the exact alpha, or hex when the alpha is 8-bit.
+function cssColour(c: RGBA): string {
+  return c.alpha !== undefined ? `rgb(${c.r} ${c.g} ${c.b} / ${fmt(c.alpha)})` : hex8(c);
+}
+
 function hex8(c: RGBA): string {
   const p = (n: number): string => n.toString(16).toUpperCase().padStart(2, "0");
   return `#${p(c.r)}${p(c.g)}${p(c.b)}${c.a === 255 ? "" : p(c.a)}`;
@@ -88,6 +96,20 @@ function parseHex(s: string, where: string): RGBA {
     b: n & 255,
     a: m[2] ? parseInt(m[2], 16) : 255,
   };
+}
+
+const RGB_RE = /^rgb\(\s*(\d{1,3})\s+(\d{1,3})\s+(\d{1,3})\s*\/\s*(\d*\.?\d+)\s*\)$/;
+
+// A colour token side: #RRGGBB, #RRGGBBAA, or rgb(r g b / a) with 0 to 255 channels and a decimal alpha from 0 to 1.
+function parseColour(s: string, where: string): RGBA {
+  if (s.startsWith("#")) return parseHex(s, where);
+  const m = RGB_RE.exec(s.trim());
+  if (!m) fail(`${where}: "${s}" is not #RRGGBB, #RRGGBBAA or rgb(r g b / a)`);
+  const [r, g, b] = [Number(m[1]), Number(m[2]), Number(m[3])];
+  const alpha = Number(m[4]);
+  if (r > 255 || g > 255 || b > 255) fail(`${where}: rgb channels must be 0 to 255, got "${s}"`);
+  if (alpha > 1) fail(`${where}: alpha must be 0 to 1, got "${s}"`);
+  return { r, g, b, a: Math.round(alpha * 255), alpha };
 }
 
 // Root font size that converts rem to pixels for Slint and Rust. CSS keeps rem, so the web still scales with the
@@ -175,7 +197,7 @@ function luminance(c: RGBA): number {
 
 // Composites `top` over `under`; the result is opaque.
 function over(top: RGBA, under: RGBA): RGBA {
-  const a = top.a / 255;
+  const a = top.alpha ?? top.a / 255;
   const mix = (t: number, u: number): number => Math.round(t * a + u * (1 - a));
   return { r: mix(top.r, under.r), g: mix(top.g, under.g), b: mix(top.b, under.b), a: 255 };
 }
@@ -410,7 +432,9 @@ export function generate(sourceText: string, sourceLabel: string = "tokens.json"
     let c: RGBA;
     if (typeof side === "string") {
       const m = /^\{(.+)\}$/.exec(side);
-      c = m ? resolveRef(m[1]!, theme, [...stack, key], path) : parseHex(side, `${path}.${theme}`);
+      c = m
+        ? resolveRef(m[1]!, theme, [...stack, key], path)
+        : parseColour(side, `${path}.${theme}`);
     } else {
       c = side;
     }
@@ -421,7 +445,7 @@ export function generate(sourceText: string, sourceLabel: string = "tokens.json"
   function sideToRGBA(side: unknown, theme: (typeof THEMES)[number], owner: string): RGBA {
     if (typeof side !== "string") fail(`${owner}.${theme}: colour side must be a string`);
     const m = /^\{(.+)\}$/.exec(side);
-    return m ? resolveRef(m[1]!, theme, [], owner) : parseHex(side, `${owner}.${theme}`);
+    return m ? resolveRef(m[1]!, theme, [], owner) : parseColour(side, `${owner}.${theme}`);
   }
 
   const colours = new Map<string, Pair>();
@@ -675,7 +699,9 @@ function cssOutput(leaves: Leaf[], ramps: string[], shadeOrder: string[]): strin
     const name = `--rl-${l.path.join("-")}`;
     switch (l.kind) {
       case "color":
-        lines.push(`  ${name}: light-dark(${hex8(l.value.light)}, ${hex8(l.value.dark)});`);
+        lines.push(
+          `  ${name}: light-dark(${cssColour(l.value.light)}, ${cssColour(l.value.dark)});`,
+        );
         break;
       case "px":
         lines.push(`  ${name}: ${fmt(l.value)}px;`);
@@ -694,7 +720,7 @@ function cssOutput(leaves: Leaf[], ramps: string[], shadeOrder: string[]): strin
           `  ${name}: ${l.value
             .map(
               (v: any) =>
-                `${v.inset ? "inset " : ""}${fmt(v.offsetX)}px ${fmt(v.offsetY)}px ${fmt(v.blur)}px ${fmt(v.spread)}px light-dark(${hex8(v.color.light)}, ${hex8(v.color.dark)})`,
+                `${v.inset ? "inset " : ""}${fmt(v.offsetX)}px ${fmt(v.offsetY)}px ${fmt(v.blur)}px ${fmt(v.spread)}px light-dark(${cssColour(v.color.light)}, ${cssColour(v.color.dark)})`,
             )
             .join(", ")};`,
         );
@@ -715,7 +741,7 @@ function cssOutput(leaves: Leaf[], ramps: string[], shadeOrder: string[]): strin
       case "shadow": {
         const v = l.value;
         lines.push(
-          `  ${name}: ${fmt(v.offsetX)}px ${fmt(v.offsetY)}px ${fmt(v.blur)}px ${fmt(v.spread)}px light-dark(${hex8(v.color.light)}, ${hex8(v.color.dark)});`,
+          `  ${name}: ${fmt(v.offsetX)}px ${fmt(v.offsetY)}px ${fmt(v.blur)}px ${fmt(v.spread)}px light-dark(${cssColour(v.color.light)}, ${cssColour(v.color.dark)});`,
         );
         break;
       }
@@ -749,7 +775,7 @@ function jsonOutput(
   for (const [path, pair] of colours) {
     flat.push([
       path,
-      { $type: "color", $value: { light: hex8(pair.light), dark: hex8(pair.dark) } },
+      { $type: "color", $value: { light: cssColour(pair.light), dark: cssColour(pair.dark) } },
     ]);
   }
   for (const t of others) {
@@ -763,13 +789,13 @@ function jsonOutput(
       value = t.value.map((layer: any) => {
         const light = sideToRGBA(layer.color?.light, "light", t.path);
         const dark = sideToRGBA(layer.color?.dark, "dark", t.path);
-        return { ...layer, color: { light: hex8(light), dark: hex8(dark) } };
+        return { ...layer, color: { light: cssColour(light), dark: cssColour(dark) } };
       });
     } else if (t.type === "shadow") {
       const c = t.value.color ?? {};
       const light = sideToRGBA(c.light, "light", t.path);
       const dark = sideToRGBA(c.dark, "dark", t.path);
-      value = { ...t.value, color: { light: hex8(light), dark: hex8(dark) } };
+      value = { ...t.value, color: { light: cssColour(light), dark: cssColour(dark) } };
     }
     flat.push([t.path, { $type: t.type, $value: value }]);
   }
