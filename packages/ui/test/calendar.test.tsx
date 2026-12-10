@@ -180,7 +180,7 @@ describe("RLCalendar", () => {
 
     it("marks days outside the current view", () => {
       const html = render(() => <RLCalendar placeholder={feb2022} />);
-      expect(html).toContain("data-outside-view");
+      expect(html).toContain("data-outside-month");
     });
 
     it("marks the root readonly, disabled and invalid", () => {
@@ -217,7 +217,7 @@ describe("RLCalendar", () => {
     it("outside days have no tabindex", () => {
       const html = render(() => <RLCalendar placeholder={feb2022} />);
       const outside =
-        html.match(/<div[^>]*data-slot="cell-trigger"[^>]*\sdata-outside-view=""[^>]*>/g) ?? [];
+        html.match(/<div[^>]*data-slot="cell-trigger"[^>]*\sdata-outside-month=""[^>]*>/g) ?? [];
       expect(outside.length).toBeGreaterThan(0);
       expect(outside.every((t) => !t.includes("tabindex"))).toBe(true);
     });

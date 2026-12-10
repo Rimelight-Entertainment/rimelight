@@ -349,6 +349,12 @@ const ARIA_STATE_DATA = [
   "data-pressed",
   "data-busy",
 ];
+/** Boolean attributes the state vocabulary (spec/utilities.json states) defines; a component emits them. */
+const STATE_ATTRIBUTES = new Set<string>(
+  (JSON.parse(readFileSync(UTILITIES_FILE, "utf8")).states as { attribute?: string }[])
+    .map((s) => s.attribute)
+    .filter((a): a is string => a !== undefined),
+);
 const REPLACED_PLACEMENT_CALLBACK_NAMES = [
   "direction",
   "toggleSide",
@@ -495,7 +501,8 @@ function isUnknownColorName(base: string, allowed: Set<string>): boolean {
 
 /** True when a data-* attribute name or literal value breaks the data rules. */
 function isBadDataAttr(name: string, value: ts.Node | undefined): boolean {
-  if (!DATA_NAME.test(name) || ARIA_STATE_DATA.includes(name)) return true;
+  if (!DATA_NAME.test(name)) return true;
+  if (ARIA_STATE_DATA.includes(name) && !STATE_ATTRIBUTES.has(name)) return true;
   if (value === undefined) return false;
   if (ts.isStringLiteralLikeNode(value)) return value.text === "true" || value.text === "false";
   return value.kind === ts.SyntaxKind.TrueKeyword || value.kind === ts.SyntaxKind.FalseKeyword;

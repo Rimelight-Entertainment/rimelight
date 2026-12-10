@@ -505,8 +505,12 @@ export const RLCalendar: Component<RLCalendarProps> = (props) => {
       <thead aria-hidden="true" class={classes().gridHead} data-slot="grid-head">
         <tr class={classes().gridWeekDaysRow} data-slot="grid-week-days-row">
           <For each={weekDaysOfGrid(grid, locale(), weekdayFormat())}>
-            {(wd) => (
-              <th class={classes().weekDay} data-slot="week-day">
+            {(wd, i) => (
+              <th
+                class={classes().weekDay}
+                data-slot="week-day"
+                data-first={i() === 0 ? "" : undefined}
+              >
                 <Show when={slots.weekDaySlot()} fallback={wd}>
                   {(node) => renderSlot(node(), { day: wd })}
                 </Show>
@@ -527,16 +531,19 @@ export const RLCalendar: Component<RLCalendarProps> = (props) => {
                 )}
               </Show>
               <For each={row}>
-                {(day) => {
+                {(day, i) => {
                   const st = createMemo(() => dayCellState(day, grid.value, dayCtx()));
                   const isRangeSelected = createMemo(() => Boolean(props.range) && isRangeDay(day));
                   const selected = () =>
                     props.range ? isRangeSelected() || st().selected : st().selected;
+                  // The keyboard cursor day, shown as highlighted unless it is selected.
+                  const highlighted = () => st().focused && !selected();
                   return (
                     <td
                       role="gridcell"
                       class={classes().cell}
                       data-slot="cell"
+                      data-first={i() === 0 ? "" : undefined}
                       aria-selected={selected() ? "true" : undefined}
                       aria-disabled={st().disabled || st().unavailable ? "true" : undefined}
                       data-disabled={st().disabled ? "" : undefined}
@@ -547,10 +554,12 @@ export const RLCalendar: Component<RLCalendarProps> = (props) => {
                         data-slot="cell-trigger"
                         data-value={dateKey(day)}
                         aria-selected={selected() ? "true" : undefined}
+                        data-selected={selected() ? "" : undefined}
+                        data-highlighted={highlighted() ? "" : undefined}
                         data-disabled={st().disabled ? "" : undefined}
                         data-unavailable={st().unavailable ? "" : undefined}
                         data-today={st().today ? "" : undefined}
-                        data-outside-view={st().outsideView ? "" : undefined}
+                        data-outside-month={st().outsideView ? "" : undefined}
                         data-focused={st().focused ? "" : undefined}
                         aria-label={formatFullDate(day, locale())}
                         aria-disabled={st().disabled || st().unavailable ? "true" : undefined}
@@ -650,6 +659,8 @@ export const RLCalendar: Component<RLCalendarProps> = (props) => {
                           data-slot="cell-trigger"
                           data-value={dateKey(cell)}
                           aria-selected={selected() ? "true" : undefined}
+                          data-selected={selected() ? "" : undefined}
+                          data-highlighted={isFocused() && !selected() ? "" : undefined}
                           data-disabled={disabled() ? "" : undefined}
                           data-today={
                             mode === "month"

@@ -356,8 +356,8 @@
       "cellTrigger": [
         "m-0.5 relative flex items-center justify-center whitespace-nowrap focus-visible:outline-3 transition",
         "outline-tone/25",
-        "[&[data-disabled]]:text-muted [&[data-unavailable]]:line-through [&[data-unavailable]]:text-muted",
-        "[&[data-unavailable]]:pointer-events-none [&[data-today]]:font-semibold"
+        "disabled:text-muted unavailable:line-through unavailable:text-muted",
+        "unavailable:pointer-events-none today:font-semibold"
       ],
       "cellWeek": "relative text-center text-muted",
       "srLabel": "sr-only"
@@ -366,16 +366,16 @@
       "color": "auto",
       "variant": {
         "solid": {
-          "cellTrigger": "[&[aria-selected=true]]:bg-tone [&[aria-selected=true]]:text-on-accent [&[data-today]:not([aria-selected=true])]:text-tone [&[data-highlighted]]:bg-tone/20 hover:[&:not([aria-selected=true])]:bg-tone/20"
+          "cellTrigger": "selected:bg-tone selected:text-on-accent today:unselected:text-tone highlighted:bg-tone/20 hover:unselected:bg-tone/20"
         },
         "outline": {
-          "cellTrigger": "[&[aria-selected=true]]:ring [&[aria-selected=true]]:ring-inset [&[aria-selected=true]]:ring-tone/50 [&[aria-selected=true]]:text-tone [&[aria-selected=true]]:focus-visible:ring-tone [&[data-today]:not([aria-selected=true])]:text-tone [&[data-highlighted]]:bg-tone/10 hover:[&:not([aria-selected=true])]:bg-tone/10"
+          "cellTrigger": "selected:ring selected:ring-inset selected:ring-tone/50 selected:text-tone selected:focus-visible:ring-tone today:unselected:text-tone highlighted:bg-tone/10 hover:unselected:bg-tone/10"
         },
         "soft": {
-          "cellTrigger": "[&[aria-selected=true]]:bg-tone/10 [&[aria-selected=true]]:text-tone [&[data-today]:not([aria-selected=true])]:text-tone [&[data-highlighted]]:bg-tone/20 hover:[&:not([aria-selected=true])]:bg-tone/20"
+          "cellTrigger": "selected:bg-tone/10 selected:text-tone today:unselected:text-tone highlighted:bg-tone/20 hover:unselected:bg-tone/20"
         },
         "subtle": {
-          "cellTrigger": "[&[aria-selected=true]]:bg-tone/10 [&[aria-selected=true]]:text-tone [&[aria-selected=true]]:ring [&[aria-selected=true]]:ring-inset [&[aria-selected=true]]:ring-tone/25 [&[aria-selected=true]]:focus-visible:ring-tone [&[data-today]:not([aria-selected=true])]:text-tone [&[data-highlighted]]:bg-tone/20 hover:[&:not([aria-selected=true])]:bg-tone/20"
+          "cellTrigger": "selected:bg-tone/10 selected:text-tone selected:ring selected:ring-inset selected:ring-tone/25 selected:focus-visible:ring-tone today:unselected:text-tone highlighted:bg-tone/20 hover:unselected:bg-tone/20"
         }
       },
       "size": {
@@ -414,7 +414,7 @@
       "view": {
         "day": {
           "gridRow": "grid-cols-7 place-items-center",
-          "cellTrigger": "rounded-full [&[data-outside-view]]:text-muted"
+          "cellTrigger": "rounded-full outside-month:text-muted"
         },
         "month": {
           "gridRow": "grid-cols-4",
@@ -439,28 +439,28 @@
         "color": "neutral",
         "variant": "solid",
         "class": {
-          "cellTrigger": "[&[aria-selected=true]]:bg-ink [&[aria-selected=true]]:text-on-accent [&[data-today]:not([aria-selected=true])]:text-ink [&[data-highlighted]]:bg-ink/20 [&[data-highlighted]]:text-on-accent hover:[&:not([aria-selected=true])]:bg-ink/10 hover:[&:not([aria-selected=true])]:text-on-accent"
+          "cellTrigger": "selected:bg-ink selected:text-on-accent today:unselected:text-ink highlighted:bg-ink/20 highlighted:text-on-accent hover:unselected:bg-ink/10 hover:unselected:text-on-accent"
         }
       },
       {
         "color": "neutral",
         "variant": "outline",
         "class": {
-          "cellTrigger": "[&[aria-selected=true]]:ring [&[aria-selected=true]]:ring-inset [&[aria-selected=true]]:ring-accented [&[aria-selected=true]]:text-default [&[aria-selected=true]]:bg-default [&[aria-selected=true]]:focus-visible:ring-border-strong [&[data-today]:not([aria-selected=true])]:text-ink [&[data-highlighted]]:bg-ink/10 [&[data-highlighted]]:text-on-accent hover:[&:not([aria-selected=true])]:bg-ink/10 hover:[&:not([aria-selected=true])]:text-on-accent"
+          "cellTrigger": "selected:ring selected:ring-inset selected:ring-accented selected:text-default selected:bg-default selected:focus-visible:ring-border-strong today:unselected:text-ink highlighted:bg-ink/10 highlighted:text-on-accent hover:unselected:bg-ink/10 hover:unselected:text-on-accent"
         }
       },
       {
         "color": "neutral",
         "variant": "soft",
         "class": {
-          "cellTrigger": "[&[aria-selected=true]]:bg-elevated [&[aria-selected=true]]:text-default [&[data-today]:not([aria-selected=true])]:text-ink [&[data-highlighted]]:bg-ink/20 [&[data-highlighted]]:text-on-accent hover:[&:not([aria-selected=true])]:bg-ink/10 hover:[&:not([aria-selected=true])]:text-on-accent"
+          "cellTrigger": "selected:bg-elevated selected:text-default today:unselected:text-ink highlighted:bg-ink/20 highlighted:text-on-accent hover:unselected:bg-ink/10 hover:unselected:text-on-accent"
         }
       },
       {
         "color": "neutral",
         "variant": "subtle",
         "class": {
-          "cellTrigger": "[&[aria-selected=true]]:bg-elevated [&[aria-selected=true]]:text-default [&[aria-selected=true]]:ring [&[aria-selected=true]]:ring-inset [&[aria-selected=true]]:ring-accented [&[aria-selected=true]]:focus-visible:ring-border-strong [&[data-today]:not([aria-selected=true])]:text-ink [&[data-highlighted]]:bg-ink/20 [&[data-highlighted]]:text-on-accent hover:[&:not([aria-selected=true])]:bg-ink/10 hover:[&:not([aria-selected=true])]:text-on-accent"
+          "cellTrigger": "selected:bg-elevated selected:text-default selected:ring selected:ring-inset selected:ring-accented selected:focus-visible:ring-border-strong today:unselected:text-ink highlighted:bg-ink/20 highlighted:text-on-accent hover:unselected:bg-ink/10 hover:unselected:text-on-accent"
         }
       },
       {
@@ -538,7 +538,8 @@
         "weekNumbers": true,
         "class": {
           "gridRow": "grid-cols-8",
-          "gridWeekDaysRow": "grid-cols-8 [&>*:first-child]:col-start-2"
+          "gridWeekDaysRow": "grid-cols-8",
+          "weekDay": "first:col-start-2"
         }
       }
     ],

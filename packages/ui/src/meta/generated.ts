@@ -2784,8 +2784,8 @@ export const componentMeta: ComponentMetaMap = {
         cellTrigger: [
           "m-0.5 relative flex items-center justify-center whitespace-nowrap focus-visible:outline-3 transition",
           "outline-tone/25",
-          "[&[data-disabled]]:text-muted [&[data-unavailable]]:line-through [&[data-unavailable]]:text-muted",
-          "[&[data-unavailable]]:pointer-events-none [&[data-today]]:font-semibold",
+          "disabled:text-muted unavailable:line-through unavailable:text-muted",
+          "unavailable:pointer-events-none today:font-semibold",
         ],
         cellWeek: "relative text-center text-muted",
         srLabel: "sr-only",
@@ -2794,19 +2794,19 @@ export const componentMeta: ComponentMetaMap = {
         variant: {
           solid: {
             cellTrigger:
-              "[&[aria-selected=true]]:bg-tone [&[aria-selected=true]]:text-on-accent [&[data-today]:not([aria-selected=true])]:text-tone [&[data-highlighted]]:bg-tone/20 hover:[&:not([aria-selected=true])]:bg-tone/20",
+              "selected:bg-tone selected:text-on-accent today:unselected:text-tone highlighted:bg-tone/20 hover:unselected:bg-tone/20",
           },
           outline: {
             cellTrigger:
-              "[&[aria-selected=true]]:ring [&[aria-selected=true]]:ring-inset [&[aria-selected=true]]:ring-tone/50 [&[aria-selected=true]]:text-tone [&[aria-selected=true]]:focus-visible:ring-tone [&[data-today]:not([aria-selected=true])]:text-tone [&[data-highlighted]]:bg-tone/10 hover:[&:not([aria-selected=true])]:bg-tone/10",
+              "selected:ring selected:ring-inset selected:ring-tone/50 selected:text-tone selected:focus-visible:ring-tone today:unselected:text-tone highlighted:bg-tone/10 hover:unselected:bg-tone/10",
           },
           soft: {
             cellTrigger:
-              "[&[aria-selected=true]]:bg-tone/10 [&[aria-selected=true]]:text-tone [&[data-today]:not([aria-selected=true])]:text-tone [&[data-highlighted]]:bg-tone/20 hover:[&:not([aria-selected=true])]:bg-tone/20",
+              "selected:bg-tone/10 selected:text-tone today:unselected:text-tone highlighted:bg-tone/20 hover:unselected:bg-tone/20",
           },
           subtle: {
             cellTrigger:
-              "[&[aria-selected=true]]:bg-tone/10 [&[aria-selected=true]]:text-tone [&[aria-selected=true]]:ring [&[aria-selected=true]]:ring-inset [&[aria-selected=true]]:ring-tone/25 [&[aria-selected=true]]:focus-visible:ring-tone [&[data-today]:not([aria-selected=true])]:text-tone [&[data-highlighted]]:bg-tone/20 hover:[&:not([aria-selected=true])]:bg-tone/20",
+              "selected:bg-tone/10 selected:text-tone selected:ring selected:ring-inset selected:ring-tone/25 selected:focus-visible:ring-tone today:unselected:text-tone highlighted:bg-tone/20 hover:unselected:bg-tone/20",
           },
         },
         size: {
@@ -2845,7 +2845,7 @@ export const componentMeta: ComponentMetaMap = {
         view: {
           day: {
             gridRow: "grid-cols-7 place-items-center",
-            cellTrigger: "rounded-full [&[data-outside-view]]:text-muted",
+            cellTrigger: "rounded-full outside-month:text-muted",
           },
           month: {
             gridRow: "grid-cols-4",
@@ -2870,7 +2870,7 @@ export const componentMeta: ComponentMetaMap = {
           variant: "solid",
           class: {
             cellTrigger:
-              "[&[aria-selected=true]]:bg-ink [&[aria-selected=true]]:text-on-accent [&[data-today]:not([aria-selected=true])]:text-ink [&[data-highlighted]]:bg-ink/20 [&[data-highlighted]]:text-on-accent hover:[&:not([aria-selected=true])]:bg-ink/10 hover:[&:not([aria-selected=true])]:text-on-accent",
+              "selected:bg-ink selected:text-on-accent today:unselected:text-ink highlighted:bg-ink/20 highlighted:text-on-accent hover:unselected:bg-ink/10 hover:unselected:text-on-accent",
           },
         },
         {
@@ -2878,7 +2878,7 @@ export const componentMeta: ComponentMetaMap = {
           variant: "outline",
           class: {
             cellTrigger:
-              "[&[aria-selected=true]]:ring [&[aria-selected=true]]:ring-inset [&[aria-selected=true]]:ring-accented [&[aria-selected=true]]:text-default [&[aria-selected=true]]:bg-default [&[aria-selected=true]]:focus-visible:ring-border-strong [&[data-today]:not([aria-selected=true])]:text-ink [&[data-highlighted]]:bg-ink/10 [&[data-highlighted]]:text-on-accent hover:[&:not([aria-selected=true])]:bg-ink/10 hover:[&:not([aria-selected=true])]:text-on-accent",
+              "selected:ring selected:ring-inset selected:ring-accented selected:text-default selected:bg-default selected:focus-visible:ring-border-strong today:unselected:text-ink highlighted:bg-ink/10 highlighted:text-on-accent hover:unselected:bg-ink/10 hover:unselected:text-on-accent",
           },
         },
         {
@@ -2886,7 +2886,7 @@ export const componentMeta: ComponentMetaMap = {
           variant: "soft",
           class: {
             cellTrigger:
-              "[&[aria-selected=true]]:bg-elevated [&[aria-selected=true]]:text-default [&[data-today]:not([aria-selected=true])]:text-ink [&[data-highlighted]]:bg-ink/20 [&[data-highlighted]]:text-on-accent hover:[&:not([aria-selected=true])]:bg-ink/10 hover:[&:not([aria-selected=true])]:text-on-accent",
+              "selected:bg-elevated selected:text-default today:unselected:text-ink highlighted:bg-ink/20 highlighted:text-on-accent hover:unselected:bg-ink/10 hover:unselected:text-on-accent",
           },
         },
         {
@@ -2894,7 +2894,7 @@ export const componentMeta: ComponentMetaMap = {
           variant: "subtle",
           class: {
             cellTrigger:
-              "[&[aria-selected=true]]:bg-elevated [&[aria-selected=true]]:text-default [&[aria-selected=true]]:ring [&[aria-selected=true]]:ring-inset [&[aria-selected=true]]:ring-accented [&[aria-selected=true]]:focus-visible:ring-border-strong [&[data-today]:not([aria-selected=true])]:text-ink [&[data-highlighted]]:bg-ink/20 [&[data-highlighted]]:text-on-accent hover:[&:not([aria-selected=true])]:bg-ink/10 hover:[&:not([aria-selected=true])]:text-on-accent",
+              "selected:bg-elevated selected:text-default selected:ring selected:ring-inset selected:ring-accented selected:focus-visible:ring-border-strong today:unselected:text-ink highlighted:bg-ink/20 highlighted:text-on-accent hover:unselected:bg-ink/10 hover:unselected:text-on-accent",
           },
         },
         {
@@ -2972,7 +2972,8 @@ export const componentMeta: ComponentMetaMap = {
           weekNumbers: true,
           class: {
             gridRow: "grid-cols-8",
-            gridWeekDaysRow: "grid-cols-8 [&>*:first-child]:col-start-2",
+            gridWeekDaysRow: "grid-cols-8",
+            weekDay: "first:col-start-2",
           },
         },
       ],
@@ -14299,6 +14300,8 @@ export const componentMeta: ComponentMetaMap = {
         "groupLabel",
         "groupValue",
         "groupCount",
+        "line",
+        "loadingLine",
       ],
       base: {
         root: "relative block w-full overflow-hidden rounded-lg border border-default shadow-sm outline-primary/25 focus-visible:outline-3",
@@ -14310,9 +14313,9 @@ export const componentMeta: ComponentMetaMap = {
           "relative bg-muted/50 border-b-1 border-default text-xs uppercase font-semibold text-muted",
         tbody: "divide-y divide-default/60",
         tfoot: "relative bg-muted/30 border-t-1 border-default font-medium text-xs text-muted",
-        tr: "relative transition-colors aria-selected:bg-primary/10 aria-expanded:bg-muted/40 data-[drop-position=top]:after:absolute data-[drop-position=top]:after:inset-x-0 data-[drop-position=top]:after:top-0 data-[drop-position=top]:after:h-0.5 data-[drop-position=top]:after:bg-primary data-[drop-position=top]:after:z-30 data-[drop-position=bottom]:after:absolute data-[drop-position=bottom]:after:inset-x-0 data-[drop-position=bottom]:after:bottom-0 data-[drop-position=bottom]:after:h-0.5 data-[drop-position=bottom]:after:bg-primary data-[drop-position=bottom]:after:z-30",
-        th: "relative group/th w-[var(--rl-col-width,auto)] min-w-[var(--rl-col-min-width,0)] max-w-[var(--rl-col-max-width,none)] px-4 py-3.5 text-xs font-semibold text-muted text-left uppercase tracking-wider border-b-1 border-default [&:has([role=checkbox])]:pe-0 data-[drop-position=left]:after:absolute data-[drop-position=left]:after:inset-y-0 data-[drop-position=left]:after:start-0 data-[drop-position=left]:after:w-0.5 data-[drop-position=left]:after:bg-primary data-[drop-position=left]:after:z-30 data-[drop-position=right]:after:absolute data-[drop-position=right]:after:inset-y-0 data-[drop-position=right]:after:end-0 data-[drop-position=right]:after:w-0.5 data-[drop-position=right]:after:bg-primary data-[drop-position=right]:after:z-30",
-        td: "p-4 text-sm text-ink align-middle whitespace-nowrap border-b-1 border-default/40 [&:has([role=checkbox])]:pe-0 w-[var(--rl-col-width,auto)] min-w-[var(--rl-col-min-width,0)] max-w-[var(--rl-col-max-width,none)]",
+        tr: "relative transition-colors selected:bg-primary/10 expanded:bg-muted/40",
+        th: "relative w-[var(--rl-col-width,auto)] min-w-[var(--rl-col-min-width,0)] max-w-[var(--rl-col-max-width,none)] px-4 py-3.5 text-xs font-semibold text-muted text-left uppercase tracking-wider border-b-1 border-default selectable:pe-0",
+        td: "p-4 text-sm text-ink align-middle whitespace-nowrap border-b-1 border-default/40 selectable:pe-0 w-[var(--rl-col-width,auto)] min-w-[var(--rl-col-min-width,0)] max-w-[var(--rl-col-max-width,none)]",
         empty: "py-8 text-center text-sm text-muted",
         loading: "py-8 text-center text-sm text-muted",
         trGroup: "bg-muted/40",
@@ -14321,7 +14324,7 @@ export const componentMeta: ComponentMetaMap = {
         trExpanded: "bg-muted/20 border-b-1 border-default",
         tdExpanded: "p-4 border-b-1 border-default",
         resizer:
-          "absolute top-0 end-0 h-full w-1.5 cursor-col-resize select-none touch-none hover:bg-primary/50 transition-colors opacity-0 group-hover/th:opacity-60",
+          "absolute top-0 end-0 h-full w-1.5 cursor-col-resize select-none touch-none hover:bg-primary/50 transition-colors opacity-0 hover:opacity-60",
         dragHandle:
           "inline-flex items-center justify-center cursor-grab active:cursor-grabbing text-muted/50 hover:text-ink touch-none select-none p-1 rounded hover:bg-muted/40 transition-colors",
         col: "[width:var(--rl-col-width,auto)] [min-width:var(--rl-col-min-width,auto)] [max-width:var(--rl-col-max-width,none)]",
@@ -14355,6 +14358,8 @@ export const componentMeta: ComponentMetaMap = {
         groupLabel: "text-xs uppercase text-muted font-medium",
         groupValue: "text-ink",
         groupCount: "ml-auto text-muted font-normal normal-case",
+        line: "absolute z-30 bg-primary drop-top:inset-x-0 drop-top:top-0 drop-top:h-0.5 drop-bottom:inset-x-0 drop-bottom:bottom-0 drop-bottom:h-0.5 drop-left:inset-y-0 drop-left:start-0 drop-left:w-0.5 drop-right:inset-y-0 drop-right:end-0 drop-right:w-0.5",
+        loadingLine: "absolute bottom-0 start-0 z-10 h-0.5 w-full motion-reduce:animate-pulse",
       },
       variants: {
         pinned: {
@@ -14377,8 +14382,7 @@ export const componentMeta: ComponentMetaMap = {
         },
         loadingBar: {
           true: {
-            thead:
-              "after:absolute after:bottom-0 after:start-0 after:z-10 after:h-0.5 after:w-full motion-reduce:after:w-full motion-reduce:after:animate-pulse",
+            loadingLine: "absolute bottom-0 start-0 z-10 h-0.5 w-full motion-reduce:animate-pulse",
           },
         },
         externalScroll: {
@@ -14388,8 +14392,8 @@ export const componentMeta: ComponentMetaMap = {
         },
         striped: {
           true: {
-            tbody:
-              "[&>tr:nth-child(even):not([data-slot=tr-group]):not([data-slot=tr-expanded])]:bg-muted/25 [&>tr:nth-child(even):not([data-slot=tr-group]):not([data-slot=tr-expanded])>td]:bg-muted/25",
+            tr: "even:bg-muted/25",
+            td: "even:bg-muted/25",
           },
         },
         hoverable: {
@@ -14411,77 +14415,77 @@ export const componentMeta: ComponentMetaMap = {
           loadingBar: true,
           loadingColor: "primary",
           class: {
-            thead: "after:bg-primary",
+            loadingLine: "bg-primary",
           },
         },
         {
           loadingBar: true,
           loadingColor: "secondary",
           class: {
-            thead: "after:bg-secondary",
+            loadingLine: "bg-secondary",
           },
         },
         {
           loadingBar: true,
           loadingColor: "success",
           class: {
-            thead: "after:bg-success",
+            loadingLine: "bg-success",
           },
         },
         {
           loadingBar: true,
           loadingColor: "info",
           class: {
-            thead: "after:bg-info",
+            loadingLine: "bg-info",
           },
         },
         {
           loadingBar: true,
           loadingColor: "warning",
           class: {
-            thead: "after:bg-warning",
+            loadingLine: "bg-warning",
           },
         },
         {
           loadingBar: true,
           loadingColor: "error",
           class: {
-            thead: "after:bg-error",
+            loadingLine: "bg-error",
           },
         },
         {
           loadingBar: true,
           loadingColor: "neutral",
           class: {
-            thead: "after:bg-muted",
+            loadingLine: "bg-muted",
           },
         },
         {
           loadingBar: true,
           loadingAnimation: "carousel",
           class: {
-            thead: "motion-safe:after:animate-[carousel_2s_linear_infinite]",
+            loadingLine: "animate-[carousel_2s_linear_infinite]",
           },
         },
         {
           loadingBar: true,
           loadingAnimation: "carousel-inverse",
           class: {
-            thead: "motion-safe:after:animate-[carousel-inverse_2s_linear_infinite]",
+            loadingLine: "animate-[carousel-inverse_2s_linear_infinite]",
           },
         },
         {
           loadingBar: true,
           loadingAnimation: "swing",
           class: {
-            thead: "motion-safe:after:animate-[swing_2s_ease-in-out_infinite]",
+            loadingLine: "animate-[swing_2s_ease-in-out_infinite]",
           },
         },
         {
           loadingBar: true,
           loadingAnimation: "elastic",
           class: {
-            thead: "motion-safe:after:animate-[elastic_2s_ease-in-out_infinite]",
+            loadingLine: "animate-[elastic_2s_ease-in-out_infinite]",
           },
         },
       ],

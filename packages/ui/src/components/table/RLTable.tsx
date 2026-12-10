@@ -1253,9 +1253,21 @@ export const RLTable = <T = unknown,>(props: RLTableProps<T>): JSX.Element => {
       ? undefined
       : `${columnOffsets().right[colId]}px`;
 
+  // Drop position is a state on the row or header cell, and a line element carries it too.
+  const dropAttrs = (pos?: string) => ({
+    "data-drop-top": pos === "top" ? "" : undefined,
+    "data-drop-bottom": pos === "bottom" ? "" : undefined,
+    "data-drop-left": pos === "left" ? "" : undefined,
+    "data-drop-right": pos === "right" ? "" : undefined,
+  });
+  const rowDropFor = (row: TableRow<T>) =>
+    dropTargetRow()?.id === row.id && draggedRowIndex() !== null && draggedRowIndex() !== row.index
+      ? dropTargetRow()?.position
+      : undefined;
+
   const renderBodyCells = (row: TableRow<T>) => (
     <For each={visibleColumns()}>
-      {(col) => {
+      {(col, i) => {
         const colId = () => String(col.id || col.accessorKey || "");
         const cellValue = () => {
           if (typeof col.accessorFn === "function") {
@@ -1299,8 +1311,20 @@ export const RLTable = <T = unknown,>(props: RLTableProps<T>): JSX.Element => {
             rowspan={rowSpanVal()}
             data-slot="td"
             data-col-id={colId()}
+            data-selectable={colId() === "select" ? "" : undefined}
+            data-even={row.index % 2 === 1 ? "" : undefined}
           >
             {renderCellContent(row, col, cellValue, isEditing, setEditing)}
+            <Show when={i() === 0 ? rowDropFor(row) : undefined}>
+              {(pos) => (
+                <span
+                  class={classes().line}
+                  data-slot="line"
+                  aria-hidden="true"
+                  {...dropAttrs(pos())}
+                />
+              )}
+            </Show>
           </td>
         );
       }}
@@ -1455,7 +1479,8 @@ export const RLTable = <T = unknown,>(props: RLTableProps<T>): JSX.Element => {
                         }}
                         data-col-id={colId()}
                         data-slot="th"
-                        data-drop-position={dropPosition()}
+                        data-selectable={colId() === "select" ? "" : undefined}
+                        {...dropAttrs(dropPosition())}
                         onDragOver={(e) => {
                           if (!props.enableColumnReordering || !draggedColId()) return;
                           e.preventDefault();
@@ -1557,6 +1582,15 @@ export const RLTable = <T = unknown,>(props: RLTableProps<T>): JSX.Element => {
                           </div>
                         </div>
 
+                        <Show when={dropPosition() === "left" || dropPosition() === "right"}>
+                          <span
+                            class={classes().line}
+                            data-slot="line"
+                            aria-hidden="true"
+                            {...dropAttrs(dropPosition())}
+                          />
+                        </Show>
+
                         {/* Column Resizer Handle */}
                         <Show when={props.enableColumnResizing}>
                           <div
@@ -1571,6 +1605,17 @@ export const RLTable = <T = unknown,>(props: RLTableProps<T>): JSX.Element => {
                   }}
                 </For>
               </tr>
+              <Show when={props.loading}>
+                <tr aria-hidden="true">
+                  <td
+                    colspan={Math.max(1, visibleColumns().length)}
+                    class={classes().padRow}
+                    style={{ "--rl-pad": "0px" }}
+                  >
+                    <span class={classes().loadingLine} data-slot="loading-line" />
+                  </td>
+                </tr>
+              </Show>
             </thead>
           </Show>
 
@@ -1701,7 +1746,10 @@ export const RLTable = <T = unknown,>(props: RLTableProps<T>): JSX.Element => {
                               : undefined
                           }
                           data-pinned={row.getIsPinned() || undefined}
-                          data-drop-position={rowDropPos()}
+                          data-selected={row.getIsSelected() ? "" : undefined}
+                          data-expanded={row.getCanExpand() && row.getIsExpanded() ? "" : undefined}
+                          data-even={row.index % 2 === 1 ? "" : undefined}
+                          {...dropAttrs(rowDropPos())}
                           draggable={props.rowDraggable?.(row) ? "true" : undefined}
                           onDragStart={(e) => props.onRowDragStart?.(e, row)}
                           onDragOver={(e) => {
@@ -1793,6 +1841,8 @@ export const RLTable = <T = unknown,>(props: RLTableProps<T>): JSX.Element => {
                                   data-row-id={subRow.id}
                                   data-depth={subRow.depth}
                                   aria-selected={subRow.getIsSelected() ? "true" : "false"}
+                                  data-selected={subRow.getIsSelected() ? "" : undefined}
+                                  data-even={subRow.index % 2 === 1 ? "" : undefined}
                                   onClick={(e) => {
                                     const target = e.target as HTMLElement;
                                     if (

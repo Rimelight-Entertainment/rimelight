@@ -707,7 +707,7 @@ export const UI_STATES: readonly UiStateDef[] = [
   { name: "middle", uiState: "middle", attribute: "data-middle" },
   { name: "last", uiState: "last", web: [":last-child"], attribute: "data-last" },
   { name: "grouped", uiState: "grouped", attribute: "data-grouped" },
-  { name: "even", uiState: "even", web: [":nth-child(even)"], attribute: "data-even" },
+  { name: "even", uiState: "even", attribute: "data-even" },
   { name: "rtl", uiState: "rtl", web: [":dir(rtl)"] },
   { name: "empty", uiState: "empty", web: [":empty"] },
 ];

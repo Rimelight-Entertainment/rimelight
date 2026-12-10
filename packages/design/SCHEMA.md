@@ -361,7 +361,7 @@ platforms. A **web-only** utility is allowed in theme strings, ignored by the Sl
   | Value                   | `checked` `unchecked` `indeterminate` `open` `closed` `expanded` (`aria-expanded`) `collapsed` `visible` `active-item` `inactive` `current` (`aria-current`) `completed` `today` `outside-month` `unavailable` `selectable`      |
   | Drop and drag           | `drop-top` `drop-bottom` `drop-left` `drop-right` `intersecting` `transitioning` `cross` `edge-start` `edge-end`                                                                                                                 |
   | Orientation             | `vertical` `horizontal`                                                                                                                                                                                                          |
-  | Position (set on child) | `first` (`:first-child`) `middle` `last` (`:last-child`) `grouped` `even` (`:nth-child(even)`)                                                                                                                                   |
+  | Position (set on child) | `first` (`:first-child`) `middle` `last` (`:last-child`) `grouped` `even` (`data-even` only)                                                                                                                                     |
   | Environment             | `rtl` (`:dir(rtl)`) `empty` (`:empty`)                                                                                                                                                                                           |
 
   An attribute, where the state has one, is `data-<name>`. A component emits the boolean attribute for each state it
@@ -379,7 +379,7 @@ platforms. A **web-only** utility is allowed in theme strings, ignored by the Sl
   3. **Placeholder** is the theme slot `placeholder` of an input. The web applies it as `::placeholder`. It is not a
      state.
   4. **Child position is a state set by the parent.** The parent sets `first`, `middle`, `last`, `grouped` or `even` on each
-     child (`first` and `last` also match the DOM, so a DOM-ordered list needs no attribute). `first-of-type` and
+     child (`first` and `last` also match the DOM, so a DOM-ordered list needs no attribute). `even` has no native form: `:nth-child(even)` would also count group and expanded rows and match every cell, so the parent sets `data-even` on the rows it stripes only. `first-of-type` and
      `last-of-type` become `first` and `last`.
   5. **`group-<state>` reads the root.** The component's root carries the class `group`; `group-<state>:x` styles a slot
      by the root's state. A named group (`group/<name>`) is not needed: a part that cares about its own state carries the
