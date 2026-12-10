@@ -42,9 +42,7 @@
     {
       "name": "disabled",
       "type": {
-        "enum": [
-          "true"
-        ]
+        "enum": ["true"]
       },
       "default": false,
       "description": ""
@@ -52,9 +50,7 @@
     {
       "name": "dragging",
       "type": {
-        "enum": [
-          "true"
-        ]
+        "enum": ["true"]
       },
       "default": false,
       "description": ""
@@ -103,7 +99,7 @@
       "input": "absolute opacity-0 size-0 pointer-events-none",
       "content": "flex flex-col items-center justify-center p-6 text-center gap-1.5",
       "icon": "size-8 text-muted",
-      "title": "text-sm font-semibold text-highlighted",
+      "title": "text-sm font-semibold text-ink",
       "description": "text-xs text-muted",
       "accepted": "mt-1 text-[10px] text-muted/70",
       "acceptedValue": "font-mono",

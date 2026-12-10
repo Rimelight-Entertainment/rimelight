@@ -70,7 +70,7 @@
       "root": "flex flex-col gap-1.5 w-full",
       "header": "flex items-center justify-between gap-2",
       "hint": "text-xs text-muted",
-      "label": "font-medium text-highlighted",
+      "label": "font-medium text-ink",
       "required": "ml-0.5 text-error",
       "description": "text-muted leading-normal",
       "control": "relative w-full",
@@ -112,12 +112,7 @@
     }
   },
   "seed": {
-    "slintProps": [
-      "label",
-      "error",
-      "help",
-      "required"
-    ],
+    "slintProps": ["label", "error", "help", "required"],
     "notes": "Label, help and error wrapper. Slint Field and Form share field.slint."
   }
 }

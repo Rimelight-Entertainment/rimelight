@@ -33,11 +33,9 @@
   "parts": [],
   "strings": [],
   "theme": {
-    "slots": [
-      "root"
-    ],
+    "slots": ["root"],
     "base": {
-      "root": "font-medium leading-none text-highlighted peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+      "root": "font-medium leading-none text-ink peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
     },
     "variants": {
       "size": {

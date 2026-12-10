@@ -49,16 +49,16 @@
       "color": "auto",
       "variant": {
         "solid": {
-          "root": "bg-[var(--rl-bg)] text-inverted"
+          "root": "bg-tone text-on-accent"
         },
         "outline": {
-          "root": "ring ring-inset ring-[var(--rl-border)]/50 text-[var(--rl-text)]"
+          "root": "ring ring-inset ring-[var(--rl-border)]/50 text-tone"
         },
         "soft": {
-          "root": "text-[var(--rl-text)] bg-[var(--rl-bg)]/10"
+          "root": "text-tone bg-tone/10"
         },
         "subtle": {
-          "root": "text-[var(--rl-text)] ring ring-inset ring-[var(--rl-border)]/25 bg-[var(--rl-bg)]/10"
+          "root": "text-tone ring ring-inset ring-[var(--rl-border)]/25 bg-tone/10"
         }
       },
       "size": {
@@ -84,7 +84,7 @@
         "color": "neutral",
         "variant": "solid",
         "class": {
-          "root": "text-inverted bg-inverted"
+          "root": "text-on-accent bg-ink"
         }
       },
       {

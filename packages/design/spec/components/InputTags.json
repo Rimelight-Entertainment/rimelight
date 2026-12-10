@@ -109,7 +109,7 @@
       "tag": [
         "inline-flex items-center gap-1 px-2 py-0.5",
         "rounded-full text-xs font-medium",
-        "bg-[var(--rl-bg)]/10 text-[var(--rl-text)]",
+        "bg-tone/10 text-tone",
         "ring-1 ring-[var(--rl-border)]/30",
         "whitespace-nowrap select-none"
       ],
@@ -130,7 +130,7 @@
       {
         "color": "neutral",
         "class": {
-          "tag": "bg-elevated text-highlighted ring-accented/60"
+          "tag": "bg-elevated text-ink ring-accented/60"
         }
       }
     ],

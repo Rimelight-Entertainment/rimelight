@@ -122,7 +122,7 @@
     "base": {
       "root": "inline-flex select-none",
       "item": [
-        "relative inline-block cursor-pointer select-none rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--rl-ring)]",
+        "relative inline-block cursor-pointer select-none rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-tone",
         "transition-all duration-150"
       ],
       "indicator": "absolute inset-y-0 left-0 w-[var(--rl-progress)] overflow-hidden outline-none pointer-events-none flex items-center justify-start text-[var(--rl-bg)]",
@@ -173,8 +173,8 @@
       {
         "color": "neutral",
         "class": {
-          "indicator": "text-highlighted",
-          "item": "focus-visible:ring-inverted"
+          "indicator": "text-ink",
+          "item": "focus-visible:ring-border-strong"
         }
       },
       {

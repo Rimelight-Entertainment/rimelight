@@ -99,7 +99,7 @@
       "leading": "shrink-0 mb-2 flex items-center justify-center",
       "avatar": "shrink-0 mb-2 flex items-center justify-center",
       "icon": "size-full",
-      "title": "text-highlighted font-medium text-pretty",
+      "title": "text-ink font-medium text-pretty",
       "description": "text-muted text-balance text-center text-sm",
       "body": "flex flex-col items-center gap-4 max-w-sm w-full",
       "actions": "flex flex-wrap justify-center gap-2 shrink-0 mt-1",
@@ -140,8 +140,8 @@
       },
       "variant": {
         "solid": {
-          "root": "bg-elevated border border-default text-highlighted",
-          "title": "text-highlighted",
+          "root": "bg-elevated border border-default text-ink",
+          "title": "text-ink",
           "description": "text-muted"
         },
         "outline": {

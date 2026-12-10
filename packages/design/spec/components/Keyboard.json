@@ -46,10 +46,7 @@
     {
       "name": "layout",
       "type": {
-        "enum": [
-          "full",
-          "60"
-        ]
+        "enum": ["full", "60"]
       },
       "default": "full",
       "description": "Keyboard layout: full-size or 60% (no function row or numpad)."
@@ -57,10 +54,7 @@
     {
       "name": "os",
       "type": {
-        "enum": [
-          "windows",
-          "mac"
-        ]
+        "enum": ["windows", "mac"]
       },
       "default": "windows",
       "description": "Operating system whose key labels are shown."
@@ -109,8 +103,8 @@
       "keyCapFillActive": "fill-primary",
       "keyCapStroke": "stroke-default",
       "keyCapStrokeActive": "stroke-on-scrim/40",
-      "keyLabelIdle": "font-mono text-[10px] font-semibold pointer-events-none user-select-none fill-highlighted",
-      "keyLabelActive": "font-mono text-[10px] font-semibold pointer-events-none user-select-none fill-on-scrim",
+      "keyLabelIdle": "font-mono text-[10px] font-semibold pointer-events-none fill-ink",
+      "keyLabelActive": "font-mono text-[10px] font-semibold pointer-events-none fill-on-scrim",
       "legend": "flex flex-wrap justify-center gap-x-6 gap-y-3 mt-6 w-full",
       "legendItem": "flex items-center gap-2 m-0 p-0 text-[10px] text-muted uppercase tracking-[0.05em] font-medium whitespace-nowrap leading-none",
       "legendMarker": "shrink-0 block",

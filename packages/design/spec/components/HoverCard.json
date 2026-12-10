@@ -11,12 +11,7 @@
     {
       "name": "side",
       "type": {
-        "enum": [
-          "top",
-          "bottom",
-          "left",
-          "right"
-        ]
+        "enum": ["top", "bottom", "left", "right"]
       },
       "default": "bottom",
       "description": "Edge of the trigger the card attaches to."
@@ -30,11 +25,7 @@
     {
       "name": "align",
       "type": {
-        "enum": [
-          "start",
-          "center",
-          "end"
-        ]
+        "enum": ["start", "center", "end"]
       },
       "default": "center",
       "description": "Alignment of the card to the trigger."
@@ -64,17 +55,12 @@
   ],
   "parts": [],
   "theme": {
-    "slots": [
-      "root",
-      "trigger",
-      "label",
-      "body"
-    ],
+    "slots": ["root", "trigger", "label", "body"],
     "base": {
       "root": "relative inline-block",
       "label": "cursor-help underline decoration-dotted",
       "body": [
-        "absolute z-50 w-80 rounded-lg border border-default bg-elevated p-4 text-highlighted shadow-md outline-none",
+        "absolute z-50 w-80 rounded-lg border border-default bg-elevated p-4 text-ink shadow-md outline-none",
         "transition-all duration-200 invisible opacity-0 scale-95 origin-center pointer-events-none",
         "data-[state=open]:visible data-[state=open]:opacity-100 data-[state=open]:scale-100 data-[state=open]:pointer-events-auto"
       ]
