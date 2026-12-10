@@ -1,6 +1,7 @@
 {
   "name": "Gamepad",
   "category": "marketing",
+  "tier": 6,
   "platforms": {
     "web": "done",
     "slint": "planned"
@@ -11,35 +12,36 @@
   "props": [
     {
       "name": "highlightedButtons",
-      "type": "string",
+      "type": {
+        "list": "string"
+      },
       "default": null,
-      "description": "Buttons to highlight directly (in addition to group-based highlights).",
-      "tsType": "string[] | undefined"
+      "description": "Buttons to highlight directly (in addition to group-based highlights)."
     },
     {
       "name": "groups",
-      "type": "string",
+      "type": {
+        "list": "HighlightGroup"
+      },
       "default": null,
-      "description": "Highlight groups, each with a label, button ids, and highlight color.",
-      "tsType": "HighlightGroup[] | undefined"
+      "description": "Highlight groups, each with a label, button ids, and highlight color."
     },
     {
       "name": "highlightColor",
       "type": "string",
-      "default": "\"currentColor\" (the active button's theme color, primary)",
-      "description": "Fill color for directly highlighted buttons.",
-      "tsType": "string | undefined"
+      "default": "currentColor",
+      "description": "Fill color for directly highlighted buttons."
     },
     {
       "name": "backgroundColor",
       "type": "string",
       "default": "transparent",
-      "description": "Background color rendered behind the gamepad body.",
-      "tsType": "string | undefined"
+      "description": "Background color rendered behind the gamepad body."
     }
   ],
   "slots": [],
   "events": [],
+  "controlled": [],
   "theme": {
     "slots": [
       "root",

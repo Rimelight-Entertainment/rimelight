@@ -1,6 +1,7 @@
 {
   "name": "TableOfContents",
   "category": "navigation",
+  "tier": 4,
   "platforms": {
     "web": "done",
     "slint": "planned"
@@ -11,10 +12,11 @@
   "props": [
     {
       "name": "headings",
-      "type": "string",
+      "type": {
+        "list": "TableOfContentsHeading"
+      },
       "default": null,
-      "description": "Headings to list, in document order.",
-      "tsType": "TableOfContentsHeading[]"
+      "description": "Headings to list, in document order."
     },
     {
       "name": "tableOfContents",
@@ -27,12 +29,12 @@
       "name": "collapsible",
       "type": "bool",
       "default": false,
-      "description": "Render as a collapsible dropdown (`<details>`/`<summary>`) with a scrollable list and a built-in bottom gap. Intended for small-screen / mobile contexts.",
-      "tsType": "boolean | undefined"
+      "description": "Render as a collapsible dropdown (`<details>`/`<summary>`) with a scrollable list and a built-in bottom gap. Intended for small-screen / mobile contexts."
     }
   ],
   "slots": [],
   "events": [],
+  "controlled": [],
   "theme": {
     "slots": [
       "root",

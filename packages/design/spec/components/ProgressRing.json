@@ -1,6 +1,7 @@
 {
   "name": "ProgressRing",
   "category": "data",
+  "tier": 1,
   "platforms": {
     "web": "planned",
     "slint": "done"
@@ -11,6 +12,7 @@
   "props": [],
   "slots": [],
   "events": [],
+  "controlled": [],
   "theme": null,
   "seed": {
     "slintProps": [

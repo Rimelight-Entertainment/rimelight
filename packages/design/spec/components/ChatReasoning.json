@@ -1,6 +1,7 @@
 {
   "name": "ChatReasoning",
   "category": "chat",
+  "tier": 6,
   "platforms": {
     "web": "done",
     "slint": "planned"
@@ -13,26 +14,24 @@
       "name": "label",
       "type": "string",
       "default": "Reasoning",
-      "description": "Summary text shown on the trigger.",
-      "tsType": "string | undefined"
+      "description": "Summary text shown on the trigger."
     },
     {
       "name": "streaming",
       "type": "bool",
       "default": false,
-      "description": "Shows the summary with a shimmer while the model is still reasoning.",
-      "tsType": "boolean | undefined"
+      "description": "Shows the summary with a shimmer while the model is still reasoning."
     },
     {
       "name": "defaultOpen",
       "type": "bool",
       "default": false,
-      "description": "Opens the reasoning block on first render.",
-      "tsType": "boolean | undefined"
+      "description": "Opens the reasoning block on first render."
     }
   ],
   "slots": [],
   "events": [],
+  "controlled": [],
   "theme": {
     "slots": [
       "root",

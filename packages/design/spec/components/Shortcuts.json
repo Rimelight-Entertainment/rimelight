@@ -1,6 +1,7 @@
 {
   "name": "Shortcuts",
-  "category": null,
+  "category": "action",
+  "tier": 1,
   "platforms": {
     "web": "done",
     "slint": "planned"
@@ -12,7 +13,7 @@
     {
       "name": "categories",
       "type": "string",
-      "default": "{}",
+      "default": null,
       "description": "Category labels keyed by category id. Merged over the configured categories.",
       "tsType": "Record<string, string> | undefined"
     },
@@ -20,22 +21,13 @@
       "name": "open",
       "type": "bool",
       "default": null,
-      "description": "Controlled open state. When set, the global shortcuts modal store is ignored.",
-      "tsType": "boolean | undefined"
+      "description": "Controlled open state. When set, the global shortcuts modal store is ignored."
     },
     {
       "name": "defaultOpen",
       "type": "bool",
       "default": false,
-      "description": "Initial open state when uncontrolled.",
-      "tsType": "boolean | undefined"
-    },
-    {
-      "name": "onOpenChange",
-      "type": "string",
-      "default": null,
-      "description": "Called with the next open state whenever it changes.",
-      "tsType": "((open: boolean) => void) | undefined"
+      "description": "Initial open state when uncontrolled."
     },
     {
       "name": "portal",
@@ -43,10 +35,35 @@
       "default": true,
       "description": "Render in a portal attached to `document.body` or the given element. Set to false to render inline.",
       "tsType": "boolean | HTMLElement | undefined"
+    },
+    {
+      "name": "onOpenChange",
+      "type": "string",
+      "default": null,
+      "description": "Called with the next open state whenever it changes.",
+      "tsType": "((open: boolean) => void) | undefined"
     }
   ],
   "slots": [],
-  "events": [],
+  "events": [
+    {
+      "name": "updateOpen",
+      "args": [
+        {
+          "name": "open",
+          "type": "boolean"
+        }
+      ],
+      "description": "Called with the next open state whenever it changes."
+    }
+  ],
+  "controlled": [
+    {
+      "prop": "open",
+      "event": "updateOpen",
+      "default": null
+    }
+  ],
   "theme": {
     "slots": [
       "root",

@@ -1,6 +1,7 @@
 {
   "name": "InputRating",
-  "category": null,
+  "category": "input",
+  "tier": 6,
   "platforms": {
     "web": "done",
     "slint": "planned"
@@ -11,18 +12,9 @@
   "props": [
     {
       "name": "size",
-      "type": {
-        "enum": [
-          "xs",
-          "sm",
-          "md",
-          "lg",
-          "xl"
-        ]
-      },
+      "type": "size",
       "default": "md",
-      "description": "Size of each rating item.",
-      "tsType": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\""
+      "description": "Size of each rating item."
     },
     {
       "name": "orientation",
@@ -33,64 +25,79 @@
         ]
       },
       "default": "horizontal",
-      "description": "Layout direction of the rating items.",
-      "tsType": "\"horizontal\" | \"vertical\""
+      "description": "Layout direction of the rating items."
     },
     {
       "name": "disabled",
       "type": "bool",
       "default": false,
-      "description": "Disabled state. Blocks interaction.",
-      "tsType": "boolean"
+      "description": "Disabled state. Blocks interaction."
     },
     {
       "name": "readonly",
       "type": "bool",
       "default": false,
-      "description": "Readonly state. Shows the value without allowing changes.",
-      "tsType": "boolean"
+      "description": "Readonly state. Shows the value without allowing changes."
     },
     {
       "name": "required",
       "type": "bool",
       "default": false,
-      "description": "Required state. Applies to the hidden form input.",
-      "tsType": "boolean"
+      "description": "Required state. Applies to the hidden form input."
     },
     {
       "name": "name",
       "type": "string",
       "default": null,
-      "description": "Name for form submission (hidden input).",
-      "tsType": "string"
+      "description": "Name for form submission (hidden input)."
     },
     {
       "name": "icon",
-      "type": "string",
+      "type": "icon",
       "default": "star",
-      "description": "Icon name (string icon) for filled items.",
-      "tsType": "string"
+      "description": "Icon name (string icon) for filled items."
     },
     {
       "name": "emptyIcon",
-      "type": "string",
+      "type": "icon",
       "default": null,
-      "description": "Icon name (string icon) for empty items. Falls back to `icon`.",
-      "tsType": "string"
+      "description": "Icon name (string icon) for empty items. Falls back to `icon`."
     },
     {
       "name": "value",
-      "type": "string",
+      "type": "float",
       "default": null,
-      "description": "Controlled value. Leave `undefined` for uncontrolled use.",
-      "tsType": "number"
+      "description": "Controlled value. Leave `undefined` for uncontrolled use."
     },
     {
       "name": "defaultValue",
-      "type": "string",
+      "type": "float",
       "default": 0,
-      "description": "Initial value when uncontrolled.",
-      "tsType": "number"
+      "description": "Initial value when uncontrolled."
+    },
+    {
+      "name": "length",
+      "type": "float",
+      "default": 5,
+      "description": "Number of rating items."
+    },
+    {
+      "name": "step",
+      "type": "int",
+      "default": 1,
+      "description": "Value increment per step. Use `0.5` for half steps."
+    },
+    {
+      "name": "clearable",
+      "type": "bool",
+      "default": false,
+      "description": "Clicking the current value clears the rating to `0`."
+    },
+    {
+      "name": "hoverable",
+      "type": "bool",
+      "default": false,
+      "description": "Previews the value under the pointer on hover."
     },
     {
       "name": "onValueChange",
@@ -98,38 +105,28 @@
       "default": null,
       "description": "Called with the next value when the user changes the rating.",
       "tsType": "(value: number) => void"
-    },
-    {
-      "name": "length",
-      "type": "string",
-      "default": 5,
-      "description": "Number of rating items.",
-      "tsType": "number"
-    },
-    {
-      "name": "step",
-      "type": "string",
-      "default": 1,
-      "description": "Value increment per step. Use `0.5` for half steps.",
-      "tsType": "number"
-    },
-    {
-      "name": "clearable",
-      "type": "bool",
-      "default": false,
-      "description": "Clicking the current value clears the rating to `0`.",
-      "tsType": "boolean"
-    },
-    {
-      "name": "hoverable",
-      "type": "bool",
-      "default": false,
-      "description": "Previews the value under the pointer on hover.",
-      "tsType": "boolean"
     }
   ],
   "slots": [],
-  "events": [],
+  "events": [
+    {
+      "name": "updateValue",
+      "args": [
+        {
+          "name": "value",
+          "type": "number"
+        }
+      ],
+      "description": "Called with the next value when the user changes the rating."
+    }
+  ],
+  "controlled": [
+    {
+      "prop": "value",
+      "event": "updateValue",
+      "default": null
+    }
+  ],
   "theme": {
     "slots": [
       "root",

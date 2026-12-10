@@ -1,6 +1,7 @@
 {
   "name": "Carousel",
   "category": "media",
+  "tier": 6,
   "platforms": {
     "web": "done",
     "slint": "planned"
@@ -8,9 +9,167 @@
   "excluded": null,
   "description": "Web-only slide carousel.",
   "aliases": [],
-  "props": [],
-  "slots": [],
-  "events": [],
+  "props": [
+    {
+      "name": "items",
+      "type": {
+        "list": "T"
+      },
+      "default": null,
+      "description": "List of items to render in the carousel. When omitted, `children` render the slides."
+    },
+    {
+      "name": "prev",
+      "type": "string",
+      "default": null,
+      "description": "Button configuration for the previous arrow. Setting `prev` or `next` also shows the arrows.",
+      "tsType": "Omit<RLButtonProps, \"href\" | \"to\"> | undefined"
+    },
+    {
+      "name": "prevIcon",
+      "type": "icon",
+      "default": "chevron-left",
+      "description": "Icon name displayed in the previous arrow."
+    },
+    {
+      "name": "next",
+      "type": "string",
+      "default": null,
+      "description": "Button configuration for the next arrow. Setting `prev` or `next` also shows the arrows.",
+      "tsType": "Omit<RLButtonProps, \"href\" | \"to\"> | undefined"
+    },
+    {
+      "name": "nextIcon",
+      "type": "icon",
+      "default": "chevron-right",
+      "description": "Icon name displayed in the next arrow."
+    },
+    {
+      "name": "arrows",
+      "type": "bool",
+      "default": false,
+      "description": "Display previous and next arrows to scroll the carousel."
+    },
+    {
+      "name": "hasDots",
+      "type": "bool",
+      "default": false,
+      "description": "Display dots to scroll to a specific slide."
+    },
+    {
+      "name": "autoplay",
+      "type": "string",
+      "default": false,
+      "description": "Enable autoplay, or pass an options object.",
+      "tsType": "boolean | CarouselAutoplayOptions | undefined"
+    },
+    {
+      "name": "autoScroll",
+      "type": "string",
+      "default": false,
+      "description": "Enable continuous auto scroll, or pass an options object.",
+      "tsType": "boolean | CarouselAutoScrollOptions | undefined"
+    },
+    {
+      "name": "stateClasses",
+      "type": "string",
+      "default": false,
+      "description": "Add state classes to slides: `snapped` on the active slide and `inView` on visible slides. Pass an object to rename the classes.",
+      "tsType": "boolean | CarouselStateClassesOptions | undefined"
+    },
+    {
+      "name": "fade",
+      "type": "bool",
+      "default": false,
+      "description": "Cross-fade slides instead of sliding them."
+    },
+    {
+      "name": "wheelGestures",
+      "type": "bool",
+      "default": false,
+      "description": "Navigate slides with the mouse wheel or trackpad."
+    },
+    {
+      "name": "slidesToScroll",
+      "type": "float",
+      "default": 1,
+      "description": "Number of slides to scroll on navigation."
+    },
+    {
+      "name": "dragThreshold",
+      "type": "float",
+      "default": 10,
+      "description": "Drag distance in pixels before a drag gesture activates."
+    },
+    {
+      "name": "loop",
+      "type": "bool",
+      "default": false,
+      "description": "Wrap navigation from the last slide to the first and back."
+    },
+    {
+      "name": "duration",
+      "type": "float",
+      "default": 500,
+      "description": "Transition duration in milliseconds."
+    },
+    {
+      "name": "startIndex",
+      "type": "int",
+      "default": 0,
+      "description": "Index of the initially selected slide."
+    },
+    {
+      "name": "watchDrag",
+      "type": "bool",
+      "default": true,
+      "description": "Enable pointer dragging."
+    },
+    {
+      "name": "watchFocus",
+      "type": "bool",
+      "default": true,
+      "description": "Enable keyboard navigation."
+    },
+    {
+      "name": "orientation",
+      "type": {
+        "enum": [
+          "vertical",
+          "horizontal"
+        ]
+      },
+      "default": "horizontal",
+      "description": ""
+    }
+  ],
+  "slots": [
+    {
+      "name": "prev",
+      "description": "Custom content rendered inside the previous arrow instead of `prevIcon`."
+    },
+    {
+      "name": "next",
+      "description": "Custom content rendered inside the next arrow instead of `nextIcon`."
+    },
+    {
+      "name": "children",
+      "description": "Slide content. Pass JSX for static slides, or a function that receives each item and its index."
+    }
+  ],
+  "events": [
+    {
+      "name": "select",
+      "args": [
+        {
+          "name": "selectedIndex",
+          "type": "number"
+        }
+      ],
+      "description": "Called with the selected index whenever the selected slide changes."
+    }
+  ],
+  "controlled": [],
   "theme": {
     "slots": [
       "root",

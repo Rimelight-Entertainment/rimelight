@@ -1,6 +1,7 @@
 {
   "name": "Video",
   "category": "media",
+  "tier": 6,
   "platforms": {
     "web": "done",
     "slint": "planned"
@@ -13,44 +14,39 @@
       "name": "src",
       "type": "string",
       "default": null,
-      "description": "The URL of the YouTube video to embed.",
-      "tsType": "string"
+      "description": "The URL of the YouTube video to embed."
     },
     {
       "name": "title",
       "type": "string",
-      "default": "\"YouTube Video Player\" (localized)",
-      "description": "The title of the video. Used as the image alt text and the iframe title.",
-      "tsType": "string"
+      "default": "YouTube Video Player",
+      "description": "The title of the video. Used as the image alt text and the iframe title."
     },
     {
       "name": "icon",
-      "type": "string",
+      "type": "icon",
       "default": "play",
-      "description": "The name of the icon shown in the play trigger overlay.",
-      "tsType": "string"
+      "description": "The name of the icon shown in the play trigger overlay."
     },
     {
       "name": "thumbnail",
       "type": "string",
       "default": null,
-      "description": "Thumbnail image URL. When omitted, the YouTube thumbnail for `src` is used.",
-      "tsType": "string"
+      "description": "Thumbnail image URL. When omitted, the YouTube thumbnail for `src` is used."
     }
   ],
   "slots": [
     {
       "name": "icon",
-      "description": "Custom content rendered in place of the play icon in the trigger overlay.",
-      "bindings": {}
+      "description": "Custom content rendered in place of the play icon in the trigger overlay."
     },
     {
       "name": "transcript",
-      "description": "Custom transcript content. Rendered below the player. Takes precedence over `children`.",
-      "bindings": {}
+      "description": "Custom transcript content. Rendered below the player. Takes precedence over `children`."
     }
   ],
   "events": [],
+  "controlled": [],
   "theme": {
     "slots": [
       "root",

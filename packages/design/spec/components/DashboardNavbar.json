@@ -1,6 +1,7 @@
 {
   "name": "DashboardNavbar",
-  "category": null,
+  "category": "shell",
+  "tier": 5,
   "platforms": {
     "web": "done",
     "slint": "planned"
@@ -11,17 +12,15 @@
   "props": [
     {
       "name": "icon",
-      "type": "string",
+      "type": "icon",
       "default": null,
-      "description": "Icon name shown before the title. Ignored when `leadingSlot` is provided.",
-      "tsType": "string"
+      "description": "Icon name shown before the title. Ignored when `leadingSlot` is provided."
     },
     {
       "name": "title",
       "type": "string",
       "default": null,
-      "description": "Title text. Ignored when `titleSlot` is provided.",
-      "tsType": "string"
+      "description": "Title text. Ignored when `titleSlot` is provided."
     },
     {
       "name": "side",
@@ -32,45 +31,39 @@
         ]
       },
       "default": "left",
-      "description": "Edge the mobile sidebar toggle sits on.",
-      "tsType": "\"left\" | \"right\""
+      "description": "Edge the mobile sidebar toggle sits on."
     },
     {
       "name": "hasToggle",
       "type": "bool",
       "default": true,
-      "description": "Shows the mobile sidebar toggle button.",
-      "tsType": "boolean"
+      "description": "Shows the mobile sidebar toggle button."
     }
   ],
   "slots": [
     {
       "name": "leading",
-      "description": "Replaces the whole leading region (icon, title and toggle excluded from the default layout).",
-      "bindings": {}
+      "description": "Replaces the whole leading region (icon, title and toggle excluded from the default layout)."
     },
     {
       "name": "icon",
-      "description": "Replaces the default icon. Ignored when `leadingSlot` is provided.",
-      "bindings": {}
+      "description": "Replaces the default icon. Ignored when `leadingSlot` is provided."
     },
     {
       "name": "title",
-      "description": "Replaces the default title text. Ignored when `leadingSlot` is provided.",
-      "bindings": {}
+      "description": "Replaces the default title text. Ignored when `leadingSlot` is provided."
     },
     {
       "name": "center",
-      "description": "Replaces the center content. Falls back to `children`.",
-      "bindings": {}
+      "description": "Replaces the center content. Falls back to `children`."
     },
     {
       "name": "trailing",
-      "description": "Content rendered at the trailing edge, before the toggle when `side` is `\"right\"`.",
-      "bindings": {}
+      "description": "Content rendered at the trailing edge, before the toggle when `side` is `\"right\"`."
     }
   ],
   "events": [],
+  "controlled": [],
   "theme": {
     "slots": [
       "root",

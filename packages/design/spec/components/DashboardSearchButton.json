@@ -1,6 +1,7 @@
 {
   "name": "DashboardSearchButton",
-  "category": null,
+  "category": "shell",
+  "tier": 5,
   "platforms": {
     "web": "done",
     "slint": "planned"
@@ -19,26 +20,35 @@
     {
       "name": "label",
       "type": "string",
-      "default": "uiT(\"search.label\")",
-      "description": "Visible label text.",
-      "tsType": "string"
+      "default": null,
+      "description": "Visible label text."
     },
     {
       "name": "kbds",
       "type": "string",
-      "default": "[{ value: \"meta\" }, { value: \"k\" }]",
+      "default": null,
       "description": "Keyboard shortcut hints. A `\"meta\"` key renders as ⌘.",
       "tsType": "Array<string | { value: string }>"
+    },
+    {
+      "name": "collapsed",
+      "type": {
+        "enum": [
+          "true"
+        ]
+      },
+      "default": false,
+      "description": ""
     }
   ],
   "slots": [
     {
       "name": "trailing",
-      "description": "Replaces the default keyboard shortcut hints.",
-      "bindings": {}
+      "description": "Replaces the default keyboard shortcut hints."
     }
   ],
   "events": [],
+  "controlled": [],
   "theme": {
     "slots": [
       "root",

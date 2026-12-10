@@ -1,6 +1,7 @@
 {
   "name": "PrevNext",
   "category": "navigation",
+  "tier": 4,
   "platforms": {
     "web": "done",
     "slint": "planned"
@@ -11,6 +12,7 @@
   "props": [],
   "slots": [],
   "events": [],
+  "controlled": [],
   "theme": null,
   "seed": {
     "slintProps": [],

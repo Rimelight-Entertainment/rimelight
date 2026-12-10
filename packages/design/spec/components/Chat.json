@@ -1,6 +1,7 @@
 {
   "name": "Chat",
-  "category": null,
+  "category": "chat",
+  "tier": 6,
   "platforms": {
     "web": "done",
     "slint": "planned"
@@ -26,6 +27,7 @@
   ],
   "slots": [],
   "events": [],
+  "controlled": [],
   "theme": {
     "slots": [
       "root"

@@ -1,6 +1,7 @@
 {
   "name": "QrCode",
   "category": "data",
+  "tier": 6,
   "platforms": {
     "web": "done",
     "slint": "planned"
@@ -11,6 +12,7 @@
   "props": [],
   "slots": [],
   "events": [],
+  "controlled": [],
   "theme": {
     "slots": [
       "root"

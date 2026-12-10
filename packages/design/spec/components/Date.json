@@ -1,6 +1,7 @@
 {
   "name": "Date",
-  "category": null,
+  "category": "input",
+  "tier": 2,
   "platforms": {
     "web": "done",
     "slint": "planned"
@@ -12,7 +13,7 @@
     {
       "name": "date",
       "type": "string",
-      "default": "undefined (required)",
+      "default": null,
       "description": "Date to display. Strings and numbers are parsed with the `Date` constructor.",
       "tsType": "Date | string | number"
     },
@@ -20,19 +21,19 @@
       "name": "locale",
       "type": "string",
       "default": "en-US",
-      "description": "BCP 47 locale used to format the date.",
-      "tsType": "string"
+      "description": "BCP 47 locale used to format the date."
     },
     {
       "name": "options",
       "type": "string",
-      "default": "{ year: \"numeric\", month: \"short\", day: \"numeric\" }",
+      "default": null,
       "description": "`Intl.DateTimeFormat` options used to format the date.",
       "tsType": "Intl.DateTimeFormatOptions"
     }
   ],
   "slots": [],
   "events": [],
+  "controlled": [],
   "theme": {
     "slots": [
       "root"

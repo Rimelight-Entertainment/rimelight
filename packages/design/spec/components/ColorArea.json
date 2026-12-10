@@ -1,6 +1,7 @@
 {
   "name": "ColorArea",
   "category": "input",
+  "tier": 6,
   "platforms": {
     "web": "done",
     "slint": "planned"
@@ -20,29 +21,25 @@
       "name": "value",
       "type": "string",
       "default": null,
-      "description": "Controlled hex color. Leave undefined for uncontrolled use.",
-      "tsType": "string"
+      "description": "Controlled hex color. Leave undefined for uncontrolled use."
     },
     {
       "name": "defaultValue",
       "type": "string",
-      "default": "DEFAULT_COLOR_AREA_HEX",
-      "description": "Initial hex color when uncontrolled.",
-      "tsType": "string"
+      "default": null,
+      "description": "Initial hex color when uncontrolled."
     },
     {
       "name": "disabled",
       "type": "bool",
       "default": false,
-      "description": "Disables pointer and keyboard interaction.",
-      "tsType": "boolean | undefined"
+      "description": "Disables pointer and keyboard interaction."
     },
     {
       "name": "name",
       "type": "string",
       "default": null,
-      "description": "Form name of the hidden input holding the hex value. No input is rendered when omitted.",
-      "tsType": "string"
+      "description": "Form name of the hidden input holding the hex value. No input is rendered when omitted."
     },
     {
       "name": "xChannel",
@@ -55,8 +52,7 @@
       "name": "xName",
       "type": "string",
       "default": null,
-      "description": "Form name of the hidden input holding the x channel value. No input is rendered when omitted.",
-      "tsType": "string"
+      "description": "Form name of the hidden input holding the x channel value. No input is rendered when omitted."
     },
     {
       "name": "yChannel",
@@ -69,8 +65,7 @@
       "name": "yName",
       "type": "string",
       "default": null,
-      "description": "Form name of the hidden input holding the y channel value. No input is rendered when omitted.",
-      "tsType": "string"
+      "description": "Form name of the hidden input holding the y channel value. No input is rendered when omitted."
     },
     {
       "name": "aria-label",
@@ -109,7 +104,35 @@
     }
   ],
   "slots": [],
-  "events": [],
+  "events": [
+    {
+      "name": "updateValue",
+      "args": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "description": "Called with the new hex color on every change."
+    },
+    {
+      "name": "valueChangeEnd",
+      "args": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "description": "Called with the final hex color when a pointer drag or key press ends."
+    }
+  ],
+  "controlled": [
+    {
+      "prop": "value",
+      "event": "updateValue",
+      "default": null
+    }
+  ],
   "theme": {
     "slots": [
       "root",

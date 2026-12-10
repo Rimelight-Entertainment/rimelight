@@ -1,6 +1,7 @@
 {
   "name": "PackageManagers",
   "category": "marketing",
+  "tier": 6,
   "platforms": {
     "web": "done",
     "slint": "planned"
@@ -13,8 +14,7 @@
       "name": "pkg",
       "type": "string",
       "default": null,
-      "description": "Package name(s) appended to the command.",
-      "tsType": "string"
+      "description": "Package name(s) appended to the command."
     },
     {
       "name": "type",
@@ -27,40 +27,38 @@
       "name": "dev",
       "type": "bool",
       "default": false,
-      "description": "Adds the dev flag to `add` commands.",
-      "tsType": "boolean"
+      "description": "Adds the dev flag to `add` commands."
     },
     {
       "name": "args",
       "type": "string",
       "default": null,
-      "description": "Extra arguments appended to the command.",
-      "tsType": "string"
+      "description": "Extra arguments appended to the command."
     },
     {
       "name": "comment",
       "type": "string",
       "default": null,
-      "description": "Comment line rendered above the command. `{PKG}` is replaced by the manager name.",
-      "tsType": "string"
+      "description": "Comment line rendered above the command. `{PKG}` is replaced by the manager name."
     },
     {
       "name": "prefix",
       "type": "string",
       "default": null,
-      "description": "Text prepended to the command.",
-      "tsType": "string"
+      "description": "Text prepended to the command."
     },
     {
       "name": "managers",
-      "type": "string",
-      "default": "[\"npm\", \"pnpm\", \"yarn\", \"deno\", \"bun\", \"vp\"]",
-      "description": "Managers to show, in order.",
-      "tsType": "Manager[]"
+      "type": {
+        "list": "Manager"
+      },
+      "default": null,
+      "description": "Managers to show, in order."
     }
   ],
   "slots": [],
   "events": [],
+  "controlled": [],
   "theme": {
     "slots": [
       "root",

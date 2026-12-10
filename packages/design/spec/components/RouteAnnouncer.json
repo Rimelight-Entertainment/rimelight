@@ -1,20 +1,23 @@
 {
   "name": "RouteAnnouncer",
   "category": "feedback",
+  "tier": 6,
   "platforms": {
     "web": "done",
-    "slint": "planned"
+    "slint": "excluded"
   },
-  "excluded": null,
+  "excluded": {
+    "platform": "slint",
+    "reason": "Announces client-side (SPA) route changes to screen readers. Native apps have no client-side routes; window titles and focus handle this."
+  },
   "description": "Web-only screen-reader route announcement.",
   "aliases": [],
   "props": [
     {
       "name": "prefix",
       "type": "string",
-      "default": "translated \"Navigated to\"",
-      "description": "Custom prefix to announce when `document.title` is empty.",
-      "tsType": "string"
+      "default": null,
+      "description": "Custom prefix to announce when `document.title` is empty."
     },
     {
       "name": "progress",
@@ -22,10 +25,17 @@
       "default": true,
       "description": "Whether to display the visual top navigation progress bar during async route transitions. Pass an options object to set the progress bar color, size and class.",
       "tsType": "boolean | RouteAnnouncerProgressOptions"
+    },
+    {
+      "name": "size",
+      "type": "size",
+      "default": "md",
+      "description": ""
     }
   ],
   "slots": [],
   "events": [],
+  "controlled": [],
   "theme": {
     "slots": [
       "root",

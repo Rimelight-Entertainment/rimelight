@@ -1,6 +1,7 @@
 {
   "name": "DashboardSidebar",
-  "category": null,
+  "category": "shell",
+  "tier": 5,
   "platforms": {
     "web": "done",
     "slint": "planned"
@@ -18,29 +19,47 @@
         ]
       },
       "default": "left",
-      "description": "Edge of the layout the sidebar attaches to.",
-      "tsType": "\"left\" | \"right\" | undefined"
+      "description": "Edge of the layout the sidebar attaches to."
     },
     {
       "name": "collapsible",
       "type": "bool",
       "default": false,
-      "description": "Enables the collapse toggle, which shrinks the sidebar to icon width (desktop only).",
-      "tsType": "boolean"
+      "description": "Enables the collapse toggle, which shrinks the sidebar to icon width (desktop only)."
     },
     {
       "name": "collapsed",
       "type": "bool",
       "default": null,
-      "description": "Controlled collapsed state. Omit to let the component manage it.",
-      "tsType": "boolean"
+      "description": "Controlled collapsed state. Omit to let the component manage it."
     },
     {
       "name": "defaultCollapsed",
       "type": "bool",
       "default": false,
-      "description": "Initial collapsed state when uncontrolled.",
-      "tsType": "boolean"
+      "description": "Initial collapsed state when uncontrolled."
+    },
+    {
+      "name": "openMobile",
+      "type": "bool",
+      "default": null,
+      "description": "Controlled open state of the mobile drawer. Omit to let the component manage it."
+    },
+    {
+      "name": "defaultOpenMobile",
+      "type": "bool",
+      "default": false,
+      "description": "Initial open state of the mobile drawer when uncontrolled."
+    },
+    {
+      "name": "menu",
+      "type": {
+        "enum": [
+          "true"
+        ]
+      },
+      "default": null,
+      "description": ""
     },
     {
       "name": "onCollapseChange",
@@ -48,20 +67,6 @@
       "default": null,
       "description": "Called when the collapsed state should change.",
       "tsType": "(collapsed: boolean) => void"
-    },
-    {
-      "name": "openMobile",
-      "type": "bool",
-      "default": null,
-      "description": "Controlled open state of the mobile drawer. Omit to let the component manage it.",
-      "tsType": "boolean"
-    },
-    {
-      "name": "defaultOpenMobile",
-      "type": "bool",
-      "default": false,
-      "description": "Initial open state of the mobile drawer when uncontrolled.",
-      "tsType": "boolean"
     },
     {
       "name": "onOpenMobileChange",
@@ -74,16 +79,42 @@
   "slots": [
     {
       "name": "header",
-      "description": "Content rendered above the body. Omitted when not provided.",
-      "bindings": {}
+      "description": "Content rendered above the body. Omitted when not provided."
     },
     {
       "name": "footer",
-      "description": "Content rendered below the body. Omitted when not provided.",
-      "bindings": {}
+      "description": "Content rendered below the body. Omitted when not provided."
     }
   ],
-  "events": [],
+  "events": [
+    {
+      "name": "collapseChange",
+      "args": [
+        {
+          "name": "collapsed",
+          "type": "boolean"
+        }
+      ],
+      "description": "Called when the collapsed state should change."
+    },
+    {
+      "name": "updateOpenMobile",
+      "args": [
+        {
+          "name": "open",
+          "type": "boolean"
+        }
+      ],
+      "description": "Called when the mobile drawer should open or close."
+    }
+  ],
+  "controlled": [
+    {
+      "prop": "openMobile",
+      "event": "updateOpenMobile",
+      "default": null
+    }
+  ],
   "theme": {
     "slots": [
       "root",

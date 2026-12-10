@@ -1,6 +1,7 @@
 {
   "name": "List",
   "category": "data",
+  "tier": 4,
   "platforms": {
     "web": "done",
     "slint": "done"
@@ -11,6 +12,7 @@
   "props": [],
   "slots": [],
   "events": [],
+  "controlled": [],
   "theme": null,
   "seed": {
     "slintProps": [

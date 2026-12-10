@@ -1,11 +1,15 @@
 {
   "name": "ErrorBoundary",
   "category": "feedback",
+  "tier": 4,
   "platforms": {
     "web": "done",
-    "slint": "planned"
+    "slint": "excluded"
   },
-  "excluded": null,
+  "excluded": {
+    "platform": "slint",
+    "reason": "Solid render-error boundary that replaces a failed subtree. Slint has no render tree errors to catch; Rust errors are handled by the app shell."
+  },
   "description": "Web-only runtime wrapper.",
   "aliases": [],
   "props": [
@@ -17,13 +21,6 @@
       "tsType": "unknown"
     },
     {
-      "name": "onError",
-      "type": "string",
-      "default": "console.error",
-      "description": "Called once per caught error, e.g. to report it.",
-      "tsType": "(error: unknown) => void"
-    },
-    {
       "name": "errorProps",
       "type": "string",
       "default": null,
@@ -33,38 +30,53 @@
     {
       "name": "retryLabel",
       "type": "string",
-      "default": "translated \"Try again\"",
-      "description": "Label of the retry button shown for 5xx errors.",
-      "tsType": "string"
+      "default": null,
+      "description": "Label of the retry button shown for 5xx errors."
     },
     {
       "name": "homeLabel",
       "type": "string",
-      "default": "translated \"Go home\"",
-      "description": "Label of the home button.",
-      "tsType": "string"
+      "default": null,
+      "description": "Label of the home button."
     },
     {
       "name": "homeHref",
       "type": "string",
       "default": "/",
-      "description": "Target of the home button, localized automatically.",
-      "tsType": "string"
+      "description": "Target of the home button, localized automatically."
+    },
+    {
+      "name": "onError",
+      "type": "string",
+      "default": "console.error",
+      "description": "Called once per caught error, e.g. to report it.",
+      "tsType": "(error: unknown) => void"
     }
   ],
   "slots": [
     {
-      "name": "default",
-      "description": "Content to protect. Any error thrown while rendering it (including rejected async reads) is caught here.",
-      "bindings": {}
-    },
-    {
-      "name": "fallback",
-      "description": "Fully custom fallback. Receives `{ error, reset }`, where `reset` re-runs the children. When omitted, `RLError` is rendered.",
-      "bindings": {}
+      "name": "children",
+      "description": "Content to protect. Any error thrown while rendering it (including rejected async reads) is caught here."
     }
   ],
-  "events": [],
+  "events": [
+    {
+      "name": "fallbackSlot",
+      "args": [],
+      "description": "Fully custom fallback. Receives `{ error, reset }`, where `reset` re-runs the children. When omitted, `RLError` is rendered."
+    },
+    {
+      "name": "error",
+      "args": [
+        {
+          "name": "error",
+          "type": "unknown"
+        }
+      ],
+      "description": "Called once per caught error, e.g. to report it."
+    }
+  ],
+  "controlled": [],
   "theme": {
     "slots": [
       "root"

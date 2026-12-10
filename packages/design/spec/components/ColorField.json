@@ -1,6 +1,7 @@
 {
   "name": "ColorField",
   "category": "input",
+  "tier": 6,
   "platforms": {
     "web": "done",
     "slint": "done"
@@ -26,16 +27,56 @@
     {
       "name": "defaultValue",
       "type": "string",
-      "default": "DEFAULT_COLOR_HEX",
-      "description": "Uncontrolled initial hex value.",
-      "tsType": "string"
+      "default": null,
+      "description": "Uncontrolled initial hex value."
     },
     {
       "name": "value",
       "type": "string",
       "default": null,
-      "description": "Controlled hex value. When set, the field does not keep its own state.",
-      "tsType": "string"
+      "description": "Controlled hex value. When set, the field does not keep its own state."
+    },
+    {
+      "name": "disabled",
+      "type": "bool",
+      "default": false,
+      "description": "Disabled state."
+    },
+    {
+      "name": "disableWheelChange",
+      "type": "bool",
+      "default": false,
+      "description": "Disables changing the channel with the mouse wheel."
+    },
+    {
+      "name": "readonly",
+      "type": "bool",
+      "default": false,
+      "description": "Readonly state."
+    },
+    {
+      "name": "required",
+      "type": "bool",
+      "default": false,
+      "description": "Required state."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "default": null,
+      "description": "Name for forms. Renders a hidden input carrying the hex value."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "default": null,
+      "description": "Placeholder text for the text input."
+    },
+    {
+      "name": "step",
+      "type": "int",
+      "default": 1,
+      "description": "Increment used by arrow keys and the mouse wheel. Shift multiplies it by 10."
     },
     {
       "name": "aria-label",
@@ -64,59 +105,28 @@
       "default": null,
       "description": "Called with the new hex value on every change.",
       "tsType": "(val: string) => void"
-    },
-    {
-      "name": "disabled",
-      "type": "bool",
-      "default": false,
-      "description": "Disabled state.",
-      "tsType": "boolean | undefined"
-    },
-    {
-      "name": "disableWheelChange",
-      "type": "bool",
-      "default": false,
-      "description": "Disables changing the channel with the mouse wheel.",
-      "tsType": "boolean"
-    },
-    {
-      "name": "readonly",
-      "type": "bool",
-      "default": false,
-      "description": "Readonly state.",
-      "tsType": "boolean"
-    },
-    {
-      "name": "required",
-      "type": "bool",
-      "default": false,
-      "description": "Required state.",
-      "tsType": "boolean"
-    },
-    {
-      "name": "name",
-      "type": "string",
-      "default": null,
-      "description": "Name for forms. Renders a hidden input carrying the hex value.",
-      "tsType": "string"
-    },
-    {
-      "name": "placeholder",
-      "type": "string",
-      "default": null,
-      "description": "Placeholder text for the text input.",
-      "tsType": "string"
-    },
-    {
-      "name": "step",
-      "type": "string",
-      "default": 1,
-      "description": "Increment used by arrow keys and the mouse wheel. Shift multiplies it by 10.",
-      "tsType": "number"
     }
   ],
   "slots": [],
-  "events": [],
+  "events": [
+    {
+      "name": "updateValue",
+      "args": [
+        {
+          "name": "val",
+          "type": "string"
+        }
+      ],
+      "description": "Called with the new hex value on every change."
+    }
+  ],
+  "controlled": [
+    {
+      "prop": "value",
+      "event": "updateValue",
+      "default": null
+    }
+  ],
   "theme": {
     "slots": [
       "root",

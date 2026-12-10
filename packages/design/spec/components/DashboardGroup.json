@@ -1,6 +1,7 @@
 {
   "name": "DashboardGroup",
-  "category": null,
+  "category": "layout",
+  "tier": 5,
   "platforms": {
     "web": "done",
     "slint": "planned"
@@ -11,6 +12,7 @@
   "props": [],
   "slots": [],
   "events": [],
+  "controlled": [],
   "theme": {
     "slots": [
       "root"

@@ -1,6 +1,7 @@
 {
   "name": "Keyboard",
   "category": "marketing",
+  "tier": 6,
   "platforms": {
     "web": "done",
     "slint": "planned"
@@ -11,38 +12,37 @@
   "props": [
     {
       "name": "highlightedKeys",
-      "type": "string",
-      "default": "[]",
-      "description": "Key codes or labels to highlight.",
-      "tsType": "string[] | undefined"
+      "type": {
+        "list": "string"
+      },
+      "default": null,
+      "description": "Key codes or labels to highlight."
     },
     {
       "name": "groups",
-      "type": "string",
-      "default": "[]",
-      "description": "Groups of keys highlighted with their own color and legend label.",
-      "tsType": "HighlightGroup[] | undefined"
+      "type": {
+        "list": "HighlightGroup"
+      },
+      "default": null,
+      "description": "Groups of keys highlighted with their own color and legend label."
     },
     {
       "name": "keyGap",
-      "type": "string",
+      "type": "float",
       "default": 8,
-      "description": "Gap between keys in pixels.",
-      "tsType": "number | undefined"
+      "description": "Gap between keys in pixels."
     },
     {
       "name": "sectionGap",
-      "type": "string",
+      "type": "float",
       "default": 40,
-      "description": "Gap between key sections in pixels.",
-      "tsType": "number | undefined"
+      "description": "Gap between key sections in pixels."
     },
     {
       "name": "keySize",
-      "type": "string",
+      "type": "float",
       "default": 40,
-      "description": "Size of a single key in pixels.",
-      "tsType": "number | undefined"
+      "description": "Size of a single key in pixels."
     },
     {
       "name": "layout",
@@ -53,8 +53,7 @@
         ]
       },
       "default": "full",
-      "description": "Keyboard layout: full-size or 60% (no function row or numpad).",
-      "tsType": "\"full\" | \"60\" | undefined"
+      "description": "Keyboard layout: full-size or 60% (no function row or numpad)."
     },
     {
       "name": "os",
@@ -65,26 +64,24 @@
         ]
       },
       "default": "windows",
-      "description": "Operating system whose key labels are shown.",
-      "tsType": "\"windows\" | \"mac\" | undefined"
+      "description": "Operating system whose key labels are shown."
     },
     {
       "name": "highlightColor",
       "type": "string",
-      "default": "primary theme fill",
-      "description": "Fill color applied to highlighted keys.",
-      "tsType": "string | undefined"
+      "default": null,
+      "description": "Fill color applied to highlighted keys."
     },
     {
       "name": "backgroundColor",
       "type": "string",
       "default": "transparent",
-      "description": "Fill color of the diagram background. `transparent` hides it.",
-      "tsType": "string | undefined"
+      "description": "Fill color of the diagram background. `transparent` hides it."
     }
   ],
   "slots": [],
   "events": [],
+  "controlled": [],
   "theme": {
     "slots": [
       "root",

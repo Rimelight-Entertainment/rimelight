@@ -1,6 +1,7 @@
 {
   "name": "CopyMarkdown",
   "category": "action",
+  "tier": 1,
   "platforms": {
     "web": "done",
     "slint": "planned"
@@ -13,8 +14,7 @@
       "name": "raw",
       "type": "string",
       "default": null,
-      "description": "Raw markdown content copied to the clipboard.",
-      "tsType": "string"
+      "description": "Raw markdown content copied to the clipboard."
     },
     {
       "name": "onClick",
@@ -26,6 +26,7 @@
   ],
   "slots": [],
   "events": [],
+  "controlled": [],
   "theme": {
     "slots": [
       "root"

@@ -1,6 +1,7 @@
 {
   "name": "DashboardSidebarToggle",
-  "category": null,
+  "category": "shell",
+  "tier": 5,
   "platforms": {
     "web": "done",
     "slint": "planned"
@@ -11,14 +12,14 @@
   "props": [
     {
       "name": "icon",
-      "type": "string",
+      "type": "icon",
       "default": "menu",
-      "description": "Icon name shown on the toggle button.",
-      "tsType": "string"
+      "description": "Icon name shown on the toggle button."
     }
   ],
   "slots": [],
   "events": [],
+  "controlled": [],
   "theme": {
     "slots": [
       "root",

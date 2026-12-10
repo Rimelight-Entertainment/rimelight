@@ -1,6 +1,7 @@
 {
   "name": "DashboardToolbar",
-  "category": null,
+  "category": "shell",
+  "tier": 5,
   "platforms": {
     "web": "done",
     "slint": "planned"
@@ -12,16 +13,15 @@
   "slots": [
     {
       "name": "leading",
-      "description": "Content of the leading region (start edge). Used when `children` is not provided.",
-      "bindings": {}
+      "description": "Content of the leading region (start edge). Used when `children` is not provided."
     },
     {
       "name": "trailing",
-      "description": "Content of the trailing region (end edge). Used when `children` is not provided.",
-      "bindings": {}
+      "description": "Content of the trailing region (end edge). Used when `children` is not provided."
     }
   ],
   "events": [],
+  "controlled": [],
   "theme": {
     "slots": [
       "root",

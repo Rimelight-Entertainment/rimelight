@@ -1,6 +1,7 @@
 {
   "name": "Sidebar",
   "category": "shell",
+  "tier": 5,
   "platforms": {
     "web": "done",
     "slint": "done"
@@ -11,32 +12,77 @@
   "props": [
     {
       "name": "items",
-      "type": "string",
+      "type": {
+        "list": "SidebarItem"
+      },
       "default": null,
-      "description": "The navigation items. Rendered when no children are passed. @default []",
-      "tsType": "SidebarItem[] | undefined"
+      "description": "The navigation items. Rendered when no children are passed. @default []"
     },
     {
       "name": "logo",
       "type": "string",
       "default": null,
-      "description": "Header logo text, shown when no `headerSlot` is given. @default undefined",
-      "tsType": "string | undefined"
+      "description": "Header logo text, shown when no `headerSlot` is given. @default undefined"
+    },
+    {
+      "name": "depth",
+      "type": "float",
+      "default": null,
+      "description": "Nesting level: 1 for top-level items, deeper for children."
+    },
+    {
+      "name": "itemClasses",
+      "type": "string",
+      "default": null,
+      "description": "Resolved sidebar theme classes.",
+      "tsType": "SidebarClasses"
+    },
+    {
+      "name": "side",
+      "type": {
+        "enum": [
+          "left",
+          "right"
+        ]
+      },
+      "default": "left",
+      "description": ""
+    },
+    {
+      "name": "collapsible",
+      "type": {
+        "enum": [
+          "icon",
+          "offcanvas"
+        ]
+      },
+      "default": "none",
+      "description": ""
+    },
+    {
+      "name": "layout",
+      "type": {
+        "enum": [
+          "floating",
+          "inset"
+        ]
+      },
+      "default": "sidebar",
+      "description": ""
     }
   ],
   "slots": [
     {
       "name": "header",
-      "description": "Custom header content. @default undefined",
-      "bindings": {}
+      "description": "Custom header content. @default undefined"
     },
     {
       "name": "footer",
-      "description": "Custom footer content. @default undefined",
-      "bindings": {}
+      "description": "Custom footer content. @default undefined"
     }
   ],
   "events": [],
+  "controlled": [],
   "theme": {
     "slots": [
       "root",

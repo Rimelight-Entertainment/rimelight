@@ -1,6 +1,7 @@
 {
   "name": "Grid",
   "category": "layout",
+  "tier": 5,
   "platforms": {
     "web": "done",
     "slint": "planned"
@@ -15,10 +16,36 @@
       "default": 2,
       "description": "Number of columns at the largest breakpoint.",
       "tsType": "1 | 2 | 3 | 4 | 5 | 6"
+    },
+    {
+      "name": "gap",
+      "type": {
+        "enum": [
+          "none",
+          "xs",
+          "sm",
+          "md",
+          "lg",
+          "xl"
+        ]
+      },
+      "default": "md",
+      "description": ""
+    },
+    {
+      "name": "stagger",
+      "type": {
+        "enum": [
+          "true"
+        ]
+      },
+      "default": false,
+      "description": ""
     }
   ],
   "slots": [],
   "events": [],
+  "controlled": [],
   "theme": {
     "slots": [
       "root"

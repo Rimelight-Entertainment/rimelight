@@ -1,6 +1,7 @@
 {
   "name": "ChatPromptSubmit",
-  "category": null,
+  "category": "chat",
+  "tier": 6,
   "platforms": {
     "web": "done",
     "slint": "planned"
@@ -17,18 +18,17 @@
       "tsType": "RLChatStatus | undefined"
     },
     {
+      "name": "disabled",
+      "type": "bool",
+      "default": false,
+      "description": "Disables the button."
+    },
+    {
       "name": "onStop",
       "type": "string",
       "default": null,
       "description": "Called when the stop control is pressed while `status` is `streaming`.",
       "tsType": "(() => void) | undefined"
-    },
-    {
-      "name": "disabled",
-      "type": "bool",
-      "default": false,
-      "description": "Disables the button.",
-      "tsType": "boolean | undefined"
     },
     {
       "name": "aria-label",
@@ -39,7 +39,14 @@
     }
   ],
   "slots": [],
-  "events": [],
+  "events": [
+    {
+      "name": "stop",
+      "args": [],
+      "description": "Called when the stop control is pressed while `status` is `streaming`."
+    }
+  ],
+  "controlled": [],
   "theme": {
     "slots": [
       "root"

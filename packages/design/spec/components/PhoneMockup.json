@@ -1,16 +1,21 @@
 {
   "name": "PhoneMockup",
   "category": "marketing",
+  "tier": 6,
   "platforms": {
     "web": "done",
-    "slint": "planned"
+    "slint": "excluded"
   },
-  "excluded": null,
+  "excluded": {
+    "platform": "slint",
+    "reason": "Draws a phone device frame around a screen. Desktop native apps have no phone device frame to mock."
+  },
   "description": "Web-only phone frame.",
   "aliases": [],
   "props": [],
   "slots": [],
   "events": [],
+  "controlled": [],
   "theme": {
     "slots": [
       "root"

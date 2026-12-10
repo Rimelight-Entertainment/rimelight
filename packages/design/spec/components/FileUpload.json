@@ -1,6 +1,7 @@
 {
   "name": "FileUpload",
   "category": "input",
+  "tier": 6,
   "platforms": {
     "web": "done",
     "slint": "planned"
@@ -13,36 +14,51 @@
       "name": "accept",
       "type": "string",
       "default": null,
-      "description": "Accepted file types (e.g. 'image/*', 'application/pdf').",
-      "tsType": "string | undefined"
+      "description": "Accepted file types (e.g. 'image/*', 'application/pdf')."
     },
     {
       "name": "multiple",
       "type": "bool",
       "default": false,
-      "description": "Allows selecting multiple files.",
-      "tsType": "boolean | undefined"
+      "description": "Allows selecting multiple files."
     },
     {
       "name": "title",
       "type": "string",
-      "default": "uiT(\"file-upload.title\")",
-      "description": "Heading text inside the drop area. Falls back to a localized default.",
-      "tsType": "string | undefined"
+      "default": null,
+      "description": "Heading text inside the drop area. Falls back to a localized default."
     },
     {
       "name": "description",
       "type": "string",
       "default": null,
-      "description": "Helper text shown under the title.",
-      "tsType": "string | undefined"
+      "description": "Helper text shown under the title."
     },
     {
       "name": "icon",
-      "type": "string",
+      "type": "icon",
       "default": "cloud-upload",
-      "description": "Icon name rendered inside the drop area. Ignored when `iconSlot` is set.",
-      "tsType": "string | undefined"
+      "description": "Icon name rendered inside the drop area. Ignored when `iconSlot` is set."
+    },
+    {
+      "name": "disabled",
+      "type": {
+        "enum": [
+          "true"
+        ]
+      },
+      "default": false,
+      "description": ""
+    },
+    {
+      "name": "dragging",
+      "type": {
+        "enum": [
+          "true"
+        ]
+      },
+      "default": false,
+      "description": ""
     },
     {
       "name": "onValueChange",
@@ -55,11 +71,22 @@
   "slots": [
     {
       "name": "icon",
-      "description": "Replaces the default icon.",
-      "bindings": {}
+      "description": "Replaces the default icon."
     }
   ],
-  "events": [],
+  "events": [
+    {
+      "name": "valueChange",
+      "args": [
+        {
+          "name": "files",
+          "type": "File[]"
+        }
+      ],
+      "description": "Called with the selected or dropped files whenever the selection changes."
+    }
+  ],
+  "controlled": [],
   "theme": {
     "slots": [
       "root",

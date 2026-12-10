@@ -1,6 +1,7 @@
 {
   "name": "ThemeSelector",
   "category": "action",
+  "tier": 2,
   "platforms": {
     "web": "done",
     "slint": "planned"
@@ -18,8 +19,7 @@
         ]
       },
       "default": "select",
-      "description": "Display mode. `icon` renders a compact icon-only trigger.",
-      "tsType": "\"select\" | \"icon\" | undefined"
+      "description": "Display mode. `icon` renders a compact icon-only trigger."
     },
     {
       "name": "color",
@@ -30,18 +30,9 @@
     },
     {
       "name": "size",
-      "type": {
-        "enum": [
-          "xs",
-          "sm",
-          "md",
-          "lg",
-          "xl"
-        ]
-      },
+      "type": "size",
       "default": "md",
-      "description": "Size of the trigger.",
-      "tsType": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | undefined"
+      "description": "Size of the trigger."
     },
     {
       "name": "onValueChange",
@@ -53,12 +44,23 @@
   ],
   "slots": [
     {
-      "name": "default",
-      "description": "Content rendered after the select.",
-      "bindings": {}
+      "name": "children",
+      "description": "Content rendered after the select."
     }
   ],
-  "events": [],
+  "events": [
+    {
+      "name": "valueChange",
+      "args": [
+        {
+          "name": "theme",
+          "type": "ThemePreference"
+        }
+      ],
+      "description": "Called with the new preference after it is applied."
+    }
+  ],
+  "controlled": [],
   "theme": {
     "slots": [
       "root",

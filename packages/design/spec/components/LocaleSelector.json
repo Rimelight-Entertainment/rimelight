@@ -1,6 +1,7 @@
 {
   "name": "LocaleSelector",
-  "category": "action",
+  "category": "navigation",
+  "tier": 2,
   "platforms": {
     "web": "done",
     "slint": "planned"
@@ -12,16 +13,15 @@
     {
       "name": "locales",
       "type": "string",
-      "default": "every locale configured in @rimelight/i18n",
+      "default": null,
       "description": "Locales to show. Accepts codes (`\"en\"`) or `LocaleItem` objects; labels default to each language's own name.",
       "tsType": "string[] | LocaleItem[]"
     },
     {
       "name": "currentLocale",
       "type": "string",
-      "default": "the current locale from @rimelight/i18n",
-      "description": "Active locale code, pre-selected in the dropdown.",
-      "tsType": "string"
+      "default": null,
+      "description": "Active locale code, pre-selected in the dropdown."
     },
     {
       "name": "mode",
@@ -32,22 +32,13 @@
         ]
       },
       "default": "select",
-      "description": "Display mode. `icon` renders a compact icon-only trigger.",
-      "tsType": "\"select\" | \"icon\""
-    },
-    {
-      "name": "onValueChange",
-      "type": "string",
-      "default": null,
-      "description": "Called with the selected item before navigation.",
-      "tsType": "(item: LocaleItem) => void"
+      "description": "Display mode. `icon` renders a compact icon-only trigger."
     },
     {
       "name": "leadingIcon",
-      "type": "string",
+      "type": "icon",
       "default": "globe",
-      "description": "Icon name shown in the trigger.",
-      "tsType": "string"
+      "description": "Icon name shown in the trigger."
     },
     {
       "name": "size",
@@ -62,21 +53,38 @@
       "default": "solid",
       "description": "Visual style, forwarded to the select. `icon` mode defaults to `ghost`.",
       "tsType": "RLSelectProps[\"variant\"]"
+    },
+    {
+      "name": "onValueChange",
+      "type": "string",
+      "default": null,
+      "description": "Called with the selected item before navigation.",
+      "tsType": "(item: LocaleItem) => void"
     }
   ],
   "slots": [
     {
       "name": "leading",
-      "description": "Custom leading content, rendered in place of `leadingIcon` when present.",
-      "bindings": {}
+      "description": "Custom leading content, rendered in place of `leadingIcon` when present."
     },
     {
-      "name": "default",
-      "description": "Content rendered after the select.",
-      "bindings": {}
+      "name": "children",
+      "description": "Content rendered after the select."
     }
   ],
-  "events": [],
+  "events": [
+    {
+      "name": "valueChange",
+      "args": [
+        {
+          "name": "item",
+          "type": "LocaleItem"
+        }
+      ],
+      "description": "Called with the selected item before navigation."
+    }
+  ],
+  "controlled": [],
   "theme": {
     "slots": [
       "root",

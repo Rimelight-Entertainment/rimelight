@@ -1,6 +1,7 @@
 {
   "name": "AccountMenu",
   "category": "shell",
+  "tier": 5,
   "platforms": {
     "web": "planned",
     "slint": "done"
@@ -11,6 +12,7 @@
   "props": [],
   "slots": [],
   "events": [],
+  "controlled": [],
   "theme": null,
   "seed": {
     "slintProps": [

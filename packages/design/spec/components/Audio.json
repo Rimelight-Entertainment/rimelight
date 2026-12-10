@@ -1,6 +1,7 @@
 {
   "name": "Audio",
   "category": "media",
+  "tier": 6,
   "platforms": {
     "web": "done",
     "slint": "planned"
@@ -20,29 +21,25 @@
       "name": "title",
       "type": "string",
       "default": null,
-      "description": "Audio title / track name (when single track or fallback).",
-      "tsType": "string | undefined"
+      "description": "Audio title / track name (when single track or fallback)."
     },
     {
       "name": "description",
       "type": "string",
       "default": null,
-      "description": "Artist or subtitle description.",
-      "tsType": "string | undefined"
+      "description": "Artist or subtitle description."
     },
     {
       "name": "artwork",
       "type": "string",
       "default": null,
-      "description": "Album artwork or thumbnail image URL.",
-      "tsType": "string | undefined"
+      "description": "Album artwork or thumbnail image URL."
     },
     {
       "name": "format",
       "type": "string",
       "default": null,
-      "description": "Audio format label (e.g., 'MP3', 'FLAC', 'WAV', 'OGG').",
-      "tsType": "string | undefined"
+      "description": "Audio format label (e.g., 'MP3', 'FLAC', 'WAV', 'OGG')."
     },
     {
       "name": "fileSize",
@@ -55,29 +52,29 @@
       "name": "bitrate",
       "type": "string",
       "default": null,
-      "description": "Audio bitrate (e.g., '320 kbps').",
-      "tsType": "string | undefined"
+      "description": "Audio bitrate (e.g., '320 kbps')."
     },
     {
       "name": "playlist",
-      "type": "string",
+      "type": {
+        "list": "AudioTrackItem"
+      },
       "default": null,
-      "description": "Playlist / album tracks for multi-track audio player.",
-      "tsType": "AudioTrackItem[] | undefined"
+      "description": "Playlist / album tracks for multi-track audio player."
     },
     {
       "name": "currentTrackIndex",
-      "type": "string",
+      "type": "int",
       "default": 0,
-      "description": "Currently active track index in the playlist.",
-      "tsType": "number | undefined"
+      "description": "Currently active track index in the playlist."
     },
     {
       "name": "waveformPeaks",
-      "type": "string",
+      "type": {
+        "list": "number"
+      },
       "default": null,
-      "description": "Custom waveform peaks / heights array (values 0 - 100) or auto-generated.",
-      "tsType": "number[] | undefined"
+      "description": "Custom waveform peaks / heights array (values 0 - 100) or auto-generated."
     },
     {
       "name": "progressVariant",
@@ -97,29 +94,25 @@
       "name": "autoplay",
       "type": "bool",
       "default": false,
-      "description": "Whether to autoplay the audio on mount (browser autoplay policies apply).",
-      "tsType": "boolean | undefined"
+      "description": "Whether to autoplay the audio on mount (browser autoplay policies apply)."
     },
     {
       "name": "muted",
       "type": "bool",
       "default": false,
-      "description": "Whether the audio should start muted.",
-      "tsType": "boolean | undefined"
+      "description": "Whether the audio should start muted."
     },
     {
       "name": "volume",
-      "type": "string",
+      "type": "float",
       "default": 1,
-      "description": "Initial playback volume between 0 and 1.",
-      "tsType": "number | undefined"
+      "description": "Initial playback volume between 0 and 1."
     },
     {
       "name": "playbackRate",
-      "type": "string",
+      "type": "float",
       "default": 1,
-      "description": "Initial playback rate (e.g., 1, 1.25, 1.5, 2).",
-      "tsType": "number | undefined"
+      "description": "Initial playback rate (e.g., 1, 1.25, 1.5, 2)."
     },
     {
       "name": "preload",
@@ -131,15 +124,15 @@
         ]
       },
       "default": "metadata",
-      "description": "Preload behavior for the HTML5 audio element ('auto' | 'metadata' | 'none').",
-      "tsType": "\"auto\" | \"metadata\" | \"none\" | undefined"
+      "description": "Preload behavior for the HTML5 audio element ('auto' | 'metadata' | 'none')."
     },
     {
       "name": "tracks",
-      "type": "string",
+      "type": {
+        "list": "AudioTextTrack"
+      },
       "default": null,
-      "description": "Text tracks for captions/subtitles/chapters.",
-      "tsType": "AudioTextTrack[] | undefined"
+      "description": "Text tracks for captions/subtitles/chapters."
     },
     {
       "name": "icons",
@@ -151,100 +144,116 @@
     {
       "name": "progressColor",
       "type": "string",
-      "default": "inherit from color prop",
-      "description": "Color token specifically for the progress bar / waveform (e.g. 'primary', 'success', 'secondary', 'warning').",
-      "tsType": "string | undefined"
+      "default": null,
+      "description": "Color token specifically for the progress bar / waveform (e.g. 'primary', 'success', 'secondary', 'warning')."
     },
     {
       "name": "showTime",
       "type": "bool",
       "default": true,
-      "description": "Whether to show or hide the time display (current / duration).",
-      "tsType": "boolean | undefined"
+      "description": "Whether to show or hide the time display (current / duration)."
     },
     {
       "name": "showVolume",
       "type": "bool",
       "default": true,
-      "description": "Whether to show or hide the volume control.",
-      "tsType": "boolean | undefined"
+      "description": "Whether to show or hide the volume control."
     },
     {
       "name": "showVolumeNumber",
       "type": "bool",
       "default": true,
-      "description": "Whether to show or hide the volume percentage / number.",
-      "tsType": "boolean | undefined"
+      "description": "Whether to show or hide the volume percentage / number."
     },
     {
       "name": "showSpeed",
       "type": "bool",
       "default": true,
-      "description": "Whether to show or hide the playback speed control.",
-      "tsType": "boolean | undefined"
+      "description": "Whether to show or hide the playback speed control."
     },
     {
       "name": "showSkip",
       "type": "bool",
       "default": true,
-      "description": "Whether to show or hide skip back/forward buttons.",
-      "tsType": "boolean | undefined"
+      "description": "Whether to show or hide skip back/forward buttons."
     },
     {
       "name": "skipSeconds",
-      "type": "string",
+      "type": "float",
       "default": 15,
-      "description": "Number of seconds to skip backward / forward when skip buttons are clicked.",
-      "tsType": "number | undefined"
+      "description": "Number of seconds to skip backward / forward when skip buttons are clicked."
     },
     {
       "name": "showRepeat",
       "type": "bool",
       "default": true,
-      "description": "Whether to show or hide repeat toggle button.",
-      "tsType": "boolean | undefined"
+      "description": "Whether to show or hide repeat toggle button."
     },
     {
       "name": "showDownload",
       "type": "bool",
       "default": false,
-      "description": "Whether to show or hide top right download audio button.",
-      "tsType": "boolean | undefined"
+      "description": "Whether to show or hide top right download audio button."
     },
     {
       "name": "showExternalLink",
       "type": "bool",
       "default": false,
-      "description": "Whether to show or hide top right external link button.",
-      "tsType": "boolean | undefined"
+      "description": "Whether to show or hide top right external link button."
     },
     {
       "name": "externalLink",
       "type": "string",
       "default": null,
-      "description": "Custom external link URL (defaults to active audio src).",
-      "tsType": "string | undefined"
+      "description": "Custom external link URL (defaults to active audio src)."
     },
     {
       "name": "showPlaylist",
       "type": "bool",
       "default": true,
-      "description": "Whether to show playlist / queue list when playlist is provided.",
-      "tsType": "boolean | undefined"
+      "description": "Whether to show playlist / queue list when playlist is provided."
     },
     {
       "name": "artworkZoomable",
       "type": "bool",
       "default": true,
-      "description": "Whether album artwork allows lightbox zoom on click.",
-      "tsType": "boolean | undefined"
+      "description": "Whether album artwork allows lightbox zoom on click."
     },
     {
       "name": "transcript",
       "type": "string",
       "default": null,
-      "description": "Transcript text for the active track (shown in a collapsible section).",
-      "tsType": "string | undefined"
+      "description": "Transcript text for the active track (shown in a collapsible section)."
+    },
+    {
+      "name": "variant",
+      "type": {
+        "enum": [
+          "solid",
+          "outline",
+          "soft",
+          "subtle"
+        ]
+      },
+      "default": "outline",
+      "description": ""
+    },
+    {
+      "name": "orientation",
+      "type": {
+        "enum": [
+          "horizontal",
+          "vertical"
+        ]
+      },
+      "default": "horizontal",
+      "description": ""
+    },
+    {
+      "name": "size",
+      "type": "size",
+      "default": "md",
+      "description": ""
     },
     {
       "name": "onPlay",
@@ -299,31 +308,106 @@
   "slots": [
     {
       "name": "header",
-      "description": "Custom header content replacing the artwork / details / actions row.",
-      "bindings": {}
+      "description": "Custom header content replacing the artwork / details / actions row."
     },
     {
       "name": "timeline",
-      "description": "Custom timeline content replacing the progress bar and time display.",
-      "bindings": {}
+      "description": "Custom timeline content replacing the progress bar and time display."
     },
     {
       "name": "controls",
-      "description": "Custom controls content replacing the default playback controls row.",
-      "bindings": {}
+      "description": "Custom controls content replacing the default playback controls row."
     },
     {
       "name": "artwork",
-      "description": "Custom artwork content replacing the default album artwork.",
-      "bindings": {}
+      "description": "Custom artwork content replacing the default album artwork."
     },
     {
       "name": "transcript",
-      "description": "Custom transcript content replacing the transcript string.",
-      "bindings": {}
+      "description": "Custom transcript content replacing the transcript string."
     }
   ],
-  "events": [],
+  "events": [
+    {
+      "name": "play",
+      "args": [],
+      "description": "Called when playback starts."
+    },
+    {
+      "name": "pause",
+      "args": [],
+      "description": "Called when playback pauses."
+    },
+    {
+      "name": "ended",
+      "args": [],
+      "description": "Called when the last track ends and playback stops."
+    },
+    {
+      "name": "trackChange",
+      "args": [
+        {
+          "name": "index",
+          "type": "number"
+        },
+        {
+          "name": "track",
+          "type": "AudioTrackItem"
+        }
+      ],
+      "description": "Called when the active track changes."
+    },
+    {
+      "name": "timeUpdate",
+      "args": [
+        {
+          "name": "currentTime",
+          "type": "number"
+        },
+        {
+          "name": "duration",
+          "type": "number"
+        }
+      ],
+      "description": "Called on playback time updates."
+    },
+    {
+      "name": "updateVolume",
+      "args": [
+        {
+          "name": "volume",
+          "type": "number"
+        },
+        {
+          "name": "muted",
+          "type": "boolean"
+        }
+      ],
+      "description": "Called when volume or mute state changes."
+    },
+    {
+      "name": "updateRepeatMode",
+      "args": [
+        {
+          "name": "mode",
+          "type": "AudioRepeatMode"
+        }
+      ],
+      "description": "Called when the repeat mode is cycled."
+    }
+  ],
+  "controlled": [
+    {
+      "prop": "repeatMode",
+      "event": "updateRepeatMode",
+      "default": "off"
+    },
+    {
+      "prop": "volume",
+      "event": "updateVolume",
+      "default": 1
+    }
+  ],
   "theme": {
     "slots": [
       "root",

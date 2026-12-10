@@ -1,6 +1,7 @@
 {
   "name": "ChatPrompt",
   "category": "chat",
+  "tier": 6,
   "platforms": {
     "web": "done",
     "slint": "planned"
@@ -13,15 +14,31 @@
       "name": "value",
       "type": "string",
       "default": null,
-      "description": "Controlled text. Leave undefined to let the prompt manage its own text.",
-      "tsType": "string | undefined"
+      "description": "Controlled text. Leave undefined to let the prompt manage its own text."
     },
     {
       "name": "defaultValue",
       "type": "string",
       "default": "",
-      "description": "Initial text when uncontrolled.",
-      "tsType": "string | undefined"
+      "description": "Initial text when uncontrolled."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "default": "Type a message",
+      "description": "Text shown while the field is empty."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "default": null,
+      "description": "Form field name for the text."
+    },
+    {
+      "name": "disabled",
+      "type": "bool",
+      "default": false,
+      "description": "Disables the field and submission."
     },
     {
       "name": "onValueChange",
@@ -38,27 +55,6 @@
       "tsType": "((value: string) => void) | undefined"
     },
     {
-      "name": "placeholder",
-      "type": "string",
-      "default": "Type a message",
-      "description": "Text shown while the field is empty.",
-      "tsType": "string | undefined"
-    },
-    {
-      "name": "name",
-      "type": "string",
-      "default": null,
-      "description": "Form field name for the text.",
-      "tsType": "string | undefined"
-    },
-    {
-      "name": "disabled",
-      "type": "bool",
-      "default": false,
-      "description": "Disables the field and submission.",
-      "tsType": "boolean | undefined"
-    },
-    {
       "name": "aria-label",
       "type": "string",
       "default": "Message",
@@ -67,7 +63,35 @@
     }
   ],
   "slots": [],
-  "events": [],
+  "events": [
+    {
+      "name": "updateValue",
+      "args": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "description": "Called with the new text on every edit, including the clear after a submit."
+    },
+    {
+      "name": "submit",
+      "args": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "description": "Called with the trimmed text when the prompt is submitted. Blank text is never submitted."
+    }
+  ],
+  "controlled": [
+    {
+      "prop": "value",
+      "event": "updateValue",
+      "default": null
+    }
+  ],
   "theme": {
     "slots": [
       "root",

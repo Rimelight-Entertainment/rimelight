@@ -1,11 +1,15 @@
 {
   "name": "BrowserMockup",
   "category": "marketing",
+  "tier": 6,
   "platforms": {
     "web": "done",
-    "slint": "planned"
+    "slint": "excluded"
   },
-  "excluded": null,
+  "excluded": {
+    "platform": "slint",
+    "reason": "Draws a browser window frame around web content. A native app is already a window; there is no browser chrome to mock."
+  },
   "description": "Web-only device frame.",
   "aliases": [],
   "props": [
@@ -13,15 +17,13 @@
       "name": "controls",
       "type": "bool",
       "default": true,
-      "description": "Shows the window controls (dots) in the header.",
-      "tsType": "boolean"
+      "description": "Shows the window controls (dots) in the header."
     },
     {
       "name": "navigation",
       "type": "bool",
       "default": false,
-      "description": "Shows the back, forward and reload buttons in the header.",
-      "tsType": "boolean"
+      "description": "Shows the back, forward and reload buttons in the header."
     },
     {
       "name": "url",
@@ -32,57 +34,114 @@
     },
     {
       "name": "urlIcon",
-      "type": "string",
+      "type": "icon",
       "default": "lock",
-      "description": "Icon name shown as the URL prefix when `urlPrefix` is not a string.",
-      "tsType": "string"
+      "description": "Icon name shown as the URL prefix when `urlPrefix` is not a string."
     },
     {
       "name": "urlPrefix",
       "type": "string",
-      "default": "true (renders `urlIcon`)",
+      "default": true,
       "description": "URL prefix text. `false` hides the prefix; a string replaces the icon with text.",
       "tsType": "string | boolean"
+    },
+    {
+      "name": "variant",
+      "type": {
+        "enum": [
+          "outline",
+          "solid",
+          "soft",
+          "subtle",
+          "ghost"
+        ]
+      },
+      "default": "outline",
+      "description": ""
+    },
+    {
+      "name": "size",
+      "type": "size",
+      "default": "md",
+      "description": ""
+    },
+    {
+      "name": "controlsVariant",
+      "type": {
+        "enum": [
+          "color",
+          "monochrome",
+          "none"
+        ]
+      },
+      "default": "color",
+      "description": ""
+    },
+    {
+      "name": "padded",
+      "type": {
+        "enum": [
+          "false"
+        ]
+      },
+      "default": true,
+      "description": ""
+    },
+    {
+      "name": "shadow",
+      "type": {
+        "enum": [
+          "true",
+          "false"
+        ]
+      },
+      "default": true,
+      "description": ""
+    },
+    {
+      "name": "rounded",
+      "type": {
+        "enum": [
+          "true",
+          "false"
+        ]
+      },
+      "default": true,
+      "description": ""
     }
   ],
   "slots": [
     {
       "name": "header",
-      "description": "Custom content that replaces the whole header.",
-      "bindings": {}
+      "description": "Custom content that replaces the whole header."
     },
     {
       "name": "controls",
-      "description": "Custom content that replaces the window controls.",
-      "bindings": {}
+      "description": "Custom content that replaces the window controls."
     },
     {
       "name": "navigation",
-      "description": "Custom content that replaces the navigation buttons.",
-      "bindings": {}
+      "description": "Custom content that replaces the navigation buttons."
     },
     {
       "name": "urlBar",
-      "description": "Custom content that replaces the URL bar.",
-      "bindings": {}
+      "description": "Custom content that replaces the URL bar."
     },
     {
       "name": "urlPrefix",
-      "description": "Custom content that replaces the URL prefix (icon or text).",
-      "bindings": {}
+      "description": "Custom content that replaces the URL prefix (icon or text)."
     },
     {
       "name": "urlSuffix",
-      "description": "Custom content rendered after the URL text.",
-      "bindings": {}
+      "description": "Custom content rendered after the URL text."
     },
     {
       "name": "actions",
-      "description": "Custom content rendered at the end of the header.",
-      "bindings": {}
+      "description": "Custom content rendered at the end of the header."
     }
   ],
   "events": [],
+  "controlled": [],
   "theme": {
     "slots": [
       "root",

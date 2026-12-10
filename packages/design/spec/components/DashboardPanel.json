@@ -1,6 +1,7 @@
 {
   "name": "DashboardPanel",
-  "category": null,
+  "category": "layout",
+  "tier": 5,
   "platforms": {
     "web": "done",
     "slint": "planned"
@@ -13,33 +14,29 @@
       "name": "resizable",
       "type": "bool",
       "default": false,
-      "description": "Renders a drag handle after the panel (desktop only).",
-      "tsType": "boolean"
+      "description": "Renders a drag handle after the panel (desktop only)."
     }
   ],
   "slots": [
     {
       "name": "header",
-      "description": "Content rendered above the body. Omitted when not provided.",
-      "bindings": {}
+      "description": "Content rendered above the body. Omitted when not provided."
     },
     {
       "name": "body",
-      "description": "Replaces the default body content (`children`).",
-      "bindings": {}
+      "description": "Replaces the default body content (`children`)."
     },
     {
       "name": "footer",
-      "description": "Content rendered below the body. Omitted when not provided.",
-      "bindings": {}
+      "description": "Content rendered below the body. Omitted when not provided."
     },
     {
       "name": "handle",
-      "description": "Replaces the default drag handle. Only rendered when `resizable` is set.",
-      "bindings": {}
+      "description": "Replaces the default drag handle. Only rendered when `resizable` is set."
     }
   ],
   "events": [],
+  "controlled": [],
   "theme": {
     "slots": [
       "root",

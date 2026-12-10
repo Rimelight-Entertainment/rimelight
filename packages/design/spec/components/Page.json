@@ -1,6 +1,7 @@
 {
   "name": "Page",
   "category": "layout",
+  "tier": 5,
   "platforms": {
     "web": "done",
     "slint": "planned"
@@ -12,16 +13,15 @@
   "slots": [
     {
       "name": "leading",
-      "description": "Content rendered in the leading column. The column is only rendered when provided.",
-      "bindings": {}
+      "description": "Content rendered in the leading column. The column is only rendered when provided."
     },
     {
       "name": "trailing",
-      "description": "Content rendered in the trailing column. The column is only rendered when provided.",
-      "bindings": {}
+      "description": "Content rendered in the trailing column. The column is only rendered when provided."
     }
   ],
   "events": [],
+  "controlled": [],
   "theme": {
     "slots": [
       "root",

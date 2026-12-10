@@ -1,16 +1,21 @@
 {
   "name": "WindowMockup",
   "category": "marketing",
+  "tier": 6,
   "platforms": {
     "web": "done",
-    "slint": "planned"
+    "slint": "excluded"
   },
-  "excluded": null,
+  "excluded": {
+    "platform": "slint",
+    "reason": "Draws a desktop window frame around a screenshot. Native apps are real windows; the mock would be a window inside a window."
+  },
   "description": "Web-only window frame.",
   "aliases": [],
   "props": [],
   "slots": [],
   "events": [],
+  "controlled": [],
   "theme": {
     "slots": [
       "root"

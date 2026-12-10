@@ -1,6 +1,7 @@
 {
   "name": "Post",
   "category": "marketing",
+  "tier": 6,
   "platforms": {
     "web": "done",
     "slint": "planned"
@@ -13,15 +14,13 @@
       "name": "title",
       "type": "string",
       "default": null,
-      "description": "The title of the post.",
-      "tsType": "string | undefined"
+      "description": "The title of the post."
     },
     {
       "name": "description",
       "type": "string",
       "default": null,
-      "description": "The description of the post.",
-      "tsType": "string | undefined"
+      "description": "The description of the post."
     },
     {
       "name": "date",
@@ -41,8 +40,7 @@
       "name": "href",
       "type": "string",
       "default": null,
-      "description": "The link to the post. When set, the root renders as an anchor.",
-      "tsType": "string | undefined"
+      "description": "The link to the post. When set, the root renders as an anchor."
     },
     {
       "name": "localize",
@@ -55,8 +53,7 @@
       "name": "badge",
       "type": "string",
       "default": null,
-      "description": "Badge label displayed on the post.",
-      "tsType": "string | undefined"
+      "description": "Badge label displayed on the post."
     },
     {
       "name": "badgeColor",
@@ -64,41 +61,58 @@
       "default": "primary",
       "description": "Badge color scheme.",
       "tsType": "ThemeColor | undefined"
+    },
+    {
+      "name": "orientation",
+      "type": {
+        "enum": [
+          "vertical",
+          "horizontal"
+        ]
+      },
+      "default": "vertical",
+      "description": ""
+    },
+    {
+      "name": "variant",
+      "type": {
+        "enum": [
+          "soft",
+          "ghost"
+        ]
+      },
+      "default": "soft",
+      "description": ""
     }
   ],
   "slots": [
     {
       "name": "image",
-      "description": "Replaces the image block. Takes precedence over `image`.",
-      "bindings": {}
+      "description": "Replaces the image block. Takes precedence over `image`."
     },
     {
       "name": "title",
-      "description": "Replaces the title. Takes precedence over `title`.",
-      "bindings": {}
+      "description": "Replaces the title. Takes precedence over `title`."
     },
     {
       "name": "description",
-      "description": "Replaces the description. Takes precedence over `description`.",
-      "bindings": {}
+      "description": "Replaces the description. Takes precedence over `description`."
     },
     {
       "name": "badge",
-      "description": "Replaces the badge. Takes precedence over `badge` and `badgeColor`.",
-      "bindings": {}
+      "description": "Replaces the badge. Takes precedence over `badge` and `badgeColor`."
     },
     {
       "name": "date",
-      "description": "Replaces the formatted date. Takes precedence over `date`.",
-      "bindings": {}
+      "description": "Replaces the formatted date. Takes precedence over `date`."
     },
     {
       "name": "footer",
-      "description": "Content rendered in the footer below the post body.",
-      "bindings": {}
+      "description": "Content rendered in the footer below the post body."
     }
   ],
   "events": [],
+  "controlled": [],
   "theme": {
     "slots": [
       "root",

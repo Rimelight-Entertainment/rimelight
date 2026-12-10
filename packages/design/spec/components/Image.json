@@ -1,6 +1,7 @@
 {
   "name": "Image",
   "category": "media",
+  "tier": 6,
   "platforms": {
     "web": "done",
     "slint": "planned"
@@ -46,45 +47,45 @@
     },
     {
       "name": "breakpoint",
-      "type": "string",
+      "type": "float",
       "default": 768,
-      "description": "Breakpoint in pixels between mobile and desktop sources.",
-      "tsType": "number | undefined"
+      "description": "Breakpoint in pixels between mobile and desktop sources."
     },
     {
       "name": "formats",
-      "type": "string",
+      "type": {
+        "list": "string"
+      },
       "default": null,
-      "description": "Image formats offered to the browser.",
-      "tsType": "string[] | undefined"
+      "description": "Image formats offered to the browser."
     },
     {
       "name": "widths",
-      "type": "string",
+      "type": {
+        "list": "number"
+      },
       "default": null,
-      "description": "Image widths offered to the browser.",
-      "tsType": "number[] | undefined"
+      "description": "Image widths offered to the browser."
     },
     {
       "name": "sizes",
       "type": "string",
       "default": null,
-      "description": "Responsive sizes attribute.",
-      "tsType": "string | undefined"
+      "description": "Responsive sizes attribute."
     },
     {
       "name": "densities",
-      "type": "string",
+      "type": {
+        "list": "number"
+      },
       "default": null,
-      "description": "Pixel densities offered to the browser.",
-      "tsType": "number[] | undefined"
+      "description": "Pixel densities offered to the browser."
     },
     {
       "name": "alt",
       "type": "string",
       "default": "",
-      "description": "Alternative text describing the image.",
-      "tsType": "string | undefined"
+      "description": "Alternative text describing the image."
     },
     {
       "name": "height",
@@ -109,8 +110,7 @@
         ]
       },
       "default": "lazy",
-      "description": "Native image loading strategy.",
-      "tsType": "\"eager\" | \"lazy\" | undefined"
+      "description": "Native image loading strategy."
     },
     {
       "name": "decoding",
@@ -122,43 +122,111 @@
         ]
       },
       "default": "async",
-      "description": "Native image decoding strategy.",
-      "tsType": "\"async\" | \"auto\" | \"sync\" | undefined"
+      "description": "Native image decoding strategy."
     },
     {
       "name": "caption",
       "type": "string",
       "default": null,
-      "description": "Caption displayed below the image.",
-      "tsType": "string | undefined"
+      "description": "Caption displayed below the image."
     },
     {
       "name": "figure",
       "type": "bool",
-      "default": "Boolean(caption)",
-      "description": "Wrap the image in a figure element.",
-      "tsType": "boolean | undefined"
+      "default": null,
+      "description": "Wrap the image in a figure element."
     },
     {
       "name": "lightbox",
       "type": "bool",
       "default": true,
-      "description": "Open the image in a lightbox dialog when clicked.",
-      "tsType": "boolean | undefined"
+      "description": "Open the image in a lightbox dialog when clicked."
     },
     {
       "name": "metadata",
       "type": "string",
       "default": null,
       "description": "Static metadata shown in the lightbox.",
-      "tsType": "{ size?: number; format?: string; dimensions?: { width: number; height: number }; } | undefined"
+      "tsType": "| { size?: number; format?: string; dimensions?: { width: number; height: number }; } | undefined"
     },
     {
       "name": "open",
       "type": "bool",
       "default": false,
-      "description": "Whether the lightbox dialog is open.",
-      "tsType": "boolean | undefined"
+      "description": "Whether the lightbox dialog is open."
+    },
+    {
+      "name": "metaSource",
+      "type": "bool",
+      "default": true,
+      "description": "Show the source row in the lightbox."
+    },
+    {
+      "name": "metaFormat",
+      "type": "bool",
+      "default": true,
+      "description": "Show the format row in the lightbox."
+    },
+    {
+      "name": "metaDimensions",
+      "type": "bool",
+      "default": true,
+      "description": "Show the dimensions row in the lightbox."
+    },
+    {
+      "name": "metaSize",
+      "type": "bool",
+      "default": true,
+      "description": "Show the size row in the lightbox."
+    },
+    {
+      "name": "metaAlt",
+      "type": "bool",
+      "default": true,
+      "description": "Show the alt text row in the lightbox."
+    },
+    {
+      "name": "metaDownload",
+      "type": "bool",
+      "default": true,
+      "description": "Show the download button in the lightbox."
+    },
+    {
+      "name": "fit",
+      "type": {
+        "enum": [
+          "cover",
+          "contain",
+          "fill",
+          "none",
+          "scale-down",
+          "inside",
+          "outside"
+        ]
+      },
+      "default": "cover",
+      "description": ""
+    },
+    {
+      "name": "colorLayer",
+      "type": {
+        "enum": [
+          "light",
+          "dark"
+        ]
+      },
+      "default": "none",
+      "description": ""
+    },
+    {
+      "name": "modalZoom",
+      "type": {
+        "enum": [
+          "on"
+        ]
+      },
+      "default": "off",
+      "description": ""
     },
     {
       "name": "onOpenChange",
@@ -166,63 +234,37 @@
       "default": null,
       "description": "Event fired when the lightbox opens or closes.",
       "tsType": "((open: boolean) => void) | undefined"
-    },
-    {
-      "name": "metaSource",
-      "type": "bool",
-      "default": true,
-      "description": "Show the source row in the lightbox.",
-      "tsType": "boolean | undefined"
-    },
-    {
-      "name": "metaFormat",
-      "type": "bool",
-      "default": true,
-      "description": "Show the format row in the lightbox.",
-      "tsType": "boolean | undefined"
-    },
-    {
-      "name": "metaDimensions",
-      "type": "bool",
-      "default": true,
-      "description": "Show the dimensions row in the lightbox.",
-      "tsType": "boolean | undefined"
-    },
-    {
-      "name": "metaSize",
-      "type": "bool",
-      "default": true,
-      "description": "Show the size row in the lightbox.",
-      "tsType": "boolean | undefined"
-    },
-    {
-      "name": "metaAlt",
-      "type": "bool",
-      "default": true,
-      "description": "Show the alt text row in the lightbox.",
-      "tsType": "boolean | undefined"
-    },
-    {
-      "name": "metaDownload",
-      "type": "bool",
-      "default": true,
-      "description": "Show the download button in the lightbox.",
-      "tsType": "boolean | undefined"
     }
   ],
   "slots": [
     {
       "name": "trigger",
-      "description": "Custom JSX replacing the default trigger.",
-      "bindings": {}
+      "description": "Custom JSX replacing the default trigger."
     },
     {
       "name": "caption",
-      "description": "Custom JSX rendered after the caption.",
-      "bindings": {}
+      "description": "Custom JSX rendered after the caption."
     }
   ],
-  "events": [],
+  "events": [
+    {
+      "name": "updateOpen",
+      "args": [
+        {
+          "name": "open",
+          "type": "boolean"
+        }
+      ],
+      "description": "Event fired when the lightbox opens or closes."
+    }
+  ],
+  "controlled": [
+    {
+      "prop": "open",
+      "event": "updateOpen",
+      "default": false
+    }
+  ],
   "theme": {
     "slots": [
       "root",

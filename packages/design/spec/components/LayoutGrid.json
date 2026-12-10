@@ -1,6 +1,7 @@
 {
   "name": "LayoutGrid",
-  "category": null,
+  "category": "layout",
+  "tier": 5,
   "platforms": {
     "web": "done",
     "slint": "planned"
@@ -11,78 +12,69 @@
   "props": [
     {
       "name": "cols",
-      "type": "string",
+      "type": "int",
       "default": 4,
-      "description": "Number of columns at the base breakpoint.",
-      "tsType": "number"
+      "description": "Number of columns at the base breakpoint."
     },
     {
       "name": "smCols",
-      "type": "string",
+      "type": "float",
       "default": 4,
-      "description": "Number of columns at the sm breakpoint.",
-      "tsType": "number"
+      "description": "Number of columns at the sm breakpoint."
     },
     {
       "name": "mdCols",
-      "type": "string",
+      "type": "float",
       "default": 8,
-      "description": "Number of columns at the md breakpoint.",
-      "tsType": "number"
+      "description": "Number of columns at the md breakpoint."
     },
     {
       "name": "lgCols",
-      "type": "string",
+      "type": "float",
       "default": 12,
-      "description": "Number of columns at the lg breakpoint.",
-      "tsType": "number"
+      "description": "Number of columns at the lg breakpoint."
     },
     {
       "name": "xlCols",
-      "type": "string",
+      "type": "float",
       "default": 12,
-      "description": "Number of columns at the xl breakpoint.",
-      "tsType": "number"
+      "description": "Number of columns at the xl breakpoint."
     },
     {
       "name": "smBreakpoint",
-      "type": "string",
+      "type": "float",
       "default": 640,
-      "description": "Minimum viewport width in pixels for the sm breakpoint.",
-      "tsType": "number"
+      "description": "Minimum viewport width in pixels for the sm breakpoint."
     },
     {
       "name": "mdBreakpoint",
-      "type": "string",
+      "type": "float",
       "default": 768,
-      "description": "Minimum viewport width in pixels for the md breakpoint.",
-      "tsType": "number"
+      "description": "Minimum viewport width in pixels for the md breakpoint."
     },
     {
       "name": "lgBreakpoint",
-      "type": "string",
+      "type": "float",
       "default": 1024,
-      "description": "Minimum viewport width in pixels for the lg breakpoint.",
-      "tsType": "number"
+      "description": "Minimum viewport width in pixels for the lg breakpoint."
     },
     {
       "name": "xlBreakpoint",
-      "type": "string",
+      "type": "float",
       "default": 1280,
-      "description": "Minimum viewport width in pixels for the xl breakpoint.",
-      "tsType": "number"
+      "description": "Minimum viewport width in pixels for the xl breakpoint."
     },
     {
       "name": "gutter",
       "type": "string",
-      "default": "[0.75, 1, 1.5, 2, 2]",
+      "default": null,
       "description": "Gutter between columns in rem, one value per breakpoint or a single value for all.",
       "tsType": "number | number[]"
     },
     {
       "name": "margin",
       "type": "string",
-      "default": "[0.75, 1, 1.5, 2, 2]",
+      "default": null,
       "description": "Outer margin in rem, one value per breakpoint or a single value for all.",
       "tsType": "number | number[]"
     },
@@ -90,110 +82,96 @@
       "name": "gridColor",
       "type": "string",
       "default": "var(--rl-error-500)",
-      "description": "Color of the main column guides.",
-      "tsType": "string"
+      "description": "Color of the main column guides."
     },
     {
       "name": "gridOpacity",
-      "type": "string",
+      "type": "float",
       "default": 0.1,
-      "description": "Opacity of the main column guide background.",
-      "tsType": "number"
+      "description": "Opacity of the main column guide background."
     },
     {
       "name": "maxWidth",
-      "type": "string",
+      "type": "length",
       "default": "1440px",
-      "description": "Maximum width of the main container in px, or a value containing `vw`.",
-      "tsType": "string"
+      "description": "Maximum width of the main container in px, or a value containing `vw`."
     },
     {
       "name": "innerMaxWidth",
-      "type": "string",
+      "type": "length",
       "default": "768px",
-      "description": "Maximum width of the inner (content) region in px, or a value containing `vw`.",
-      "tsType": "string"
+      "description": "Maximum width of the inner (content) region in px, or a value containing `vw`."
     },
     {
       "name": "innerGridColor",
       "type": "string",
       "default": "var(--rl-success-500)",
-      "description": "Color of the columns that fall inside the inner region.",
-      "tsType": "string"
+      "description": "Color of the columns that fall inside the inner region."
     },
     {
       "name": "innerGridOpacity",
-      "type": "string",
+      "type": "float",
       "default": 0.1,
-      "description": "Opacity of the inner column background.",
-      "tsType": "number"
+      "description": "Opacity of the inner column background."
     },
     {
       "name": "showInnerBackground",
       "type": "bool",
       "default": true,
-      "description": "Whether the inner column background is painted.",
-      "tsType": "boolean"
+      "description": "Whether the inner column background is painted."
     },
     {
       "name": "showBackground",
       "type": "bool",
       "default": true,
-      "description": "Whether the main column background is painted.",
-      "tsType": "boolean"
+      "description": "Whether the main column background is painted."
     },
     {
       "name": "showFullWidth",
       "type": "bool",
       "default": true,
-      "description": "Whether full-width columns are drawn outside the main container.",
-      "tsType": "boolean"
+      "description": "Whether full-width columns are drawn outside the main container."
     },
     {
       "name": "fullWidthGridColor",
       "type": "string",
       "default": "var(--rl-info-500)",
-      "description": "Color of the full-width columns drawn outside the main container.",
-      "tsType": "string"
+      "description": "Color of the full-width columns drawn outside the main container."
     },
     {
       "name": "fullWidthGridOpacity",
-      "type": "string",
+      "type": "float",
       "default": 0.05,
-      "description": "Opacity of the full-width column background.",
-      "tsType": "number"
+      "description": "Opacity of the full-width column background."
     },
     {
       "name": "showFullWidthBackground",
       "type": "bool",
       "default": true,
-      "description": "Whether the full-width column background is painted.",
-      "tsType": "boolean"
+      "description": "Whether the full-width column background is painted."
     },
     {
       "name": "zIndex",
-      "type": "string",
+      "type": "int",
       "default": 1000,
-      "description": "Stacking order of the overlay.",
-      "tsType": "number"
+      "description": "Stacking order of the overlay."
     },
     {
       "name": "shortcut",
       "type": "string",
       "default": "meta_shift_g",
-      "description": "Keyboard shortcut that toggles the overlay.",
-      "tsType": "string"
+      "description": "Keyboard shortcut that toggles the overlay."
     },
     {
       "name": "devOnly",
       "type": "bool",
       "default": true,
-      "description": "Render only in development builds.",
-      "tsType": "boolean"
+      "description": "Render only in development builds."
     }
   ],
   "slots": [],
   "events": [],
+  "controlled": [],
   "theme": {
     "slots": [
       "root",

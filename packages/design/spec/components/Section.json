@@ -1,6 +1,7 @@
 {
   "name": "Section",
   "category": "layout",
+  "tier": 5,
   "platforms": {
     "web": "done",
     "slint": "done"
@@ -11,6 +12,7 @@
   "props": [],
   "slots": [],
   "events": [],
+  "controlled": [],
   "theme": null,
   "seed": {
     "slintProps": [

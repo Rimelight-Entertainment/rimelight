@@ -1,6 +1,7 @@
 {
   "name": "ChatMessage",
   "category": "chat",
+  "tier": 6,
   "platforms": {
     "web": "done",
     "slint": "planned"
@@ -19,12 +20,12 @@
         ]
       },
       "default": "assistant",
-      "description": "Speaker of the message. Drives alignment and styling.",
-      "tsType": "\"user\" | \"assistant\" | \"system\" | undefined"
+      "description": "Speaker of the message. Drives alignment and styling."
     }
   ],
   "slots": [],
   "events": [],
+  "controlled": [],
   "theme": {
     "slots": [
       "root"

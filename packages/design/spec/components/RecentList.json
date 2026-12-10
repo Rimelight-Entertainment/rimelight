@@ -1,6 +1,7 @@
 {
   "name": "RecentList",
-  "category": "navigation",
+  "category": "data",
+  "tier": 7,
   "platforms": {
     "web": "planned",
     "slint": "done"
@@ -11,6 +12,7 @@
   "props": [],
   "slots": [],
   "events": [],
+  "controlled": [],
   "theme": null,
   "seed": {
     "slintProps": [

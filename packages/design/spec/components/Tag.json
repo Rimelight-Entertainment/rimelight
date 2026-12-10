@@ -1,6 +1,7 @@
 {
   "name": "Tag",
-  "category": "data",
+  "category": "action",
+  "tier": 1,
   "platforms": {
     "web": "done",
     "slint": "done"
@@ -11,6 +12,7 @@
   "props": [],
   "slots": [],
   "events": [],
+  "controlled": [],
   "theme": null,
   "seed": {
     "slintProps": [

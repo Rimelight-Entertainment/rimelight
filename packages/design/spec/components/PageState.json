@@ -1,6 +1,7 @@
 {
   "name": "PageState",
   "category": "feedback",
+  "tier": 4,
   "platforms": {
     "web": "planned",
     "slint": "done"
@@ -11,6 +12,7 @@
   "props": [],
   "slots": [],
   "events": [],
+  "controlled": [],
   "theme": null,
   "seed": {
     "slintProps": [

@@ -1,6 +1,7 @@
 {
   "name": "Chart",
   "category": "data",
+  "tier": 6,
   "platforms": {
     "web": "done",
     "slint": "done"
@@ -21,29 +22,27 @@
         ]
       },
       "default": "bar",
-      "description": "Chart type to render.",
-      "tsType": "\"bar\" | \"line\" | \"pie\" | \"area\" | \"donut\""
+      "description": "Chart type to render."
     },
     {
       "name": "data",
-      "type": "string",
-      "default": "[]",
-      "description": "Data points to plot.",
-      "tsType": "ChartDataPoint[]"
+      "type": {
+        "list": "ChartDataPoint"
+      },
+      "default": null,
+      "description": "Data points to plot."
     },
     {
       "name": "title",
       "type": "string",
       "default": null,
-      "description": "Title rendered above the chart. Also used as the accessible name of line and area charts.",
-      "tsType": "string"
+      "description": "Title rendered above the chart. Also used as the accessible name of line and area charts."
     },
     {
       "name": "height",
-      "type": "string",
+      "type": "float",
       "default": 280,
-      "description": "Height of the chart area in pixels.",
-      "tsType": "number"
+      "description": "Height of the chart area in pixels."
     },
     {
       "name": "style",
@@ -55,6 +54,7 @@
   ],
   "slots": [],
   "events": [],
+  "controlled": [],
   "theme": {
     "slots": [
       "root",

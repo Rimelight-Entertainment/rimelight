@@ -1,6 +1,7 @@
 {
   "name": "Surround",
-  "category": null,
+  "category": "layout",
+  "tier": 5,
   "platforms": {
     "web": "done",
     "slint": "planned"
@@ -22,10 +23,22 @@
       "default": null,
       "description": "The next item. Omit or pass `null` to hide the next link.",
       "tsType": "SurroundItem | null | undefined"
+    },
+    {
+      "name": "side",
+      "type": {
+        "enum": [
+          "prev",
+          "next"
+        ]
+      },
+      "default": null,
+      "description": ""
     }
   ],
   "slots": [],
   "events": [],
+  "controlled": [],
   "theme": {
     "slots": [
       "root",

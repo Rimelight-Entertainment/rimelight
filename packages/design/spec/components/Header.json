@@ -1,6 +1,7 @@
 {
   "name": "Header",
   "category": "shell",
+  "tier": 5,
   "platforms": {
     "web": "done",
     "slint": "planned"
@@ -13,36 +14,31 @@
       "name": "contain",
       "type": "bool",
       "default": true,
-      "description": "Whether the header content is constrained to the max-width container.",
-      "tsType": "boolean"
+      "description": "Whether the header content is constrained to the max-width container."
     },
     {
       "name": "sticky",
       "type": "bool",
       "default": true,
-      "description": "Whether the header sticks to the top of the viewport when scrolling.",
-      "tsType": "boolean"
+      "description": "Whether the header sticks to the top of the viewport when scrolling."
     },
     {
       "name": "fixed",
       "type": "bool",
       "default": false,
-      "description": "Whether the header is fixed to the viewport. Overrides `sticky`.",
-      "tsType": "boolean"
+      "description": "Whether the header is fixed to the viewport. Overrides `sticky`."
     },
     {
       "name": "stackIndex",
-      "type": "string",
+      "type": "int",
       "default": 0,
-      "description": "Stacking order among registered headers.",
-      "tsType": "number"
+      "description": "Stacking order among registered headers."
     },
     {
       "name": "hideOnScroll",
       "type": "bool",
       "default": false,
-      "description": "Whether the header collapses when scrolling down.",
-      "tsType": "boolean"
+      "description": "Whether the header collapses when scrolling down."
     },
     {
       "name": "layerType",
@@ -53,28 +49,25 @@
         ]
       },
       "default": "header",
-      "description": "Layer role: a regular header or a banner stacked above it.",
-      "tsType": "\"header\" | \"banner\""
+      "description": "Layer role: a regular header or a banner stacked above it."
     }
   ],
   "slots": [
     {
       "name": "leading",
-      "description": "Content rendered in the leading area.",
-      "bindings": {}
+      "description": "Content rendered in the leading area."
     },
     {
       "name": "center",
-      "description": "Replaces the center area content. Falls back to `children` when omitted.",
-      "bindings": {}
+      "description": "Replaces the center area content. Falls back to `children` when omitted."
     },
     {
       "name": "trailing",
-      "description": "Content rendered in the trailing area.",
-      "bindings": {}
+      "description": "Content rendered in the trailing area."
     }
   ],
   "events": [],
+  "controlled": [],
   "theme": {
     "slots": [
       "root",

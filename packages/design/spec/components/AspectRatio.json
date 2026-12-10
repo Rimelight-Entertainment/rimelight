@@ -1,6 +1,7 @@
 {
   "name": "AspectRatio",
   "category": "layout",
+  "tier": 5,
   "platforms": {
     "web": "done",
     "slint": "planned"
@@ -11,14 +12,14 @@
   "props": [
     {
       "name": "ratio",
-      "type": "string",
+      "type": "float",
       "default": 1,
-      "description": "The aspect ratio fraction/decimal (e.g. 16/9, 4/3, 1). Non-finite or non-positive values fall back to 1 (square).",
-      "tsType": "number"
+      "description": "The aspect ratio fraction/decimal (e.g. 16/9, 4/3, 1). Non-finite or non-positive values fall back to 1 (square)."
     }
   ],
   "slots": [],
   "events": [],
+  "controlled": [],
   "theme": {
     "slots": [
       "root",

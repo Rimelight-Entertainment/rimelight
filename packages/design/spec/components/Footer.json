@@ -1,6 +1,7 @@
 {
   "name": "Footer",
-  "category": "marketing",
+  "category": "shell",
+  "tier": 5,
   "platforms": {
     "web": "done",
     "slint": "planned"
@@ -13,28 +14,25 @@
       "name": "contain",
       "type": "bool",
       "default": false,
-      "description": "Whether to contain the footer content within a max-width container.",
-      "tsType": "boolean"
+      "description": "Whether to contain the footer content within a max-width container."
     }
   ],
   "slots": [
     {
       "name": "leading",
-      "description": "Content rendered in the leading area.",
-      "bindings": {}
+      "description": "Content rendered in the leading area."
     },
     {
       "name": "center",
-      "description": "Replaces the center area content. Falls back to `children` when omitted.",
-      "bindings": {}
+      "description": "Replaces the center area content. Falls back to `children` when omitted."
     },
     {
       "name": "trailing",
-      "description": "Content rendered in the trailing area.",
-      "bindings": {}
+      "description": "Content rendered in the trailing area."
     }
   ],
   "events": [],
+  "controlled": [],
   "theme": {
     "slots": [
       "root",

@@ -1,6 +1,7 @@
 {
   "name": "PageSection",
-  "category": null,
+  "category": "layout",
+  "tier": 5,
   "platforms": {
     "web": "done",
     "slint": "planned"
@@ -19,8 +20,7 @@
         ]
       },
       "default": null,
-      "description": "Section layout. @default \"default\"",
-      "tsType": "\"default\" | \"hero\" | \"cta\""
+      "description": "Section layout. @default \"default\""
     },
     {
       "name": "ctaVariant",
@@ -34,43 +34,39 @@
         ]
       },
       "default": null,
-      "description": "Surface treatment used when `layout` is `\"cta\"`. @default \"solid\"",
-      "tsType": "\"solid\" | \"outline\" | \"soft\" | \"subtle\" | \"ghost\""
+      "description": "Surface treatment used when `layout` is `\"cta\"`. @default \"solid\""
     },
     {
       "name": "headline",
       "type": "string",
       "default": null,
-      "description": "Eyebrow text rendered above the title.",
-      "tsType": "string"
+      "description": "Eyebrow text rendered above the title."
     },
     {
       "name": "icon",
-      "type": "string",
+      "type": "icon",
       "default": null,
-      "description": "Icon name rendered in the leading slot position.",
-      "tsType": "string"
+      "description": "Icon name rendered in the leading slot position."
     },
     {
       "name": "title",
       "type": "string",
       "default": null,
-      "description": "Section title. Rendered as an `h1` in the hero layout and an `h2` otherwise.",
-      "tsType": "string"
+      "description": "Section title. Rendered as an `h1` in the hero layout and an `h2` otherwise."
     },
     {
       "name": "description",
       "type": "string",
       "default": null,
-      "description": "Section description rendered below the title.",
-      "tsType": "string"
+      "description": "Section description rendered below the title."
     },
     {
       "name": "links",
-      "type": "string",
+      "type": {
+        "list": "RLButtonProps"
+      },
       "default": null,
-      "description": "Links rendered in the footer.",
-      "tsType": "RLButtonProps[]"
+      "description": "Links rendered in the footer."
     },
     {
       "name": "orientation",
@@ -81,15 +77,13 @@
         ]
       },
       "default": null,
-      "description": "Arrangement of the header and body. @default \"vertical\"",
-      "tsType": "\"vertical\" | \"horizontal\""
+      "description": "Arrangement of the header and body. @default \"vertical\""
     },
     {
       "name": "reverse",
       "type": "bool",
       "default": null,
-      "description": "Places the wrapper after the body on the default and cta layouts, and before it on hero.",
-      "tsType": "boolean"
+      "description": "Places the wrapper after the body on the default and cta layouts, and before it on hero."
     },
     {
       "name": "contentVisibility",
@@ -99,15 +93,33 @@
         ]
       },
       "default": null,
-      "description": "Skips rendering of offscreen content with `content-visibility: auto`.",
-      "tsType": "\"auto\""
+      "description": "Skips rendering of offscreen content with `content-visibility: auto`."
     },
     {
       "name": "containIntrinsicSize",
       "type": "string",
       "default": null,
-      "description": "Intrinsic size used while offscreen content is skipped, such as `\"auto 500px\"`.",
-      "tsType": "string"
+      "description": "Intrinsic size used while offscreen content is skipped, such as `\"auto 500px\"`."
+    },
+    {
+      "name": "hasHeadline",
+      "type": {
+        "enum": [
+          "true"
+        ]
+      },
+      "default": null,
+      "description": ""
+    },
+    {
+      "name": "hasTitle",
+      "type": {
+        "enum": [
+          "true"
+        ]
+      },
+      "default": null,
+      "description": ""
     },
     {
       "name": "style",
@@ -120,46 +132,39 @@
   "slots": [
     {
       "name": "background",
-      "description": "Replaces the background layer.",
-      "bindings": {}
+      "description": "Replaces the background layer."
     },
     {
       "name": "header",
-      "description": "Replaces the whole header block, including the default leading, title, and description.",
-      "bindings": {}
+      "description": "Replaces the whole header block, including the default leading, title, and description."
     },
     {
       "name": "leading",
-      "description": "Replaces the leading icon.",
-      "bindings": {}
+      "description": "Replaces the leading icon."
     },
     {
       "name": "title",
-      "description": "Replaces the title text.",
-      "bindings": {}
+      "description": "Replaces the title text."
     },
     {
       "name": "description",
-      "description": "Replaces the description text.",
-      "bindings": {}
+      "description": "Replaces the description text."
     },
     {
       "name": "body",
-      "description": "Content rendered between the header and the footer.",
-      "bindings": {}
+      "description": "Content rendered between the header and the footer."
     },
     {
       "name": "footer",
-      "description": "Replaces the footer, including `links` and `actionSlot`.",
-      "bindings": {}
+      "description": "Replaces the footer, including `links` and `actionSlot`."
     },
     {
       "name": "action",
-      "description": "Content rendered after `links` in the footer.",
-      "bindings": {}
+      "description": "Content rendered after `links` in the footer."
     }
   ],
   "events": [],
+  "controlled": [],
   "theme": {
     "slots": [
       "root",

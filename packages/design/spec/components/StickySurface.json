@@ -1,6 +1,7 @@
 {
   "name": "StickySurface",
   "category": "layout",
+  "tier": 5,
   "platforms": {
     "web": "done",
     "slint": "planned"
@@ -13,22 +14,19 @@
       "name": "stuckShadow",
       "type": "bool",
       "default": true,
-      "description": "Whether a shadow is applied once the surface is stuck to the top edge.",
-      "tsType": "boolean"
+      "description": "Whether a shadow is applied once the surface is stuck to the top edge."
     },
     {
       "name": "offsetTop",
-      "type": "string",
+      "type": "float",
       "default": 0,
-      "description": "Pixels offset from top when sticky.",
-      "tsType": "number"
+      "description": "Pixels offset from top when sticky."
     },
     {
       "name": "zIndex",
-      "type": "string",
+      "type": "int",
       "default": 10,
-      "description": "Z-index layer depth.",
-      "tsType": "number"
+      "description": "Z-index layer depth."
     },
     {
       "name": "style",
@@ -40,6 +38,7 @@
   ],
   "slots": [],
   "events": [],
+  "controlled": [],
   "theme": {
     "slots": [
       "root"

@@ -1,6 +1,7 @@
 {
   "name": "DashboardSearch",
-  "category": null,
+  "category": "shell",
+  "tier": 5,
   "platforms": {
     "web": "done",
     "slint": "planned"
@@ -13,15 +14,13 @@
       "name": "open",
       "type": "bool",
       "default": null,
-      "description": "Controlled open state of the search dialog. Omit to let the component manage it.",
-      "tsType": "boolean"
+      "description": "Controlled open state of the search dialog. Omit to let the component manage it."
     },
     {
       "name": "defaultOpen",
       "type": "bool",
       "default": false,
-      "description": "Initial open state when uncontrolled.",
-      "tsType": "boolean"
+      "description": "Initial open state when uncontrolled."
     },
     {
       "name": "onOpenChange",
@@ -32,7 +31,25 @@
     }
   ],
   "slots": [],
-  "events": [],
+  "events": [
+    {
+      "name": "updateOpen",
+      "args": [
+        {
+          "name": "open",
+          "type": "boolean"
+        }
+      ],
+      "description": "Called when the dialog should open or close."
+    }
+  ],
+  "controlled": [
+    {
+      "prop": "open",
+      "event": "updateOpen",
+      "default": null
+    }
+  ],
   "theme": {
     "slots": [
       "root",

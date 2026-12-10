@@ -1,6 +1,7 @@
 {
   "name": "LinkGroup",
   "category": "navigation",
+  "tier": 4,
   "platforms": {
     "web": "done",
     "slint": "planned"
@@ -13,29 +14,25 @@
       "name": "label",
       "type": "string",
       "default": null,
-      "description": "The direct text label of the group heading.",
-      "tsType": "string | undefined"
+      "description": "The direct text label of the group heading."
     },
     {
       "name": "leadingIcon",
-      "type": "string",
+      "type": "icon",
       "default": null,
-      "description": "Leading icon name of the group heading.",
-      "tsType": "string | undefined"
+      "description": "Leading icon name of the group heading."
     },
     {
       "name": "trailingIcon",
-      "type": "string",
+      "type": "icon",
       "default": null,
-      "description": "Trailing icon name of the group heading.",
-      "tsType": "string | undefined"
+      "description": "Trailing icon name of the group heading."
     },
     {
       "name": "href",
       "type": "string",
       "default": null,
-      "description": "Hyperlink target URL for the group heading.",
-      "tsType": "string | undefined"
+      "description": "Hyperlink target URL for the group heading."
     },
     {
       "name": "links",
@@ -47,6 +44,7 @@
   ],
   "slots": [],
   "events": [],
+  "controlled": [],
   "theme": {
     "slots": [
       "root",

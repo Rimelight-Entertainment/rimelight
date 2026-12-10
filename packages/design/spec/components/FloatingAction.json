@@ -1,6 +1,7 @@
 {
   "name": "FloatingAction",
   "category": "action",
+  "tier": 1,
   "platforms": {
     "web": "done",
     "slint": "planned"
@@ -11,6 +12,7 @@
   "props": [],
   "slots": [],
   "events": [],
+  "controlled": [],
   "theme": {
     "slots": [
       "root"

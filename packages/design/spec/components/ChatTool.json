@@ -1,6 +1,7 @@
 {
   "name": "ChatTool",
   "category": "chat",
+  "tier": 6,
   "platforms": {
     "web": "done",
     "slint": "planned"
@@ -13,8 +14,7 @@
       "name": "toolName",
       "type": "string",
       "default": "",
-      "description": "Name of the tool shown in the summary.",
-      "tsType": "string | undefined"
+      "description": "Name of the tool shown in the summary."
     },
     {
       "name": "status",
@@ -27,12 +27,12 @@
       "name": "defaultOpen",
       "type": "bool",
       "default": false,
-      "description": "Opens the tool details on first render.",
-      "tsType": "boolean | undefined"
+      "description": "Opens the tool details on first render."
     }
   ],
   "slots": [],
   "events": [],
+  "controlled": [],
   "theme": {
     "slots": [
       "root",

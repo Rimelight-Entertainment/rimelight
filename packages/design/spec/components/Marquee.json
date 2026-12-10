@@ -1,6 +1,7 @@
 {
   "name": "Marquee",
   "category": "layout",
+  "tier": 6,
   "platforms": {
     "web": "done",
     "slint": "planned"
@@ -18,29 +19,25 @@
         ]
       },
       "default": "horizontal",
-      "description": "Axis of marquee motion. `horizontal` scrolls along x, `vertical` along y.",
-      "tsType": "\"horizontal\" | \"vertical\""
+      "description": "Axis of marquee motion. `horizontal` scrolls along x, `vertical` along y."
     },
     {
       "name": "reverse",
       "type": "bool",
       "default": false,
-      "description": "Reverses the motion direction: right-to-left for horizontal, bottom-to-top for vertical.",
-      "tsType": "boolean"
+      "description": "Reverses the motion direction: right-to-left for horizontal, bottom-to-top for vertical."
     },
     {
       "name": "speed",
-      "type": "string",
+      "type": "float",
       "default": 40,
-      "description": "Speed of animation in seconds (duration of scroll cycle). Omit to use the theme duration (40s).",
-      "tsType": "number"
+      "description": "Speed of animation in seconds (duration of scroll cycle). Omit to use the theme duration (40s)."
     },
     {
       "name": "pauseOnHover",
       "type": "bool",
       "default": true,
-      "description": "Whether to pause scroll animation while the marquee is hovered.",
-      "tsType": "boolean"
+      "description": "Whether to pause scroll animation while the marquee is hovered."
     },
     {
       "name": "gap",
@@ -59,6 +56,7 @@
   ],
   "slots": [],
   "events": [],
+  "controlled": [],
   "theme": {
     "slots": [
       "root",

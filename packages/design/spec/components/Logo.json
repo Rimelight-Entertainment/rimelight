@@ -1,6 +1,7 @@
 {
   "name": "Logo",
   "category": "marketing",
+  "tier": 6,
   "platforms": {
     "web": "done",
     "slint": "planned"
@@ -13,40 +14,36 @@
       "name": "variant",
       "type": "string",
       "default": "logomark",
-      "description": "Logo set key from the UI config `logos` map (e.g. `logomark`, `wordmark`).",
-      "tsType": "string"
+      "description": "Logo set key from the UI config `logos` map (e.g. `logomark`, `wordmark`)."
     },
     {
       "name": "mode",
       "type": "string",
       "default": null,
-      "description": "Logo asset key within the set (e.g. `color`, `black`, `white`). When omitted, the light and dark assets switch automatically.",
-      "tsType": "string"
+      "description": "Logo asset key within the set (e.g. `color`, `black`, `white`). When omitted, the light and dark assets switch automatically."
     },
     {
       "name": "src",
       "type": "string",
       "default": null,
-      "description": "Image URL that overrides the configured logo set.",
-      "tsType": "string"
+      "description": "Image URL that overrides the configured logo set."
     },
     {
       "name": "alt",
       "type": "string",
       "default": "",
-      "description": "Alt text for the logo image. Also used as the root `aria-label`.",
-      "tsType": "string"
+      "description": "Alt text for the logo image. Also used as the root `aria-label`."
     },
     {
       "name": "href",
       "type": "string",
       "default": "/",
-      "description": "Link target of the root element. Localized by the link.",
-      "tsType": "string"
+      "description": "Link target of the root element. Localized by the link."
     }
   ],
   "slots": [],
   "events": [],
+  "controlled": [],
   "theme": {
     "slots": [
       "root",
