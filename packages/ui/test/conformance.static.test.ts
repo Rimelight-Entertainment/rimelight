@@ -1,4 +1,5 @@
 import { afterAll, describe, expect, it } from "vite-plus/test";
+import { readFileSync } from "node:fs";
 import path from "node:path";
 import * as ts from "typescript/ast";
 import {
@@ -284,6 +285,19 @@ const generatedThemeNames = (): Set<string> =>
   new Set(defineThemeCalls(parseFile(GENERATED_THEMES_FILE)).keys());
 const PRESET_FILE = path.join(SRC_DIR, "preset.ts");
 const PALETTES_FILE = path.join(SRC_DIR, "constants", "palettes.ts");
+const UTILITIES_FILE = path.join(SRC_DIR, "..", "..", "design", "spec", "utilities.json");
+// Colour roles (spec/utilities.json scales.colour.roles) and the tone utilities are named theme colours too.
+const UTILITY_COLOUR_NAMES = [
+  ...Object.keys(
+    (
+      JSON.parse(readFileSync(UTILITIES_FILE, "utf8")) as {
+        scales: { colour: { roles: Record<string, string> } };
+      }
+    ).scales.colour.roles,
+  ),
+  "tone",
+  "tone-hover",
+];
 const componentSourceFiles = (): string[] => COMPONENT_FILES.filter((file) => /\.tsx?$/.test(file));
 const rlFiles = (): string[] =>
   COMPONENT_FILES.filter((file) => /^RL.*\.tsx$/.test(path.basename(file)));
@@ -658,6 +672,7 @@ describe("global rules", () => {
     const allowed = new Set([
       ...exportedObjectKeys(PRESET_FILE, "INTENTS"),
       ...exportedObjectKeys(PALETTES_FILE, "PALETTES"),
+      ...UTILITY_COLOUR_NAMES,
       "scrim",
       "on-scrim",
       "transparent",

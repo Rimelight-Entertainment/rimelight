@@ -1549,7 +1549,7 @@ export const RLChipTheme = defineTheme("chip", {
   slots: ["root", "base", "label"],
   base: {
     root: "relative inline-flex items-center justify-center shrink-0",
-    base: "rounded-full ring-2 ring-default flex items-center justify-center text-inverted font-medium bg-[var(--rl-bg,var(--rl-primary))] text-[8px]",
+    base: "rounded-full ring-2 ring-default flex items-center justify-center text-on-accent font-medium bg-tone text-[8px]",
     label: "whitespace-nowrap",
   },
   variants: {
@@ -1571,27 +1571,11 @@ export const RLChipTheme = defineTheme("chip", {
     inset: {},
   },
   compoundVariants: [
-    { color: "neutral", class: { base: "bg-inverted text-default" } },
-    {
-      position: "top-right",
-      inset: false,
-      class: { base: "-translate-y-1/2 translate-x-1/2 transform" },
-    },
-    {
-      position: "bottom-right",
-      inset: false,
-      class: { base: "translate-y-1/2 translate-x-1/2 transform" },
-    },
-    {
-      position: "top-left",
-      inset: false,
-      class: { base: "-translate-y-1/2 -translate-x-1/2 transform" },
-    },
-    {
-      position: "bottom-left",
-      inset: false,
-      class: { base: "translate-y-1/2 -translate-x-1/2 transform" },
-    },
+    { color: "neutral", class: { base: "bg-ink text-on-accent" } },
+    { position: "top-right", inset: false, class: { base: "-translate-y-1/2 translate-x-1/2" } },
+    { position: "bottom-right", inset: false, class: { base: "translate-y-1/2 translate-x-1/2" } },
+    { position: "top-left", inset: false, class: { base: "-translate-y-1/2 -translate-x-1/2" } },
+    { position: "bottom-left", inset: false, class: { base: "translate-y-1/2 -translate-x-1/2" } },
   ],
   defaultVariants: {
     size: "md",
@@ -3894,23 +3878,23 @@ export const RLShortcutsTheme = defineTheme("shortcuts", {
   base: {
     root: "fixed inset-0 z-[1000] flex items-start justify-center pt-[10vh] px-4 bg-scrim/60 backdrop-blur-sm",
     dialog:
-      "bg-elevated border border-default rounded-xl w-full max-w-xl shadow-2xl overflow-hidden flex flex-col text-default",
-    header: "flex items-center justify-between border-b border-default px-5 py-4",
-    title: "text-base font-semibold text-highlighted m-0 leading-none",
+      "bg-elevated border border-default rounded-xl w-full max-w-[576px] shadow-2xl overflow-hidden flex flex-col text-default",
+    header: "flex items-center justify-between border-b-1 border-default px-5 py-4",
+    title: "text-base font-semibold text-ink m-0 leading-none",
     close:
-      "text-muted hover:text-highlighted transition-colors bg-transparent border-0 cursor-pointer p-1 rounded flex items-center justify-center",
+      "text-muted hover:text-ink transition-colors bg-transparent border-0 cursor-pointer p-1 rounded flex items-center justify-center",
     body: "max-h-[380px] overflow-y-auto p-5 flex flex-col gap-6",
     categorySection: "flex flex-col gap-2",
     categoryTitle: "text-xs font-bold uppercase tracking-wider text-primary m-0",
     grid: "flex flex-col gap-3",
-    row: "flex items-center justify-between gap-4 pb-2 border-b border-default/40",
+    row: "flex items-center justify-between gap-4 pb-2 border-b-1 border-default/40",
     info: "flex flex-col gap-0.5",
-    name: "text-sm font-medium text-highlighted",
+    name: "text-sm font-medium text-ink",
     desc: "text-xs text-muted",
     keys: "flex items-center gap-1",
     empty: "text-sm text-muted text-center py-4",
     footer:
-      "bg-muted/50 border-t border-default px-5 py-3 flex items-center justify-end text-xs text-muted",
+      "bg-muted/50 border-t-1 border-default px-5 py-3 flex items-center justify-end text-xs text-muted",
     footerHint: "flex items-center gap-1",
   },
   variants: {},

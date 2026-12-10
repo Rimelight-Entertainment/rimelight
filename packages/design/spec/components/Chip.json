@@ -69,7 +69,7 @@
     "slots": ["root", "base", "label"],
     "base": {
       "root": "relative inline-flex items-center justify-center shrink-0",
-      "base": "rounded-full ring-2 ring-default flex items-center justify-center text-inverted font-medium bg-[var(--rl-bg,var(--rl-primary))] text-[8px]",
+      "base": "rounded-full ring-2 ring-default flex items-center justify-center text-on-accent font-medium bg-tone text-[8px]",
       "label": "whitespace-nowrap"
     },
     "variants": {
@@ -116,35 +116,35 @@
       {
         "color": "neutral",
         "class": {
-          "base": "bg-inverted text-default"
+          "base": "bg-ink text-on-accent"
         }
       },
       {
         "position": "top-right",
         "inset": false,
         "class": {
-          "base": "-translate-y-1/2 translate-x-1/2 transform"
+          "base": "-translate-y-1/2 translate-x-1/2"
         }
       },
       {
         "position": "bottom-right",
         "inset": false,
         "class": {
-          "base": "translate-y-1/2 translate-x-1/2 transform"
+          "base": "translate-y-1/2 translate-x-1/2"
         }
       },
       {
         "position": "top-left",
         "inset": false,
         "class": {
-          "base": "-translate-y-1/2 -translate-x-1/2 transform"
+          "base": "-translate-y-1/2 -translate-x-1/2"
         }
       },
       {
         "position": "bottom-left",
         "inset": false,
         "class": {
-          "base": "translate-y-1/2 -translate-x-1/2 transform"
+          "base": "translate-y-1/2 -translate-x-1/2"
         }
       }
     ],
