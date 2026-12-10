@@ -4,7 +4,7 @@
   "tier": 4,
   "platforms": {
     "web": "planned",
-    "slint": "done"
+    "slint": "in-progress"
   },
   "excluded": null,
   "description": "Browser-style open tabs with drag and pin.",

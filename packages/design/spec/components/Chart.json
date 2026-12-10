@@ -4,7 +4,7 @@
   "tier": 6,
   "platforms": {
     "web": "done",
-    "slint": "done"
+    "slint": "in-progress"
   },
   "excluded": null,
   "description": "Slint: LineChart, BarChart and DonutChart (chart.slint, with ChartPoint, ChartSlice and ChartPalette).",

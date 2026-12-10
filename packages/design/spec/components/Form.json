@@ -3,7 +3,7 @@
   "category": "input",
   "platforms": {
     "web": "done",
-    "slint": "done"
+    "slint": "in-progress"
   },
   "excluded": null,
   "description": "A form that collects its controls' values and fires submit.",

@@ -4,7 +4,7 @@
   "tier": 1,
   "platforms": {
     "web": "planned",
-    "slint": "done"
+    "slint": "in-progress"
   },
   "excluded": null,
   "description": "Slint-only: a ring with an arc from the top, for one fraction of a goal.",

@@ -4,7 +4,7 @@
   "tier": 1,
   "platforms": {
     "web": "done",
-    "slint": "done"
+    "slint": "in-progress"
   },
   "excluded": null,
   "description": "Same concept, overflow count in both.",

@@ -3,7 +3,7 @@
   "category": "input",
   "platforms": {
     "web": "done",
-    "slint": "done"
+    "slint": "in-progress"
   },
   "excluded": null,
   "description": "Wraps one control with its label, description, error and help text.",

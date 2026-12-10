@@ -4,7 +4,7 @@
   "tier": 6,
   "platforms": {
     "web": "planned",
-    "slint": "done"
+    "slint": "in-progress"
   },
   "excluded": null,
   "description": "Slint-only radar (spider) chart with one or more series.",

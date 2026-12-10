@@ -4,7 +4,7 @@
   "tier": 5,
   "platforms": {
     "web": "planned",
-    "slint": "done"
+    "slint": "in-progress"
   },
   "excluded": null,
   "description": "Slint-only account menu with presence picker, settings, feedback and sign-out.",

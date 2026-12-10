@@ -4,7 +4,7 @@
   "tier": 7,
   "platforms": {
     "web": "planned",
-    "slint": "done"
+    "slint": "in-progress"
   },
   "excluded": null,
   "description": "Slint AttachmentTile and Media FileKindTile are file tiles; Slint also has a grid (see AttachmentGrid).",
