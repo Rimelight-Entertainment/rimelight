@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLTextareaTheme } from "./textarea.theme";
+import type { RLTextareaTheme } from "../../themes.generated";
 
 export type RLTextareaProps = Omit<
   InferThemeProps<typeof RLTextareaTheme>,

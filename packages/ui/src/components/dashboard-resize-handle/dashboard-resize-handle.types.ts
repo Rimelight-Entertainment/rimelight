@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLDashboardResizeHandleTheme } from "./dashboard-resize-handle.theme";
+import type { RLDashboardResizeHandleTheme } from "../../themes.generated";
 
 /**
  * Drag handle between two dashboard panels. Rendered with `role="separator"`.

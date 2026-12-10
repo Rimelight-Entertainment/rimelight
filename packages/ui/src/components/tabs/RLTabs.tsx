@@ -1,5 +1,5 @@
 import type { RLTabsProps, TabItem } from "./tabs.types";
-import { RLTabsTheme } from "./tabs.theme";
+import { RLTabsTheme } from "../../themes.generated";
 import { createEffect, createSignal, For, onSettled, Show, type Component } from "solid-js";
 import { RLBadge } from "../badge/RLBadge";
 import { RLIcon } from "../icon/RLIcon";

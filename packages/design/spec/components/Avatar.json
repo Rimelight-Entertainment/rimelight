@@ -77,12 +77,7 @@
     {
       "name": "indicatorPosition",
       "type": {
-        "enum": [
-          "top-right",
-          "bottom-right",
-          "top-left",
-          "bottom-left"
-        ]
+        "enum": ["top-right", "bottom-right", "top-left", "bottom-left"]
       },
       "default": "top-right",
       "description": "Corner the indicator sits on."
@@ -101,17 +96,7 @@
   "parts": [],
   "strings": [],
   "theme": {
-    "slots": [
-      "root",
-      "image",
-      "fallback",
-      "icon",
-      "badge",
-      "wrapper",
-      "text",
-      "title",
-      "subtitle"
-    ],
+    "slots": ["root", "image", "fallback", "icon", "badge", "wrapper", "text", "title", "subtitle"],
     "base": {
       "root": "inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle relative text-[var(--rl-text)] bg-elevated",
       "image": "h-full w-full rounded-[inherit] object-cover",
@@ -124,6 +109,7 @@
       "subtitle": "text-xs text-muted leading-tight"
     },
     "variants": {
+      "color": "auto",
       "size": {
         "xs": {
           "root": "size-6 text-xs"
@@ -147,8 +133,8 @@
         "color": "neutral",
         "class": {
           "root": "bg-elevated text-highlighted",
-          "fallback": "text-muted",
-          "icon": "text-muted"
+          "fallback": "",
+          "icon": ""
         }
       }
     ],
@@ -158,13 +144,7 @@
     }
   },
   "seed": {
-    "slintProps": [
-      "name",
-      "initials",
-      "source",
-      "size",
-      "presence"
-    ],
+    "slintProps": ["name", "initials", "source", "size", "presence"],
     "notes": "Web has more image-load props; Slint presence dot is built in.\n\nindicator (2026-12-10, from the web Chip overlay) is not in Slint yet."
   }
 }

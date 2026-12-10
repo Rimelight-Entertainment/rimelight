@@ -1,7 +1,7 @@
 import type { Component } from "solid-js";
 import { createMemo, createSignal, onSettled, Show } from "solid-js";
 import type { RLScrollToTopProps } from "./scroll-to-top.types";
-import { RLScrollToTopTheme } from "./scroll-to-top.theme";
+import { RLScrollToTopTheme } from "../../themes.generated";
 import {
   DEFAULT_PROGRESS_WIDTH,
   DEFAULT_THRESHOLD,

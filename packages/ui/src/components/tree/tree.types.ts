@@ -1,7 +1,7 @@
 import type { JSX } from "@solidjs/web";
 import type { InferThemeProps } from "../../resolver";
 import type { SlotRenderer } from "../../types";
-import type { RLTreeTheme } from "./tree.theme";
+import type { RLTreeTheme } from "../../themes.generated";
 
 /** A node in the tree. `id` is what selection and expansion refer to. */
 export interface TreeItem {

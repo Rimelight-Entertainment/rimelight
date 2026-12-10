@@ -4,7 +4,7 @@ import { createControllable } from "../../controllable";
 import { DEFAULT_COLOR_HEX } from "../../constants/color";
 import { uiT } from "../../locale";
 import { clamp } from "../color-picker/color";
-import { RLColorSliderTheme } from "./color-slider.theme";
+import { RLColorSliderTheme } from "../../themes.generated";
 import {
   keyboardTarget,
   thumbPercent,

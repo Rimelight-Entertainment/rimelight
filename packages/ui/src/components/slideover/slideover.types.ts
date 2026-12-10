@@ -1,7 +1,7 @@
 import type { JSX } from "@solidjs/web";
 import type { InferThemeProps } from "../../resolver";
 import type { SlotRenderer } from "../../types";
-import type { RLSlideoverTheme } from "./slideover.theme";
+import type { RLSlideoverTheme } from "../../themes.generated";
 
 export type SlideoverSide = "top" | "right" | "bottom" | "left";
 

@@ -55,9 +55,7 @@
       "type": "object",
       "default": {},
       "description": "The thrown value.",
-      "platforms": [
-        "web"
-      ],
+      "platforms": ["web"],
       "reason": "Not serialisable; the web reads status and details from it. Slint takes `details`."
     }
   ],
@@ -122,6 +120,7 @@
       "footer": "w-full text-xs text-muted"
     },
     "variants": {
+      "color": "auto",
       "fullscreen": {
         "true": {
           "root": "min-h-[calc(100vh-8rem)] p-4 sm:p-6 lg:p-8"
@@ -135,13 +134,7 @@
     }
   },
   "seed": {
-    "slintProps": [
-      "title",
-      "description",
-      "details",
-      "icon",
-      "retry-label"
-    ],
+    "slintProps": ["title", "description", "details", "icon", "retry-label"],
     "notes": "Web error renders HTTP-like status pages. Slint ErrorState has retry only."
   }
 }

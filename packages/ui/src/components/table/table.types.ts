@@ -1,6 +1,6 @@
 import type { SlotRenderer } from "../../types";
 import type { InferThemeProps } from "../../resolver";
-import type { RLTableTheme } from "./table.theme";
+import type { RLTableTheme } from "../../themes.generated";
 export interface TableColumnMeta {
   class?: {
     td?: string | ((row: TableRow) => string);

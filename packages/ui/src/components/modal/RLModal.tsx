@@ -1,5 +1,5 @@
 import type { RLModalProps } from "./modal.types";
-import { RLModalTheme } from "./modal.theme";
+import { RLModalTheme } from "../../themes.generated";
 import { createEffect, createMemo, onSettled, Show, type Component } from "solid-js";
 import { Portal } from "@solidjs/web";
 import { createControllable } from "../../controllable";

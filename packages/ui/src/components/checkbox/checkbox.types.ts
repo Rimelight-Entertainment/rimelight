@@ -2,7 +2,7 @@ import type { ValidComponent } from "@solidjs/web";
 import type { ThemeColor } from "../../types";
 import type { SlotRenderer } from "../../types";
 import type { InferThemeProps } from "../../resolver";
-import type { RLCheckboxTheme } from "./checkbox.theme";
+import type { RLCheckboxTheme } from "../../themes.generated";
 
 export type CheckboxLayout = "list" | "card";
 export type CheckboxSize = "xs" | "sm" | "md" | "lg" | "xl";

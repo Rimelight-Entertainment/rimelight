@@ -1,5 +1,5 @@
 import type { CollapsibleSlotContext, RLCollapsibleProps } from "./collapsible.types";
-import { RLCollapsibleTheme } from "./collapsible.theme";
+import { RLCollapsibleTheme } from "../../themes.generated";
 import { Show, type Component } from "solid-js";
 import { renderSlot } from "../../slot";
 import { createControllable } from "../../controllable";

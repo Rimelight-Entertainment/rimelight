@@ -1,6 +1,6 @@
 import type { InferThemeProps } from "../../resolver";
 import type { SlotRenderer } from "../../types";
-import type { RLBrowserMockupTheme } from "./browser-mockup.theme";
+import type { RLBrowserMockupTheme } from "../../themes.generated";
 
 export type RLBrowserMockupProps = InferThemeProps<typeof RLBrowserMockupTheme> & {
   /**

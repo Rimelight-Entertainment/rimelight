@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLPageAsideTheme } from "./page-aside.theme";
+import type { RLPageAsideTheme } from "../../themes.generated";
 
 /**
  * Props for the page aside region.

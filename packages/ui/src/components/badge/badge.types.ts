@@ -1,6 +1,6 @@
 import type { InferThemeProps } from "../../resolver";
 import type { SlotRenderer } from "../../types";
-import type { RLBadgeTheme } from "./badge.theme";
+import type { RLBadgeTheme } from "../../themes.generated";
 import type { RLAvatarProps } from "../avatar/avatar.types";
 
 /**

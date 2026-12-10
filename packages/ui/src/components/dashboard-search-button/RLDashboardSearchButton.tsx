@@ -1,6 +1,6 @@
 import { For, Show, type Component } from "solid-js";
 import type { RLDashboardSearchButtonProps } from "./dashboard-search-button.types";
-import { RLDashboardSearchButtonTheme } from "./dashboard-search-button.theme";
+import { RLDashboardSearchButtonTheme } from "../../themes.generated";
 import { RLIcon } from "../icon/RLIcon";
 import { uiT } from "../../locale";
 

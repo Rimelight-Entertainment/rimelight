@@ -1,6 +1,6 @@
 import { Portal } from "@solidjs/web";
 import type { RLShortcutsProps, CategorySection, ShortcutsBackdropEvent } from "./shortcuts.types";
-import { RLShortcutsTheme } from "./shortcuts.theme";
+import { RLShortcutsTheme } from "../../themes.generated";
 import { getUIConfig } from "../../runtime";
 import { createEffect, createMemo, For, onSettled, Show, type Component } from "solid-js";
 import {

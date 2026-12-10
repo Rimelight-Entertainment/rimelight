@@ -1,6 +1,6 @@
 import type { InferThemeProps } from "../../resolver";
 import type { RegisteredShortcut } from "../../shortcuts";
-import type { RLShortcutsTheme } from "./shortcuts.theme";
+import type { RLShortcutsTheme } from "../../themes.generated";
 
 export interface CategorySection {
   key: string;

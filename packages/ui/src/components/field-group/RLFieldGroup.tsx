@@ -1,6 +1,6 @@
 import { Show, type Component } from "solid-js";
 import type { RLFieldGroupProps } from "./field-group.types";
-import { RLFieldGroupTheme } from "./field-group.theme";
+import { RLFieldGroupTheme } from "../../themes.generated";
 import { renderSlot } from "../../slot";
 
 export const RLFieldGroup: Component<RLFieldGroupProps> = (props) => {

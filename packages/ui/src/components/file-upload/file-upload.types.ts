@@ -1,6 +1,6 @@
 import type { InferThemeProps } from "../../resolver";
 import type { SlotRenderer } from "../../types";
-import type { RLFileUploadTheme } from "./file-upload.theme";
+import type { RLFileUploadTheme } from "../../themes.generated";
 
 export type RLFileUploadProps = Omit<
   InferThemeProps<typeof RLFileUploadTheme>,

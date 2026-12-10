@@ -1,7 +1,7 @@
 import type { Component } from "solid-js";
 import { For, Show, createMemo } from "solid-js";
 import type { RLEmptyProps } from "./empty.types";
-import { RLEmptyTheme } from "./empty.theme";
+import { RLEmptyTheme } from "../../themes.generated";
 import { RLButton } from "../button/RLButton";
 import { RLAvatar } from "../avatar/RLAvatar";
 import { RLIcon } from "../icon/RLIcon";

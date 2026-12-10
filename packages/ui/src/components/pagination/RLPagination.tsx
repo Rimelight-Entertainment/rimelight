@@ -1,5 +1,5 @@
 import type { RLPaginationProps } from "./pagination.types";
-import { RLPaginationTheme } from "./pagination.theme";
+import { RLPaginationTheme } from "../../themes.generated";
 import { createMemo, For, Show, type Component } from "solid-js";
 import { RLIcon } from "../icon/RLIcon";
 import { RLButton } from "../button/RLButton";

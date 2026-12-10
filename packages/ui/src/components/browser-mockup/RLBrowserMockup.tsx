@@ -1,7 +1,7 @@
 import type { Component } from "solid-js";
 import { Show } from "solid-js";
 import type { RLBrowserMockupProps } from "./browser-mockup.types";
-import { RLBrowserMockupTheme } from "./browser-mockup.theme";
+import { RLBrowserMockupTheme } from "../../themes.generated";
 import { RLIcon } from "../icon/RLIcon";
 import { RLButton } from "../button/RLButton";
 import { renderSlot } from "../../slot";

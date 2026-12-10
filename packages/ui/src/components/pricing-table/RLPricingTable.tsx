@@ -1,6 +1,6 @@
 import type { Component } from "solid-js";
 import type { RLPricingTableProps } from "./pricing-table.types";
-import { RLPricingTableTheme } from "./pricing-table.theme";
+import { RLPricingTableTheme } from "../../themes.generated";
 
 export const RLPricingTable: Component<RLPricingTableProps> = (props) => {
   const { Tag, classes, rest, children, theme } = RLPricingTableTheme.setup(props);

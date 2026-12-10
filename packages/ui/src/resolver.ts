@@ -18,6 +18,7 @@ import type {
 } from "./types";
 import { getUIConfig } from "./runtime";
 import { slot } from "./slot";
+import { mergeClasses } from "./merge";
 
 function toVal(val: ClassValue): string {
   if (!val) return "";
@@ -43,7 +44,7 @@ export function cx(...args: ClassValue[]): string {
     const inner = toVal(args[i]);
     if (inner) str = str ? `${str} ${inner}` : inner;
   }
-  return str;
+  return mergeClasses(str);
 }
 
 type SlotEntry<S extends string> = readonly [slot: S, cls: string];
@@ -60,16 +61,60 @@ interface CompiledCV<S extends string> {
   entries: SlotEntry<S>[];
 }
 
+// One layer of a theme (the component's own theme, or the app's override for it): per-slot base classes, the
+// variant options and the compound variants. The app layer is compiled on its own so the merge order can follow
+// README 4.3: theme base < variant < compound < app config < ui < class.
+interface CompiledLayer<S extends string> {
+  base: Record<S, string>;
+  variants: Record<string, Record<string, SlotEntry<S>[]>>;
+  compiledCV: CompiledCV<S>[];
+}
+
 interface CompiledTheme<S extends string> {
   slots: readonly S[];
   actualRootSlot: S;
   autoColor: boolean;
   defaultVariants: Record<string, any>;
   normalizedDefaults: Record<string, string | undefined>;
-  compiledCV: CompiledCV<S>[];
-  baseMap: Record<S, string>;
-  variants: Record<string, Record<string, SlotEntry<S>[]>>;
+  theme: CompiledLayer<S>;
+  app: CompiledLayer<S> | undefined;
   variantKeys: string[];
+}
+
+function compileLayer<S extends string>(
+  config: ThemeConfig<string, any>,
+  slots: readonly S[],
+): CompiledLayer<S> {
+  const base = {} as Record<S, string>;
+  for (let i = 0; i < slots.length; i++) {
+    const s = slots[i]!;
+    base[s] = cx(config.base?.[s]);
+  }
+
+  const variants: Record<string, Record<string, SlotEntry<S>[]>> = {};
+  const rawVariants = (config.variants ?? {}) as Record<string, any>;
+  for (const key in rawVariants) {
+    const group = rawVariants[key];
+    // `color: "auto"` is a string, not an option group, so it has no entries here.
+    if (!group || typeof group !== "object") continue;
+    const compiledGroup: Record<string, SlotEntry<S>[]> = {};
+    for (const opt in group) {
+      const entries: SlotEntry<S>[] = [];
+      for (let i = 0; i < slots.length; i++) {
+        const s = slots[i]!;
+        const cls = cx(group[opt]?.[s]);
+        if (cls) entries.push([s, cls]);
+      }
+      if (entries.length) compiledGroup[opt] = entries;
+    }
+    variants[key] = compiledGroup;
+  }
+
+  return {
+    base,
+    variants,
+    compiledCV: compileCompoundVariants(config.compoundVariants, slots),
+  };
 }
 
 function compileCompoundVariants<S extends string>(
@@ -116,66 +161,13 @@ function compileTheme<S extends string>(
     normalizedDefaults[k] = normalizeKey(defaultVariants[k]);
   }
 
-  const baseMap = {} as Record<S, string>;
-  for (let i = 0; i < slots.length; i++) {
-    const s = slots[i]!;
-    baseMap[s] = cx(baseConfig.base?.[s], customConfig?.base?.[s]);
-  }
-
-  const rawBaseVariants = baseConfig.variants;
-  const rawCustomVariants = customConfig?.variants;
   const variantKeySet = new Set<string>();
-  if (rawBaseVariants) {
-    for (const k in rawBaseVariants) {
+  for (const config of [baseConfig, customConfig]) {
+    if (!config?.variants) continue;
+    for (const k in config.variants) {
       if (!(k === "color" && autoColor)) variantKeySet.add(k);
     }
   }
-  if (rawCustomVariants) {
-    for (const k in rawCustomVariants) {
-      if (!(k === "color" && autoColor)) variantKeySet.add(k);
-    }
-  }
-
-  const variantKeys = Array.from(variantKeySet);
-  const variants: Record<string, Record<string, SlotEntry<S>[]>> = {};
-
-  for (let k = 0; k < variantKeys.length; k++) {
-    const key = variantKeys[k]!;
-    const baseGroup = rawBaseVariants?.[key];
-    const customGroup = rawCustomVariants?.[key];
-    const isBaseObj = baseGroup && typeof baseGroup === "object";
-    const isCustomObj = customGroup && typeof customGroup === "object";
-    if (!isBaseObj && !isCustomObj) continue;
-
-    const optionKeys = new Set<string>();
-    if (isBaseObj) for (const opt in baseGroup) optionKeys.add(opt);
-    if (isCustomObj) for (const opt in customGroup) optionKeys.add(opt);
-
-    const compiledGroup: Record<string, SlotEntry<S>[]> = {};
-    for (const opt of optionKeys) {
-      const baseOpt = isBaseObj ? baseGroup[opt] : undefined;
-      const customOpt = isCustomObj ? customGroup[opt] : undefined;
-      if (!baseOpt && !customOpt) continue;
-
-      const entries: SlotEntry<S>[] = [];
-      for (let i = 0; i < slots.length; i++) {
-        const s = slots[i]!;
-        const cls = cx(baseOpt?.[s], customOpt?.[s]);
-        if (cls) entries.push([s, cls]);
-      }
-      if (entries.length) {
-        compiledGroup[opt] = entries;
-      }
-    }
-    variants[key] = compiledGroup;
-  }
-
-  const compiledCV = customConfig?.compoundVariants?.length
-    ? [
-        ...compileCompoundVariants(baseConfig.compoundVariants, slots),
-        ...compileCompoundVariants(customConfig.compoundVariants, slots),
-      ]
-    : compileCompoundVariants(baseConfig.compoundVariants, slots);
 
   return {
     slots,
@@ -183,10 +175,9 @@ function compileTheme<S extends string>(
     autoColor,
     defaultVariants,
     normalizedDefaults,
-    compiledCV,
-    baseMap,
-    variants,
-    variantKeys,
+    theme: compileLayer(baseConfig, slots),
+    app: customConfig ? compileLayer(customConfig, slots) : undefined,
+    variantKeys: Array.from(variantKeySet),
   };
 }
 
@@ -330,22 +321,54 @@ export function defineTheme<
   const resolve = (props: any = {}, overrides?: Record<string, any>): Record<S, string> => {
     const currentConfig = getUIConfig();
     const custom = currentConfig?.components?.themes?.[name];
-    const {
-      slots,
-      actualRootSlot,
-      autoColor,
-      normalizedDefaults,
-      compiledCV,
-      baseMap,
-      variants,
-      variantKeys,
-    } = getCompiled(custom);
+    const { slots, actualRootSlot, autoColor, normalizedDefaults, theme, app, variantKeys } =
+      getCompiled(custom);
+
+    // The selected option of one variant (or compound matcher) prop, with the theme default when unset.
+    const select = (key: string): string | undefined => {
+      const rawVal = overrides && key in overrides ? overrides[key] : props[key];
+      return rawVal !== undefined ? normalizeKey(rawVal) : normalizedDefaults[key];
+    };
+    const applyLayer = (res: Record<S, string>, layer: CompiledLayer<S>) => {
+      for (let k = 0; k < variantKeys.length; k++) {
+        const key = variantKeys[k]!;
+        const selected = select(key);
+        const entries = selected !== undefined ? layer.variants[key]?.[selected] : undefined;
+        if (entries) {
+          for (let i = 0; i < entries.length; i++) {
+            const [s, cls] = entries[i]!;
+            res[s] = res[s] ? `${res[s]} ${cls}` : cls;
+          }
+        }
+      }
+      for (let c = 0; c < layer.compiledCV.length; c++) {
+        const { matchers, entries } = layer.compiledCV[c]!;
+        let match = true;
+        for (let m = 0; m < matchers.length; m++) {
+          const { key, exp } = matchers[m]!;
+          const actual = select(key);
+          if (
+            actual === undefined ||
+            (Array.isArray(exp) ? !exp.includes(actual) : actual !== exp)
+          ) {
+            match = false;
+            break;
+          }
+        }
+        if (match) {
+          for (let i = 0; i < entries.length; i++) {
+            const [s, cls] = entries[i]!;
+            res[s] = res[s] ? `${res[s]} ${cls}` : cls;
+          }
+        }
+      }
+    };
+    const rawClass = overrides && "class" in overrides ? overrides["class"] : props.class;
+    const ui = overrides && "ui" in overrides ? overrides["ui"] : props.ui;
 
     if (currentConfig?.unstyled) {
       const res = {} as Record<S, string>;
-      const rawClass = overrides && "class" in overrides ? overrides["class"] : props.class;
       const rootBase = rawClass ? toVal(rawClass) : "";
-      const ui = overrides && "ui" in overrides ? overrides["ui"] : props.ui;
       for (let i = 0; i < slots.length; i++) {
         const slot = slots[i]!;
         const base = slot === actualRootSlot ? rootBase : "";
@@ -358,44 +381,14 @@ export function defineTheme<
         } else {
           res[slot] = base;
         }
+        res[slot] = mergeClasses(res[slot]);
       }
       return res;
     }
 
-    const res = { ...baseMap };
-
-    for (let k = 0; k < variantKeys.length; k++) {
-      const key = variantKeys[k]!;
-      const rawVal = overrides && key in overrides ? overrides[key] : props[key];
-      const selected = rawVal !== undefined ? normalizeKey(rawVal) : normalizedDefaults[key];
-      const entries = selected !== undefined ? variants[key]?.[selected] : undefined;
-      if (entries) {
-        for (let i = 0; i < entries.length; i++) {
-          const [s, cls] = entries[i]!;
-          res[s] = res[s] ? `${res[s]} ${cls}` : cls;
-        }
-      }
-    }
-
-    for (let c = 0; c < compiledCV.length; c++) {
-      const { matchers, entries } = compiledCV[c]!;
-      let match = true;
-      for (let m = 0; m < matchers.length; m++) {
-        const { key, exp } = matchers[m]!;
-        const rawVal = overrides && key in overrides ? overrides[key] : props[key];
-        const actual = rawVal !== undefined ? normalizeKey(rawVal) : normalizedDefaults[key];
-        if (actual === undefined || (Array.isArray(exp) ? !exp.includes(actual) : actual !== exp)) {
-          match = false;
-          break;
-        }
-      }
-      if (match) {
-        for (let i = 0; i < entries.length; i++) {
-          const [s, cls] = entries[i]!;
-          res[s] = res[s] ? `${res[s]} ${cls}` : cls;
-        }
-      }
-    }
+    // Merge order (README 4.3): theme base < variant < compound < app config < ui < class.
+    const res = { ...theme.base } as Record<S, string>;
+    applyLayer(res, theme);
 
     if (autoColor) {
       const color =
@@ -407,16 +400,15 @@ export function defineTheme<
       }
     }
 
-    const rawClass = overrides && "class" in overrides ? overrides["class"] : props.class;
-    if (rawClass) {
-      const extra = toVal(rawClass);
-      if (extra) {
-        const rootCls = res[actualRootSlot];
-        res[actualRootSlot] = rootCls ? `${rootCls} ${extra}` : extra;
+    if (app) {
+      for (let i = 0; i < slots.length; i++) {
+        const s = slots[i]!;
+        const cls = app.base[s];
+        if (cls) res[s] = res[s] ? `${res[s]} ${cls}` : cls;
       }
+      applyLayer(res, app);
     }
 
-    const ui = overrides && "ui" in overrides ? overrides["ui"] : props.ui;
     if (ui) {
       for (let i = 0; i < slots.length; i++) {
         const slot = slots[i]!;
@@ -432,6 +424,18 @@ export function defineTheme<
       }
     }
 
+    if (rawClass) {
+      const extra = toVal(rawClass);
+      if (extra) {
+        const rootCls = res[actualRootSlot];
+        res[actualRootSlot] = rootCls ? `${rootCls} ${extra}` : extra;
+      }
+    }
+
+    for (let i = 0; i < slots.length; i++) {
+      const slot = slots[i]!;
+      res[slot] = mergeClasses(res[slot] ?? "");
+    }
     return res;
   };
 

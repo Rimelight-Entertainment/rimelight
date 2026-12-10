@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLDashboardSidebarCollapseTheme } from "./dashboard-sidebar-collapse.theme";
+import type { RLDashboardSidebarCollapseTheme } from "../../themes.generated";
 
 export type RLDashboardSidebarCollapseProps = InferThemeProps<
   typeof RLDashboardSidebarCollapseTheme

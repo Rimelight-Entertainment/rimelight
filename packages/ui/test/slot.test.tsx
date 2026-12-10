@@ -3,7 +3,7 @@ import { createRoot } from "solid-js";
 import { renderToString } from "@solidjs/web";
 
 import { slot } from "../src/slot";
-import { RLCardTheme } from "../src/components/card/card.theme";
+import { RLCardTheme } from "../src/themes.generated";
 
 describe("slot", () => {
   it("evaluates the getter once no matter how many times the accessor is read", () => {

@@ -1,7 +1,7 @@
 import type { Component } from "solid-js";
 import { createMemo, For, Show } from "solid-js";
 import type { RLLinkGroupProps } from "./link-group.types";
-import { RLLinkGroupTheme } from "./link-group.theme";
+import { RLLinkGroupTheme } from "../../themes.generated";
 import { RLLink } from "../link/RLLink";
 import { RLIcon } from "../icon/RLIcon";
 

@@ -1,6 +1,6 @@
 import { Show, type Component } from "solid-js";
 import type { RLHoverCardProps } from "./hover-card.types";
-import { RLHoverCardTheme } from "./hover-card.theme";
+import { RLHoverCardTheme } from "../../themes.generated";
 import { createControllable } from "../../controllable";
 import { renderSlot } from "../../slot";
 

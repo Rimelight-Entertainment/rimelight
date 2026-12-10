@@ -1,7 +1,7 @@
 import type { Component } from "solid-js";
 import { createMemo, Show } from "solid-js";
 import type { RLSurroundProps } from "./surround.types";
-import { RLSurroundTheme } from "./surround.theme";
+import { RLSurroundTheme } from "../../themes.generated";
 import { RLIcon } from "../icon/RLIcon";
 import { RLLink } from "../link/RLLink";
 import { uiT } from "../../locale";

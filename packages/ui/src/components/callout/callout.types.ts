@@ -1,7 +1,7 @@
 import type { InferThemeProps } from "../../resolver";
 import type { SlotRenderer } from "../../types";
 import type { RLButtonProps } from "../button/button.types";
-import type { RLCalloutTheme } from "./callout.theme";
+import type { RLCalloutTheme } from "../../themes.generated";
 
 export type RLCalloutProps = Omit<InferThemeProps<typeof RLCalloutTheme>, "title" | "hasTitle"> & {
   /**

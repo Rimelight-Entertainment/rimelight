@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLPaginationTheme } from "./pagination.theme";
+import type { RLPaginationTheme } from "../../themes.generated";
 
 export type RLPaginationProps = InferThemeProps<typeof RLPaginationTheme> & {
   /**

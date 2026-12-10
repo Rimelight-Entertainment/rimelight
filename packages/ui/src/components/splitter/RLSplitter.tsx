@@ -12,7 +12,7 @@ import type {
   SplitterPanelState,
   SplitterSize,
 } from "./splitter.types";
-import { RLSplitterTheme } from "./splitter.theme";
+import { RLSplitterTheme } from "../../themes.generated";
 import { renderSlot } from "../../slot";
 import {
   createEffect,

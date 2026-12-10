@@ -1,6 +1,6 @@
 import type { InferThemeProps } from "../../resolver";
 import type { ButtonClickHandler, RLButtonProps } from "../button/button.types";
-import type { RLCopyMarkdownTheme } from "./copy-markdown.theme";
+import type { RLCopyMarkdownTheme } from "../../themes.generated";
 
 /**
  * Props for `RLCopyMarkdown`. Every `RLButton` prop is forwarded to the rendered button; the

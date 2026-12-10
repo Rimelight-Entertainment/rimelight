@@ -218,7 +218,7 @@ describe("@rimelight/ui unstyled mode", () => {
 describe("@rimelight/ui logo & image themes", () => {
   it("should export and resolve RLImageTheme properly", async () => {
     (await import("virtual:rimelight-ui")).config.unstyled = false;
-    const { RLImageTheme } = await import("../src/components/image/image.theme");
+    const { RLImageTheme } = await import("../src/themes.generated");
     const slots = RLImageTheme({ class: "custom-image", fit: "contain" });
     expect(slots["root"]).toContain("relative inline-block");
     expect(slots["root"]).toContain("custom-image");

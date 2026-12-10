@@ -1,6 +1,6 @@
 import type { SlotRenderer } from "../../types";
 import type { InferThemeProps } from "../../resolver";
-import type { RLCollapsibleTheme } from "./collapsible.theme";
+import type { RLCollapsibleTheme } from "../../themes.generated";
 
 export interface CollapsibleSlotContext {
   open: boolean;

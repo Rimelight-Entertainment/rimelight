@@ -84,16 +84,12 @@
   "events": [
     {
       "name": "add",
-      "args": [
-        "tag: string"
-      ],
+      "args": ["tag: string"],
       "description": "Fires when the user adds a tag."
     },
     {
       "name": "itemsChange",
-      "args": [
-        "items: [TagItem]"
-      ],
+      "args": ["items: [TagItem]"],
       "description": "Fires when tags are added or removed."
     }
   ],
@@ -105,17 +101,9 @@
     }
   ],
   "parts": [],
-  "strings": [
-    "input-tags.placeholder"
-  ],
+  "strings": ["input-tags.placeholder"],
   "theme": {
-    "slots": [
-      "root",
-      "tag",
-      "tagLabel",
-      "more",
-      "input"
-    ],
+    "slots": ["root", "tag", "tagLabel", "more", "input"],
     "base": {
       "root": "flex flex-wrap items-center gap-1.5",
       "tag": [
@@ -133,12 +121,11 @@
         "ring-1 ring-accented/40",
         "whitespace-nowrap select-none cursor-default"
       ],
-      "input": [
-        "flex-1 min-w-[6rem] bg-transparent text-sm outline-none",
-        "placeholder:text-muted"
-      ]
+      "input": ["flex-1 min-w-[6rem] bg-transparent text-sm outline-none", "placeholder:text-muted"]
     },
-    "variants": {},
+    "variants": {
+      "color": "auto"
+    },
     "compoundVariants": [
       {
         "color": "neutral",

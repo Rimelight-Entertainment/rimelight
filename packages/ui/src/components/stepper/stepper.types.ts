@@ -1,6 +1,6 @@
 import type { SlotRenderer } from "../../types";
 import type { InferThemeProps } from "../../resolver";
-import type { RLStepperTheme } from "./stepper.theme";
+import type { RLStepperTheme } from "../../themes.generated";
 
 export interface StepperItem {
   /**

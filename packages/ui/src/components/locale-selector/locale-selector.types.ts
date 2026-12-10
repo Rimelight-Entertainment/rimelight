@@ -2,7 +2,7 @@ import type { JSX } from "@solidjs/web";
 import type { InferThemeProps } from "../../resolver";
 import type { SlotRenderer } from "../../types";
 import type { RLSelectProps } from "../select/select.types";
-import type { RLLocaleSelectorTheme } from "./locale-selector.theme";
+import type { RLLocaleSelectorTheme } from "../../themes.generated";
 
 export interface LocaleItem {
   code: string;

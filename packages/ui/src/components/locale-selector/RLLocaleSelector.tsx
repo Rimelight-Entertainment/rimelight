@@ -4,7 +4,7 @@ import { useLocale } from "@rimelight/i18n/solid";
 import { uiT } from "../../locale";
 import { RLSelect } from "../select/RLSelect";
 import type { SelectLayout, SelectVariant } from "../select/select.types";
-import { RLLocaleSelectorTheme } from "./locale-selector.theme";
+import { RLLocaleSelectorTheme } from "../../themes.generated";
 import { normalizeLocales, selectLocale } from "./locale-selector.helpers";
 import type { RLLocaleSelectorProps } from "./locale-selector.types";
 

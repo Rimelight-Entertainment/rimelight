@@ -44,13 +44,7 @@
     {
       "name": "variant",
       "type": {
-        "enum": [
-          "outline",
-          "solid",
-          "soft",
-          "subtle",
-          "ghost"
-        ]
+        "enum": ["outline", "solid", "soft", "subtle", "ghost"]
       },
       "default": "outline",
       "description": ""
@@ -64,11 +58,7 @@
     {
       "name": "controlsVariant",
       "type": {
-        "enum": [
-          "color",
-          "monochrome",
-          "none"
-        ]
+        "enum": ["color", "monochrome", "none"]
       },
       "default": "color",
       "description": ""
@@ -76,9 +66,7 @@
     {
       "name": "padded",
       "type": {
-        "enum": [
-          "false"
-        ]
+        "enum": ["false"]
       },
       "default": true,
       "description": ""
@@ -86,10 +74,7 @@
     {
       "name": "shadow",
       "type": {
-        "enum": [
-          "true",
-          "false"
-        ]
+        "enum": ["true", "false"]
       },
       "default": true,
       "description": ""
@@ -97,10 +82,7 @@
     {
       "name": "rounded",
       "type": {
-        "enum": [
-          "true",
-          "false"
-        ]
+        "enum": ["true", "false"]
       },
       "default": true,
       "description": ""
@@ -165,7 +147,7 @@
       "dotMaximize": "w-3 h-3 rounded-full transition-opacity duration-150 inline-block shrink-0",
       "navigation": "flex items-center gap-1.5 shrink-0 text-muted",
       "navButton": "inline-flex items-center justify-center w-6 h-6 rounded-md transition-colors hover:bg-elevated hover:text-highlighted focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary text-muted",
-      "urlBar": "flex-1 min-w-0 flex items-center gap-2 px-3 py-1 rounded-md text-xs font-mono bg-default border border-default text-muted transition-colors",
+      "urlBar": "flex-1 min-w-0 flex items-center gap-2 px-3 py-1 text-xs rounded-md [line-height:var(--un-leading,_var(--text-xs-lineHeight))] font-mono bg-default border border-default text-muted transition-colors",
       "urlPrefix": "flex items-center gap-1.5 shrink-0 text-dimmed",
       "urlIcon": "w-3.5 h-3.5 shrink-0 text-dimmed",
       "urlText": "truncate text-toned font-medium",
@@ -174,6 +156,100 @@
       "body": "flex-1 w-full min-w-0 bg-default overflow-auto"
     },
     "variants": {
+      "shadow": {
+        "true": {
+          "root": "shadow-lg shadow-scrim/5 dark:shadow-scrim/20"
+        },
+        "false": {
+          "root": "shadow-none"
+        }
+      },
+      "color": "auto",
+      "size": {
+        "xs": {
+          "header": "",
+          "dotClose": "",
+          "dotMinimize": "",
+          "dotMaximize": "",
+          "controls": "",
+          "urlBar": "text-[10px] [line-height:var(--un-leading,_var(--text-xs-lineHeight))]",
+          "urlIcon": "",
+          "navButton": "",
+          "body": "p-2"
+        },
+        "sm": {
+          "header": "",
+          "dotClose": "",
+          "dotMinimize": "",
+          "dotMaximize": "",
+          "controls": "",
+          "urlBar": "text-[11px] [line-height:var(--un-leading,_var(--text-xs-lineHeight))]",
+          "urlIcon": "",
+          "navButton": "",
+          "body": "p-3"
+        },
+        "md": {
+          "header": "px-4 gap-3",
+          "dotClose": "w-3 h-3",
+          "dotMinimize": "w-3 h-3",
+          "dotMaximize": "w-3 h-3",
+          "controls": "gap-2",
+          "urlBar": "text-xs",
+          "urlIcon": "w-3.5 h-3.5",
+          "navButton": "w-6 h-6",
+          "body": "p-4"
+        },
+        "lg": {
+          "header": "px-5 py-2.5 gap-3.5",
+          "dotClose": "w-3.5 h-3.5",
+          "dotMinimize": "w-3.5 h-3.5",
+          "dotMaximize": "w-3.5 h-3.5",
+          "controls": "gap-2.5",
+          "urlBar": "px-3.5 py-1.5",
+          "urlIcon": "w-4 h-4",
+          "navButton": "w-7 h-7",
+          "body": "p-6"
+        },
+        "xl": {
+          "header": "px-6 py-3.5 gap-4",
+          "dotClose": "w-4 h-4",
+          "dotMinimize": "w-4 h-4",
+          "dotMaximize": "w-4 h-4",
+          "controls": "gap-3",
+          "urlBar": "px-4 py-2",
+          "urlIcon": "w-4.5 h-4.5",
+          "navButton": "w-8 h-8",
+          "body": "p-8"
+        }
+      },
+      "controlsVariant": {
+        "color": {
+          "dotClose": "bg-error hover:opacity-80",
+          "dotMinimize": "bg-warning hover:opacity-80",
+          "dotMaximize": "bg-success hover:opacity-80"
+        },
+        "monochrome": {
+          "dotClose": "bg-inverted opacity-60 hover:opacity-100",
+          "dotMinimize": "bg-inverted opacity-60 hover:opacity-100",
+          "dotMaximize": "bg-inverted opacity-60 hover:opacity-100"
+        },
+        "none": {
+          "controls": "hidden"
+        }
+      },
+      "padded": {
+        "false": {
+          "body": "p-0!"
+        }
+      },
+      "rounded": {
+        "true": {
+          "root": "rounded-xl"
+        },
+        "false": {
+          "root": "rounded-none"
+        }
+      },
       "variant": {
         "outline": {
           "root": "border border-default",
@@ -200,108 +276,11 @@
           "header": "border-default/30 bg-transparent",
           "urlBar": "border-default/30 bg-elevated/20"
         }
-      },
-      "size": {
-        "xs": {
-          "header": "px-2 py-1 gap-1.5",
-          "dotClose": "w-2 h-2",
-          "dotMinimize": "w-2 h-2",
-          "dotMaximize": "w-2 h-2",
-          "controls": "gap-1",
-          "urlBar": "px-1.5 py-0.5 text-[10px]",
-          "urlIcon": "w-2.5 h-2.5",
-          "navButton": "w-4 h-4",
-          "body": "p-2"
-        },
-        "sm": {
-          "header": "px-3 py-1.5 gap-2",
-          "dotClose": "w-2.5 h-2.5",
-          "dotMinimize": "w-2.5 h-2.5",
-          "dotMaximize": "w-2.5 h-2.5",
-          "controls": "gap-1.5",
-          "urlBar": "px-2 py-0.5 text-[11px]",
-          "urlIcon": "w-3 h-3",
-          "navButton": "w-5 h-5",
-          "body": "p-3"
-        },
-        "md": {
-          "header": "px-4 py-2 gap-3",
-          "dotClose": "w-3 h-3",
-          "dotMinimize": "w-3 h-3",
-          "dotMaximize": "w-3 h-3",
-          "controls": "gap-2",
-          "urlBar": "px-3 py-1 text-xs",
-          "urlIcon": "w-3.5 h-3.5",
-          "navButton": "w-6 h-6",
-          "body": "p-4"
-        },
-        "lg": {
-          "header": "px-5 py-2.5 gap-3.5",
-          "dotClose": "w-3.5 h-3.5",
-          "dotMinimize": "w-3.5 h-3.5",
-          "dotMaximize": "w-3.5 h-3.5",
-          "controls": "gap-2.5",
-          "urlBar": "px-3.5 py-1.5 text-sm",
-          "urlIcon": "w-4 h-4",
-          "navButton": "w-7 h-7",
-          "body": "p-6"
-        },
-        "xl": {
-          "header": "px-6 py-3.5 gap-4",
-          "dotClose": "w-4 h-4",
-          "dotMinimize": "w-4 h-4",
-          "dotMaximize": "w-4 h-4",
-          "controls": "gap-3",
-          "urlBar": "px-4 py-2 text-base",
-          "urlIcon": "w-4.5 h-4.5",
-          "navButton": "w-8 h-8",
-          "body": "p-8"
-        }
-      },
-      "controlsVariant": {
-        "color": {
-          "dotClose": "bg-error hover:opacity-80",
-          "dotMinimize": "bg-warning hover:opacity-80",
-          "dotMaximize": "bg-success hover:opacity-80"
-        },
-        "monochrome": {
-          "dotClose": "bg-inverted opacity-60 hover:opacity-100",
-          "dotMinimize": "bg-inverted opacity-60 hover:opacity-100",
-          "dotMaximize": "bg-inverted opacity-60 hover:opacity-100"
-        },
-        "none": {
-          "controls": "hidden"
-        }
-      },
-      "padded": {
-        "false": {
-          "body": "p-0!"
-        }
-      },
-      "shadow": {
-        "true": {
-          "root": "shadow-lg shadow-scrim/5 dark:shadow-scrim/20"
-        },
-        "false": {
-          "root": "shadow-none"
-        }
-      },
-      "rounded": {
-        "true": {
-          "root": "rounded-xl"
-        },
-        "false": {
-          "root": "rounded-none"
-        }
       }
     },
     "compoundVariants": [
       {
-        "variant": [
-          "outline",
-          "subtle",
-          "solid"
-        ],
+        "variant": ["outline", "subtle", "solid"],
         "class": {
           "root": "border-[var(--rl-border)]/40 focus-within:border-[var(--rl-border)]/60",
           "header": "border-[var(--rl-border)]/30",

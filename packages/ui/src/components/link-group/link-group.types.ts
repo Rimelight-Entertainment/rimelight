@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLLinkGroupTheme } from "./link-group.theme";
+import type { RLLinkGroupTheme } from "../../themes.generated";
 import type { RLLinkProps } from "../link/link.types";
 
 /**

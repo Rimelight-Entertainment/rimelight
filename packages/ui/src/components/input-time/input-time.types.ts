@@ -1,6 +1,6 @@
 import type { InferThemeProps } from "../../resolver";
 import type { RLInputProps } from "../input/input.types";
-import type { RLInputTimeTheme } from "./input-time.theme";
+import type { RLInputTimeTheme } from "../../themes.generated";
 
 export type RLInputTimeProps = Omit<
   InferThemeProps<typeof RLInputTimeTheme>,

@@ -1,7 +1,7 @@
 import type { Component } from "solid-js";
 import { Show } from "solid-js";
 import type { RLQuoteProps } from "./quote.types";
-import { RLQuoteTheme } from "./quote.theme";
+import { RLQuoteTheme } from "../../themes.generated";
 import { RLIcon } from "../icon/RLIcon";
 import { renderSlot } from "../../slot";
 

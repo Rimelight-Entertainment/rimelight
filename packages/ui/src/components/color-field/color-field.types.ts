@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLColorFieldTheme } from "./color-field.theme";
+import type { RLColorFieldTheme } from "../../themes.generated";
 
 /**
  * Channel a color field can edit.

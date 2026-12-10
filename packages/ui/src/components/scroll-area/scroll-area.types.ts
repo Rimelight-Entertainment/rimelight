@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLScrollAreaTheme } from "./scroll-area.theme";
+import type { RLScrollAreaTheme } from "../../themes.generated";
 
 export type RLScrollAreaProps = Omit<
   InferThemeProps<typeof RLScrollAreaTheme>,

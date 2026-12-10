@@ -1,6 +1,6 @@
 import type { SlotRenderer } from "../../types";
 import type { InferThemeProps } from "../../resolver";
-import type { RLTimelineTheme } from "./timeline.theme";
+import type { RLTimelineTheme } from "../../themes.generated";
 
 export interface TimelineItem {
   /**

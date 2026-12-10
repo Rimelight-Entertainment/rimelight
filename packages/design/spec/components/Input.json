@@ -11,15 +11,7 @@
     {
       "name": "type",
       "type": {
-        "enum": [
-          "text",
-          "password",
-          "email",
-          "number",
-          "search",
-          "tel",
-          "url"
-        ]
+        "enum": ["text", "password", "email", "number", "search", "tel", "url"]
       },
       "default": "text",
       "description": "Native input type. `date` and `datetime-local` are removed (InputDate, InputTime)."
@@ -47,9 +39,7 @@
       "type": "string",
       "default": "",
       "description": "Browser autofill hint.",
-      "platforms": [
-        "web"
-      ],
+      "platforms": ["web"],
       "reason": "Browser autofill only."
     },
     {
@@ -61,10 +51,7 @@
     {
       "name": "variant",
       "type": {
-        "enum": [
-          "solid",
-          "ghost"
-        ]
+        "enum": ["solid", "ghost"]
       },
       "default": "solid",
       "description": "Visual style. `ghost` has no border."
@@ -138,16 +125,12 @@
   "events": [
     {
       "name": "valueChange",
-      "args": [
-        "value: string"
-      ],
+      "args": ["value: string"],
       "description": "Fires on each edit."
     },
     {
       "name": "submit",
-      "args": [
-        "value: string"
-      ],
+      "args": ["value: string"],
       "description": "Fires when Enter is pressed.",
       "from": "submitted"
     },
@@ -170,18 +153,9 @@
     }
   ],
   "parts": [],
-  "strings": [
-    "input.clear",
-    "input.show-password",
-    "input.hide-password"
-  ],
+  "strings": ["input.clear", "input.show-password", "input.hide-password"],
   "theme": {
-    "slots": [
-      "root",
-      "input",
-      "leading",
-      "trailing"
-    ],
+    "slots": ["root", "input", "leading", "trailing"],
     "base": {
       "root": "relative flex items-center w-full rounded-md border border-default bg-default shadow-sm focus-within:ring-2 focus-within:ring-primary focus-within:ring-offset-2",
       "input": "w-full bg-transparent outline-none placeholder:text-muted disabled:cursor-not-allowed disabled:opacity-50",
@@ -191,7 +165,7 @@
     "variants": {
       "variant": {
         "ghost": {
-          "root": "bg-transparent border-none shadow-none focus-within:ring-0"
+          "root": "bg-transparent border-none"
         }
       },
       "size": {
@@ -233,7 +207,7 @@
       },
       "invalid": {
         "true": {
-          "root": "border-error focus-within:ring-error/50"
+          "root": "border-error"
         }
       }
     },

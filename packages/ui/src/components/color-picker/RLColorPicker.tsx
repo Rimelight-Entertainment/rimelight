@@ -1,6 +1,6 @@
 import type { Component } from "solid-js";
 import type { RLColorPickerProps } from "./color-picker.types";
-import { RLColorPickerTheme } from "./color-picker.theme";
+import { RLColorPickerTheme } from "../../themes.generated";
 import { createControllable } from "../../controllable";
 import { DEFAULT_COLOR_AREA_HEX } from "../../constants/color";
 import { uiT } from "../../locale";

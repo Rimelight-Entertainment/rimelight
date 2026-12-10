@@ -1,6 +1,6 @@
 import type { Component } from "solid-js";
 import type { RLGalleryProps } from "./gallery.types";
-import { RLGalleryTheme } from "./gallery.theme";
+import { RLGalleryTheme } from "../../themes.generated";
 
 export const RLGallery: Component<RLGalleryProps> = (props) => {
   const { Tag, classes, rest, children, theme } = RLGalleryTheme.setup(props);

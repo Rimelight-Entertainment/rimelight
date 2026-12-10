@@ -1,7 +1,7 @@
 import type { JSX } from "@solidjs/web";
 import type { InferThemeProps } from "../../resolver";
 import type { SlotRenderer } from "../../types";
-import type { RLCardTheme } from "./card.theme";
+import type { RLCardTheme } from "../../themes.generated";
 
 /**
  * Card props. `@status stable`.

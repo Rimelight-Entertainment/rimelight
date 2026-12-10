@@ -1,6 +1,6 @@
 import type { SlotRenderer } from "../../types";
 import type { InferThemeProps } from "../../resolver";
-import type { RLImageTheme } from "./image.theme";
+import type { RLImageTheme } from "../../themes.generated";
 
 export interface ImageMetadata {
   src: string;

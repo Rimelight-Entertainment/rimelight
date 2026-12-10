@@ -731,11 +731,26 @@ export const componentMeta: ComponentMetaMap = {
         default: "undefined",
       },
       {
-        name: "chip",
-        type: "boolean | RLChipProps | undefined",
+        name: "indicator",
+        type: "string | undefined",
         required: false,
-        description: "Chip (indicator) configuration. `true` renders an inset chip.",
-        default: "false",
+        description:
+          "Short text bubble on a corner of the avatar, for example a count or a role. Empty shows none. Badge takes the corner when `badge` is set.",
+        default: "undefined",
+      },
+      {
+        name: "indicatorPosition",
+        type: '"top-right" | "bottom-right" | "top-left" | "bottom-left" | undefined',
+        required: false,
+        description: "Corner the indicator sits on.",
+        default: '"top-right"',
+      },
+      {
+        name: "indicatorColor",
+        type: "string | undefined",
+        required: false,
+        description: "Colour of the indicator.",
+        default: '"primary"',
       },
       {
         name: "badge",
@@ -2412,6 +2427,14 @@ export const componentMeta: ComponentMetaMap = {
         required: false,
         description: "First day of the week (0 = Sunday). Derived from `locale` when omitted.",
         default: "undefined",
+      },
+      {
+        name: "weekNumbers",
+        type: "boolean | undefined",
+        required: false,
+        description:
+          "Adds a leading week-number cell to each row in day view. Widens the grid to eight columns.",
+        default: "false",
       },
       {
         name: "locale",
@@ -4549,6 +4572,14 @@ export const componentMeta: ComponentMetaMap = {
         required: false,
         description: "Display some text or numeric count inside the chip.",
         default: "undefined",
+      },
+      {
+        name: "inset",
+        type: "boolean | undefined",
+        required: false,
+        description:
+          "Places the chip inside the corner it is anchored to instead of straddling it. Used by Avatar indicators and badges.",
+        default: "false",
       },
       {
         name: "show",
@@ -6703,56 +6734,7 @@ export const componentMeta: ComponentMetaMap = {
       },
     ],
     emits: [],
-    theme: {
-      slots: [
-        "root",
-        "trigger",
-        "body",
-        "handle",
-        "header",
-        "title",
-        "description",
-        "footer",
-        "close",
-      ],
-      base: {
-        root: "relative inline-block",
-        body: [
-          "fixed z-50 bg-default p-6 shadow-xl border-default transition-all duration-300 outline-none",
-          "backdrop:bg-scrim/60 backdrop:backdrop-blur-sm",
-          "data-[state=open]:animate-in data-[state=closed]:animate-out",
-        ],
-        handle: "mx-auto h-1.5 w-[100px] rounded-full bg-muted mb-4",
-        header: "flex flex-col gap-1.5 mb-4 text-center",
-        title: "text-lg font-semibold leading-none tracking-tight text-highlighted",
-        description: "text-sm text-muted leading-relaxed",
-        footer: "flex flex-col gap-2 mt-6",
-        close: [
-          "absolute right-4 top-4 rounded-sm opacity-70 transition-opacity hover:opacity-100",
-          "focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 disabled:pointer-events-none",
-        ],
-      },
-      variants: {
-        side: {
-          top: {
-            body: "inset-x-0 top-0 border-b rounded-b-xl data-[state=open]:slide-in-from-top data-[state=closed]:slide-out-to-top",
-          },
-          bottom: {
-            body: "inset-x-0 bottom-0 border-t rounded-t-xl data-[state=open]:slide-in-from-bottom data-[state=closed]:slide-out-to-bottom",
-          },
-          left: {
-            body: "inset-y-0 left-0 h-full w-3/4 max-w-sm border-r rounded-r-xl data-[state=open]:slide-in-from-left data-[state=closed]:slide-out-to-left",
-          },
-          right: {
-            body: "inset-y-0 right-0 h-full w-3/4 max-w-sm border-l rounded-l-xl data-[state=open]:slide-in-from-right data-[state=closed]:slide-out-to-right",
-          },
-        },
-      },
-      compoundVariants: [],
-      defaultVariants: {
-        side: "bottom",
-      },
-    },
+    theme: null,
   },
   "dropdown-menu": {
     name: "DropdownMenu",
@@ -11619,13 +11601,7 @@ export const componentMeta: ComponentMetaMap = {
     props: [],
     slots: [],
     emits: [],
-    theme: {
-      slots: ["root"],
-      base: {},
-      variants: {},
-      compoundVariants: [],
-      defaultVariants: {},
-    },
+    theme: null,
   },
   "phone-mockup": {
     name: "PhoneMockup",
@@ -13601,7 +13577,7 @@ export const componentMeta: ComponentMetaMap = {
     theme: {
       slots: ["root"],
       base: {
-        root: "animate-spin shrink-0 rounded-full border-2 border-t-transparent text-current border-current",
+        root: "animate-spin shrink-0 rounded-full border-2 text-current border-current border-t-transparent",
       },
       variants: {
         size: {
@@ -13934,8 +13910,6 @@ export const componentMeta: ComponentMetaMap = {
           md: {
             trigger: "size-10 text-base",
             icon: "size-5",
-            title: "text-sm",
-            description: "text-sm",
             wrapper: "mt-2",
           },
           lg: {
@@ -14053,18 +14027,7 @@ export const componentMeta: ComponentMetaMap = {
     ],
     slots: [],
     emits: [],
-    theme: {
-      slots: ["root", "list"],
-      base: {
-        root: "w-full",
-        list: "rl-steps-list",
-      },
-      variants: {},
-      compoundVariants: [],
-      defaultVariants: {
-        color: "primary",
-      },
-    },
+    theme: null,
   },
   "sticky-surface": {
     name: "StickySurface",

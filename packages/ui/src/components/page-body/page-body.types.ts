@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLPageBodyTheme } from "./page-body.theme";
+import type { RLPageBodyTheme } from "../../themes.generated";
 
 /**
  * Props for the page body region.

@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLSpinnerTheme } from "./spinner.theme";
+import type { RLSpinnerTheme } from "../../themes.generated";
 
 /**
  * Animated loading indicator.

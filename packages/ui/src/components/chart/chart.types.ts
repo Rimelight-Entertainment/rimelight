@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLChartTheme } from "./chart.theme";
+import type { RLChartTheme } from "../../themes.generated";
 
 export interface ChartDataPoint {
   label: string;

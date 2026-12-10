@@ -1,6 +1,6 @@
 import type { InferThemeProps } from "../../resolver";
 import type { RLChatStatus } from "../chat/chat.types";
-import type { RLChatPromptSubmitTheme } from "./chat-prompt-submit.theme";
+import type { RLChatPromptSubmitTheme } from "../../themes.generated";
 
 /**
  * Props for `RLChatPromptSubmit`. The send button of a prompt, which becomes a stop button while streaming.

@@ -1,6 +1,6 @@
 import { Show, type Component } from "solid-js";
 import type { RLDashboardPanelProps } from "./dashboard-panel.types";
-import { RLDashboardPanelTheme } from "./dashboard-panel.theme";
+import { RLDashboardPanelTheme } from "../../themes.generated";
 
 export const RLDashboardPanel: Component<RLDashboardPanelProps> = (props) => {
   const { Tag, classes, rest, slots, children, theme } = RLDashboardPanelTheme.setup(props, {

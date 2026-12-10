@@ -1,7 +1,7 @@
 import type { Component } from "solid-js";
 import { children, For, Show } from "solid-js";
 import type { RLAvatarGroupProps } from "./avatar-group.types";
-import { RLAvatarGroupTheme } from "./avatar-group.theme";
+import { RLAvatarGroupTheme } from "../../themes.generated";
 import { RLAvatar } from "../avatar/RLAvatar";
 
 const OMIT_KEYS = ["items", "max"] as const;
@@ -81,7 +81,9 @@ export const RLAvatarGroup: Component<RLAvatarGroupProps> = (props) => {
                 text={item.text}
                 size={props.size}
                 color={item.color ?? props.color}
-                chip={item.chip}
+                indicator={item.indicator}
+                indicatorPosition={item.indicatorPosition}
+                indicatorColor={item.indicatorColor}
                 loading={item.loading}
               />
             </span>

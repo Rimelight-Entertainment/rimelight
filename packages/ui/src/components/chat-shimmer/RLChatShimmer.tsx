@@ -1,6 +1,6 @@
 import type { Component } from "solid-js";
 import type { RLChatShimmerProps } from "./chat-shimmer.types";
-import { RLChatShimmerTheme } from "./chat-shimmer.theme";
+import { RLChatShimmerTheme } from "../../themes.generated";
 
 export const RLChatShimmer: Component<RLChatShimmerProps> = (props) => {
   const { Tag, classes, rest, children, theme } = RLChatShimmerTheme.setup(props, {

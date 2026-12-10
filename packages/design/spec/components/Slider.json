@@ -35,10 +35,7 @@
     {
       "name": "orientation",
       "type": {
-        "enum": [
-          "horizontal",
-          "vertical"
-        ]
+        "enum": ["horizontal", "vertical"]
       },
       "default": "horizontal",
       "description": "Direction."
@@ -85,16 +82,12 @@
   "events": [
     {
       "name": "valueChange",
-      "args": [
-        "value: float"
-      ],
+      "args": ["value: float"],
       "description": "Fires while dragging."
     },
     {
       "name": "valueCommit",
-      "args": [
-        "value: float"
-      ],
+      "args": ["value: float"],
       "description": "Fires when the user releases the thumb.",
       "from": "released"
     }
@@ -109,13 +102,7 @@
   "parts": [],
   "strings": [],
   "theme": {
-    "slots": [
-      "root",
-      "input",
-      "track",
-      "range",
-      "thumb"
-    ],
+    "slots": ["root", "input", "track", "range", "thumb"],
     "base": {
       "root": "relative flex touch-none select-none items-center data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
       "input": "peer absolute inset-0 z-10 h-full w-full cursor-pointer appearance-none opacity-0 disabled:cursor-not-allowed",
@@ -124,6 +111,7 @@
       "thumb": "pointer-events-none absolute block size-4.5 rounded-full border border-default bg-default shadow transition-all peer-hover:border-[var(--rl-border)] peer-focus-visible:ring-2 peer-focus-visible:ring-[var(--rl-ring)]/50"
     },
     "variants": {
+      "color": "auto",
       "orientation": {
         "horizontal": {
           "root": "h-5 w-full",

@@ -1,6 +1,6 @@
 import type { JSX } from "@solidjs/web";
 import type { InferThemeProps } from "../../resolver";
-import type { RLDashboardSearchButtonTheme } from "./dashboard-search-button.theme";
+import type { RLDashboardSearchButtonTheme } from "../../themes.generated";
 
 export type RLDashboardSearchButtonProps = InferThemeProps<typeof RLDashboardSearchButtonTheme> & {
   /**

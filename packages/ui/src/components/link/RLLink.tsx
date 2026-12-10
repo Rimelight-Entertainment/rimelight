@@ -1,5 +1,5 @@
 import type { RLLinkProps } from "./link.types";
-import { RLLinkTheme } from "./link.theme";
+import { RLLinkTheme } from "../../themes.generated";
 import { createMemo, Show, type Component } from "solid-js";
 import { RLIcon } from "../icon/RLIcon";
 import { resolveLinkAttrs } from "./link.helpers";

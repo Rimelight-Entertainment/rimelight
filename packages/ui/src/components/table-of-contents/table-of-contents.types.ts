@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLTableOfContentsTheme } from "./table-of-contents.theme";
+import type { RLTableOfContentsTheme } from "../../themes.generated";
 
 export interface TableOfContentsHeading {
   depth: number;

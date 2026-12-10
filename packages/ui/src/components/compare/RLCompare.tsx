@@ -1,6 +1,6 @@
 import { Show, children, createEffect, createSignal, type Component } from "solid-js";
 import type { RLCompareProps } from "./compare.types";
-import { RLCompareTheme } from "./compare.theme";
+import { RLCompareTheme } from "../../themes.generated";
 import { RLIcon } from "../icon/RLIcon";
 import { RLImage } from "../image/RLImage";
 import { createControllable } from "../../controllable";

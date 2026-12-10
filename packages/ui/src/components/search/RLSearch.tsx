@@ -1,5 +1,5 @@
 import type { RLSearchProps, SearchResultItem } from "./search.types";
-import { RLSearchTheme } from "./search.theme";
+import { RLSearchTheme } from "../../themes.generated";
 import { createMemo, createSignal, For, onSettled, Show, type Component } from "solid-js";
 import { Portal } from "@solidjs/web";
 import { RLIcon } from "../icon/RLIcon";

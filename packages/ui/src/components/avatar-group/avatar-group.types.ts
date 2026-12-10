@@ -1,13 +1,21 @@
 import type { InferThemeProps } from "../../resolver";
 import type { RLAvatarProps } from "../avatar/avatar.types";
-import type { RLAvatarGroupTheme } from "./avatar-group.theme";
+import type { RLAvatarGroupTheme } from "../../themes.generated";
 
 /**
  * Data for one avatar rendered by `items`. Forwarded to `RLAvatar`.
  */
 export type AvatarItemData = Pick<
   RLAvatarProps,
-  "src" | "alt" | "icon" | "text" | "color" | "chip" | "loading"
+  | "src"
+  | "alt"
+  | "icon"
+  | "text"
+  | "color"
+  | "indicator"
+  | "indicatorPosition"
+  | "indicatorColor"
+  | "loading"
 >;
 
 export type RLAvatarGroupProps = InferThemeProps<typeof RLAvatarGroupTheme> & {

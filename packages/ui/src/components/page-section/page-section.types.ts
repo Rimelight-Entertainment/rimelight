@@ -1,7 +1,7 @@
 import type { InferThemeProps } from "../../resolver";
 import type { SlotRenderer } from "../../types";
 import type { RLButtonProps } from "../button/button.types";
-import type { RLPageSectionTheme } from "./page-section.theme";
+import type { RLPageSectionTheme } from "../../themes.generated";
 
 /** Page section props. */
 export type RLPageSectionProps = Omit<

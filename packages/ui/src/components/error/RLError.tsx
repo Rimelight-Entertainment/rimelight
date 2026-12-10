@@ -1,7 +1,7 @@
 import type { Component } from "solid-js";
 import { createMemo, For, Show } from "solid-js";
 import type { ErrorAction, ErrorStatusStyle, RLErrorProps } from "./error.types";
-import { RLErrorTheme } from "./error.theme";
+import { RLErrorTheme } from "../../themes.generated";
 import { getErrorStatus, isDevEnvironment, isHttpError } from "./http-error";
 import { uiT } from "../../locale";
 import { RLButton } from "../button/RLButton";

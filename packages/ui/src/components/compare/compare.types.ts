@@ -1,6 +1,6 @@
 import type { InferThemeProps } from "../../resolver";
 import type { SlotRenderer } from "../../types";
-import type { RLCompareTheme } from "./compare.theme";
+import type { RLCompareTheme } from "../../themes.generated";
 
 /** Corner placement for a before or after label. */
 export type CompareLabelPosition =

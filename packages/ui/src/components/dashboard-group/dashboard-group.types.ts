@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLDashboardGroupTheme } from "./dashboard-group.theme";
+import type { RLDashboardGroupTheme } from "../../themes.generated";
 
 /**
  * Horizontal row that lays out the sidebar and panels of a dashboard.

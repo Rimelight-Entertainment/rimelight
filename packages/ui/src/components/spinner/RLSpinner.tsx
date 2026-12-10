@@ -1,6 +1,6 @@
 import type { Component } from "solid-js";
 import type { RLSpinnerProps } from "./spinner.types";
-import { RLSpinnerTheme } from "./spinner.theme";
+import { RLSpinnerTheme } from "../../themes.generated";
 
 export const RLSpinner: Component<RLSpinnerProps> = (props) => {
   const { Tag, classes, rest, children, theme } = RLSpinnerTheme.setup(props);

@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLPricingTableTheme } from "./pricing-table.theme";
+import type { RLPricingTableTheme } from "../../themes.generated";
 
 /**
  * Props for the pricing table component.

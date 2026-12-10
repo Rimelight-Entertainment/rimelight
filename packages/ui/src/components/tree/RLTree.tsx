@@ -1,6 +1,6 @@
 import { For, Show, type Component } from "solid-js";
 import type { RLTreeProps, TreeItem, TreeSlotContext } from "./tree.types";
-import { RLTreeTheme } from "./tree.theme";
+import { RLTreeTheme } from "../../themes.generated";
 import { RLIcon } from "../icon/RLIcon";
 import { RLButton } from "../button/RLButton";
 import { createControllable } from "../../controllable";

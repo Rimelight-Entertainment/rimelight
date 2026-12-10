@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLPhoneMockupTheme } from "./phone-mockup.theme";
+import type { RLPhoneMockupTheme } from "../../themes.generated";
 
 /**
  * Phone mockup container.

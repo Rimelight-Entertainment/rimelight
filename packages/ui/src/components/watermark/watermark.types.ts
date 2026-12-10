@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLWatermarkTheme } from "./watermark.theme";
+import type { RLWatermarkTheme } from "../../themes.generated";
 
 /**
  * Watermark container.

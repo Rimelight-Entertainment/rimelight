@@ -35,10 +35,7 @@
     {
       "name": "labelPosition",
       "type": {
-        "enum": [
-          "start",
-          "end"
-        ]
+        "enum": ["start", "end"]
       },
       "default": "end",
       "description": "Label side relative to the track."
@@ -73,9 +70,7 @@
   "events": [
     {
       "name": "checkedChange",
-      "args": [
-        "checked: bool"
-      ],
+      "args": ["checked: bool"],
       "description": "Fires when the user toggles the switch."
     }
   ],
@@ -89,13 +84,7 @@
   "parts": [],
   "strings": [],
   "theme": {
-    "slots": [
-      "root",
-      "input",
-      "track",
-      "thumb",
-      "label"
-    ],
+    "slots": ["root", "input", "track", "thumb", "label"],
     "base": {
       "root": "inline-flex items-center gap-2 cursor-pointer select-none",
       "input": "absolute opacity-0 size-0 pointer-events-none peer",
@@ -108,6 +97,7 @@
       "label": "text-highlighted leading-none"
     },
     "variants": {
+      "color": "auto",
       "size": {
         "xs": {
           "track": "h-3 w-6",
@@ -152,14 +142,7 @@
     }
   },
   "seed": {
-    "slintProps": [
-      "checked",
-      "label-side",
-      "size",
-      "enabled",
-      "text",
-      "detail"
-    ],
+    "slintProps": ["checked", "label-side", "size", "enabled", "text", "detail"],
     "notes": "Slint Switch takes an optional detail line under the label; Media's Toggle wrapper was removed and Media uses the Switch."
   }
 }

@@ -42,10 +42,7 @@
     {
       "name": "layerType",
       "type": {
-        "enum": [
-          "header",
-          "banner"
-        ]
+        "enum": ["header", "banner"]
       },
       "default": "header",
       "description": "Layer role: a regular header or a banner stacked above it."
@@ -68,14 +65,7 @@
   "events": [],
   "controlled": [],
   "theme": {
-    "slots": [
-      "root",
-      "content",
-      "container",
-      "leading",
-      "center",
-      "trailing"
-    ],
+    "slots": ["root", "content", "container", "leading", "center", "trailing"],
     "base": {
       "root": "w-full",
       "content": "w-full",
@@ -100,7 +90,7 @@
       },
       "fixed": {
         "true": {
-          "root": "fixed top-0 left-0 right-0 z-50 transition-[top,transform,opacity] duration-300 ease-in-out data-[collapsed]:-translate-y-full"
+          "root": "top-0 left-0 right-0 z-50 transition-[top,transform,opacity] duration-300 ease-in-out data-[collapsed]:-translate-y-full"
         }
       }
     },

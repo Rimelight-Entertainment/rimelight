@@ -1,5 +1,5 @@
 import type { RLVideoProps } from "./video.types";
-import { RLVideoTheme } from "./video.theme";
+import { RLVideoTheme } from "../../themes.generated";
 import { createMemo, createSignal, Show, type Component } from "solid-js";
 import { RLButton } from "../button/RLButton";
 import { RLIcon } from "../icon/RLIcon";

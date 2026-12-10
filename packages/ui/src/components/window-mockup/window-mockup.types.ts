@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLWindowMockupTheme } from "./window-mockup.theme";
+import type { RLWindowMockupTheme } from "../../themes.generated";
 
 /**
  * Window mockup container.

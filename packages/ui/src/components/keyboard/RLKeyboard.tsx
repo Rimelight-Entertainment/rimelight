@@ -6,7 +6,7 @@ import type {
   RenderKey,
   RLKeyboardProps,
 } from "./keyboard.types";
-import { RLKeyboardTheme } from "./keyboard.theme";
+import { RLKeyboardTheme } from "../../themes.generated";
 
 const mainRows: Key[][] = [
   [

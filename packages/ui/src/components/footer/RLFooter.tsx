@@ -1,7 +1,7 @@
 import type { Component } from "solid-js";
 import { Show } from "solid-js";
 import type { RLFooterProps } from "./footer.types";
-import { RLFooterTheme } from "./footer.theme";
+import { RLFooterTheme } from "../../themes.generated";
 import { renderSlot } from "../../slot";
 
 export const RLFooter: Component<RLFooterProps> = (props) => {

@@ -1,5 +1,5 @@
 import type { RLThemeSelectorProps } from "./theme-selector.types";
-import { RLThemeSelectorTheme } from "./theme-selector.theme";
+import { RLThemeSelectorTheme } from "../../themes.generated";
 import { createSignal, onSettled, type Component } from "solid-js";
 import { RLSelect } from "../select/RLSelect";
 import { defineShortcuts } from "../../shortcuts";

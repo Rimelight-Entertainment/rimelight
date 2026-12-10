@@ -1,6 +1,6 @@
 import { createMemo, Show, type Component } from "solid-js";
 import type { RLSwitchProps } from "./switch.types";
-import { RLSwitchTheme } from "./switch.theme";
+import { RLSwitchTheme } from "../../themes.generated";
 import { createControllable } from "../../controllable";
 
 export const RLSwitch: Component<RLSwitchProps> = (props) => {

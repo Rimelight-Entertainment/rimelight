@@ -1,6 +1,6 @@
 import { createMemo, Show, type Component } from "solid-js";
 import type { RLSeparatorProps } from "./separator.types";
-import { RLSeparatorTheme } from "./separator.theme";
+import { RLSeparatorTheme } from "../../themes.generated";
 import { RLAvatar } from "../avatar/RLAvatar";
 import { RLIcon } from "../icon/RLIcon";
 import { renderSlot } from "../../slot";

@@ -18,10 +18,7 @@
     {
       "name": "orientation",
       "type": {
-        "enum": [
-          "horizontal",
-          "vertical"
-        ]
+        "enum": ["horizontal", "vertical"]
       },
       "default": "horizontal",
       "description": "Layout direction of the rating items."
@@ -121,13 +118,7 @@
     }
   ],
   "theme": {
-    "slots": [
-      "root",
-      "item",
-      "indicator",
-      "icon",
-      "emptyIcon"
-    ],
+    "slots": ["root", "item", "indicator", "icon", "emptyIcon"],
     "base": {
       "root": "inline-flex select-none",
       "item": [
@@ -139,6 +130,7 @@
       "emptyIcon": "absolute inset-0 overflow-hidden pointer-events-none flex items-center justify-start text-muted"
     },
     "variants": {
+      "color": "auto",
       "orientation": {
         "horizontal": {
           "root": "flex-row items-center gap-0.5"
@@ -167,7 +159,7 @@
       "readonly": {
         "true": {
           "root": "cursor-default",
-          "item": "cursor-default pointer-events-none"
+          "item": "pointer-events-none"
         }
       },
       "disabled": {

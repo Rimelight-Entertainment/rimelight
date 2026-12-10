@@ -1,7 +1,7 @@
 import type { SlotRenderer } from "../../types";
 import type { InferThemeProps } from "../../resolver";
 import type { RLAvatarProps } from "../avatar/avatar.types";
-import type { RLSeparatorTheme } from "./separator.theme";
+import type { RLSeparatorTheme } from "../../themes.generated";
 
 /**
  * Visual divider, optionally carrying a label, icon, or avatar.

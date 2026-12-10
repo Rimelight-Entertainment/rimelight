@@ -1,6 +1,6 @@
 import type { Component } from "solid-js";
 import type { RLInputRatingProps } from "./input-rating.types";
-import { RLInputRatingTheme } from "./input-rating.theme";
+import { RLInputRatingTheme } from "../../themes.generated";
 import { createMemo, createSignal, For } from "solid-js";
 import { RLIcon } from "../icon/RLIcon";
 import { createControllable } from "../../controllable";

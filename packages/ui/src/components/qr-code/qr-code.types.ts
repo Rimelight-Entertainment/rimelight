@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLQrCodeTheme } from "./qr-code.theme";
+import type { RLQrCodeTheme } from "../../themes.generated";
 
 /**
  * QR code container.

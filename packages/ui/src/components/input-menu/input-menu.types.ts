@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLInputMenuTheme } from "./input-menu.theme";
+import type { RLInputMenuTheme } from "../../themes.generated";
 
 export type InputMenuItem = {
   /** Text shown in the list and in the trigger. */

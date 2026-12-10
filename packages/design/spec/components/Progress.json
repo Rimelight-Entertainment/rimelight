@@ -46,15 +46,13 @@
   "parts": [],
   "strings": [],
   "theme": {
-    "slots": [
-      "root",
-      "indicator"
-    ],
+    "slots": ["root", "indicator"],
     "base": {
       "root": "relative w-full overflow-hidden rounded-full bg-muted shadow-inner",
       "indicator": "h-full w-[var(--rl-progress)] rounded-full transition-all duration-300 ease-in-out bg-[var(--rl-bg)]"
     },
     "variants": {
+      "color": "auto",
       "size": {
         "xs": {
           "root": "h-1"
@@ -80,12 +78,7 @@
     }
   },
   "seed": {
-    "slintProps": [
-      "value",
-      "indeterminate",
-      "tone",
-      "accessible-name"
-    ],
+    "slintProps": ["value", "indeterminate", "tone", "accessible-name"],
     "notes": "Same concept."
   }
 }

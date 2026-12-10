@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLDashboardSidebarToggleTheme } from "./dashboard-sidebar-toggle.theme";
+import type { RLDashboardSidebarToggleTheme } from "../../themes.generated";
 
 export type RLDashboardSidebarToggleProps = InferThemeProps<
   typeof RLDashboardSidebarToggleTheme

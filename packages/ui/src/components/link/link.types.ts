@@ -1,6 +1,6 @@
 import type { JSX } from "@solidjs/web";
 import type { InferThemeProps } from "../../resolver";
-import type { RLLinkTheme } from "./link.theme";
+import type { RLLinkTheme } from "../../themes.generated";
 
 /**
  * Navigation link. Renders an `<a>`, adds external-link handling and a screen-reader hint.

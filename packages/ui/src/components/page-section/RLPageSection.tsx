@@ -1,6 +1,6 @@
 import { For, Show, type Component } from "solid-js";
 import type { RLPageSectionProps } from "./page-section.types";
-import { RLPageSectionTheme } from "./page-section.theme";
+import { RLPageSectionTheme } from "../../themes.generated";
 import { RLIcon } from "../icon/RLIcon";
 import { RLButton } from "../button/RLButton";
 import { renderSlot } from "../../slot";

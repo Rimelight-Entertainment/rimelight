@@ -1,6 +1,6 @@
 import type { InferThemeProps } from "../../resolver";
 import type { SlotRenderer } from "../../types";
-import type { RLFormFieldTheme } from "./form-field.theme";
+import type { RLFormFieldTheme } from "../../themes.generated";
 
 export type RLFormFieldProps = InferThemeProps<typeof RLFormFieldTheme> & {
   /**

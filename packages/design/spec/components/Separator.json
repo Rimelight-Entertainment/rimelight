@@ -11,10 +11,7 @@
     {
       "name": "orientation",
       "type": {
-        "enum": [
-          "horizontal",
-          "vertical"
-        ]
+        "enum": ["horizontal", "vertical"]
       },
       "default": "horizontal",
       "description": "Direction of the rule."
@@ -58,11 +55,7 @@
     {
       "name": "type",
       "type": {
-        "enum": [
-          "solid",
-          "dashed",
-          "dotted"
-        ]
+        "enum": ["solid", "dashed", "dotted"]
       },
       "default": "solid",
       "description": "Line style."
@@ -70,11 +63,7 @@
     {
       "name": "position",
       "type": {
-        "enum": [
-          "start",
-          "center",
-          "end"
-        ]
+        "enum": ["start", "center", "end"]
       },
       "default": "center",
       "description": "Where the middle item sits."
@@ -87,14 +76,7 @@
   "parts": [],
   "strings": [],
   "theme": {
-    "slots": [
-      "root",
-      "border",
-      "container",
-      "icon",
-      "avatar",
-      "label"
-    ],
+    "slots": ["root", "border", "container", "icon", "avatar", "label"],
     "base": {
       "root": "flex items-center align-center text-center",
       "border": "border-[var(--rl-border)]",
@@ -104,6 +86,7 @@
       "label": "text-sm"
     },
     "variants": {
+      "color": "auto",
       "orientation": {
         "horizontal": {
           "root": "w-full flex-row",
@@ -126,10 +109,10 @@
           "label": "text-sm"
         },
         "lg": {
-          "label": "text-base"
+          "label": ""
         },
         "xl": {
-          "label": "text-lg"
+          "label": ""
         }
       },
       "position": {
@@ -284,11 +267,7 @@
     }
   },
   "seed": {
-    "slintProps": [
-      "label",
-      "vertical",
-      "on-sidebar"
-    ],
+    "slintProps": ["label", "vertical", "on-sidebar"],
     "notes": "The Slint ToolDivider (a vertical divider for ToolbarRow) is in toolbar.slint, not divider.slint; Media uses that one."
   }
 }

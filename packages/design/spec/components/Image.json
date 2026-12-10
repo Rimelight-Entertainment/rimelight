@@ -103,10 +103,7 @@
     {
       "name": "loading",
       "type": {
-        "enum": [
-          "eager",
-          "lazy"
-        ]
+        "enum": ["eager", "lazy"]
       },
       "default": "lazy",
       "description": "Native image loading strategy."
@@ -114,11 +111,7 @@
     {
       "name": "decoding",
       "type": {
-        "enum": [
-          "async",
-          "auto",
-          "sync"
-        ]
+        "enum": ["async", "auto", "sync"]
       },
       "default": "async",
       "description": "Native image decoding strategy."
@@ -193,15 +186,7 @@
     {
       "name": "fit",
       "type": {
-        "enum": [
-          "cover",
-          "contain",
-          "fill",
-          "none",
-          "scale-down",
-          "inside",
-          "outside"
-        ]
+        "enum": ["cover", "contain", "fill", "none", "scale-down", "inside", "outside"]
       },
       "default": "cover",
       "description": ""
@@ -209,10 +194,7 @@
     {
       "name": "colorLayer",
       "type": {
-        "enum": [
-          "light",
-          "dark"
-        ]
+        "enum": ["light", "dark"]
       },
       "default": "none",
       "description": ""
@@ -220,9 +202,7 @@
     {
       "name": "modalZoom",
       "type": {
-        "enum": [
-          "on"
-        ]
+        "enum": ["on"]
       },
       "default": "off",
       "description": ""
@@ -314,7 +294,7 @@
       "preview": "flex-1 min-h-0 flex items-center justify-center p-4 overflow-hidden",
       "previewPicture": "max-w-full max-h-[65vh] flex items-center justify-center overflow-hidden",
       "previewColorMode": "rl-image-color-mode max-w-full max-h-[65vh] relative flex items-center justify-center overflow-hidden",
-      "image": "object-contain max-w-full max-h-[65vh] rounded-lg",
+      "image": "object-contain object-contain max-w-full max-h-[65vh] rounded-lg",
       "divider": "border-default mx-4 mb-3 shrink-0",
       "fileInfo": "flex items-center justify-between gap-xl px-4 pb-4 shrink-0",
       "infoList": "flex flex-col gap-xs text-sm",
@@ -334,8 +314,7 @@
     "variants": {
       "fit": {
         "cover": {
-          "triggerImage": "object-cover",
-          "image": "object-cover"
+          "image": ""
         },
         "contain": {
           "triggerImage": "object-contain",
@@ -358,8 +337,7 @@
           "image": "object-contain"
         },
         "outside": {
-          "triggerImage": "object-cover",
-          "image": "object-cover"
+          "image": ""
         }
       },
       "colorLayer": {
@@ -370,12 +348,14 @@
         "dark": {
           "triggerImage": "rl-img-dark hidden",
           "image": "rl-img-dark hidden"
-        }
+        },
+        "none": {}
       },
       "modalZoom": {
         "on": {
           "image": "max-w-none max-h-none"
-        }
+        },
+        "off": {}
       }
     },
     "compoundVariants": [],

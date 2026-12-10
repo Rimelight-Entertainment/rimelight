@@ -1,7 +1,7 @@
 import type { Component } from "solid-js";
 import { createSignal, onSettled } from "solid-js";
 import type { RLShareProps } from "./share.types";
-import { RLShareTheme } from "./share.theme";
+import { RLShareTheme } from "../../themes.generated";
 import { RLButton } from "../button/RLButton";
 import { uiT } from "../../locale";
 

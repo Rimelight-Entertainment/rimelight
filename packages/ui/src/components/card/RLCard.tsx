@@ -1,6 +1,6 @@
 import { Show, type Component } from "solid-js";
 import type { RLCardProps } from "./card.types";
-import { RLCardTheme } from "./card.theme";
+import { RLCardTheme } from "../../themes.generated";
 import { RLImage } from "../image/RLImage";
 import { renderSlot } from "../../slot";
 

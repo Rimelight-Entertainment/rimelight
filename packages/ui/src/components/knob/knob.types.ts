@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLKnobTheme } from "./knob.theme";
+import type { RLKnobTheme } from "../../themes.generated";
 
 /**
  * Rotary control for selecting a value.

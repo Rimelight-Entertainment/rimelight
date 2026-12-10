@@ -2,7 +2,7 @@ import type { Component } from "solid-js";
 import { Show } from "solid-js";
 import type { RLBadgeProps } from "./badge.types";
 import type { RLAvatarProps } from "../avatar/avatar.types";
-import { RLBadgeTheme } from "./badge.theme";
+import { RLBadgeTheme } from "../../themes.generated";
 import { RLIcon } from "../icon/RLIcon";
 import { RLAvatar } from "../avatar/RLAvatar";
 import { renderSlot } from "../../slot";

@@ -1,5 +1,5 @@
 import type { RLSliderProps } from "./slider.types";
-import { RLSliderTheme } from "./slider.theme";
+import { RLSliderTheme } from "../../themes.generated";
 import { createMemo, type Component } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { createControllable } from "../../controllable";

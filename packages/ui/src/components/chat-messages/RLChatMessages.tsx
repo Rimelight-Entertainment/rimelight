@@ -1,6 +1,6 @@
 import type { Component } from "solid-js";
 import type { RLChatMessagesProps } from "./chat-messages.types";
-import { RLChatMessagesTheme } from "./chat-messages.theme";
+import { RLChatMessagesTheme } from "../../themes.generated";
 import { uiT } from "../../locale";
 
 const OMIT_KEYS = ["aria-label"] as const;

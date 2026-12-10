@@ -7,7 +7,7 @@ import type {
   CarouselStateClassesOptions,
   RLCarouselProps,
 } from "./carousel.types";
-import { RLCarouselTheme } from "./carousel.theme";
+import { RLCarouselTheme } from "../../themes.generated";
 import { RLButton } from "../button/RLButton";
 import { RLImage } from "../image/RLImage";
 import { children, createEffect, createMemo, createSignal, For, onSettled, Show } from "solid-js";

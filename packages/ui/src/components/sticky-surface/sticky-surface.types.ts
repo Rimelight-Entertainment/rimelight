@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLStickySurfaceTheme } from "./sticky-surface.theme";
+import type { RLStickySurfaceTheme } from "../../themes.generated";
 
 export type RLStickySurfaceProps = Omit<
   InferThemeProps<typeof RLStickySurfaceTheme>,

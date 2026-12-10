@@ -1,7 +1,7 @@
 import { createMemo, createSignal, For, Show, type Component } from "solid-js";
 import { RLButton } from "../button/RLButton";
 import { uiT } from "../../locale";
-import { RLPackageManagersTheme } from "./package-managers.theme";
+import { RLPackageManagersTheme } from "../../themes.generated";
 import { buildCommand, DEFAULT_MANAGERS, nextTabIndex } from "./package-managers.helpers";
 import type { Manager, RLPackageManagersProps } from "./package-managers.types";
 

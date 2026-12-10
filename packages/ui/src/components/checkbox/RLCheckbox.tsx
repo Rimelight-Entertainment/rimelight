@@ -1,5 +1,5 @@
 import type { RLCheckboxProps } from "./checkbox.types";
-import { RLCheckboxTheme } from "./checkbox.theme";
+import { RLCheckboxTheme } from "../../themes.generated";
 import { createSignal, Show, type Component } from "solid-js";
 import { RLIcon } from "../icon/RLIcon";
 import { renderSlot } from "../../slot";

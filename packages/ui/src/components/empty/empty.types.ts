@@ -2,7 +2,7 @@ import type { JSX } from "@solidjs/web";
 import type { InferThemeProps } from "../../resolver";
 import type { RLAvatarProps } from "../avatar/avatar.types";
 import type { RLButtonProps } from "../button/button.types";
-import type { RLEmptyTheme } from "./empty.theme";
+import type { RLEmptyTheme } from "../../themes.generated";
 
 /**
  * Action rendered as a button in the empty state. Extends the button props.

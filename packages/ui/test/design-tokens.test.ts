@@ -122,11 +122,11 @@ describe("control heights come from the design sizes (ST3.4)", () => {
   it("Button and Input heights reference the control size tokens", async () => {
     const { readFileSync } = await import("node:fs");
     const button = readFileSync(
-      new URL("../src/components/button/button.theme.ts", import.meta.url),
+      new URL("../../design/spec/components/Button.json", import.meta.url),
       "utf8",
     );
     const input = readFileSync(
-      new URL("../src/components/input/input.theme.ts", import.meta.url),
+      new URL("../../design/spec/components/Input.json", import.meta.url),
       "utf8",
     );
     for (const z of ["xs", "sm", "md", "lg", "xl"]) {
@@ -143,10 +143,10 @@ describe("sized controls take their height from the control size tokens (ST3.4)"
   it("Select, Textarea, InputMenu and Tabs heights reference the control size tokens", async () => {
     const { readFileSync } = await import("node:fs");
     const files = {
-      select: "../src/components/select/select.theme.ts",
-      textarea: "../src/components/textarea/textarea.theme.ts",
-      inputMenu: "../src/components/input-menu/input-menu.theme.ts",
-      tabs: "../src/components/tabs/tabs.theme.ts",
+      select: "../../design/spec/components/Select.json",
+      textarea: "../../design/spec/components/Textarea.json",
+      inputMenu: "../../design/spec/components/InputMenu.json",
+      tabs: "../../design/spec/components/Tabs.json",
     };
     for (const [name, path] of Object.entries(files)) {
       const source = readFileSync(new URL(path, import.meta.url), "utf8");

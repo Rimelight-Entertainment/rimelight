@@ -1,6 +1,6 @@
 import type { InferThemeProps } from "../../resolver";
 import type { ThemeColor } from "../../types";
-import type { RLRouteAnnouncerTheme } from "./route-announcer.theme";
+import type { RLRouteAnnouncerTheme } from "../../themes.generated";
 
 export type RouteAnnouncerProgressSize = "xs" | "sm" | "md" | "lg" | "xl";
 

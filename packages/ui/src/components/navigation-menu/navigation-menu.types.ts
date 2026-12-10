@@ -1,7 +1,7 @@
 import type { JSX } from "@solidjs/web";
 import type { SlotRenderer } from "../../types";
 import type { InferThemeProps } from "../../resolver";
-import type { RLNavigationMenuTheme } from "./navigation-menu.theme";
+import type { RLNavigationMenuTheme } from "../../themes.generated";
 
 export interface NavigationMenuChildItem {
   /**

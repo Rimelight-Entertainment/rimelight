@@ -14,7 +14,7 @@ import {
   rgbToHsl,
 } from "../color-picker/color";
 import { areaBackground } from "./color-area.helpers";
-import { RLColorAreaTheme } from "./color-area.theme";
+import { RLColorAreaTheme } from "../../themes.generated";
 import type {
   RLColorAreaChannel,
   RLColorAreaChannelState,

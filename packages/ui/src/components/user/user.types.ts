@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLUserTheme } from "./user.theme";
+import type { RLUserTheme } from "../../themes.generated";
 
 /**
  * Props for the user component.

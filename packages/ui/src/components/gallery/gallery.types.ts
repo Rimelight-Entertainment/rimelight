@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLGalleryTheme } from "./gallery.theme";
+import type { RLGalleryTheme } from "../../themes.generated";
 
 /**
  * Gallery container.

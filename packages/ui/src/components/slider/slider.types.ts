@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLSliderTheme } from "./slider.theme";
+import type { RLSliderTheme } from "../../themes.generated";
 
 export type RLSliderProps = Omit<
   InferThemeProps<typeof RLSliderTheme>,

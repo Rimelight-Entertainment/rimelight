@@ -1,6 +1,6 @@
 import type { SlotRenderer, ThemeColor } from "../../types";
 import type { InferThemeProps } from "../../resolver";
-import type { RLSelectTheme } from "./select.theme";
+import type { RLSelectTheme } from "../../themes.generated";
 
 export interface SelectItem {
   label?: string;

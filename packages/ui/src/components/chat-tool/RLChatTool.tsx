@@ -1,6 +1,6 @@
 import type { Component } from "solid-js";
 import type { RLChatToolProps } from "./chat-tool.types";
-import { RLChatToolTheme } from "./chat-tool.theme";
+import { RLChatToolTheme } from "../../themes.generated";
 import { uiT } from "../../locale";
 
 const OMIT_KEYS = ["toolName", "status", "defaultOpen"] as const;

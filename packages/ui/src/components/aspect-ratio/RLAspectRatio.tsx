@@ -1,6 +1,6 @@
 import type { Component } from "solid-js";
 import type { RLAspectRatioProps } from "./aspect-ratio.types";
-import { RLAspectRatioTheme } from "./aspect-ratio.theme";
+import { RLAspectRatioTheme } from "../../themes.generated";
 
 const OMIT_KEYS = ["ratio"] as const;
 

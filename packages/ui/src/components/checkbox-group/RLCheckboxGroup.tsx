@@ -4,7 +4,7 @@ import type {
   CheckboxGroupItemObject,
   RLCheckboxGroupProps,
 } from "./checkbox-group.types";
-import { RLCheckboxGroupTheme } from "./checkbox-group.theme";
+import { RLCheckboxGroupTheme } from "../../themes.generated";
 import { createMemo, createSignal, For, omit, Show } from "solid-js";
 import { RLCheckbox } from "../checkbox/RLCheckbox";
 import type { CheckboxLayout } from "../checkbox/checkbox.types";

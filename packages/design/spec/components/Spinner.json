@@ -28,13 +28,12 @@
   "parts": [],
   "strings": [],
   "theme": {
-    "slots": [
-      "root"
-    ],
+    "slots": ["root"],
     "base": {
-      "root": "animate-spin shrink-0 rounded-full border-2 border-t-transparent text-current border-current"
+      "root": "animate-spin shrink-0 rounded-full border-2 text-current border-current border-t-transparent"
     },
     "variants": {
+      "color": "auto",
       "size": {
         "xs": {
           "root": "size-3"
@@ -60,11 +59,7 @@
     }
   },
   "seed": {
-    "slintProps": [
-      "size",
-      "running",
-      "ink"
-    ],
+    "slintProps": ["size", "running", "ink"],
     "notes": "Same concept."
   }
 }

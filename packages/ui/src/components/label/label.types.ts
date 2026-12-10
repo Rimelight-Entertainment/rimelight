@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLLabelTheme } from "./label.theme";
+import type { RLLabelTheme } from "../../themes.generated";
 
 export type RLLabelProps = InferThemeProps<typeof RLLabelTheme> & {
   /**

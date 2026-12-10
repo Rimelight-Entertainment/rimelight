@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLKeyboardTheme } from "./keyboard.theme";
+import type { RLKeyboardTheme } from "../../themes.generated";
 
 export interface HighlightGroup {
   keys: string[];

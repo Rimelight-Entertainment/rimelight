@@ -11,15 +11,7 @@
     {
       "name": "variant",
       "type": {
-        "enum": [
-          "solid",
-          "outline",
-          "soft",
-          "subtle",
-          "ghost",
-          "link",
-          "unstyled"
-        ]
+        "enum": ["solid", "outline", "soft", "subtle", "ghost", "link", "unstyled"]
       },
       "default": "solid",
       "description": "Visual style. The colour comes from `color`. The legacy `primary`/`secondary`/`danger` values are removed (D6)."
@@ -39,12 +31,7 @@
     {
       "name": "shape",
       "type": {
-        "enum": [
-          "rounded",
-          "pill",
-          "square",
-          "bare"
-        ]
+        "enum": ["rounded", "pill", "square", "bare"]
       },
       "default": "rounded",
       "description": "`square` is applied automatically to icon-only buttons."
@@ -52,14 +39,7 @@
     {
       "name": "justify",
       "type": {
-        "enum": [
-          "start",
-          "center",
-          "end",
-          "between",
-          "around",
-          "evenly"
-        ]
+        "enum": ["start", "center", "end", "between", "around", "evenly"]
       },
       "default": "center",
       "description": "Content alignment inside the button."
@@ -121,15 +101,7 @@
     {
       "name": "activeVariant",
       "type": {
-        "enum": [
-          "solid",
-          "outline",
-          "soft",
-          "subtle",
-          "ghost",
-          "link",
-          "unstyled"
-        ]
+        "enum": ["solid", "outline", "soft", "subtle", "ghost", "link", "unstyled"]
       },
       "default": "solid",
       "description": "Variant used while `active`."
@@ -151,9 +123,7 @@
       "type": "bool",
       "default": false,
       "description": "Sets `loading` from the promise returned by the click handler.",
-      "platforms": [
-        "web"
-      ],
+      "platforms": ["web"],
       "reason": "Depends on a JavaScript promise returned by the click handler; native code sets `loading` itself."
     },
     {
@@ -165,11 +135,7 @@
     {
       "name": "type",
       "type": {
-        "enum": [
-          "button",
-          "submit",
-          "reset"
-        ]
+        "enum": ["button", "submit", "reset"]
       },
       "default": "button",
       "description": "Button type when not a link. `submit` and `reset` only act inside a Form."
@@ -207,15 +173,7 @@
     {
       "name": "current",
       "type": {
-        "enum": [
-          "page",
-          "step",
-          "location",
-          "date",
-          "time",
-          "true",
-          "false"
-        ]
+        "enum": ["page", "step", "location", "date", "time", "true", "false"]
       },
       "default": "page",
       "description": "Value of `aria-current` when the link is the current item."
@@ -225,9 +183,7 @@
       "type": "bool",
       "default": true,
       "description": "Prefixes internal hrefs with the current locale.",
-      "platforms": [
-        "web"
-      ],
+      "platforms": ["web"],
       "reason": "Web routing only; the native app routes its own locale."
     },
     {
@@ -260,9 +216,7 @@
     },
     {
       "name": "keyDown",
-      "args": [
-        "key: string"
-      ],
+      "args": ["key: string"],
       "description": "Fires on a key press while the button has focus."
     }
   ],
@@ -270,14 +224,7 @@
   "parts": [],
   "strings": [],
   "theme": {
-    "slots": [
-      "root",
-      "label",
-      "leadingIcon",
-      "leadingAvatar",
-      "trailingIcon",
-      "externalHint"
-    ],
+    "slots": ["root", "label", "leadingIcon", "leadingAvatar", "trailingIcon", "externalHint"],
     "base": {
       "root": [
         "font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75",
@@ -291,6 +238,7 @@
       "externalHint": "sr-only"
     },
     "variants": {
+      "color": "auto",
       "fieldGroup": {
         "horizontal": {
           "root": "first:rounded-e-none last:rounded-s-none [&:not(:first-child):not(:last-child)]:rounded-none [&:not(:first-child)]:-ms-px focus-visible:z-[1]"
@@ -420,14 +368,11 @@
         "color": "neutral",
         "variant": "link",
         "class": {
-          "root": "text-muted hover:text-default active:text-default disabled:text-muted aria-disabled:text-muted focus:outline-none focus-visible:ring-inset focus-visible:ring-2 focus-visible:ring-inverted"
+          "root": "hover:text-default active:text-default focus:outline-none focus-visible:ring-inset focus-visible:ring-2 focus-visible:ring-inverted"
         }
       },
       {
-        "shape": [
-          "rounded",
-          "pill"
-        ],
+        "shape": ["rounded", "pill"],
         "size": "xs",
         "class": {
           "root": "h-[var(--rl-size-control-xs)] px-2"
@@ -441,10 +386,7 @@
         }
       },
       {
-        "shape": [
-          "rounded",
-          "pill"
-        ],
+        "shape": ["rounded", "pill"],
         "size": "sm",
         "class": {
           "root": "h-[var(--rl-size-control-sm)] px-2.5"
@@ -458,10 +400,7 @@
         }
       },
       {
-        "shape": [
-          "rounded",
-          "pill"
-        ],
+        "shape": ["rounded", "pill"],
         "size": "md",
         "class": {
           "root": "h-[var(--rl-size-control-md)] px-2.5"
@@ -475,10 +414,7 @@
         }
       },
       {
-        "shape": [
-          "rounded",
-          "pill"
-        ],
+        "shape": ["rounded", "pill"],
         "size": "lg",
         "class": {
           "root": "h-[var(--rl-size-control-lg)] px-3"
@@ -492,10 +428,7 @@
         }
       },
       {
-        "shape": [
-          "rounded",
-          "pill"
-        ],
+        "shape": ["rounded", "pill"],
         "size": "xl",
         "class": {
           "root": "h-[var(--rl-size-control-xl)] px-3"

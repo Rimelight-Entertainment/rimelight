@@ -1,7 +1,7 @@
 import type { JSX, ValidComponent } from "@solidjs/web";
 import type { SlotRenderer, ThemeColor } from "../../types";
 import type { InferThemeProps } from "../../resolver";
-import type { RLContextMenuTheme } from "./context-menu.theme";
+import type { RLContextMenuTheme } from "../../themes.generated";
 
 export type ContextMenuAlign = "start" | "center" | "end";
 export type ContextMenuPlacement = "top" | "right" | "bottom" | "left";

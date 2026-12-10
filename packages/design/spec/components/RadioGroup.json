@@ -29,10 +29,7 @@
     {
       "name": "orientation",
       "type": {
-        "enum": [
-          "horizontal",
-          "vertical"
-        ]
+        "enum": ["horizontal", "vertical"]
       },
       "default": "vertical",
       "description": "Direction of the options."
@@ -93,9 +90,7 @@
   "events": [
     {
       "name": "valueChange",
-      "args": [
-        "value: string"
-      ],
+      "args": ["value: string"],
       "description": "Fires when the selection changes."
     }
   ],
@@ -109,16 +104,7 @@
   "parts": [],
   "strings": [],
   "theme": {
-    "slots": [
-      "root",
-      "item",
-      "input",
-      "control",
-      "indicator",
-      "body",
-      "label",
-      "description"
-    ],
+    "slots": ["root", "item", "input", "control", "indicator", "body", "label", "description"],
     "base": {
       "root": "flex",
       "item": "group relative flex items-start gap-2 cursor-pointer select-none data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50",
@@ -130,6 +116,7 @@
       "description": "text-sm text-muted"
     },
     "variants": {
+      "color": "auto",
       "orientation": {
         "horizontal": {
           "root": "flex-row flex-wrap gap-4"

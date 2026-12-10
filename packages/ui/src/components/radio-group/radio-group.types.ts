@@ -1,6 +1,6 @@
 import type { JSX } from "@solidjs/web";
 import type { InferThemeProps } from "../../resolver";
-import type { RLRadioGroupTheme } from "./radio-group.theme";
+import type { RLRadioGroupTheme } from "../../themes.generated";
 
 /**
  * A single selectable option in a radio group.

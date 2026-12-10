@@ -2,7 +2,7 @@ import type { JSX } from "@solidjs/web";
 import type { InferThemeProps } from "../../resolver";
 import type { SlotRenderer } from "../../types";
 import type { RLButtonProps } from "../button/button.types";
-import type { RLCarouselTheme } from "./carousel.theme";
+import type { RLCarouselTheme } from "../../themes.generated";
 
 export interface CarouselSlide {
   /** Image source for an object-shaped item. */
@@ -53,6 +53,12 @@ export type RLCarouselProps<T = unknown> = Omit<
    * List of items to render in the carousel. When omitted, `children` render the slides.
    */
   items?: T[] | undefined;
+
+  /**
+   * Places the arrows and dots inside the slides or outside them.
+   * @default "outside"
+   */
+  controls?: "inside" | "outside" | undefined;
 
   /**
    * Button configuration for the previous arrow. Setting `prev` or `next` also shows the arrows.

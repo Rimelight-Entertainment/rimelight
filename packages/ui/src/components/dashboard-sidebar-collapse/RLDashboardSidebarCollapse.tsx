@@ -1,6 +1,6 @@
 import type { Component } from "solid-js";
 import type { RLDashboardSidebarCollapseProps } from "./dashboard-sidebar-collapse.types";
-import { RLDashboardSidebarCollapseTheme } from "./dashboard-sidebar-collapse.theme";
+import { RLDashboardSidebarCollapseTheme } from "../../themes.generated";
 import { RLIcon } from "../icon/RLIcon";
 import { uiT } from "../../locale";
 

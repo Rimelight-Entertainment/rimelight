@@ -59,15 +59,7 @@
     {
       "name": "current",
       "type": {
-        "enum": [
-          "page",
-          "step",
-          "location",
-          "date",
-          "time",
-          "true",
-          "false"
-        ]
+        "enum": ["page", "step", "location", "date", "time", "true", "false"]
       },
       "default": "page",
       "description": "Value of `aria-current` when current."
@@ -89,9 +81,7 @@
       "type": "bool",
       "default": true,
       "description": "Prefixes internal hrefs with the current locale.",
-      "platforms": [
-        "web"
-      ],
+      "platforms": ["web"],
       "reason": "Web routing only."
     },
     {
@@ -123,13 +113,7 @@
   "parts": [],
   "strings": [],
   "theme": {
-    "slots": [
-      "root",
-      "label",
-      "leadingIcon",
-      "trailingIcon",
-      "externalHint"
-    ],
+    "slots": ["root", "label", "leadingIcon", "trailingIcon", "externalHint"],
     "base": {
       "root": "outline-primary/25 focus-visible:outline-3 rounded-md inline-flex items-center gap-1 leading-none transition-colors",
       "leadingIcon": "-translate-y-[1.5px]",
@@ -141,6 +125,14 @@
         "true": {
           "root": "cursor-not-allowed opacity-75"
         }
+      },
+      "unstyled": {
+        "true": {},
+        "false": {}
+      },
+      "active": {
+        "true": {},
+        "false": {}
       }
     },
     "compoundVariants": [
@@ -181,11 +173,7 @@
     }
   },
   "seed": {
-    "slintProps": [
-      "text",
-      "external",
-      "on-sidebar"
-    ],
+    "slintProps": ["text", "external", "on-sidebar"],
     "notes": "Slint Link has role button (no link role in Slint)."
   }
 }

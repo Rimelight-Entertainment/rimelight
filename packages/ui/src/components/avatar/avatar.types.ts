@@ -1,8 +1,7 @@
 import type { JSX } from "@solidjs/web";
 import type { InferThemeProps } from "../../resolver";
 import type { SlotRenderer } from "../../types";
-import type { RLChipProps } from "../chip/chip.types";
-import type { RLAvatarTheme } from "./avatar.theme";
+import type { RLAvatarTheme } from "../../themes.generated";
 
 export type RLAvatarProps = InferThemeProps<typeof RLAvatarTheme> & {
   /**
@@ -32,10 +31,21 @@ export type RLAvatarProps = InferThemeProps<typeof RLAvatarTheme> & {
    */
   text?: string | undefined;
   /**
-   * Chip (indicator) configuration. `true` renders an inset chip.
-   * @default false
+   * Short text bubble on a corner of the avatar, for example a count or a role. Empty shows none.
+   * Badge takes the corner when `badge` is set.
+   * @default undefined
    */
-  chip?: boolean | RLChipProps | undefined;
+  indicator?: string | undefined;
+  /**
+   * Corner the indicator sits on.
+   * @default "top-right"
+   */
+  indicatorPosition?: "top-right" | "bottom-right" | "top-left" | "bottom-left" | undefined;
+  /**
+   * Colour of the indicator.
+   * @default "primary"
+   */
+  indicatorColor?: string | undefined;
   /**
    * Badge content. A string or number is rendered as text; `true` renders an empty badge.
    * @default false

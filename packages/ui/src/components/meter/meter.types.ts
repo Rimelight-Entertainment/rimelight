@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLMeterTheme } from "./meter.theme";
+import type { RLMeterTheme } from "../../themes.generated";
 
 /**
  * Displays a scalar measurement within a known range.

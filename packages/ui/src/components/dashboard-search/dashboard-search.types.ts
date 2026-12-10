@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLDashboardSearchTheme } from "./dashboard-search.theme";
+import type { RLDashboardSearchTheme } from "../../themes.generated";
 
 export type RLDashboardSearchProps = InferThemeProps<typeof RLDashboardSearchTheme> & {
   /**

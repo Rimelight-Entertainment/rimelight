@@ -1,6 +1,6 @@
 import type { Component } from "solid-js";
 import type { RLTextareaProps } from "./textarea.types";
-import { RLTextareaTheme } from "./textarea.theme";
+import { RLTextareaTheme } from "../../themes.generated";
 import { createControllable } from "../../controllable";
 
 export const RLTextarea: Component<RLTextareaProps> = (props) => {

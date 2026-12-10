@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLScrollToTopTheme } from "./scroll-to-top.theme";
+import type { RLScrollToTopTheme } from "../../themes.generated";
 
 export type ScrollState = {
   isVisible: boolean;

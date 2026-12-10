@@ -1,7 +1,7 @@
 import type { SlotRenderer, ThemeColor } from "../../types";
 import type { CheckboxSide, CheckboxSize } from "../checkbox/checkbox.types";
 import type { InferThemeProps } from "../../resolver";
-import type { RLCheckboxGroupTheme } from "./checkbox-group.theme";
+import type { RLCheckboxGroupTheme } from "../../themes.generated";
 
 export type CheckboxGroupItemValue = string | number;
 

@@ -1,6 +1,6 @@
 import type { Component } from "solid-js";
 import type { RLWindowMockupProps } from "./window-mockup.types";
-import { RLWindowMockupTheme } from "./window-mockup.theme";
+import { RLWindowMockupTheme } from "../../themes.generated";
 
 export const RLWindowMockup: Component<RLWindowMockupProps> = (props) => {
   const { Tag, classes, rest, children, theme } = RLWindowMockupTheme.setup(props);

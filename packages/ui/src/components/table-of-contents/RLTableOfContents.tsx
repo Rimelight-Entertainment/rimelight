@@ -1,5 +1,5 @@
 import type { RLTableOfContentsProps, TableOfContentsHeading } from "./table-of-contents.types";
-import { RLTableOfContentsTheme } from "./table-of-contents.theme";
+import { RLTableOfContentsTheme } from "../../themes.generated";
 import { createMemo, createSignal, For, onSettled, Show, type Component } from "solid-js";
 import { RLIcon } from "../icon/RLIcon";
 import { RLLink } from "../link/RLLink";

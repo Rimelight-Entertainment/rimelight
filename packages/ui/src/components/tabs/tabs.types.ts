@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLTabsTheme } from "./tabs.theme";
+import type { RLTabsTheme } from "../../themes.generated";
 
 export interface TabItem {
   /**

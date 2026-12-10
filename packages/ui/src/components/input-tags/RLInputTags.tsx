@@ -1,5 +1,5 @@
 import type { RLInputTagsProps, TagItem } from "./input-tags.types";
-import { RLInputTagsTheme } from "./input-tags.theme";
+import { RLInputTagsTheme } from "../../themes.generated";
 import { createMemo, createSignal, For, Show, type Component } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { uiT } from "../../locale";

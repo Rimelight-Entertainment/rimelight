@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLSpoilerTheme } from "./spoiler.theme";
+import type { RLSpoilerTheme } from "../../themes.generated";
 
 /**
  * Props for the spoiler component.

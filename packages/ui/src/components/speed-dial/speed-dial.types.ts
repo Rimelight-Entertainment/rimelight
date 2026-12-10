@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLSpeedDialTheme } from "./speed-dial.theme";
+import type { RLSpeedDialTheme } from "../../themes.generated";
 
 /**
  * Speed dial: a floating button that expands into a set of related actions.

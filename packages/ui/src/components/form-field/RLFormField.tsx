@@ -1,7 +1,7 @@
 import type { Component } from "solid-js";
 import { Show } from "solid-js";
 import type { RLFormFieldProps } from "./form-field.types";
-import { RLFormFieldTheme } from "./form-field.theme";
+import { RLFormFieldTheme } from "../../themes.generated";
 import { RLLabel } from "../label/RLLabel";
 import { renderSlot } from "../../slot";
 

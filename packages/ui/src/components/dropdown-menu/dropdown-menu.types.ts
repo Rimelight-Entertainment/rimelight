@@ -1,7 +1,7 @@
 import type { JSX } from "@solidjs/web";
 import type { InferThemeProps } from "../../resolver";
 import type { SlotRenderer, ThemeColor } from "../../types";
-import type { RLDropdownMenuTheme } from "./dropdown-menu.theme";
+import type { RLDropdownMenuTheme } from "../../themes.generated";
 
 export interface DropdownMenuItem {
   label?: string | undefined;

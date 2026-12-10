@@ -1,7 +1,7 @@
 import type { RLInputNumberProps } from "./input-number.types";
-import { RLInputNumberTheme } from "./input-number.theme";
+import { RLInputNumberTheme } from "../../themes.generated";
 import { createMemo, type Component } from "solid-js";
-import { RLInputTheme } from "../input/input.theme";
+import { RLInputTheme } from "../../themes.generated";
 import { RLIcon } from "../icon/RLIcon";
 import { RLButton } from "../button/RLButton";
 import { createControllable } from "../../controllable";

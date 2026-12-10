@@ -11,11 +11,7 @@
     {
       "name": "type",
       "type": {
-        "enum": [
-          "date",
-          "month",
-          "year"
-        ]
+        "enum": ["date", "month", "year"]
       },
       "default": "date",
       "description": "Granularity. Month and year start in the matching view."
@@ -111,13 +107,15 @@
       "description": "First day of the week, 0 = Sunday. Web derives it from locale when unset (review)."
     },
     {
+      "name": "weekNumbers",
+      "type": "bool",
+      "default": false,
+      "description": "Adds a leading week-number cell to each row in day view. Widens the grid to eight columns."
+    },
+    {
       "name": "weekdayFormat",
       "type": {
-        "enum": [
-          "narrow",
-          "short",
-          "long"
-        ]
+        "enum": ["narrow", "short", "long"]
       },
       "default": "narrow",
       "description": "Weekday labels format."
@@ -199,9 +197,7 @@
       "type": "callback",
       "default": "",
       "description": "Custom previous page date.",
-      "platforms": [
-        "web"
-      ],
+      "platforms": ["web"],
       "reason": "Function prop; web only until decided (review O-16)."
     },
     {
@@ -209,9 +205,7 @@
       "type": "callback",
       "default": "",
       "description": "Custom next page date.",
-      "platforms": [
-        "web"
-      ],
+      "platforms": ["web"],
       "reason": "Function prop; web only until decided (review O-16)."
     }
   ],
@@ -219,42 +213,12 @@
     {
       "name": "CalendarDay",
       "fields": [
-        [
-          "date",
-          "date",
-          "",
-          "The day."
-        ],
-        [
-          "selected",
-          "bool",
-          false,
-          "Part of the selection."
-        ],
-        [
-          "today",
-          "bool",
-          false,
-          "Today."
-        ],
-        [
-          "inMonth",
-          "bool",
-          true,
-          "Belongs to the month shown."
-        ],
-        [
-          "disabled",
-          "bool",
-          false,
-          "Cannot be selected."
-        ],
-        [
-          "unavailable",
-          "bool",
-          false,
-          "Shown but not selectable."
-        ]
+        ["date", "date", "", "The day."],
+        ["selected", "bool", false, "Part of the selection."],
+        ["today", "bool", false, "Today."],
+        ["inMonth", "bool", true, "Belongs to the month shown."],
+        ["disabled", "bool", false, "Cannot be selected."],
+        ["unavailable", "bool", false, "Shown but not selectable."]
       ]
     }
   ],
@@ -399,6 +363,7 @@
       "srLabel": "sr-only"
     },
     "variants": {
+      "color": "auto",
       "variant": {
         "solid": {
           "cellTrigger": "[&[aria-selected=true]]:bg-[var(--rl-bg)] [&[aria-selected=true]]:text-inverted [&[data-today]:not([aria-selected=true])]:text-[var(--rl-text)] [&[data-highlighted]]:bg-[var(--rl-bg)]/20 hover:[&:not([aria-selected=true])]:bg-[var(--rl-bg)]/20"
@@ -419,7 +384,7 @@
           "cell": "text-xs",
           "cellWeek": "text-xs",
           "weekDay": "text-[10px]",
-          "body": "space-y-2 pt-2"
+          "body": ""
         },
         "sm": {
           "headingLabel": "text-xs",
@@ -459,7 +424,8 @@
           "gridRow": "grid-cols-4",
           "cellTrigger": "rounded-md"
         }
-      }
+      },
+      "weekNumbers": {}
     },
     "compoundVariants": [
       {
@@ -534,50 +500,35 @@
       },
       {
         "size": "xs",
-        "view": [
-          "month",
-          "year"
-        ],
+        "view": ["month", "year"],
         "class": {
           "cellTrigger": "h-6 px-2"
         }
       },
       {
         "size": "sm",
-        "view": [
-          "month",
-          "year"
-        ],
+        "view": ["month", "year"],
         "class": {
           "cellTrigger": "h-7 px-2"
         }
       },
       {
         "size": "md",
-        "view": [
-          "month",
-          "year"
-        ],
+        "view": ["month", "year"],
         "class": {
           "cellTrigger": "h-8 px-3"
         }
       },
       {
         "size": "lg",
-        "view": [
-          "month",
-          "year"
-        ],
+        "view": ["month", "year"],
         "class": {
           "cellTrigger": "h-9 px-4"
         }
       },
       {
         "size": "xl",
-        "view": [
-          "month",
-          "year"
-        ],
+        "view": ["month", "year"],
         "class": {
           "cellTrigger": "h-10 px-5"
         }

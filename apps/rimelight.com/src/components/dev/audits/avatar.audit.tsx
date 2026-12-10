@@ -106,28 +106,32 @@ export const AvatarSandbox = (): JSX.Element => {
           alt={t("app.text.benjamin-canac")}
           size={size()}
           color={color()}
-          chip={showChip() ? { inset: true, color: chipColor() } : undefined}
+          indicator={showChip() ? "1" : undefined}
+          indicatorColor={chipColor()}
         />
 
         <RLAvatar
           alt={t("app.text.john-doe")}
           size={size()}
           color={color()}
-          chip={showChip() ? { inset: true, color: chipColor() } : undefined}
+          indicator={showChip() ? "1" : undefined}
+          indicatorColor={chipColor()}
         />
 
         <RLAvatar
           icon="star"
           size={size()}
           color={color()}
-          chip={showChip() ? { inset: true, color: chipColor() } : undefined}
+          indicator={showChip() ? "1" : undefined}
+          indicatorColor={chipColor()}
         />
 
         <RLAvatar
           text="+5"
           size={size()}
           color={color()}
-          chip={showChip() ? { inset: true, color: chipColor() } : undefined}
+          indicator={showChip() ? "1" : undefined}
+          indicatorColor={chipColor()}
         />
       </div>
     </div>
@@ -200,17 +204,23 @@ export const avatarAudit: ComponentAuditDefinition = {
         return t("app.text.chip-badge-badging");
       },
       description:
-        "Avatars with integrated RLChip component: inset status indicator, counter badges, and custom corner positions.",
+        "Avatars with an indicator bubble on a corner, counter badges, and custom corner positions.",
       render: () => (
         <div class="flex items-center gap-6 flex-wrap">
           <RLAvatar
             src="https://github.com/benjamincanac.png"
             alt={"Ben"}
-            chip={{ inset: true, color: "success" }}
+            indicator="1"
+            indicatorColor="success"
           />
-          <RLAvatar alt={"Alex"} chip={{ inset: true, color: "warning" }} />
-          <RLAvatar alt={"John Doe"} chip={{ inset: true, color: "error" }} />
-          <RLAvatar alt={"Sam"} chip={{ color: "primary", position: "top-right" }} />
+          <RLAvatar alt={"Alex"} indicator="1" indicatorColor="warning" />
+          <RLAvatar alt={"John Doe"} indicator="1" indicatorColor="error" />
+          <RLAvatar
+            alt={"Sam"}
+            indicator="1"
+            indicatorColor="primary"
+            indicatorPosition="top-right"
+          />
           <RLAvatar alt={"Taylor"} badge="3" badgeColor="primary" />
         </div>
       ),
@@ -376,10 +386,11 @@ export const avatarAudit: ComponentAuditDefinition = {
           <RLAvatar
             src="https://github.com/benjamincanac.png"
             alt={"Benjamin Canac"}
-            chip={{ inset: true, color: "success" }}
+            indicator="1"
+            indicatorColor="success"
           />
-          <RLAvatar alt={"Hugo Richard"} chip={{ inset: true, color: "warning" }} />
-          <RLAvatar alt={"Sebastien Chopin"} chip={{ inset: true, color: "error" }} />
+          <RLAvatar alt={"Hugo Richard"} indicator="1" indicatorColor="warning" />
+          <RLAvatar alt={"Sebastien Chopin"} indicator="1" indicatorColor="error" />
           <RLAvatar alt={"Anthony Fu"} />
           <RLAvatar alt={"Pooya Parsa"} />
         </RLAvatarGroup>

@@ -1,6 +1,6 @@
 import type { JSX } from "@solidjs/web";
 import type { InferThemeProps } from "../../resolver";
-import type { RLHeaderTheme } from "./header.theme";
+import type { RLHeaderTheme } from "../../themes.generated";
 
 export type RLHeaderProps = Omit<
   InferThemeProps<typeof RLHeaderTheme>,

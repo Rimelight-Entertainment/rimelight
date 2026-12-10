@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLTourTheme } from "./tour.theme";
+import type { RLTourTheme } from "../../themes.generated";
 
 /**
  * Props for the tour component.

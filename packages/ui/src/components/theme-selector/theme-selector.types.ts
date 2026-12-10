@@ -2,7 +2,7 @@ import type { JSX } from "@solidjs/web";
 import type { InferThemeProps } from "../../resolver";
 import type { ThemePreference } from "../../theme";
 import type { ThemeColor } from "../../types";
-import type { RLThemeSelectorTheme } from "./theme-selector.theme";
+import type { RLThemeSelectorTheme } from "../../themes.generated";
 
 /**
  * Theme selector props. `@status stable`.

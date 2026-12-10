@@ -17,10 +17,7 @@
     {
       "name": "orientation",
       "type": {
-        "enum": [
-          "horizontal",
-          "vertical"
-        ]
+        "enum": ["horizontal", "vertical"]
       },
       "default": "horizontal",
       "description": "Horizontal shows panels as mega menus; vertical shows them inline. Verify against the theme."
@@ -30,9 +27,7 @@
       "type": "bool",
       "default": true,
       "description": "Localises internal links.",
-      "platforms": [
-        "web"
-      ],
+      "platforms": ["web"],
       "reason": "Web routing (locale prefixes); Slint has no router here."
     }
   ],
@@ -40,42 +35,12 @@
     {
       "name": "NavigationMenuItem",
       "fields": [
-        [
-          "label",
-          "string",
-          "",
-          "Link text, or group title when it has children."
-        ],
-        [
-          "description",
-          "string",
-          "",
-          "Second line in a panel."
-        ],
-        [
-          "icon",
-          "icon",
-          "",
-          "Icon before the label."
-        ],
-        [
-          "href",
-          "string",
-          "",
-          "Link target."
-        ],
-        [
-          "active",
-          "bool",
-          false,
-          "Forces the active state. Empty means follow the current path."
-        ],
-        [
-          "panel",
-          "string",
-          "",
-          "Key the `panel` slot reads to choose content."
-        ],
+        ["label", "string", "", "Link text, or group title when it has children."],
+        ["description", "string", "", "Second line in a panel."],
+        ["icon", "icon", "", "Icon before the label."],
+        ["href", "string", "", "Link target."],
+        ["active", "bool", false, "Forces the active state. Empty means follow the current path."],
+        ["panel", "string", "", "Key the `panel` slot reads to choose content."],
         [
           "children",
           "[NavigationMenuItem]",
@@ -157,6 +122,7 @@
       "childDescription": "mt-1 text-xs text-muted line-clamp-2"
     },
     "variants": {
+      "color": "auto",
       "orientation": {
         "horizontal": {
           "root": "items-center",
@@ -166,9 +132,9 @@
         "vertical": {
           "root": "w-full flex-col items-stretch",
           "list": "w-full flex-col items-stretch gap-1",
-          "link": "w-full justify-start text-lg",
+          "link": "w-full justify-start",
           "trigger": "justify-between",
-          "panel": "flex-col gap-3 p-0 sm:flex-col sm:gap-3 sm:p-0"
+          "panel": "flex-col sm:flex-col sm:gap-3"
         }
       }
     },

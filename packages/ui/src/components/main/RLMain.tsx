@@ -1,6 +1,6 @@
 import type { Component } from "solid-js";
 import type { RLMainProps } from "./main.types";
-import { RLMainTheme } from "./main.theme";
+import { RLMainTheme } from "../../themes.generated";
 
 export const RLMain: Component<RLMainProps> = (props) => {
   const { Tag, classes, rest, id, children, theme } = RLMainTheme.setup(props, {

@@ -1,6 +1,6 @@
 import type { JSX } from "@solidjs/web";
 import type { InferThemeProps } from "../../resolver";
-import type { RLDashboardPanelTheme } from "./dashboard-panel.theme";
+import type { RLDashboardPanelTheme } from "../../themes.generated";
 
 export type RLDashboardPanelProps = InferThemeProps<typeof RLDashboardPanelTheme> & {
   /**

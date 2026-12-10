@@ -1,5 +1,5 @@
 import type { RLDashboardSearchProps } from "./dashboard-search.types";
-import { RLDashboardSearchTheme } from "./dashboard-search.theme";
+import { RLDashboardSearchTheme } from "../../themes.generated";
 import { onSettled, Show, type Component } from "solid-js";
 import { RLIcon } from "../icon/RLIcon";
 import { RLButton } from "../button/RLButton";

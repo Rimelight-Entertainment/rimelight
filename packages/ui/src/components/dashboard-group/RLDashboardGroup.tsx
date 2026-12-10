@@ -1,6 +1,6 @@
 import type { Component } from "solid-js";
 import type { RLDashboardGroupProps } from "./dashboard-group.types";
-import { RLDashboardGroupTheme } from "./dashboard-group.theme";
+import { RLDashboardGroupTheme } from "../../themes.generated";
 
 export const RLDashboardGroup: Component<RLDashboardGroupProps> = (props) => {
   const { Tag, classes, rest, children, theme } = RLDashboardGroupTheme.setup(props);

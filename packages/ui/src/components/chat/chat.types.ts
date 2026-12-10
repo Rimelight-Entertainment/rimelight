@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLChatTheme } from "./chat.theme";
+import type { RLChatTheme } from "../../themes.generated";
 
 /**
  * Request state of a conversation. `submitted` and `streaming` mark the region busy.

@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLSwitchTheme } from "./switch.theme";
+import type { RLSwitchTheme } from "../../themes.generated";
 
 export type RLSwitchProps = Omit<
   InferThemeProps<typeof RLSwitchTheme>,

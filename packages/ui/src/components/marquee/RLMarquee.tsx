@@ -1,6 +1,6 @@
 import { createMemo, type Component } from "solid-js";
 import type { RLMarqueeProps } from "./marquee.types";
-import { RLMarqueeTheme } from "./marquee.theme";
+import { RLMarqueeTheme } from "../../themes.generated";
 
 const OMIT_KEYS = ["speed", "gap", "style", "reverse"] as const;
 

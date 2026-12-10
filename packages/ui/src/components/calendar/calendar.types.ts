@@ -1,6 +1,6 @@
 import type { InferThemeProps } from "../../resolver";
 import type { SlotRenderer } from "../../types";
-import type { RLCalendarTheme } from "./calendar.theme";
+import type { RLCalendarTheme } from "../../themes.generated";
 import type { WeekdayFormat, WeekStartsOn } from "./calendar.helpers";
 
 export type CalendarModelValue = string | Date | number | CalendarRangeValue | Date[] | null;
@@ -26,6 +26,11 @@ export type RLCalendarProps = Omit<
    * @default undefined
    */
   weekStartsOn?: WeekStartsOn;
+  /**
+   * Adds a leading week-number cell to each row in day view. Widens the grid to eight columns.
+   * @default false
+   */
+  weekNumbers?: boolean | undefined;
   /**
    * BCP 47 locale used for labels and week start.
    * @default "en"

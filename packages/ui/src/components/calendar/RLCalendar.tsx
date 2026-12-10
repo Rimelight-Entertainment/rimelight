@@ -4,7 +4,7 @@ import type {
   CalendarRangeValue,
   CalendarView,
 } from "./calendar.types";
-import { RLCalendarTheme } from "./calendar.theme";
+import { RLCalendarTheme } from "../../themes.generated";
 import { createMemo, createSignal, For, onSettled, Show, untrack, type Component } from "solid-js";
 import { type JSX } from "@solidjs/web";
 import {

@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLPageHeaderTheme } from "./page-header.theme";
+import type { RLPageHeaderTheme } from "../../themes.generated";
 
 /**
  * Props for the page header region.

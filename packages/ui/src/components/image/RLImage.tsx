@@ -1,5 +1,5 @@
 import type { RLImageProps, ImageMetadata } from "./image.types";
-import { RLImageTheme } from "./image.theme";
+import { RLImageTheme } from "../../themes.generated";
 import { createEffect, createSignal, Show, type Component } from "solid-js";
 import { RLIcon } from "../icon/RLIcon";
 import { uiT } from "../../locale";

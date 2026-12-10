@@ -1,6 +1,6 @@
 import type { Component } from "solid-js";
 import type { RLUserProps } from "./user.types";
-import { RLUserTheme } from "./user.theme";
+import { RLUserTheme } from "../../themes.generated";
 
 export const RLUser: Component<RLUserProps> = (props) => {
   const { Tag, classes, rest, children, theme } = RLUserTheme.setup(props);

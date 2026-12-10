@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLChatPaletteTheme } from "./chat-palette.theme";
+import type { RLChatPaletteTheme } from "../../themes.generated";
 
 /**
  * Props for `RLChatPalette`. A group of suggested prompts or actions shown in a conversation.

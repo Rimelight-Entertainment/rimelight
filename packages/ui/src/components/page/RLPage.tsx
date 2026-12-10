@@ -1,7 +1,7 @@
 import type { Component } from "solid-js";
 import { Show } from "solid-js";
 import type { RLPageProps } from "./page.types";
-import { RLPageTheme } from "./page.theme";
+import { RLPageTheme } from "../../themes.generated";
 import { renderSlot } from "../../slot";
 
 export const RLPage: Component<RLPageProps> = (props) => {

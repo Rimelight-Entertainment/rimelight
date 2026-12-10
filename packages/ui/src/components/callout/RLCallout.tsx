@@ -1,5 +1,5 @@
 import type { RLCalloutProps } from "./callout.types";
-import { RLCalloutTheme } from "./callout.theme";
+import { RLCalloutTheme } from "../../themes.generated";
 import { For, Show, type Component } from "solid-js";
 import { createControllable } from "../../controllable";
 import { renderSlot } from "../../slot";

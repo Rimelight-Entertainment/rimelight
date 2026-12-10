@@ -1,5 +1,5 @@
 import type { RLDashboardSidebarProps } from "./dashboard-sidebar.types";
-import { RLDashboardSidebarTheme } from "./dashboard-sidebar.theme";
+import { RLDashboardSidebarTheme } from "../../themes.generated";
 import { onSettled, Show, type Component } from "solid-js";
 import { createControllable } from "../../controllable";
 

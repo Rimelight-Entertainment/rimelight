@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLIconTheme } from "./icon.theme";
+import type { RLIconTheme } from "../../themes.generated";
 
 /**
  * Renders a named icon as an inline element.

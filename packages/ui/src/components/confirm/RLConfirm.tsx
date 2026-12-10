@@ -1,6 +1,6 @@
 import { Show, type Component } from "solid-js";
 import type { RLConfirmProps } from "./confirm.types";
-import { RLConfirmTheme } from "./confirm.theme";
+import { RLConfirmTheme } from "../../themes.generated";
 import { createControllable } from "../../controllable";
 import { uiT } from "../../locale";
 import { renderSlot } from "../../slot";

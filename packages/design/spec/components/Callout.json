@@ -35,12 +35,7 @@
     {
       "name": "variant",
       "type": {
-        "enum": [
-          "solid",
-          "outline",
-          "soft",
-          "subtle"
-        ]
+        "enum": ["solid", "outline", "soft", "subtle"]
       },
       "default": "soft",
       "description": "Surface style."
@@ -48,10 +43,7 @@
     {
       "name": "orientation",
       "type": {
-        "enum": [
-          "vertical",
-          "horizontal"
-        ]
+        "enum": ["vertical", "horizontal"]
       },
       "default": "vertical",
       "description": "Vertical puts actions under the content; horizontal puts them next to the close control."
@@ -85,9 +77,7 @@
       "type": "string",
       "default": "",
       "description": "Element id that describes the callout.",
-      "platforms": [
-        "web"
-      ],
+      "platforms": ["web"],
       "reason": "DOM id reference; Slint uses the description."
     }
   ],
@@ -159,6 +149,7 @@
       "close": "p-0"
     },
     "variants": {
+      "color": "auto",
       "variant": {
         "solid": {
           "root": "bg-[var(--rl-bg)] text-inverted"

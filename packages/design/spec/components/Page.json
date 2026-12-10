@@ -22,18 +22,16 @@
   "events": [],
   "controlled": [],
   "theme": {
-    "slots": [
-      "root",
-      "leading",
-      "center",
-      "trailing"
-    ],
+    "slots": ["root", "leading", "center", "trailing"],
     "base": {
       "root": "flex flex-col lg:grid lg:grid-cols-10 lg:gap-10",
       "leading": "lg:col-span-2",
       "trailing": "lg:col-span-2 order-first lg:order-last"
     },
-    "variants": {},
+    "variants": {
+      "hasLeading": {},
+      "hasTrailing": {}
+    },
     "compoundVariants": [
       {
         "hasLeading": true,

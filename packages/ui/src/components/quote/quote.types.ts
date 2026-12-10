@@ -1,6 +1,6 @@
 import type { InferThemeProps } from "../../resolver";
 import type { SlotRenderer } from "../../types";
-import type { RLQuoteTheme } from "./quote.theme";
+import type { RLQuoteTheme } from "../../themes.generated";
 
 export type RLQuoteProps = InferThemeProps<typeof RLQuoteTheme> & {
   /**

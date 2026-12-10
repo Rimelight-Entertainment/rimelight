@@ -1,5 +1,5 @@
 import type { RLHeaderProps } from "./header.types";
-import { RLHeaderTheme } from "./header.theme";
+import { RLHeaderTheme } from "../../themes.generated";
 import { createEffect, Show, type Component } from "solid-js";
 import { useHeaderStack } from "./header.helpers";
 

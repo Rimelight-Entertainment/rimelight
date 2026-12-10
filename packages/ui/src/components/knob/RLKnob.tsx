@@ -1,6 +1,6 @@
 import type { Component } from "solid-js";
 import type { RLKnobProps } from "./knob.types";
-import { RLKnobTheme } from "./knob.theme";
+import { RLKnobTheme } from "../../themes.generated";
 
 export const RLKnob: Component<RLKnobProps> = (props) => {
   const { Tag, classes, rest, children, theme } = RLKnobTheme.setup(props);

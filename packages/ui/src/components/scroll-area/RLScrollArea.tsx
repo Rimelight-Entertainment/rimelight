@@ -1,5 +1,5 @@
 import type { RLScrollAreaProps } from "./scroll-area.types";
-import { RLScrollAreaTheme } from "./scroll-area.theme";
+import { RLScrollAreaTheme } from "../../themes.generated";
 import { createEffect, createSignal, onSettled, Show, type Component } from "solid-js";
 
 const OMIT_KEYS = ["scrollHideDelay", "height", "orientation"] as const;

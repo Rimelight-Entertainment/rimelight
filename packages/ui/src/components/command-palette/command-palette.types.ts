@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLCommandPaletteTheme } from "./command-palette.theme";
+import type { RLCommandPaletteTheme } from "../../themes.generated";
 
 /**
  * Props for `RLCommandPalette`. Renders its children inside the themed root.

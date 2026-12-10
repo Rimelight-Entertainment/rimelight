@@ -31,9 +31,7 @@
       "type": "string",
       "default": "label",
       "description": "Field read as the label.",
-      "platforms": [
-        "web"
-      ],
+      "platforms": ["web"],
       "reason": "Web only: the model has a fixed label field (review)."
     },
     {
@@ -41,9 +39,7 @@
       "type": "object",
       "default": {},
       "description": "Extra attributes per item, such as drag handlers.",
-      "platforms": [
-        "web"
-      ],
+      "platforms": ["web"],
       "reason": "DOM attributes."
     }
   ],
@@ -51,36 +47,11 @@
     {
       "name": "BreadcrumbItem",
       "fields": [
-        [
-          "label",
-          "string",
-          "",
-          "Visible text."
-        ],
-        [
-          "icon",
-          "icon",
-          "",
-          "Icon before the label."
-        ],
-        [
-          "href",
-          "string",
-          "",
-          "Link target. Empty renders plain text."
-        ],
-        [
-          "active",
-          "bool",
-          false,
-          "Marks the current page."
-        ],
-        [
-          "disabled",
-          "bool",
-          false,
-          "Disables the link."
-        ],
+        ["label", "string", "", "Visible text."],
+        ["icon", "icon", "", "Icon before the label."],
+        ["href", "string", "", "Link target. Empty renders plain text."],
+        ["active", "bool", false, "Marks the current page."],
+        ["disabled", "bool", false, "Disables the link."],
         [
           "external",
           "bool",
@@ -176,9 +147,10 @@
       "overflowCount": "text-muted text-xs font-semibold select-none"
     },
     "variants": {
+      "color": "auto",
       "active": {
         "true": {
-          "link": "font-semibold cursor-default text-[var(--rl-text)]"
+          "link": "font-semibold text-[var(--rl-text)]"
         },
         "false": {
           "link": "text-muted font-medium"
@@ -188,7 +160,8 @@
         "true": {
           "link": "cursor-not-allowed opacity-75 pointer-events-none"
         }
-      }
+      },
+      "to": {}
     },
     "compoundVariants": [
       {
@@ -213,10 +186,7 @@
     }
   },
   "seed": {
-    "slintProps": [
-      "items",
-      "max-visible"
-    ],
+    "slintProps": ["items", "max-visible"],
     "notes": "Slint collapses by count not width."
   }
 }

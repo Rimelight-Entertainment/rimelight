@@ -1,5 +1,5 @@
 import type { RLPopoverProps } from "./popover.types";
-import { RLPopoverTheme } from "./popover.theme";
+import { RLPopoverTheme } from "../../themes.generated";
 import { createSignal, Show, onSettled, type Component } from "solid-js";
 import { createControllable } from "../../controllable";
 import { renderSlot } from "../../slot";

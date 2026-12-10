@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLColorAreaTheme } from "./color-area.theme";
+import type { RLColorAreaTheme } from "../../themes.generated";
 
 /**
  * Channel an axis of the color area can map to.

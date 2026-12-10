@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLLogoTheme } from "./logo.theme";
+import type { RLLogoTheme } from "../../themes.generated";
 
 export type RLLogoProps = Omit<InferThemeProps<typeof RLLogoTheme>, "as"> & {
   /**

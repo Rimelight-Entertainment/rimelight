@@ -25,10 +25,7 @@
     {
       "name": "mode",
       "type": {
-        "enum": [
-          "select",
-          "icon"
-        ]
+        "enum": ["select", "icon"]
       },
       "default": "select",
       "description": "Display mode. `icon` renders a compact icon-only trigger."
@@ -85,16 +82,14 @@
   ],
   "controlled": [],
   "theme": {
-    "slots": [
-      "root",
-      "wrapper",
-      "select"
-    ],
+    "slots": ["root", "wrapper", "select"],
     "base": {
       "root": "inline-flex flex-col gap-1.5",
       "wrapper": "relative inline-block"
     },
-    "variants": {},
+    "variants": {
+      "color": "auto"
+    },
     "compoundVariants": [],
     "defaultVariants": {
       "color": "primary"

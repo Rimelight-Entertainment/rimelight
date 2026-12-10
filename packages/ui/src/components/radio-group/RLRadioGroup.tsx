@@ -1,5 +1,5 @@
 import type { RLRadioGroupProps } from "./radio-group.types";
-import { RLRadioGroupTheme } from "./radio-group.theme";
+import { RLRadioGroupTheme } from "../../themes.generated";
 import { For, Show, type Component } from "solid-js";
 import { createControllable } from "../../controllable";
 import { RLLabel } from "../label/RLLabel";

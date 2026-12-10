@@ -1,5 +1,5 @@
 import type { RLSlideoverProps } from "./slideover.types";
-import { RLSlideoverTheme } from "./slideover.theme";
+import { RLSlideoverTheme } from "../../themes.generated";
 import { createEffect, createMemo, onSettled, Show, type Component } from "solid-js";
 import { Portal } from "@solidjs/web";
 import { RLIcon } from "../icon/RLIcon";

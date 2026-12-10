@@ -1,7 +1,25 @@
 import type { Accessor } from "solid-js";
 import type { ClassValue, SlotRenderer } from "../../types";
 import type { InferThemeProps, InferThemeUI } from "../../resolver";
-import type { BreadcrumbClasses, RLBreadcrumbTheme } from "./breadcrumb.theme";
+import type { RLBreadcrumbTheme } from "../../themes.generated";
+
+export type BreadcrumbSlot =
+  | "root"
+  | "list"
+  | "item"
+  | "link"
+  | "linkLeadingIcon"
+  | "linkLeadingAvatar"
+  | "itemLeading"
+  | "itemLabel"
+  | "itemTrailing"
+  | "separator"
+  | "separatorIcon"
+  | "overflow"
+  | "overflowEllipsis"
+  | "overflowCount";
+
+export type BreadcrumbClasses = Record<BreadcrumbSlot, string>;
 import type { RLAvatarProps } from "../avatar/avatar.types";
 
 export type BreadcrumbUi = InferThemeUI<typeof RLBreadcrumbTheme>;

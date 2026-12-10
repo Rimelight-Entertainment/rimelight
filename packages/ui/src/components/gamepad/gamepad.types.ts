@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLGamepadTheme } from "./gamepad.theme";
+import type { RLGamepadTheme } from "../../themes.generated";
 
 /**
  * Highlight group: buttons that share one label and color in the legend.

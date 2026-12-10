@@ -1,5 +1,5 @@
 import type { RLLayoutGridProps } from "./layout-grid.types";
-import { RLLayoutGridTheme } from "./layout-grid.theme";
+import { RLLayoutGridTheme } from "../../themes.generated";
 import { computeGridMetrics, toBreakpointScale } from "./layout-grid.helpers";
 import {
   LAYOUT_GRID_BREAKPOINTS,

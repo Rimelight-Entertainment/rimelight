@@ -23,13 +23,7 @@
     {
       "name": "variant",
       "type": {
-        "enum": [
-          "solid",
-          "outline",
-          "soft",
-          "subtle",
-          "ghost"
-        ]
+        "enum": ["solid", "outline", "soft", "subtle", "ghost"]
       },
       "default": "solid",
       "description": "Visual style."
@@ -43,11 +37,7 @@
     {
       "name": "shape",
       "type": {
-        "enum": [
-          "rounded",
-          "pill",
-          "square"
-        ]
+        "enum": ["rounded", "pill", "square"]
       },
       "default": "rounded",
       "description": "Corner shape."
@@ -106,6 +96,7 @@
       "trailingIcon": "shrink-0"
     },
     "variants": {
+      "color": "auto",
       "fieldGroup": {
         "horizontal": {
           "root": "not-only:first:rounded-e-none not-only:last:rounded-s-none not-last:not-first:rounded-none focus-visible:z-[1]"
@@ -198,50 +189,35 @@
       },
       {
         "size": "xs",
-        "shape": [
-          "rounded",
-          "pill"
-        ],
+        "shape": ["rounded", "pill"],
         "class": {
           "root": "px-1 py-0.5"
         }
       },
       {
         "size": "sm",
-        "shape": [
-          "rounded",
-          "pill"
-        ],
+        "shape": ["rounded", "pill"],
         "class": {
           "root": "px-1.5 py-1"
         }
       },
       {
         "size": "md",
-        "shape": [
-          "rounded",
-          "pill"
-        ],
+        "shape": ["rounded", "pill"],
         "class": {
           "root": "px-2 py-1"
         }
       },
       {
         "size": "lg",
-        "shape": [
-          "rounded",
-          "pill"
-        ],
+        "shape": ["rounded", "pill"],
         "class": {
           "root": "px-2 py-1"
         }
       },
       {
         "size": "xl",
-        "shape": [
-          "rounded",
-          "pill"
-        ],
+        "shape": ["rounded", "pill"],
         "class": {
           "root": "px-2.5 py-1"
         }
@@ -304,13 +280,7 @@
     }
   },
   "seed": {
-    "slintProps": [
-      "count",
-      "dot",
-      "max",
-      "tone",
-      "accessible-name"
-    ],
+    "slintProps": ["count", "dot", "max", "tone", "accessible-name"],
     "notes": "Slint Badge also covers counts and dots."
   }
 }

@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLColorSliderTheme } from "./color-slider.theme";
+import type { RLColorSliderTheme } from "../../themes.generated";
 
 /**
  * Channel a color slider can control.

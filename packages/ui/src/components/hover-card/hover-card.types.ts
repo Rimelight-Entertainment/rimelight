@@ -1,6 +1,6 @@
 import type { JSX } from "@solidjs/web";
 import type { InferThemeProps } from "../../resolver";
-import type { RLHoverCardTheme } from "./hover-card.theme";
+import type { RLHoverCardTheme } from "../../themes.generated";
 
 export type RLHoverCardProps = Omit<InferThemeProps<typeof RLHoverCardTheme>, "side"> & {
   /**

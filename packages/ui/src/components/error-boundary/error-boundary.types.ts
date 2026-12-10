@@ -2,7 +2,7 @@ import type { JSX } from "@solidjs/web";
 import type { InferThemeProps } from "../../resolver";
 import type { SlotRenderer } from "../../types";
 import type { RLErrorProps } from "../error/error.types";
-import type { RLErrorBoundaryTheme } from "./error-boundary.theme";
+import type { RLErrorBoundaryTheme } from "../../themes.generated";
 
 /**
  * Error boundary props. Renders a themed `div` root (`as` changes the tag) around the children.

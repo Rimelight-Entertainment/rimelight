@@ -1,7 +1,7 @@
 import type { Component } from "solid-js";
 import { createEffect, createMemo, createSignal, For, onSettled, Show } from "solid-js";
 import type { RLBannerProps } from "./banner.types";
-import { RLBannerTheme } from "./banner.theme";
+import { RLBannerTheme } from "../../themes.generated";
 import { RLButton } from "../button/RLButton";
 import { RLLink } from "../link/RLLink";
 import { RLIcon } from "../icon/RLIcon";

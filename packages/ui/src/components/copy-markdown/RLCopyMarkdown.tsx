@@ -1,7 +1,7 @@
 import type { Component } from "solid-js";
 import { createSignal, onSettled } from "solid-js";
 import type { RLCopyMarkdownProps } from "./copy-markdown.types";
-import { RLCopyMarkdownTheme } from "./copy-markdown.theme";
+import { RLCopyMarkdownTheme } from "../../themes.generated";
 import { RLButton } from "../button/RLButton";
 import { uiT } from "../../locale";
 

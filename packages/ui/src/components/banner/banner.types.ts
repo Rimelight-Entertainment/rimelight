@@ -1,7 +1,7 @@
 import type { InferThemeProps } from "../../resolver";
 import type { SlotRenderer } from "../../types";
 import type { RLButtonProps } from "../button/button.types";
-import type { RLBannerTheme } from "./banner.theme";
+import type { RLBannerTheme } from "../../themes.generated";
 
 export type RLBannerProps = Omit<
   InferThemeProps<typeof RLBannerTheme>,

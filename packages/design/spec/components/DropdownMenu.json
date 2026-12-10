@@ -17,11 +17,7 @@
     {
       "name": "align",
       "type": {
-        "enum": [
-          "start",
-          "center",
-          "end"
-        ]
+        "enum": ["start", "center", "end"]
       },
       "default": "start",
       "description": "Horizontal alignment of the menu to the trigger."
@@ -29,12 +25,7 @@
     {
       "name": "side",
       "type": {
-        "enum": [
-          "top",
-          "bottom",
-          "left",
-          "right"
-        ]
+        "enum": ["top", "bottom", "left", "right"]
       },
       "default": "bottom",
       "description": "Side of the trigger the menu opens on."
@@ -74,9 +65,7 @@
       "type": "string",
       "default": "",
       "description": "Element id that describes the trigger.",
-      "platforms": [
-        "web"
-      ],
+      "platforms": ["web"],
       "reason": "DOM id reference; Slint uses aria-label."
     }
   ],
@@ -173,11 +162,11 @@
       "size": {
         "xs": {
           "trigger": "text-xs leading-none px-2 py-1 gap-1",
-          "item": "px-1.5 py-1 text-xs gap-1"
+          "item": "px-1.5 py-1 text-xs"
         },
         "sm": {
           "trigger": "text-xs leading-none px-2.5 py-1.5 gap-1.5",
-          "item": "px-2 py-1 text-xs gap-1.5"
+          "item": "px-2 py-1 text-xs"
         },
         "md": {
           "trigger": "text-sm leading-none px-2.5 py-1.5 gap-1.5",

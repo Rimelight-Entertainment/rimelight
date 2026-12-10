@@ -1,7 +1,7 @@
 import type { Component } from "solid-js";
 import { createEffect, createMemo, createSignal, For, Show } from "solid-js";
 import type { RLSkeletonProps, SkeletonRect } from "./skeleton.types";
-import { RLSkeletonTheme } from "./skeleton.theme";
+import { RLSkeletonTheme } from "../../themes.generated";
 import { createResizeObserver, extractSkeletonRects } from "./skeleton.helpers";
 
 const OMIT_KEYS = ["loading", "fallbackBorderRadius"] as const;

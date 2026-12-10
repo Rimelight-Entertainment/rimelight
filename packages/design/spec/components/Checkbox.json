@@ -11,11 +11,7 @@
     {
       "name": "checked",
       "type": {
-        "enum": [
-          "unchecked",
-          "checked",
-          "indeterminate"
-        ]
+        "enum": ["unchecked", "checked", "indeterminate"]
       },
       "default": "unchecked",
       "description": "Check state. Controlled with `checkedChange`. Replaces the old boolean `checked` and `indeterminate` props (2026-12-10)."
@@ -59,10 +55,7 @@
     {
       "name": "layout",
       "type": {
-        "enum": [
-          "list",
-          "card"
-        ]
+        "enum": ["list", "card"]
       },
       "default": "list",
       "description": "Plain row or bordered card."
@@ -70,10 +63,7 @@
     {
       "name": "side",
       "type": {
-        "enum": [
-          "start",
-          "end"
-        ]
+        "enum": ["start", "end"]
       },
       "default": "start",
       "description": "Side of the box relative to the label."
@@ -141,9 +131,7 @@
   "events": [
     {
       "name": "checkedChange",
-      "args": [
-        "checked: CheckState"
-      ],
+      "args": ["checked: CheckState"],
       "description": "Fires when the user toggles the check."
     }
   ],
@@ -181,6 +169,7 @@
     },
     "variants": {
       "layout": {
+        "list": {},
         "card": {
           "root": [
             "border border-default rounded-lg hover:not-has-disabled:not-has-aria-disabled:not-has-focus-visible:not-has-data-[state=checked]:bg-elevated/50",
@@ -242,17 +231,12 @@
         }
       },
       "checked": {
-        "checked": {
+        "true": {
           "base": "ring-1 ring-inset ring-[var(--rl-ring)] bg-[var(--rl-bg)]",
           "indicator": "bg-[var(--rl-bg)] text-inverted opacity-100",
           "icon": "text-inverted"
         },
-        "indeterminate": {
-          "base": "ring-1 ring-inset ring-[var(--rl-ring)] bg-[var(--rl-bg)]",
-          "indicator": "bg-[var(--rl-bg)] text-inverted opacity-100",
-          "icon": "text-inverted"
-        },
-        "unchecked": {
+        "false": {
           "indicator": "hidden opacity-0"
         }
       }
@@ -349,14 +333,7 @@
       },
       {
         "layout": "card",
-        "checked": "checked",
-        "class": {
-          "root": "border-[var(--rl-border)]/50 bg-[var(--rl-bg)]/10"
-        }
-      },
-      {
-        "layout": "card",
-        "checked": "indeterminate",
+        "checked": true,
         "class": {
           "root": "border-[var(--rl-border)]/50 bg-[var(--rl-bg)]/10"
         }
@@ -384,14 +361,7 @@
       },
       {
         "hasIndicator": false,
-        "checked": "checked",
-        "class": {
-          "icon": "text-[var(--rl-text)]"
-        }
-      },
-      {
-        "hasIndicator": false,
-        "checked": "indeterminate",
+        "checked": true,
         "class": {
           "icon": "text-[var(--rl-text)]"
         }
@@ -405,16 +375,7 @@
       },
       {
         "color": "neutral",
-        "checked": "checked",
-        "class": {
-          "base": "ring-1 ring-inset ring-inverted bg-inverted",
-          "indicator": "bg-inverted text-inverted",
-          "icon": "text-inverted"
-        }
-      },
-      {
-        "color": "neutral",
-        "checked": "indeterminate",
+        "checked": true,
         "class": {
           "base": "ring-1 ring-inset ring-inverted bg-inverted",
           "indicator": "bg-inverted text-inverted",
@@ -424,15 +385,7 @@
       {
         "color": "neutral",
         "layout": "card",
-        "checked": "checked",
-        "class": {
-          "root": "border-inverted/50 bg-elevated"
-        }
-      },
-      {
-        "color": "neutral",
-        "layout": "card",
-        "checked": "indeterminate",
+        "checked": true,
         "class": {
           "root": "border-inverted/50 bg-elevated"
         }
@@ -440,15 +393,7 @@
       {
         "color": "neutral",
         "hasIndicator": false,
-        "checked": "checked",
-        "class": {
-          "icon": "text-highlighted"
-        }
-      },
-      {
-        "color": "neutral",
-        "hasIndicator": false,
-        "checked": "indeterminate",
+        "checked": true,
         "class": {
           "icon": "text-highlighted"
         }
@@ -484,17 +429,11 @@
       "layout": "list",
       "side": "start",
       "hasIndicator": true,
-      "checked": "unchecked"
+      "checked": false
     }
   },
   "seed": {
-    "slintProps": [
-      "text",
-      "check-state",
-      "size",
-      "invalid",
-      "enabled"
-    ],
-    "notes": "Slint indeterminate is check-state mixed."
+    "slintProps": ["text", "check-state", "size", "invalid", "enabled"],
+    "notes": "Slint indeterminate is check-state mixed. The three-state `checked` enum is pending its tier; the theme keeps the boolean form until then."
   }
 }

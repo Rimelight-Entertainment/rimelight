@@ -1,5 +1,5 @@
 import type { RLPostProps } from "./post.types";
-import { RLPostTheme } from "./post.theme";
+import { RLPostTheme } from "../../themes.generated";
 import { createMemo, Show, type Component } from "solid-js";
 import { RLBadge } from "../badge/RLBadge";
 import { RLImage } from "../image/RLImage";

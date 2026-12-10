@@ -1,6 +1,6 @@
 import type { InferThemeProps } from "../../resolver";
 import type { SlotRenderer } from "../../types";
-import type { RLVideoTheme } from "./video.theme";
+import type { RLVideoTheme } from "../../themes.generated";
 
 export type RLVideoProps = InferThemeProps<typeof RLVideoTheme> & {
   /**

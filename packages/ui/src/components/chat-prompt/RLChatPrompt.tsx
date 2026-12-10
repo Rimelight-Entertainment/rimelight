@@ -1,7 +1,7 @@
 import type { Component } from "solid-js";
 import { Show } from "solid-js";
 import type { RLChatPromptProps } from "./chat-prompt.types";
-import { RLChatPromptTheme } from "./chat-prompt.theme";
+import { RLChatPromptTheme } from "../../themes.generated";
 import { isSubmitKey } from "./chat-prompt.helpers";
 import { createControllable } from "../../controllable";
 import { uiT } from "../../locale";

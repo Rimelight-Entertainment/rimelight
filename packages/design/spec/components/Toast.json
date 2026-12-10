@@ -43,42 +43,12 @@
     {
       "name": "ToastItem",
       "fields": [
-        [
-          "id",
-          "string",
-          "",
-          "Unique id, used by Toaster `dismiss`."
-        ],
-        [
-          "title",
-          "string",
-          "",
-          "Main line."
-        ],
-        [
-          "description",
-          "string",
-          "",
-          "Second line."
-        ],
-        [
-          "color",
-          "palette",
-          "primary",
-          "Intent colour."
-        ],
-        [
-          "duration",
-          "int",
-          6000,
-          "Time on screen in ms."
-        ],
-        [
-          "dismissible",
-          "bool",
-          true,
-          "Can be closed."
-        ]
+        ["id", "string", "", "Unique id, used by Toaster `dismiss`."],
+        ["title", "string", "", "Main line."],
+        ["description", "string", "", "Second line."],
+        ["color", "palette", "primary", "Intent colour."],
+        ["duration", "int", 6000, "Time on screen in ms."],
+        ["dismissible", "bool", true, "Can be closed."]
       ]
     }
   ],
@@ -98,15 +68,7 @@
   "controlled": [],
   "parts": [],
   "theme": {
-    "slots": [
-      "root",
-      "icon",
-      "body",
-      "title",
-      "description",
-      "actions",
-      "close"
-    ],
+    "slots": ["root", "icon", "body", "title", "description", "actions", "close"],
     "base": {
       "root": "group pointer-events-auto relative flex w-full items-start justify-between space-x-4 overflow-hidden rounded-md border p-6 pr-8 shadow-lg transition-all border-default bg-default text-highlighted data-[state=closed]:pointer-events-none data-[state=closed]:translate-y-2 data-[state=closed]:opacity-0",
       "icon": "size-4 shrink-0 mt-0.5",
@@ -116,7 +78,9 @@
       "actions": "mt-3 flex items-center justify-end gap-2",
       "close": "absolute right-2 top-2 opacity-0 transition-opacity group-hover:opacity-100 focus:opacity-100"
     },
-    "variants": {},
+    "variants": {
+      "color": "auto"
+    },
     "compoundVariants": [
       {
         "color": "primary",
@@ -178,12 +142,7 @@
     }
   },
   "seed": {
-    "slintProps": [
-      "toasts",
-      "newest",
-      "label",
-      "host-width"
-    ],
+    "slintProps": ["toasts", "newest", "label", "host-width"],
     "notes": "Web toaster folder is merged here. Slint keeps the queue in Rust with F6 focus to newest."
   }
 }

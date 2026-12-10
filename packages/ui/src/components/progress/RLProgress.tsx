@@ -1,7 +1,7 @@
 import type { Component } from "solid-js";
 import { createMemo } from "solid-js";
 import type { RLProgressProps } from "./progress.types";
-import { RLProgressTheme } from "./progress.theme";
+import { RLProgressTheme } from "../../themes.generated";
 import { resolveProgress } from "./progress.helpers";
 
 const OMIT_KEYS = ["value", "max"] as const;

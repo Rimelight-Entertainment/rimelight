@@ -1,7 +1,7 @@
 import type { JSX } from "@solidjs/web";
 import type { InferThemeProps } from "../../resolver";
 import type { RLAvatarProps } from "../avatar/avatar.types";
-import type { RLButtonTheme } from "./button.theme";
+import type { RLButtonTheme } from "../../themes.generated";
 import type { LegacyButtonVariant } from "./button.helpers";
 
 export type ButtonClickHandler = (event: MouseEvent) => unknown;

@@ -9,7 +9,7 @@ import type {
   BreadcrumbVisibleItem,
   RLBreadcrumbProps,
 } from "./breadcrumb.types";
-import { RLBreadcrumbTheme } from "./breadcrumb.theme";
+import { RLBreadcrumbTheme } from "../../themes.generated";
 import type { RLAvatarProps } from "../avatar/avatar.types";
 import { RLIcon } from "../icon/RLIcon";
 import { RLAvatar } from "../avatar/RLAvatar";

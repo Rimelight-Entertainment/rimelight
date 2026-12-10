@@ -1,7 +1,7 @@
 import type { JSX } from "@solidjs/web";
 import type { InferThemeProps } from "../../resolver";
 import type { SlotRenderer, ThemeColor } from "../../types";
-import type { RLToastTheme } from "./toast.theme";
+import type { RLToastTheme } from "../../themes.generated";
 
 export type RLToastProps = Omit<InferThemeProps<typeof RLToastTheme>, "color"> & {
   /**

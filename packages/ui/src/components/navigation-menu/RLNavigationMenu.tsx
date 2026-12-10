@@ -5,7 +5,7 @@ import type {
   NavigationMenuPanelContext,
   NavigationMenuItemContext,
 } from "./navigation-menu.types";
-import { RLNavigationMenuTheme } from "./navigation-menu.theme";
+import { RLNavigationMenuTheme } from "../../themes.generated";
 import { createMemo, createSignal, For, Show, onSettled, type Component } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { RLButton } from "../button/RLButton";

@@ -1,6 +1,6 @@
 import type { InferThemeProps } from "../../resolver";
 import type { RLButtonProps } from "../button/button.types";
-import type { RLShareTheme } from "./share.theme";
+import type { RLShareTheme } from "../../themes.generated";
 
 /**
  * Share button props. Wraps `RLButton`; `label`, `leadingIcon`, `onClick` and

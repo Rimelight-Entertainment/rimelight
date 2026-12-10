@@ -1,5 +1,5 @@
 import type { InputMenuItem, RLInputMenuProps } from "./input-menu.types";
-import { RLInputMenuTheme } from "./input-menu.theme";
+import { RLInputMenuTheme } from "../../themes.generated";
 import {
   createMemo,
   createSignal,

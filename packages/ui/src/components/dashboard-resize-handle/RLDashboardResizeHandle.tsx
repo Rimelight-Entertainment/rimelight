@@ -1,6 +1,6 @@
 import type { Component } from "solid-js";
 import type { RLDashboardResizeHandleProps } from "./dashboard-resize-handle.types";
-import { RLDashboardResizeHandleTheme } from "./dashboard-resize-handle.theme";
+import { RLDashboardResizeHandleTheme } from "../../themes.generated";
 
 export const RLDashboardResizeHandle: Component<RLDashboardResizeHandleProps> = (props) => {
   const { Tag, classes, rest, children, theme } = RLDashboardResizeHandleTheme.setup(props);

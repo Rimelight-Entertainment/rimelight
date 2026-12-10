@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLMarqueeTheme } from "./marquee.theme";
+import type { RLMarqueeTheme } from "../../themes.generated";
 
 export type RLMarqueeProps = Omit<
   InferThemeProps<typeof RLMarqueeTheme>,

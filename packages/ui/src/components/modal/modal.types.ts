@@ -1,7 +1,7 @@
 import type { JSX } from "@solidjs/web";
 import type { InferThemeProps } from "../../resolver";
 import type { SlotRenderer } from "../../types";
-import type { RLModalTheme } from "./modal.theme";
+import type { RLModalTheme } from "../../themes.generated";
 
 export type ModalSize = "xs" | "sm" | "md" | "lg" | "xl";
 

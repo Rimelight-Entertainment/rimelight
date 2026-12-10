@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLSurroundTheme } from "./surround.theme";
+import type { RLSurroundTheme } from "../../themes.generated";
 
 export interface SurroundItem {
   label: string;

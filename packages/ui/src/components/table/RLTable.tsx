@@ -17,11 +17,11 @@ import type {
   AnyData,
   GroupedItem,
 } from "./table.types";
-import { RLTableTheme } from "./table.theme";
+import { RLTableTheme } from "../../themes.generated";
 import { readField } from "./table.helpers";
 import { createMemo, createSignal, For, onSettled, Show, untrack } from "solid-js";
 import { isServer, type JSX } from "@solidjs/web";
-import { RLDropdownMenuTheme } from "../dropdown-menu/dropdown-menu.theme";
+import { RLDropdownMenuTheme } from "../../themes.generated";
 import { RLInput } from "../input/RLInput";
 import { RLDropdownMenu } from "../dropdown-menu/RLDropdownMenu";
 import { RLIcon } from "../icon/RLIcon";

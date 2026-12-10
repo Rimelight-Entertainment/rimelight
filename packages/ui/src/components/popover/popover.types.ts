@@ -1,7 +1,7 @@
 import type { JSX } from "@solidjs/web";
 import type { SlotRenderer } from "../../types";
 import type { InferThemeProps } from "../../resolver";
-import type { RLPopoverTheme } from "./popover.theme";
+import type { RLPopoverTheme } from "../../themes.generated";
 
 export type RLPopoverProps = InferThemeProps<typeof RLPopoverTheme> & {
   /**

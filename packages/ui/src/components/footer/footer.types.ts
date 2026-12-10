@@ -1,6 +1,6 @@
 import type { SlotRenderer } from "../../types";
 import type { InferThemeProps } from "../../resolver";
-import type { RLFooterTheme } from "./footer.theme";
+import type { RLFooterTheme } from "../../themes.generated";
 
 export type RLFooterProps = Omit<InferThemeProps<typeof RLFooterTheme>, "contain"> & {
   /**

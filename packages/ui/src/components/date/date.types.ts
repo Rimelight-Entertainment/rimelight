@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLDateTheme } from "./date.theme";
+import type { RLDateTheme } from "../../themes.generated";
 
 export type RLDateProps = InferThemeProps<typeof RLDateTheme> & {
   /**

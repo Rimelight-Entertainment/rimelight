@@ -1,6 +1,6 @@
 import type { Component } from "solid-js";
 import type { RLWatermarkProps } from "./watermark.types";
-import { RLWatermarkTheme } from "./watermark.theme";
+import { RLWatermarkTheme } from "../../themes.generated";
 
 export const RLWatermark: Component<RLWatermarkProps> = (props) => {
   const { Tag, classes, rest, children, theme } = RLWatermarkTheme.setup(props);

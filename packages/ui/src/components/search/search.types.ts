@@ -1,6 +1,6 @@
 import type { InferThemeProps } from "../../resolver";
 import type { SlotRenderer } from "../../types";
-import type { RLSearchTheme } from "./search.theme";
+import type { RLSearchTheme } from "../../themes.generated";
 
 export interface SearchResultItem {
   /**

@@ -1,7 +1,7 @@
 import type { Component } from "solid-js";
 import { createMemo } from "solid-js";
 import type { RLDateProps } from "./date.types";
-import { RLDateTheme } from "./date.theme";
+import { RLDateTheme } from "../../themes.generated";
 
 const defaultOptions: Intl.DateTimeFormatOptions = {
   year: "numeric",

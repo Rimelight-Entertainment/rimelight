@@ -1,5 +1,5 @@
 import type { RLDropdownMenuProps, DropdownMenuItem } from "./dropdown-menu.types";
-import { RLDropdownMenuTheme } from "./dropdown-menu.theme";
+import { RLDropdownMenuTheme } from "../../themes.generated";
 import { createMemo, createSignal, onSettled, For, Show, type Component } from "solid-js";
 import { Portal } from "@solidjs/web";
 import { RLIcon } from "../icon/RLIcon";

@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLLayoutGridTheme } from "./layout-grid.theme";
+import type { RLLayoutGridTheme } from "../../themes.generated";
 
 export type RLLayoutGridProps = InferThemeProps<typeof RLLayoutGridTheme> & {
   /**

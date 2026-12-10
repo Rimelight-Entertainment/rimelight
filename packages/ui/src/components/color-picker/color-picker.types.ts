@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLColorPickerTheme } from "./color-picker.theme";
+import type { RLColorPickerTheme } from "../../themes.generated";
 
 /**
  * Props for `RLColorPicker`. Combines a color area, a hue slider, and a hex field around one color.

@@ -1,6 +1,6 @@
 import { Show, type Component } from "solid-js";
 import type { RLDashboardToolbarProps } from "./dashboard-toolbar.types";
-import { RLDashboardToolbarTheme } from "./dashboard-toolbar.theme";
+import { RLDashboardToolbarTheme } from "../../themes.generated";
 
 export const RLDashboardToolbar: Component<RLDashboardToolbarProps> = (props) => {
   const { Tag, classes, rest, slots, children, theme } = RLDashboardToolbarTheme.setup(props, {

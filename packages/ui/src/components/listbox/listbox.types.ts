@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLListboxTheme } from "./listbox.theme";
+import type { RLListboxTheme } from "../../themes.generated";
 
 /**
  * Listbox container.

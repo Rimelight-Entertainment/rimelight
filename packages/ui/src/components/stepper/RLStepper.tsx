@@ -1,7 +1,7 @@
 import type { Component } from "solid-js";
 import { For, Show } from "solid-js";
 import type { RLStepperProps, StepperItem, StepperState } from "./stepper.types";
-import { RLStepperTheme } from "./stepper.theme";
+import { RLStepperTheme } from "../../themes.generated";
 import { RLIcon } from "../icon/RLIcon";
 import { RLButton } from "../button/RLButton";
 import { createControllable } from "../../controllable";

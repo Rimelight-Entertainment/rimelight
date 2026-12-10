@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLRatingTheme } from "./rating.theme";
+import type { RLRatingTheme } from "../../themes.generated";
 
 /**
  * Rating display root. Renders the root element and children only.

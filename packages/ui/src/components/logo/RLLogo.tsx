@@ -1,7 +1,7 @@
 import type { Component } from "solid-js";
 import { createMemo, Match, Show, Switch } from "solid-js";
 import type { RLLogoProps } from "./logo.types";
-import { RLLogoTheme } from "./logo.theme";
+import { RLLogoTheme } from "../../themes.generated";
 import { RLLink } from "../link/RLLink";
 import { RLIcon } from "../icon/RLIcon";
 import { getUIConfig } from "../../runtime";

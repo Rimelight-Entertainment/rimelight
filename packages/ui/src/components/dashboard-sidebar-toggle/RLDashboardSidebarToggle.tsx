@@ -1,6 +1,6 @@
 import type { Component } from "solid-js";
 import type { RLDashboardSidebarToggleProps } from "./dashboard-sidebar-toggle.types";
-import { RLDashboardSidebarToggleTheme } from "./dashboard-sidebar-toggle.theme";
+import { RLDashboardSidebarToggleTheme } from "../../themes.generated";
 import { RLIcon } from "../icon/RLIcon";
 import { uiT } from "../../locale";
 

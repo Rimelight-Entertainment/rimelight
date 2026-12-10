@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLChatMessageTheme } from "./chat-message.theme";
+import type { RLChatMessageTheme } from "../../themes.generated";
 
 /**
  * Props for `RLChatMessage`. Renders one message in a conversation.

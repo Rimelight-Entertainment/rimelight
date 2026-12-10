@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLSkeletonTheme } from "./skeleton.theme";
+import type { RLSkeletonTheme } from "../../themes.generated";
 
 /**
  * Loading placeholder. Wraps children to mirror their geometry while loading.

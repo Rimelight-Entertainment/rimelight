@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLChatReasoningTheme } from "./chat-reasoning.theme";
+import type { RLChatReasoningTheme } from "../../themes.generated";
 
 /**
  * Props for `RLChatReasoning`. A collapsible block showing the model's reasoning.

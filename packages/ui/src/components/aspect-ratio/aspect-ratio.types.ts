@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLAspectRatioTheme } from "./aspect-ratio.theme";
+import type { RLAspectRatioTheme } from "../../themes.generated";
 
 export type RLAspectRatioProps = InferThemeProps<typeof RLAspectRatioTheme> & {
   /**

@@ -1,6 +1,6 @@
 import type { ClassValue, SlotRenderer, ThemeUI } from "../../types";
 import type { InferThemeProps } from "../../resolver";
-import type { RLAccordionTheme } from "./accordion.theme";
+import type { RLAccordionTheme } from "../../themes.generated";
 
 export interface AccordionItem {
   /**

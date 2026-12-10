@@ -1,6 +1,6 @@
 import type { RLButtonProps, ButtonSlotPresence } from "./button.types";
 import type { RLAvatarProps } from "../avatar/avatar.types";
-import { RLButtonTheme } from "./button.theme";
+import { RLButtonTheme } from "../../themes.generated";
 import { createMemo, createSignal, Show, type Component } from "solid-js";
 
 import { resolveLinkAttrs } from "../link/link.helpers";

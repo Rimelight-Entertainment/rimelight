@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLInputRatingTheme } from "./input-rating.theme";
+import type { RLInputRatingTheme } from "../../themes.generated";
 
 export type RLInputRatingProps = Omit<
   InferThemeProps<typeof RLInputRatingTheme>,

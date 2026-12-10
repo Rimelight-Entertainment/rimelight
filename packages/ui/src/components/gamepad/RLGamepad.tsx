@@ -1,5 +1,5 @@
 import type { GamepadButton, RLGamepadProps } from "./gamepad.types";
-import { RLGamepadTheme } from "./gamepad.theme";
+import { RLGamepadTheme } from "../../themes.generated";
 import { For, Show, type Component } from "solid-js";
 
 const shoulderButtons: GamepadButton[] = [

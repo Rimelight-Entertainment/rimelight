@@ -1,6 +1,6 @@
 import type { Component } from "solid-js";
 import type { RLInputProps } from "./input.types";
-import { RLInputTheme } from "./input.theme";
+import { RLInputTheme } from "../../themes.generated";
 import { Show } from "solid-js";
 import { RLIcon } from "../icon/RLIcon";
 import { renderSlot } from "../../slot";

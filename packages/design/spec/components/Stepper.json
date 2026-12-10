@@ -35,10 +35,7 @@
     {
       "name": "orientation",
       "type": {
-        "enum": [
-          "horizontal",
-          "vertical"
-        ]
+        "enum": ["horizontal", "vertical"]
       },
       "default": "horizontal",
       "description": "Layout of the steps."
@@ -54,42 +51,12 @@
     {
       "name": "StepItem",
       "fields": [
-        [
-          "value",
-          "string",
-          "",
-          "Identifier. Empty falls back to the index."
-        ],
-        [
-          "title",
-          "string",
-          "",
-          "Title under the indicator."
-        ],
-        [
-          "description",
-          "string",
-          "",
-          "Description under the title."
-        ],
-        [
-          "icon",
-          "icon",
-          "",
-          "Icon in the indicator when no number is shown."
-        ],
-        [
-          "content",
-          "string",
-          "",
-          "Panel text for the step."
-        ],
-        [
-          "disabled",
-          "bool",
-          false,
-          "Disables this step."
-        ]
+        ["value", "string", "", "Identifier. Empty falls back to the index."],
+        ["title", "string", "", "Title under the indicator."],
+        ["description", "string", "", "Description under the title."],
+        ["icon", "icon", "", "Icon in the indicator when no number is shown."],
+        ["content", "string", "", "Panel text for the step."],
+        ["disabled", "bool", false, "Disables this step."]
       ]
     }
   ],
@@ -187,55 +154,54 @@
       "panel": "w-full"
     },
     "variants": {
+      "color": "auto",
       "orientation": {
         "horizontal": {
           "root": "flex-col",
           "header": "flex-row",
           "container": "flex justify-center items-center",
           "separator": "top-1/2 -translate-y-1/2 h-0.5",
-          "wrapper": "mt-1.5"
+          "wrapper": ""
         },
         "vertical": {
           "header": "flex-col gap-4",
-          "item": "flex flex-row text-start items-start gap-3",
-          "container": "flex flex-col items-center justify-start h-full",
+          "item": "text-start gap-3",
+          "container": "flex flex-col items-center h-full",
           "separator": "start-1/2 -translate-x-1/2 w-0.5"
         }
       },
       "size": {
         "xs": {
           "trigger": "size-6 text-xs",
-          "icon": "size-3",
+          "icon": "",
           "title": "text-xs",
           "description": "text-xs",
-          "wrapper": "mt-1"
+          "wrapper": ""
         },
         "sm": {
           "trigger": "size-8 text-sm",
           "icon": "size-4",
           "title": "text-xs",
           "description": "text-xs",
-          "wrapper": "mt-1.5"
+          "wrapper": ""
         },
         "md": {
           "trigger": "size-10 text-base",
           "icon": "size-5",
-          "title": "text-sm",
-          "description": "text-sm",
           "wrapper": "mt-2"
         },
         "lg": {
           "trigger": "size-12 text-lg",
           "icon": "size-6",
-          "title": "text-base",
-          "description": "text-base",
+          "title": "",
+          "description": "",
           "wrapper": "mt-2.5"
         },
         "xl": {
           "trigger": "size-14 text-xl",
           "icon": "size-7",
-          "title": "text-lg",
-          "description": "text-lg",
+          "title": "",
+          "description": "",
           "wrapper": "mt-3"
         }
       }
@@ -245,7 +211,7 @@
         "orientation": "horizontal",
         "size": "xs",
         "class": {
-          "separator": "mt-3"
+          "separator": ""
         }
       },
       {
@@ -280,24 +246,21 @@
         "orientation": "vertical",
         "size": "xs",
         "class": {
-          "separator": "top-[24px] bottom-[-16px]",
-          "item": "gap-1.5"
+          "separator": "top-[24px] bottom-[-16px]"
         }
       },
       {
         "orientation": "vertical",
         "size": "sm",
         "class": {
-          "separator": "top-[32px] bottom-[-16px]",
-          "item": "gap-2"
+          "separator": "top-[32px] bottom-[-16px]"
         }
       },
       {
         "orientation": "vertical",
         "size": "md",
         "class": {
-          "separator": "top-[40px] bottom-[-16px]",
-          "item": "gap-2.5"
+          "separator": "top-[40px] bottom-[-16px]"
         }
       },
       {
@@ -324,14 +287,7 @@
     }
   },
   "seed": {
-    "slintProps": [
-      "steps",
-      "current",
-      "clickable",
-      "done-clickable",
-      "label",
-      "phase"
-    ],
+    "slintProps": ["steps", "current", "clickable", "done-clickable", "label", "phase"],
     "notes": "Web steps folder is merged here (size only). Slint clickable steps are done steps only."
   }
 }

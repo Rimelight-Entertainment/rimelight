@@ -1,7 +1,7 @@
 import type { JSX } from "@solidjs/web";
 import type { InferThemeProps } from "../../resolver";
 import type { RLBadgeProps } from "../badge/badge.types";
-import type { RLSidebarTheme } from "./sidebar.theme";
+import type { RLSidebarTheme } from "../../themes.generated";
 
 /**
  * Badge shown beside a sidebar item. Shape follows `RLBadgeProps`: `label` is rendered as the

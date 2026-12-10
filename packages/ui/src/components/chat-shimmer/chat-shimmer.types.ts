@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLChatShimmerTheme } from "./chat-shimmer.theme";
+import type { RLChatShimmerTheme } from "../../themes.generated";
 
 /**
  * Props for `RLChatShimmer`. Animated gradient text that signals in-progress activity.

@@ -1,7 +1,7 @@
 import type { Component } from "solid-js";
 import type { RLToasterProps } from "./toaster.types";
 import type { ThemeColor } from "../../types";
-import { RLToasterTheme } from "./toaster.theme";
+import { RLToasterTheme } from "../../themes.generated";
 import { For, onSettled } from "solid-js";
 import { toasts, removeToast, addToast, type ToastItem } from "../toast/store";
 import { RLToast } from "../toast/RLToast";

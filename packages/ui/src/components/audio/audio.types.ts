@@ -1,6 +1,6 @@
 import type { InferThemeProps } from "../../resolver";
 import type { SlotRenderer } from "../../types";
-import type { RLAudioTheme } from "./audio.theme";
+import type { RLAudioTheme } from "../../themes.generated";
 
 export interface AudioSource {
   src: string;

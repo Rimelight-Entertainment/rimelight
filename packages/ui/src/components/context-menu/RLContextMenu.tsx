@@ -11,7 +11,7 @@ import { Portal, type JSX } from "@solidjs/web";
 import { createControllable } from "../../controllable";
 import { renderSlot } from "../../slot";
 import { RLIcon } from "../icon/RLIcon";
-import { RLContextMenuTheme } from "./context-menu.theme";
+import { RLContextMenuTheme } from "../../themes.generated";
 import type {
   ContextMenuActionItem,
   ContextMenuCheckboxItem,

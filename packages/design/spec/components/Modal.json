@@ -11,13 +11,7 @@
     {
       "name": "size",
       "type": {
-        "enum": [
-          "xs",
-          "sm",
-          "md",
-          "lg",
-          "xl"
-        ]
+        "enum": ["xs", "sm", "md", "lg", "xl"]
       },
       "default": "md",
       "description": "Width preset of the dialog content."
@@ -61,10 +55,7 @@
     {
       "name": "role",
       "type": {
-        "enum": [
-          "dialog",
-          "alertdialog"
-        ]
+        "enum": ["dialog", "alertdialog"]
       },
       "default": "dialog",
       "description": "ARIA role. Confirm uses alertdialog."
@@ -80,9 +71,7 @@
       "type": "string",
       "default": "",
       "description": "Element id that describes the dialog.",
-      "platforms": [
-        "web"
-      ],
+      "platforms": ["web"],
       "reason": "DOM id reference; Slint uses the ModalHeader description."
     },
     {
@@ -90,9 +79,7 @@
       "type": "bool",
       "default": true,
       "description": "Blocks interaction with the page. Non-modal dialogs are not a native popup.",
-      "platforms": [
-        "web"
-      ],
+      "platforms": ["web"],
       "reason": "Native popups are always modal; use Popover or Toast for non-modal content."
     },
     {
@@ -100,9 +87,7 @@
       "type": "bool",
       "default": true,
       "description": "Locks document scrolling while open.",
-      "platforms": [
-        "web"
-      ],
+      "platforms": ["web"],
       "reason": "DOM scroll lock; native windows have no document scroll."
     },
     {
@@ -110,9 +95,7 @@
       "type": "bool",
       "default": true,
       "description": "Renders into a portal; pass an element to choose the mount target.",
-      "platforms": [
-        "web"
-      ],
+      "platforms": ["web"],
       "reason": "DOM portal; native popups are top-level."
     },
     {
@@ -120,9 +103,7 @@
       "type": "bool",
       "default": true,
       "description": "Removes the dialog from the DOM while closed.",
-      "platforms": [
-        "web"
-      ],
+      "platforms": ["web"],
       "reason": "DOM detail; native popups exist only while shown."
     }
   ],
@@ -165,9 +146,7 @@
     "ModalBody: @children. Scrolls when the dialog is not scrollable.",
     "ModalFooter: @children, placed below the body."
   ],
-  "strings": [
-    "close"
-  ],
+  "strings": ["close"],
   "theme": {
     "slots": [
       "root",
@@ -252,7 +231,14 @@
         }
       }
     },
-    "compoundVariants": [],
+    "compoundVariants": [
+      {
+        "fullscreen": true,
+        "class": {
+          "content": "max-h-none"
+        }
+      }
+    ],
     "defaultVariants": {
       "transition": true,
       "fullscreen": false,

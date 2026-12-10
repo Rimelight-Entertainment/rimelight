@@ -1,6 +1,6 @@
 import type { Component } from "solid-js";
 import type { RLEditorProps } from "./editor.types";
-import { RLEditorTheme } from "./editor.theme";
+import { RLEditorTheme } from "../../themes.generated";
 
 export const RLEditor: Component<RLEditorProps> = (props) => {
   const { Tag, classes, rest, children, theme } = RLEditorTheme.setup(props);

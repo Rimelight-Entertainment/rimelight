@@ -1,6 +1,6 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLInputTheme } from "../input/input.theme";
-import type { RLInputNumberTheme } from "./input-number.theme";
+import type { RLInputTheme } from "../../themes.generated";
+import type { RLInputNumberTheme } from "../../themes.generated";
 
 export type RLInputNumberProps = Omit<
   InferThemeProps<typeof RLInputNumberTheme>,

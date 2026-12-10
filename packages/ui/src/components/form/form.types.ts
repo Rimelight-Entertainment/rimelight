@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLFormTheme } from "./form.theme";
+import type { RLFormTheme } from "../../themes.generated";
 
 export type RLFormProps = Omit<InferThemeProps<typeof RLFormTheme>, "onSubmit"> & {
   /**

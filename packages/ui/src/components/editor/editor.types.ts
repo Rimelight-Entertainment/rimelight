@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLEditorTheme } from "./editor.theme";
+import type { RLEditorTheme } from "../../themes.generated";
 
 /**
  * Props for `RLEditor`. Renders its children inside the themed root.

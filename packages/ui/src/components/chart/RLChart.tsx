@@ -1,5 +1,5 @@
 import type { RLChartProps, ChartDataPoint } from "./chart.types";
-import { RLChartTheme } from "./chart.theme";
+import { RLChartTheme } from "../../themes.generated";
 import { createMemo, For, Show, type Component } from "solid-js";
 import { uiT } from "../../locale";
 import { CHART_DEFAULT_HEIGHT, CHART_PALETTE } from "../../constants/chart";

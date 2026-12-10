@@ -1233,7 +1233,16 @@
       "css": "transition-delay"
     },
     "animation": {
-      "css": "animation-name and related"
+      "css": "animation-name, animation-duration and related"
+    },
+    "animation-fade": {
+      "css": "--tw-enter-opacity, --tw-exit-opacity"
+    },
+    "animation-slide": {
+      "css": "--tw-enter-translate-x/y, --tw-exit-translate-x/y"
+    },
+    "animation-zoom": {
+      "css": "--tw-enter-scale, --tw-exit-scale"
     },
     "will-change": {
       "css": "will-change"
@@ -1295,14 +1304,36 @@
     "background-image": {
       "css": "background-image and background helpers"
     },
-    "table-border": {
-      "css": "border-collapse, border-spacing"
+    "border-collapse": {
+      "css": "border-collapse"
+    },
+    "border-spacing": {
+      "css": "border-spacing"
     },
     "backface": {
       "css": "backface-visibility"
     },
     "hook": {
-      "css": "rl-* CSS hook classes and named groups (web only)"
+      "css": "rl-* CSS hook classes and named groups (web only)",
+      "merge": false
+    },
+    "grid-rows": {
+      "css": "grid-template-rows"
+    },
+    "row-span": {
+      "css": "grid-row"
+    },
+    "background-clip": {
+      "css": "background-clip"
+    },
+    "background-size": {
+      "css": "background-size"
+    },
+    "background-position": {
+      "css": "background-position"
+    },
+    "background-repeat": {
+      "css": "background-repeat"
     }
   },
   "overrides": {
@@ -1332,8 +1363,6 @@
     "margin-y": ["margin-top", "margin-bottom"],
     "gap": ["gap-x", "gap-y"],
     "size": ["width", "height"],
-    "width": ["size"],
-    "height": ["size"],
     "border-color": [
       "border-color-x",
       "border-color-y",
@@ -1889,7 +1918,7 @@
         },
         {
           "keyword": "border-none",
-          "group": "border-width"
+          "group": "border-style"
         },
         {
           "keyword": "border-solid",
@@ -2532,7 +2561,39 @@
           "group": "position"
         },
         {
-          "match": "^-?(top|right|bottom|left|start|end|inset|inset-x|inset-y)-.+$",
+          "match": "^-?top-.+$",
+          "group": "top"
+        },
+        {
+          "match": "^-?right-.+$",
+          "group": "right"
+        },
+        {
+          "match": "^-?bottom-.+$",
+          "group": "bottom"
+        },
+        {
+          "match": "^-?left-.+$",
+          "group": "left"
+        },
+        {
+          "match": "^-?start-.+$",
+          "group": "start"
+        },
+        {
+          "match": "^-?end-.+$",
+          "group": "end"
+        },
+        {
+          "match": "^-?inset-x-.+$",
+          "group": "inset-x"
+        },
+        {
+          "match": "^-?inset-y-.+$",
+          "group": "inset-y"
+        },
+        {
+          "match": "^-?inset-.+$",
           "group": "inset"
         }
       ]
@@ -2543,12 +2604,20 @@
       "note": "Grid and flex wrapping. Slint has no grid (use parts).",
       "patterns": [
         {
-          "match": "^(grid-cols|grid-rows)-(\\d+|none|subgrid)$",
+          "match": "^grid-cols-(\\d+|none|subgrid)$",
           "group": "grid-cols"
         },
         {
-          "match": "^(col-span|col-start|row-start|row-span)-(\\d+|full|auto)$",
+          "match": "^grid-rows-(\\d+|none|subgrid)$",
+          "group": "grid-rows"
+        },
+        {
+          "match": "^(col-span|col-start)-(\\d+|full|auto)$",
           "group": "col-span"
+        },
+        {
+          "match": "^(row-start|row-span)-(\\d+|full|auto)$",
+          "group": "row-span"
         }
       ]
     },
@@ -2590,16 +2659,48 @@
           "group": "box-sizing"
         },
         {
-          "match": "^(animate|slide|fade|zoom)-.+$",
+          "match": "^animate-.+$",
           "group": "animation"
         },
         {
-          "match": "^bg-(gradient-to-[trbl]{1,2}|clip-text|cover|center|no-repeat|repeat)$",
+          "match": "^fade-.+$",
+          "group": "animation-fade"
+        },
+        {
+          "match": "^slide-.+$",
+          "group": "animation-slide"
+        },
+        {
+          "match": "^zoom-.+$",
+          "group": "animation-zoom"
+        },
+        {
+          "match": "^bg-gradient-to-[trbl]{1,2}$",
           "group": "background-image"
         },
         {
-          "match": "^(border-collapse|border-separate|border-spacing-\\d+)$",
-          "group": "table-border"
+          "match": "^bg-clip-text$",
+          "group": "background-clip"
+        },
+        {
+          "match": "^bg-cover$",
+          "group": "background-size"
+        },
+        {
+          "match": "^bg-center$",
+          "group": "background-position"
+        },
+        {
+          "match": "^bg-(no-repeat|repeat)$",
+          "group": "background-repeat"
+        },
+        {
+          "match": "^(border-collapse|border-separate)$",
+          "group": "border-collapse"
+        },
+        {
+          "match": "^border-spacing-\\d+$",
+          "group": "border-spacing"
         },
         {
           "match": "^(backface-hidden|backface-visible)$",

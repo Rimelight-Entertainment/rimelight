@@ -13,7 +13,7 @@ import {
   rgbToHsb,
   rgbToHsl,
 } from "../color-picker/color";
-import { RLColorFieldTheme } from "./color-field.theme";
+import { RLColorFieldTheme } from "../../themes.generated";
 import type { RLColorFieldProps } from "./color-field.types";
 
 const OMIT_KEYS = [

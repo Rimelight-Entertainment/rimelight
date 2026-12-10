@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLDockTheme } from "./dock.theme";
+import type { RLDockTheme } from "../../themes.generated";
 
 /**
  * Dock container for pinned actions.

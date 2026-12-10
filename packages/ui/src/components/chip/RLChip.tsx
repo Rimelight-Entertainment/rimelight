@@ -1,6 +1,6 @@
 import { Show, type Component } from "solid-js";
 import type { RLChipProps } from "./chip.types";
-import { RLChipTheme } from "./chip.theme";
+import { RLChipTheme } from "../../themes.generated";
 import { renderSlot } from "../../slot";
 
 const OMIT_KEYS = ["text", "show", "labelSlot"] as const;

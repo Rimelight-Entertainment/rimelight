@@ -1,6 +1,6 @@
 import type { Component } from "solid-js";
 import type { RLStickySurfaceProps } from "./sticky-surface.types";
-import { RLStickySurfaceTheme } from "./sticky-surface.theme";
+import { RLStickySurfaceTheme } from "../../themes.generated";
 
 const OMIT_KEYS = ["offsetTop", "zIndex", "style"] as const;
 

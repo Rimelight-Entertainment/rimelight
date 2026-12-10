@@ -1,5 +1,5 @@
 import type { RLDashboardNavbarProps } from "./dashboard-navbar.types";
-import { RLDashboardNavbarTheme } from "./dashboard-navbar.theme";
+import { RLDashboardNavbarTheme } from "../../themes.generated";
 import { Show, type Component } from "solid-js";
 import { RLButton } from "../button/RLButton";
 import { RLIcon } from "../icon/RLIcon";

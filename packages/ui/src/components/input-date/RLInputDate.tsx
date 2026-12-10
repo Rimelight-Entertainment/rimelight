@@ -1,8 +1,8 @@
 import type { Component } from "solid-js";
 import type { RLInputDateProps } from "./input-date.types";
-import { RLInputDateTheme } from "./input-date.theme";
+import { RLInputDateTheme } from "../../themes.generated";
 import { createMemo } from "solid-js";
-import { RLInputTheme } from "../input/input.theme";
+import { RLInputTheme } from "../../themes.generated";
 
 const OMIT_KEYS = [
   "size",

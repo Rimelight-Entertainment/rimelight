@@ -1,7 +1,7 @@
 import type { Component } from "solid-js";
 import { Show } from "solid-js";
 import type { RLChatReasoningProps } from "./chat-reasoning.types";
-import { RLChatReasoningTheme } from "./chat-reasoning.theme";
+import { RLChatReasoningTheme } from "../../themes.generated";
 import { uiT } from "../../locale";
 import { RLChatShimmer } from "../chat-shimmer/RLChatShimmer";
 

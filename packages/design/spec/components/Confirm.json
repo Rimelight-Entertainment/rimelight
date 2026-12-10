@@ -41,13 +41,7 @@
     {
       "name": "size",
       "type": {
-        "enum": [
-          "xs",
-          "sm",
-          "md",
-          "lg",
-          "xl"
-        ]
+        "enum": ["xs", "sm", "md", "lg", "xl"]
       },
       "default": "md",
       "description": "Width preset, as Modal."
@@ -81,9 +75,7 @@
       "type": "string",
       "default": "",
       "description": "Element id that describes the dialog.",
-      "platforms": [
-        "web"
-      ],
+      "platforms": ["web"],
       "reason": "DOM id reference; Slint uses the description."
     },
     {
@@ -91,9 +83,7 @@
       "type": "bool",
       "default": true,
       "description": "Renders into a portal.",
-      "platforms": [
-        "web"
-      ],
+      "platforms": ["web"],
       "reason": "DOM portal."
     },
     {
@@ -101,9 +91,7 @@
       "type": "bool",
       "default": true,
       "description": "Locks document scrolling.",
-      "platforms": [
-        "web"
-      ],
+      "platforms": ["web"],
       "reason": "DOM scroll lock."
     },
     {
@@ -111,9 +99,7 @@
       "type": "bool",
       "default": true,
       "description": "Removes the dialog from the DOM while closed.",
-      "platforms": [
-        "web"
-      ],
+      "platforms": ["web"],
       "reason": "DOM detail."
     }
   ],
@@ -153,17 +139,14 @@
   ],
   "parts": [],
   "theme": {
-    "slots": [
-      "root",
-      "actions",
-      "cancelButton",
-      "actionButton"
-    ],
+    "slots": ["root", "actions", "cancelButton", "actionButton"],
     "base": {
       "root": "relative inline-block",
       "actions": "flex items-center justify-between w-full"
     },
-    "variants": {},
+    "variants": {
+      "color": "auto"
+    },
     "compoundVariants": [],
     "defaultVariants": {
       "color": "primary"

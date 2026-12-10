@@ -1,7 +1,7 @@
 import type { Component } from "solid-js";
 import { createMemo, For, Show } from "solid-js";
 import type { RLTimelineProps, TimelineItem, TimelineSlotContext } from "./timeline.types";
-import { RLTimelineTheme } from "./timeline.theme";
+import { RLTimelineTheme } from "../../themes.generated";
 import { renderSlot } from "../../slot";
 import { RLAvatar } from "../avatar/RLAvatar";
 import { RLIcon } from "../icon/RLIcon";

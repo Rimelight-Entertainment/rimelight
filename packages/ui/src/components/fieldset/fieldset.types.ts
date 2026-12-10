@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLFieldsetTheme } from "./fieldset.theme";
+import type { RLFieldsetTheme } from "../../themes.generated";
 
 /**
  * Fieldset container.

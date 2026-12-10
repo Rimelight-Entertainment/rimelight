@@ -2,7 +2,7 @@ import type { JSX } from "@solidjs/web";
 import type { ThemeColor } from "../../types";
 import type { InferThemeProps } from "../../resolver";
 import type { RLButtonProps } from "../button/button.types";
-import type { RLErrorTheme } from "./error.theme";
+import type { RLErrorTheme } from "../../themes.generated";
 
 /**
  * Button shown below the error text. Takes `href` or `onClick`.

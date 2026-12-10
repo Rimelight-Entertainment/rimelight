@@ -6,7 +6,7 @@ import type {
   SidebarItem,
   SidebarItemListProps,
 } from "./sidebar.types";
-import { RLSidebarTheme } from "./sidebar.theme";
+import { RLSidebarTheme } from "../../themes.generated";
 import { RLBadge } from "../badge/RLBadge";
 import { RLIcon } from "../icon/RLIcon";
 import { RLButton } from "../button/RLButton";

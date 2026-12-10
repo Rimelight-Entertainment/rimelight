@@ -1,6 +1,6 @@
 import type { SlotRenderer } from "../../types";
 import type { InferThemeProps } from "../../resolver";
-import type { RLInputTheme } from "./input.theme";
+import type { RLInputTheme } from "../../themes.generated";
 
 export type RLInputProps = Omit<
   InferThemeProps<typeof RLInputTheme>,

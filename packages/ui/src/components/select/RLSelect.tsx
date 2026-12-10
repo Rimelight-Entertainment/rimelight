@@ -3,7 +3,7 @@ import type { ComponentProps } from "@solidjs/web";
 import { RLButton } from "../button/RLButton";
 import { RLIcon } from "../icon/RLIcon";
 import { renderSlot } from "../../slot";
-import { RLSelectTheme } from "./select.theme";
+import { RLSelectTheme } from "../../themes.generated";
 import type { RLSelectProps } from "./select.types";
 
 const OMIT_KEYS = [

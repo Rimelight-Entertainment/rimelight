@@ -1,7 +1,7 @@
 import type { Component } from "solid-js";
 import { createMemo } from "solid-js";
 import type { RLIconProps } from "./icon.types";
-import { RLIconTheme } from "./icon.theme";
+import { RLIconTheme } from "../../themes.generated";
 import { resolveIcon } from "../../icons";
 
 const OMIT_KEYS = ["name"] as const;

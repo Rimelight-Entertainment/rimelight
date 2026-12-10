@@ -1,7 +1,7 @@
 import type { Component } from "solid-js";
 import { Errored, createEffect, untrack } from "solid-js";
 import type { RLErrorBoundaryProps } from "./error-boundary.types";
-import { RLErrorBoundaryTheme } from "./error-boundary.theme";
+import { RLErrorBoundaryTheme } from "../../themes.generated";
 import type { ErrorAction } from "../error/error.types";
 import { RLError } from "../error/RLError";
 import { getErrorStatus } from "../error/http-error";

@@ -2,7 +2,7 @@ import type { JSX } from "@solidjs/web";
 import type { InferThemeProps } from "../../resolver";
 import type { SlotRenderer, ThemeColor } from "../../types";
 import type { ModalSize } from "../modal/modal.types";
-import type { RLConfirmTheme } from "./confirm.theme";
+import type { RLConfirmTheme } from "../../themes.generated";
 
 export type RLConfirmProps = Omit<InferThemeProps<typeof RLConfirmTheme>, "color"> & {
   /**

@@ -1,7 +1,7 @@
 import type { JSX } from "@solidjs/web";
 import type { ClassValue, SlotRenderer } from "../../types";
 import type { InferThemeProps } from "../../resolver";
-import type { RLSplitterTheme } from "./splitter.theme";
+import type { RLSplitterTheme } from "../../themes.generated";
 
 export type SplitterOrientation = "horizontal" | "vertical";
 export type SplitterSize = number | `${number}%` | (string & {});

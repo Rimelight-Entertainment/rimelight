@@ -1,5 +1,5 @@
 import type { RLAudioProps, AudioTextTrack, AudioTrackItem, AudioRepeatMode } from "./audio.types";
-import { RLAudioTheme } from "./audio.theme";
+import { RLAudioTheme } from "../../themes.generated";
 import { children, createMemo, createSignal, For, onSettled, Show, type Component } from "solid-js";
 import { RLButton } from "../button/RLButton";
 import { RLIcon } from "../icon/RLIcon";

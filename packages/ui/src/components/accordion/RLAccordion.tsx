@@ -1,5 +1,5 @@
 import type { AccordionItem, AccordionValue, RLAccordionProps } from "./accordion.types";
-import { RLAccordionTheme } from "./accordion.theme";
+import { RLAccordionTheme } from "../../themes.generated";
 import { createMemo, For, Show, untrack, type Component } from "solid-js";
 import { RLIcon } from "../icon/RLIcon";
 import { createControllable } from "../../controllable";

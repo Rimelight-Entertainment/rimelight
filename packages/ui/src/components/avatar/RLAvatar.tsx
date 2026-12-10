@@ -2,7 +2,7 @@ import type { Component } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { createMemo, createSignal, Show } from "solid-js";
 import type { RLAvatarProps } from "./avatar.types";
-import { RLAvatarTheme } from "./avatar.theme";
+import { RLAvatarTheme } from "../../themes.generated";
 import { RLIcon } from "../icon/RLIcon";
 import { RLChip } from "../chip/RLChip";
 import type { RLChipProps } from "../chip/chip.types";
@@ -28,7 +28,9 @@ const OMIT_KEYS = [
   "text",
   "title",
   "subtitle",
-  "chip",
+  "indicator",
+  "indicatorPosition",
+  "indicatorColor",
   "badge",
   "badgeColor",
   "position",
@@ -107,23 +109,19 @@ export const RLAvatar: Component<RLAvatarProps> = (props) => {
   );
 
   const chipConfig = createMemo(() => {
-    const chipProp = props.chip;
     const hasBadge = Boolean(props.badge || slots.badgeSlot());
-    if (!chipProp && !hasBadge) return null;
+    if (!hasBadge && !props.indicator) return null;
 
-    const config: Partial<RLChipProps> = {};
-
-    if (typeof chipProp === "object" && chipProp !== null) {
-      Object.assign(config, chipProp);
-    } else if (chipProp === true) {
-      config.inset = true;
-    }
+    const config: Partial<RLChipProps> = { inset: true };
 
     if (hasBadge) {
-      config.position = props.position ?? config.position ?? "bottom-right";
-      config.inset = config.inset ?? true;
+      config.position = props.position ?? "bottom-right";
       if (props.badgeColor) config.color = props.badgeColor;
       config.labelSlot = renderBadge;
+    } else {
+      config.position = props.indicatorPosition ?? "top-right";
+      config.color = props.indicatorColor ?? "primary";
+      config.text = props.indicator;
     }
 
     return config;

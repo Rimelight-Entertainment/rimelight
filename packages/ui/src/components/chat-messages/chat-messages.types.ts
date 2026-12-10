@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLChatMessagesTheme } from "./chat-messages.theme";
+import type { RLChatMessagesTheme } from "../../themes.generated";
 
 /**
  * Props for `RLChatMessages`. Renders the scrollable message list of a conversation.

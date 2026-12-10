@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLPackageManagersTheme } from "./package-managers.theme";
+import type { RLPackageManagersTheme } from "../../themes.generated";
 
 export type Manager = "npm" | "pnpm" | "yarn" | "deno" | "bun" | "vp";
 export type CommandType = "add" | "create" | "dlx" | "exec" | "install" | "remove" | "run";

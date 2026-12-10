@@ -1,6 +1,6 @@
 import type { Component } from "solid-js";
 import type { RLChatPromptSubmitProps } from "./chat-prompt-submit.types";
-import { RLChatPromptSubmitTheme } from "./chat-prompt-submit.theme";
+import { RLChatPromptSubmitTheme } from "../../themes.generated";
 import { uiT } from "../../locale";
 import { RLButton } from "../button/RLButton";
 

@@ -108,13 +108,13 @@
     "variants": {
       "size": {
         "xs": {
-          "root": "p-3 gap-2",
+          "root": "",
           "avatar": "size-8 text-base",
           "title": "text-sm font-semibold",
           "description": "text-xs"
         },
         "sm": {
-          "root": "p-4 gap-3",
+          "root": "p-4",
           "avatar": "size-9 text-lg",
           "title": "text-sm font-semibold",
           "description": "text-xs"
@@ -132,10 +132,10 @@
           "description": "text-sm"
         },
         "xl": {
-          "root": "p-10 gap-6",
+          "root": "gap-6",
           "avatar": "size-12 text-2xl",
-          "title": "text-lg font-bold",
-          "description": "text-base"
+          "title": "text-lg",
+          "description": ""
         }
       },
       "variant": {
@@ -157,7 +157,7 @@
           "description": "text-muted"
         },
         "ghost": {
-          "root": "bg-transparent border border-transparent p-0",
+          "root": "bg-transparent border border-transparent",
           "description": "text-muted"
         }
       },
@@ -174,13 +174,7 @@
     }
   },
   "seed": {
-    "slintProps": [
-      "title",
-      "description",
-      "icon",
-      "action-label",
-      "compact"
-    ],
+    "slintProps": ["title", "description", "icon", "action-label", "compact"],
     "notes": "Media EmptyState includes a recents list and open/new actions. Web and Slint keep one action slot."
   }
 }

@@ -39,10 +39,7 @@
     {
       "name": "side",
       "type": {
-        "enum": [
-          "left",
-          "right"
-        ]
+        "enum": ["left", "right"]
       },
       "default": "left",
       "description": ""
@@ -50,10 +47,7 @@
     {
       "name": "collapsible",
       "type": {
-        "enum": [
-          "icon",
-          "offcanvas"
-        ]
+        "enum": ["icon", "offcanvas"]
       },
       "default": "none",
       "description": ""
@@ -61,10 +55,7 @@
     {
       "name": "layout",
       "type": {
-        "enum": [
-          "floating",
-          "inset"
-        ]
+        "enum": ["floating", "inset"]
       },
       "default": "sidebar",
       "description": ""
@@ -142,19 +133,21 @@
       },
       "collapsible": {
         "icon": {
-          "root": "w-16 [&_[data-slot=item-text]]:hidden [&_[data-slot=item-badge]]:hidden [&_[data-slot=logo-wrapper]]:hidden"
+          "root": "[&_[data-slot=item-text]]:hidden [&_[data-slot=item-badge]]:hidden [&_[data-slot=logo-wrapper]]:hidden"
         },
         "offcanvas": {
           "root": "-translate-x-full data-[open]:translate-x-0"
-        }
+        },
+        "none": {}
       },
       "layout": {
         "floating": {
-          "root": "m-4 rounded-xl border border-default shadow-md h-[calc(100vh-2rem)] bg-default/95 backdrop-blur"
+          "root": "m-4 rounded-xl border border-default bg-default/95 backdrop-blur"
         },
         "inset": {
           "root": "bg-muted/40 border-none p-2"
-        }
+        },
+        "sidebar": {}
       }
     },
     "compoundVariants": [],

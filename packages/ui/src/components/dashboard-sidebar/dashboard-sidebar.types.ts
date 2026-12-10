@@ -1,6 +1,6 @@
 import type { JSX } from "@solidjs/web";
 import type { InferThemeProps } from "../../resolver";
-import type { RLDashboardSidebarTheme } from "./dashboard-sidebar.theme";
+import type { RLDashboardSidebarTheme } from "../../themes.generated";
 
 export type RLDashboardSidebarProps = Omit<
   InferThemeProps<typeof RLDashboardSidebarTheme>,

@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLProgressTheme } from "./progress.theme";
+import type { RLProgressTheme } from "../../themes.generated";
 
 /**
  * Displays the completion state of a task.

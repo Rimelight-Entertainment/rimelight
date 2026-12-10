@@ -190,6 +190,16 @@ export const INTENTS: Record<string, Record<string, string>> = {
   inverted: { text: "50", bg: "950", border: "800", ring: "700" },
 };
 
+// Tone utility -> the arbitrary-value class it expands to (set by the rl-color-<c> rule).
+const TONE_VARIABLE: Record<string, string> = {
+  "bg-tone": "bg-[var(--rl-bg)]",
+  "bg-tone-hover": "bg-[var(--rl-bg-hover)]",
+  "text-tone": "text-[var(--rl-text)]",
+  "border-tone": "border-[var(--rl-border)]",
+  "ring-tone": "ring-[var(--rl-ring)]",
+  "outline-tone": "outline-[var(--rl-ring)]",
+};
+
 const createThemeShades = (name: string) => ({
   DEFAULT: `var(--rl-${name}-500)`,
   ...Object.fromEntries(SHADE_ENTRIES.map(([s]) => [s, `var(--rl-${name}-${s})`])),
@@ -315,6 +325,16 @@ export function rimelightUiPreset({ colors, icons, fonts, presets = {} }: UIConf
       },
     ].filter(Boolean) as Preset[],
     shortcuts: [
+      // Tone utilities (spec/utilities.json, family `tone`): the component's `color` palette through the
+      // --rl-* variables that the rl-color-<c> rule sets. Each expands to the bracket form, so the CSS is the
+      // same as `bg-[var(--rl-bg)]`. `outline-tone` uses the shade-500 ring variable (no separate outline variable).
+      [
+        /^(bg-tone|bg-tone-hover|text-tone|border-tone|ring-tone|outline-tone)(?:\/(\d+))?$/,
+        ([, name, alpha]) => {
+          const target = TONE_VARIABLE[name!];
+          return alpha ? `${target}/${alpha}` : target;
+        },
+      ],
       [
         /^(text|bg|ring|border)-([a-z-]+)(?:\/(\d+))?$/,
         ([, p, n, o]) => {

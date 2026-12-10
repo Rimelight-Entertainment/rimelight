@@ -1,7 +1,7 @@
 import type { Component } from "solid-js";
 import { Show } from "solid-js";
 import type { RLTooltipProps } from "./tooltip.types";
-import { RLTooltipTheme } from "./tooltip.theme";
+import { RLTooltipTheme } from "../../themes.generated";
 import { createControllable } from "../../controllable";
 import { renderSlot } from "../../slot";
 

@@ -1,5 +1,5 @@
 import type { RLFileUploadProps } from "./file-upload.types";
-import { RLFileUploadTheme } from "./file-upload.theme";
+import { RLFileUploadTheme } from "../../themes.generated";
 import { createSignal, Show, type Component } from "solid-js";
 import { RLIcon } from "../icon/RLIcon";
 import { uiT } from "../../locale";

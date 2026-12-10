@@ -1,6 +1,6 @@
 import type { InferThemeProps } from "../../resolver";
 import type { SlotRenderer } from "../../types";
-import type { RLFieldGroupTheme } from "./field-group.theme";
+import type { RLFieldGroupTheme } from "../../themes.generated";
 
 export type RLFieldGroupProps = InferThemeProps<typeof RLFieldGroupTheme> & {
   /**

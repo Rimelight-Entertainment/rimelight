@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLGridTheme } from "./grid.theme";
+import type { RLGridTheme } from "../../themes.generated";
 
 export type RLGridProps = Omit<InferThemeProps<typeof RLGridTheme>, "cols"> & {
   /**

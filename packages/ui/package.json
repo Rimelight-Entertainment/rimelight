@@ -63,6 +63,11 @@
       "solid": "./src/theme.ts",
       "import": "./src/theme.ts"
     },
+    "./themes": {
+      "types": "./src/themes.generated.ts",
+      "solid": "./src/themes.generated.ts",
+      "import": "./src/themes.generated.ts"
+    },
     "./meta": {
       "types": "./src/meta/index.ts",
       "solid": "./src/meta/index.ts",
@@ -1585,9 +1590,10 @@
   "scripts": {
     "check": "vp check --fix",
     "test": "vp test",
+    "generate:spec": "vpx scripts/generate-spec.ts",
     "generate:meta": "vpx scripts/generate-meta.ts",
-    "build": "vp run generate:meta && vp pack",
-    "prepack": "vp run generate:meta && vp pack"
+    "build": "vp run generate:spec && vp run generate:meta && vp pack",
+    "prepack": "vp run generate:spec && vp run generate:meta && vp pack"
   },
   "dependencies": {
     "@iconify-json/lucide": "1.2.163",

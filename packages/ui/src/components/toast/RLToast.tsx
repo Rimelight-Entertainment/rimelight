@@ -1,6 +1,6 @@
 import type { RLToastProps } from "./toast.types";
 import type { ThemeColor } from "../../types";
-import { RLToastTheme } from "./toast.theme";
+import { RLToastTheme } from "../../themes.generated";
 import { createSignal, onSettled, Show, type Component } from "solid-js";
 import { RLButton } from "../button/RLButton";
 import { RLIcon } from "../icon/RLIcon";

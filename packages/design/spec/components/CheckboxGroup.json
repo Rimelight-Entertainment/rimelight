@@ -35,11 +35,7 @@
     {
       "name": "layout",
       "type": {
-        "enum": [
-          "list",
-          "card",
-          "table"
-        ]
+        "enum": ["list", "card", "table"]
       },
       "default": "list",
       "description": "Row layout."
@@ -47,10 +43,7 @@
     {
       "name": "orientation",
       "type": {
-        "enum": [
-          "horizontal",
-          "vertical"
-        ]
+        "enum": ["horizontal", "vertical"]
       },
       "default": "vertical",
       "description": "Direction of the items."
@@ -139,9 +132,7 @@
   "events": [
     {
       "name": "valueChange",
-      "args": [
-        "value: [string]"
-      ],
+      "args": ["value: [string]"],
       "description": "Fires when the checked values change."
     }
   ],
@@ -155,18 +146,14 @@
   "parts": [],
   "strings": [],
   "theme": {
-    "slots": [
-      "root",
-      "fieldset",
-      "legend",
-      "item"
-    ],
+    "slots": ["root", "fieldset", "legend", "item"],
     "base": {
       "root": "relative",
       "fieldset": "flex gap-x-2",
       "legend": "mb-1 block font-medium text-default"
     },
     "variants": {
+      "color": "auto",
       "orientation": {
         "horizontal": {
           "fieldset": "flex-row"
@@ -215,7 +202,8 @@
         "true": {
           "legend": "after:content-['*'] after:ms-0.5 after:text-error"
         }
-      }
+      },
+      "highlight": {}
     },
     "compoundVariants": [
       {
@@ -271,7 +259,7 @@
         "layout": "table",
         "class": {
           "item": "first-of-type:rounded-s-lg last-of-type:rounded-e-lg",
-          "fieldset": "gap-0 -space-x-px"
+          "fieldset": "-space-x-px"
         }
       },
       {
@@ -279,7 +267,7 @@
         "layout": "table",
         "class": {
           "item": "first-of-type:rounded-t-lg last-of-type:rounded-b-lg",
-          "fieldset": "gap-0 -space-y-px"
+          "fieldset": "-space-y-px"
         }
       },
       {

@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLInputTagsTheme } from "./input-tags.theme";
+import type { RLInputTagsTheme } from "../../themes.generated";
 
 export interface TagItem {
   label: string;

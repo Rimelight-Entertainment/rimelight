@@ -1,7 +1,7 @@
 import type { RLInputPinProps } from "./input-pin.types";
-import { RLInputPinTheme } from "./input-pin.theme";
+import { RLInputPinTheme } from "../../themes.generated";
 import { createMemo, For, type Component } from "solid-js";
-import { RLInputTheme } from "../input/input.theme";
+import { RLInputTheme } from "../../themes.generated";
 import { createControllable } from "../../controllable";
 import { uiT } from "../../locale";
 

@@ -1,6 +1,6 @@
 import type { InferThemeProps } from "../../resolver";
 import type { SlotRenderer } from "../../types";
-import type { RLPageTheme } from "./page.theme";
+import type { RLPageTheme } from "../../themes.generated";
 
 /**
  * Props for the page layout. Leading and trailing columns are rendered only when their slot is provided.

@@ -53,12 +53,7 @@
     {
       "name": "sticky",
       "type": {
-        "enum": [
-          "none",
-          "header",
-          "footer",
-          "both"
-        ]
+        "enum": ["none", "header", "footer", "both"]
       },
       "default": "none",
       "description": "Keeps the header and/or footer visible while scrolling."
@@ -168,9 +163,7 @@
       "type": "callback",
       "default": "",
       "description": "Imperative API.",
-      "platforms": [
-        "web"
-      ],
+      "platforms": ["web"],
       "reason": "Web only: an imperative handle has no Slint equivalent."
     }
   ],
@@ -178,59 +171,24 @@
     {
       "name": "TableColumn",
       "fields": [
-        [
-          "id",
-          "string",
-          "",
-          "Unique column id."
-        ],
-        [
-          "header",
-          "string",
-          "",
-          "Header text."
-        ],
-        [
-          "field",
-          "string",
-          "",
-          "Row field the cell shows as text."
-        ],
-        [
-          "width",
-          "length",
-          0,
-          "Width in px. 0 sizes to content."
-        ],
-        [
-          "sortable",
-          "bool",
-          false,
-          "The column can be sorted."
-        ]
+        ["id", "string", "", "Unique column id."],
+        ["header", "string", "", "Header text."],
+        ["field", "string", "", "Row field the cell shows as text."],
+        ["width", "length", 0, "Width in px. 0 sizes to content."],
+        ["sortable", "bool", false, "The column can be sorted."]
       ]
     },
     {
       "name": "TableRow",
       "fields": [
-        [
-          "id",
-          "string",
-          "",
-          "Unique row id, used by `selected` and events."
-        ],
+        ["id", "string", "", "Unique row id, used by `selected` and events."],
         [
           "cells",
           "[string]",
           [],
           "Cell texts in column order (Slint). Web reads the data object by accessor; the spec maps both."
         ],
-        [
-          "disabled",
-          "bool",
-          false,
-          "Row cannot be selected."
-        ]
+        ["disabled", "bool", false, "Row cannot be selected."]
       ]
     }
   ],
@@ -328,10 +286,7 @@
       "default": []
     }
   ],
-  "parts": [
-    "TableCell",
-    "TableRow"
-  ],
+  "parts": ["TableCell", "TableRow"],
   "theme": {
     "slots": [
       "root",
@@ -475,6 +430,21 @@
           "th": "border-r border-default last:border-r-0",
           "td": "border-r border-default last:border-r-0"
         }
+      },
+      "loadingAnimation": {
+        "carousel": {},
+        "carousel-inverse": {},
+        "swing": {},
+        "elastic": {}
+      },
+      "loadingColor": {
+        "primary": {},
+        "secondary": {},
+        "success": {},
+        "info": {},
+        "warning": {},
+        "error": {},
+        "neutral": {}
       }
     },
     "compoundVariants": [

@@ -3,6 +3,7 @@ import type { JSX } from "@solidjs/web";
 import { RLErrorBoundary } from "@rimelight/ui/components/error-boundary/RLErrorBoundary.tsx";
 import { BlockRenderer, type PublicEntry } from "@rimelight/cms/solid";
 import { componentMeta as meta } from "@rimelight/ui/meta";
+import * as generatedThemes from "@rimelight/ui/themes";
 import { generateThemeCode } from "#docs/utils";
 import ComponentShowcase from "#components/ComponentShowcase";
 import { siteBlockRenderers } from "#components/blocks";
@@ -27,16 +28,12 @@ for (const [p, load] of Object.entries(componentLoaders)) {
   );
 }
 
-const themeModules: Record<string, any> = import.meta.glob(
-  "../../../../../packages/ui/src/components/*/*.theme.ts",
-  { eager: true },
-);
+// Theme resolvers, generated from the component specs (packages/design/spec/components), keyed by kebab-case name.
 const themeRegistry: Record<string, any> = {};
-for (const [p, mod] of Object.entries(themeModules)) {
-  const match = p.match(/\/([\w-]+)\/\1\.theme\.ts$/);
-  if (match?.[1]) {
-    const themeFn = mod.default || Object.values(mod).find((v) => typeof v === "function");
-    if (themeFn) themeRegistry[match[1]] = themeFn;
+for (const [exportName, themeFn] of Object.entries(generatedThemes)) {
+  const match = /^RL(\w+)Theme$/.exec(exportName);
+  if (match?.[1] && typeof themeFn === "function") {
+    themeRegistry[match[1].replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase()] = themeFn;
   }
 }
 

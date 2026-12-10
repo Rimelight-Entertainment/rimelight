@@ -1,6 +1,6 @@
 import type { Component } from "solid-js";
 import type { RLPlaceholderProps } from "./placeholder.types";
-import { RLPlaceholderTheme } from "./placeholder.theme";
+import { RLPlaceholderTheme } from "../../themes.generated";
 
 export const RLPlaceholder: Component<RLPlaceholderProps> = (props) => {
   const { Tag, classes, rest, id, children, theme } = RLPlaceholderTheme.setup(props, {

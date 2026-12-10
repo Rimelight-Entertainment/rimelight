@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLChatPromptTheme } from "./chat-prompt.theme";
+import type { RLChatPromptTheme } from "../../themes.generated";
 
 /**
  * Props for `RLChatPrompt`. A multi-line message composer. Enter submits, Shift+Enter inserts a newline.

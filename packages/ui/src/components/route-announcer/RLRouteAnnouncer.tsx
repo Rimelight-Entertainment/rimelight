@@ -1,6 +1,6 @@
 import type { Component } from "solid-js";
 import type { RouteAnnouncerProgressOptions, RLRouteAnnouncerProps } from "./route-announcer.types";
-import { RLRouteAnnouncerTheme } from "./route-announcer.theme";
+import { RLRouteAnnouncerTheme } from "../../themes.generated";
 import { createEffect, createMemo, createSignal, Show } from "solid-js";
 import { useInRouter, useIsRouting, useLocation } from "@solidjs/router";
 import { uiT } from "../../locale";

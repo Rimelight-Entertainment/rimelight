@@ -1,6 +1,6 @@
 import type { InferThemeProps } from "../../resolver";
 import type { SlotRenderer, ThemeColor } from "../../types";
-import type { RLPostTheme } from "./post.theme";
+import type { RLPostTheme } from "../../themes.generated";
 
 export type RLPostProps = InferThemeProps<typeof RLPostTheme> & {
   /**

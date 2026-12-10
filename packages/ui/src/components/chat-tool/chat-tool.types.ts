@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLChatToolTheme } from "./chat-tool.theme";
+import type { RLChatToolTheme } from "../../themes.generated";
 
 /**
  * Execution state of a tool call.

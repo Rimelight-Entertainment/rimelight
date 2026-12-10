@@ -25,6 +25,7 @@ export async function extractAllMeta(
   root: string = uiRoot,
 ): Promise<Record<string, ComponentMeta>> {
   const componentsDir = path.join(root, "src", "components");
+  const specDir = path.resolve(root, "..", "design", "spec", "components");
 
   const solidComponents = new Map<string, { folder: string; filename: string }>();
 
@@ -35,7 +36,7 @@ export async function extractAllMeta(
       if (statSync(folderPath).isDirectory()) {
         const files = readdirSync(folderPath);
         for (const f of files) {
-          if (f.endsWith(".tsx") && f.startsWith("RL") && !f.endsWith(".theme.ts")) {
+          if (f.endsWith(".tsx") && f.startsWith("RL")) {
             const compName = getComponentNameFromFilename(f);
             solidComponents.set(compName, { folder, filename: f });
           }
@@ -47,7 +48,7 @@ export async function extractAllMeta(
   const allNames = new Set(solidComponents.keys());
   const sortedNames = [...allNames].toSorted();
 
-  const themesMap = await extractAllThemesMeta(sortedNames, componentsDir);
+  const themesMap = extractAllThemesMeta(sortedNames, specDir);
   const result: Record<string, ComponentMeta> = {};
 
   await Promise.all(
