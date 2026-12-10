@@ -297,6 +297,7 @@ const UTILITY_COLOUR_NAMES = [
   ),
   "tone",
   "tone-hover",
+  "tone-base",
 ];
 const componentSourceFiles = (): string[] => COMPONENT_FILES.filter((file) => /\.tsx?$/.test(file));
 const rlFiles = (): string[] =>

@@ -117,7 +117,7 @@ describe("classify: unresolved", () => {
   it("flags unknown modifiers and unknown utilities with the reason", () => {
     expect(statusOf("open:block")).toBe("unresolved");
     expect(statusOf("checked:block")).toBe("unresolved");
-    expect(statusOf("aria-expanded:block")).toBe("unresolved");
+    expect(statusOf("aria-expanded:block")).toBe("web-only");
     expect(statusOf("tabular-nums")).toBe("web-only");
     const [result] = classify("text-highlighted", spec);
     expect(result?.reason).toMatch(/legacy-intent/);
@@ -139,7 +139,18 @@ describe("classify: arbitrary values", () => {
 
   it("rejects an arbitrary value that no utility of the prefix accepts", () => {
     expect(statusOf("bg-[12px]")).toBe("arbitrary-bad");
-    expect(statusOf("stroke-[1.5]")).toBe("arbitrary-bad");
+    expect(statusOf("bg-[1.5]")).toBe("arbitrary-bad");
+    expect(statusOf("stroke-[1.5]")).toBe("arbitrary-ok");
+    expect(statusOf("stroke-2")).toBe("shared");
+    expect(statusOf("origin-center")).toBe("shared");
+    expect(statusOf("-z-1")).toBe("shared");
+    expect(statusOf("leading-6")).toBe("shared");
+    expect(statusOf("max-w-(--rl-container)")).toBe("web-only");
+    expect(statusOf("decoration-dotted")).toBe("web-only");
+    expect(statusOf("appearance-none")).toBe("web-only");
+    expect(statusOf("max-lg:invisible")).toBe("web-only");
+    expect(statusOf("empty:hidden")).toBe("web-only");
+    expect(statusOf("text-tone-base")).toBe("shared");
   });
 });
 

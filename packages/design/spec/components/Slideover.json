@@ -11,12 +11,7 @@
     {
       "name": "side",
       "type": {
-        "enum": [
-          "top",
-          "right",
-          "bottom",
-          "left"
-        ]
+        "enum": ["top", "right", "bottom", "left"]
       },
       "default": "left",
       "description": "Edge the panel slides in from. Width or height comes from `class`."
@@ -44,9 +39,7 @@
       "type": "bool",
       "default": true,
       "description": "Renders into a portal.",
-      "platforms": [
-        "web"
-      ],
+      "platforms": ["web"],
       "reason": "DOM portal."
     },
     {
@@ -54,9 +47,7 @@
       "type": "bool",
       "default": true,
       "description": "Removes the panel from the DOM while closed.",
-      "platforms": [
-        "web"
-      ],
+      "platforms": ["web"],
       "reason": "DOM detail."
     }
   ],
@@ -94,9 +85,7 @@
       "default": false
     }
   ],
-  "parts": [
-    "ModalHeader, ModalBody, ModalFooter (shared with Modal)"
-  ],
+  "parts": ["ModalHeader, ModalBody, ModalFooter (shared with Modal)"],
   "theme": {
     "slots": [
       "root",
@@ -117,16 +106,16 @@
       "triggerWrapper": "inline-flex cursor-pointer",
       "backdrop": "fixed inset-0 z-[1000] bg-scrim/60 backdrop-blur-sm transition-all duration-300",
       "content": [
-        "fixed z-[1001] bg-elevated text-highlighted p-6 shadow-2xl transition-all duration-300 outline-none overflow-y-auto max-h-screen",
+        "fixed z-[1001] bg-elevated text-ink p-6 shadow-2xl transition-all duration-300 outline-none overflow-y-auto max-h-screen",
         "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:hidden!"
       ],
       "header": "flex flex-col gap-1.5 mb-4",
-      "title": "text-lg font-semibold leading-none tracking-tight text-highlighted",
+      "title": "text-lg font-semibold leading-none tracking-tight text-ink",
       "description": "text-sm text-muted leading-relaxed",
       "body": "flex flex-col flex-1 gap-2 overflow-y-auto",
       "footer": "flex flex-col sm:flex-row sm:justify-end gap-2 mt-6",
       "close": [
-        "absolute right-4 top-4 rounded-md p-1 opacity-70 transition-opacity hover:opacity-100 text-muted hover:text-highlighted",
+        "absolute right-4 top-4 rounded-md p-1 opacity-70 transition-opacity hover:opacity-100 text-muted hover:text-ink",
         "focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 disabled:pointer-events-none"
       ],
       "closeIcon": "size-4"
@@ -140,10 +129,10 @@
           "content": "inset-x-0 bottom-0 data-[state=open]:slide-in-from-bottom data-[state=closed]:slide-out-to-bottom"
         },
         "left": {
-          "content": "inset-y-0 left-0 right-auto h-full w-4/5 max-w-sm m-0 max-h-none data-[state=open]:slide-in-from-left data-[state=closed]:slide-out-to-left"
+          "content": "inset-y-0 left-0 right-auto h-full w-[80%] max-w-sm m-0 max-h-none data-[state=open]:slide-in-from-left data-[state=closed]:slide-out-to-left"
         },
         "right": {
-          "content": "inset-y-0 right-0 left-auto h-full w-4/5 max-w-sm m-0 max-h-none data-[state=open]:slide-in-from-right data-[state=closed]:slide-out-to-right"
+          "content": "inset-y-0 right-0 left-auto h-full w-[80%] max-w-sm m-0 max-h-none data-[state=open]:slide-in-from-right data-[state=closed]:slide-out-to-right"
         }
       }
     },
@@ -153,14 +142,7 @@
     }
   },
   "seed": {
-    "slintProps": [
-      "placement",
-      "size",
-      "title",
-      "description",
-      "dismissible",
-      "actions"
-    ],
+    "slintProps": ["placement", "size", "title", "description", "dismissible", "actions"],
     "notes": "Web slideover and drawer folders are merged here. Slint Sheet is renamed to Slideover and `placement` becomes `side`; the bottom side draws the Drawer grabber. Sheet is gone."
   }
 }

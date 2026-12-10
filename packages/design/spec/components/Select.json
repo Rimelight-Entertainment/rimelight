@@ -150,28 +150,28 @@
       "leading": "flex items-center text-current shrink-0 pointer-events-none",
       "icon": "shrink-0",
       "chevron": "ml-auto shrink-0 size-3.5 text-current",
-      "option": "bg-default text-highlighted"
+      "option": "bg-default text-ink"
     },
     "variants": {
       "color": "auto",
       "variant": {
         "solid": {
-          "select": "border-[var(--rl-border)]/50 bg-default text-highlighted hover:border-[var(--rl-border)] focus-within:ring-2 focus-within:ring-[var(--rl-ring)]"
+          "select": "border-tone/50 bg-default text-ink hover:border-tone focus-within:ring-2 focus-within:ring-tone"
         },
         "outline": {
-          "select": "border-[var(--rl-border)] bg-transparent text-highlighted hover:border-[var(--rl-border)] focus-within:ring-2 focus-within:ring-[var(--rl-ring)]"
+          "select": "border-tone bg-transparent text-ink hover:border-tone focus-within:ring-2 focus-within:ring-tone"
         },
         "soft": {
-          "select": "border-transparent bg-[var(--rl-bg)]/10 text-highlighted hover:bg-[var(--rl-bg)]/15 focus-within:ring-2 focus-within:ring-[var(--rl-ring)]"
+          "select": "border-transparent bg-tone/10 text-ink hover:bg-tone/15 focus-within:ring-2 focus-within:ring-tone"
         },
         "subtle": {
-          "select": "border-transparent bg-elevated text-highlighted hover:bg-accented focus-within:ring-2 focus-within:ring-[var(--rl-ring)]"
+          "select": "border-transparent bg-elevated text-ink hover:bg-accented focus-within:ring-2 focus-within:ring-tone"
         },
         "ghost": {
-          "select": "border-transparent bg-transparent text-highlighted hover:bg-elevated focus-within:ring-2 focus-within:ring-[var(--rl-ring)]"
+          "select": "border-transparent bg-transparent text-ink hover:bg-elevated focus-within:ring-2 focus-within:ring-tone"
         },
         "link": {
-          "select": "border-transparent bg-transparent text-highlighted rounded-none px-0 underline underline-offset-4 focus-within:ring-2 focus-within:ring-[var(--rl-ring)]"
+          "select": "border-transparent bg-transparent text-ink rounded-none px-0 underline underline-offset-4 focus-within:ring-2 focus-within:ring-tone"
         }
       },
       "layout": {
@@ -179,7 +179,7 @@
           "root": "w-full"
         },
         "icon": {
-          "select": "focus-within:ring-2 focus-within:ring-[var(--rl-ring)] inline-flex items-center justify-center text-[var(--rl-text)]",
+          "select": "focus-within:ring-2 focus-within:ring-tone inline-flex items-center justify-center text-tone",
           "chevron": "hidden",
           "label": "hidden"
         }
@@ -217,14 +217,14 @@
         "color": "neutral",
         "variant": "solid",
         "class": {
-          "select": "border-default bg-default text-highlighted hover:bg-accented/50 hover:border-accented focus-within:ring-2 focus-within:ring-default"
+          "select": "border-default bg-default text-ink hover:bg-accented/50 hover:border-accented focus-within:ring-2 focus-within:ring-default"
         }
       },
       {
         "color": "neutral",
         "layout": "icon",
         "class": {
-          "select": "border-default bg-default text-highlighted hover:bg-accented/50 hover:border-accented focus-within:ring-2 focus-within:ring-default"
+          "select": "border-default bg-default text-ink hover:bg-accented/50 hover:border-accented focus-within:ring-2 focus-within:ring-default"
         }
       },
       {

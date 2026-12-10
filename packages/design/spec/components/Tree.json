@@ -31,9 +31,7 @@
       "type": "object",
       "default": {},
       "description": "Class per row, as a function of the node.",
-      "platforms": [
-        "web"
-      ],
+      "platforms": ["web"],
       "reason": "Web only: set `class` on the node model instead (review)."
     },
     {
@@ -41,9 +39,7 @@
       "type": "object",
       "default": {},
       "description": "Extra attributes per row, such as drag handlers.",
-      "platforms": [
-        "web"
-      ],
+      "platforms": ["web"],
       "reason": "DOM attributes; native drag uses the row-drop callbacks in phase 6."
     },
     {
@@ -57,30 +53,10 @@
     {
       "name": "TreeItem",
       "fields": [
-        [
-          "id",
-          "string",
-          "",
-          "Unique id, used by value and expanded."
-        ],
-        [
-          "label",
-          "string",
-          "",
-          "Row text."
-        ],
-        [
-          "icon",
-          "icon",
-          "",
-          "Icon before the label."
-        ],
-        [
-          "disabled",
-          "bool",
-          false,
-          "Cannot be selected."
-        ],
+        ["id", "string", "", "Unique id, used by value and expanded."],
+        ["label", "string", "", "Row text."],
+        ["icon", "icon", "", "Icon before the label."],
+        ["disabled", "bool", false, "Cannot be selected."],
         [
           "children",
           "[TreeItem]",
@@ -136,25 +112,14 @@
       "default": []
     }
   ],
-  "parts": [
-    "TreeItemRow"
-  ],
+  "parts": ["TreeItemRow"],
   "theme": {
-    "slots": [
-      "root",
-      "item",
-      "row",
-      "toggle",
-      "label",
-      "icon",
-      "text",
-      "children"
-    ],
+    "slots": ["root", "item", "row", "toggle", "label", "icon", "text", "children"],
     "base": {
       "root": "flex flex-col gap-0.5 text-sm",
       "item": "flex flex-col",
-      "row": "group flex items-center gap-1 rounded-md pl-[var(--rl-tree-indent,4px)] pr-2 py-1 text-highlighted hover:bg-elevated aria-selected:bg-primary/10 aria-selected:text-primary data-[disabled]:opacity-50",
-      "toggle": "flex size-5 shrink-0 cursor-pointer items-center justify-center rounded text-muted hover:text-highlighted disabled:cursor-default disabled:opacity-0",
+      "row": "group flex items-center gap-1 rounded-md pl-[var(--rl-tree-indent,4px)] pr-2 py-1 text-ink hover:bg-elevated aria-selected:bg-primary/10 aria-selected:text-primary data-[disabled]:opacity-50",
+      "toggle": "flex size-5 shrink-0 cursor-pointer items-center justify-center rounded text-muted hover:text-ink disabled:cursor-default disabled:opacity-0",
       "label": "flex min-w-0 flex-1 cursor-pointer items-center gap-1.5 text-left",
       "icon": "shrink-0 text-muted group-aria-selected:text-primary",
       "text": "min-w-0 truncate",
@@ -165,13 +130,7 @@
     "defaultVariants": {}
   },
   "seed": {
-    "slintProps": [
-      "rows",
-      "focus-row",
-      "selected-node",
-      "accessible-name",
-      "forced-state"
-    ],
+    "slintProps": ["rows", "focus-row", "selected-node", "accessible-name", "forced-state"],
     "notes": "Slint tree is one Tab stop with roving keys; Slint caller supplies visible rows."
   }
 }

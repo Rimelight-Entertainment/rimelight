@@ -129,7 +129,7 @@
       "root": "flex gap-2 w-full",
       "list": "relative flex p-1 group items-center min-w-0",
       "indicator": "absolute start-0 top-0 pointer-events-none transition-[translate,width,height] duration-200 ease-out translate-x-[var(--rl-indicator-x,0px)] translate-y-[var(--rl-indicator-y,0px)] w-[var(--rl-indicator-w,0px)] h-[var(--rl-indicator-h,0px)]",
-      "trigger": "group relative inline-flex items-center justify-center min-w-0 whitespace-nowrap font-medium transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-75 focus-visible:outline-none data-[state=inactive]:text-muted hover:data-[state=inactive]:text-highlighted",
+      "trigger": "group relative inline-flex items-center justify-center min-w-0 whitespace-nowrap font-medium transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-75 focus-visible:outline-none data-[state=inactive]:text-muted hover:data-[state=inactive]:text-ink",
       "leadingIcon": "shrink-0",
       "label": "truncate",
       "trailingBadge": "shrink-0",
@@ -152,7 +152,7 @@
         },
         "vertical": {
           "root": "flex-row gap-6",
-          "list": "flex-col items-stretch w-48 border-r border-default",
+          "list": "flex-col items-stretch w-48 border-r-1 border-default",
           "trigger": "text-left"
         }
       },
@@ -181,11 +181,11 @@
       "variant": {
         "solid": {
           "list": "bg-muted/60 rounded-lg p-1",
-          "trigger": "grow rounded-md data-[state=active]:text-highlighted z-10",
+          "trigger": "grow rounded-md data-[state=active]:text-ink z-10",
           "indicator": "bg-default rounded-md shadow-xs"
         },
         "link": {
-          "list": "bg-transparent border-b border-default gap-2 -mb-px",
+          "list": "bg-transparent border-b-1 border-default gap-2 -mb-px",
           "trigger": "rounded-md data-[state=active]:text-primary px-3 z-10",
           "indicator": "bg-transparent after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:bg-primary after:rounded-full"
         }

@@ -155,13 +155,13 @@
           "root": "bg-tone text-on-accent"
         },
         "outline": {
-          "root": "text-tone ring ring-inset ring-[var(--rl-border)]/25"
+          "root": "text-tone ring ring-inset ring-tone/25"
         },
         "soft": {
           "root": "bg-tone/10 text-tone"
         },
         "subtle": {
-          "root": "bg-tone/10 text-tone ring ring-inset ring-[var(--rl-border)]/25"
+          "root": "bg-tone/10 text-tone ring ring-inset ring-tone/25"
         }
       },
       "orientation": {

@@ -93,7 +93,17 @@ const GROUP_STATES = new Set([
   "aria-invalid",
   "aria-selected",
 ]);
-const WEB_MODIFIERS = new Set(["after", "before", "placeholder", "rtl"]);
+const WEB_MODIFIERS = new Set([
+  "after",
+  "before",
+  "placeholder",
+  "rtl",
+  "empty",
+  "backdrop",
+  "first-of-type",
+  "last-of-type",
+  "motion-safe",
+]);
 const UNRESOLVED_NAME = /^<.*>$/;
 
 export function loadSpec(file: string = UTILITIES_FILE): UtilitySpec {
@@ -217,8 +227,14 @@ function classifyModifier(modifier: string, index: Index): { status: Status; rea
   if (WEB_MODIFIERS.has(modifier)) return { status: "web-only", reason: "web pseudo or direction" };
   if (modifier.startsWith("data-["))
     return { status: "web-only", reason: "data attribute other than the shared states" };
+  // Aria states other than the shared ones (aria-expanded, aria-[current=location]) are web-only until a named state exists.
   if (modifier.startsWith("aria-"))
-    return { status: "unresolved", reason: `\`${modifier}\` is not a shared state` };
+    return {
+      status: "web-only",
+      reason: `aria state \`${modifier}\` is web-only (no named state yet)`,
+    };
+  if (/^max-(sm|md|lg|xl|2xl)$/.test(modifier))
+    return { status: "web-only", reason: "max-width viewport query is web-only" };
   return { status: "unresolved", reason: `unknown modifier \`${modifier}\`` };
 }
 
@@ -261,6 +277,12 @@ function patternAccepts(pattern: Pattern, rest: string, index: Index): boolean {
 /** Classifies a utility without its modifiers. The `!` suffix is stripped before lookup. */
 function classifyBase(utility: string, index: Index): { status: Status; reason: string } {
   if (utility === "") return { status: "unresolved", reason: "empty utility" };
+  // `max-w-(--rl-container)`: a CSS variable reference, the per-instance geometry the web reads at run time.
+  if (/^-?[a-z-]+-\(--[^)]+\)$/.test(utility))
+    return {
+      status: "web-only",
+      reason: "CSS variable reference (per-instance geometry), web-only",
+    };
   if (utility.startsWith("!"))
     return {
       status: "unresolved",

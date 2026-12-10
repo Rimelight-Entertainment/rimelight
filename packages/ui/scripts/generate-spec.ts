@@ -97,6 +97,7 @@ export function generateUtilitiesSource(spec: UtilitiesSpec): string {
     rotate: "number",
     lineClamp: "number",
     duration: "number",
+    strokeWidth: "number",
   };
   const arbitrary: Record<string, string> = {};
   for (const name of Object.keys(scaleKeys))

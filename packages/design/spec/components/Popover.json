@@ -11,11 +11,7 @@
     {
       "name": "mode",
       "type": {
-        "enum": [
-          "click",
-          "hover",
-          "both"
-        ]
+        "enum": ["click", "hover", "both"]
       },
       "default": "both",
       "description": "Interactions that open the popover. Slint implements click only until the owner decides on hover (review O-3)."
@@ -29,11 +25,7 @@
     {
       "name": "align",
       "type": {
-        "enum": [
-          "start",
-          "center",
-          "end"
-        ]
+        "enum": ["start", "center", "end"]
       },
       "default": "start",
       "description": "Horizontal alignment of the panel to the trigger."
@@ -41,12 +33,7 @@
     {
       "name": "side",
       "type": {
-        "enum": [
-          "top",
-          "bottom",
-          "left",
-          "right"
-        ]
+        "enum": ["top", "bottom", "left", "right"]
       },
       "default": "bottom",
       "description": "Side of the trigger the panel opens on. Slint flips when there is no room."
@@ -89,16 +76,12 @@
   ],
   "parts": [],
   "theme": {
-    "slots": [
-      "root",
-      "trigger",
-      "content"
-    ],
+    "slots": ["root", "trigger", "content"],
     "base": {
       "root": "relative inline-flex items-center justify-center",
       "trigger": "inline-flex items-center justify-center",
       "content": [
-        "absolute z-50 rounded-xl border border-default bg-elevated text-highlighted shadow-xl outline-none pointer-events-none"
+        "absolute z-50 rounded-xl border border-default bg-elevated text-ink shadow-xl outline-none pointer-events-none"
       ]
     },
     "variants": {
@@ -153,13 +136,7 @@
     }
   },
   "seed": {
-    "slintProps": [
-      "align-end",
-      "panel-width",
-      "gap",
-      "content-padding",
-      "accessible-name"
-    ],
+    "slintProps": ["align-end", "panel-width", "gap", "content-padding", "accessible-name"],
     "notes": "Slint Popover takes height from the caller."
   }
 }

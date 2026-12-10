@@ -104,7 +104,7 @@
       "root": "relative z-10 flex",
       "list": "flex flex-1 list-none",
       "item": "relative",
-      "link": "text-ink inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium transition-colors hover:text-[var(--rl-bg)] focus-visible:text-[var(--rl-bg)] aria-[current]:text-[var(--rl-bg)] data-[state=open]:text-[var(--rl-bg)] focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50",
+      "link": "text-ink inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium transition-colors hover:text-tone-base focus-visible:text-tone-base aria-[current]:text-tone-base data-[state=open]:text-tone-base focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50",
       "itemIcon": "size-4",
       "trigger": "cursor-pointer select-none bg-transparent",
       "chevron": "size-3.5 transition-transform duration-200 data-[state=open]:rotate-180",

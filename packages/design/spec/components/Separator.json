@@ -78,8 +78,8 @@
   "theme": {
     "slots": ["root", "border", "container", "icon", "avatar", "label"],
     "base": {
-      "root": "flex items-center align-center text-center",
-      "border": "border-[var(--rl-border)]",
+      "root": "flex items-center text-center",
+      "border": "border-tone",
       "container": "font-medium text-default flex",
       "icon": "shrink-0 size-5",
       "avatar": "shrink-0",
@@ -191,7 +191,7 @@
         "orientation": "horizontal",
         "size": "xs",
         "class": {
-          "border": "border-t"
+          "border": "border-t-1"
         }
       },
       {
@@ -226,7 +226,7 @@
         "orientation": "vertical",
         "size": "xs",
         "class": {
-          "border": "border-s"
+          "border": "border-s-1"
         }
       },
       {

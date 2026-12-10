@@ -237,6 +237,43 @@
       "kind": "selector",
       "platform": "web",
       "note": "data attributes other than the named states"
+    },
+    {
+      "name": "empty",
+      "kind": "pseudo",
+      "platform": "web"
+    },
+    {
+      "name": "backdrop",
+      "kind": "pseudo",
+      "platform": "web"
+    },
+    {
+      "name": "first-of-type",
+      "kind": "position",
+      "platform": "web"
+    },
+    {
+      "name": "last-of-type",
+      "kind": "position",
+      "platform": "web"
+    },
+    {
+      "name": "motion-safe",
+      "kind": "motion",
+      "platform": "web"
+    },
+    {
+      "name": "max-<viewport>",
+      "kind": "viewport",
+      "platform": "web",
+      "note": "max-width media queries (max-lg, max-md, ...)"
+    },
+    {
+      "name": "aria-<other>",
+      "kind": "state",
+      "platform": "web",
+      "note": "aria states other than the shared ones; a named state is needed to share them"
     }
   ],
   "scales": {
@@ -423,6 +460,9 @@
     "leading": {
       "source": "leading",
       "keys": {
+        "5": "space.5",
+        "6": "space.6",
+        "8": "space.8",
         "none": "leading.none",
         "tight": "leading.tight",
         "snug": "leading.snug",
@@ -430,7 +470,7 @@
         "relaxed": "leading.relaxed",
         "loose": "leading.loose"
       },
-      "note": "unitless line-height ratios. Numeric leading (leading-6) has no token yet."
+      "note": "unitless line-height ratios by name. Numeric leading (leading-5, leading-6, leading-8) takes its value from the spacing scale."
     },
     "lineClamp": {
       "source": "literal",
@@ -614,6 +654,7 @@
         "8": "space.8",
         "10": "space.10",
         "12": "space.12",
+        "20": "space.20",
         "full": "100%",
         "1/2": "50%"
       }
@@ -820,6 +861,15 @@
         "3xl": "blur.3xl"
       },
       "note": "backdrop-blur amounts. The bare backdrop-blur keyword is blur.default."
+    },
+    "strokeWidth": {
+      "source": "literal",
+      "keys": {
+        "0": "0",
+        "1": "1",
+        "2": "2"
+      },
+      "note": "stroke widths in px (SVG stroke-width). Arbitrary unitless numbers take any value: stroke-[1.5]."
     }
   },
   "arbitrary": {
@@ -856,14 +906,30 @@
     }
   },
   "groups": {
-    "shadow-xs": { "css": "box-shadow" },
-    "font-numeric": { "css": "font-variant-numeric" },
-    "list-style": { "css": "list-style-type" },
-    "divide-width": { "css": "border-top-width, border-bottom-width" },
-    "stroke-width": { "css": "stroke-width" },
-    "fill": { "css": "fill" },
-    "text-decoration-line": { "css": "text-decoration-line" },
-    "vertical-align": { "css": "vertical-align" },
+    "shadow-xs": {
+      "css": "box-shadow"
+    },
+    "font-numeric": {
+      "css": "font-variant-numeric"
+    },
+    "list-style": {
+      "css": "list-style-type"
+    },
+    "divide-width": {
+      "css": "border-top-width, border-bottom-width"
+    },
+    "stroke-width": {
+      "css": "stroke-width"
+    },
+    "fill": {
+      "css": "fill"
+    },
+    "text-decoration-line": {
+      "css": "text-decoration-line"
+    },
+    "vertical-align": {
+      "css": "vertical-align"
+    },
     "padding": {
       "css": "padding (all sides)"
     },
@@ -1362,6 +1428,21 @@
     },
     "background-repeat": {
       "css": "background-repeat"
+    },
+    "text-decoration-style": {
+      "css": "text-decoration-style"
+    },
+    "text-underline-offset": {
+      "css": "text-underline-offset"
+    },
+    "appearance": {
+      "css": "appearance"
+    },
+    "mask-image": {
+      "css": "mask-image"
+    },
+    "transform-origin": {
+      "css": "transform-origin"
     }
   },
   "overrides": {
@@ -1448,8 +1529,14 @@
       "platform": "shared",
       "note": "Padding and margin use the spacing scale (space.* tokens). `px` is the literal 1px keyword.",
       "patterns": [
-        { "keyword": "ml-auto", "group": "margin-left" },
-        { "keyword": "ms-auto", "group": "margin-start" },
+        {
+          "keyword": "ml-auto",
+          "group": "margin-left"
+        },
+        {
+          "keyword": "ms-auto",
+          "group": "margin-start"
+        },
         {
           "prefix": "p",
           "values": "spacing",
@@ -1595,7 +1682,11 @@
       "platform": "shared",
       "note": "Width, height and min/max use the spacing scale, and height and size also use the control sizes. Full, auto and fit are keywords.",
       "patterns": [
-        { "prefix": "max-w", "values": "container", "group": "max-width" },
+        {
+          "prefix": "max-w",
+          "values": "container",
+          "group": "max-width"
+        },
         {
           "prefix": "w",
           "values": "spacing",
@@ -1704,6 +1795,46 @@
         {
           "keyword": "aspect-auto",
           "group": "aspect-ratio"
+        },
+        {
+          "keyword": "w-min",
+          "group": "width"
+        },
+        {
+          "keyword": "w-max",
+          "group": "width"
+        },
+        {
+          "keyword": "h-min",
+          "group": "height"
+        },
+        {
+          "keyword": "h-max",
+          "group": "height"
+        },
+        {
+          "keyword": "h-fit",
+          "group": "height"
+        },
+        {
+          "keyword": "min-w-full",
+          "group": "min-width"
+        },
+        {
+          "keyword": "min-w-min",
+          "group": "min-width"
+        },
+        {
+          "keyword": "min-w-max",
+          "group": "min-width"
+        },
+        {
+          "keyword": "min-w-fit",
+          "group": "min-width"
+        },
+        {
+          "keyword": "max-h-screen",
+          "group": "max-height"
         }
       ]
     },
@@ -1853,7 +1984,7 @@
     {
       "id": "tone",
       "platform": "shared",
-      "note": "The component's colour palette (`color` prop). Replaces the five CSS variables that the rl-color-<c> rule sets in preset.ts. Each takes /alpha.",
+      "note": "The component's colour palette (`color` prop). Replaces the five CSS variables that the rl-color-<c> rule sets in preset.ts. Each takes /alpha. text-tone-base, fill-tone and stroke-tone are the bg variable (shade 500) on text, fill and stroke. ring-[var(--rl-border)] is ring-tone (both shade 500).",
       "patterns": [
         {
           "utility": "bg-tone",
@@ -1890,6 +2021,24 @@
           "group": "outline-color",
           "shade": "500",
           "replaces": null
+        },
+        {
+          "utility": "text-tone-base",
+          "group": "text-color",
+          "shade": "500",
+          "replaces": "--rl-bg"
+        },
+        {
+          "utility": "fill-tone",
+          "group": "fill-color",
+          "shade": "500",
+          "replaces": "--rl-bg"
+        },
+        {
+          "utility": "stroke-tone",
+          "group": "stroke-color",
+          "shade": "500",
+          "replaces": "--rl-bg"
         }
       ]
     },
@@ -2091,8 +2240,16 @@
       "platform": "shared",
       "note": "Type styles set size, line height, weight and family together. Weight, family, alignment, transform and truncate are shared. Tracking, decoration, italic, wrapping and line clamp are web-only.",
       "patterns": [
-        { "keyword": "tabular-nums", "group": "font-numeric", "platform": "web" },
-        { "keyword": "decoration-none", "group": "text-decoration-line", "platform": "web" },
+        {
+          "keyword": "tabular-nums",
+          "group": "font-numeric",
+          "platform": "web"
+        },
+        {
+          "keyword": "decoration-none",
+          "group": "text-decoration-line",
+          "platform": "web"
+        },
         {
           "prefix": "text",
           "values": "typeStyle",
@@ -2246,9 +2403,16 @@
       "platform": "shared",
       "note": "Shadow, opacity and backdrop blur. Shadows and blur come from the shadow and blur tokens (layers and amounts). shadow-overlay is the modal shadow.",
       "patterns": [
-        { "keyword": "shadow-xs", "group": "shadow-xs", "platform": "web" },
-        { "keyword": "stroke-2", "group": "stroke-width", "platform": "web" },
-        { "keyword": "fill-none", "group": "fill", "platform": "web" },
+        {
+          "keyword": "shadow-xs",
+          "group": "shadow-xs",
+          "platform": "web"
+        },
+        {
+          "keyword": "fill-none",
+          "group": "fill",
+          "platform": "web"
+        },
         {
           "keyword": "shadow-overlay",
           "group": "shadow"
@@ -2285,6 +2449,11 @@
           "prefix": "backdrop-blur",
           "values": "blur",
           "group": "backdrop-blur"
+        },
+        {
+          "prefix": "stroke",
+          "values": "strokeWidth",
+          "group": "stroke-width"
         }
       ]
     },
@@ -2316,8 +2485,16 @@
       "platform": "shared",
       "note": "Display, flex direction, shrink and grow. The owner list does not name display; treated as shared because alignment and grow/shrink need a flex container (confirm).",
       "patterns": [
-        { "keyword": "list-none", "group": "list-style", "platform": "web" },
-        { "keyword": "basis-full", "group": "flex-basis", "platform": "web" },
+        {
+          "keyword": "list-none",
+          "group": "list-style",
+          "platform": "web"
+        },
+        {
+          "keyword": "basis-full",
+          "group": "flex-basis",
+          "platform": "web"
+        },
         {
           "keyword": "flex",
           "group": "display"
@@ -2423,7 +2600,11 @@
       "platform": "shared",
       "note": "Alignment of the component's own layout. content-*, place-*, justify-items and order are web-only.",
       "patterns": [
-        { "keyword": "align-middle", "group": "vertical-align", "platform": "web" },
+        {
+          "keyword": "align-middle",
+          "group": "vertical-align",
+          "platform": "web"
+        },
         {
           "prefix": "justify",
           "values": "justify",
@@ -2476,7 +2657,11 @@
       "platform": "shared",
       "note": "Overflow, cursor, stacking, pointer events, transition, and translate, rotate and scale. Overflow auto/scroll and per-axis overflow are web-only.",
       "patterns": [
-        { "keyword": "divide-y", "group": "divide-width", "platform": "web" },
+        {
+          "keyword": "divide-y",
+          "group": "divide-width",
+          "platform": "web"
+        },
         {
           "keyword": "overflow-hidden",
           "group": "overflow"
@@ -2519,7 +2704,8 @@
         {
           "prefix": "z",
           "values": "zIndex",
-          "group": "z-index"
+          "group": "z-index",
+          "negative": true
         },
         {
           "keyword": "pointer-events-none",
@@ -2589,6 +2775,49 @@
           "prefix": "scale",
           "values": "scale",
           "group": "scale"
+        }
+      ]
+    },
+    {
+      "id": "transform-origin",
+      "platform": "shared",
+      "note": "Pivot of scale, rotate and skew. Keywords only; the default is origin-center.",
+      "patterns": [
+        {
+          "keyword": "origin-center",
+          "group": "transform-origin"
+        },
+        {
+          "keyword": "origin-top",
+          "group": "transform-origin"
+        },
+        {
+          "keyword": "origin-bottom",
+          "group": "transform-origin"
+        },
+        {
+          "keyword": "origin-left",
+          "group": "transform-origin"
+        },
+        {
+          "keyword": "origin-right",
+          "group": "transform-origin"
+        },
+        {
+          "keyword": "origin-top-left",
+          "group": "transform-origin"
+        },
+        {
+          "keyword": "origin-top-right",
+          "group": "transform-origin"
+        },
+        {
+          "keyword": "origin-bottom-left",
+          "group": "transform-origin"
+        },
+        {
+          "keyword": "origin-bottom-right",
+          "group": "transform-origin"
         }
       ]
     },
@@ -2750,6 +2979,22 @@
         {
           "match": "^(rl-[\\w-]+|group|group\\/[\\w-]+|peer|container)$",
           "group": "hook"
+        },
+        {
+          "match": "^decoration-(solid|double|dotted|dashed|wavy)$",
+          "group": "text-decoration-style"
+        },
+        {
+          "match": "^underline-offset-(\\d+|auto)$",
+          "group": "text-underline-offset"
+        },
+        {
+          "match": "^appearance-(none|auto)$",
+          "group": "appearance"
+        },
+        {
+          "match": "^mask-gradient-to-[trbl]{1,2}$",
+          "group": "mask-image"
         }
       ]
     }

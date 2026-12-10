@@ -165,7 +165,7 @@
     "base": {
       "root": "relative",
       "background": "absolute inset-0 -z-1 overflow-hidden",
-      "container": "mx-auto w-full max-w-[1440px] px-xs sm:px-md md:px-xl lg:px-xl flex flex-col lg:grid",
+      "container": "mx-auto w-full max-w-[1440px] sm:px-4 flex flex-col lg:grid",
       "leading": "flex items-center mb-6",
       "leadingIcon": "size-10 shrink-0 text-primary",
       "title": "text-pretty tracking-tight font-bold",
@@ -177,7 +177,7 @@
         "default": {
           "container": "py-16 sm:py-24 lg:py-32 gap-8 sm:gap-16",
           "headline": "mb-3",
-          "title": "text-3xl sm:text-4xl lg:text-5xl text-highlighted",
+          "title": "text-3xl sm:text-4xl lg:text-5xl text-ink",
           "description": "text-base sm:text-lg",
           "body": "mt-8",
           "footer": "mt-8",
@@ -186,8 +186,8 @@
         "hero": {
           "container": "py-24 sm:py-32 lg:py-40 gap-16 sm:gap-y-24",
           "headline": "mb-4",
-          "title": "text-5xl sm:text-7xl text-highlighted",
-          "description": "text-lg sm:text-xl/8",
+          "title": "text-5xl sm:text-7xl text-ink",
+          "description": "text-lg sm:text-xl sm:leading-8",
           "leading": "mb-6",
           "body": "mt-10",
           "footer": "mt-10",
@@ -196,7 +196,7 @@
         },
         "cta": {
           "root": "rounded-xl overflow-hidden",
-          "container": "mx-auto w-full max-w-[1440px] px-xs sm:px-md md:px-xl lg:px-xl lg:grid py-12 sm:py-24 lg:py-24 gap-8 sm:gap-16",
+          "container": "mx-auto w-full max-w-[1440px] sm:px-4 lg:grid py-12 sm:py-24 lg:py-24 gap-8 sm:gap-16",
           "title": "text-3xl sm:text-4xl",
           "description": "text-base sm:text-lg",
           "body": "mt-8",
@@ -206,8 +206,8 @@
       },
       "ctaVariant": {
         "solid": {
-          "root": "bg-inverted text-inverted",
-          "title": "text-inverted",
+          "root": "bg-ink text-on-accent text-on-accent",
+          "title": "text-on-accent",
           "description": "text-dimmed"
         },
         "outline": {
@@ -216,11 +216,11 @@
         },
         "soft": {
           "root": "bg-elevated/50",
-          "description": "text-toned"
+          "description": "text-ink"
         },
         "subtle": {
           "root": "bg-elevated/50 ring ring-default",
-          "description": "text-toned"
+          "description": "text-ink"
         },
         "ghost": {
           "description": "text-muted"

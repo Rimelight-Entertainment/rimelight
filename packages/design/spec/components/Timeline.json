@@ -23,10 +23,7 @@
     {
       "name": "orientation",
       "type": {
-        "enum": [
-          "vertical",
-          "horizontal"
-        ]
+        "enum": ["vertical", "horizontal"]
       },
       "default": "vertical",
       "description": "Layout of the entries."
@@ -48,42 +45,12 @@
     {
       "name": "TimelineItem",
       "fields": [
-        [
-          "value",
-          "string",
-          "",
-          "Identifier. Empty falls back to the index."
-        ],
-        [
-          "date",
-          "string",
-          "",
-          "Date text above the title."
-        ],
-        [
-          "title",
-          "string",
-          "",
-          "Entry title."
-        ],
-        [
-          "description",
-          "string",
-          "",
-          "Entry description."
-        ],
-        [
-          "icon",
-          "icon",
-          "",
-          "Icon in the indicator."
-        ],
-        [
-          "avatar",
-          "string",
-          "",
-          "Image URL in the indicator instead of the icon."
-        ]
+        ["value", "string", "", "Identifier. Empty falls back to the index."],
+        ["date", "string", "", "Date text above the title."],
+        ["title", "string", "", "Entry title."],
+        ["description", "string", "", "Entry description."],
+        ["icon", "icon", "", "Icon in the indicator."],
+        ["avatar", "string", "", "Image URL in the indicator instead of the icon."]
       ]
     }
   ],
@@ -140,13 +107,13 @@
       "root": "flex gap-1.5",
       "item": "group relative flex flex-1 gap-3",
       "container": "relative flex items-center gap-1.5",
-      "indicator": "flex shrink-0 text-highlighted group-data-[state=completed]:text-inverted group-data-[state=active]:text-inverted",
-      "indicatorIcon": "text-highlighted group-data-[state=completed]:text-inverted group-data-[state=active]:text-inverted",
-      "indicatorFallback": "text-highlighted group-data-[state=completed]:text-inverted group-data-[state=active]:text-inverted",
+      "indicator": "flex shrink-0 text-ink group-data-[state=completed]:text-on-accent group-data-[state=active]:text-on-accent",
+      "indicatorIcon": "text-ink group-data-[state=completed]:text-on-accent group-data-[state=active]:text-on-accent",
+      "indicatorFallback": "text-ink group-data-[state=completed]:text-on-accent group-data-[state=active]:text-on-accent",
       "separator": "flex-1 rounded-full bg-elevated",
       "wrapper": "w-full",
-      "date": "text-dimmed text-xs/5",
-      "title": "font-medium text-highlighted text-sm",
+      "date": "text-dimmed text-xs leading-5",
+      "title": "font-medium text-ink text-sm",
       "description": "text-muted text-wrap text-sm"
     },
     "variants": {
@@ -167,14 +134,14 @@
       {
         "reverse": false,
         "class": {
-          "indicator": "group-data-[state=completed]:bg-[var(--rl-bg)] group-data-[state=active]:bg-[var(--rl-bg)]",
-          "separator": "group-data-[state=completed]:bg-[var(--rl-bg)]"
+          "indicator": "group-data-[state=completed]:bg-tone group-data-[state=active]:bg-tone",
+          "separator": "group-data-[state=completed]:bg-tone"
         }
       },
       {
         "reverse": true,
         "class": {
-          "separator": "group-data-[state=active]:bg-[var(--rl-bg)] group-data-[state=completed]:bg-[var(--rl-bg)]"
+          "separator": "group-data-[state=active]:bg-tone group-data-[state=completed]:bg-tone"
         }
       },
       {
@@ -254,9 +221,7 @@
     }
   },
   "seed": {
-    "slintProps": [
-      "events"
-    ],
+    "slintProps": ["events"],
     "notes": "Web timeline has a date and icon per item; Slint events carry when, title and body."
   }
 }

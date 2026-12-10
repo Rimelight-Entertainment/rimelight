@@ -40,7 +40,7 @@
     "base": {
       "announcer": "sr-only",
       "progressBar": "fixed top-0 inset-x-0 z-50 pointer-events-none overflow-hidden",
-      "progressIndicator": "h-full w-full animate-pulse bg-[var(--rl-bg)]"
+      "progressIndicator": "h-full w-full animate-pulse bg-tone"
     },
     "variants": {
       "color": "auto",

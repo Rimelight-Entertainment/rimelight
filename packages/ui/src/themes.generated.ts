@@ -127,13 +127,13 @@ export const RLAudioTheme = defineTheme("audio", {
       "relative h-2.5 w-full grow overflow-hidden rounded-full bg-elevated/80 cursor-pointer",
     progressSvg: "h-full w-full overflow-visible pointer-events-none",
     progressRange:
-      "absolute h-full text-[var(--rl-bg)] fill-[var(--rl-bg)] bg-tone rounded-full transition-[width] duration-75",
+      "absolute h-full text-tone-base fill-tone bg-tone rounded-full transition-[width] duration-75",
     progressInput: "absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10",
     waveformContainer:
       "relative flex items-center h-12 w-full cursor-pointer overflow-hidden rounded-lg transition-colors px-0.5 py-1",
     waveformSvg: "size-full overflow-visible pointer-events-none",
     waveformBar: "transition-all duration-75 text-muted/40",
-    waveformBarActive: "text-[var(--rl-bg)]",
+    waveformBarActive: "text-tone-base",
     timeDisplay:
       "flex items-center justify-between text-[11px] font-mono tabular-nums text-muted w-full px-0.5",
     timeCurrent: "text-ink font-medium",
@@ -169,7 +169,7 @@ export const RLAudioTheme = defineTheme("audio", {
     volumeSvg: "h-full w-full overflow-visible pointer-events-none",
     volumeInput:
       "absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10 [writing-mode:vertical-lr] [direction:rtl]",
-    volumeRange: "text-[var(--rl-bg)] fill-[var(--rl-bg)] rounded-full transition-all duration-75",
+    volumeRange: "text-tone-base fill-tone rounded-full transition-all duration-75",
     volumeText:
       "text-[10px] font-mono font-semibold tabular-nums text-ink text-center leading-none",
     speedContainer: "relative shrink-0 flex items-center",
@@ -339,9 +339,9 @@ export const RLBadgeTheme = defineTheme("badge", {
     },
     variant: {
       solid: { root: "bg-tone text-on-accent" },
-      outline: { root: "text-tone ring ring-inset ring-[var(--rl-border)]/50" },
+      outline: { root: "text-tone ring ring-inset ring-tone/50" },
       soft: { root: "bg-tone/10 text-tone" },
-      subtle: { root: "bg-tone/10 text-tone ring ring-inset ring-[var(--rl-border)]/25" },
+      subtle: { root: "bg-tone/10 text-tone ring ring-inset ring-tone/25" },
       ghost: { root: "text-tone bg-transparent" },
     },
     size: {
@@ -687,13 +687,13 @@ export const RLButtonTheme = defineTheme("button", {
         root: "bg-tone text-on-accent hover:bg-tone-hover active:bg-tone-hover disabled:bg-tone aria-disabled:bg-tone focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tone",
       },
       outline: {
-        root: "ring ring-inset ring-[var(--rl-border)]/50 text-tone hover:bg-tone/10 active:bg-tone/10 disabled:bg-transparent aria-disabled:bg-transparent focus:outline-none focus-visible:ring-2 focus-visible:ring-tone",
+        root: "ring ring-inset ring-tone/50 text-tone hover:bg-tone/10 active:bg-tone/10 disabled:bg-transparent aria-disabled:bg-transparent focus:outline-none focus-visible:ring-2 focus-visible:ring-tone",
       },
       soft: {
         root: "text-tone bg-tone/10 hover:bg-tone/15 active:bg-tone/15 focus:outline-none focus-visible:bg-tone/15 disabled:bg-tone/10 aria-disabled:bg-tone/10",
       },
       subtle: {
-        root: "text-tone ring ring-inset ring-[var(--rl-border)]/25 bg-tone/10 hover:bg-tone/15 active:bg-tone/15 disabled:bg-tone/10 aria-disabled:bg-tone/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-tone",
+        root: "text-tone ring ring-inset ring-tone/25 bg-tone/10 hover:bg-tone/15 active:bg-tone/15 disabled:bg-tone/10 aria-disabled:bg-tone/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-tone",
       },
       ghost: {
         root: "text-tone hover:bg-tone/10 active:bg-tone/10 focus:outline-none focus-visible:bg-tone/10 disabled:bg-transparent aria-disabled:bg-transparent",
@@ -1015,9 +1015,9 @@ export const RLCalloutTheme = defineTheme("callout", {
     color: "auto",
     variant: {
       solid: { root: "bg-tone text-on-accent" },
-      outline: { root: "text-tone ring ring-inset ring-[var(--rl-border)]/25" },
+      outline: { root: "text-tone ring ring-inset ring-tone/25" },
       soft: { root: "bg-tone/10 text-tone" },
-      subtle: { root: "bg-tone/10 text-tone ring ring-inset ring-[var(--rl-border)]/25" },
+      subtle: { root: "bg-tone/10 text-tone ring ring-inset ring-tone/25" },
     },
     orientation: {
       horizontal: { root: "items-center", actions: "items-center" },
@@ -2726,7 +2726,7 @@ export const RLInputRatingTheme = defineTheme("input-rating", {
       "transition-all duration-150",
     ],
     indicator:
-      "absolute inset-y-0 left-0 w-[var(--rl-progress)] overflow-hidden outline-none pointer-events-none flex items-center justify-start text-[var(--rl-bg)]",
+      "absolute inset-y-0 left-0 w-[var(--rl-progress)] overflow-hidden outline-none pointer-events-none flex items-center justify-start text-tone-base",
     icon: "block w-[var(--item-size)] h-[var(--item-size)] max-w-none shrink-0",
     emptyIcon:
       "absolute inset-0 overflow-hidden pointer-events-none flex items-center justify-start text-muted",
@@ -2775,7 +2775,7 @@ export const RLInputTagsTheme = defineTheme("input-tags", {
       "inline-flex items-center gap-1 px-2 py-0.5",
       "rounded-full text-xs font-medium",
       "bg-tone/10 text-tone",
-      "ring-1 ring-[var(--rl-border)]/30",
+      "ring-1 ring-tone/30",
       "whitespace-nowrap select-none",
     ],
     tagLabel: "leading-none",
@@ -2808,9 +2808,9 @@ export const RLKbdTheme = defineTheme("kbd", {
     color: "auto",
     variant: {
       solid: { root: "bg-tone text-on-accent" },
-      outline: { root: "ring ring-inset ring-[var(--rl-border)]/50 text-tone" },
+      outline: { root: "ring ring-inset ring-tone/50 text-tone" },
       soft: { root: "text-tone bg-tone/10" },
-      subtle: { root: "text-tone ring ring-inset ring-[var(--rl-border)]/25 bg-tone/10" },
+      subtle: { root: "text-tone ring ring-inset ring-tone/25 bg-tone/10" },
     },
     size: {
       xs: { root: "h-3.5 min-w-[14px] text-[9px]" },
@@ -3133,7 +3133,7 @@ export const RLNavigationMenuTheme = defineTheme("navigation-menu", {
     root: "relative z-10 flex",
     list: "flex flex-1 list-none",
     item: "relative",
-    link: "text-ink inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium transition-colors hover:text-[var(--rl-bg)] focus-visible:text-[var(--rl-bg)] aria-[current]:text-[var(--rl-bg)] data-[state=open]:text-[var(--rl-bg)] focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50",
+    link: "text-ink inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium transition-colors hover:text-tone-base focus-visible:text-tone-base aria-[current]:text-tone-base data-[state=open]:text-tone-base focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50",
     itemIcon: "size-4",
     trigger: "cursor-pointer select-none bg-transparent",
     chevron: "size-3.5 transition-transform duration-200 data-[state=open]:rotate-180",
@@ -3242,8 +3242,7 @@ export const RLPageSectionTheme = defineTheme("page-section", {
   base: {
     root: "relative",
     background: "absolute inset-0 -z-1 overflow-hidden",
-    container:
-      "mx-auto w-full max-w-[1440px] px-xs sm:px-md md:px-xl lg:px-xl flex flex-col lg:grid",
+    container: "mx-auto w-full max-w-[1440px] sm:px-4 flex flex-col lg:grid",
     leading: "flex items-center mb-6",
     leadingIcon: "size-10 shrink-0 text-primary",
     title: "text-pretty tracking-tight font-bold",
@@ -3255,7 +3254,7 @@ export const RLPageSectionTheme = defineTheme("page-section", {
       default: {
         container: "py-16 sm:py-24 lg:py-32 gap-8 sm:gap-16",
         headline: "mb-3",
-        title: "text-3xl sm:text-4xl lg:text-5xl text-highlighted",
+        title: "text-3xl sm:text-4xl lg:text-5xl text-ink",
         description: "text-base sm:text-lg",
         body: "mt-8",
         footer: "mt-8",
@@ -3264,8 +3263,8 @@ export const RLPageSectionTheme = defineTheme("page-section", {
       hero: {
         container: "py-24 sm:py-32 lg:py-40 gap-16 sm:gap-y-24",
         headline: "mb-4",
-        title: "text-5xl sm:text-7xl text-highlighted",
-        description: "text-lg sm:text-xl/8",
+        title: "text-5xl sm:text-7xl text-ink",
+        description: "text-lg sm:text-xl sm:leading-8",
         leading: "mb-6",
         body: "mt-10",
         footer: "mt-10",
@@ -3275,7 +3274,7 @@ export const RLPageSectionTheme = defineTheme("page-section", {
       cta: {
         root: "rounded-xl overflow-hidden",
         container:
-          "mx-auto w-full max-w-[1440px] px-xs sm:px-md md:px-xl lg:px-xl lg:grid py-12 sm:py-24 lg:py-24 gap-8 sm:gap-16",
+          "mx-auto w-full max-w-[1440px] sm:px-4 lg:grid py-12 sm:py-24 lg:py-24 gap-8 sm:gap-16",
         title: "text-3xl sm:text-4xl",
         description: "text-base sm:text-lg",
         body: "mt-8",
@@ -3285,13 +3284,13 @@ export const RLPageSectionTheme = defineTheme("page-section", {
     },
     ctaVariant: {
       solid: {
-        root: "bg-inverted text-inverted",
-        title: "text-inverted",
+        root: "bg-ink text-on-accent text-on-accent",
+        title: "text-on-accent",
         description: "text-dimmed",
       },
       outline: { root: "bg-default ring ring-default", description: "text-muted" },
-      soft: { root: "bg-elevated/50", description: "text-toned" },
-      subtle: { root: "bg-elevated/50 ring ring-default", description: "text-toned" },
+      soft: { root: "bg-elevated/50", description: "text-ink" },
+      subtle: { root: "bg-elevated/50 ring ring-default", description: "text-ink" },
       ghost: { description: "text-muted" },
     },
     orientation: {
@@ -3328,13 +3327,13 @@ export const RLPaginationTheme = defineTheme("pagination", {
     root: "mx-auto flex w-full justify-center",
     list: "flex flex-row items-center gap-1",
     link: [
-      "inline-flex items-center justify-center rounded-md text-sm font-medium transition-all size-9 cursor-pointer border border-default bg-default hover:bg-muted text-highlighted decoration-none",
+      "inline-flex items-center justify-center rounded-md text-sm font-medium transition-all size-9 cursor-pointer border border-default bg-default hover:bg-muted text-ink decoration-none",
       "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:pointer-events-none disabled:opacity-50",
     ],
     ellipsis: "flex size-9 items-center justify-center text-muted",
   },
   variants: {
-    active: { true: { link: "border-primary bg-primary text-inverted hover:bg-primary/95" } },
+    active: { true: { link: "border-primary bg-primary text-on-accent hover:bg-primary/95" } },
   },
   compoundVariants: [],
   defaultVariants: { active: false },
@@ -3362,7 +3361,7 @@ export const RLPopoverTheme = defineTheme("popover", {
     root: "relative inline-flex items-center justify-center",
     trigger: "inline-flex items-center justify-center",
     content: [
-      "absolute z-50 rounded-xl border border-default bg-elevated text-highlighted shadow-xl outline-none pointer-events-none",
+      "absolute z-50 rounded-xl border border-default bg-elevated text-ink shadow-xl outline-none pointer-events-none",
     ],
   },
   variants: {
@@ -3404,11 +3403,11 @@ export const RLPostTheme = defineTheme("post", {
     imageWrapper: "relative overflow-hidden aspect-video",
     image: "absolute inset-0 w-full h-full object-cover transition-transform duration-500",
     body: "flex-1 p-4",
-    title: "font-bold text-xl line-clamp-2 text-highlighted",
+    title: "font-bold text-xl line-clamp-2 text-ink",
     description: "text-muted text-sm mt-1 line-clamp-3",
     badge: "mt-2",
     date: "text-xs text-dimmed mt-2",
-    footer: "p-4 border-t border-default",
+    footer: "p-4 border-t-1 border-default",
   },
   variants: {
     orientation: {
@@ -3448,7 +3447,7 @@ export const RLProgressTheme = defineTheme("progress", {
   base: {
     root: "relative w-full overflow-hidden rounded-full bg-muted shadow-inner",
     indicator:
-      "h-full w-[var(--rl-progress)] rounded-full transition-all duration-300 ease-in-out bg-[var(--rl-bg)]",
+      "h-full w-[var(--rl-progress)] rounded-full transition-all duration-300 ease-in-out bg-tone",
   },
   variants: {
     color: "auto",
@@ -3481,9 +3480,8 @@ export const RLQuoteTheme = defineTheme("quote", {
   slots: ["root", "icon", "quote", "caption"],
   base: {
     root: "relative my-8 border-y-2 border-default py-4",
-    icon: "mb-2 s-10 md:absolute md:right-[calc(100%+1rem)] md:top-6 text-muted",
-    quote:
-      "font-heading heading-3 text-xl font-medium text-highlighted md:text-[32px] md:leading-[40px]",
+    icon: "mb-2 md:absolute md:right-[calc(100%+1rem)] md:top-6 text-muted",
+    quote: "text-xl font-medium text-ink md:text-[32px] md:leading-[40px]",
     caption: "font-mono mt-4 text-right text-muted",
   },
   variants: {},
@@ -3497,9 +3495,9 @@ export const RLRadioGroupTheme = defineTheme("radio-group", {
     item: "group relative flex items-start gap-2 cursor-pointer select-none data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50",
     input: "peer sr-only",
     control:
-      "relative mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full border border-default bg-default shadow transition-colors peer-hover:border-[var(--rl-border)] peer-focus-visible:ring-2 peer-focus-visible:ring-[var(--rl-ring)]/50",
+      "relative mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full border border-default bg-default shadow transition-colors peer-hover:border-tone peer-focus-visible:ring-2 peer-focus-visible:ring-tone/50",
     indicator:
-      "block size-2 rounded-full bg-[var(--rl-bg)] scale-0 transition-transform group-data-[state=checked]:scale-100",
+      "block size-2 rounded-full bg-tone scale-0 transition-transform group-data-[state=checked]:scale-100",
     body: "flex flex-col gap-0.5",
     label: "text-sm font-medium leading-none",
     description: "text-sm text-muted",
@@ -3526,7 +3524,7 @@ export const RLRouteAnnouncerTheme = defineTheme("route-announcer", {
   base: {
     announcer: "sr-only",
     progressBar: "fixed top-0 inset-x-0 z-50 pointer-events-none overflow-hidden",
-    progressIndicator: "h-full w-full animate-pulse bg-[var(--rl-bg)]",
+    progressIndicator: "h-full w-full animate-pulse bg-tone",
   },
   variants: {
     color: "auto",
@@ -3605,25 +3603,24 @@ export const RLSearchTheme = defineTheme("search", {
       "fixed inset-0 z-[1000] flex items-start justify-center pt-[10vh] px-4 bg-scrim/60 backdrop-blur-sm",
     dialog:
       "bg-elevated border border-default rounded-xl w-full max-w-xl shadow-2xl overflow-hidden flex flex-col text-default",
-    header: "flex items-center border-b border-default px-5 py-4 gap-3",
+    header: "flex items-center border-b-1 border-default px-5 py-4 gap-3",
     headerIcon: "text-muted size-4 shrink-0",
     inputRoot:
       "relative flex items-center w-full bg-transparent border-none shadow-none p-0 ring-0",
-    input:
-      "w-full bg-transparent px-3 py-1 text-sm outline-none text-highlighted placeholder:text-muted",
+    input: "w-full bg-transparent px-3 py-1 text-sm outline-none text-ink placeholder:text-muted",
     inputActions: "flex items-center gap-2",
     loadingIcon: "size-4 animate-spin text-muted",
     results: "max-h-[380px] overflow-y-auto p-2 empty:hidden flex flex-col gap-1",
     resultItem:
       "flex flex-col gap-1 p-3 hover:bg-accented rounded-lg transition-colors border border-transparent hover:border-default text-left decoration-none",
     resultHeader: "flex items-center justify-between",
-    resultTitle: "text-sm font-semibold text-highlighted",
+    resultTitle: "text-sm font-semibold text-ink",
     resultBadge:
       "text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-muted text-muted font-mono",
     resultSnippet: "text-xs text-muted line-clamp-2 m-0",
     empty: "p-6 text-center text-muted text-sm block",
     footer:
-      "bg-muted/50 border-t border-default px-5 py-3 flex items-center justify-between text-xs text-muted",
+      "bg-muted/50 border-t-1 border-default px-5 py-3 flex items-center justify-between text-xs text-muted",
     footerKeys: "flex items-center gap-1",
   },
   variants: {},
@@ -3641,41 +3638,41 @@ export const RLSelectTheme = defineTheme("select", {
     leading: "flex items-center text-current shrink-0 pointer-events-none",
     icon: "shrink-0",
     chevron: "ml-auto shrink-0 size-3.5 text-current",
-    option: "bg-default text-highlighted",
+    option: "bg-default text-ink",
   },
   variants: {
     color: "auto",
     variant: {
       solid: {
         select:
-          "border-[var(--rl-border)]/50 bg-default text-highlighted hover:border-[var(--rl-border)] focus-within:ring-2 focus-within:ring-[var(--rl-ring)]",
+          "border-tone/50 bg-default text-ink hover:border-tone focus-within:ring-2 focus-within:ring-tone",
       },
       outline: {
         select:
-          "border-[var(--rl-border)] bg-transparent text-highlighted hover:border-[var(--rl-border)] focus-within:ring-2 focus-within:ring-[var(--rl-ring)]",
+          "border-tone bg-transparent text-ink hover:border-tone focus-within:ring-2 focus-within:ring-tone",
       },
       soft: {
         select:
-          "border-transparent bg-[var(--rl-bg)]/10 text-highlighted hover:bg-[var(--rl-bg)]/15 focus-within:ring-2 focus-within:ring-[var(--rl-ring)]",
+          "border-transparent bg-tone/10 text-ink hover:bg-tone/15 focus-within:ring-2 focus-within:ring-tone",
       },
       subtle: {
         select:
-          "border-transparent bg-elevated text-highlighted hover:bg-accented focus-within:ring-2 focus-within:ring-[var(--rl-ring)]",
+          "border-transparent bg-elevated text-ink hover:bg-accented focus-within:ring-2 focus-within:ring-tone",
       },
       ghost: {
         select:
-          "border-transparent bg-transparent text-highlighted hover:bg-elevated focus-within:ring-2 focus-within:ring-[var(--rl-ring)]",
+          "border-transparent bg-transparent text-ink hover:bg-elevated focus-within:ring-2 focus-within:ring-tone",
       },
       link: {
         select:
-          "border-transparent bg-transparent text-highlighted rounded-none px-0 underline underline-offset-4 focus-within:ring-2 focus-within:ring-[var(--rl-ring)]",
+          "border-transparent bg-transparent text-ink rounded-none px-0 underline underline-offset-4 focus-within:ring-2 focus-within:ring-tone",
       },
     },
     layout: {
       default: { root: "w-full" },
       icon: {
         select:
-          "focus-within:ring-2 focus-within:ring-[var(--rl-ring)] inline-flex items-center justify-center text-[var(--rl-text)]",
+          "focus-within:ring-2 focus-within:ring-tone inline-flex items-center justify-center text-tone",
         chevron: "hidden",
         label: "hidden",
       },
@@ -3694,7 +3691,7 @@ export const RLSelectTheme = defineTheme("select", {
       variant: "solid",
       class: {
         select:
-          "border-default bg-default text-highlighted hover:bg-accented/50 hover:border-accented focus-within:ring-2 focus-within:ring-default",
+          "border-default bg-default text-ink hover:bg-accented/50 hover:border-accented focus-within:ring-2 focus-within:ring-default",
       },
     },
     {
@@ -3702,7 +3699,7 @@ export const RLSelectTheme = defineTheme("select", {
       layout: "icon",
       class: {
         select:
-          "border-default bg-default text-highlighted hover:bg-accented/50 hover:border-accented focus-within:ring-2 focus-within:ring-default",
+          "border-default bg-default text-ink hover:bg-accented/50 hover:border-accented focus-within:ring-2 focus-within:ring-default",
       },
     },
     {
@@ -3761,8 +3758,8 @@ export const RLSelectTheme = defineTheme("select", {
 export const RLSeparatorTheme = defineTheme("separator", {
   slots: ["root", "border", "container", "icon", "avatar", "label"],
   base: {
-    root: "flex items-center align-center text-center",
-    border: "border-[var(--rl-border)]",
+    root: "flex items-center text-center",
+    border: "border-tone",
     container: "font-medium text-default flex",
     icon: "shrink-0 size-5",
     avatar: "shrink-0",
@@ -3800,12 +3797,12 @@ export const RLSeparatorTheme = defineTheme("separator", {
     { orientation: "vertical", position: "start", class: { container: "mb-2" } },
     { orientation: "vertical", position: "center", class: { container: "my-2" } },
     { orientation: "vertical", position: "end", class: { container: "mt-2" } },
-    { orientation: "horizontal", size: "xs", class: { border: "border-t" } },
+    { orientation: "horizontal", size: "xs", class: { border: "border-t-1" } },
     { orientation: "horizontal", size: "sm", class: { border: "border-t-[2px]" } },
     { orientation: "horizontal", size: "md", class: { border: "border-t-[3px]" } },
     { orientation: "horizontal", size: "lg", class: { border: "border-t-[4px]" } },
     { orientation: "horizontal", size: "xl", class: { border: "border-t-[5px]" } },
-    { orientation: "vertical", size: "xs", class: { border: "border-s" } },
+    { orientation: "vertical", size: "xs", class: { border: "border-s-1" } },
     { orientation: "vertical", size: "sm", class: { border: "border-s-[2px]" } },
     { orientation: "vertical", size: "md", class: { border: "border-s-[3px]" } },
     { orientation: "vertical", size: "lg", class: { border: "border-s-[4px]" } },
@@ -3898,25 +3895,25 @@ export const RLSidebarTheme = defineTheme("sidebar", {
     "toggleIcon",
   ],
   base: {
-    root: "flex flex-col h-full w-64 bg-default border-r border-default shadow-sm transition-all duration-300",
+    root: "flex flex-col h-full w-64 bg-default border-r-1 border-default shadow-sm transition-all duration-300",
     header:
-      "flex h-16 items-center px-6 border-b border-default gap-2 font-semibold text-lg text-highlighted",
+      "flex h-16 items-center px-6 border-b-1 border-default gap-2 font-semibold text-lg text-ink",
     content: "flex-1 overflow-y-auto p-4 flex flex-col gap-1.5",
-    footer: "p-4 border-t border-default flex items-center justify-between",
+    footer: "p-4 border-t-1 border-default flex items-center justify-between",
     item: "relative",
     itemLink:
-      "flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium text-muted hover:bg-muted hover:text-highlighted data-[active]:bg-muted data-[active]:text-highlighted transition-colors cursor-pointer",
+      "flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium text-muted hover:bg-muted hover:text-ink data-[active]:bg-muted data-[active]:text-ink transition-colors cursor-pointer",
     itemIcon: "size-4 text-current",
     itemBadge: "ml-auto select-none",
     itemsContainer: "flex flex-col gap-0.5",
     itemText: "truncate flex-1",
     itemSummary:
-      "list-none cursor-pointer flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium text-muted hover:bg-muted hover:text-highlighted data-[active]:bg-muted data-[active]:text-highlighted transition-colors",
+      "list-none cursor-pointer flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium text-muted hover:bg-muted hover:text-ink data-[active]:bg-muted data-[active]:text-ink transition-colors",
     itemChevron: "size-3 ml-auto transition-transform group-open/details:rotate-90",
     itemDetails: "group/details",
     itemChildren: "mt-0.5 ml-4 flex flex-col gap-0.5",
     subItemLink:
-      "flex items-center gap-1.5 w-full px-2 py-1 rounded-md text-muted hover:text-highlighted hover:bg-muted data-[active]:bg-muted data-[active]:text-highlighted transition-colors text-xs",
+      "flex items-center gap-1.5 w-full px-2 py-1 rounded-md text-muted hover:text-ink hover:bg-muted data-[active]:bg-muted data-[active]:text-ink transition-colors text-xs",
     subItemIcon: "size-3.5 shrink-0",
     subItemChildren: "mt-0.5 ml-3 flex flex-col gap-0.5",
     logoWrapper: "flex items-center gap-2",
@@ -3927,7 +3924,7 @@ export const RLSidebarTheme = defineTheme("sidebar", {
     toggleIcon: "size-4",
   },
   variants: {
-    side: { left: { root: "left-0 border-r" }, right: { root: "right-0 border-l" } },
+    side: { left: { root: "left-0 border-r-1" }, right: { root: "right-0 border-l-1" } },
     collapsible: {
       icon: {
         root: "[&_[data-slot=item-text]]:hidden [&_[data-slot=item-badge]]:hidden [&_[data-slot=logo-wrapper]]:hidden",
@@ -3955,7 +3952,7 @@ export const RLSkeletonTheme = defineTheme("skeleton", {
     shimmer:
       "absolute bg-elevated overflow-hidden left-[var(--rl-skel-x,0px)] top-[var(--rl-skel-y,0px)] w-[var(--rl-skel-w,0px)] h-[var(--rl-skel-h,0px)] rounded-[var(--rl-skel-r,var(--rl-skel-r-default,0.375rem))]",
     highlight:
-      "absolute inset-0 -translate-x-full animate-[shimmer_1.5s_infinite] bg-gradient-to-r from-transparent via-inverted/5 to-transparent",
+      "absolute inset-0 -translate-x-full animate-[shimmer_1.5s_infinite] bg-gradient-to-r from-transparent via-ink/5 to-transparent",
   },
   variants: {
     shape: {
@@ -3987,16 +3984,16 @@ export const RLSlideoverTheme = defineTheme("slideover", {
     triggerWrapper: "inline-flex cursor-pointer",
     backdrop: "fixed inset-0 z-[1000] bg-scrim/60 backdrop-blur-sm transition-all duration-300",
     content: [
-      "fixed z-[1001] bg-elevated text-highlighted p-6 shadow-2xl transition-all duration-300 outline-none overflow-y-auto max-h-screen",
+      "fixed z-[1001] bg-elevated text-ink p-6 shadow-2xl transition-all duration-300 outline-none overflow-y-auto max-h-screen",
       "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:hidden!",
     ],
     header: "flex flex-col gap-1.5 mb-4",
-    title: "text-lg font-semibold leading-none tracking-tight text-highlighted",
+    title: "text-lg font-semibold leading-none tracking-tight text-ink",
     description: "text-sm text-muted leading-relaxed",
     body: "flex flex-col flex-1 gap-2 overflow-y-auto",
     footer: "flex flex-col sm:flex-row sm:justify-end gap-2 mt-6",
     close: [
-      "absolute right-4 top-4 rounded-md p-1 opacity-70 transition-opacity hover:opacity-100 text-muted hover:text-highlighted",
+      "absolute right-4 top-4 rounded-md p-1 opacity-70 transition-opacity hover:opacity-100 text-muted hover:text-ink",
       "focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 disabled:pointer-events-none",
     ],
     closeIcon: "size-4",
@@ -4013,11 +4010,11 @@ export const RLSlideoverTheme = defineTheme("slideover", {
       },
       left: {
         content:
-          "inset-y-0 left-0 right-auto h-full w-4/5 max-w-sm m-0 max-h-none data-[state=open]:slide-in-from-left data-[state=closed]:slide-out-to-left",
+          "inset-y-0 left-0 right-auto h-full w-[80%] max-w-sm m-0 max-h-none data-[state=open]:slide-in-from-left data-[state=closed]:slide-out-to-left",
       },
       right: {
         content:
-          "inset-y-0 right-0 left-auto h-full w-4/5 max-w-sm m-0 max-h-none data-[state=open]:slide-in-from-right data-[state=closed]:slide-out-to-right",
+          "inset-y-0 right-0 left-auto h-full w-[80%] max-w-sm m-0 max-h-none data-[state=open]:slide-in-from-right data-[state=closed]:slide-out-to-right",
       },
     },
   },
@@ -4031,9 +4028,9 @@ export const RLSliderTheme = defineTheme("slider", {
     input:
       "peer absolute inset-0 z-10 h-full w-full cursor-pointer appearance-none opacity-0 disabled:cursor-not-allowed",
     track: "relative overflow-hidden rounded-full bg-muted",
-    range: "absolute bg-[var(--rl-bg)]",
+    range: "absolute bg-tone",
     thumb:
-      "pointer-events-none absolute block size-4.5 rounded-full border border-default bg-default shadow transition-all peer-hover:border-[var(--rl-border)] peer-focus-visible:ring-2 peer-focus-visible:ring-[var(--rl-ring)]/50",
+      "pointer-events-none absolute block size-4.5 rounded-full border border-default bg-default shadow transition-all peer-hover:border-tone peer-focus-visible:ring-2 peer-focus-visible:ring-tone/50",
   },
   variants: {
     color: "auto",
@@ -4090,7 +4087,7 @@ export const RLSplitterTheme = defineTheme("splitter", {
     handle:
       "group/handle relative shrink-0 flex items-center justify-center bg-muted hover:bg-primary/50 data-[active]:bg-primary/60 data-[dragging]:bg-primary transition-colors select-none touch-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 z-10",
     handleControl:
-      "flex items-center justify-center rounded-sm text-muted/70 group-hover/handle:text-highlighted data-[active]:text-highlighted data-[dragging]:text-primary transition-colors z-10",
+      "flex items-center justify-center rounded-sm text-muted/70 group-hover/handle:text-ink data-[active]:text-ink data-[dragging]:text-primary transition-colors z-10",
     handleIcon: "size-3.5 text-muted/60",
     intersection:
       "absolute z-20 hidden pointer-events-none opacity-0 hover:opacity-100 data-[cross]:opacity-100 data-[intersecting]:block data-[intersecting]:pointer-events-auto transition-opacity",
@@ -4101,7 +4098,7 @@ export const RLSplitterTheme = defineTheme("splitter", {
       horizontal: {
         panel: "[flex-basis:var(--rl-panel-size)] [width:var(--rl-panel-size)]",
         root: "flex-row",
-        handle: "w-1.5 h-full cursor-col-resize border-x border-default/40",
+        handle: "w-1.5 h-full cursor-col-resize border-x-1 border-default/40",
         handleControl: "w-3.5 h-7 -mx-1",
         intersection:
           "left-1/2 -translate-x-1/2 w-4 h-4 cursor-move data-[resizable-handle-start-target]:top-0 data-[resizable-handle-end-target]:bottom-0",
@@ -4109,7 +4106,7 @@ export const RLSplitterTheme = defineTheme("splitter", {
       vertical: {
         panel: "[flex-basis:var(--rl-panel-size)] [height:var(--rl-panel-size)]",
         root: "flex-col",
-        handle: "h-1.5 w-full cursor-row-resize border-y border-default/40",
+        handle: "h-1.5 w-full cursor-row-resize border-y-1 border-default/40",
         handleControl: "h-3.5 w-7 -my-1",
         intersection:
           "top-1/2 -translate-y-1/2 w-4 h-4 cursor-move data-[resizable-handle-start-target]:left-0 data-[resizable-handle-end-target]:right-0",
@@ -4155,14 +4152,14 @@ export const RLStepperTheme = defineTheme("stepper", {
     item: "group flex-1 flex flex-col items-center text-center relative",
     container: "flex items-center justify-center relative w-full",
     trigger:
-      "rounded-full font-medium text-center align-middle flex items-center justify-center font-semibold group-data-[state=completed]:bg-[var(--rl-bg)] group-data-[state=completed]:border-[var(--rl-bg)] group-data-[state=completed]:text-inverted group-data-[state=active]:bg-[var(--rl-bg)] group-data-[state=active]:border-[var(--rl-bg)] group-data-[state=active]:text-inverted text-muted bg-muted border border-default transition-all cursor-pointer z-10",
+      "rounded-full font-medium text-center align-middle flex items-center justify-center font-semibold group-data-[state=completed]:bg-tone group-data-[state=completed]:border-[var(--rl-bg)] group-data-[state=completed]:text-on-accent group-data-[state=active]:bg-tone group-data-[state=active]:border-[var(--rl-bg)] group-data-[state=active]:text-on-accent text-muted bg-muted border border-default transition-all cursor-pointer z-10",
     indicator: "flex items-center justify-center size-full text-current",
     icon: "shrink-0 size-4 text-current transition-colors",
     separator:
       "flex-1 h-0.5 mx-2 self-start mt-4 transition-colors rounded-full bg-muted data-[state=completed]:bg-primary",
     wrapper: "mt-2 text-center",
     title:
-      "text-xs font-semibold group-data-[state=active]:font-bold group-data-[state=active]:text-[var(--rl-text)] group-data-[state=completed]:text-[var(--rl-text)] text-muted transition-colors",
+      "text-xs font-semibold group-data-[state=active]:font-bold group-data-[state=active]:text-tone group-data-[state=completed]:text-tone text-muted transition-colors",
     description: "text-dimmed text-wrap text-xs",
     body: "size-full",
     panel: "w-full",
@@ -4250,13 +4247,12 @@ export const RLStickySurfaceTheme = defineTheme("sticky-surface", {
 export const RLSurroundTheme = defineTheme("surround", {
   slots: ["root", "link", "label", "icon", "title"],
   base: {
-    root: "mt-12 pt-6 border-t border-default flex justify-between gap-4",
+    root: "mt-12 pt-6 border-t-1 border-default flex justify-between gap-4",
     link: "flex flex-col gap-1 group no-underline max-w-[45%]",
     label:
       "text-xs text-muted font-medium flex items-center gap-1 group-hover:text-primary transition-colors",
     icon: "size-3",
-    title:
-      "text-sm font-semibold text-highlighted group-hover:text-primary transition-colors truncate",
+    title: "text-sm font-semibold text-ink group-hover:text-primary transition-colors truncate",
   },
   variants: {
     side: { prev: { link: "text-left" }, next: { link: "text-right", label: "justify-end" } },
@@ -4270,13 +4266,13 @@ export const RLSwitchTheme = defineTheme("switch", {
     root: "inline-flex items-center gap-2 cursor-pointer select-none",
     input: "absolute opacity-0 size-0 pointer-events-none peer",
     track: [
-      "inline-flex shrink-0 items-center rounded-full border-2 border-transparent bg-muted transition-all peer-focus-visible:ring-2 peer-focus-visible:ring-[var(--rl-ring)]/50 peer-focus-visible:ring-offset-2",
-      "peer-checked:bg-[var(--rl-bg)]",
+      "inline-flex shrink-0 items-center rounded-full border-2 border-transparent bg-muted transition-all peer-focus-visible:ring-2 peer-focus-visible:ring-tone/50 peer-focus-visible:ring-offset-2",
+      "peer-checked:bg-tone",
       "peer-disabled:cursor-not-allowed peer-disabled:opacity-50",
     ],
     thumb:
       "pointer-events-none block rounded-full bg-default shadow-lg ring-0 transition-transform duration-200",
-    label: "text-highlighted leading-none",
+    label: "text-ink leading-none",
   },
   variants: {
     color: "auto",
@@ -4346,25 +4342,25 @@ export const RLTableTheme = defineTheme("table", {
     base: "min-w-full w-full border-separate border-spacing-0 text-sm text-left",
     caption: "sr-only p-4 text-xs text-muted text-center",
     toolbar:
-      "flex items-center gap-3 px-3.5 py-3 border-b border-default bg-muted/20 overflow-x-auto",
+      "flex items-center gap-3 px-3.5 py-3 border-b-1 border-default bg-muted/20 overflow-x-auto",
     thead:
-      "relative bg-muted/50 border-b border-default text-xs uppercase font-semibold text-muted",
+      "relative bg-muted/50 border-b-1 border-default text-xs uppercase font-semibold text-muted",
     tbody: "divide-y divide-default/60",
-    tfoot: "relative bg-muted/30 border-t border-default font-medium text-xs text-muted",
+    tfoot: "relative bg-muted/30 border-t-1 border-default font-medium text-xs text-muted",
     tr: "relative transition-colors aria-selected:bg-primary/10 aria-expanded:bg-muted/40 data-[drop-position=top]:after:absolute data-[drop-position=top]:after:inset-x-0 data-[drop-position=top]:after:top-0 data-[drop-position=top]:after:h-0.5 data-[drop-position=top]:after:bg-primary data-[drop-position=top]:after:z-30 data-[drop-position=bottom]:after:absolute data-[drop-position=bottom]:after:inset-x-0 data-[drop-position=bottom]:after:bottom-0 data-[drop-position=bottom]:after:h-0.5 data-[drop-position=bottom]:after:bg-primary data-[drop-position=bottom]:after:z-30",
-    th: "relative group/th w-[var(--rl-col-width,auto)] min-w-[var(--rl-col-min-width,0)] max-w-[var(--rl-col-max-width,none)] px-4 py-3.5 text-xs font-semibold text-muted text-left uppercase tracking-wider border-b border-default [&:has([role=checkbox])]:pe-0 data-[drop-position=left]:after:absolute data-[drop-position=left]:after:inset-y-0 data-[drop-position=left]:after:start-0 data-[drop-position=left]:after:w-0.5 data-[drop-position=left]:after:bg-primary data-[drop-position=left]:after:z-30 data-[drop-position=right]:after:absolute data-[drop-position=right]:after:inset-y-0 data-[drop-position=right]:after:end-0 data-[drop-position=right]:after:w-0.5 data-[drop-position=right]:after:bg-primary data-[drop-position=right]:after:z-30",
-    td: "p-4 text-sm text-highlighted align-middle whitespace-nowrap border-b border-default/40 [&:has([role=checkbox])]:pe-0 w-[var(--rl-col-width,auto)] min-w-[var(--rl-col-min-width,0)] max-w-[var(--rl-col-max-width,none)]",
+    th: "relative group/th w-[var(--rl-col-width,auto)] min-w-[var(--rl-col-min-width,0)] max-w-[var(--rl-col-max-width,none)] px-4 py-3.5 text-xs font-semibold text-muted text-left uppercase tracking-wider border-b-1 border-default [&:has([role=checkbox])]:pe-0 data-[drop-position=left]:after:absolute data-[drop-position=left]:after:inset-y-0 data-[drop-position=left]:after:start-0 data-[drop-position=left]:after:w-0.5 data-[drop-position=left]:after:bg-primary data-[drop-position=left]:after:z-30 data-[drop-position=right]:after:absolute data-[drop-position=right]:after:inset-y-0 data-[drop-position=right]:after:end-0 data-[drop-position=right]:after:w-0.5 data-[drop-position=right]:after:bg-primary data-[drop-position=right]:after:z-30",
+    td: "p-4 text-sm text-ink align-middle whitespace-nowrap border-b-1 border-default/40 [&:has([role=checkbox])]:pe-0 w-[var(--rl-col-width,auto)] min-w-[var(--rl-col-min-width,0)] max-w-[var(--rl-col-max-width,none)]",
     empty: "py-8 text-center text-sm text-muted",
     loading: "py-8 text-center text-sm text-muted",
     trGroup: "bg-muted/40",
     tdGroup:
-      "pe-4 ps-[var(--rl-depth-pad,1rem)] py-2 text-xs font-bold uppercase tracking-wider text-highlighted border-b border-default",
-    trExpanded: "bg-muted/20 border-b border-default",
-    tdExpanded: "p-4 border-b border-default",
+      "pe-4 ps-[var(--rl-depth-pad,1rem)] py-2 text-xs font-bold uppercase tracking-wider text-ink border-b-1 border-default",
+    trExpanded: "bg-muted/20 border-b-1 border-default",
+    tdExpanded: "p-4 border-b-1 border-default",
     resizer:
       "absolute top-0 end-0 h-full w-1.5 cursor-col-resize select-none touch-none hover:bg-primary/50 transition-colors opacity-0 group-hover/th:opacity-60",
     dragHandle:
-      "inline-flex items-center justify-center cursor-grab active:cursor-grabbing text-muted/50 hover:text-highlighted touch-none select-none p-1 rounded hover:bg-muted/40 transition-colors",
+      "inline-flex items-center justify-center cursor-grab active:cursor-grabbing text-muted/50 hover:text-ink touch-none select-none p-1 rounded hover:bg-muted/40 transition-colors",
     col: "[width:var(--rl-col-width,auto)] [min-width:var(--rl-col-min-width,auto)] [max-width:var(--rl-col-max-width,none)]",
     pinnedCell:
       "sticky z-10 bg-default left-[var(--rl-pin-left,auto)] right-[var(--rl-pin-right,auto)]",
@@ -4381,7 +4377,7 @@ export const RLTableTheme = defineTheme("table", {
     headerContent: "flex items-center gap-1.5",
     headerText: "flex-1 min-w-0",
     sortButton:
-      "inline-flex items-center gap-1.5 hover:text-highlighted focus:outline-none transition-colors cursor-pointer group -mx-1 px-1 py-0.5 rounded",
+      "inline-flex items-center gap-1.5 hover:text-ink focus:outline-none transition-colors cursor-pointer group -mx-1 px-1 py-0.5 rounded",
     sortIcon: "size-3.5 transition-all shrink-0 opacity-40 group-hover:opacity-100",
     sortIconActive: "size-3.5 transition-all shrink-0 text-primary",
     dragHandleIcon: "size-3.5 opacity-40 hover:opacity-100",
@@ -4393,7 +4389,7 @@ export const RLTableTheme = defineTheme("table", {
     groupHeader: "flex items-center gap-2",
     groupIcon: "size-3.5 text-primary opacity-70",
     groupLabel: "text-xs uppercase text-muted font-medium",
-    groupValue: "text-highlighted",
+    groupValue: "text-ink",
     groupCount: "ml-auto text-muted font-normal normal-case",
   },
   variants: {
@@ -4428,9 +4424,9 @@ export const RLTableTheme = defineTheme("table", {
     bordered: {
       true: {
         root: "border-2 border-default shadow-sm",
-        tr: "border-b border-default",
-        th: "border-r border-default last:border-r-0",
-        td: "border-r border-default last:border-r-0",
+        tr: "border-b-1 border-default",
+        th: "border-r-1 border-default last:border-r-0",
+        td: "border-r-1 border-default last:border-r-0",
       },
     },
     loadingAnimation: { carousel: {}, "carousel-inverse": {}, swing: {}, elastic: {} },
@@ -4501,23 +4497,23 @@ export const RLTableOfContentsTheme = defineTheme("table-of-contents", {
   base: {
     root: "sticky top-(--rl-header-height) z-10 bg-default/75 lg:bg-[initial] backdrop-blur -mx-4 px-4 sm:px-6 sm:-mx-6 lg:ms-0 xl:mx-0 overflow-y-auto overflow-x-hidden max-h-[calc(100vh-var(--rl-header-height))]",
     container:
-      "pt-4 sm:pt-6 pb-2.5 sm:pb-4.5 lg:py-8 border-b border-dashed border-default lg:border-0 flex flex-col",
+      "pt-4 sm:pt-6 pb-2.5 sm:pb-4.5 lg:py-8 border-b-1 border-dashed border-default lg:border-0 flex flex-col",
     title: "truncate",
-    list: "min-w-0 mt-2xl flex flex-col gap-xs",
-    item: "min-w-0 ps-9 data-[depth='2']:ps-xs data-[depth='3']:ps-6",
+    list: "min-w-0 flex flex-col",
+    item: "min-w-0 ps-9 data-[depth='3']:ps-6",
     link: "group relative text-sm flex items-center focus-visible:outline-primary py-1 aria-[current=location]:text-primary aria-[current=location]:font-semibold",
     linkText: "truncate",
     trigger:
-      "group flex items-center justify-between gap-3 px-4 h-10 text-sm font-medium text-highlighted cursor-pointer select-none hover:bg-muted/40 transition-colors list-none",
+      "group flex items-center justify-between gap-3 px-4 h-10 text-sm font-medium text-ink cursor-pointer select-none hover:bg-muted/40 transition-colors list-none",
     triggerLabel: "flex items-center gap-2",
     triggerIcon: "size-4 text-primary shrink-0",
     trailingIcon:
       "size-4 text-muted shrink-0 transition-transform duration-200 group-data-[state=open]:rotate-180",
-    body: "px-4 pt-3 max-h-[40vh] overflow-y-auto border-t border-default/50 bg-default",
+    body: "px-4 pt-3 max-h-[40vh] overflow-y-auto border-t-1 border-default/50 bg-default",
     bodyList: "flex flex-col gap-0.5 pb-8",
     bodyItem: "data-[depth='3']:ps-4",
     bodyLink:
-      "block py-1.5 text-sm text-muted transition-colors hover:text-primary no-underline data-[depth='2']:text-highlighted data-[depth='2']:font-medium",
+      "block py-1.5 text-sm text-muted transition-colors hover:text-primary no-underline data-[depth='2']:text-ink data-[depth='2']:font-medium",
   },
   variants: {},
   compoundVariants: [],
@@ -4548,7 +4544,7 @@ export const RLTabsTheme = defineTheme("tabs", {
     indicator:
       "absolute start-0 top-0 pointer-events-none transition-[translate,width,height] duration-200 ease-out translate-x-[var(--rl-indicator-x,0px)] translate-y-[var(--rl-indicator-y,0px)] w-[var(--rl-indicator-w,0px)] h-[var(--rl-indicator-h,0px)]",
     trigger:
-      "group relative inline-flex items-center justify-center min-w-0 whitespace-nowrap font-medium transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-75 focus-visible:outline-none data-[state=inactive]:text-muted hover:data-[state=inactive]:text-highlighted",
+      "group relative inline-flex items-center justify-center min-w-0 whitespace-nowrap font-medium transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-75 focus-visible:outline-none data-[state=inactive]:text-muted hover:data-[state=inactive]:text-ink",
     leadingIcon: "shrink-0",
     label: "truncate",
     trailingBadge: "shrink-0",
@@ -4569,7 +4565,7 @@ export const RLTabsTheme = defineTheme("tabs", {
       horizontal: { root: "flex-col", list: "w-full", trigger: "justify-center" },
       vertical: {
         root: "flex-row gap-6",
-        list: "flex-col items-stretch w-48 border-r border-default",
+        list: "flex-col items-stretch w-48 border-r-1 border-default",
         trigger: "text-left",
       },
     },
@@ -4598,11 +4594,11 @@ export const RLTabsTheme = defineTheme("tabs", {
     variant: {
       solid: {
         list: "bg-muted/60 rounded-lg p-1",
-        trigger: "grow rounded-md data-[state=active]:text-highlighted z-10",
+        trigger: "grow rounded-md data-[state=active]:text-ink z-10",
         indicator: "bg-default rounded-md shadow-xs",
       },
       link: {
-        list: "bg-transparent border-b border-default gap-2 -mb-px",
+        list: "bg-transparent border-b-1 border-default gap-2 -mb-px",
         trigger: "rounded-md data-[state=active]:text-primary px-3 z-10",
         indicator:
           "bg-transparent after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:bg-primary after:rounded-full",
@@ -4659,15 +4655,15 @@ export const RLTimelineTheme = defineTheme("timeline", {
     item: "group relative flex flex-1 gap-3",
     container: "relative flex items-center gap-1.5",
     indicator:
-      "flex shrink-0 text-highlighted group-data-[state=completed]:text-inverted group-data-[state=active]:text-inverted",
+      "flex shrink-0 text-ink group-data-[state=completed]:text-on-accent group-data-[state=active]:text-on-accent",
     indicatorIcon:
-      "text-highlighted group-data-[state=completed]:text-inverted group-data-[state=active]:text-inverted",
+      "text-ink group-data-[state=completed]:text-on-accent group-data-[state=active]:text-on-accent",
     indicatorFallback:
-      "text-highlighted group-data-[state=completed]:text-inverted group-data-[state=active]:text-inverted",
+      "text-ink group-data-[state=completed]:text-on-accent group-data-[state=active]:text-on-accent",
     separator: "flex-1 rounded-full bg-elevated",
     wrapper: "w-full",
-    date: "text-dimmed text-xs/5",
-    title: "font-medium text-highlighted text-sm",
+    date: "text-dimmed text-xs leading-5",
+    title: "font-medium text-ink text-sm",
     description: "text-muted text-wrap text-sm",
   },
   variants: {
@@ -4680,16 +4676,14 @@ export const RLTimelineTheme = defineTheme("timeline", {
     {
       reverse: false,
       class: {
-        indicator:
-          "group-data-[state=completed]:bg-[var(--rl-bg)] group-data-[state=active]:bg-[var(--rl-bg)]",
-        separator: "group-data-[state=completed]:bg-[var(--rl-bg)]",
+        indicator: "group-data-[state=completed]:bg-tone group-data-[state=active]:bg-tone",
+        separator: "group-data-[state=completed]:bg-tone",
       },
     },
     {
       reverse: true,
       class: {
-        separator:
-          "group-data-[state=active]:bg-[var(--rl-bg)] group-data-[state=completed]:bg-[var(--rl-bg)]",
+        separator: "group-data-[state=active]:bg-tone group-data-[state=completed]:bg-tone",
       },
     },
     { orientation: "horizontal", size: "xs", class: { wrapper: "pe-5.5" } },
@@ -4708,7 +4702,7 @@ export const RLTimelineTheme = defineTheme("timeline", {
 export const RLToastTheme = defineTheme("toast", {
   slots: ["root", "icon", "body", "title", "description", "actions", "close"],
   base: {
-    root: "group pointer-events-auto relative flex w-full items-start justify-between space-x-4 overflow-hidden rounded-md border p-6 pr-8 shadow-lg transition-all border-default bg-default text-highlighted data-[state=closed]:pointer-events-none data-[state=closed]:translate-y-2 data-[state=closed]:opacity-0",
+    root: "group pointer-events-auto relative flex w-full items-start justify-between space-x-4 overflow-hidden rounded-md border p-6 pr-8 shadow-lg transition-all border-default bg-default text-ink data-[state=closed]:pointer-events-none data-[state=closed]:translate-y-2 data-[state=closed]:opacity-0",
     icon: "size-4 shrink-0 mt-0.5",
     body: "flex min-w-0 flex-1 flex-col gap-0.5",
     title: "text-sm font-semibold",
@@ -4719,42 +4713,15 @@ export const RLToastTheme = defineTheme("toast", {
   },
   variants: { color: "auto" },
   compoundVariants: [
-    {
-      color: "primary",
-      class: { root: "border-[var(--rl-border)]/20 bg-[var(--rl-bg)]/10 text-[var(--rl-text)]" },
-    },
-    {
-      color: "secondary",
-      class: { root: "border-[var(--rl-border)]/20 bg-[var(--rl-bg)]/10 text-[var(--rl-text)]" },
-    },
-    {
-      color: "info",
-      class: { root: "border-[var(--rl-border)]/20 bg-[var(--rl-bg)]/10 text-[var(--rl-text)]" },
-    },
-    {
-      color: "success",
-      class: { root: "border-[var(--rl-border)]/20 bg-[var(--rl-bg)]/10 text-[var(--rl-text)]" },
-    },
-    {
-      color: "warning",
-      class: { root: "border-[var(--rl-border)]/20 bg-[var(--rl-bg)]/10 text-[var(--rl-text)]" },
-    },
-    {
-      color: "error",
-      class: { root: "border-[var(--rl-border)]/20 bg-[var(--rl-bg)]/10 text-[var(--rl-text)]" },
-    },
-    {
-      color: "commentary",
-      class: { root: "border-[var(--rl-border)]/20 bg-[var(--rl-bg)]/10 text-[var(--rl-text)]" },
-    },
-    {
-      color: "ideation",
-      class: { root: "border-[var(--rl-border)]/20 bg-[var(--rl-bg)]/10 text-[var(--rl-text)]" },
-    },
-    {
-      color: "source",
-      class: { root: "border-[var(--rl-border)]/20 bg-[var(--rl-bg)]/10 text-[var(--rl-text)]" },
-    },
+    { color: "primary", class: { root: "border-tone/20 bg-tone/10 text-tone" } },
+    { color: "secondary", class: { root: "border-tone/20 bg-tone/10 text-tone" } },
+    { color: "info", class: { root: "border-tone/20 bg-tone/10 text-tone" } },
+    { color: "success", class: { root: "border-tone/20 bg-tone/10 text-tone" } },
+    { color: "warning", class: { root: "border-tone/20 bg-tone/10 text-tone" } },
+    { color: "error", class: { root: "border-tone/20 bg-tone/10 text-tone" } },
+    { color: "commentary", class: { root: "border-tone/20 bg-tone/10 text-tone" } },
+    { color: "ideation", class: { root: "border-tone/20 bg-tone/10 text-tone" } },
+    { color: "source", class: { root: "border-tone/20 bg-tone/10 text-tone" } },
   ],
   defaultVariants: { color: "primary" },
 });
@@ -4772,11 +4739,11 @@ export const RLTooltipTheme = defineTheme("tooltip", {
   base: {
     root: "relative inline-block",
     content: [
-      "absolute z-50 overflow-hidden rounded-md bg-inverted shadow-md animate-in fade-in-0 zoom-in-95",
+      "absolute z-50 overflow-hidden rounded-md bg-ink text-on-accent shadow-md animate-in fade-in-0 zoom-in-95",
       "transition-all duration-150 invisible opacity-0 scale-95 origin-center pointer-events-none",
       "data-[state=open]:visible data-[state=open]:opacity-100 data-[state=open]:scale-100",
     ],
-    body: "px-3 py-1.5 text-xs text-inverted",
+    body: "px-3 py-1.5 text-xs text-on-accent",
   },
   variants: {
     placement: {
@@ -4801,9 +4768,9 @@ export const RLTreeTheme = defineTheme("tree", {
   base: {
     root: "flex flex-col gap-0.5 text-sm",
     item: "flex flex-col",
-    row: "group flex items-center gap-1 rounded-md pl-[var(--rl-tree-indent,4px)] pr-2 py-1 text-highlighted hover:bg-elevated aria-selected:bg-primary/10 aria-selected:text-primary data-[disabled]:opacity-50",
+    row: "group flex items-center gap-1 rounded-md pl-[var(--rl-tree-indent,4px)] pr-2 py-1 text-ink hover:bg-elevated aria-selected:bg-primary/10 aria-selected:text-primary data-[disabled]:opacity-50",
     toggle:
-      "flex size-5 shrink-0 cursor-pointer items-center justify-center rounded text-muted hover:text-highlighted disabled:cursor-default disabled:opacity-0",
+      "flex size-5 shrink-0 cursor-pointer items-center justify-center rounded text-muted hover:text-ink disabled:cursor-default disabled:opacity-0",
     label: "flex min-w-0 flex-1 cursor-pointer items-center gap-1.5 text-left",
     icon: "shrink-0 text-muted group-aria-selected:text-primary",
     text: "min-w-0 truncate",

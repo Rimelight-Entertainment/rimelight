@@ -199,6 +199,9 @@ const TONE_VARIABLE: Record<string, string> = {
   "border-tone": "border-[var(--rl-border)]",
   "ring-tone": "ring-[var(--rl-ring)]",
   "outline-tone": "outline-[var(--rl-ring)]",
+  "text-tone-base": "text-[var(--rl-bg)]",
+  "fill-tone": "fill-[var(--rl-bg)]",
+  "stroke-tone": "stroke-[var(--rl-bg)]",
 };
 
 const createThemeShades = (name: string) => ({
@@ -330,7 +333,7 @@ export function rimelightUiPreset({ colors, icons, fonts, presets = {} }: UIConf
       // --rl-* variables that the rl-color-<c> rule sets. Each expands to the bracket form, so the CSS is the
       // same as `bg-[var(--rl-bg)]`. `outline-tone` uses the shade-500 ring variable (no separate outline variable).
       [
-        /^(bg-tone|bg-tone-hover|text-tone|border-tone|ring-tone|outline-tone)(?:\/(\d+))?$/,
+        /^(bg-tone|bg-tone-hover|text-tone|text-tone-base|border-tone|ring-tone|outline-tone|fill-tone|stroke-tone)(?:\/(\d+))?$/,
         ([, name, alpha]) => {
           const target = TONE_VARIABLE[name!];
           return alpha ? `${target}/${alpha}` : target;

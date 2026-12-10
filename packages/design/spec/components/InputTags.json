@@ -110,7 +110,7 @@
         "inline-flex items-center gap-1 px-2 py-0.5",
         "rounded-full text-xs font-medium",
         "bg-tone/10 text-tone",
-        "ring-1 ring-[var(--rl-border)]/30",
+        "ring-1 ring-tone/30",
         "whitespace-nowrap select-none"
       ],
       "tagLabel": "leading-none",
