@@ -293,7 +293,9 @@ platforms. A **web-only** utility is allowed in theme strings, ignored by the Sl
 ```jsonc
 {
   "version": 1,
-  "modifiers": [ { "name": "hover", "kind": "state", "platform": "shared", "uiState": "hovered" } ],
+  "states": [ { "name": "checked", "uiState": "checked", "web": [":checked"], "attribute": "data-checked" } ],
+  "modifiers": [ { "name": "dark", "kind": "theme", "platform": "shared" } ],
+  "structure": [ { "id": "no-descendant-selectors", "rule": "..." } ],
   "scales": { "spacing": { "keys": { "4": "space.4", "px": 1 } }, "colour": { ... } },
   "arbitrary": { "length": { ... }, "colour": { ... } },
   "groups": { "padding-x": { "css": "padding-left, padding-right" } },
@@ -304,12 +306,13 @@ platforms. A **web-only** utility is allowed in theme strings, ignored by the Sl
 }
 ```
 
-- **Modifiers** (`modifiers`): the shared set is `hover active focus focus-visible focus-within disabled aria-disabled
-  aria-invalid aria-selected data-[state=open|closed|active|checked|unchecked|indeterminate|selected|disabled]
-  dark sm md lg xl first last group-<state> ! motion-reduce`. Each names its `uiState` (a `UiState` field). Fields marked
-  `uiStateAdd` are not in the README 4.3 struct yet (focused, focus-within, closed, active, unchecked, indeterminate).
-  The web-only set is `after before placeholder has-* not-* peer-* group/<name> [&...] [prop:value] rtl data-[other]`.
-  `!` is a suffix (`hidden!`), as `presetWind4` writes it; the prefix form is not accepted.
+- **States** (`states`): the closed named vocabulary. Each state names its Slint `uiState` field (`uiStateAdd` marks the
+  fields not yet in the README 4.3 struct) and its web encoding. Section "States" below defines them.
+- **Modifiers** (`modifiers`): the shared non-state set is `dark sm md lg xl motion-reduce !` and `group-<state>` (any
+  name in `states`). `!` is a suffix (`hidden!`), as `presetWind4` writes it; the prefix form is not accepted. The
+  web-only set is `after before placeholder backdrop first-of-type last-of-type motion-safe max-<viewport>
+  aria-<other> has-* not-* peer-* group/<name> [&...] [prop:value] data-[other]`. Each is rewritten by the structure rules
+  below and is flagged until its component is converted.
 - **Families and patterns** (`families`): each family has a `platform` (`shared` or `web`). A pattern (or a family
   without its own `platform`) takes one of four forms:
   - `prefix` + `values`: `prefix-<key>` for each key of the named scale (`p` + `spacing` gives `p-4`).
@@ -341,6 +344,57 @@ platforms. A **web-only** utility is allowed in theme strings, ignored by the Sl
   | `--rl-ring`     | `ring-tone`     | 500   |
 
   `outline-tone` (500) is new. Each takes `/alpha`. The other `--rl-*` variables (geometry set from JS) stay web-only.
+
+- **States** (`states`, 2026-12-10). One closed vocabulary for every state a shared theme reads. A state is one name with
+  three forms, all generated from this table by `packages/ui/src/preset.ts` (`UI_STATES` in `utilities.generated.ts`):
+  - `name:` is the variant (`checked:bg-ink`). `group-<name>:` reads the same state of the component's root (see below).
+    Chains work in either order (`hover:unselected:bg-ink`, `unselected:hover:bg-ink`).
+  - The web selector is `:is(<web selectors>, [data-<name>])`: the native pseudo-class (`web`, when one exists) and the
+    boolean attribute the component sets (`attribute`). A state with only one of the two has just that one.
+  - A complement (`complementOf`) is `:not(<selector of the named state>)`. It has no attribute and the component sets
+    nothing for it (`unselected`, `closed`, `inactive`).
+  - Each state names its Slint `uiState` field. `uiStateAdd` marks the fields not in the README 4.3 struct yet.
+
+  | Group                   | States                                                                                                                                                                                                                           |
+  | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+  | Interaction             | `hover` `active` (pressed) `focus` `focus-visible` `focus-within` `disabled` (also `aria-disabled`) `invalid` (`aria-invalid`) `selected` (`aria-selected`) `unselected` `highlighted` `dragging` `danger` `icon-only` `loading` |
+  | Value                   | `checked` `unchecked` `indeterminate` `open` `closed` `expanded` (`aria-expanded`) `collapsed` `visible` `active-item` `inactive` `current` (`aria-current`) `completed` `today` `outside-month` `unavailable` `selectable`      |
+  | Drop and drag           | `drop-top` `drop-bottom` `drop-left` `drop-right` `intersecting` `transitioning` `cross` `edge-start` `edge-end`                                                                                                                 |
+  | Orientation             | `vertical` `horizontal`                                                                                                                                                                                                          |
+  | Position (set on child) | `first` (`:first-child`) `middle` `last` (`:last-child`) `grouped` `even` (`:nth-child(even)`)                                                                                                                                   |
+  | Environment             | `rtl` (`:dir(rtl)`) `empty` (`:empty`)                                                                                                                                                                                           |
+
+  An attribute, where the state has one, is `data-<name>`. A component emits the boolean attribute for each state it
+  owns; it does not emit the complement. A native pseudo-class is read by the browser, so the component emits nothing for `hover`,
+  `focus`, `focus-visible`, `focus-within`, `active`, `rtl` and `empty`.
+
+- **Structure rules** (`structure`). These keep a shared theme a list of classes on named parts:
+  1. **No descendant selectors.** `[&...]` (`[&>*]`, `[&_svg]`, `[&:not(:first-child)]`, `[&_[data-slot=x]]`) is not allowed
+     in a shared theme. A styled descendant is a theme **slot** the component renders as a real element with
+     `data-slot`. A `data-slot` descendant selector is the slot key itself (`[&_[data-slot=item-text]]:` is slot
+     `item-text`).
+  2. **Pseudo-elements are slots.** `after:` and `before:` content becomes a slot the component renders (`indicator`,
+     `line`, `grip`). `backdrop:` is a `backdrop` slot. Native marker, scrollbar and spin-button pseudo-elements are
+     slots too (`marker`, `scrollbar`, `spin`), or a component prop; a theme never styles them.
+  3. **Placeholder** is the theme slot `placeholder` of an input. The web applies it as `::placeholder`. It is not a
+     state.
+  4. **Child position is a state set by the parent.** The parent sets `first`, `middle`, `last`, `grouped` or `even` on each
+     child (`first` and `last` also match the DOM, so a DOM-ordered list needs no attribute). `first-of-type` and
+     `last-of-type` become `first` and `last`.
+  5. **`group-<state>` reads the root.** The component's root carries the class `group`; `group-<state>:x` styles a slot
+     by the root's state. A named group (`group/<name>`) is not needed: a part that cares about its own state carries the
+     state itself (`hover:` on the handle, not `group-hover/handle:`).
+  6. **`peer-<state>` and `has-<state>` are the part's own state.** The control's state is emitted on the label, track or
+     other part that is styled, and that part uses `<state>:`. `has-[>a:focus-visible]` becomes the link slot's own
+     `focus-visible:`.
+  7. **`not-<state>` is not a state.** It is written as the base class with the positive state as an override
+     (`not-last:border-e-1` is `border-e-1 last:border-e-0`), or as the explicit complement (`unselected`, `unchecked`).
+     `not-has-disabled:` on a root is the base class with `disabled:` overriding it.
+  8. **Viewports are min-width.** `max-lg:x` is the base class with `lg:` as the override. `motion-safe:x` is the base
+     class with `motion-reduce:` as the override.
+  9. **Values are not states.** A data attribute with a value (`data-color`, `data-size`, `data-variant`, `data-depth`,
+     `data-orientation`) is a theme variant chosen from the component's prop, not a state. `data-[state=open]` is
+     `open:`: the old `data-state` enums are split into one boolean per state.
 
 - **Merge** (`groups` and `overrides`): every pattern sets a `group` (the CSS it writes; `groups.<id>.css`). Two
   utilities conflict when their keys match. The key is the modifier chain, then `!` if important, then the group. Within a
@@ -384,6 +438,7 @@ Known differences from UnoCSS (checked against `@unocss/preset-wind4` 66.13.0, r
 
 ### Changes of 2026-12-10
 
+- **State vocabulary and structure rules.** The web-only state modifiers are replaced by one closed vocabulary (`states` in `spec/utilities.json`, "States" above). `aria-disabled` is `disabled`, `aria-selected` is `selected`, `data-[state=x]` is the boolean state `x`, `first-of-type`/`last-of-type` are `first`/`last`, `rtl` and `empty` are states, `motion-safe` and `max-<viewport>` are rewritten as base plus override. Descendant selectors (`[&...]`) and pseudo-elements become theme slots ("Structure rules"). The variants are generated in `packages/ui/src/preset.ts` from `UI_STATES`. The conversion of the components is a later step; until then their web-only uses are flagged.
 - **Theme blocks are the source of the web themes.** `packages/ui/src/themes.generated.ts` is generated from each spec's `theme` block; the `*.theme.ts` files are gone (Drawer, Password and Steps have no spec file yet and keep theirs).
 - **Merge groups fixed.** Insets are per side (`top`, `right`, `bottom`, `left`, `start`, `end`, `inset-x`, `inset-y`, `inset`). `border-collapse` and `border-spacing` are separate groups. `size` sets both axes and a later `width` or `height` no longer removes it. `animate-*`, `fade-*`, `slide-*` and `zoom-*` are separate groups, so they compose.
 

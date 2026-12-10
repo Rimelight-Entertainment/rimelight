@@ -4,116 +4,6 @@
   "source": "tokens.json",
   "modifiers": [
     {
-      "name": "hover",
-      "kind": "state",
-      "platform": "shared",
-      "uiState": "hovered"
-    },
-    {
-      "name": "active",
-      "kind": "state",
-      "platform": "shared",
-      "uiState": "pressed"
-    },
-    {
-      "name": "focus",
-      "kind": "state",
-      "platform": "shared",
-      "uiState": "focused",
-      "uiStateAdd": true
-    },
-    {
-      "name": "focus-visible",
-      "kind": "state",
-      "platform": "shared",
-      "uiState": "focus-visible"
-    },
-    {
-      "name": "focus-within",
-      "kind": "state",
-      "platform": "shared",
-      "uiState": "focus-within",
-      "uiStateAdd": true
-    },
-    {
-      "name": "disabled",
-      "kind": "state",
-      "platform": "shared",
-      "uiState": "disabled"
-    },
-    {
-      "name": "aria-disabled",
-      "kind": "state",
-      "platform": "shared",
-      "uiState": "disabled",
-      "note": "same as disabled (owner ruling)"
-    },
-    {
-      "name": "aria-invalid",
-      "kind": "state",
-      "platform": "shared",
-      "uiState": "invalid"
-    },
-    {
-      "name": "aria-selected",
-      "kind": "state",
-      "platform": "shared",
-      "uiState": "selected"
-    },
-    {
-      "name": "data-[state=open]",
-      "kind": "named-state",
-      "platform": "shared",
-      "uiState": "open"
-    },
-    {
-      "name": "data-[state=closed]",
-      "kind": "named-state",
-      "platform": "shared",
-      "uiState": "closed",
-      "uiStateAdd": true
-    },
-    {
-      "name": "data-[state=active]",
-      "kind": "named-state",
-      "platform": "shared",
-      "uiState": "active",
-      "uiStateAdd": true,
-      "note": "tabs and segmented controls; not the same as pressed"
-    },
-    {
-      "name": "data-[state=checked]",
-      "kind": "named-state",
-      "platform": "shared",
-      "uiState": "checked"
-    },
-    {
-      "name": "data-[state=unchecked]",
-      "kind": "named-state",
-      "platform": "shared",
-      "uiState": "unchecked",
-      "uiStateAdd": true
-    },
-    {
-      "name": "data-[state=indeterminate]",
-      "kind": "named-state",
-      "platform": "shared",
-      "uiState": "indeterminate",
-      "uiStateAdd": true
-    },
-    {
-      "name": "data-[state=selected]",
-      "kind": "named-state",
-      "platform": "shared",
-      "uiState": "selected"
-    },
-    {
-      "name": "data-[state=disabled]",
-      "kind": "named-state",
-      "platform": "shared",
-      "uiState": "disabled"
-    },
-    {
       "name": "dark",
       "kind": "theme",
       "platform": "shared",
@@ -149,25 +39,6 @@
       "threshold": "80rem"
     },
     {
-      "name": "first",
-      "kind": "position",
-      "platform": "shared",
-      "uiState": "first"
-    },
-    {
-      "name": "last",
-      "kind": "position",
-      "platform": "shared",
-      "uiState": "last"
-    },
-    {
-      "name": "group-<state>",
-      "kind": "group",
-      "platform": "shared",
-      "uiState": "root state of the component",
-      "note": "applies to every slot; any state above can follow group-"
-    },
-    {
       "name": "!",
       "kind": "important",
       "platform": "shared",
@@ -180,46 +51,59 @@
       "source": "Tokens.reduced-motion"
     },
     {
+      "name": "group-<state>",
+      "kind": "group",
+      "platform": "shared",
+      "uiState": "root state of the component",
+      "note": "any name in `states`. Matches the root (class `group`); the state of the root applies to every slot. group/<name> is web-only"
+    },
+    {
       "name": "after",
       "kind": "pseudo",
-      "platform": "web"
+      "platform": "web",
+      "note": "pseudo-element content: becomes a theme slot (structure rules)"
     },
     {
       "name": "before",
       "kind": "pseudo",
-      "platform": "web"
+      "platform": "web",
+      "note": "pseudo-element content: becomes a theme slot (structure rules)"
     },
     {
       "name": "placeholder",
       "kind": "pseudo",
-      "platform": "web"
+      "platform": "web",
+      "note": "placeholder text: a theme slot `placeholder` on the input"
     },
     {
       "name": "has-*",
       "kind": "selector",
-      "platform": "web"
+      "platform": "web",
+      "note": "replaced by the part's own state or group-<state>"
     },
     {
       "name": "not-*",
       "kind": "selector",
-      "platform": "web"
+      "platform": "web",
+      "note": "replaced by an explicit state, or base plus a positive state override"
     },
     {
       "name": "peer-*",
       "kind": "selector",
-      "platform": "web"
+      "platform": "web",
+      "note": "replaced by the part carrying its own state flag"
     },
     {
       "name": "group/<name>",
       "kind": "selector",
       "platform": "web",
-      "note": "named group"
+      "note": "named group: replaced by the part's own state"
     },
     {
       "name": "[&...]",
       "kind": "selector",
       "platform": "web",
-      "note": "arbitrary selector"
+      "note": "arbitrary selector: not allowed in shared themes (structure rules)"
     },
     {
       "name": "[prop:value]",
@@ -228,52 +112,46 @@
       "note": "arbitrary property"
     },
     {
-      "name": "rtl",
-      "kind": "direction",
-      "platform": "web"
-    },
-    {
       "name": "data-[<other>]",
       "kind": "selector",
       "platform": "web",
       "note": "data attributes other than the named states"
     },
     {
-      "name": "empty",
-      "kind": "pseudo",
-      "platform": "web"
-    },
-    {
       "name": "backdrop",
       "kind": "pseudo",
-      "platform": "web"
+      "platform": "web",
+      "note": "::backdrop: a `backdrop` slot"
     },
     {
       "name": "first-of-type",
       "kind": "position",
-      "platform": "web"
+      "platform": "web",
+      "note": "rewrite as first"
     },
     {
       "name": "last-of-type",
       "kind": "position",
-      "platform": "web"
+      "platform": "web",
+      "note": "rewrite as last"
     },
     {
       "name": "motion-safe",
       "kind": "motion",
-      "platform": "web"
+      "platform": "web",
+      "note": "rewrite: base style plus motion-reduce: override"
     },
     {
       "name": "max-<viewport>",
       "kind": "viewport",
       "platform": "web",
-      "note": "max-width media queries (max-lg, max-md, ...)"
+      "note": "breakpoints are min-width only: base plus lg: (or larger) override"
     },
     {
       "name": "aria-<other>",
       "kind": "state",
       "platform": "web",
-      "note": "aria states other than the shared ones; a named state is needed to share them"
+      "note": "aria states that are not a named state"
     }
   ],
   "scales": {
@@ -3380,5 +3258,345 @@
     "unresolved": 1640,
     "classHook": 9,
     "uniqueUnresolved": 248
-  }
+  },
+  "states": [
+    {
+      "name": "hover",
+      "uiState": "hovered",
+      "web": [":hover"],
+      "note": "native pseudo-class; no attribute"
+    },
+    {
+      "name": "active",
+      "uiState": "pressed",
+      "web": [":active"],
+      "note": "pressed. Tabs use active-item, not this"
+    },
+    {
+      "name": "focus",
+      "uiState": "focused",
+      "uiStateAdd": true,
+      "web": [":focus"]
+    },
+    {
+      "name": "focus-visible",
+      "uiState": "focus-visible",
+      "web": [":focus-visible"]
+    },
+    {
+      "name": "focus-within",
+      "uiState": "focus-within",
+      "uiStateAdd": true,
+      "web": [":focus-within"]
+    },
+    {
+      "name": "disabled",
+      "uiState": "disabled",
+      "web": [":disabled", "[aria-disabled=true]"],
+      "attribute": "data-disabled",
+      "note": "aria-disabled is the same state (owner ruling)"
+    },
+    {
+      "name": "invalid",
+      "uiState": "invalid",
+      "web": ["[aria-invalid=true]"],
+      "attribute": "data-invalid"
+    },
+    {
+      "name": "selected",
+      "uiState": "selected",
+      "web": ["[aria-selected=true]"],
+      "attribute": "data-selected"
+    },
+    {
+      "name": "unselected",
+      "uiState": "unselected",
+      "uiStateAdd": true,
+      "complementOf": "selected"
+    },
+    {
+      "name": "highlighted",
+      "uiState": "highlighted",
+      "uiStateAdd": true,
+      "attribute": "data-highlighted",
+      "note": "keyboard or pointer highlight in menus and calendars"
+    },
+    {
+      "name": "dragging",
+      "uiState": "dragging",
+      "uiStateAdd": true,
+      "attribute": "data-dragging"
+    },
+    {
+      "name": "danger",
+      "uiState": "danger",
+      "uiStateAdd": true,
+      "attribute": "data-danger",
+      "note": "destructive item flag"
+    },
+    {
+      "name": "icon-only",
+      "uiState": "icon-only",
+      "uiStateAdd": true,
+      "attribute": "data-icon-only"
+    },
+    {
+      "name": "loading",
+      "uiState": "loading",
+      "uiStateAdd": true,
+      "attribute": "data-loading"
+    },
+    {
+      "name": "checked",
+      "uiState": "checked",
+      "web": [":checked"],
+      "attribute": "data-checked"
+    },
+    {
+      "name": "unchecked",
+      "uiState": "unchecked",
+      "uiStateAdd": true,
+      "attribute": "data-unchecked",
+      "note": "explicit: indeterminate is not unchecked"
+    },
+    {
+      "name": "indeterminate",
+      "uiState": "indeterminate",
+      "uiStateAdd": true,
+      "web": [":indeterminate"],
+      "attribute": "data-indeterminate"
+    },
+    {
+      "name": "open",
+      "uiState": "open",
+      "web": [":open"],
+      "attribute": "data-open"
+    },
+    {
+      "name": "closed",
+      "uiState": "closed",
+      "uiStateAdd": true,
+      "complementOf": "open"
+    },
+    {
+      "name": "expanded",
+      "uiState": "expanded",
+      "uiStateAdd": true,
+      "web": ["[aria-expanded=true]"],
+      "attribute": "data-expanded"
+    },
+    {
+      "name": "collapsed",
+      "uiState": "collapsed",
+      "uiStateAdd": true,
+      "attribute": "data-collapsed"
+    },
+    {
+      "name": "visible",
+      "uiState": "visible",
+      "uiStateAdd": true,
+      "attribute": "data-visible"
+    },
+    {
+      "name": "active-item",
+      "uiState": "active-item",
+      "uiStateAdd": true,
+      "attribute": "data-active-item",
+      "note": "the selected tab, sidebar item or segment"
+    },
+    {
+      "name": "inactive",
+      "uiState": "inactive",
+      "uiStateAdd": true,
+      "complementOf": "active-item"
+    },
+    {
+      "name": "current",
+      "uiState": "current",
+      "uiStateAdd": true,
+      "web": ["[aria-current]"],
+      "attribute": "data-current",
+      "note": "navigation current item, aria-current; a step in progress"
+    },
+    {
+      "name": "completed",
+      "uiState": "completed",
+      "uiStateAdd": true,
+      "attribute": "data-completed"
+    },
+    {
+      "name": "today",
+      "uiState": "today",
+      "uiStateAdd": true,
+      "attribute": "data-today"
+    },
+    {
+      "name": "outside-month",
+      "uiState": "outside-month",
+      "uiStateAdd": true,
+      "attribute": "data-outside-month"
+    },
+    {
+      "name": "unavailable",
+      "uiState": "unavailable",
+      "uiStateAdd": true,
+      "attribute": "data-unavailable"
+    },
+    {
+      "name": "selectable",
+      "uiState": "selectable",
+      "uiStateAdd": true,
+      "attribute": "data-selectable",
+      "note": "a table row that carries a selection control"
+    },
+    {
+      "name": "drop-top",
+      "uiState": "drop-top",
+      "uiStateAdd": true,
+      "attribute": "data-drop-top"
+    },
+    {
+      "name": "drop-bottom",
+      "uiState": "drop-bottom",
+      "uiStateAdd": true,
+      "attribute": "data-drop-bottom"
+    },
+    {
+      "name": "drop-left",
+      "uiState": "drop-left",
+      "uiStateAdd": true,
+      "attribute": "data-drop-left"
+    },
+    {
+      "name": "drop-right",
+      "uiState": "drop-right",
+      "uiStateAdd": true,
+      "attribute": "data-drop-right"
+    },
+    {
+      "name": "intersecting",
+      "uiState": "intersecting",
+      "uiStateAdd": true,
+      "attribute": "data-intersecting"
+    },
+    {
+      "name": "transitioning",
+      "uiState": "transitioning",
+      "uiStateAdd": true,
+      "attribute": "data-transitioning"
+    },
+    {
+      "name": "cross",
+      "uiState": "cross",
+      "uiStateAdd": true,
+      "attribute": "data-cross",
+      "note": "a splitter handle at a crossing point"
+    },
+    {
+      "name": "edge-start",
+      "uiState": "edge-start",
+      "uiStateAdd": true,
+      "attribute": "data-edge-start"
+    },
+    {
+      "name": "edge-end",
+      "uiState": "edge-end",
+      "uiStateAdd": true,
+      "attribute": "data-edge-end"
+    },
+    {
+      "name": "vertical",
+      "uiState": "vertical",
+      "uiStateAdd": true,
+      "attribute": "data-vertical"
+    },
+    {
+      "name": "horizontal",
+      "uiState": "horizontal",
+      "uiStateAdd": true,
+      "attribute": "data-horizontal"
+    },
+    {
+      "name": "first",
+      "uiState": "first",
+      "web": [":first-child"],
+      "attribute": "data-first"
+    },
+    {
+      "name": "middle",
+      "uiState": "middle",
+      "uiStateAdd": true,
+      "attribute": "data-middle"
+    },
+    {
+      "name": "last",
+      "uiState": "last",
+      "web": [":last-child"],
+      "attribute": "data-last"
+    },
+    {
+      "name": "grouped",
+      "uiState": "grouped",
+      "uiStateAdd": true,
+      "attribute": "data-grouped",
+      "note": "the part is one of several siblings"
+    },
+    {
+      "name": "even",
+      "uiState": "even",
+      "uiStateAdd": true,
+      "web": [":nth-child(even)"],
+      "attribute": "data-even"
+    },
+    {
+      "name": "rtl",
+      "uiState": "rtl",
+      "uiStateAdd": true,
+      "web": [":dir(rtl)"]
+    },
+    {
+      "name": "empty",
+      "uiState": "empty",
+      "uiStateAdd": true,
+      "web": [":empty"]
+    }
+  ],
+  "structure": [
+    {
+      "id": "no-descendant-selectors",
+      "rule": "[&...] selectors that style descendants (`[&>*]:`, `[&_svg]:`, `[&:not(:first-child)]:`, `[&_[data-slot=x]]:`) are not allowed in shared themes. A styled descendant is a theme slot: the component renders it as a real element with `data-slot`."
+    },
+    {
+      "id": "pseudo-element-slots",
+      "rule": "after:, before:, backdrop: and the native marker, scrollbar and spin-button pseudo-elements become a slot the component renders (`indicator`, `line`, `backdrop`, `marker`, `grip`). The theme never styles a pseudo-element of a shared component."
+    },
+    {
+      "id": "placeholder-slot",
+      "rule": "placeholder: is the theme slot `placeholder` of the input, applied as ::placeholder by the web. It is not a state."
+    },
+    {
+      "id": "child-position",
+      "rule": "A child's position is a state set by its parent on each child: first, middle, last, grouped, even. first and last also match :first-child and :last-child."
+    },
+    {
+      "id": "parent-state-on-child",
+      "rule": "group-<state> reads the root's state; a slot whose own state matters carries the state itself (no group marker needed). peer-<state> and has-<state> are replaced by the part's own state flag."
+    },
+    {
+      "id": "not-as-override",
+      "rule": "not-<state>:x (and not-first, not-last, not-only) is written as base x with <state>:<default> override, so the modifier chain stays positive."
+    },
+    {
+      "id": "no-min-max",
+      "rule": "Viewport queries are min-width only (sm md lg xl). max-<viewport>: is base plus the next larger breakpoint override."
+    },
+    {
+      "id": "motion",
+      "rule": "motion-safe: is base with motion-reduce: override. motion-reduce is the only motion modifier."
+    },
+    {
+      "id": "value-attributes",
+      "rule": "A data attribute with a value (data-color, data-size, data-variant, data-depth, data-orientation) is not a state. The component chooses the theme variant from its prop (variants, compoundVariants)."
+    }
+  ]
 }

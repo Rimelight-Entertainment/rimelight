@@ -4,6 +4,7 @@ import type { ColorModeInput, UIConfig } from "./types";
 import { DEFAULT_ICONS, toIconClass } from "./constants/icons";
 import { resolveWebFontsPreset } from "./fonts";
 import { PALETTES } from "./constants/palettes";
+import { UI_STATES, type UiStateDef } from "./utilities.generated";
 
 export { PALETTES };
 
@@ -299,6 +300,39 @@ const SCALE_THEME = {
   },
 };
 
+// The closed state vocabulary (spec `states`, utilities.generated.ts). A state's selector is its native pseudo-class
+// (`web`) and its `data-<name>` attribute, one of which the component sets; `:is(...)` joins them. A complement
+// is the negation of the state it names (`unselected` is `:not(selected)`). Each name is a variant (`checked:`) and
+// `group-<name>` is the same selector under the root's `group` marker.
+const STATE_BY_NAME = new Map<string, UiStateDef>(UI_STATES.map((st) => [st.name, st]));
+export function stateCondition(name: string): string {
+  const st = STATE_BY_NAME.get(name);
+  if (!st) throw new Error(`@rimelight/ui: ${name} is not a state`);
+  if (st.complementOf !== undefined) return `:not(${stateCondition(st.complementOf)})`;
+  const parts = [...(st.web ?? []), ...(st.attribute ? [`[${st.attribute}]`] : [])];
+  return parts.length === 1 ? parts[0]! : `:is(${parts.join(",")})`;
+}
+const stateVariant = (matcher: string) => {
+  for (const name of STATE_BY_NAME.keys()) {
+    if (!matcher.startsWith(`${name}:`)) continue;
+    const condition = stateCondition(name);
+    return {
+      matcher: matcher.slice(name.length + 1),
+      selector: (s: string) => `${s}${condition}`,
+    };
+  }
+  return undefined;
+};
+const groupStateVariant = (matcher: string) => {
+  const m = /^group-([a-z][a-z-]*):/.exec(matcher);
+  if (!m || !STATE_BY_NAME.has(m[1]!)) return;
+  const condition = stateCondition(m[1]!);
+  return {
+    matcher: matcher.slice(m[0].length),
+    selector: (s: string) => `.group${condition} ${s}`,
+  };
+};
+
 export function rimelightUiPreset({ colors, icons, fonts, presets = {} }: UIConfig = {}): Preset {
   const { themeColors, tokenVarLines } = resolveTokens(colors);
   const webFontsPreset =
@@ -366,6 +400,12 @@ export function rimelightUiPreset({ colors, icons, fonts, presets = {} }: UIConf
           };
         },
       ],
+    ],
+    // The state variants run before UnoCSS's own variants of the same names (checked, open, first, ...), and
+    // multiPass lets one chain apply several of them (`hover:unselected:`). Both are needed; see core.test.ts.
+    variants: [
+      { name: "rl-group-state", match: groupStateVariant, order: -100000, multiPass: true },
+      { name: "rl-state", match: stateVariant, order: -100000, multiPass: true },
     ],
     preflights: [
       {

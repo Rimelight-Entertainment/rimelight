@@ -1,8 +1,11 @@
 import { describe, it, expect } from "vite-plus/test";
+import { createGenerator } from "unocss";
 
 import { defineTheme } from "../src/resolver";
 import { setUIConfig } from "../src/runtime";
 import { resolveIcon } from "../src/icons";
+import { rimelightUiPreset, stateCondition } from "../src/preset";
+import { UI_STATES } from "../src/utilities.generated";
 
 describe("@rimelight/ui core resolver", () => {
   it("should merge slots and variants correctly", () => {
@@ -228,5 +231,65 @@ describe("@rimelight/ui logo & image themes", () => {
     expect(slots["triggerImage"]).toContain("object-contain");
     expect(slots["figure"]).toContain("inline-flex");
     expect(slots["caption"]).toContain("text-muted");
+  });
+});
+
+describe("@rimelight/ui state vocabulary (spec `states`)", () => {
+  // Each state is a variant (`checked:`), a group variant (`group-checked:`) and a chain part (`hover:unselected:`).
+  // The selector is the state's native pseudo-class and data attribute joined with :is(), or the negation of the
+  // state it complements. The generated selector is compared as text: the class name is escaped in the output.
+  const stateUno = createGenerator({ presets: [rimelightUiPreset()] });
+  const cssOf = async (cls: string) =>
+    (await (await stateUno).generate(cls, { preflights: false })).css;
+
+  it("maps the named states to their selectors", () => {
+    expect(stateCondition("checked")).toBe(":is(:checked,[data-checked])");
+    expect(stateCondition("open")).toBe(":is(:open,[data-open])");
+    expect(stateCondition("selected")).toBe(":is([aria-selected=true],[data-selected])");
+    expect(stateCondition("unselected")).toBe(":not(:is([aria-selected=true],[data-selected]))");
+    expect(stateCondition("closed")).toBe(":not(:is(:open,[data-open]))");
+    expect(stateCondition("rtl")).toBe(":dir(rtl)");
+  });
+
+  it("every state is a variant with its selector", async () => {
+    for (const st of UI_STATES) {
+      const css = await cssOf(`${st.name}:p-1`);
+      expect(css, st.name).toContain(`${stateCondition(st.name)}{`);
+    }
+  });
+
+  it("every state works under the group marker: group-<state> selects the root's state", async () => {
+    for (const st of UI_STATES) {
+      const css = await cssOf(`group-${st.name}:p-1`);
+      expect(css, st.name).toContain(`.group${stateCondition(st.name)} `);
+    }
+  });
+
+  it("writes the checked and open variants as the state, not the native form alone", async () => {
+    expect(await cssOf("checked:p-1")).toContain(".checked\\:p-1:is(:checked,[data-checked]){");
+    expect(await cssOf("open:p-1")).toContain(".open\\:p-1:is(:open,[data-open]){");
+  });
+
+  it("chains a state with another modifier in either order", async () => {
+    expect(await cssOf("hover:unselected:p-1")).toContain(
+      ".hover\\:unselected\\:p-1:not(:is([aria-selected=true],[data-selected])):hover{",
+    );
+    expect(await cssOf("unselected:hover:p-1")).toContain(
+      ".unselected\\:hover\\:p-1:hover:not(:is([aria-selected=true],[data-selected])){",
+    );
+    expect(await cssOf("focus-visible:first:p-1")).toContain(
+      ".focus-visible\\:first\\:p-1:is(:first-child,[data-first]):focus-visible{",
+    );
+  });
+
+  it("group-<state> reads the root's group marker and leaves other group forms alone", async () => {
+    expect(await cssOf("group-disabled:p-1")).toContain(
+      ".group:is(:disabled,[aria-disabled=true],[data-disabled]) .group-disabled\\:p-1{",
+    );
+    expect(await cssOf("group-disabled:hover:p-1")).toContain(
+      ".group:is(:disabled,[aria-disabled=true],[data-disabled]) .group-disabled\\:hover\\:p-1:hover{",
+    );
+    // A data attribute that is not a named state keeps the generic group form.
+    expect(await cssOf("group-data-[x]:p-1")).not.toContain(".group:is(");
   });
 });

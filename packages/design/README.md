@@ -88,6 +88,7 @@ the usage and the result match.
 - **Slideover** absorbs Drawer through `side` (left, right, top, bottom). Sheet is gone.
 - **Table.** The web-only props stay in the spec with Slint status planned, and "deferred" is no longer used.
 - **Chat set and marketing blocks** are not excluded (Slint planned). Dashboard shell parts stay library parts (tier 5).
+- **State vocabulary (utilities).** One closed set of named states (`spec/utilities.json` `states`) replaces the web-only pseudo-classes, `data-[state=...]`, `aria-*` and `peer-`/`has-`/`not-` selectors in theme strings. Each state is a `state:` variant and a `group-state:` variant on the web, and a `UiState` field in Slint. `aria-disabled` is `disabled` and `aria-selected` is `selected`. Descendant selectors become theme slots. Viewports are min-width only. Owner ruling 2026-12-10.
 - **Promoted:** Settings set (SettingsModal, SettingsSection, SettingsRow; tier 5), Handle (tier 4), ColorPicker parts (tier 6), FileUpload (tier 6, Slint planned), Editor Slint twin (tier 6). Shell parts (WorkspaceSwitchRow, FocusOverlay, UpdateWindow, SetupWindow, Tray) are platform-only and have no spec file.
 
 ## 2. Where things stand
@@ -914,6 +915,8 @@ From phase 0 (2026-12-09):
 - **Q2. DropdownMenu custom rows** (finding 2). Owner (2026-12-09): rethink in phase 1, together with Q1, so item
   overlays (DropdownMenu, ContextMenu, Select, InputMenu) and modal overlays follow one composition rule.
 - **Q3. Rev bump.** Done 2026-12-09: `rimelight` branch `parity-phase0` pushed; `rimelight-native` `parity-phase0` pins it.
+
+Pending owner decisions on the state vocabulary (to ask one at a time): `danger`, `icon-only` and `loading` as states or variant props; `unchecked` as an explicit attribute rather than the complement of `checked`; the Splitter handle states (`intersecting`, `transitioning`, `cross`, `edge-start`, `edge-end`, handle `active` as `selected`); `today` and `current` for Calendar and navigation; Table `selectable` and `even` rows; Badge and CheckboxGroup position rewrites.
 
 Q1 and Q2 were answered on 2026-12-10: the overlay rule and the item-overlay rule are in the owner decisions above.
 

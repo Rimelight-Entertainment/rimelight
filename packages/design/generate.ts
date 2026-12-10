@@ -1035,6 +1035,7 @@ export interface UtilitySummary {
   groups: number;
   modifiersShared: number;
   modifiersWeb: number;
+  states: number;
   unresolved: number;
 }
 
@@ -1099,6 +1100,7 @@ export function checkUtilities(
     groups: 0,
     modifiersShared: 0,
     modifiersWeb: 0,
+    states: 0,
     unresolved: 0,
   };
   const tokens = JSON.parse(tokensText);
@@ -1208,7 +1210,7 @@ export function checkUtilities(
       if (p.match) {
         try {
           new RegExp(p.match);
-        } catch (e) {
+        } catch {
           err(`family ${fam.id}: bad regex ${p.match}`);
         }
         continue;
@@ -1249,6 +1251,49 @@ export function checkUtilities(
     if (m.platform === "shared") summary.modifiersShared++;
     else if (m.platform === "web") summary.modifiersWeb++;
     else err(`modifier ${m.name} platform must be shared or web`);
+  }
+
+  // States: the closed named vocabulary (README 4.3). A name is unique across states and modifiers, a UiState field is
+  // unique, an attribute is data-<name>, and a complement names a state with no complement of its own.
+  const stateNames = new Map<string, any>();
+  const stateFields = new Set<string>();
+  for (const st of spec.states ?? []) {
+    summary.states++;
+    if (typeof st.name !== "string" || !/^[a-z][a-z0-9-]*$/.test(st.name))
+      err(`state name ${JSON.stringify(st.name)} must be lowercase kebab-case`);
+    if (stateNames.has(st.name)) err(`duplicate state ${st.name}`);
+    if (modNames.has(st.name)) err(`state ${st.name} is also a modifier name`);
+    stateNames.set(st.name, st);
+    if (typeof st.uiState !== "string") err(`state ${st.name} has no uiState`);
+    else if (stateFields.has(st.uiState)) err(`uiState ${st.uiState} is used by two states`);
+    else stateFields.add(st.uiState);
+    if (
+      st.attribute !== undefined &&
+      st.attribute !== `data-${st.name}` &&
+      !/^data-[a-z][a-z-]*$/.test(st.attribute)
+    )
+      err(`state ${st.name}: attribute ${st.attribute} must be data-<name>`);
+    if (
+      st.attribute === undefined &&
+      (!st.web || st.web.length === 0) &&
+      st.complementOf === undefined
+    )
+      err(`state ${st.name} needs an attribute, a web selector or a complement`);
+    if (!Array.isArray(st.web ?? []) || (st.web ?? []).some((w: unknown) => typeof w !== "string"))
+      err(`state ${st.name}: web must be an array of selectors`);
+  }
+  for (const st of spec.states ?? []) {
+    if (st.complementOf === undefined) continue;
+    const target = stateNames.get(st.complementOf);
+    if (!target) err(`state ${st.name}: complementOf ${st.complementOf} is not a state`);
+    else if (target.complementOf !== undefined)
+      err(`state ${st.name}: complementOf ${st.complementOf} is itself a complement`);
+    if (st.web !== undefined || st.attribute !== undefined)
+      err(`state ${st.name}: a complement has no web or attribute of its own`);
+  }
+  for (const r of spec.structure ?? []) {
+    if (typeof r.id !== "string" || typeof r.rule !== "string")
+      err("structure entries need an id and a rule");
   }
 
   // Unresolved names must stay unresolved: a role-type name may not be a known role, intent, palette or shade.
@@ -1347,7 +1392,7 @@ function main(): void {
     const utilities = checkUtilities(text, join(HERE, "spec", "utilities.json"));
     const s = utilities.summary;
     console.log(
-      `utilities: ${s.families} families, ${s.patterns} patterns, ${s.groups} groups, modifiers ${s.modifiersShared} shared / ${s.modifiersWeb} web-only, ${s.unresolved} unresolved names`,
+      `utilities: ${s.families} families, ${s.patterns} patterns, ${s.groups} groups, modifiers ${s.modifiersShared} shared / ${s.modifiersWeb} web-only, ${s.states} states, ${s.unresolved} unresolved names`,
     );
     for (const e of utilities.errors) console.error(e);
     if (utilities.errors.length > 0) process.exitCode = 1;

@@ -42,11 +42,56 @@ describe("classify: shared utilities", () => {
   it("accepts shared state, viewport and important modifiers", () => {
     expect(statusOf("hover:bg-primary")).toBe("shared");
     expect(statusOf("focus-visible:outline-primary")).toBe("shared");
-    expect(statusOf("data-[state=open]:block")).toBe("shared");
     expect(statusOf("md:hidden")).toBe("shared");
     expect(statusOf("group-hover:text-ink")).toBe("shared");
     expect(statusOf("first:rounded-s-none")).toBe("shared");
     expect(statusOf("hidden!")).toBe("shared");
+  });
+
+  it("accepts every named state, chained and under the group marker", () => {
+    for (const token of [
+      "checked:block",
+      "open:block",
+      "closed:block",
+      "unselected:bg-ink",
+      "hover:unselected:bg-ink",
+      "active-item:text-ink",
+      "inactive:opacity-0",
+      "current:text-ink",
+      "today:font-semibold",
+      "outside-month:text-muted",
+      "disabled:opacity-50",
+      "invalid:ring-error",
+      "selected:bg-primary",
+      "expanded:bg-muted",
+      "rtl:ms-auto",
+      "empty:hidden",
+      "first:rounded-s-none",
+      "middle:border-x-0",
+      "last:border-e-0",
+      "grouped:rounded-none",
+      "even:bg-muted/25",
+      "drop-top:text-primary",
+      "group-checked:block",
+      "group-disabled:opacity-50",
+      "group-collapsed:w-12",
+      "group-open:rotate-180",
+      "group-highlighted:text-ink",
+      "dark:bg-surface-raised",
+      "motion-reduce:transition-none",
+    ]) {
+      expect(statusOf(token), token).toBe("shared");
+    }
+  });
+
+  it("keeps a state's unit of meaning: a state that is not in the vocabulary is not shared", () => {
+    expect(statusOf("data-[state=open]:block")).toBe("web-only");
+    expect(statusOf("aria-selected:bg-primary")).toBe("web-only");
+    expect(statusOf("aria-disabled:opacity-50")).toBe("web-only");
+    expect(statusOf("group-data-[state=checked]:block")).toBe("web-only");
+    expect(statusOf("group-data-[collapsed]:w-12")).toBe("web-only");
+    expect(statusOf("group-hover/handle:text-ink")).toBe("web-only");
+    expect(statusOf("group-focus-within:text-ink")).toBe("shared");
   });
 
   it("resolves intents and tone utilities", () => {
@@ -62,11 +107,19 @@ describe("classify: web-only", () => {
     expect(statusOf("not-only:first:rounded-e-none")).toBe("web-only");
     expect(statusOf("peer-checked:block")).toBe("web-only");
     expect(statusOf("group-data-[state=open]:rotate-180")).toBe("web-only");
-    expect(statusOf("group-open:rotate-180")).toBe("web-only");
     expect(statusOf("[&:not(:first-child)]:-ms-px")).toBe("web-only");
     expect(statusOf("[&[data-today]]:text-ink")).toBe("web-only");
     expect(statusOf("after:absolute")).toBe("web-only");
     expect(statusOf("data-[orientation=vertical]:flex")).toBe("web-only");
+  });
+
+  it("marks the rewritten forms as web-only until they are converted", () => {
+    expect(statusOf("max-lg:hidden")).toBe("web-only");
+    expect(statusOf("motion-safe:animate-spin")).toBe("web-only");
+    expect(statusOf("first-of-type:rounded-s-none")).toBe("web-only");
+    expect(statusOf("backdrop:bg-ink/50")).toBe("web-only");
+    expect(statusOf("placeholder:text-faint")).toBe("web-only");
+    expect(statusOf("[[data-theme=dark]_&]:block")).toBe("web-only");
   });
 
   it("marks web-only structure utilities as web-only", () => {
@@ -115,8 +168,8 @@ describe("classify: unresolved", () => {
   });
 
   it("flags unknown modifiers and unknown utilities with the reason", () => {
-    expect(statusOf("open:block")).toBe("unresolved");
-    expect(statusOf("checked:block")).toBe("unresolved");
+    expect(statusOf("bogus:block")).toBe("unresolved");
+    expect(statusOf("unchecked-x:block")).toBe("unresolved");
     expect(statusOf("aria-expanded:block")).toBe("web-only");
     expect(statusOf("tabular-nums")).toBe("web-only");
     const [result] = classify("text-highlighted", spec);
@@ -149,7 +202,6 @@ describe("classify: arbitrary values", () => {
     expect(statusOf("decoration-dotted")).toBe("web-only");
     expect(statusOf("appearance-none")).toBe("web-only");
     expect(statusOf("max-lg:invisible")).toBe("web-only");
-    expect(statusOf("empty:hidden")).toBe("web-only");
     expect(statusOf("text-tone-base")).toBe("shared");
   });
 });

@@ -57,6 +57,7 @@ interface UnresolvedEntry {
 
 export interface UtilitySpec {
   modifiers: Array<{ name: string; kind: string; platform: string }>;
+  states?: Array<{ name: string; uiState: string }>;
   scales: Record<string, { keys?: Record<string, unknown>; [key: string]: unknown }>;
   families: Family[];
   unresolved: UnresolvedEntry[];
@@ -65,6 +66,7 @@ export interface UtilitySpec {
 type Shared = "shared" | "web-only";
 
 interface Index {
+  states: Set<string>;
   exact: Map<string, { status: Shared; group: string }>;
   prefixed: Array<{ prefix: string; pattern: Pattern; status: Shared }>;
   matchers: Array<{ re: RegExp; status: Shared; group: string }>;
@@ -81,24 +83,14 @@ const DESIGN_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "
 const UTILITIES_FILE = path.join(DESIGN_ROOT, "spec", "utilities.json");
 const COMPONENTS_DIR = path.join(DESIGN_ROOT, "spec", "components");
 
-/** `group-<state>` follows these simple UI states. `group-data-*` and other group states are web-only. */
-const GROUP_STATES = new Set([
-  "hover",
-  "active",
-  "focus",
-  "focus-visible",
-  "focus-within",
-  "disabled",
-  "aria-disabled",
-  "aria-invalid",
-  "aria-selected",
-]);
+/**
+ * Pseudo-elements, positions and motion forms that have no named state: web-only. A state is one of `spec.states`;
+ * `group-<state>` is the same state under the root's group marker.
+ */
 const WEB_MODIFIERS = new Set([
   "after",
   "before",
   "placeholder",
-  "rtl",
-  "empty",
   "backdrop",
   "first-of-type",
   "last-of-type",
@@ -168,13 +160,16 @@ function indexOf(spec: UtilitySpec): Index {
     }
   }
 
-  const sharedModifiers = new Set(
-    spec.modifiers
+  // Shared modifiers: the non-state shared names (`dark`, `sm`..`xl`, `motion-reduce`) and every named state.
+  const sharedModifiers = new Set([
+    ...spec.modifiers
       .filter((m) => m.platform === "shared" && !m.name.includes("<") && m.name !== "!")
       .map((m) => m.name),
-  );
+    ...(spec.states ?? []).map((st) => st.name),
+  ]);
 
   const index: Index = {
+    states: new Set((spec.states ?? []).map((st) => st.name)),
     exact,
     prefixed,
     matchers,
@@ -217,8 +212,8 @@ function classifyModifier(modifier: string, index: Index): { status: Status; rea
   if (modifier.startsWith("group/")) return { status: "web-only", reason: "named group" };
   if (modifier.startsWith("group-")) {
     const state = modifier.slice("group-".length);
-    if (GROUP_STATES.has(state)) return { status: "shared", reason: "group state" };
-    return { status: "web-only", reason: `group state \`${state}\` is web-only` };
+    if (index.states.has(state)) return { status: "shared", reason: "group state" };
+    return { status: "web-only", reason: `group state \`${state}\` is not a named state` };
   }
   if (modifier.startsWith("peer-") || modifier === "peer")
     return { status: "web-only", reason: "peer selector" };

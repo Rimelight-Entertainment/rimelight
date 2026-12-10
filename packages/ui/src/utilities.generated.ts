@@ -631,3 +631,83 @@ export const UTILITY_COLOUR_NAMES: readonly string[] = [
   "transparent",
   "current",
 ];
+
+/** One state of the closed vocabulary (spec `states`). Its selector is `web` plus `attribute`; a complement is the negation of `complementOf`. */
+export interface UiStateDef {
+  name: string;
+  uiState: string;
+  web?: readonly string[];
+  attribute?: string;
+  complementOf?: string;
+}
+
+export const UI_STATES: readonly UiStateDef[] = [
+  { name: "hover", uiState: "hovered", web: [":hover"] },
+  { name: "active", uiState: "pressed", web: [":active"] },
+  { name: "focus", uiState: "focused", web: [":focus"] },
+  { name: "focus-visible", uiState: "focus-visible", web: [":focus-visible"] },
+  { name: "focus-within", uiState: "focus-within", web: [":focus-within"] },
+  {
+    name: "disabled",
+    uiState: "disabled",
+    web: [":disabled", "[aria-disabled=true]"],
+    attribute: "data-disabled",
+  },
+  { name: "invalid", uiState: "invalid", web: ["[aria-invalid=true]"], attribute: "data-invalid" },
+  {
+    name: "selected",
+    uiState: "selected",
+    web: ["[aria-selected=true]"],
+    attribute: "data-selected",
+  },
+  { name: "unselected", uiState: "unselected", complementOf: "selected" },
+  { name: "highlighted", uiState: "highlighted", attribute: "data-highlighted" },
+  { name: "dragging", uiState: "dragging", attribute: "data-dragging" },
+  { name: "danger", uiState: "danger", attribute: "data-danger" },
+  { name: "icon-only", uiState: "icon-only", attribute: "data-icon-only" },
+  { name: "loading", uiState: "loading", attribute: "data-loading" },
+  { name: "checked", uiState: "checked", web: [":checked"], attribute: "data-checked" },
+  { name: "unchecked", uiState: "unchecked", attribute: "data-unchecked" },
+  {
+    name: "indeterminate",
+    uiState: "indeterminate",
+    web: [":indeterminate"],
+    attribute: "data-indeterminate",
+  },
+  { name: "open", uiState: "open", web: [":open"], attribute: "data-open" },
+  { name: "closed", uiState: "closed", complementOf: "open" },
+  {
+    name: "expanded",
+    uiState: "expanded",
+    web: ["[aria-expanded=true]"],
+    attribute: "data-expanded",
+  },
+  { name: "collapsed", uiState: "collapsed", attribute: "data-collapsed" },
+  { name: "visible", uiState: "visible", attribute: "data-visible" },
+  { name: "active-item", uiState: "active-item", attribute: "data-active-item" },
+  { name: "inactive", uiState: "inactive", complementOf: "active-item" },
+  { name: "current", uiState: "current", web: ["[aria-current]"], attribute: "data-current" },
+  { name: "completed", uiState: "completed", attribute: "data-completed" },
+  { name: "today", uiState: "today", attribute: "data-today" },
+  { name: "outside-month", uiState: "outside-month", attribute: "data-outside-month" },
+  { name: "unavailable", uiState: "unavailable", attribute: "data-unavailable" },
+  { name: "selectable", uiState: "selectable", attribute: "data-selectable" },
+  { name: "drop-top", uiState: "drop-top", attribute: "data-drop-top" },
+  { name: "drop-bottom", uiState: "drop-bottom", attribute: "data-drop-bottom" },
+  { name: "drop-left", uiState: "drop-left", attribute: "data-drop-left" },
+  { name: "drop-right", uiState: "drop-right", attribute: "data-drop-right" },
+  { name: "intersecting", uiState: "intersecting", attribute: "data-intersecting" },
+  { name: "transitioning", uiState: "transitioning", attribute: "data-transitioning" },
+  { name: "cross", uiState: "cross", attribute: "data-cross" },
+  { name: "edge-start", uiState: "edge-start", attribute: "data-edge-start" },
+  { name: "edge-end", uiState: "edge-end", attribute: "data-edge-end" },
+  { name: "vertical", uiState: "vertical", attribute: "data-vertical" },
+  { name: "horizontal", uiState: "horizontal", attribute: "data-horizontal" },
+  { name: "first", uiState: "first", web: [":first-child"], attribute: "data-first" },
+  { name: "middle", uiState: "middle", attribute: "data-middle" },
+  { name: "last", uiState: "last", web: [":last-child"], attribute: "data-last" },
+  { name: "grouped", uiState: "grouped", attribute: "data-grouped" },
+  { name: "even", uiState: "even", web: [":nth-child(even)"], attribute: "data-even" },
+  { name: "rtl", uiState: "rtl", web: [":dir(rtl)"] },
+  { name: "empty", uiState: "empty", web: [":empty"] },
+];
