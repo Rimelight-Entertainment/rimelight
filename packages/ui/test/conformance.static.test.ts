@@ -287,7 +287,8 @@ const PALETTES_FILE = path.join(SRC_DIR, "constants", "palettes.ts");
 const componentSourceFiles = (): string[] => COMPONENT_FILES.filter((file) => /\.tsx?$/.test(file));
 const rlFiles = (): string[] =>
   COMPONENT_FILES.filter((file) => /^RL.*\.tsx$/.test(path.basename(file)));
-const themeFiles = (): string[] => COMPONENT_FILES.filter((file) => file.endsWith(".theme.ts"));
+/** Theme strings for rules 24, 25, 26 and 39: the generated themes (the spec theme blocks), not the legacy *.theme.ts files. */
+const themeSourceFiles = (): string[] => [GENERATED_THEMES_FILE];
 const typesFiles = (): string[] => COMPONENT_FILES.filter((file) => file.endsWith(".types.ts"));
 
 const NATIVE_FORM_TAGS = ["input", "textarea", "select"];
@@ -638,7 +639,7 @@ describe("global rules", () => {
   }, 60_000);
 
   it("rule 24: no hex, rgb, or hsl literals in RL files or theme files", () => {
-    const offenders = findIn([...rlFiles(), ...themeFiles()], (n) => {
+    const offenders = findIn([...rlFiles(), ...themeSourceFiles()], (n) => {
       const text = literalText(n);
       return text !== undefined && COLOR_LITERAL.test(text);
     });
@@ -646,7 +647,7 @@ describe("global rules", () => {
   }, 60_000);
 
   it("rule 25: theme utilities use no raw Tailwind color names and no numbered palette steps", () => {
-    const offenders = findIn(themeFiles(), (n) => {
+    const offenders = findIn(themeSourceFiles(), (n) => {
       const text = literalText(n);
       return text !== undefined && utilityBases(text).some(isRawColorOrStep);
     });
@@ -662,7 +663,7 @@ describe("global rules", () => {
       "transparent",
       "current",
     ]);
-    const offenders = findIn(themeFiles(), (n) => {
+    const offenders = findIn(themeSourceFiles(), (n) => {
       const text = literalText(n);
       return (
         text !== undefined && utilityBases(text).some((base) => isUnknownColorName(base, allowed))
@@ -672,7 +673,7 @@ describe("global rules", () => {
   }, 60_000);
 
   it("rule 39: theme class strings use no ! important modifier", () => {
-    const offenders = findIn(themeFiles(), (n) => {
+    const offenders = findIn(themeSourceFiles(), (n) => {
       const text = literalText(n);
       return text !== undefined && IMPORTANT_MODIFIER.test(text);
     });

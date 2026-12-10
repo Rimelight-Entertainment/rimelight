@@ -31,6 +31,8 @@
   },
   "scripts": {
     "generate": "node generate.ts",
-    "check": "node generate.ts --check"
+    "check": "node generate.ts --check",
+    "lint:utilities": "node scripts/lint-utilities.ts themes",
+    "lint:utilities:source": "node scripts/lint-utilities.ts source \"../../apps/rimelight.com/src/**/*.{ts,tsx}\""
   }
 }

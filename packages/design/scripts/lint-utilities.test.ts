@@ -1,0 +1,214 @@
+// Unit tests for scripts/lint-utilities.ts. Run from packages/design: vp test run scripts/lint-utilities.test.ts
+import { describe, expect, it } from "vite-plus/test";
+import {
+  classify,
+  classifyToken,
+  extractClassStrings,
+  lintThemes,
+  loadSpec,
+  splitModifiers,
+  stringValues,
+  themeEntries,
+} from "./lint-utilities.ts";
+
+const spec = loadSpec();
+const statusOf = (token: string): string => classifyToken(token, spec).status;
+
+describe("splitModifiers", () => {
+  it("keeps bracketed and parenthesised colons inside one modifier", () => {
+    expect(splitModifiers("[&:not(:first-child)]:-ms-px")).toEqual({
+      modifiers: ["[&:not(:first-child)]"],
+      utility: "-ms-px",
+    });
+  });
+
+  it("splits a chain of modifiers", () => {
+    expect(splitModifiers("sm:hover:bg-primary")).toEqual({
+      modifiers: ["sm", "hover"],
+      utility: "bg-primary",
+    });
+  });
+});
+
+describe("classify: shared utilities", () => {
+  it("accepts spacing, sizing, colour roles, palettes and type styles", () => {
+    const tokens = classify(
+      "p-4 px-2 -mt-px w-full size-5 bg-surface-raised text-ink border-default bg-primary-500 text-body font-medium",
+      spec,
+    );
+    expect(tokens.map((t) => t.status)).toEqual(Array(tokens.length).fill("shared"));
+  });
+
+  it("accepts shared state, viewport and important modifiers", () => {
+    expect(statusOf("hover:bg-primary")).toBe("shared");
+    expect(statusOf("focus-visible:outline-primary")).toBe("shared");
+    expect(statusOf("data-[state=open]:block")).toBe("shared");
+    expect(statusOf("md:hidden")).toBe("shared");
+    expect(statusOf("group-hover:text-ink")).toBe("shared");
+    expect(statusOf("first:rounded-s-none")).toBe("shared");
+    expect(statusOf("hidden!")).toBe("shared");
+  });
+
+  it("resolves intents and tone utilities", () => {
+    expect(statusOf("bg-default")).toBe("shared");
+    expect(statusOf("bg-tone/50")).toBe("shared");
+    expect(statusOf("text-tone-hover")).toBe("unresolved");
+  });
+});
+
+describe("classify: web-only", () => {
+  it("marks has, not, peer, group-data and arbitrary selector modifiers as web-only", () => {
+    expect(statusOf("has-[img]:p-2")).toBe("web-only");
+    expect(statusOf("not-only:first:rounded-e-none")).toBe("web-only");
+    expect(statusOf("peer-checked:block")).toBe("web-only");
+    expect(statusOf("group-data-[state=open]:rotate-180")).toBe("web-only");
+    expect(statusOf("group-open:rotate-180")).toBe("web-only");
+    expect(statusOf("[&:not(:first-child)]:-ms-px")).toBe("web-only");
+    expect(statusOf("[&[data-today]]:text-ink")).toBe("web-only");
+    expect(statusOf("after:absolute")).toBe("web-only");
+    expect(statusOf("data-[orientation=vertical]:flex")).toBe("web-only");
+  });
+
+  it("marks web-only structure utilities as web-only", () => {
+    expect(statusOf("relative")).toBe("web-only");
+    expect(statusOf("top-0")).toBe("web-only");
+    expect(statusOf("inset-x-0")).toBe("web-only");
+    expect(statusOf("grid-cols-3")).toBe("web-only");
+    expect(statusOf("object-cover")).toBe("web-only");
+    expect(statusOf("select-none")).toBe("web-only");
+    expect(statusOf("will-change-transform")).toBe("web-only");
+    expect(statusOf("flex-wrap")).toBe("web-only");
+    expect(statusOf("order-first")).toBe("web-only");
+  });
+
+  it("marks web-only arbitrary values as web-only", () => {
+    expect(statusOf("w-[2rem]")).toBe("web-only");
+    expect(statusOf("bg-[rgb(0,0,0)]")).toBe("web-only");
+    expect(statusOf("h-[var(--rl-size)]")).toBe("web-only");
+    expect(statusOf("grid-cols-[1fr_auto]")).toBe("web-only");
+  });
+});
+
+describe("classify: unresolved", () => {
+  it("flags legacy intents, retired roles and palettes", () => {
+    for (const token of [
+      "text-highlighted",
+      "bg-toned",
+      "border-inverted",
+      "text-on-scrim",
+      "bg-card",
+      "bg-surface",
+      "bg-danger",
+      "bg-grand-tale-500",
+      "bg-neutral-850",
+    ]) {
+      expect(statusOf(token), token).toBe("unresolved");
+    }
+  });
+
+  it("flags values with no token and measured gaps", () => {
+    expect(statusOf("gap-md")).toBe("unresolved");
+    expect(statusOf("py-lg")).toBe("unresolved");
+    expect(statusOf("list-none")).toBe("unresolved");
+    expect(statusOf("ms-auto")).toBe("unresolved");
+    expect(statusOf("border-b")).toBe("unresolved");
+  });
+
+  it("flags unknown modifiers and unknown utilities with the reason", () => {
+    expect(statusOf("open:block")).toBe("unresolved");
+    expect(statusOf("checked:block")).toBe("unresolved");
+    expect(statusOf("aria-expanded:block")).toBe("unresolved");
+    expect(statusOf("tabular-nums")).toBe("unresolved");
+    const [result] = classify("text-highlighted", spec);
+    expect(result?.reason).toMatch(/legacy-intent/);
+  });
+
+  it("rejects the prefix form of important", () => {
+    expect(statusOf("!hidden")).toBe("unresolved");
+  });
+});
+
+describe("classify: arbitrary values", () => {
+  it("accepts shared lengths, hex colours and unitless numbers", () => {
+    expect(statusOf("w-[12px]")).toBe("arbitrary-ok");
+    expect(statusOf("bg-[#fff]")).toBe("arbitrary-ok");
+    expect(statusOf("bg-[#ff000080]/50")).toBe("arbitrary-ok");
+    expect(statusOf("z-[10]")).toBe("arbitrary-ok");
+    expect(statusOf("mt-[-3px]")).toBe("arbitrary-ok");
+  });
+
+  it("rejects an arbitrary value that no utility of the prefix accepts", () => {
+    expect(statusOf("bg-[12px]")).toBe("arbitrary-bad");
+    expect(statusOf("stroke-[1.5]")).toBe("arbitrary-bad");
+  });
+});
+
+describe("classify: theme entries and the theme report", () => {
+  it("reads base, variant and compound class strings with their locations", () => {
+    const entries = themeEntries({
+      base: { root: "p-2 text-ink", label: "text-highlighted" },
+      variants: { size: { sm: { root: "p-1" } }, color: "auto" },
+      compoundVariants: [{ color: "neutral", class: { root: "bg-card" } }],
+    });
+    expect(entries).toEqual([
+      { location: "base.root", text: "p-2 text-ink" },
+      { location: "base.label", text: "text-highlighted" },
+      { location: "variants.size.sm.root", text: "p-1" },
+      { location: "compound[0].class.root", text: "bg-card" },
+    ]);
+  });
+
+  it("lints the spec theme blocks and counts every status", () => {
+    const summaries = lintThemes(spec);
+    expect(summaries.length).toBeGreaterThan(100);
+    const accordion = summaries.find((s) => s.component === "Accordion");
+    expect(accordion).toBeDefined();
+    expect(accordion?.counts.unresolved).toBe(4);
+    expect(
+      accordion?.findings.some(
+        (f) =>
+          f.status === "unresolved" &&
+          f.token === "text-highlighted" &&
+          f.location === "base.label",
+      ),
+    ).toBe(true);
+  });
+});
+
+describe("source extraction", () => {
+  it("extracts ui values, class attributes and class directives on RL components only", () => {
+    const text = `
+      <RLButton
+        ui={{
+          root: "bg-danger text-ink",
+          label: cond ? "p-2" : "p-4",
+          "data-[state=open]": "block",
+        }}
+        class="px-2"
+        class:text-ink={on}
+      />
+      <div class="bg-danger" />`;
+    const values = extractClassStrings(text).map((h) => [h.component, h.attr, h.value]);
+    expect(values).toEqual([
+      ["RLButton", "ui", "bg-danger text-ink"],
+      ["RLButton", "ui", "p-2"],
+      ["RLButton", "ui", "p-4"],
+      ["RLButton", "ui", "block"],
+      ["RLButton", "class", "px-2"],
+      ["RLButton", "class:", "text-ink"],
+    ]);
+  });
+
+  it("reports the line of the attribute", () => {
+    const hits = extractClassStrings('<RLCard\n  class="p-2"\n/>');
+    expect(hits[0]?.line).toBe(2);
+  });
+
+  it("skips object keys and comments in expressions", () => {
+    expect(stringValues('{ root: "p-1" /* "no" */ }')).toEqual(["p-1"]);
+  });
+
+  it("reads template literal text and drops interpolations", () => {
+    expect(stringValues("`p-1 ${x} text-ink`")).toEqual(["p-1   text-ink"]);
+  });
+});
