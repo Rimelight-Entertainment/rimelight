@@ -3281,7 +3281,9 @@
     {
       "name": "focus-visible",
       "uiState": "focus-visible",
-      "web": [":focus-visible"]
+      "web": [":focus-visible"],
+      "attribute": "data-focus-visible",
+      "note": "set by a part whose focusable input is a sibling (radio, slider, switch, checkbox input); the input's own :focus-visible does not reach the styled part"
     },
     {
       "name": "focus-within",

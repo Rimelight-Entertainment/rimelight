@@ -107,9 +107,9 @@
       "root": "flex gap-1.5",
       "item": "group relative flex flex-1 gap-3",
       "container": "relative flex items-center gap-1.5",
-      "indicator": "flex shrink-0 text-ink group-data-[state=completed]:text-on-accent group-data-[state=active]:text-on-accent",
-      "indicatorIcon": "text-ink group-data-[state=completed]:text-on-accent group-data-[state=active]:text-on-accent",
-      "indicatorFallback": "text-ink group-data-[state=completed]:text-on-accent group-data-[state=active]:text-on-accent",
+      "indicator": "flex shrink-0 text-ink group-completed:text-on-accent group-current:text-on-accent",
+      "indicatorIcon": "text-ink group-completed:text-on-accent group-current:text-on-accent",
+      "indicatorFallback": "text-ink group-completed:text-on-accent group-current:text-on-accent",
       "separator": "flex-1 rounded-full bg-elevated",
       "wrapper": "w-full",
       "date": "text-dimmed text-xs leading-5",
@@ -134,14 +134,14 @@
       {
         "reverse": false,
         "class": {
-          "indicator": "group-data-[state=completed]:bg-tone group-data-[state=active]:bg-tone",
-          "separator": "group-data-[state=completed]:bg-tone"
+          "indicator": "group-completed:bg-tone group-current:bg-tone",
+          "separator": "group-completed:bg-tone"
         }
       },
       {
         "reverse": true,
         "class": {
-          "separator": "group-data-[state=active]:bg-tone group-data-[state=completed]:bg-tone"
+          "separator": "group-current:bg-tone group-completed:bg-tone"
         }
       },
       {

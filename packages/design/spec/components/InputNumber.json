@@ -113,7 +113,7 @@
     "slots": ["root", "wrapper", "input", "stepper", "increment", "decrement"],
     "base": {
       "wrapper": "relative w-full",
-      "input": "pr-11 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none",
+      "input": "pr-11",
       "stepper": "absolute right-1 top-1/2 flex -translate-y-1/2 flex-col",
       "increment": "flex size-6 items-center justify-center rounded-sm text-muted hover:bg-muted/60 hover:text-ink disabled:cursor-not-allowed disabled:opacity-50",
       "decrement": "flex size-6 items-center justify-center rounded-sm text-muted hover:bg-muted/60 hover:text-ink disabled:cursor-not-allowed disabled:opacity-50"

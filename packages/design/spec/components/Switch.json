@@ -87,13 +87,13 @@
     "slots": ["root", "input", "track", "thumb", "label"],
     "base": {
       "root": "inline-flex items-center gap-2 cursor-pointer select-none",
-      "input": "absolute opacity-0 size-0 pointer-events-none peer",
+      "input": "absolute opacity-0 size-0 pointer-events-none",
       "track": [
-        "inline-flex shrink-0 items-center rounded-full border-2 border-transparent bg-muted transition-all peer-focus-visible:ring-2 peer-focus-visible:ring-tone/50 peer-focus-visible:ring-offset-2",
-        "peer-checked:bg-tone",
-        "peer-disabled:cursor-not-allowed peer-disabled:opacity-50"
+        "inline-flex shrink-0 items-center rounded-full border-2 border-transparent bg-muted transition-all",
+        "checked:bg-tone",
+        "disabled:cursor-not-allowed disabled:opacity-50"
       ],
-      "thumb": "pointer-events-none block rounded-full bg-default shadow-lg ring-0 transition-transform duration-200",
+      "thumb": "pointer-events-none block rounded-full bg-default shadow-lg ring-0 transition-transform duration-200 focus-visible:ring-2 focus-visible:ring-tone/50 focus-visible:ring-offset-2",
       "label": "text-ink leading-none"
     },
     "variants": {

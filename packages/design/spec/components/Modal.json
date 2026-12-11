@@ -166,7 +166,7 @@
     "base": {
       "root": "relative inline-block",
       "triggerWrapper": "inline-flex cursor-pointer",
-      "overlay": "fixed inset-0 z-50 data-[state=closed]:hidden!",
+      "overlay": "fixed inset-0 z-50 closed:hidden!",
       "content": "bg-default flex flex-col focus:outline-none z-50 pointer-events-auto",
       "header": "flex items-center gap-1.5 p-4 sm:px-6 min-h-14 relative border-b-1 border-default/30",
       "heading": "flex flex-col gap-1 min-w-0 flex-1",
@@ -180,8 +180,8 @@
     "variants": {
       "transition": {
         "true": {
-          "overlay": "transition-opacity duration-200 data-[state=open]:opacity-100 data-[state=closed]:opacity-0",
-          "content": "transition-all duration-200 data-[state=open]:scale-100 data-[state=open]:opacity-100 data-[state=closed]:scale-95 data-[state=closed]:opacity-0"
+          "overlay": "transition-opacity duration-200 open:opacity-100 closed:opacity-0",
+          "content": "transition-all duration-200 open:scale-100 open:opacity-100 closed:scale-95 closed:opacity-0"
         }
       },
       "fullscreen": {

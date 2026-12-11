@@ -70,7 +70,7 @@
   "theme": {
     "slots": ["root", "icon", "body", "title", "description", "actions", "close"],
     "base": {
-      "root": "group pointer-events-auto relative flex w-full items-start justify-between space-x-4 overflow-hidden rounded-md border p-6 pr-8 shadow-lg transition-all border-default bg-default text-ink data-[state=closed]:pointer-events-none data-[state=closed]:translate-y-2 data-[state=closed]:opacity-0",
+      "root": "group pointer-events-auto relative flex w-full items-start justify-between space-x-4 overflow-hidden rounded-md border p-6 pr-8 shadow-lg transition-all border-default bg-default text-ink closed:pointer-events-none closed:translate-y-2 closed:opacity-0",
       "icon": "size-4 shrink-0 mt-0.5",
       "body": "flex min-w-0 flex-1 flex-col gap-0.5",
       "title": "text-sm font-semibold",
