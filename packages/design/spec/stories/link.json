@@ -1,0 +1,29 @@
+{
+  "id": "components/link",
+  "title": "Link",
+  "component": "Link",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        { "layout": "row", "caption": "content", "children": [
+          { "component": "Link", "props": { "label": "Read the design notes", "href": "/dev/components" } },
+          { "component": "Link", "props": { "label": "Source on GitHub", "href": "https://github.com", "external": true } }
+        ] },
+        { "layout": "row", "caption": "icons", "children": [
+          { "component": "Link", "props": { "label": "Leading icon", "href": "/dev/components", "leadingIcon": "book-open" } },
+          { "component": "Link", "props": { "label": "Trailing icon", "href": "/dev/components", "trailingIcon": "arrow-right" } }
+        ] },
+        { "layout": "row", "caption": "states", "children": [
+          { "component": "Link", "props": { "label": "Active", "href": "/dev/components", "active": true } },
+          { "component": "Link", "props": { "label": "Current step", "href": "/dev/components", "current": true, "currentType": "step" } },
+          { "component": "Link", "props": { "label": "Disabled", "href": "/dev/components", "disabled": true } },
+          { "component": "Link", "props": { "label": "Hover", "href": "/dev/components" }, "forced": ["hover"] },
+          { "component": "Link", "props": { "label": "Focus", "href": "/dev/components" }, "forced": ["focus"] }
+        ] }
+      ]
+    }
+  ]
+}

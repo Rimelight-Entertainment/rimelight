@@ -8,12 +8,15 @@
 //! - `ui/tokens.slint`: the `Tokens` global and the `ThemeChoice` enum for Slint apps.
 //! - `src/ui_data.rs`: the utility tables and the component themes (`ui_data`), built from `spec/utilities.json`
 //!   and `spec/components/*.json`. `ui/ui-state.slint` is the shared `UiState` struct.
+//! - `src/stories_data.rs`: the Slint-side story table (`stories_data`), built from `spec/stories/*.json`. The Slint
+//!   markup of the stories is in `ui/generated/stories/*.slint`.
 //!
 //! Do not edit the generated files by hand. Change the sources and run `node generate.ts`.
 
 #![forbid(unsafe_code)]
 
 mod generated;
+pub mod stories_data;
 pub mod ui_data;
 
 pub use generated::*;

@@ -1,0 +1,39 @@
+{
+  "id": "components/chip",
+  "title": "Chip",
+  "component": "Chip",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        { "layout": "row", "caption": "variants", "children": [
+          { "component": "Chip", "props": { "label": "Solid", "variant": "solid" } },
+          { "component": "Chip", "props": { "label": "Outline", "variant": "outline" } },
+          { "component": "Chip", "props": { "label": "Soft", "variant": "soft" } },
+          { "component": "Chip", "props": { "label": "Subtle", "variant": "subtle" } }
+        ] },
+        { "layout": "row", "caption": "colors", "children": [
+          { "component": "Chip", "props": { "label": "Primary", "color": "primary" } },
+          { "component": "Chip", "props": { "label": "Neutral", "color": "neutral" } },
+          { "component": "Chip", "props": { "label": "Success", "color": "success" } },
+          { "component": "Chip", "props": { "label": "Warning", "color": "warning" } },
+          { "component": "Chip", "props": { "label": "Error", "color": "error" } }
+        ] },
+        { "layout": "row", "caption": "sizes", "children": [
+          { "component": "Chip", "props": { "label": "Size xs", "size": "xs" } },
+          { "component": "Chip", "props": { "label": "Size sm", "size": "sm" } },
+          { "component": "Chip", "props": { "label": "Size md", "size": "md" } },
+          { "component": "Chip", "props": { "label": "Size lg", "size": "lg" } },
+          { "component": "Chip", "props": { "label": "Size xl", "size": "xl" } }
+        ] },
+        { "layout": "row", "caption": "removable", "children": [
+          { "component": "Chip", "props": { "label": "Design", "color": "primary", "removable": true, "removeLabel": "Remove Design" } },
+          { "component": "Chip", "props": { "label": "Urgent", "color": "error", "removable": true, "removeLabel": "Remove Urgent" } },
+          { "component": "Chip", "props": { "label": "Disabled", "disabled": true } }
+        ] }
+      ]
+    }
+  ]
+}

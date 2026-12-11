@@ -1,0 +1,22 @@
+{
+  "id": "components/skeleton",
+  "title": "Skeleton",
+  "component": "Skeleton",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        { "layout": "row", "caption": "shapes", "children": [
+          { "component": "Skeleton", "props": { "shape": "circle" } },
+          { "component": "Skeleton", "props": { "shape": "rectangle" } },
+          { "component": "Skeleton", "props": { "shape": "rounded", "fallbackBorderRadius": 12 } }
+        ] },
+        { "layout": "row", "caption": "loaded", "children": [
+          { "component": "Skeleton", "props": { "loading": false }, "children": "Loaded content" }
+        ] }
+      ]
+    }
+  ]
+}

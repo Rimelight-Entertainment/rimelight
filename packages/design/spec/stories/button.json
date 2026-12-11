@@ -1,0 +1,57 @@
+{
+  "id": "components/button",
+  "title": "Button",
+  "component": "Button",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        { "layout": "row", "caption": "variants", "children": [
+          { "component": "Button", "props": { "label": "Solid", "variant": "solid" } },
+          { "component": "Button", "props": { "label": "Outline", "variant": "outline" } },
+          { "component": "Button", "props": { "label": "Soft", "variant": "soft" } },
+          { "component": "Button", "props": { "label": "Subtle", "variant": "subtle" } },
+          { "component": "Button", "props": { "label": "Ghost", "variant": "ghost" } },
+          { "component": "Button", "props": { "label": "Link", "variant": "link" } }
+        ] },
+        { "layout": "row", "caption": "colors", "children": [
+          { "component": "Button", "props": { "label": "Primary", "color": "primary" } },
+          { "component": "Button", "props": { "label": "Neutral", "color": "neutral" } },
+          { "component": "Button", "props": { "label": "Secondary", "color": "secondary" } },
+          { "component": "Button", "props": { "label": "Info", "color": "info" } },
+          { "component": "Button", "props": { "label": "Success", "color": "success" } },
+          { "component": "Button", "props": { "label": "Warning", "color": "warning" } },
+          { "component": "Button", "props": { "label": "Error", "color": "error" } }
+        ] },
+        { "layout": "row", "caption": "sizes", "children": [
+          { "component": "Button", "props": { "label": "Size xs", "size": "xs" } },
+          { "component": "Button", "props": { "label": "Size sm", "size": "sm" } },
+          { "component": "Button", "props": { "label": "Size md", "size": "md" } },
+          { "component": "Button", "props": { "label": "Size lg", "size": "lg" } },
+          { "component": "Button", "props": { "label": "Size xl", "size": "xl" } }
+        ] },
+        { "layout": "row", "caption": "shapes", "children": [
+          { "component": "Button", "props": { "label": "Rounded", "shape": "rounded" } },
+          { "component": "Button", "props": { "label": "Pill", "shape": "pill" } },
+          { "component": "Button", "props": { "label": "Square", "shape": "square" } }
+        ] },
+        { "layout": "row", "caption": "icons", "children": [
+          { "component": "Button", "props": { "label": "Search", "leadingIcon": "search" } },
+          { "component": "Button", "props": { "label": "Continue", "trailingIcon": "arrow-right", "color": "secondary" } },
+          { "component": "Button", "props": { "icon": "star", "ariaLabel": "Favorite", "variant": "subtle", "color": "warning" } }
+        ] },
+        { "layout": "row", "caption": "states", "children": [
+          { "component": "Button", "props": { "label": "Loading", "loading": true } },
+          { "component": "Button", "props": { "label": "Disabled", "disabled": true } },
+          { "component": "Button", "props": { "label": "Active", "active": true, "activeColor": "success", "activeVariant": "solid" } },
+          { "component": "Button", "props": { "label": "Hover" }, "forced": ["hover"] }
+        ] },
+        { "layout": "row", "caption": "full width", "children": [
+          { "component": "Button", "props": { "label": "Save", "variant": "solid", "block": true } }
+        ] }
+      ]
+    }
+  ]
+}

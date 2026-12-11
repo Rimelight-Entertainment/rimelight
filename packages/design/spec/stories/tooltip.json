@@ -1,0 +1,43 @@
+{
+  "id": "components/tooltip",
+  "title": "Tooltip",
+  "component": "Tooltip",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        { "layout": "row", "caption": "placements", "children": [
+          { "component": "Tooltip", "props": { "body": "Placement top", "placement": "top", "open": true }, "slots": { "trigger": { "component": "Button", "props": { "label": "Top", "variant": "outline" } } } },
+          { "component": "Tooltip", "props": { "body": "Placement bottom", "placement": "bottom", "open": true }, "slots": { "trigger": { "component": "Button", "props": { "label": "Bottom", "variant": "outline" } } } },
+          { "component": "Tooltip", "props": { "body": "Placement left", "placement": "left", "open": true }, "slots": { "trigger": { "component": "Button", "props": { "label": "Left", "variant": "outline" } } } },
+          { "component": "Tooltip", "props": { "body": "Placement right", "placement": "right", "open": true }, "slots": { "trigger": { "component": "Button", "props": { "label": "Right", "variant": "outline" } } } }
+        ] },
+        { "layout": "row", "caption": "shortcut", "children": [
+          { "component": "Tooltip", "props": { "body": "Save", "shortcut": ["Ctrl", "S"] }, "slots": { "trigger": { "component": "Button", "props": { "label": "Save", "variant": "outline" } } } }
+        ] }
+      ]
+    },
+    {
+      "id": "focus",
+      "title": "Focus",
+      "afterRender": "none",
+      "tree": [
+        { "layout": "row", "caption": "trigger focused", "children": [
+          { "component": "Tooltip", "props": { "body": "Tooltip content" }, "slots": { "trigger": { "component": "Button", "props": { "label": "Trigger", "variant": "outline" }, "forced": ["focus"] } } }
+        ] }
+      ]
+    },
+    {
+      "id": "bottom",
+      "title": "Bottom",
+      "afterRender": "none",
+      "tree": [
+        { "layout": "row", "caption": "open at the bottom", "children": [
+          { "component": "Tooltip", "props": { "body": "Placement bottom", "placement": "bottom", "open": true }, "slots": { "trigger": { "component": "Button", "props": { "label": "Trigger", "variant": "outline" } } } }
+        ] }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "components/label",
+  "title": "Label",
+  "component": "Label",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        { "layout": "row", "caption": "content", "children": [
+          { "component": "Label", "children": "Display name" },
+          { "component": "Label", "props": { "for": "username" }, "children": "Username" }
+        ] },
+        { "layout": "row", "caption": "sizes", "children": [
+          { "component": "Label", "props": { "size": "xs" }, "children": "Label xs" },
+          { "component": "Label", "props": { "size": "sm" }, "children": "Label sm" },
+          { "component": "Label", "props": { "size": "md" }, "children": "Label md" },
+          { "component": "Label", "props": { "size": "lg" }, "children": "Label lg" },
+          { "component": "Label", "props": { "size": "xl" }, "children": "Label xl" }
+        ] }
+      ]
+    }
+  ]
+}

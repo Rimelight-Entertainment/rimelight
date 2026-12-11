@@ -1,0 +1,46 @@
+{
+  "id": "components/badge",
+  "title": "Badge",
+  "component": "Badge",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        { "layout": "row", "caption": "variants", "children": [
+          { "component": "Badge", "props": { "label": "Solid", "variant": "solid" } },
+          { "component": "Badge", "props": { "label": "Outline", "variant": "outline" } },
+          { "component": "Badge", "props": { "label": "Soft", "variant": "soft" } },
+          { "component": "Badge", "props": { "label": "Subtle", "variant": "subtle" } },
+          { "component": "Badge", "props": { "label": "Ghost", "variant": "ghost" } }
+        ] },
+        { "layout": "row", "caption": "colors", "children": [
+          { "component": "Badge", "props": { "label": "Primary", "color": "primary" } },
+          { "component": "Badge", "props": { "label": "Neutral", "color": "neutral" } },
+          { "component": "Badge", "props": { "label": "Info", "color": "info" } },
+          { "component": "Badge", "props": { "label": "Success", "color": "success" } },
+          { "component": "Badge", "props": { "label": "Warning", "color": "warning" } },
+          { "component": "Badge", "props": { "label": "Error", "color": "error" } }
+        ] },
+        { "layout": "row", "caption": "sizes", "children": [
+          { "component": "Badge", "props": { "label": "Size xs", "size": "xs" } },
+          { "component": "Badge", "props": { "label": "Size sm", "size": "sm" } },
+          { "component": "Badge", "props": { "label": "Size md", "size": "md" } },
+          { "component": "Badge", "props": { "label": "Size lg", "size": "lg" } },
+          { "component": "Badge", "props": { "label": "Size xl", "size": "xl" } }
+        ] },
+        { "layout": "row", "caption": "shapes", "children": [
+          { "component": "Badge", "props": { "label": "Rounded", "shape": "rounded" } },
+          { "component": "Badge", "props": { "label": "Pill", "shape": "pill" } },
+          { "component": "Badge", "props": { "label": "Square", "shape": "square" } }
+        ] },
+        { "layout": "row", "caption": "icons", "children": [
+          { "component": "Badge", "props": { "label": "Leading icon", "leadingIcon": "rocket" } },
+          { "component": "Badge", "props": { "label": "Trailing icon", "trailingIcon": "arrow-right" } },
+          { "component": "Badge", "props": { "label": "Both icons", "leadingIcon": "star", "trailingIcon": "check" } }
+        ] }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "components/avatar",
+  "title": "Avatar",
+  "component": "Avatar",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        { "layout": "row", "caption": "sizes", "children": [
+          { "component": "Avatar", "props": { "text": "AS", "alt": "Ana Souza", "size": "xs" } },
+          { "component": "Avatar", "props": { "text": "AS", "alt": "Ana Souza", "size": "sm" } },
+          { "component": "Avatar", "props": { "text": "AS", "alt": "Ana Souza", "size": "md" } },
+          { "component": "Avatar", "props": { "text": "AS", "alt": "Ana Souza", "size": "lg" } },
+          { "component": "Avatar", "props": { "text": "AS", "alt": "Ana Souza", "size": "xl" } }
+        ] },
+        { "layout": "row", "caption": "colors", "children": [
+          { "component": "Avatar", "props": { "text": "BL", "alt": "Bruno Lima", "color": "primary" } },
+          { "component": "Avatar", "props": { "text": "BL", "alt": "Bruno Lima", "color": "neutral" } },
+          { "component": "Avatar", "props": { "text": "BL", "alt": "Bruno Lima", "color": "success" } },
+          { "component": "Avatar", "props": { "text": "BL", "alt": "Bruno Lima", "color": "error" } }
+        ] },
+        { "layout": "row", "caption": "fallback", "children": [
+          { "component": "Avatar", "props": { "text": "E", "alt": "Eva" } },
+          { "component": "Avatar", "props": { "icon": "star" } },
+          { "component": "Avatar" }
+        ] },
+        { "layout": "row", "caption": "indicator", "children": [
+          { "component": "Avatar", "props": { "text": "AL", "alt": "Alex", "indicator": "1", "indicatorColor": "warning" } },
+          { "component": "Avatar", "props": { "text": "JD", "alt": "John Doe", "indicator": "1", "indicatorColor": "error", "indicatorPosition": "bottom-left" } }
+        ] },
+        { "layout": "row", "caption": "badge", "children": [
+          { "component": "Avatar", "props": { "text": "TA", "alt": "Taylor", "badge": "3", "badgeColor": "primary" } }
+        ] },
+        { "layout": "row", "caption": "title and subtitle", "children": [
+          { "component": "Avatar", "props": { "text": "AS", "alt": "Ana Souza", "title": "Ana Souza", "subtitle": "Designer" } }
+        ] }
+      ]
+    }
+  ]
+}

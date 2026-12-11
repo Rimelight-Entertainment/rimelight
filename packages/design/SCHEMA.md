@@ -560,3 +560,72 @@ Not expressible as tables (left to the resolver, for the owner to decide): the g
 `[#abc/50]`, `[var(...)]`, `[prop:value]`) and the `/alpha` suffix, the `!` important suffix and the `group-<state>` rule
 (a parameter, so the resolver reads `GROUP_PREFIX`). The `hover`/`focus` states map to `hovered`/`focused`, but
 `group/<name>` and the `has-*`, `not-*` and `peer-*` selectors are web-only and have no table.
+
+## Stories (`spec/stories/<name>.json`, README 5.1)
+
+One file per component that has stories, named after the component in kebab case (`Button` is `button.json`,
+`AvatarGroup` is `avatar-group.json`). `generate.ts` checks every file against `spec/components/` and fails on any
+unknown key, prop, slot, enum value or palette and size name. It writes `generated/stories.json`, the `stories` and the
+per-component `examples` of `generated/docs.json`, `crate/ui/generated/stories/<name>.slint` and
+`crate/src/stories_data.rs`. All of them are checked by `--check`.
+
+```jsonc
+{
+  "id": "components/button",          // components/<kebab component>, unique
+  "title": "Button",
+  "component": "Button",              // a spec component name
+  "samples": {                        // optional named data, used through { "$sample": "name" }
+    "team": [ { "alt": "Ana Souza", "text": "AS" } ]
+  },
+  "variants": [                       // the first variant is "default"; ids are lowercase slugs, unique
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",          // none | focusFirstChip | focusSidebar | openPopover (gallery actions)
+      "steps": [                      // optional, web gallery only: { "do": "focus|hover|press|open", "path": [0, 1], "key": "Enter" }
+      ],
+      "tree": [ Node, ... ]           // one or more nodes, laid out in a column
+    }
+  ]
+}
+```
+
+**Nodes.** A node is either a component or a layout.
+
+| Node      | Keys                                                 | Renders as                                      |
+| --------- | ---------------------------------------------------- | ----------------------------------------------- |
+| component | `component`, `props`, `slots`, `children`, `forced`  | the spec component (web `RL<Name>`, Slint `Name`) |
+| layout    | `layout` (`row` or `column`), `caption`, `children`  | a flex row or column (Slint Horizontal/VerticalLayout); a caption is shown above it |
+
+- `props`: spec prop names in camelCase (`leadingIcon`). Values are checked against the prop's type: `enum` values,
+  `palette` and `size` names, numbers, strings, booleans, and lists of spec models (`[AvatarItem]`, filled with each
+  field's default when left out). A prop with `platforms` must list both `web` and `slint`, or the shared story fails.
+- `slots`: slot name to a node, a list of nodes, or text. `children` is not a slot key; use `children`.
+- `children`: text (the spec component must have a `children` slot) or a list of nodes.
+- `forced`: at most one of `hover` (Slint `forced-state` 1), `active` (2), `focus` (3). The web gallery applies it; the
+  TSX example does not show it.
+- Generator mapping: the web `props` keep camelCase; Slint gets kebab-case (`leading-icon`); enums are
+  `<Component><Prop>` (`ButtonVariant.solid`), palettes `UiPalette.<name>`, sizes `Size.<name>`, a `length` gets `px`.
+  Enum types must exist in the generated `enums.slint`.
+- Slint markup is written only when every component the story uses has `platforms.slint` not `planned` and no slint
+  exclusion. The other stories still have JSON and TSX examples.
+
+**Differences from `PreviewNode`** (`apps/rimelight.com/src/components/docs/DocBlocks.tsx`). `PreviewNode` is
+`{ html } | { tag, props, children }`, where `tag` is a registry key. A story node instead names the spec component
+(`component`), so the web and Slint sides resolve the same name; `props` are validated against the spec; `slots` and
+`forced` are new; layout nodes are new; `html` is not allowed (raw HTML is not platform-neutral). `children` may be
+text, as in `PreviewNode`.
+
+**Variants and the native registry.** The variant ids of a Tier 1 story are the ids of the native `registry.rs`
+entry, so the coverage test sees the same ids. Story ids follow the spec name, so the native registry ids
+`components/tag` and `components/avatar-stack` are `components/chip` and `components/avatar-group` here; the native
+entries are renamed when their tier moves (no alias).
+
+**Generated outputs**
+
+| Output                                                  | Content                                                                                   |
+| ------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `generated/stories.json`                                | the resolved stories (samples substituted, model fields filled)                           |
+| `generated/docs.json`                                   | `stories` (resolved), per component `stories` (ids) and `examples` (TSX and Slint for each variant); `snippets` is the first example, or the prop-based snippet for a component with no story |
+| `crate/ui/generated/stories/<name>.slint`               | `export component <Name>Story`: `in property <int> variant` (the variant index) and one `if root.variant == i` block per variant |
+| `crate/src/stories_data.rs`                             | `STORIES: &[Story]`: `id`, `title`, `component`, `slint_component`, `variants` (`id`, `title`, `after_render`), for the Slint-side stories |

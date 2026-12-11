@@ -39,8 +39,7 @@ Do not edit the generated files. Change `tokens.json` and regenerate.
 
 # Parity plan: `@rimelight/ui` (Solid) and `rimelight_ui` (Slint)
 
-Status: plan, written 2026-12-08. Phase 0 done 2026-12-09 (branch `parity-phase0` in both repos; results in phase 0
-below). It extends the token work above (audit.md, SCHEMA.md,
+Status: plan, written 2026-12-08. Phases 0 to 2 and 3 done (branch `parity-phase0` in both repos; results in each phase below); phase 4 started 2026-12-11. It extends the token work above (audit.md, SCHEMA.md,
 rules.md) from colours and sizes to the components themselves: their API, their look and their behaviour.
 
 ## 1. Goal
@@ -741,7 +740,7 @@ owner has approved the review lists.
 Exit: the web renders unchanged from spec-driven themes (screenshot diff of the docs site shows no change); the Slint
 spikes draw entirely from `Ui`.
 
-**Status (2026-12-10): step 3 (generator half) done.** `node generate.ts` writes `crate/src/ui_data.rs` (the `THEMES` of all 146 spec theme blocks, the state, modifier, scale, colour, tone and conflict-group tables, and the `Pattern` table) and `crate/ui/ui-state.slint` (the shared `UiState`, one bool per state). `node generate.ts --check` covers both. Open: the native resolver and the removal of its hand-ported themes and `UiState` (the native side, phase 2 step 3 consumer half).
+**Status (2026-12-10): step 3 (generator half) done.** `node generate.ts` writes `crate/src/ui_data.rs` (the `THEMES` of all 146 spec theme blocks, the state, modifier, scale, colour, tone and conflict-group tables, and the `Pattern` table) and `crate/ui/ui-state.slint` (the shared `UiState`, one bool per state). `node generate.ts --check` covers both. The native resolver, the removal of the hand-ported themes and `UiState`, and the install in the apps are done (phase 2 complete, 2026-12-10).
 
 ### Phase 3: generation and conformance
 
@@ -757,6 +756,8 @@ spikes draw entirely from `Ui`.
 
 Exit: both conformance reports run in CI and match the review lists from phase 1; every component has a generated docs
 page.
+
+**Status (2026-12-11): done in report mode.** Generated web types, Slint enums/structs/`Icons`/`UiStrings`/`MenuItem`, the icon collection (Lucide pinned 1.2.163) and `generated/docs.json` are in. Native pins `rimelight_design` at the generator-fix commit; `cargo check` for `rimelight_ui`, `rimelight_ui_kit` and `rimelight_gallery` passes, and `slint_conformance_report` runs in report mode (the probe now compiles with the project file features and skips `tests/` markup). The rimelight.com docs have the reference blocks (Header, Api, Examples, Anatomy, A11y, Guidance, TokenTable, IconBrowser) and a default page per component; `ApiDocumentationBlock`, `ComponentShowcaseBlock`, `api/routes/docs.ts` and the four `component_*` tables are removed. The drop-tables migration is written (`apps/rimelight.com/drizzle/20261211120000_drop_component_metadata`) and not run: CMS migrations are manual. Open: the Loro cross-language fixture still holds an `ApiDocumentationBlock` (regenerate in rimelight-rs); `ComponentExamples` does not render stories live and `ComponentAnatomy` has no diagram or variant matrix until the phase 4 gallery; conformance rules 8 (42) and 11 (11) are known debt; native event renames wait for each tier in phase 5.
 
 ### Phase 4: galleries and parity tooling
 

@@ -1,0 +1,27 @@
+{
+  "id": "components/icon",
+  "title": "Icon",
+  "component": "Icon",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        { "layout": "row", "caption": "sizes", "children": [
+          { "component": "Icon", "props": { "name": "star", "size": "xs" } },
+          { "component": "Icon", "props": { "name": "star", "size": "sm" } },
+          { "component": "Icon", "props": { "name": "star", "size": "md" } },
+          { "component": "Icon", "props": { "name": "star", "size": "lg" } },
+          { "component": "Icon", "props": { "name": "star", "size": "xl" } }
+        ] },
+        { "layout": "row", "caption": "names", "children": [
+          { "component": "Icon", "props": { "name": "info" } },
+          { "component": "Icon", "props": { "name": "circle-check" } },
+          { "component": "Icon", "props": { "name": "triangle-alert" } },
+          { "component": "Icon", "props": { "name": "rocket" } }
+        ] }
+      ]
+    }
+  ]
+}
