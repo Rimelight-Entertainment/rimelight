@@ -149,28 +149,28 @@
     "variants": {
       "size": {
         "xs": {
-          "trigger": "text-xs leading-none px-2 h-[var(--rl-size-control-xs)]",
-          "input": "text-xs leading-none px-2 h-[var(--rl-size-control-xs)]",
+          "trigger": "text-xs leading-none px-2 h-control-xs",
+          "input": "text-xs leading-none px-2 h-control-xs",
           "item": "py-1 px-1.5 text-xs"
         },
         "sm": {
-          "trigger": "text-xs leading-none px-2.5 h-[var(--rl-size-control-sm)]",
-          "input": "text-xs leading-none px-2.5 h-[var(--rl-size-control-sm)]",
+          "trigger": "text-xs leading-none px-2.5 h-control-sm",
+          "input": "text-xs leading-none px-2.5 h-control-sm",
           "item": "py-1 px-1.5 text-xs"
         },
         "md": {
-          "trigger": "text-sm leading-none px-2.5 h-[var(--rl-size-control-md)]",
-          "input": "text-sm leading-none px-2.5 h-[var(--rl-size-control-md)]",
+          "trigger": "text-sm leading-none px-2.5 h-control-md",
+          "input": "text-sm leading-none px-2.5 h-control-md",
           "item": "py-1.5 px-2 text-sm"
         },
         "lg": {
-          "trigger": "text-sm leading-none px-3 h-[var(--rl-size-control-lg)]",
-          "input": "text-sm leading-none px-3 h-[var(--rl-size-control-lg)]",
+          "trigger": "text-sm leading-none px-3 h-control-lg",
+          "input": "text-sm leading-none px-3 h-control-lg",
           "item": "py-2 px-2.5 text-sm"
         },
         "xl": {
-          "trigger": "text-base leading-none px-3 h-[var(--rl-size-control-xl)]",
-          "input": "text-base leading-none px-3 h-[var(--rl-size-control-xl)]",
+          "trigger": "text-base leading-none px-3 h-control-xl",
+          "input": "text-base leading-none px-3 h-control-xl",
           "item": "py-2.5 px-3 text-base"
         }
       }

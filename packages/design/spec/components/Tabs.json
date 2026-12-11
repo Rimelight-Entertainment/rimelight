@@ -159,23 +159,23 @@
       },
       "size": {
         "xs": {
-          "trigger": "text-xs leading-none px-2 h-[var(--rl-size-control-xs)] gap-1",
+          "trigger": "text-xs leading-none px-2 h-control-xs gap-1",
           "leadingIcon": "size-3.5"
         },
         "sm": {
-          "trigger": "text-xs leading-none px-2.5 h-[var(--rl-size-control-sm)] gap-1.5",
+          "trigger": "text-xs leading-none px-2.5 h-control-sm gap-1.5",
           "leadingIcon": "size-4"
         },
         "md": {
-          "trigger": "text-sm leading-none px-2.5 h-[var(--rl-size-control-md)] gap-1.5",
+          "trigger": "text-sm leading-none px-2.5 h-control-md gap-1.5",
           "leadingIcon": "size-4"
         },
         "lg": {
-          "trigger": "text-sm leading-none px-3 h-[var(--rl-size-control-lg)] gap-2",
+          "trigger": "text-sm leading-none px-3 h-control-lg gap-2",
           "leadingIcon": "size-5"
         },
         "xl": {
-          "trigger": "text-base leading-none px-3 h-[var(--rl-size-control-xl)] gap-2",
+          "trigger": "text-base leading-none px-3 h-control-xl gap-2",
           "leadingIcon": "size-5"
         }
       },

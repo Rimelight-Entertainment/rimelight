@@ -231,6 +231,13 @@
         "control-xl": "size.control.xl"
       }
     },
+    "headerSize": {
+      "source": "size",
+      "keys": {
+        "header": "size.header"
+      },
+      "note": "the header height: the web measures the real header and sets --rl-header-height over this default (size.header)."
+    },
     "radius": {
       "source": "radius",
       "keys": {
@@ -781,6 +788,11 @@
     "selector": {
       "form": "[&...]",
       "platform": "web"
+    },
+    "variable": {
+      "form": "<prefix>-(--<name>)",
+      "platform": "web",
+      "note": "A CSS variable the web reads at run time (max-w-(--rl-container), sticky top-(--rl-header-height)). Per-instance geometry, web-only: the resolver skips it."
     }
   },
   "groups": {
@@ -1097,7 +1109,7 @@
       "css": "text-decoration-line"
     },
     "text-wrap": {
-      "css": "text-wrap, word-break"
+      "css": "text-wrap, overflow-wrap, word-break"
     },
     "display": {
       "css": "display (flex, block, hidden, ...)"
@@ -1409,11 +1421,17 @@
       "patterns": [
         {
           "keyword": "ml-auto",
-          "group": "margin-left"
+          "group": "margin-left",
+          "value": {
+            "css": "auto"
+          }
         },
         {
           "keyword": "ms-auto",
-          "group": "margin-start"
+          "group": "margin-start",
+          "value": {
+            "css": "auto"
+          }
         },
         {
           "prefix": "p",
@@ -1516,15 +1534,24 @@
         },
         {
           "keyword": "m-auto",
-          "group": "margin"
+          "group": "margin",
+          "value": {
+            "css": "auto"
+          }
         },
         {
           "keyword": "mx-auto",
-          "group": "margin-x"
+          "group": "margin-x",
+          "value": {
+            "css": "auto"
+          }
         },
         {
           "keyword": "my-auto",
-          "group": "margin-y"
+          "group": "margin-y",
+          "value": {
+            "css": "auto"
+          }
         },
         {
           "prefix": "gap",
@@ -1558,7 +1585,7 @@
     {
       "id": "sizing",
       "platform": "shared",
-      "note": "Width, height and min/max use the spacing scale, and height and size also use the control sizes. Full, auto and fit are keywords.",
+      "note": "Width, height and min/max use the spacing scale. height, min-height, min-width and size also use the control sizes (control-xs..xl, from size.control.*), and height, min-height and padding-top take the header height (header, size.header). Full, auto and fit are keywords.",
       "patterns": [
         {
           "prefix": "max-w",
@@ -1606,113 +1633,216 @@
           "group": "min-height"
         },
         {
+          "prefix": "min-h",
+          "values": "controlSize",
+          "group": "min-height"
+        },
+        {
+          "prefix": "min-w",
+          "values": "controlSize",
+          "group": "min-width"
+        },
+        {
+          "prefix": "h",
+          "values": "headerSize",
+          "group": "height"
+        },
+        {
+          "prefix": "min-h",
+          "values": "headerSize",
+          "group": "min-height"
+        },
+        {
+          "prefix": "pt",
+          "values": "headerSize",
+          "group": "padding-top"
+        },
+        {
           "prefix": "max-h",
           "values": "spacing",
           "group": "max-height"
         },
         {
           "keyword": "w-full",
-          "group": "width"
+          "group": "width",
+          "value": {
+            "pct": 100
+          }
         },
         {
           "keyword": "w-auto",
-          "group": "width"
+          "group": "width",
+          "value": {
+            "css": "auto"
+          }
         },
         {
           "keyword": "w-fit",
-          "group": "width"
+          "group": "width",
+          "value": {
+            "css": "fit-content"
+          }
         },
         {
           "keyword": "w-screen",
-          "group": "width"
+          "group": "width",
+          "value": {
+            "pct": 100
+          }
         },
         {
           "keyword": "h-full",
-          "group": "height"
+          "group": "height",
+          "value": {
+            "pct": 100
+          }
         },
         {
           "keyword": "h-auto",
-          "group": "height"
+          "group": "height",
+          "value": {
+            "css": "auto"
+          }
         },
         {
           "keyword": "h-screen",
-          "group": "height"
+          "group": "height",
+          "value": {
+            "pct": 100
+          }
         },
         {
           "keyword": "size-full",
-          "group": "size"
+          "group": "size",
+          "value": {
+            "pct": 100
+          }
         },
         {
           "keyword": "size-auto",
-          "group": "size"
+          "group": "size",
+          "value": {
+            "css": "auto"
+          }
         },
         {
           "keyword": "max-w-none",
-          "group": "max-width"
+          "group": "max-width",
+          "value": {
+            "css": "none"
+          }
         },
         {
           "keyword": "max-w-full",
-          "group": "max-width"
+          "group": "max-width",
+          "value": {
+            "pct": 100
+          }
         },
         {
           "keyword": "max-h-none",
-          "group": "max-height"
+          "group": "max-height",
+          "value": {
+            "css": "none"
+          }
         },
         {
           "keyword": "max-h-full",
-          "group": "max-height"
+          "group": "max-height",
+          "value": {
+            "pct": 100
+          }
         },
         {
           "keyword": "aspect-square",
-          "group": "aspect-ratio"
+          "group": "aspect-ratio",
+          "value": {
+            "num": 1
+          }
         },
         {
           "keyword": "aspect-video",
-          "group": "aspect-ratio"
+          "group": "aspect-ratio",
+          "value": {
+            "num": 1.7777777777777777
+          }
         },
         {
           "keyword": "aspect-auto",
-          "group": "aspect-ratio"
+          "group": "aspect-ratio",
+          "value": {
+            "num": 0
+          }
         },
         {
           "keyword": "w-min",
-          "group": "width"
+          "group": "width",
+          "value": {
+            "css": "min-content"
+          }
         },
         {
           "keyword": "w-max",
-          "group": "width"
+          "group": "width",
+          "value": {
+            "css": "max-content"
+          }
         },
         {
           "keyword": "h-min",
-          "group": "height"
+          "group": "height",
+          "value": {
+            "css": "min-content"
+          }
         },
         {
           "keyword": "h-max",
-          "group": "height"
+          "group": "height",
+          "value": {
+            "css": "max-content"
+          }
         },
         {
           "keyword": "h-fit",
-          "group": "height"
+          "group": "height",
+          "value": {
+            "css": "fit-content"
+          }
         },
         {
           "keyword": "min-w-full",
-          "group": "min-width"
+          "group": "min-width",
+          "value": {
+            "pct": 100
+          }
         },
         {
           "keyword": "min-w-min",
-          "group": "min-width"
+          "group": "min-width",
+          "value": {
+            "css": "min-content"
+          }
         },
         {
           "keyword": "min-w-max",
-          "group": "min-width"
+          "group": "min-width",
+          "value": {
+            "css": "max-content"
+          }
         },
         {
           "keyword": "min-w-fit",
-          "group": "min-width"
+          "group": "min-width",
+          "value": {
+            "css": "fit-content"
+          }
         },
         {
           "keyword": "max-h-screen",
-          "group": "max-height"
+          "group": "max-height",
+          "value": {
+            "pct": 100
+          }
         }
       ]
     },
@@ -1800,14 +1930,12 @@
         {
           "prefix": "fill",
           "kind": "colour",
-          "group": "fill-color",
-          "platform": "web"
+          "group": "fill-color"
         },
         {
           "prefix": "stroke",
           "kind": "colour",
-          "group": "stroke-color",
-          "platform": "web"
+          "group": "stroke-color"
         },
         {
           "prefix": "divide",
@@ -1927,7 +2055,10 @@
       "patterns": [
         {
           "keyword": "border",
-          "group": "border-width"
+          "group": "border-width",
+          "value": {
+            "px": 1
+          }
         },
         {
           "prefix": "border",
@@ -1976,11 +2107,17 @@
         },
         {
           "keyword": "border-none",
-          "group": "border-style"
+          "group": "border-style",
+          "value": {
+            "css": "none"
+          }
         },
         {
           "keyword": "border-solid",
-          "group": "border-style"
+          "group": "border-style",
+          "value": {
+            "css": "solid"
+          }
         },
         {
           "keyword": "border-dashed",
@@ -2061,7 +2198,10 @@
         },
         {
           "keyword": "rounded",
-          "group": "rounded"
+          "group": "rounded",
+          "value": {
+            "scale": ["radius", "r4"]
+          }
         }
       ]
     },
@@ -2077,11 +2217,17 @@
         },
         {
           "keyword": "ring",
-          "group": "ring-width"
+          "group": "ring-width",
+          "value": {
+            "px": 1
+          }
         },
         {
           "keyword": "ring-inset",
-          "group": "ring-inset"
+          "group": "ring-inset",
+          "value": {
+            "flag": true
+          }
         },
         {
           "prefix": "ring-offset",
@@ -2095,15 +2241,24 @@
         },
         {
           "keyword": "outline",
-          "group": "outline-width"
+          "group": "outline-width",
+          "value": {
+            "px": 1
+          }
         },
         {
           "keyword": "outline-none",
-          "group": "outline-style"
+          "group": "outline-style",
+          "value": {
+            "css": "none"
+          }
         },
         {
           "keyword": "outline-solid",
-          "group": "outline-style"
+          "group": "outline-style",
+          "value": {
+            "css": "solid"
+          }
         },
         {
           "prefix": "outline-offset",
@@ -2116,7 +2271,7 @@
     {
       "id": "text",
       "platform": "shared",
-      "note": "Type styles set size, line height, weight and family together. Weight, family, alignment, transform and truncate are shared. Tracking, decoration, italic, wrapping and line clamp are web-only.",
+      "note": "Type styles set size, line height, weight and family together. Weight, family, alignment, transform, truncate, decoration, italic, wrapping (text-wrap, break, whitespace) and line clamp are shared. Only tabular-nums and the text-decoration style keywords stay web-only.",
       "patterns": [
         {
           "keyword": "tabular-nums",
@@ -2150,47 +2305,80 @@
         },
         {
           "keyword": "truncate",
-          "group": "text-overflow"
+          "group": "text-overflow",
+          "value": {
+            "css": "ellipsis"
+          }
         },
         {
           "keyword": "uppercase",
-          "group": "text-transform"
+          "group": "text-transform",
+          "value": {
+            "css": "uppercase"
+          }
         },
         {
           "keyword": "lowercase",
-          "group": "text-transform"
+          "group": "text-transform",
+          "value": {
+            "css": "lowercase"
+          }
         },
         {
           "keyword": "capitalize",
-          "group": "text-transform"
+          "group": "text-transform",
+          "value": {
+            "css": "capitalize"
+          }
         },
         {
           "keyword": "normal-case",
-          "group": "text-transform"
+          "group": "text-transform",
+          "value": {
+            "css": "none"
+          }
         },
         {
           "keyword": "text-left",
-          "group": "text-align"
+          "group": "text-align",
+          "value": {
+            "css": "left"
+          }
         },
         {
           "keyword": "text-center",
-          "group": "text-align"
+          "group": "text-align",
+          "value": {
+            "css": "center"
+          }
         },
         {
           "keyword": "text-right",
-          "group": "text-align"
+          "group": "text-align",
+          "value": {
+            "css": "right"
+          }
         },
         {
           "keyword": "text-start",
-          "group": "text-align"
+          "group": "text-align",
+          "value": {
+            "css": "start"
+          }
         },
         {
           "keyword": "text-end",
-          "group": "text-align"
+          "group": "text-align",
+          "value": {
+            "css": "end"
+          }
         },
         {
           "keyword": "text-justify",
-          "group": "text-align"
+          "group": "text-align",
+          "value": {
+            "css": "justify"
+          }
         },
         {
           "prefix": "leading",
@@ -2200,79 +2388,117 @@
         {
           "prefix": "tracking",
           "values": "tracking",
-          "group": "tracking",
-          "platform": "web"
+          "group": "tracking"
         },
         {
           "keyword": "italic",
           "group": "font-style",
-          "platform": "web"
+          "value": {
+            "css": "italic"
+          }
         },
         {
           "keyword": "not-italic",
           "group": "font-style",
-          "platform": "web"
+          "value": {
+            "css": "normal"
+          }
         },
         {
           "keyword": "underline",
           "group": "text-decoration",
-          "platform": "web"
+          "value": {
+            "css": "underline"
+          }
         },
         {
           "keyword": "no-underline",
           "group": "text-decoration",
-          "platform": "web"
+          "value": {
+            "css": "none"
+          }
         },
         {
           "keyword": "line-through",
           "group": "text-decoration",
-          "platform": "web"
+          "value": {
+            "css": "line-through"
+          }
         },
         {
           "keyword": "whitespace-nowrap",
           "group": "white-space",
-          "platform": "web"
+          "value": {
+            "css": "nowrap"
+          }
         },
         {
           "keyword": "whitespace-pre",
           "group": "white-space",
-          "platform": "web"
+          "value": {
+            "css": "pre"
+          }
         },
         {
           "keyword": "whitespace-normal",
           "group": "white-space",
-          "platform": "web"
+          "value": {
+            "css": "normal"
+          }
         },
         {
           "keyword": "whitespace-pre-wrap",
           "group": "white-space",
-          "platform": "web"
+          "value": {
+            "css": "pre-wrap"
+          }
+        },
+        {
+          "keyword": "text-nowrap",
+          "group": "white-space",
+          "value": {
+            "css": "nowrap"
+          }
         },
         {
           "keyword": "text-wrap",
           "group": "text-wrap",
-          "platform": "web"
+          "value": {
+            "css": "wrap"
+          }
         },
         {
           "keyword": "text-balance",
           "group": "text-wrap",
-          "platform": "web"
+          "value": {
+            "css": "balance"
+          }
         },
         {
           "keyword": "text-pretty",
           "group": "text-wrap",
-          "platform": "web"
+          "value": {
+            "css": "pretty"
+          }
         },
         {
           "keyword": "break-words",
           "group": "text-wrap",
-          "platform": "web"
+          "value": {
+            "css": "break-word"
+          }
+        },
+        {
+          "keyword": "break-all",
+          "group": "text-wrap",
+          "value": {
+            "css": "break-all"
+          }
         },
         {
           "prefix": "line-clamp",
           "values": "lineClamp",
-          "group": "line-clamp",
-          "platform": "web"
+          "group": "line-clamp"
         }
       ]
     },
@@ -2293,11 +2519,17 @@
         },
         {
           "keyword": "shadow-overlay",
-          "group": "shadow"
+          "group": "shadow",
+          "value": {
+            "scale": ["shadow", "overlay"]
+          }
         },
         {
           "keyword": "shadow-none",
-          "group": "shadow"
+          "group": "shadow",
+          "value": {
+            "css": "none"
+          }
         },
         {
           "prefix": "opacity",
@@ -2306,7 +2538,10 @@
         },
         {
           "keyword": "backdrop-blur",
-          "group": "backdrop-blur"
+          "group": "backdrop-blur",
+          "value": {
+            "scale": ["blur", "sm"]
+          }
         },
         {
           "prefix": "mix-blend",
@@ -2316,7 +2551,10 @@
         },
         {
           "keyword": "shadow",
-          "group": "shadow"
+          "group": "shadow",
+          "value": {
+            "scale": ["shadow", "sm"]
+          }
         },
         {
           "prefix": "shadow",
@@ -2342,26 +2580,38 @@
       "patterns": [
         {
           "keyword": "hidden",
-          "group": "display"
+          "group": "display",
+          "value": {
+            "css": "none"
+          }
         },
         {
           "keyword": "visible",
-          "group": "visibility"
+          "group": "visibility",
+          "value": {
+            "css": "visible"
+          }
         },
         {
           "keyword": "invisible",
-          "group": "visibility"
+          "group": "visibility",
+          "value": {
+            "css": "hidden"
+          }
         },
         {
           "keyword": "sr-only",
-          "group": "sr-only"
+          "group": "sr-only",
+          "value": {
+            "flag": true
+          }
         }
       ]
     },
     {
       "id": "display",
       "platform": "shared",
-      "note": "Display, flex direction, shrink and grow. The owner list does not name display; treated as shared because alignment and grow/shrink need a flex container (confirm).",
+      "note": "Display, flex direction, shrink and grow, and basis are shared. The owner list does not name display; treated as shared because alignment and grow/shrink need a flex container (confirm).",
       "patterns": [
         {
           "keyword": "list-none",
@@ -2371,23 +2621,37 @@
         {
           "keyword": "basis-full",
           "group": "flex-basis",
-          "platform": "web"
+          "value": {
+            "pct": 100
+          }
         },
         {
           "keyword": "flex",
-          "group": "display"
+          "group": "display",
+          "value": {
+            "css": "flex"
+          }
         },
         {
           "keyword": "inline-flex",
-          "group": "display"
+          "group": "display",
+          "value": {
+            "css": "inline-flex"
+          }
         },
         {
           "keyword": "block",
-          "group": "display"
+          "group": "display",
+          "value": {
+            "css": "block"
+          }
         },
         {
           "keyword": "inline-block",
-          "group": "display"
+          "group": "display",
+          "value": {
+            "css": "inline-block"
+          }
         },
         {
           "keyword": "inline",
@@ -2411,19 +2675,31 @@
         },
         {
           "keyword": "flex-row",
-          "group": "flex-direction"
+          "group": "flex-direction",
+          "value": {
+            "css": "row"
+          }
         },
         {
           "keyword": "flex-col",
-          "group": "flex-direction"
+          "group": "flex-direction",
+          "value": {
+            "css": "column"
+          }
         },
         {
           "keyword": "flex-row-reverse",
-          "group": "flex-direction"
+          "group": "flex-direction",
+          "value": {
+            "css": "row-reverse"
+          }
         },
         {
           "keyword": "flex-col-reverse",
-          "group": "flex-direction"
+          "group": "flex-direction",
+          "value": {
+            "css": "column-reverse"
+          }
         },
         {
           "keyword": "flex-wrap",
@@ -2437,19 +2713,31 @@
         },
         {
           "keyword": "flex-1",
-          "group": "flex"
+          "group": "flex",
+          "value": {
+            "num": 1
+          }
         },
         {
           "keyword": "flex-auto",
-          "group": "flex"
+          "group": "flex",
+          "value": {
+            "num": 1
+          }
         },
         {
           "keyword": "flex-none",
-          "group": "flex"
+          "group": "flex",
+          "value": {
+            "num": 0
+          }
         },
         {
           "keyword": "grow",
-          "group": "grow"
+          "group": "grow",
+          "value": {
+            "num": 1
+          }
         },
         {
           "prefix": "grow",
@@ -2458,7 +2746,10 @@
         },
         {
           "keyword": "shrink",
-          "group": "shrink"
+          "group": "shrink",
+          "value": {
+            "num": 1
+          }
         },
         {
           "prefix": "shrink",
@@ -2468,8 +2759,7 @@
         {
           "prefix": "basis",
           "values": "spacing",
-          "group": "flex-basis",
-          "platform": "web"
+          "group": "flex-basis"
         }
       ]
     },
@@ -2533,7 +2823,7 @@
     {
       "id": "structural",
       "platform": "shared",
-      "note": "Overflow, cursor, stacking, pointer events, transition, and translate, rotate and scale. Overflow auto/scroll and per-axis overflow are web-only.",
+      "note": "Overflow (hidden, visible, clip) and per-axis overflow-x/overflow-y are shared. overflow-auto and overflow-scroll stay web-only. Cursor, stacking, pointer events, transition, and translate, rotate and scale are shared.",
       "patterns": [
         {
           "keyword": "divide-y",
@@ -2542,15 +2832,24 @@
         },
         {
           "keyword": "overflow-hidden",
-          "group": "overflow"
+          "group": "overflow",
+          "value": {
+            "css": "hidden"
+          }
         },
         {
           "keyword": "overflow-visible",
-          "group": "overflow"
+          "group": "overflow",
+          "value": {
+            "css": "visible"
+          }
         },
         {
           "keyword": "overflow-clip",
-          "group": "overflow"
+          "group": "overflow",
+          "value": {
+            "css": "clip"
+          }
         },
         {
           "keyword": "overflow-auto",
@@ -2565,14 +2864,12 @@
         {
           "prefix": "overflow-x",
           "values": "overflowAxis",
-          "group": "overflow-x",
-          "platform": "web"
+          "group": "overflow-x"
         },
         {
           "prefix": "overflow-y",
           "values": "overflowAxis",
-          "group": "overflow-y",
-          "platform": "web"
+          "group": "overflow-y"
         },
         {
           "prefix": "cursor",
@@ -2587,39 +2884,66 @@
         },
         {
           "keyword": "pointer-events-none",
-          "group": "pointer-events"
+          "group": "pointer-events",
+          "value": {
+            "css": "none"
+          }
         },
         {
           "keyword": "pointer-events-auto",
-          "group": "pointer-events"
+          "group": "pointer-events",
+          "value": {
+            "css": "auto"
+          }
         },
         {
           "keyword": "transition",
-          "group": "transition-property"
+          "group": "transition-property",
+          "value": {
+            "css": "all"
+          }
         },
         {
           "keyword": "transition-none",
-          "group": "transition-property"
+          "group": "transition-property",
+          "value": {
+            "css": "none"
+          }
         },
         {
           "keyword": "transition-colors",
-          "group": "transition-property"
+          "group": "transition-property",
+          "value": {
+            "css": "colors"
+          }
         },
         {
           "keyword": "transition-opacity",
-          "group": "transition-property"
+          "group": "transition-property",
+          "value": {
+            "css": "opacity"
+          }
         },
         {
           "keyword": "transition-transform",
-          "group": "transition-property"
+          "group": "transition-property",
+          "value": {
+            "css": "transform"
+          }
         },
         {
           "keyword": "transition-shadow",
-          "group": "transition-property"
+          "group": "transition-property",
+          "value": {
+            "css": "box-shadow"
+          }
         },
         {
           "keyword": "transition-all",
-          "group": "transition-property"
+          "group": "transition-property",
+          "value": {
+            "css": "all"
+          }
         },
         {
           "prefix": "duration",
@@ -2663,39 +2987,66 @@
       "patterns": [
         {
           "keyword": "origin-center",
-          "group": "transform-origin"
+          "group": "transform-origin",
+          "value": {
+            "origin": [0.5, 0.5]
+          }
         },
         {
           "keyword": "origin-top",
-          "group": "transform-origin"
+          "group": "transform-origin",
+          "value": {
+            "origin": [0.5, 0]
+          }
         },
         {
           "keyword": "origin-bottom",
-          "group": "transform-origin"
+          "group": "transform-origin",
+          "value": {
+            "origin": [0.5, 1]
+          }
         },
         {
           "keyword": "origin-left",
-          "group": "transform-origin"
+          "group": "transform-origin",
+          "value": {
+            "origin": [0, 0.5]
+          }
         },
         {
           "keyword": "origin-right",
-          "group": "transform-origin"
+          "group": "transform-origin",
+          "value": {
+            "origin": [1, 0.5]
+          }
         },
         {
           "keyword": "origin-top-left",
-          "group": "transform-origin"
+          "group": "transform-origin",
+          "value": {
+            "origin": [0, 0]
+          }
         },
         {
           "keyword": "origin-top-right",
-          "group": "transform-origin"
+          "group": "transform-origin",
+          "value": {
+            "origin": [1, 0]
+          }
         },
         {
           "keyword": "origin-bottom-left",
-          "group": "transform-origin"
+          "group": "transform-origin",
+          "value": {
+            "origin": [0, 1]
+          }
         },
         {
           "keyword": "origin-bottom-right",
-          "group": "transform-origin"
+          "group": "transform-origin",
+          "value": {
+            "origin": [1, 1]
+          }
         }
       ]
     },
@@ -3264,7 +3615,8 @@
       "name": "hover",
       "uiState": "hovered",
       "web": [":hover"],
-      "note": "native pseudo-class; no attribute"
+      "note": "The browser's :hover, or data-hover, which a component sets on a part that is not hit-testable (the Slider thumb has pointer-events none and mirrors its control's hover).",
+      "attribute": "data-hover"
     },
     {
       "name": "active",

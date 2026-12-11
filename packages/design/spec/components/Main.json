@@ -13,11 +13,9 @@
   "events": [],
   "controlled": [],
   "theme": {
-    "slots": [
-      "root"
-    ],
+    "slots": ["root"],
     "base": {
-      "root": "flex-1 min-h-[calc(100vh-var(--rl-header-height))] pt-[var(--rl-header-height,0px)]"
+      "root": "flex-1 min-h-[calc(100vh-var(--rl-header-height))] pt-header"
     },
     "variants": {},
     "compoundVariants": [],

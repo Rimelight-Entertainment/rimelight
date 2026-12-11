@@ -365,7 +365,8 @@ platforms. A **web-only** utility is allowed in theme strings, ignored by the Sl
   | Environment             | `rtl` (`:dir(rtl)`) `empty` (`:empty`)                                                                                                                                                                                           |
 
   An attribute, where the state has one, is `data-<name>`. A component emits the boolean attribute for each state it
-  owns; it does not emit the complement. A native pseudo-class is read by the browser, so the component emits nothing for `hover`,
+  owns; it does not emit the complement. A native pseudo-class is read by the browser, so the component emits nothing for `hover`
+  (exception: a part the pointer cannot reach, such as the Slider thumb with pointer-events none, gets `data-hover` mirrored from its control's hover), and nothing for
   `focus`, `focus-within`, `active`, `rtl` and `empty`. `focus-visible` has a boolean attribute (`data-focus-visible`) because the focused element is often a sibling input (radio, slider, switch, checkbox): the part that is styled carries it.
 
 - **Structure rules** (`structure`). These keep a shared theme a list of classes on named parts:

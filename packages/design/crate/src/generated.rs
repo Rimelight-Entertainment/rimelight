@@ -713,6 +713,7 @@ pub mod tokens {
         pub const CONTROL_MD: f32 = 34.0;
         pub const CONTROL_LG: f32 = 40.0;
         pub const CONTROL_XL: f32 = 46.0;
+        pub const HEADER: f32 = 64.0;
         pub const BREAKPOINT_PHONE: f32 = 640.0;
         pub const BADGE_HEIGHT: f32 = 18.0;
         pub const BADGE_DOT: f32 = 8.0;

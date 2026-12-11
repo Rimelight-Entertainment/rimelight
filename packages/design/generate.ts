@@ -1474,6 +1474,54 @@ function shadowLayers(root: any, path: string, where: string): string {
   return `&[${rows.join(", ")}]`;
 }
 
+// The Rust `Keyword` of a shared keyword utility, from its spec `value`: exactly one kind (css, px, pct, num, flag,
+// scale, origin).
+function keywordRust(value: any, keyword: string, scales: any, where: string): string {
+  if (value === null || typeof value !== "object")
+    fail(`${where}: shared keyword ${keyword} has no value`);
+  const kinds = Object.keys(value);
+  if (kinds.length !== 1) fail(`${where}: keyword ${keyword} needs exactly one value kind`);
+  const kind = kinds[0]!;
+  const v = value[kind];
+  const num = (x: unknown): number => {
+    if (typeof x !== "number") fail(`${where}: keyword ${keyword} ${kind} must be a number`);
+    return x as number;
+  };
+  switch (kind) {
+    case "css":
+      if (typeof v !== "string") fail(`${where}: keyword ${keyword} css must be a string`);
+      return `Keyword::Css(${rs(v)})`;
+    case "px":
+      return `Keyword::Px(${fmtF32(num(v))})`;
+    case "pct":
+      return `Keyword::Pct(${fmtF32(num(v))})`;
+    case "num":
+      return `Keyword::Num(${fmtF32(num(v))})`;
+    case "flag":
+      if (typeof v !== "boolean") fail(`${where}: keyword ${keyword} flag must be a boolean`);
+      return `Keyword::Flag(${v})`;
+    case "scale": {
+      if (
+        !Array.isArray(v) ||
+        v.length !== 2 ||
+        typeof v[0] !== "string" ||
+        typeof v[1] !== "string"
+      )
+        fail(`${where}: keyword ${keyword} scale must be [scale, key]`);
+      const [name, key] = v as [string, string];
+      if (!scales[name]?.keys || !(key in scales[name].keys))
+        fail(`${where}: keyword ${keyword} names ${name}.${key}, which is not a scale key`);
+      return `Keyword::Scale(${rs(name)}, ${rs(key)})`;
+    }
+    case "origin":
+      if (!Array.isArray(v) || v.length !== 2)
+        fail(`${where}: keyword ${keyword} origin must be [x, y]`);
+      return `Keyword::Origin([${(v as unknown[]).map((x) => fmtF32(num(x))).join(", ")}])`;
+    default:
+      return fail(`${where}: keyword ${keyword} has an unknown value kind ${kind}`);
+  }
+}
+
 // The UI tables of ui_data.rs. Each block is one Rust item, in the order the resolver reads them.
 function uiDataRust(root: any, spec: any, specDir: string): string {
   const out: string[] = [];
@@ -1649,6 +1697,8 @@ function uiDataRust(root: any, spec: any, specDir: string): string {
   // --- families and patterns ----------------------------------------------
   const familyRows: string[] = [];
   const patternRows: string[] = [];
+  const keywordRows: string[] = [];
+  const keywordNames = new Set<string>();
   for (const fam of spec.families ?? []) {
     familyRows.push(`    (${rs(fam.id)}, ${fam.platform === "shared"}),`);
     if (fam.id === "tone") continue;
@@ -1665,6 +1715,12 @@ function uiDataRust(root: any, spec: any, specDir: string): string {
       patternRows.push(
         `    Pattern { family: ${rs(fam.id)}, shared: ${shared}, keyword: ${rs(keyword)}, prefix: ${rs(prefix)}, values: ${rs(p.values ?? "")}, kind: ${rs(p.kind ?? "")}, group: ${rs(p.group)}, negative: ${p.negative === true}, matches: ${rs(matches)} },`,
       );
+      // Every shared keyword carries its value, so the resolver never has a hand-written table of them.
+      if (shared && keyword) {
+        if (keywordNames.has(keyword)) fail(`${where}: keyword ${keyword} is listed twice`);
+        keywordNames.add(keyword);
+        keywordRows.push(`    (${rs(keyword)}, ${keywordRust(p.value, keyword, scales, where)}),`);
+      }
     }
   }
 
@@ -1845,6 +1901,32 @@ function uiDataRust(root: any, spec: any, specDir: string): string {
     ``,
     `pub const PATTERNS: &[Pattern] = &[`,
     ...patternRows,
+    `];`,
+    ``,
+    `/// The typed value of a shared keyword utility. Each kind is one variant: a CSS keyword, a px length, a percentage of`,
+    `/// the parent, a unitless number, a flag, a key of a scale (\`(scale, key)\` names an entry of its \`SCALE_*\` table) or a`,
+    `/// transform origin as fractions of the box (x, y). Written from the spec pattern's \`value\`.`,
+    `#[derive(Debug, Clone, Copy, PartialEq)]`,
+    `pub enum Keyword {`,
+    `    /// A CSS keyword or function, written as the property value (\`auto\`, \`ellipsis\`, \`fit-content\`).`,
+    `    Css(&'static str),`,
+    `    /// A length in px (\`border\`, \`ring\`, \`outline\`: 1px).`,
+    `    Px(f32),`,
+    `    /// A percentage of the parent (\`w-full\` is 100).`,
+    `    Pct(f32),`,
+    `    /// A unitless number (\`flex-1\`, \`grow\`, \`aspect-square\`).`,
+    `    Num(f32),`,
+    `    /// A boolean flag (\`ring-inset\`, \`sr-only\`).`,
+    `    Flag(bool),`,
+    `    /// A key of a scale: the scale name and the key (\`shadow\`, \`sm\`).`,
+    `    Scale(&'static str, &'static str),`,
+    `    /// A transform origin as fractions of the box, x then y (\`origin-top\` is [0.5, 0]).`,
+    `    Origin([f32; 2]),`,
+    `}`,
+    ``,
+    `/// Every shared keyword utility (a pattern with a \`keyword\`) and its typed value. \`PATTERNS\` gives its conflict group.`,
+    `pub const KEYWORDS: &[(&str, Keyword)] = &[`,
+    ...keywordRows,
     `];`,
     ``,
   );

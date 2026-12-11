@@ -206,6 +206,55 @@ describe("classify: arbitrary values", () => {
   });
 });
 
+describe("classify: flipped to shared, and token-backed sizes", () => {
+  it("shares the structural and typographic utilities with a Slint meaning", () => {
+    for (const u of [
+      "tracking-wide",
+      "text-balance",
+      "text-pretty",
+      "text-wrap",
+      "text-nowrap",
+      "break-words",
+      "break-all",
+      "whitespace-nowrap",
+      "italic",
+      "not-italic",
+      "underline",
+      "no-underline",
+      "line-through",
+      "line-clamp-2",
+      "overflow-x-hidden",
+      "overflow-y-auto",
+      "basis-full",
+      "basis-4",
+      "stroke-tone",
+      "fill-ink",
+    ]) {
+      expect(statusOf(u), u).toBe("shared");
+    }
+  });
+
+  it("keeps overflow-auto and the fill keyword web-only", () => {
+    expect(statusOf("overflow-auto")).toBe("web-only");
+    expect(statusOf("fill-none")).toBe("web-only");
+  });
+
+  it("reads token-backed control sizes and the header height as shared utilities", () => {
+    expect(statusOf("h-control-md")).toBe("shared");
+    expect(statusOf("min-h-control-xs")).toBe("shared");
+    expect(statusOf("min-w-control-xl")).toBe("shared");
+    expect(statusOf("size-control-lg")).toBe("shared");
+    expect(statusOf("h-header")).toBe("shared");
+    expect(statusOf("pt-header")).toBe("shared");
+  });
+
+  it("classifies the parenthesised CSS-variable form as web-only", () => {
+    expect(statusOf("max-w-(--rl-container)")).toBe("web-only");
+    expect(statusOf("top-(--rl-header-height)")).toBe("web-only");
+    expect(statusOf("md:max-w-(--rl-container)")).toBe("web-only");
+  });
+});
+
 describe("classify: theme entries and the theme report", () => {
   it("reads base, variant and compound class strings with their locations", () => {
     const entries = themeEntries({
