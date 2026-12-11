@@ -19,7 +19,7 @@
       "name": "max",
       "type": "int",
       "default": 0,
-      "description": "Maximum avatars shown before the overflow count. 0 shows all."
+      "description": "Number of avatars shown. 0 shows all. The rest are an overflow count (+N), or the `more` slot."
     },
     {
       "name": "size",
@@ -40,7 +40,7 @@
       "fields": [
         {
           "name": "src",
-          "type": "string",
+          "type": "image",
           "default": ""
         },
         {
@@ -78,7 +78,11 @@
   "keyboard": [],
   "strings": [],
   "theme": {
-    "slots": ["root", "base", "more"],
+    "slots": [
+      "root",
+      "base",
+      "more"
+    ],
     "base": {
       "root": "inline-flex flex-row-reverse justify-end items-center",
       "base": "relative rounded-full inline-flex shrink-0 aspect-square ring-2 ring-default first:me-0 hover:z-10 transition-transform",

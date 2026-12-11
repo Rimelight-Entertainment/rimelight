@@ -35,7 +35,9 @@
   "keyboard": [],
   "strings": [],
   "theme": {
-    "slots": ["root"],
+    "slots": [
+      "root"
+    ],
     "base": {
       "root": "animate-spin shrink-0 rounded-full border-2 text-current border-current border-t-transparent"
     },
@@ -66,7 +68,10 @@
     }
   },
   "seed": {
-    "slintProps": ["size", "running", "ink"],
-    "notes": "Same concept."
+    "slintProps": [
+      "size",
+      "color"
+    ],
+    "notes": "Slint Spinner takes size and color. The running and ink props of the old seed are gone."
   }
 }

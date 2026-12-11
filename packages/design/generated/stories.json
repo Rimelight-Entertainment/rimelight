@@ -1976,9 +1976,7 @@
                 {
                   "kind": "component",
                   "component": "Label",
-                  "props": {
-                    "for": "username"
-                  },
+                  "props": {},
                   "forced": [],
                   "slots": {},
                   "children": "Username"

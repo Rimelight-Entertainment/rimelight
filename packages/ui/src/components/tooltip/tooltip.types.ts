@@ -63,11 +63,11 @@ export interface TooltipProps {
   /**
    * The element the tooltip is attached to. Caller places it.
    */
-  triggerSlot?: import("@solidjs/web").JSX.Element | undefined;
+  triggerSlot?: (ctx: { focused: boolean; hovered: boolean }) => import("@solidjs/web").JSX.Element;
   /**
-   * Rich content in place of `body`.
+   * Rich content in place of the `body` text. Renamed from `body`, which is the prop name.
    */
-  bodySlot?: import("@solidjs/web").JSX.Element | undefined;
+  contentSlot?: import("@solidjs/web").JSX.Element | undefined;
   /**
    * Fires when the tooltip opens or closes.
    */

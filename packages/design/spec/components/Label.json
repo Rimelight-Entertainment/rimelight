@@ -13,7 +13,11 @@
       "name": "for",
       "type": "string",
       "default": "",
-      "description": "Id of the control this label names."
+      "description": "Id of the control this label names.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "`for` is a Slint keyword; Slint labels are props on Field and Input."
     },
     {
       "name": "size",
@@ -46,7 +50,9 @@
   "keyboard": [],
   "strings": [],
   "theme": {
-    "slots": ["root"],
+    "slots": [
+      "root"
+    ],
     "base": {
       "root": "font-medium leading-none text-ink disabled:cursor-not-allowed disabled:opacity-70"
     },

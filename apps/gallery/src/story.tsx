@@ -216,8 +216,14 @@ export function Stage(props: StageProps) {
       const name = slot.getAttribute("data-slot") ?? "";
       slot.setAttribute("data-part", name.replace(/-([a-z0-9])/g, (_, c: string) => c.toUpperCase()));
     }
-    for (const forced of root.querySelectorAll<HTMLElement>('[data-forced="focus"]')) {
-      firstFocusable(forced)?.focus();
+    // Forced states (story data, not a component prop): the wrapper's first element is the component under test.
+    // focus moves focus; hover sets data-hover, which the themes read as `hover:`. A pressed state (`active`) has no
+    // data attribute in the state table (`data-active` is taken by rating and tabs), so the web gallery cannot force it.
+    for (const forced of root.querySelectorAll<HTMLElement>("[data-forced]")) {
+      const target = forced.firstElementChild as HTMLElement | null;
+      if (!target) continue;
+      if (forced.dataset.forced === "focus") firstFocusable(forced)?.focus();
+      if (forced.dataset.forced === "hover") target.setAttribute("data-hover", "");
     }
     runAfterRender(root, props.variant().afterRender);
     runSteps(root, props.variant().steps);

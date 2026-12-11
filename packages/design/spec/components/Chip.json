@@ -25,7 +25,12 @@
     {
       "name": "variant",
       "type": {
-        "enum": ["solid", "outline", "soft", "subtle"]
+        "enum": [
+          "solid",
+          "outline",
+          "soft",
+          "subtle"
+        ]
       },
       "default": "soft",
       "description": "Visual style."
@@ -53,6 +58,26 @@
       "type": "bool",
       "default": false,
       "description": "Not removable and not focusable."
+    },
+    {
+      "name": "ui",
+      "type": "ui",
+      "default": "",
+      "description": "Per-slot class overrides, merged over the theme.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "Object of class strings per slot; DOM only."
+    },
+    {
+      "name": "class",
+      "type": "class",
+      "default": "",
+      "description": "Extra classes on the root element.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "CSS class; DOM only."
     }
   ],
   "model": [],
@@ -72,12 +97,27 @@
     "state": "disabled sets the remove button disabled and removes it from the tab order."
   },
   "keyboard": [
-    { "keys": "Tab", "action": "focus", "note": "Moves focus to the remove button when removable and enabled." },
-    { "keys": "Enter Space", "action": "remove", "note": "Activates the remove button and fires remove." }
+    {
+      "keys": "Tab",
+      "action": "focus",
+      "note": "Moves focus to the remove button when removable and enabled. The focus-visible ring is on the remove slot."
+    },
+    {
+      "keys": "Enter Space",
+      "action": "remove",
+      "note": "Activates the remove button and fires remove."
+    }
   ],
-  "strings": ["chip.remove"],
+  "strings": [
+    "chip.remove"
+  ],
   "theme": {
-    "slots": ["root", "label", "remove", "removeIcon"],
+    "slots": [
+      "root",
+      "label",
+      "remove",
+      "removeIcon"
+    ],
     "base": {
       "root": "inline-flex items-center gap-1 max-w-full align-middle select-none rounded-md font-medium leading-none",
       "label": "truncate",
@@ -161,7 +201,12 @@
     }
   },
   "seed": {
-    "slintProps": ["label", "tone", "removable", "remove-label"],
+    "slintProps": [
+      "label",
+      "tone",
+      "removable",
+      "remove-label"
+    ],
     "notes": "Slint Tag renamed to Chip (tone becomes color). The on-sidebar flag is removed (D7). The corner overlay this spec used to hold is Avatar's indicator and badge (Avatar theme slots)."
   }
 }

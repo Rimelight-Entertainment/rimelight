@@ -10,7 +10,7 @@
       "tree": [
         { "layout": "row", "caption": "content", "children": [
           { "component": "Label", "children": "Display name" },
-          { "component": "Label", "props": { "for": "username" }, "children": "Username" }
+          { "component": "Label", "children": "Username" }
         ] },
         { "layout": "row", "caption": "sizes", "children": [
           { "component": "Label", "props": { "size": "xs" }, "children": "Label xs" },

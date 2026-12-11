@@ -8,13 +8,39 @@
   },
   "excluded": null,
   "description": "Slint-only: a ring with an arc from the top, for one fraction of a goal.",
-  "props": [],
+  "props": [
+    {
+      "name": "ui",
+      "type": "ui",
+      "default": "",
+      "description": "Per-slot class overrides, merged over the theme.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "Object of class strings per slot; DOM only."
+    },
+    {
+      "name": "class",
+      "type": "class",
+      "default": "",
+      "description": "Extra classes on the root element.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "CSS class; DOM only."
+    }
+  ],
   "slots": [],
   "events": [],
   "controlled": [],
   "theme": null,
   "seed": {
-    "slintProps": ["value", "colour", "centre-text", "thickness"],
+    "slintProps": [
+      "value",
+      "colour",
+      "centre-text",
+      "thickness"
+    ],
     "notes": "Slint-only: a ring with an arc from the top, for one fraction of a goal. Lives in chart.slint with the other charts."
   }
 }

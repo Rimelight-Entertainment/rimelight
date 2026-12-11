@@ -24,7 +24,13 @@
     {
       "name": "variant",
       "type": {
-        "enum": ["solid", "outline", "soft", "subtle", "ghost"]
+        "enum": [
+          "solid",
+          "outline",
+          "soft",
+          "subtle",
+          "ghost"
+        ]
       },
       "default": "solid",
       "description": "Visual style."
@@ -38,7 +44,11 @@
     {
       "name": "shape",
       "type": {
-        "enum": ["rounded", "pill", "square"]
+        "enum": [
+          "rounded",
+          "pill",
+          "square"
+        ]
       },
       "default": "rounded",
       "description": "Corner shape."
@@ -57,9 +67,9 @@
     },
     {
       "name": "avatar",
-      "type": "string",
+      "type": "image",
       "default": "",
-      "description": "Image URL shown before the label."
+      "description": "Image shown before the label. Platform note: a URL string on web, an `image` on Slint."
     }
   ],
   "model": [],
@@ -196,35 +206,50 @@
       },
       {
         "size": "xs",
-        "shape": ["rounded", "pill"],
+        "shape": [
+          "rounded",
+          "pill"
+        ],
         "class": {
           "root": "px-1 py-0.5"
         }
       },
       {
         "size": "sm",
-        "shape": ["rounded", "pill"],
+        "shape": [
+          "rounded",
+          "pill"
+        ],
         "class": {
           "root": "px-1.5 py-1"
         }
       },
       {
         "size": "md",
-        "shape": ["rounded", "pill"],
+        "shape": [
+          "rounded",
+          "pill"
+        ],
         "class": {
           "root": "px-2 py-1"
         }
       },
       {
         "size": "lg",
-        "shape": ["rounded", "pill"],
+        "shape": [
+          "rounded",
+          "pill"
+        ],
         "class": {
           "root": "px-2 py-1"
         }
       },
       {
         "size": "xl",
-        "shape": ["rounded", "pill"],
+        "shape": [
+          "rounded",
+          "pill"
+        ],
         "class": {
           "root": "px-2.5 py-1"
         }
@@ -287,7 +312,9 @@
     }
   },
   "seed": {
-    "slintProps": ["count", "dot", "max", "tone", "accessible-name"],
-    "notes": "Slint Badge also covers counts and dots."
+    "slintProps": [
+      "accessible-name"
+    ],
+    "notes": "Slint Badge is a static label. Counts and dots are the Avatar badge and StatusDot."
   }
 }

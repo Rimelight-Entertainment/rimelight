@@ -1049,9 +1049,9 @@
       "props": [
         {
           "name": "src",
-          "type": "string",
+          "type": "image",
           "default": "",
-          "description": "Image URL."
+          "description": "Image URL. Platform note: a string on web; an `image` on Slint, loaded from the URL by the app."
         },
         {
           "name": "alt",
@@ -1126,9 +1126,108 @@
           "type": "palette",
           "default": "primary",
           "description": "Colour of the indicator."
+        },
+        {
+          "name": "loading",
+          "type": {
+            "enum": ["lazy", "eager"]
+          },
+          "default": "eager",
+          "description": "Image loading strategy: `lazy` or `eager`. Empty uses the browser default.",
+          "platforms": ["web"],
+          "reason": "Image element attribute; the Slint image has no loading strategy."
+        },
+        {
+          "name": "referrerpolicy",
+          "type": "string",
+          "default": "",
+          "description": "Referrer policy used when fetching the image. Empty uses the browser default.",
+          "platforms": ["web"],
+          "reason": "Image element attribute; no Slint equivalent."
+        },
+        {
+          "name": "crossorigin",
+          "type": "string",
+          "default": "",
+          "description": "CORS setting used when fetching the image. Empty uses the browser default.",
+          "platforms": ["web"],
+          "reason": "Image element attribute; no Slint equivalent."
+        },
+        {
+          "name": "decoding",
+          "type": "string",
+          "default": "",
+          "description": "Image decoding hint (`sync`, `async`, `auto`). Empty uses the browser default.",
+          "platforms": ["web"],
+          "reason": "Image element attribute; no Slint equivalent."
+        },
+        {
+          "name": "height",
+          "type": "string",
+          "default": "",
+          "description": "Image height attribute. Empty uses the size token.",
+          "platforms": ["web"],
+          "reason": "Image element attribute; the size token sets the Slint size."
+        },
+        {
+          "name": "width",
+          "type": "string",
+          "default": "",
+          "description": "Image width attribute. Empty uses the size token.",
+          "platforms": ["web"],
+          "reason": "Image element attribute; the size token sets the Slint size."
+        },
+        {
+          "name": "sizes",
+          "type": "string",
+          "default": "",
+          "description": "Image sizes attribute for responsive sources.",
+          "platforms": ["web"],
+          "reason": "Image element attribute; no Slint equivalent."
+        },
+        {
+          "name": "srcset",
+          "type": "string",
+          "default": "",
+          "description": "Image srcset attribute for responsive sources.",
+          "platforms": ["web"],
+          "reason": "Image element attribute; no Slint equivalent."
+        },
+        {
+          "name": "usemap",
+          "type": "string",
+          "default": "",
+          "description": "Image usemap attribute.",
+          "platforms": ["web"],
+          "reason": "Image element attribute; no Slint equivalent."
         }
       ],
-      "slots": [],
+      "slots": [
+        {
+          "name": "icon",
+          "description": "Web only. Custom fallback content in place of `icon`.",
+          "platforms": ["web"],
+          "reason": "Custom DOM content; the Slint fallback is the icon prop."
+        },
+        {
+          "name": "fallback",
+          "description": "Web only. Custom fallback content (for example initials) in place of the text.",
+          "platforms": ["web"],
+          "reason": "Custom DOM content; the Slint fallback is the text prop."
+        },
+        {
+          "name": "badge",
+          "description": "Web only. Custom content in place of the `badge` text.",
+          "platforms": ["web"],
+          "reason": "Custom DOM content; Slint takes the badge text."
+        },
+        {
+          "name": "indicator",
+          "description": "Web only. Custom content in place of the `indicator` text.",
+          "platforms": ["web"],
+          "reason": "Custom DOM content; Slint takes the indicator text."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -1221,8 +1320,8 @@
         }
       },
       "seed": {
-        "slintProps": ["name", "initials", "source", "size", "presence"],
-        "notes": "Web has more image-load props; Slint presence dot is built in.\n\nindicator (2026-12-10, from the web Chip overlay) is not in Slint yet."
+        "slintProps": ["name", "initials", "source", "size"],
+        "notes": "Web has more image-load props (the web-only props here); Slint presence dot is built in.\n\nindicator (2026-12-10, from the web Chip overlay) is not in Slint yet."
       },
       "snippets": {
         "tsx": "<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLAvatar text={\"AS\"} alt={\"Ana Souza\"} size={\"xs\"} />\n  <RLAvatar text={\"AS\"} alt={\"Ana Souza\"} size={\"sm\"} />\n  <RLAvatar text={\"AS\"} alt={\"Ana Souza\"} size={\"md\"} />\n  <RLAvatar text={\"AS\"} alt={\"Ana Souza\"} size={\"lg\"} />\n  <RLAvatar text={\"AS\"} alt={\"Ana Souza\"} size={\"xl\"} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLAvatar text={\"BL\"} alt={\"Bruno Lima\"} color={\"primary\"} />\n  <RLAvatar text={\"BL\"} alt={\"Bruno Lima\"} color={\"neutral\"} />\n  <RLAvatar text={\"BL\"} alt={\"Bruno Lima\"} color={\"success\"} />\n  <RLAvatar text={\"BL\"} alt={\"Bruno Lima\"} color={\"error\"} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLAvatar text={\"E\"} alt={\"Eva\"} />\n  <RLAvatar icon={\"star\"} />\n  <RLAvatar />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLAvatar text={\"AL\"} alt={\"Alex\"} indicator={\"1\"} indicatorColor={\"warning\"} />\n  <RLAvatar text={\"JD\"} alt={\"John Doe\"} indicator={\"1\"} indicatorColor={\"error\"} indicatorPosition={\"bottom-left\"} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLAvatar text={\"TA\"} alt={\"Taylor\"} badge={\"3\"} badgeColor={\"primary\"} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLAvatar text={\"AS\"} alt={\"Ana Souza\"} title={\"Ana Souza\"} subtitle={\"Designer\"} />\n</div>",
@@ -1260,7 +1359,7 @@
           "name": "max",
           "type": "int",
           "default": 0,
-          "description": "Maximum avatars shown before the overflow count. 0 shows all."
+          "description": "Number of avatars shown. 0 shows all. The rest are an overflow count (+N), or the `more` slot."
         },
         {
           "name": "size",
@@ -1281,7 +1380,7 @@
           "fields": [
             {
               "name": "src",
-              "type": "string",
+              "type": "image",
               "default": ""
             },
             {
@@ -1362,7 +1461,7 @@
       },
       "snippets": {
         "tsx": "<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLAvatarGroup items={[{\"src\":\"\",\"alt\":\"Ana Souza\",\"text\":\"AS\",\"color\":\"primary\"},{\"src\":\"\",\"alt\":\"Bruno Lima\",\"text\":\"BL\",\"color\":\"success\"},{\"src\":\"\",\"alt\":\"Carla Mendes\",\"text\":\"CM\",\"color\":\"info\"},{\"src\":\"\",\"alt\":\"Dani Reis\",\"text\":\"DR\",\"color\":\"warning\"},{\"src\":\"\",\"alt\":\"Eva Costa\",\"text\":\"EC\",\"color\":\"error\"},{\"src\":\"\",\"alt\":\"Felipe Dias\",\"text\":\"FD\",\"color\":\"neutral\"}]} max={4} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLAvatarGroup items={[{\"src\":\"\",\"alt\":\"Ana Souza\",\"text\":\"AS\",\"color\":\"primary\"},{\"src\":\"\",\"alt\":\"Bruno Lima\",\"text\":\"BL\",\"color\":\"success\"},{\"src\":\"\",\"alt\":\"Carla Mendes\",\"text\":\"CM\",\"color\":\"info\"},{\"src\":\"\",\"alt\":\"Dani Reis\",\"text\":\"DR\",\"color\":\"warning\"},{\"src\":\"\",\"alt\":\"Eva Costa\",\"text\":\"EC\",\"color\":\"error\"},{\"src\":\"\",\"alt\":\"Felipe Dias\",\"text\":\"FD\",\"color\":\"neutral\"}]} max={2} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLAvatarGroup items={[{\"src\":\"\",\"alt\":\"Ana Souza\",\"text\":\"AS\",\"color\":\"primary\"},{\"src\":\"\",\"alt\":\"Bruno Lima\",\"text\":\"BL\",\"color\":\"success\"},{\"src\":\"\",\"alt\":\"Carla Mendes\",\"text\":\"CM\",\"color\":\"info\"},{\"src\":\"\",\"alt\":\"Dani Reis\",\"text\":\"DR\",\"color\":\"warning\"},{\"src\":\"\",\"alt\":\"Eva Costa\",\"text\":\"EC\",\"color\":\"error\"},{\"src\":\"\",\"alt\":\"Felipe Dias\",\"text\":\"FD\",\"color\":\"neutral\"}]} max={3} size={\"xs\"} />\n  <RLAvatarGroup items={[{\"src\":\"\",\"alt\":\"Ana Souza\",\"text\":\"AS\",\"color\":\"primary\"},{\"src\":\"\",\"alt\":\"Bruno Lima\",\"text\":\"BL\",\"color\":\"success\"},{\"src\":\"\",\"alt\":\"Carla Mendes\",\"text\":\"CM\",\"color\":\"info\"},{\"src\":\"\",\"alt\":\"Dani Reis\",\"text\":\"DR\",\"color\":\"warning\"},{\"src\":\"\",\"alt\":\"Eva Costa\",\"text\":\"EC\",\"color\":\"error\"},{\"src\":\"\",\"alt\":\"Felipe Dias\",\"text\":\"FD\",\"color\":\"neutral\"}]} max={3} size={\"sm\"} />\n  <RLAvatarGroup items={[{\"src\":\"\",\"alt\":\"Ana Souza\",\"text\":\"AS\",\"color\":\"primary\"},{\"src\":\"\",\"alt\":\"Bruno Lima\",\"text\":\"BL\",\"color\":\"success\"},{\"src\":\"\",\"alt\":\"Carla Mendes\",\"text\":\"CM\",\"color\":\"info\"},{\"src\":\"\",\"alt\":\"Dani Reis\",\"text\":\"DR\",\"color\":\"warning\"},{\"src\":\"\",\"alt\":\"Eva Costa\",\"text\":\"EC\",\"color\":\"error\"},{\"src\":\"\",\"alt\":\"Felipe Dias\",\"text\":\"FD\",\"color\":\"neutral\"}]} max={3} size={\"md\"} />\n  <RLAvatarGroup items={[{\"src\":\"\",\"alt\":\"Ana Souza\",\"text\":\"AS\",\"color\":\"primary\"},{\"src\":\"\",\"alt\":\"Bruno Lima\",\"text\":\"BL\",\"color\":\"success\"},{\"src\":\"\",\"alt\":\"Carla Mendes\",\"text\":\"CM\",\"color\":\"info\"},{\"src\":\"\",\"alt\":\"Dani Reis\",\"text\":\"DR\",\"color\":\"warning\"},{\"src\":\"\",\"alt\":\"Eva Costa\",\"text\":\"EC\",\"color\":\"error\"},{\"src\":\"\",\"alt\":\"Felipe Dias\",\"text\":\"FD\",\"color\":\"neutral\"}]} max={3} size={\"lg\"} />\n  <RLAvatarGroup items={[{\"src\":\"\",\"alt\":\"Ana Souza\",\"text\":\"AS\",\"color\":\"primary\"},{\"src\":\"\",\"alt\":\"Bruno Lima\",\"text\":\"BL\",\"color\":\"success\"},{\"src\":\"\",\"alt\":\"Carla Mendes\",\"text\":\"CM\",\"color\":\"info\"},{\"src\":\"\",\"alt\":\"Dani Reis\",\"text\":\"DR\",\"color\":\"warning\"},{\"src\":\"\",\"alt\":\"Eva Costa\",\"text\":\"EC\",\"color\":\"error\"},{\"src\":\"\",\"alt\":\"Felipe Dias\",\"text\":\"FD\",\"color\":\"neutral\"}]} max={3} size={\"xl\"} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLAvatarGroup items={[{\"src\":\"\",\"alt\":\"Ana Souza\",\"text\":\"AS\",\"color\":\"primary\"},{\"src\":\"\",\"alt\":\"Bruno Lima\",\"text\":\"BL\",\"color\":\"success\"},{\"src\":\"\",\"alt\":\"Carla Mendes\",\"text\":\"CM\",\"color\":\"info\"},{\"src\":\"\",\"alt\":\"Dani Reis\",\"text\":\"DR\",\"color\":\"warning\"},{\"src\":\"\",\"alt\":\"Eva Costa\",\"text\":\"EC\",\"color\":\"error\"},{\"src\":\"\",\"alt\":\"Felipe Dias\",\"text\":\"FD\",\"color\":\"neutral\"}]} max={4} color={\"success\"} />\n</div>",
-        "slint": "VerticalLayout {\n    spacing: 6px;\n    Text { text: \"fits (4 of 6, max 4)\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        AvatarGroup {\n            items: [{ src: \"\", alt: \"Ana Souza\", text: \"AS\", color: UiPalette.primary }, { src: \"\", alt: \"Bruno Lima\", text: \"BL\", color: UiPalette.success }, { src: \"\", alt: \"Carla Mendes\", text: \"CM\", color: UiPalette.info }, { src: \"\", alt: \"Dani Reis\", text: \"DR\", color: UiPalette.warning }, { src: \"\", alt: \"Eva Costa\", text: \"EC\", color: UiPalette.error }, { src: \"\", alt: \"Felipe Dias\", text: \"FD\", color: UiPalette.neutral }];\n            max: 4;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    Text { text: \"overflow (6, max 2)\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        AvatarGroup {\n            items: [{ src: \"\", alt: \"Ana Souza\", text: \"AS\", color: UiPalette.primary }, { src: \"\", alt: \"Bruno Lima\", text: \"BL\", color: UiPalette.success }, { src: \"\", alt: \"Carla Mendes\", text: \"CM\", color: UiPalette.info }, { src: \"\", alt: \"Dani Reis\", text: \"DR\", color: UiPalette.warning }, { src: \"\", alt: \"Eva Costa\", text: \"EC\", color: UiPalette.error }, { src: \"\", alt: \"Felipe Dias\", text: \"FD\", color: UiPalette.neutral }];\n            max: 2;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    Text { text: \"sizes (max 3)\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        AvatarGroup {\n            items: [{ src: \"\", alt: \"Ana Souza\", text: \"AS\", color: UiPalette.primary }, { src: \"\", alt: \"Bruno Lima\", text: \"BL\", color: UiPalette.success }, { src: \"\", alt: \"Carla Mendes\", text: \"CM\", color: UiPalette.info }, { src: \"\", alt: \"Dani Reis\", text: \"DR\", color: UiPalette.warning }, { src: \"\", alt: \"Eva Costa\", text: \"EC\", color: UiPalette.error }, { src: \"\", alt: \"Felipe Dias\", text: \"FD\", color: UiPalette.neutral }];\n            max: 3;\n            size: Size.xs;\n        }\n        AvatarGroup {\n            items: [{ src: \"\", alt: \"Ana Souza\", text: \"AS\", color: UiPalette.primary }, { src: \"\", alt: \"Bruno Lima\", text: \"BL\", color: UiPalette.success }, { src: \"\", alt: \"Carla Mendes\", text: \"CM\", color: UiPalette.info }, { src: \"\", alt: \"Dani Reis\", text: \"DR\", color: UiPalette.warning }, { src: \"\", alt: \"Eva Costa\", text: \"EC\", color: UiPalette.error }, { src: \"\", alt: \"Felipe Dias\", text: \"FD\", color: UiPalette.neutral }];\n            max: 3;\n            size: Size.sm;\n        }\n        AvatarGroup {\n            items: [{ src: \"\", alt: \"Ana Souza\", text: \"AS\", color: UiPalette.primary }, { src: \"\", alt: \"Bruno Lima\", text: \"BL\", color: UiPalette.success }, { src: \"\", alt: \"Carla Mendes\", text: \"CM\", color: UiPalette.info }, { src: \"\", alt: \"Dani Reis\", text: \"DR\", color: UiPalette.warning }, { src: \"\", alt: \"Eva Costa\", text: \"EC\", color: UiPalette.error }, { src: \"\", alt: \"Felipe Dias\", text: \"FD\", color: UiPalette.neutral }];\n            max: 3;\n            size: Size.md;\n        }\n        AvatarGroup {\n            items: [{ src: \"\", alt: \"Ana Souza\", text: \"AS\", color: UiPalette.primary }, { src: \"\", alt: \"Bruno Lima\", text: \"BL\", color: UiPalette.success }, { src: \"\", alt: \"Carla Mendes\", text: \"CM\", color: UiPalette.info }, { src: \"\", alt: \"Dani Reis\", text: \"DR\", color: UiPalette.warning }, { src: \"\", alt: \"Eva Costa\", text: \"EC\", color: UiPalette.error }, { src: \"\", alt: \"Felipe Dias\", text: \"FD\", color: UiPalette.neutral }];\n            max: 3;\n            size: Size.lg;\n        }\n        AvatarGroup {\n            items: [{ src: \"\", alt: \"Ana Souza\", text: \"AS\", color: UiPalette.primary }, { src: \"\", alt: \"Bruno Lima\", text: \"BL\", color: UiPalette.success }, { src: \"\", alt: \"Carla Mendes\", text: \"CM\", color: UiPalette.info }, { src: \"\", alt: \"Dani Reis\", text: \"DR\", color: UiPalette.warning }, { src: \"\", alt: \"Eva Costa\", text: \"EC\", color: UiPalette.error }, { src: \"\", alt: \"Felipe Dias\", text: \"FD\", color: UiPalette.neutral }];\n            max: 3;\n            size: Size.xl;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    Text { text: \"color\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        AvatarGroup {\n            items: [{ src: \"\", alt: \"Ana Souza\", text: \"AS\", color: UiPalette.primary }, { src: \"\", alt: \"Bruno Lima\", text: \"BL\", color: UiPalette.success }, { src: \"\", alt: \"Carla Mendes\", text: \"CM\", color: UiPalette.info }, { src: \"\", alt: \"Dani Reis\", text: \"DR\", color: UiPalette.warning }, { src: \"\", alt: \"Eva Costa\", text: \"EC\", color: UiPalette.error }, { src: \"\", alt: \"Felipe Dias\", text: \"FD\", color: UiPalette.neutral }];\n            max: 4;\n            color: UiPalette.success;\n        }\n    }\n}"
+        "slint": "VerticalLayout {\n    spacing: 6px;\n    Text { text: \"fits (4 of 6, max 4)\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        AvatarGroup {\n            items: [{ src: @image-url(\"\"), alt: \"Ana Souza\", text: \"AS\", color: UiPalette.primary }, { src: @image-url(\"\"), alt: \"Bruno Lima\", text: \"BL\", color: UiPalette.success }, { src: @image-url(\"\"), alt: \"Carla Mendes\", text: \"CM\", color: UiPalette.info }, { src: @image-url(\"\"), alt: \"Dani Reis\", text: \"DR\", color: UiPalette.warning }, { src: @image-url(\"\"), alt: \"Eva Costa\", text: \"EC\", color: UiPalette.error }, { src: @image-url(\"\"), alt: \"Felipe Dias\", text: \"FD\", color: UiPalette.neutral }];\n            max: 4;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    Text { text: \"overflow (6, max 2)\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        AvatarGroup {\n            items: [{ src: @image-url(\"\"), alt: \"Ana Souza\", text: \"AS\", color: UiPalette.primary }, { src: @image-url(\"\"), alt: \"Bruno Lima\", text: \"BL\", color: UiPalette.success }, { src: @image-url(\"\"), alt: \"Carla Mendes\", text: \"CM\", color: UiPalette.info }, { src: @image-url(\"\"), alt: \"Dani Reis\", text: \"DR\", color: UiPalette.warning }, { src: @image-url(\"\"), alt: \"Eva Costa\", text: \"EC\", color: UiPalette.error }, { src: @image-url(\"\"), alt: \"Felipe Dias\", text: \"FD\", color: UiPalette.neutral }];\n            max: 2;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    Text { text: \"sizes (max 3)\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        AvatarGroup {\n            items: [{ src: @image-url(\"\"), alt: \"Ana Souza\", text: \"AS\", color: UiPalette.primary }, { src: @image-url(\"\"), alt: \"Bruno Lima\", text: \"BL\", color: UiPalette.success }, { src: @image-url(\"\"), alt: \"Carla Mendes\", text: \"CM\", color: UiPalette.info }, { src: @image-url(\"\"), alt: \"Dani Reis\", text: \"DR\", color: UiPalette.warning }, { src: @image-url(\"\"), alt: \"Eva Costa\", text: \"EC\", color: UiPalette.error }, { src: @image-url(\"\"), alt: \"Felipe Dias\", text: \"FD\", color: UiPalette.neutral }];\n            max: 3;\n            size: Size.xs;\n        }\n        AvatarGroup {\n            items: [{ src: @image-url(\"\"), alt: \"Ana Souza\", text: \"AS\", color: UiPalette.primary }, { src: @image-url(\"\"), alt: \"Bruno Lima\", text: \"BL\", color: UiPalette.success }, { src: @image-url(\"\"), alt: \"Carla Mendes\", text: \"CM\", color: UiPalette.info }, { src: @image-url(\"\"), alt: \"Dani Reis\", text: \"DR\", color: UiPalette.warning }, { src: @image-url(\"\"), alt: \"Eva Costa\", text: \"EC\", color: UiPalette.error }, { src: @image-url(\"\"), alt: \"Felipe Dias\", text: \"FD\", color: UiPalette.neutral }];\n            max: 3;\n            size: Size.sm;\n        }\n        AvatarGroup {\n            items: [{ src: @image-url(\"\"), alt: \"Ana Souza\", text: \"AS\", color: UiPalette.primary }, { src: @image-url(\"\"), alt: \"Bruno Lima\", text: \"BL\", color: UiPalette.success }, { src: @image-url(\"\"), alt: \"Carla Mendes\", text: \"CM\", color: UiPalette.info }, { src: @image-url(\"\"), alt: \"Dani Reis\", text: \"DR\", color: UiPalette.warning }, { src: @image-url(\"\"), alt: \"Eva Costa\", text: \"EC\", color: UiPalette.error }, { src: @image-url(\"\"), alt: \"Felipe Dias\", text: \"FD\", color: UiPalette.neutral }];\n            max: 3;\n            size: Size.md;\n        }\n        AvatarGroup {\n            items: [{ src: @image-url(\"\"), alt: \"Ana Souza\", text: \"AS\", color: UiPalette.primary }, { src: @image-url(\"\"), alt: \"Bruno Lima\", text: \"BL\", color: UiPalette.success }, { src: @image-url(\"\"), alt: \"Carla Mendes\", text: \"CM\", color: UiPalette.info }, { src: @image-url(\"\"), alt: \"Dani Reis\", text: \"DR\", color: UiPalette.warning }, { src: @image-url(\"\"), alt: \"Eva Costa\", text: \"EC\", color: UiPalette.error }, { src: @image-url(\"\"), alt: \"Felipe Dias\", text: \"FD\", color: UiPalette.neutral }];\n            max: 3;\n            size: Size.lg;\n        }\n        AvatarGroup {\n            items: [{ src: @image-url(\"\"), alt: \"Ana Souza\", text: \"AS\", color: UiPalette.primary }, { src: @image-url(\"\"), alt: \"Bruno Lima\", text: \"BL\", color: UiPalette.success }, { src: @image-url(\"\"), alt: \"Carla Mendes\", text: \"CM\", color: UiPalette.info }, { src: @image-url(\"\"), alt: \"Dani Reis\", text: \"DR\", color: UiPalette.warning }, { src: @image-url(\"\"), alt: \"Eva Costa\", text: \"EC\", color: UiPalette.error }, { src: @image-url(\"\"), alt: \"Felipe Dias\", text: \"FD\", color: UiPalette.neutral }];\n            max: 3;\n            size: Size.xl;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    Text { text: \"color\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        AvatarGroup {\n            items: [{ src: @image-url(\"\"), alt: \"Ana Souza\", text: \"AS\", color: UiPalette.primary }, { src: @image-url(\"\"), alt: \"Bruno Lima\", text: \"BL\", color: UiPalette.success }, { src: @image-url(\"\"), alt: \"Carla Mendes\", text: \"CM\", color: UiPalette.info }, { src: @image-url(\"\"), alt: \"Dani Reis\", text: \"DR\", color: UiPalette.warning }, { src: @image-url(\"\"), alt: \"Eva Costa\", text: \"EC\", color: UiPalette.error }, { src: @image-url(\"\"), alt: \"Felipe Dias\", text: \"FD\", color: UiPalette.neutral }];\n            max: 4;\n            color: UiPalette.success;\n        }\n    }\n}"
       },
       "stories": ["components/avatar-group"],
       "examples": [
@@ -1371,35 +1470,9 @@
           "variant": "default",
           "title": "Avatar group: Default",
           "tsx": "<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLAvatarGroup items={[{\"src\":\"\",\"alt\":\"Ana Souza\",\"text\":\"AS\",\"color\":\"primary\"},{\"src\":\"\",\"alt\":\"Bruno Lima\",\"text\":\"BL\",\"color\":\"success\"},{\"src\":\"\",\"alt\":\"Carla Mendes\",\"text\":\"CM\",\"color\":\"info\"},{\"src\":\"\",\"alt\":\"Dani Reis\",\"text\":\"DR\",\"color\":\"warning\"},{\"src\":\"\",\"alt\":\"Eva Costa\",\"text\":\"EC\",\"color\":\"error\"},{\"src\":\"\",\"alt\":\"Felipe Dias\",\"text\":\"FD\",\"color\":\"neutral\"}]} max={4} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLAvatarGroup items={[{\"src\":\"\",\"alt\":\"Ana Souza\",\"text\":\"AS\",\"color\":\"primary\"},{\"src\":\"\",\"alt\":\"Bruno Lima\",\"text\":\"BL\",\"color\":\"success\"},{\"src\":\"\",\"alt\":\"Carla Mendes\",\"text\":\"CM\",\"color\":\"info\"},{\"src\":\"\",\"alt\":\"Dani Reis\",\"text\":\"DR\",\"color\":\"warning\"},{\"src\":\"\",\"alt\":\"Eva Costa\",\"text\":\"EC\",\"color\":\"error\"},{\"src\":\"\",\"alt\":\"Felipe Dias\",\"text\":\"FD\",\"color\":\"neutral\"}]} max={2} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLAvatarGroup items={[{\"src\":\"\",\"alt\":\"Ana Souza\",\"text\":\"AS\",\"color\":\"primary\"},{\"src\":\"\",\"alt\":\"Bruno Lima\",\"text\":\"BL\",\"color\":\"success\"},{\"src\":\"\",\"alt\":\"Carla Mendes\",\"text\":\"CM\",\"color\":\"info\"},{\"src\":\"\",\"alt\":\"Dani Reis\",\"text\":\"DR\",\"color\":\"warning\"},{\"src\":\"\",\"alt\":\"Eva Costa\",\"text\":\"EC\",\"color\":\"error\"},{\"src\":\"\",\"alt\":\"Felipe Dias\",\"text\":\"FD\",\"color\":\"neutral\"}]} max={3} size={\"xs\"} />\n  <RLAvatarGroup items={[{\"src\":\"\",\"alt\":\"Ana Souza\",\"text\":\"AS\",\"color\":\"primary\"},{\"src\":\"\",\"alt\":\"Bruno Lima\",\"text\":\"BL\",\"color\":\"success\"},{\"src\":\"\",\"alt\":\"Carla Mendes\",\"text\":\"CM\",\"color\":\"info\"},{\"src\":\"\",\"alt\":\"Dani Reis\",\"text\":\"DR\",\"color\":\"warning\"},{\"src\":\"\",\"alt\":\"Eva Costa\",\"text\":\"EC\",\"color\":\"error\"},{\"src\":\"\",\"alt\":\"Felipe Dias\",\"text\":\"FD\",\"color\":\"neutral\"}]} max={3} size={\"sm\"} />\n  <RLAvatarGroup items={[{\"src\":\"\",\"alt\":\"Ana Souza\",\"text\":\"AS\",\"color\":\"primary\"},{\"src\":\"\",\"alt\":\"Bruno Lima\",\"text\":\"BL\",\"color\":\"success\"},{\"src\":\"\",\"alt\":\"Carla Mendes\",\"text\":\"CM\",\"color\":\"info\"},{\"src\":\"\",\"alt\":\"Dani Reis\",\"text\":\"DR\",\"color\":\"warning\"},{\"src\":\"\",\"alt\":\"Eva Costa\",\"text\":\"EC\",\"color\":\"error\"},{\"src\":\"\",\"alt\":\"Felipe Dias\",\"text\":\"FD\",\"color\":\"neutral\"}]} max={3} size={\"md\"} />\n  <RLAvatarGroup items={[{\"src\":\"\",\"alt\":\"Ana Souza\",\"text\":\"AS\",\"color\":\"primary\"},{\"src\":\"\",\"alt\":\"Bruno Lima\",\"text\":\"BL\",\"color\":\"success\"},{\"src\":\"\",\"alt\":\"Carla Mendes\",\"text\":\"CM\",\"color\":\"info\"},{\"src\":\"\",\"alt\":\"Dani Reis\",\"text\":\"DR\",\"color\":\"warning\"},{\"src\":\"\",\"alt\":\"Eva Costa\",\"text\":\"EC\",\"color\":\"error\"},{\"src\":\"\",\"alt\":\"Felipe Dias\",\"text\":\"FD\",\"color\":\"neutral\"}]} max={3} size={\"lg\"} />\n  <RLAvatarGroup items={[{\"src\":\"\",\"alt\":\"Ana Souza\",\"text\":\"AS\",\"color\":\"primary\"},{\"src\":\"\",\"alt\":\"Bruno Lima\",\"text\":\"BL\",\"color\":\"success\"},{\"src\":\"\",\"alt\":\"Carla Mendes\",\"text\":\"CM\",\"color\":\"info\"},{\"src\":\"\",\"alt\":\"Dani Reis\",\"text\":\"DR\",\"color\":\"warning\"},{\"src\":\"\",\"alt\":\"Eva Costa\",\"text\":\"EC\",\"color\":\"error\"},{\"src\":\"\",\"alt\":\"Felipe Dias\",\"text\":\"FD\",\"color\":\"neutral\"}]} max={3} size={\"xl\"} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLAvatarGroup items={[{\"src\":\"\",\"alt\":\"Ana Souza\",\"text\":\"AS\",\"color\":\"primary\"},{\"src\":\"\",\"alt\":\"Bruno Lima\",\"text\":\"BL\",\"color\":\"success\"},{\"src\":\"\",\"alt\":\"Carla Mendes\",\"text\":\"CM\",\"color\":\"info\"},{\"src\":\"\",\"alt\":\"Dani Reis\",\"text\":\"DR\",\"color\":\"warning\"},{\"src\":\"\",\"alt\":\"Eva Costa\",\"text\":\"EC\",\"color\":\"error\"},{\"src\":\"\",\"alt\":\"Felipe Dias\",\"text\":\"FD\",\"color\":\"neutral\"}]} max={4} color={\"success\"} />\n</div>",
-          "slint": "VerticalLayout {\n    spacing: 6px;\n    Text { text: \"fits (4 of 6, max 4)\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        AvatarGroup {\n            items: [{ src: \"\", alt: \"Ana Souza\", text: \"AS\", color: UiPalette.primary }, { src: \"\", alt: \"Bruno Lima\", text: \"BL\", color: UiPalette.success }, { src: \"\", alt: \"Carla Mendes\", text: \"CM\", color: UiPalette.info }, { src: \"\", alt: \"Dani Reis\", text: \"DR\", color: UiPalette.warning }, { src: \"\", alt: \"Eva Costa\", text: \"EC\", color: UiPalette.error }, { src: \"\", alt: \"Felipe Dias\", text: \"FD\", color: UiPalette.neutral }];\n            max: 4;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    Text { text: \"overflow (6, max 2)\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        AvatarGroup {\n            items: [{ src: \"\", alt: \"Ana Souza\", text: \"AS\", color: UiPalette.primary }, { src: \"\", alt: \"Bruno Lima\", text: \"BL\", color: UiPalette.success }, { src: \"\", alt: \"Carla Mendes\", text: \"CM\", color: UiPalette.info }, { src: \"\", alt: \"Dani Reis\", text: \"DR\", color: UiPalette.warning }, { src: \"\", alt: \"Eva Costa\", text: \"EC\", color: UiPalette.error }, { src: \"\", alt: \"Felipe Dias\", text: \"FD\", color: UiPalette.neutral }];\n            max: 2;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    Text { text: \"sizes (max 3)\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        AvatarGroup {\n            items: [{ src: \"\", alt: \"Ana Souza\", text: \"AS\", color: UiPalette.primary }, { src: \"\", alt: \"Bruno Lima\", text: \"BL\", color: UiPalette.success }, { src: \"\", alt: \"Carla Mendes\", text: \"CM\", color: UiPalette.info }, { src: \"\", alt: \"Dani Reis\", text: \"DR\", color: UiPalette.warning }, { src: \"\", alt: \"Eva Costa\", text: \"EC\", color: UiPalette.error }, { src: \"\", alt: \"Felipe Dias\", text: \"FD\", color: UiPalette.neutral }];\n            max: 3;\n            size: Size.xs;\n        }\n        AvatarGroup {\n            items: [{ src: \"\", alt: \"Ana Souza\", text: \"AS\", color: UiPalette.primary }, { src: \"\", alt: \"Bruno Lima\", text: \"BL\", color: UiPalette.success }, { src: \"\", alt: \"Carla Mendes\", text: \"CM\", color: UiPalette.info }, { src: \"\", alt: \"Dani Reis\", text: \"DR\", color: UiPalette.warning }, { src: \"\", alt: \"Eva Costa\", text: \"EC\", color: UiPalette.error }, { src: \"\", alt: \"Felipe Dias\", text: \"FD\", color: UiPalette.neutral }];\n            max: 3;\n            size: Size.sm;\n        }\n        AvatarGroup {\n            items: [{ src: \"\", alt: \"Ana Souza\", text: \"AS\", color: UiPalette.primary }, { src: \"\", alt: \"Bruno Lima\", text: \"BL\", color: UiPalette.success }, { src: \"\", alt: \"Carla Mendes\", text: \"CM\", color: UiPalette.info }, { src: \"\", alt: \"Dani Reis\", text: \"DR\", color: UiPalette.warning }, { src: \"\", alt: \"Eva Costa\", text: \"EC\", color: UiPalette.error }, { src: \"\", alt: \"Felipe Dias\", text: \"FD\", color: UiPalette.neutral }];\n            max: 3;\n            size: Size.md;\n        }\n        AvatarGroup {\n            items: [{ src: \"\", alt: \"Ana Souza\", text: \"AS\", color: UiPalette.primary }, { src: \"\", alt: \"Bruno Lima\", text: \"BL\", color: UiPalette.success }, { src: \"\", alt: \"Carla Mendes\", text: \"CM\", color: UiPalette.info }, { src: \"\", alt: \"Dani Reis\", text: \"DR\", color: UiPalette.warning }, { src: \"\", alt: \"Eva Costa\", text: \"EC\", color: UiPalette.error }, { src: \"\", alt: \"Felipe Dias\", text: \"FD\", color: UiPalette.neutral }];\n            max: 3;\n            size: Size.lg;\n        }\n        AvatarGroup {\n            items: [{ src: \"\", alt: \"Ana Souza\", text: \"AS\", color: UiPalette.primary }, { src: \"\", alt: \"Bruno Lima\", text: \"BL\", color: UiPalette.success }, { src: \"\", alt: \"Carla Mendes\", text: \"CM\", color: UiPalette.info }, { src: \"\", alt: \"Dani Reis\", text: \"DR\", color: UiPalette.warning }, { src: \"\", alt: \"Eva Costa\", text: \"EC\", color: UiPalette.error }, { src: \"\", alt: \"Felipe Dias\", text: \"FD\", color: UiPalette.neutral }];\n            max: 3;\n            size: Size.xl;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    Text { text: \"color\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        AvatarGroup {\n            items: [{ src: \"\", alt: \"Ana Souza\", text: \"AS\", color: UiPalette.primary }, { src: \"\", alt: \"Bruno Lima\", text: \"BL\", color: UiPalette.success }, { src: \"\", alt: \"Carla Mendes\", text: \"CM\", color: UiPalette.info }, { src: \"\", alt: \"Dani Reis\", text: \"DR\", color: UiPalette.warning }, { src: \"\", alt: \"Eva Costa\", text: \"EC\", color: UiPalette.error }, { src: \"\", alt: \"Felipe Dias\", text: \"FD\", color: UiPalette.neutral }];\n            max: 4;\n            color: UiPalette.success;\n        }\n    }\n}"
+          "slint": "VerticalLayout {\n    spacing: 6px;\n    Text { text: \"fits (4 of 6, max 4)\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        AvatarGroup {\n            items: [{ src: @image-url(\"\"), alt: \"Ana Souza\", text: \"AS\", color: UiPalette.primary }, { src: @image-url(\"\"), alt: \"Bruno Lima\", text: \"BL\", color: UiPalette.success }, { src: @image-url(\"\"), alt: \"Carla Mendes\", text: \"CM\", color: UiPalette.info }, { src: @image-url(\"\"), alt: \"Dani Reis\", text: \"DR\", color: UiPalette.warning }, { src: @image-url(\"\"), alt: \"Eva Costa\", text: \"EC\", color: UiPalette.error }, { src: @image-url(\"\"), alt: \"Felipe Dias\", text: \"FD\", color: UiPalette.neutral }];\n            max: 4;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    Text { text: \"overflow (6, max 2)\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        AvatarGroup {\n            items: [{ src: @image-url(\"\"), alt: \"Ana Souza\", text: \"AS\", color: UiPalette.primary }, { src: @image-url(\"\"), alt: \"Bruno Lima\", text: \"BL\", color: UiPalette.success }, { src: @image-url(\"\"), alt: \"Carla Mendes\", text: \"CM\", color: UiPalette.info }, { src: @image-url(\"\"), alt: \"Dani Reis\", text: \"DR\", color: UiPalette.warning }, { src: @image-url(\"\"), alt: \"Eva Costa\", text: \"EC\", color: UiPalette.error }, { src: @image-url(\"\"), alt: \"Felipe Dias\", text: \"FD\", color: UiPalette.neutral }];\n            max: 2;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    Text { text: \"sizes (max 3)\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        AvatarGroup {\n            items: [{ src: @image-url(\"\"), alt: \"Ana Souza\", text: \"AS\", color: UiPalette.primary }, { src: @image-url(\"\"), alt: \"Bruno Lima\", text: \"BL\", color: UiPalette.success }, { src: @image-url(\"\"), alt: \"Carla Mendes\", text: \"CM\", color: UiPalette.info }, { src: @image-url(\"\"), alt: \"Dani Reis\", text: \"DR\", color: UiPalette.warning }, { src: @image-url(\"\"), alt: \"Eva Costa\", text: \"EC\", color: UiPalette.error }, { src: @image-url(\"\"), alt: \"Felipe Dias\", text: \"FD\", color: UiPalette.neutral }];\n            max: 3;\n            size: Size.xs;\n        }\n        AvatarGroup {\n            items: [{ src: @image-url(\"\"), alt: \"Ana Souza\", text: \"AS\", color: UiPalette.primary }, { src: @image-url(\"\"), alt: \"Bruno Lima\", text: \"BL\", color: UiPalette.success }, { src: @image-url(\"\"), alt: \"Carla Mendes\", text: \"CM\", color: UiPalette.info }, { src: @image-url(\"\"), alt: \"Dani Reis\", text: \"DR\", color: UiPalette.warning }, { src: @image-url(\"\"), alt: \"Eva Costa\", text: \"EC\", color: UiPalette.error }, { src: @image-url(\"\"), alt: \"Felipe Dias\", text: \"FD\", color: UiPalette.neutral }];\n            max: 3;\n            size: Size.sm;\n        }\n        AvatarGroup {\n            items: [{ src: @image-url(\"\"), alt: \"Ana Souza\", text: \"AS\", color: UiPalette.primary }, { src: @image-url(\"\"), alt: \"Bruno Lima\", text: \"BL\", color: UiPalette.success }, { src: @image-url(\"\"), alt: \"Carla Mendes\", text: \"CM\", color: UiPalette.info }, { src: @image-url(\"\"), alt: \"Dani Reis\", text: \"DR\", color: UiPalette.warning }, { src: @image-url(\"\"), alt: \"Eva Costa\", text: \"EC\", color: UiPalette.error }, { src: @image-url(\"\"), alt: \"Felipe Dias\", text: \"FD\", color: UiPalette.neutral }];\n            max: 3;\n            size: Size.md;\n        }\n        AvatarGroup {\n            items: [{ src: @image-url(\"\"), alt: \"Ana Souza\", text: \"AS\", color: UiPalette.primary }, { src: @image-url(\"\"), alt: \"Bruno Lima\", text: \"BL\", color: UiPalette.success }, { src: @image-url(\"\"), alt: \"Carla Mendes\", text: \"CM\", color: UiPalette.info }, { src: @image-url(\"\"), alt: \"Dani Reis\", text: \"DR\", color: UiPalette.warning }, { src: @image-url(\"\"), alt: \"Eva Costa\", text: \"EC\", color: UiPalette.error }, { src: @image-url(\"\"), alt: \"Felipe Dias\", text: \"FD\", color: UiPalette.neutral }];\n            max: 3;\n            size: Size.lg;\n        }\n        AvatarGroup {\n            items: [{ src: @image-url(\"\"), alt: \"Ana Souza\", text: \"AS\", color: UiPalette.primary }, { src: @image-url(\"\"), alt: \"Bruno Lima\", text: \"BL\", color: UiPalette.success }, { src: @image-url(\"\"), alt: \"Carla Mendes\", text: \"CM\", color: UiPalette.info }, { src: @image-url(\"\"), alt: \"Dani Reis\", text: \"DR\", color: UiPalette.warning }, { src: @image-url(\"\"), alt: \"Eva Costa\", text: \"EC\", color: UiPalette.error }, { src: @image-url(\"\"), alt: \"Felipe Dias\", text: \"FD\", color: UiPalette.neutral }];\n            max: 3;\n            size: Size.xl;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    Text { text: \"color\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        AvatarGroup {\n            items: [{ src: @image-url(\"\"), alt: \"Ana Souza\", text: \"AS\", color: UiPalette.primary }, { src: @image-url(\"\"), alt: \"Bruno Lima\", text: \"BL\", color: UiPalette.success }, { src: @image-url(\"\"), alt: \"Carla Mendes\", text: \"CM\", color: UiPalette.info }, { src: @image-url(\"\"), alt: \"Dani Reis\", text: \"DR\", color: UiPalette.warning }, { src: @image-url(\"\"), alt: \"Eva Costa\", text: \"EC\", color: UiPalette.error }, { src: @image-url(\"\"), alt: \"Felipe Dias\", text: \"FD\", color: UiPalette.neutral }];\n            max: 4;\n            color: UiPalette.success;\n        }\n    }\n}"
         }
       ]
-    },
-    {
-      "name": "AvatarStack",
-      "category": "data",
-      "tier": 1,
-      "platforms": {
-        "web": "done",
-        "slint": "in-progress"
-      },
-      "excluded": null,
-      "description": "Same concept, overflow count in both.",
-      "props": [],
-      "slots": [],
-      "events": [],
-      "controlled": [],
-      "theme": null,
-      "seed": {
-        "slintProps": ["people", "max", "size"],
-        "notes": "Same concept, overflow count in both."
-      },
-      "snippets": {
-        "tsx": "<AvatarStack />",
-        "slint": "AvatarStack { }"
-      },
-      "stories": [],
-      "examples": []
     },
     {
       "name": "Badge",
@@ -1460,9 +1533,9 @@
         },
         {
           "name": "avatar",
-          "type": "string",
+          "type": "image",
           "default": "",
-          "description": "Image URL shown before the label."
+          "description": "Image shown before the label. Platform note: a URL string on web, an `image` on Slint."
         }
       ],
       "model": [],
@@ -1690,8 +1763,8 @@
         }
       },
       "seed": {
-        "slintProps": ["count", "dot", "max", "tone", "accessible-name"],
-        "notes": "Slint Badge also covers counts and dots."
+        "slintProps": ["accessible-name"],
+        "notes": "Slint Badge is a static label. Counts and dots are the Avatar badge and StatusDot."
       },
       "snippets": {
         "tsx": "<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLBadge label={\"Solid\"} variant={\"solid\"} />\n  <RLBadge label={\"Outline\"} variant={\"outline\"} />\n  <RLBadge label={\"Soft\"} variant={\"soft\"} />\n  <RLBadge label={\"Subtle\"} variant={\"subtle\"} />\n  <RLBadge label={\"Ghost\"} variant={\"ghost\"} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLBadge label={\"Primary\"} color={\"primary\"} />\n  <RLBadge label={\"Neutral\"} color={\"neutral\"} />\n  <RLBadge label={\"Info\"} color={\"info\"} />\n  <RLBadge label={\"Success\"} color={\"success\"} />\n  <RLBadge label={\"Warning\"} color={\"warning\"} />\n  <RLBadge label={\"Error\"} color={\"error\"} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLBadge label={\"Size xs\"} size={\"xs\"} />\n  <RLBadge label={\"Size sm\"} size={\"sm\"} />\n  <RLBadge label={\"Size md\"} size={\"md\"} />\n  <RLBadge label={\"Size lg\"} size={\"lg\"} />\n  <RLBadge label={\"Size xl\"} size={\"xl\"} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLBadge label={\"Rounded\"} shape={\"rounded\"} />\n  <RLBadge label={\"Pill\"} shape={\"pill\"} />\n  <RLBadge label={\"Square\"} shape={\"square\"} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLBadge label={\"Leading icon\"} leadingIcon={\"rocket\"} />\n  <RLBadge label={\"Trailing icon\"} trailingIcon={\"arrow-right\"} />\n  <RLBadge label={\"Both icons\"} leadingIcon={\"star\"} trailingIcon={\"check\"} />\n</div>",
@@ -3159,7 +3232,7 @@
       },
       "snippets": {
         "tsx": "<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLButton label={\"Solid\"} variant={\"solid\"} />\n  <RLButton label={\"Outline\"} variant={\"outline\"} />\n  <RLButton label={\"Soft\"} variant={\"soft\"} />\n  <RLButton label={\"Subtle\"} variant={\"subtle\"} />\n  <RLButton label={\"Ghost\"} variant={\"ghost\"} />\n  <RLButton label={\"Link\"} variant={\"link\"} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLButton label={\"Primary\"} color={\"primary\"} />\n  <RLButton label={\"Neutral\"} color={\"neutral\"} />\n  <RLButton label={\"Secondary\"} color={\"secondary\"} />\n  <RLButton label={\"Info\"} color={\"info\"} />\n  <RLButton label={\"Success\"} color={\"success\"} />\n  <RLButton label={\"Warning\"} color={\"warning\"} />\n  <RLButton label={\"Error\"} color={\"error\"} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLButton label={\"Size xs\"} size={\"xs\"} />\n  <RLButton label={\"Size sm\"} size={\"sm\"} />\n  <RLButton label={\"Size md\"} size={\"md\"} />\n  <RLButton label={\"Size lg\"} size={\"lg\"} />\n  <RLButton label={\"Size xl\"} size={\"xl\"} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLButton label={\"Rounded\"} shape={\"rounded\"} />\n  <RLButton label={\"Pill\"} shape={\"pill\"} />\n  <RLButton label={\"Square\"} shape={\"square\"} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLButton label={\"Search\"} leadingIcon={\"search\"} />\n  <RLButton label={\"Continue\"} trailingIcon={\"arrow-right\"} color={\"secondary\"} />\n  <RLButton icon={\"star\"} ariaLabel={\"Favorite\"} variant={\"subtle\"} color={\"warning\"} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLButton label={\"Loading\"} loading />\n  <RLButton label={\"Disabled\"} disabled />\n  <RLButton label={\"Active\"} active activeColor={\"success\"} activeVariant={\"solid\"} />\n  <RLButton label={\"Hover\"} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLButton label={\"Save\"} variant={\"solid\"} block />\n</div>",
-        "slint": "VerticalLayout {\n    spacing: 6px;\n    Text { text: \"variants\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Button {\n            label: \"Solid\";\n            variant: ButtonVariant.solid;\n        }\n        Button {\n            label: \"Outline\";\n            variant: ButtonVariant.outline;\n        }\n        Button {\n            label: \"Soft\";\n            variant: ButtonVariant.soft;\n        }\n        Button {\n            label: \"Subtle\";\n            variant: ButtonVariant.subtle;\n        }\n        Button {\n            label: \"Ghost\";\n            variant: ButtonVariant.ghost;\n        }\n        Button {\n            label: \"Link\";\n            variant: ButtonVariant.link;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    Text { text: \"colors\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Button {\n            label: \"Primary\";\n            color: UiPalette.primary;\n        }\n        Button {\n            label: \"Neutral\";\n            color: UiPalette.neutral;\n        }\n        Button {\n            label: \"Secondary\";\n            color: UiPalette.secondary;\n        }\n        Button {\n            label: \"Info\";\n            color: UiPalette.info;\n        }\n        Button {\n            label: \"Success\";\n            color: UiPalette.success;\n        }\n        Button {\n            label: \"Warning\";\n            color: UiPalette.warning;\n        }\n        Button {\n            label: \"Error\";\n            color: UiPalette.error;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    Text { text: \"sizes\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Button {\n            label: \"Size xs\";\n            size: Size.xs;\n        }\n        Button {\n            label: \"Size sm\";\n            size: Size.sm;\n        }\n        Button {\n            label: \"Size md\";\n            size: Size.md;\n        }\n        Button {\n            label: \"Size lg\";\n            size: Size.lg;\n        }\n        Button {\n            label: \"Size xl\";\n            size: Size.xl;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    Text { text: \"shapes\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Button {\n            label: \"Rounded\";\n            shape: ButtonShape.rounded;\n        }\n        Button {\n            label: \"Pill\";\n            shape: ButtonShape.pill;\n        }\n        Button {\n            label: \"Square\";\n            shape: ButtonShape.square;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    Text { text: \"icons\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Button {\n            label: \"Search\";\n            leading-icon: \"search\";\n        }\n        Button {\n            label: \"Continue\";\n            trailing-icon: \"arrow-right\";\n            color: UiPalette.secondary;\n        }\n        Button {\n            icon: \"star\";\n            aria-label: \"Favorite\";\n            variant: ButtonVariant.subtle;\n            color: UiPalette.warning;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    Text { text: \"states\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Button {\n            label: \"Loading\";\n            loading: true;\n        }\n        Button {\n            label: \"Disabled\";\n            disabled: true;\n        }\n        Button {\n            label: \"Active\";\n            active: true;\n            active-color: UiPalette.success;\n            active-variant: ButtonActiveVariant.solid;\n        }\n        Button {\n            label: \"Hover\";\n            forced-state: 1;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    Text { text: \"full width\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Button {\n            label: \"Save\";\n            variant: ButtonVariant.solid;\n            block: true;\n        }\n    }\n}"
+        "slint": "VerticalLayout {\n    spacing: 6px;\n    Text { text: \"variants\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Button {\n            label: \"Solid\";\n            variant: ButtonVariant.solid;\n        }\n        Button {\n            label: \"Outline\";\n            variant: ButtonVariant.outline;\n        }\n        Button {\n            label: \"Soft\";\n            variant: ButtonVariant.soft;\n        }\n        Button {\n            label: \"Subtle\";\n            variant: ButtonVariant.subtle;\n        }\n        Button {\n            label: \"Ghost\";\n            variant: ButtonVariant.ghost;\n        }\n        Button {\n            label: \"Link\";\n            variant: ButtonVariant.link;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    Text { text: \"colors\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Button {\n            label: \"Primary\";\n            color: UiPalette.primary;\n        }\n        Button {\n            label: \"Neutral\";\n            color: UiPalette.neutral;\n        }\n        Button {\n            label: \"Secondary\";\n            color: UiPalette.secondary;\n        }\n        Button {\n            label: \"Info\";\n            color: UiPalette.info;\n        }\n        Button {\n            label: \"Success\";\n            color: UiPalette.success;\n        }\n        Button {\n            label: \"Warning\";\n            color: UiPalette.warning;\n        }\n        Button {\n            label: \"Error\";\n            color: UiPalette.error;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    Text { text: \"sizes\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Button {\n            label: \"Size xs\";\n            size: Size.xs;\n        }\n        Button {\n            label: \"Size sm\";\n            size: Size.sm;\n        }\n        Button {\n            label: \"Size md\";\n            size: Size.md;\n        }\n        Button {\n            label: \"Size lg\";\n            size: Size.lg;\n        }\n        Button {\n            label: \"Size xl\";\n            size: Size.xl;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    Text { text: \"shapes\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Button {\n            label: \"Rounded\";\n            shape: ButtonShape.rounded;\n        }\n        Button {\n            label: \"Pill\";\n            shape: ButtonShape.pill;\n        }\n        Button {\n            label: \"Square\";\n            shape: ButtonShape.square;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    Text { text: \"icons\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Button {\n            label: \"Search\";\n            leading-icon: \"search\";\n        }\n        Button {\n            label: \"Continue\";\n            trailing-icon: \"arrow-right\";\n            color: UiPalette.secondary;\n        }\n        Button {\n            icon: \"star\";\n            aria-label: \"Favorite\";\n            variant: ButtonVariant.subtle;\n            color: UiPalette.warning;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    Text { text: \"states\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Button {\n            label: \"Loading\";\n            loading: true;\n        }\n        Button {\n            label: \"Disabled\";\n            disabled: true;\n        }\n        Button {\n            label: \"Active\";\n            active: true;\n            active-color: UiPalette.success;\n            active-variant: ButtonActiveVariant.solid;\n        }\n        Button {\n            label: \"Hover\";\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    Text { text: \"full width\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Button {\n            label: \"Save\";\n            variant: ButtonVariant.solid;\n            block: true;\n        }\n    }\n}"
       },
       "stories": ["components/button"],
       "examples": [
@@ -3168,7 +3241,7 @@
           "variant": "default",
           "title": "Button: Default",
           "tsx": "<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLButton label={\"Solid\"} variant={\"solid\"} />\n  <RLButton label={\"Outline\"} variant={\"outline\"} />\n  <RLButton label={\"Soft\"} variant={\"soft\"} />\n  <RLButton label={\"Subtle\"} variant={\"subtle\"} />\n  <RLButton label={\"Ghost\"} variant={\"ghost\"} />\n  <RLButton label={\"Link\"} variant={\"link\"} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLButton label={\"Primary\"} color={\"primary\"} />\n  <RLButton label={\"Neutral\"} color={\"neutral\"} />\n  <RLButton label={\"Secondary\"} color={\"secondary\"} />\n  <RLButton label={\"Info\"} color={\"info\"} />\n  <RLButton label={\"Success\"} color={\"success\"} />\n  <RLButton label={\"Warning\"} color={\"warning\"} />\n  <RLButton label={\"Error\"} color={\"error\"} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLButton label={\"Size xs\"} size={\"xs\"} />\n  <RLButton label={\"Size sm\"} size={\"sm\"} />\n  <RLButton label={\"Size md\"} size={\"md\"} />\n  <RLButton label={\"Size lg\"} size={\"lg\"} />\n  <RLButton label={\"Size xl\"} size={\"xl\"} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLButton label={\"Rounded\"} shape={\"rounded\"} />\n  <RLButton label={\"Pill\"} shape={\"pill\"} />\n  <RLButton label={\"Square\"} shape={\"square\"} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLButton label={\"Search\"} leadingIcon={\"search\"} />\n  <RLButton label={\"Continue\"} trailingIcon={\"arrow-right\"} color={\"secondary\"} />\n  <RLButton icon={\"star\"} ariaLabel={\"Favorite\"} variant={\"subtle\"} color={\"warning\"} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLButton label={\"Loading\"} loading />\n  <RLButton label={\"Disabled\"} disabled />\n  <RLButton label={\"Active\"} active activeColor={\"success\"} activeVariant={\"solid\"} />\n  <RLButton label={\"Hover\"} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLButton label={\"Save\"} variant={\"solid\"} block />\n</div>",
-          "slint": "VerticalLayout {\n    spacing: 6px;\n    Text { text: \"variants\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Button {\n            label: \"Solid\";\n            variant: ButtonVariant.solid;\n        }\n        Button {\n            label: \"Outline\";\n            variant: ButtonVariant.outline;\n        }\n        Button {\n            label: \"Soft\";\n            variant: ButtonVariant.soft;\n        }\n        Button {\n            label: \"Subtle\";\n            variant: ButtonVariant.subtle;\n        }\n        Button {\n            label: \"Ghost\";\n            variant: ButtonVariant.ghost;\n        }\n        Button {\n            label: \"Link\";\n            variant: ButtonVariant.link;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    Text { text: \"colors\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Button {\n            label: \"Primary\";\n            color: UiPalette.primary;\n        }\n        Button {\n            label: \"Neutral\";\n            color: UiPalette.neutral;\n        }\n        Button {\n            label: \"Secondary\";\n            color: UiPalette.secondary;\n        }\n        Button {\n            label: \"Info\";\n            color: UiPalette.info;\n        }\n        Button {\n            label: \"Success\";\n            color: UiPalette.success;\n        }\n        Button {\n            label: \"Warning\";\n            color: UiPalette.warning;\n        }\n        Button {\n            label: \"Error\";\n            color: UiPalette.error;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    Text { text: \"sizes\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Button {\n            label: \"Size xs\";\n            size: Size.xs;\n        }\n        Button {\n            label: \"Size sm\";\n            size: Size.sm;\n        }\n        Button {\n            label: \"Size md\";\n            size: Size.md;\n        }\n        Button {\n            label: \"Size lg\";\n            size: Size.lg;\n        }\n        Button {\n            label: \"Size xl\";\n            size: Size.xl;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    Text { text: \"shapes\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Button {\n            label: \"Rounded\";\n            shape: ButtonShape.rounded;\n        }\n        Button {\n            label: \"Pill\";\n            shape: ButtonShape.pill;\n        }\n        Button {\n            label: \"Square\";\n            shape: ButtonShape.square;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    Text { text: \"icons\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Button {\n            label: \"Search\";\n            leading-icon: \"search\";\n        }\n        Button {\n            label: \"Continue\";\n            trailing-icon: \"arrow-right\";\n            color: UiPalette.secondary;\n        }\n        Button {\n            icon: \"star\";\n            aria-label: \"Favorite\";\n            variant: ButtonVariant.subtle;\n            color: UiPalette.warning;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    Text { text: \"states\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Button {\n            label: \"Loading\";\n            loading: true;\n        }\n        Button {\n            label: \"Disabled\";\n            disabled: true;\n        }\n        Button {\n            label: \"Active\";\n            active: true;\n            active-color: UiPalette.success;\n            active-variant: ButtonActiveVariant.solid;\n        }\n        Button {\n            label: \"Hover\";\n            forced-state: 1;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    Text { text: \"full width\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Button {\n            label: \"Save\";\n            variant: ButtonVariant.solid;\n            block: true;\n        }\n    }\n}"
+          "slint": "VerticalLayout {\n    spacing: 6px;\n    Text { text: \"variants\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Button {\n            label: \"Solid\";\n            variant: ButtonVariant.solid;\n        }\n        Button {\n            label: \"Outline\";\n            variant: ButtonVariant.outline;\n        }\n        Button {\n            label: \"Soft\";\n            variant: ButtonVariant.soft;\n        }\n        Button {\n            label: \"Subtle\";\n            variant: ButtonVariant.subtle;\n        }\n        Button {\n            label: \"Ghost\";\n            variant: ButtonVariant.ghost;\n        }\n        Button {\n            label: \"Link\";\n            variant: ButtonVariant.link;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    Text { text: \"colors\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Button {\n            label: \"Primary\";\n            color: UiPalette.primary;\n        }\n        Button {\n            label: \"Neutral\";\n            color: UiPalette.neutral;\n        }\n        Button {\n            label: \"Secondary\";\n            color: UiPalette.secondary;\n        }\n        Button {\n            label: \"Info\";\n            color: UiPalette.info;\n        }\n        Button {\n            label: \"Success\";\n            color: UiPalette.success;\n        }\n        Button {\n            label: \"Warning\";\n            color: UiPalette.warning;\n        }\n        Button {\n            label: \"Error\";\n            color: UiPalette.error;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    Text { text: \"sizes\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Button {\n            label: \"Size xs\";\n            size: Size.xs;\n        }\n        Button {\n            label: \"Size sm\";\n            size: Size.sm;\n        }\n        Button {\n            label: \"Size md\";\n            size: Size.md;\n        }\n        Button {\n            label: \"Size lg\";\n            size: Size.lg;\n        }\n        Button {\n            label: \"Size xl\";\n            size: Size.xl;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    Text { text: \"shapes\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Button {\n            label: \"Rounded\";\n            shape: ButtonShape.rounded;\n        }\n        Button {\n            label: \"Pill\";\n            shape: ButtonShape.pill;\n        }\n        Button {\n            label: \"Square\";\n            shape: ButtonShape.square;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    Text { text: \"icons\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Button {\n            label: \"Search\";\n            leading-icon: \"search\";\n        }\n        Button {\n            label: \"Continue\";\n            trailing-icon: \"arrow-right\";\n            color: UiPalette.secondary;\n        }\n        Button {\n            icon: \"star\";\n            aria-label: \"Favorite\";\n            variant: ButtonVariant.subtle;\n            color: UiPalette.warning;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    Text { text: \"states\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Button {\n            label: \"Loading\";\n            loading: true;\n        }\n        Button {\n            label: \"Disabled\";\n            disabled: true;\n        }\n        Button {\n            label: \"Active\";\n            active: true;\n            active-color: UiPalette.success;\n            active-variant: ButtonActiveVariant.solid;\n        }\n        Button {\n            label: \"Hover\";\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    Text { text: \"full width\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Button {\n            label: \"Save\";\n            variant: ButtonVariant.solid;\n            block: true;\n        }\n    }\n}"
         }
       ]
     },
@@ -5868,6 +5941,22 @@
           "type": "bool",
           "default": false,
           "description": "Not removable and not focusable."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme.",
+          "platforms": ["web"],
+          "reason": "Object of class strings per slot; DOM only."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element.",
+          "platforms": ["web"],
+          "reason": "CSS class; DOM only."
         }
       ],
       "model": [],
@@ -5890,7 +5979,7 @@
         {
           "keys": "Tab",
           "action": "focus",
-          "note": "Moves focus to the remove button when removable and enabled."
+          "note": "Moves focus to the remove button when removable and enabled. The focus-visible ring is on the remove slot."
         },
         {
           "keys": "Enter Space",
@@ -7608,6 +7697,22 @@
           "default": null,
           "description": "Click handler. Runs after the markdown is copied, so a consumer handler cannot replace the copy.",
           "tsType": "ButtonClickHandler | undefined"
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme.",
+          "platforms": ["web"],
+          "reason": "Object of class strings per slot; DOM only."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element.",
+          "platforms": ["web"],
+          "reason": "CSS class; DOM only."
         }
       ],
       "slots": [],
@@ -9571,7 +9676,24 @@
       },
       "excluded": null,
       "description": "Web-only floating action button.",
-      "props": [],
+      "props": [
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme.",
+          "platforms": ["web"],
+          "reason": "Object of class strings per slot; DOM only."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element.",
+          "platforms": ["web"],
+          "reason": "CSS class; DOM only."
+        }
+      ],
       "slots": [],
       "events": [],
       "controlled": [],
@@ -10398,9 +10520,12 @@
       "category": "data",
       "platforms": {
         "web": "done",
-        "slint": "planned"
+        "slint": "excluded"
       },
-      "excluded": null,
+      "excluded": {
+        "platform": "slint",
+        "reason": "Slint icons are a function (icon::icon), not a component."
+      },
       "description": "An icon from the shared collections, drawn at a token size. Decorative by default (hidden from assistive tech).",
       "guidance": "Use Icon for a standalone icon. Inside Button, Link, Badge and Avatar, use their icon props instead. An icon is decorative: put its meaning in visible text or in the parent's accessible name.",
       "props": [
@@ -12323,7 +12448,7 @@
       "slots": [
         {
           "name": "children",
-          "description": "The key name, one key per Kbd element. On Slint, the keys list is the same thing as a sequence of Kbd elements."
+          "description": "The key name, one key per Kbd element. On Slint the `keys` array carries the same keys."
         }
       ],
       "events": [],
@@ -12630,7 +12755,9 @@
           "name": "for",
           "type": "string",
           "default": "",
-          "description": "Id of the control this label names."
+          "description": "Id of the control this label names.",
+          "platforms": ["web"],
+          "reason": "`for` is a Slint keyword; Slint labels are props on Field and Input."
         },
         {
           "name": "size",
@@ -12696,8 +12823,8 @@
         "notes": "Web-only standalone label. Slint labels are props on Field and Input."
       },
       "snippets": {
-        "tsx": "<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLLabel>Display name</RLLabel>\n  <RLLabel for={\"username\"}>Username</RLLabel>\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLLabel size={\"xs\"}>Label xs</RLLabel>\n  <RLLabel size={\"sm\"}>Label sm</RLLabel>\n  <RLLabel size={\"md\"}>Label md</RLLabel>\n  <RLLabel size={\"lg\"}>Label lg</RLLabel>\n  <RLLabel size={\"xl\"}>Label xl</RLLabel>\n</div>",
-        "slint": "VerticalLayout {\n    spacing: 6px;\n    Text { text: \"content\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Label {\n            Text { text: \"Display name\"; }\n        }\n        Label {\n            for: \"username\";\n            Text { text: \"Username\"; }\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    Text { text: \"sizes\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Label {\n            size: Size.xs;\n            Text { text: \"Label xs\"; }\n        }\n        Label {\n            size: Size.sm;\n            Text { text: \"Label sm\"; }\n        }\n        Label {\n            size: Size.md;\n            Text { text: \"Label md\"; }\n        }\n        Label {\n            size: Size.lg;\n            Text { text: \"Label lg\"; }\n        }\n        Label {\n            size: Size.xl;\n            Text { text: \"Label xl\"; }\n        }\n    }\n}"
+        "tsx": "<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLLabel>Display name</RLLabel>\n  <RLLabel>Username</RLLabel>\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLLabel size={\"xs\"}>Label xs</RLLabel>\n  <RLLabel size={\"sm\"}>Label sm</RLLabel>\n  <RLLabel size={\"md\"}>Label md</RLLabel>\n  <RLLabel size={\"lg\"}>Label lg</RLLabel>\n  <RLLabel size={\"xl\"}>Label xl</RLLabel>\n</div>",
+        "slint": "VerticalLayout {\n    spacing: 6px;\n    Text { text: \"content\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Label {\n            Text { text: \"Display name\"; }\n        }\n        Label {\n            Text { text: \"Username\"; }\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    Text { text: \"sizes\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Label {\n            size: Size.xs;\n            Text { text: \"Label xs\"; }\n        }\n        Label {\n            size: Size.sm;\n            Text { text: \"Label sm\"; }\n        }\n        Label {\n            size: Size.md;\n            Text { text: \"Label md\"; }\n        }\n        Label {\n            size: Size.lg;\n            Text { text: \"Label lg\"; }\n        }\n        Label {\n            size: Size.xl;\n            Text { text: \"Label xl\"; }\n        }\n    }\n}"
       },
       "stories": ["components/label"],
       "examples": [
@@ -12705,8 +12832,8 @@
           "story": "components/label",
           "variant": "default",
           "title": "Label: Default",
-          "tsx": "<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLLabel>Display name</RLLabel>\n  <RLLabel for={\"username\"}>Username</RLLabel>\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLLabel size={\"xs\"}>Label xs</RLLabel>\n  <RLLabel size={\"sm\"}>Label sm</RLLabel>\n  <RLLabel size={\"md\"}>Label md</RLLabel>\n  <RLLabel size={\"lg\"}>Label lg</RLLabel>\n  <RLLabel size={\"xl\"}>Label xl</RLLabel>\n</div>",
-          "slint": "VerticalLayout {\n    spacing: 6px;\n    Text { text: \"content\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Label {\n            Text { text: \"Display name\"; }\n        }\n        Label {\n            for: \"username\";\n            Text { text: \"Username\"; }\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    Text { text: \"sizes\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Label {\n            size: Size.xs;\n            Text { text: \"Label xs\"; }\n        }\n        Label {\n            size: Size.sm;\n            Text { text: \"Label sm\"; }\n        }\n        Label {\n            size: Size.md;\n            Text { text: \"Label md\"; }\n        }\n        Label {\n            size: Size.lg;\n            Text { text: \"Label lg\"; }\n        }\n        Label {\n            size: Size.xl;\n            Text { text: \"Label xl\"; }\n        }\n    }\n}"
+          "tsx": "<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLLabel>Display name</RLLabel>\n  <RLLabel>Username</RLLabel>\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLLabel size={\"xs\"}>Label xs</RLLabel>\n  <RLLabel size={\"sm\"}>Label sm</RLLabel>\n  <RLLabel size={\"md\"}>Label md</RLLabel>\n  <RLLabel size={\"lg\"}>Label lg</RLLabel>\n  <RLLabel size={\"xl\"}>Label xl</RLLabel>\n</div>",
+          "slint": "VerticalLayout {\n    spacing: 6px;\n    Text { text: \"content\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Label {\n            Text { text: \"Display name\"; }\n        }\n        Label {\n            Text { text: \"Username\"; }\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    Text { text: \"sizes\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Label {\n            size: Size.xs;\n            Text { text: \"Label xs\"; }\n        }\n        Label {\n            size: Size.sm;\n            Text { text: \"Label sm\"; }\n        }\n        Label {\n            size: Size.md;\n            Text { text: \"Label md\"; }\n        }\n        Label {\n            size: Size.lg;\n            Text { text: \"Label lg\"; }\n        }\n        Label {\n            size: Size.xl;\n            Text { text: \"Label xl\"; }\n        }\n    }\n}"
         }
       ]
     },
@@ -13122,7 +13249,7 @@
       },
       "snippets": {
         "tsx": "<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLLink label={\"Read the design notes\"} href={\"/dev/components\"} />\n  <RLLink label={\"Source on GitHub\"} href={\"https://github.com\"} external />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLLink label={\"Leading icon\"} href={\"/dev/components\"} leadingIcon={\"book-open\"} />\n  <RLLink label={\"Trailing icon\"} href={\"/dev/components\"} trailingIcon={\"arrow-right\"} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLLink label={\"Active\"} href={\"/dev/components\"} active />\n  <RLLink label={\"Current step\"} href={\"/dev/components\"} current currentType={\"step\"} />\n  <RLLink label={\"Disabled\"} href={\"/dev/components\"} disabled />\n  <RLLink label={\"Hover\"} href={\"/dev/components\"} />\n  <RLLink label={\"Focus\"} href={\"/dev/components\"} />\n</div>",
-        "slint": "VerticalLayout {\n    spacing: 6px;\n    Text { text: \"content\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Link {\n            label: \"Read the design notes\";\n            href: \"/dev/components\";\n        }\n        Link {\n            label: \"Source on GitHub\";\n            href: \"https://github.com\";\n            external: true;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    Text { text: \"icons\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Link {\n            label: \"Leading icon\";\n            href: \"/dev/components\";\n            leading-icon: \"book-open\";\n        }\n        Link {\n            label: \"Trailing icon\";\n            href: \"/dev/components\";\n            trailing-icon: \"arrow-right\";\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    Text { text: \"states\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Link {\n            label: \"Active\";\n            href: \"/dev/components\";\n            active: true;\n        }\n        Link {\n            label: \"Current step\";\n            href: \"/dev/components\";\n            current: true;\n            current-type: LinkCurrentType.step;\n        }\n        Link {\n            label: \"Disabled\";\n            href: \"/dev/components\";\n            disabled: true;\n        }\n        Link {\n            label: \"Hover\";\n            href: \"/dev/components\";\n            forced-state: 1;\n        }\n        Link {\n            label: \"Focus\";\n            href: \"/dev/components\";\n            forced-state: 3;\n        }\n    }\n}"
+        "slint": "VerticalLayout {\n    spacing: 6px;\n    Text { text: \"content\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Link {\n            label: \"Read the design notes\";\n            href: \"/dev/components\";\n        }\n        Link {\n            label: \"Source on GitHub\";\n            href: \"https://github.com\";\n            external: true;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    Text { text: \"icons\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Link {\n            label: \"Leading icon\";\n            href: \"/dev/components\";\n            leading-icon: \"book-open\";\n        }\n        Link {\n            label: \"Trailing icon\";\n            href: \"/dev/components\";\n            trailing-icon: \"arrow-right\";\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    Text { text: \"states\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Link {\n            label: \"Active\";\n            href: \"/dev/components\";\n            active: true;\n        }\n        Link {\n            label: \"Current step\";\n            href: \"/dev/components\";\n            current: true;\n            current-type: LinkCurrentType.step;\n        }\n        Link {\n            label: \"Disabled\";\n            href: \"/dev/components\";\n            disabled: true;\n        }\n        Link {\n            label: \"Hover\";\n            href: \"/dev/components\";\n        }\n        Link {\n            label: \"Focus\";\n            href: \"/dev/components\";\n        }\n    }\n}"
       },
       "stories": ["components/link"],
       "examples": [
@@ -13131,7 +13258,7 @@
           "variant": "default",
           "title": "Link: Default",
           "tsx": "<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLLink label={\"Read the design notes\"} href={\"/dev/components\"} />\n  <RLLink label={\"Source on GitHub\"} href={\"https://github.com\"} external />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLLink label={\"Leading icon\"} href={\"/dev/components\"} leadingIcon={\"book-open\"} />\n  <RLLink label={\"Trailing icon\"} href={\"/dev/components\"} trailingIcon={\"arrow-right\"} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLLink label={\"Active\"} href={\"/dev/components\"} active />\n  <RLLink label={\"Current step\"} href={\"/dev/components\"} current currentType={\"step\"} />\n  <RLLink label={\"Disabled\"} href={\"/dev/components\"} disabled />\n  <RLLink label={\"Hover\"} href={\"/dev/components\"} />\n  <RLLink label={\"Focus\"} href={\"/dev/components\"} />\n</div>",
-          "slint": "VerticalLayout {\n    spacing: 6px;\n    Text { text: \"content\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Link {\n            label: \"Read the design notes\";\n            href: \"/dev/components\";\n        }\n        Link {\n            label: \"Source on GitHub\";\n            href: \"https://github.com\";\n            external: true;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    Text { text: \"icons\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Link {\n            label: \"Leading icon\";\n            href: \"/dev/components\";\n            leading-icon: \"book-open\";\n        }\n        Link {\n            label: \"Trailing icon\";\n            href: \"/dev/components\";\n            trailing-icon: \"arrow-right\";\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    Text { text: \"states\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Link {\n            label: \"Active\";\n            href: \"/dev/components\";\n            active: true;\n        }\n        Link {\n            label: \"Current step\";\n            href: \"/dev/components\";\n            current: true;\n            current-type: LinkCurrentType.step;\n        }\n        Link {\n            label: \"Disabled\";\n            href: \"/dev/components\";\n            disabled: true;\n        }\n        Link {\n            label: \"Hover\";\n            href: \"/dev/components\";\n            forced-state: 1;\n        }\n        Link {\n            label: \"Focus\";\n            href: \"/dev/components\";\n            forced-state: 3;\n        }\n    }\n}"
+          "slint": "VerticalLayout {\n    spacing: 6px;\n    Text { text: \"content\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Link {\n            label: \"Read the design notes\";\n            href: \"/dev/components\";\n        }\n        Link {\n            label: \"Source on GitHub\";\n            href: \"https://github.com\";\n            external: true;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    Text { text: \"icons\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Link {\n            label: \"Leading icon\";\n            href: \"/dev/components\";\n            leading-icon: \"book-open\";\n        }\n        Link {\n            label: \"Trailing icon\";\n            href: \"/dev/components\";\n            trailing-icon: \"arrow-right\";\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    Text { text: \"states\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Link {\n            label: \"Active\";\n            href: \"/dev/components\";\n            active: true;\n        }\n        Link {\n            label: \"Current step\";\n            href: \"/dev/components\";\n            current: true;\n            current-type: LinkCurrentType.step;\n        }\n        Link {\n            label: \"Disabled\";\n            href: \"/dev/components\";\n            disabled: true;\n        }\n        Link {\n            label: \"Hover\";\n            href: \"/dev/components\";\n        }\n        Link {\n            label: \"Focus\";\n            href: \"/dev/components\";\n        }\n    }\n}"
         }
       ]
     },
@@ -15603,7 +15730,24 @@
       },
       "excluded": null,
       "description": "Slint-only: a ring with an arc from the top, for one fraction of a goal.",
-      "props": [],
+      "props": [
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme.",
+          "platforms": ["web"],
+          "reason": "Object of class strings per slot; DOM only."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element.",
+          "platforms": ["web"],
+          "reason": "CSS class; DOM only."
+        }
+      ],
       "slots": [],
       "events": [],
       "controlled": [],
@@ -16223,6 +16367,22 @@
           "type": "bool",
           "default": true,
           "description": "Whether to render the scroll progress ring."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme.",
+          "platforms": ["web"],
+          "reason": "Object of class strings per slot; DOM only."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element.",
+          "platforms": ["web"],
+          "reason": "CSS class; DOM only."
         }
       ],
       "slots": [],
@@ -17372,6 +17532,22 @@
           "default": true,
           "description": "Render in a portal attached to `document.body` or the given element. Set to false to render inline.",
           "tsType": "boolean | HTMLElement | undefined"
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme.",
+          "platforms": ["web"],
+          "reason": "Object of class strings per slot; DOM only."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element.",
+          "platforms": ["web"],
+          "reason": "CSS class; DOM only."
         }
       ],
       "slots": [],
@@ -17837,8 +18013,8 @@
         }
       },
       "seed": {
-        "slintProps": ["shape", "pulse"],
-        "notes": "Same concept."
+        "slintProps": ["loading", "shape", "fallback-border-radius"],
+        "notes": "Slint Skeleton takes the same props. Without children it shows while `loading` is true (skeleton.slint)."
       },
       "snippets": {
         "tsx": "<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLSkeleton shape={\"circle\"} />\n  <RLSkeleton shape={\"rectangle\"} />\n  <RLSkeleton shape={\"rounded\"} fallbackBorderRadius={12} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLSkeleton loading={false}>Loaded content</RLSkeleton>\n</div>",
@@ -18181,7 +18357,24 @@
       },
       "excluded": null,
       "description": "Web-only floating action fan-out.",
-      "props": [],
+      "props": [
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme.",
+          "platforms": ["web"],
+          "reason": "Object of class strings per slot; DOM only."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element.",
+          "platforms": ["web"],
+          "reason": "CSS class; DOM only."
+        }
+      ],
       "slots": [],
       "events": [],
       "controlled": [],
@@ -18271,8 +18464,8 @@
         }
       },
       "seed": {
-        "slintProps": ["size", "running", "ink"],
-        "notes": "Same concept."
+        "slintProps": ["size", "color"],
+        "notes": "Slint Spinner takes size and color. The running and ink props of the old seed are gone."
       },
       "snippets": {
         "tsx": "<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLSpinner size={\"xs\"} />\n  <RLSpinner size={\"sm\"} />\n  <RLSpinner size={\"md\"} />\n  <RLSpinner size={\"lg\"} />\n  <RLSpinner size={\"xl\"} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLSpinner color={\"primary\"} />\n  <RLSpinner color={\"neutral\"} />\n  <RLSpinner color={\"success\"} />\n  <RLSpinner color={\"warning\"} />\n  <RLSpinner color={\"error\"} />\n</div>",
@@ -21121,11 +21314,17 @@
       "slots": [
         {
           "name": "trigger",
-          "description": "The element the tooltip is attached to. Caller places it."
+          "description": "The element the tooltip is attached to. Caller places it.",
+          "context": {
+            "focused": "bool",
+            "hovered": "bool"
+          }
         },
         {
-          "name": "body",
-          "description": "Rich content in place of `body`."
+          "name": "content",
+          "description": "Rich content in place of the `body` text. Renamed from `body`, which is the prop name.",
+          "platforms": ["web"],
+          "reason": "Custom DOM content; Slint takes the body text."
         }
       ],
       "events": [
@@ -21217,7 +21416,7 @@
           "variant": "focus",
           "title": "Tooltip: Focus",
           "tsx": "<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLTooltip body={\"Tooltip content\"} triggerSlot={<RLButton label={\"Trigger\"} variant={\"outline\"} />} />\n</div>",
-          "slint": "VerticalLayout {\n    spacing: 6px;\n    Text { text: \"trigger focused\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Tooltip {\n            body: \"Tooltip content\";\n            trigger << Button {\n                label: \"Trigger\";\n                variant: ButtonVariant.outline;\n                forced-state: 3;\n            }\n        }\n    }\n}"
+          "slint": "VerticalLayout {\n    spacing: 6px;\n    Text { text: \"trigger focused\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Tooltip {\n            body: \"Tooltip content\";\n            trigger << Button {\n                label: \"Trigger\";\n                variant: ButtonVariant.outline;\n            }\n        }\n    }\n}"
         },
         {
           "story": "components/tooltip",
@@ -23597,9 +23796,7 @@
                 {
                   "kind": "component",
                   "component": "Label",
-                  "props": {
-                    "for": "username"
-                  },
+                  "props": {},
                   "forced": [],
                   "slots": {},
                   "children": "Username"

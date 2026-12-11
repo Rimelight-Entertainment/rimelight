@@ -18,7 +18,11 @@
     {
       "name": "shape",
       "type": {
-        "enum": ["circle", "rectangle", "rounded"]
+        "enum": [
+          "circle",
+          "rectangle",
+          "rounded"
+        ]
       },
       "default": "rounded",
       "description": "Shape of the placeholder."
@@ -48,7 +52,14 @@
   "keyboard": [],
   "strings": [],
   "theme": {
-    "slots": ["root", "container", "content", "overlay", "shimmer", "highlight"],
+    "slots": [
+      "root",
+      "container",
+      "content",
+      "overlay",
+      "shimmer",
+      "highlight"
+    ],
     "base": {
       "root": "animate-pulse bg-elevated shrink-0 group",
       "container": "relative w-full group",
@@ -79,7 +90,11 @@
     }
   },
   "seed": {
-    "slintProps": ["shape", "pulse"],
-    "notes": "Same concept."
+    "slintProps": [
+      "loading",
+      "shape",
+      "fallback-border-radius"
+    ],
+    "notes": "Slint Skeleton takes the same props. Without children it shows while `loading` is true (skeleton.slint)."
   }
 }

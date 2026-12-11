@@ -12,7 +12,12 @@
     {
       "name": "variant",
       "type": {
-        "enum": ["solid", "outline", "soft", "subtle"]
+        "enum": [
+          "solid",
+          "outline",
+          "soft",
+          "subtle"
+        ]
       },
       "default": "outline",
       "description": "Visual style."
@@ -34,7 +39,7 @@
   "slots": [
     {
       "name": "children",
-      "description": "The key name, one key per Kbd element. On Slint, the keys list is the same thing as a sequence of Kbd elements."
+      "description": "The key name, one key per Kbd element. On Slint the `keys` array carries the same keys."
     }
   ],
   "events": [],
@@ -48,7 +53,9 @@
   "keyboard": [],
   "strings": [],
   "theme": {
-    "slots": ["root"],
+    "slots": [
+      "root"
+    ],
     "base": {
       "root": "inline-flex items-center justify-center px-1 rounded-sm font-medium font-sans uppercase"
     },
@@ -123,7 +130,9 @@
     }
   },
   "seed": {
-    "slintProps": ["keys"],
+    "slintProps": [
+      "keys"
+    ],
     "notes": "Slint takes keys as an array because Slint cannot split strings."
   }
 }

@@ -40,7 +40,7 @@ export interface KbdProps {
    */
   size?: "xs" | "sm" | "md" | "lg" | "xl" | undefined;
   /**
-   * The key name, one key per Kbd element. On Slint, the keys list is the same thing as a sequence of Kbd elements.
+   * The key name, one key per Kbd element. On Slint the `keys` array carries the same keys.
    */
   children?: import("@solidjs/web").JSX.Element | undefined;
 }

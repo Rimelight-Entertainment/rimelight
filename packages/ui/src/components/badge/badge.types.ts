@@ -110,7 +110,7 @@ export interface BadgeProps {
    */
   trailingIcon?: string | undefined;
   /**
-   * Image URL shown before the label.
+   * Image shown before the label. Platform note: a URL string on web, an `image` on Slint.
    * @default ""
    */
   avatar?: string | undefined;

@@ -42,7 +42,7 @@ export interface AvatarGroupProps {
    */
   items?: AvatarItem[] | undefined;
   /**
-   * Maximum avatars shown before the overflow count. 0 shows all.
+   * Number of avatars shown. 0 shows all. The rest are an overflow count (+N), or the `more` slot.
    * @default 0
    */
   max?: number | undefined;

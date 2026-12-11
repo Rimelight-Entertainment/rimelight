@@ -11,9 +11,9 @@
   "props": [
     {
       "name": "src",
-      "type": "string",
+      "type": "image",
       "default": "",
-      "description": "Image URL."
+      "description": "Image URL. Platform note: a string on web; an `image` on Slint, loaded from the URL by the app."
     },
     {
       "name": "alt",
@@ -78,7 +78,12 @@
     {
       "name": "indicatorPosition",
       "type": {
-        "enum": ["top-right", "bottom-right", "top-left", "bottom-left"]
+        "enum": [
+          "top-right",
+          "bottom-right",
+          "top-left",
+          "bottom-left"
+        ]
       },
       "default": "top-right",
       "description": "Corner the indicator sits on."
@@ -88,9 +93,137 @@
       "type": "palette",
       "default": "primary",
       "description": "Colour of the indicator."
+    },
+    {
+      "name": "loading",
+      "type": {
+        "enum": [
+          "lazy",
+          "eager"
+        ]
+      },
+      "default": "eager",
+      "description": "Image loading strategy: `lazy` or `eager`. Empty uses the browser default.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "Image element attribute; the Slint image has no loading strategy."
+    },
+    {
+      "name": "referrerpolicy",
+      "type": "string",
+      "default": "",
+      "description": "Referrer policy used when fetching the image. Empty uses the browser default.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "Image element attribute; no Slint equivalent."
+    },
+    {
+      "name": "crossorigin",
+      "type": "string",
+      "default": "",
+      "description": "CORS setting used when fetching the image. Empty uses the browser default.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "Image element attribute; no Slint equivalent."
+    },
+    {
+      "name": "decoding",
+      "type": "string",
+      "default": "",
+      "description": "Image decoding hint (`sync`, `async`, `auto`). Empty uses the browser default.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "Image element attribute; no Slint equivalent."
+    },
+    {
+      "name": "height",
+      "type": "string",
+      "default": "",
+      "description": "Image height attribute. Empty uses the size token.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "Image element attribute; the size token sets the Slint size."
+    },
+    {
+      "name": "width",
+      "type": "string",
+      "default": "",
+      "description": "Image width attribute. Empty uses the size token.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "Image element attribute; the size token sets the Slint size."
+    },
+    {
+      "name": "sizes",
+      "type": "string",
+      "default": "",
+      "description": "Image sizes attribute for responsive sources.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "Image element attribute; no Slint equivalent."
+    },
+    {
+      "name": "srcset",
+      "type": "string",
+      "default": "",
+      "description": "Image srcset attribute for responsive sources.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "Image element attribute; no Slint equivalent."
+    },
+    {
+      "name": "usemap",
+      "type": "string",
+      "default": "",
+      "description": "Image usemap attribute.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "Image element attribute; no Slint equivalent."
     }
   ],
-  "slots": [],
+  "slots": [
+    {
+      "name": "icon",
+      "description": "Web only. Custom fallback content in place of `icon`.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "Custom DOM content; the Slint fallback is the icon prop."
+    },
+    {
+      "name": "fallback",
+      "description": "Web only. Custom fallback content (for example initials) in place of the text.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "Custom DOM content; the Slint fallback is the text prop."
+    },
+    {
+      "name": "badge",
+      "description": "Web only. Custom content in place of the `badge` text.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "Custom DOM content; Slint takes the badge text."
+    },
+    {
+      "name": "indicator",
+      "description": "Web only. Custom content in place of the `indicator` text.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "Custom DOM content; Slint takes the indicator text."
+    }
+  ],
   "events": [],
   "controlled": [],
   "parts": [],
@@ -102,7 +235,18 @@
   "keyboard": [],
   "strings": [],
   "theme": {
-    "slots": ["root", "image", "fallback", "icon", "badge", "indicator", "wrapper", "text", "title", "subtitle"],
+    "slots": [
+      "root",
+      "image",
+      "fallback",
+      "icon",
+      "badge",
+      "indicator",
+      "wrapper",
+      "text",
+      "title",
+      "subtitle"
+    ],
     "base": {
       "root": "inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle relative text-tone bg-elevated",
       "image": "h-full w-full rounded-[inherit] object-cover",
@@ -172,7 +316,12 @@
     }
   },
   "seed": {
-    "slintProps": ["name", "initials", "source", "size", "presence"],
-    "notes": "Web has more image-load props; Slint presence dot is built in.\n\nindicator (2026-12-10, from the web Chip overlay) is not in Slint yet."
+    "slintProps": [
+      "name",
+      "initials",
+      "source",
+      "size"
+    ],
+    "notes": "Web has more image-load props (the web-only props here); Slint presence dot is built in.\n\nindicator (2026-12-10, from the web Chip overlay) is not in Slint yet."
   }
 }

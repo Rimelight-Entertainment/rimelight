@@ -246,6 +246,7 @@ controlled value is one value; the web `defaultX` props are removed (2026-12-10)
 | `palette`                                      | `"primary" \| … \| "neutral"` | generated `enum Palette`                                                             |
 | `size`                                         | `"xs" \| … \| "xl"`           | generated `enum Size`                                                                |
 | `icon`                                         | `string` (icon name)          | `string`, resolved by `Icons.icon-for(name)`                                         |
+| `image`                                        | `string` (URL)                | `image` (a loaded image; the platform note is on the prop: a URL on web, an `image` on Slint) |
 | `[Struct]`                                     | `Struct[]`                    | `[Struct]` model                                                                     |
 | `[string]` (also `[int]`, `[float]`, `[bool]`) | `string[]`                    | `[string]` array (a model of values, e.g. the `value` of InputMenu or CheckboxGroup) |
 | `date`/`time`                                  | ISO string                    | `string` (ISO), helpers in Rust                                                      |
@@ -287,6 +288,9 @@ Rules that go with these types:
 - **Controlled pairs.** A controlled value is one prop plus its `updateX` event: `value` + `onUpdateValue`, `open` +
   `onUpdateOpen` (2026-12-10). `defaultX` props do not exist on the web; the controlled prop's `default` is the initial value.
 - **Avatar objects.** An avatar is the Avatar component's props type: `{ "union": ["string", { "props": "Avatar" }] }`.
+- **Images.** `image` is the type of a picture URL (Avatar `src`, AvatarItem `src`, Badge `avatar`). On the web it is a URL string. On Slint it is an `image` value that the app loads (Slint cannot take a runtime URL as markup), so the story generator writes `@image-url("")` only for the empty value and fails on a non-empty image in markup.
+- **Slint `ui` shape.** A component with a theme and Slint support takes `ui` as one `<Name>Ui` struct of strings, one per theme slot (`SkeletonUi` in `skeleton.slint`), and `class` as a `string`. Until the generator writes that struct, `ui` stays web-only, as in Button and the Tier 1 specs.
+- **Web-only slots.** A slot takes `platforms` and `reason` like a prop. A plain slot is never written to Slint, so the field records that it is web-only. A slot with a `context` is a Slint context struct (for example `TooltipTriggerContext`, with `focused` and `hovered`).
 
 ### Defaults
 
@@ -602,7 +606,7 @@ per-component `examples` of `generated/docs.json`, `crate/ui/generated/stories/<
   field's default when left out). A prop with `platforms` must list both `web` and `slint`, or the shared story fails.
 - `slots`: slot name to a node, a list of nodes, or text. `children` is not a slot key; use `children`.
 - `children`: text (the spec component must have a `children` slot) or a list of nodes.
-- `forced`: at most one of `hover` (Slint `forced-state` 1), `active` (2), `focus` (3). The web gallery applies it; the
+- `forced`: at most one of `hover`, `active`, `focus`. It is story data only: no component prop and no Slint `forced-state` is written. The web gallery applies it; the
   TSX example does not show it.
 - Generator mapping: the web `props` keep camelCase; Slint gets kebab-case (`leading-icon`); enums are
   `<Component><Prop>` (`ButtonVariant.solid`), palettes `UiPalette.<name>`, sizes `Size.<name>`, a `length` gets `px`.

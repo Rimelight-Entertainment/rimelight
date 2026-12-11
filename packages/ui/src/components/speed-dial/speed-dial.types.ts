@@ -13,5 +13,18 @@ export type RLSpeedDialProps = InferThemeProps<typeof RLSpeedDialTheme>;
  * Props of `SpeedDial`, generated from spec/components/SpeedDial.json.
  * Every prop is optional. An unset prop takes its `@default`.
  */
-export interface SpeedDialProps {}
+export interface SpeedDialProps {
+  /**
+   * Per-slot class overrides, merged over the theme.
+   * Web only: Object of class strings per slot; DOM only.
+   * @default ""
+   */
+  ui?: import("../../types").ThemeUI | undefined;
+  /**
+   * Extra classes on the root element.
+   * Web only: CSS class; DOM only.
+   * @default ""
+   */
+  class?: import("../../types").ClassValue | undefined;
+}
 // END GENERATED from spec/components/SpeedDial.json

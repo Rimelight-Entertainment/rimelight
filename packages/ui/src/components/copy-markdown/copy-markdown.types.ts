@@ -34,5 +34,17 @@ export interface CopyMarkdownProps {
    * @default null
    */
   onClick?: string | undefined;
+  /**
+   * Per-slot class overrides, merged over the theme.
+   * Web only: Object of class strings per slot; DOM only.
+   * @default ""
+   */
+  ui?: import("../../types").ThemeUI | undefined;
+  /**
+   * Extra classes on the root element.
+   * Web only: CSS class; DOM only.
+   * @default ""
+   */
+  class?: import("../../types").ClassValue | undefined;
 }
 // END GENERATED from spec/components/CopyMarkdown.json

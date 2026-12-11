@@ -8,12 +8,35 @@
   },
   "excluded": null,
   "description": "Web-only floating action fan-out.",
-  "props": [],
+  "props": [
+    {
+      "name": "ui",
+      "type": "ui",
+      "default": "",
+      "description": "Per-slot class overrides, merged over the theme.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "Object of class strings per slot; DOM only."
+    },
+    {
+      "name": "class",
+      "type": "class",
+      "default": "",
+      "description": "Extra classes on the root element.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "CSS class; DOM only."
+    }
+  ],
   "slots": [],
   "events": [],
   "controlled": [],
   "theme": {
-    "slots": ["root"],
+    "slots": [
+      "root"
+    ],
     "base": {},
     "variants": {},
     "compoundVariants": [],

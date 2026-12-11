@@ -145,7 +145,7 @@ export type RLAvatarProps = InferThemeProps<typeof RLAvatarTheme> & {
  */
 export interface AvatarProps {
   /**
-   * Image URL.
+   * Image URL. Platform note: a string on web; an `image` on Slint, loaded from the URL by the app.
    * @default ""
    */
   src?: string | undefined;
@@ -245,5 +245,75 @@ export interface AvatarProps {
     | "source"
     | (string & {})
     | undefined;
+  /**
+   * Image loading strategy: `lazy` or `eager`. Empty uses the browser default.
+   * Web only: Image element attribute; the Slint image has no loading strategy.
+   * @default "eager"
+   */
+  loading?: "lazy" | "eager" | undefined;
+  /**
+   * Referrer policy used when fetching the image. Empty uses the browser default.
+   * Web only: Image element attribute; no Slint equivalent.
+   * @default ""
+   */
+  referrerpolicy?: string | undefined;
+  /**
+   * CORS setting used when fetching the image. Empty uses the browser default.
+   * Web only: Image element attribute; no Slint equivalent.
+   * @default ""
+   */
+  crossorigin?: string | undefined;
+  /**
+   * Image decoding hint (`sync`, `async`, `auto`). Empty uses the browser default.
+   * Web only: Image element attribute; no Slint equivalent.
+   * @default ""
+   */
+  decoding?: string | undefined;
+  /**
+   * Image height attribute. Empty uses the size token.
+   * Web only: Image element attribute; the size token sets the Slint size.
+   * @default ""
+   */
+  height?: string | undefined;
+  /**
+   * Image width attribute. Empty uses the size token.
+   * Web only: Image element attribute; the size token sets the Slint size.
+   * @default ""
+   */
+  width?: string | undefined;
+  /**
+   * Image sizes attribute for responsive sources.
+   * Web only: Image element attribute; no Slint equivalent.
+   * @default ""
+   */
+  sizes?: string | undefined;
+  /**
+   * Image srcset attribute for responsive sources.
+   * Web only: Image element attribute; no Slint equivalent.
+   * @default ""
+   */
+  srcset?: string | undefined;
+  /**
+   * Image usemap attribute.
+   * Web only: Image element attribute; no Slint equivalent.
+   * @default ""
+   */
+  usemap?: string | undefined;
+  /**
+   * Web only. Custom fallback content in place of `icon`.
+   */
+  iconSlot?: import("@solidjs/web").JSX.Element | undefined;
+  /**
+   * Web only. Custom fallback content (for example initials) in place of the text.
+   */
+  fallbackSlot?: import("@solidjs/web").JSX.Element | undefined;
+  /**
+   * Web only. Custom content in place of the `badge` text.
+   */
+  badgeSlot?: import("@solidjs/web").JSX.Element | undefined;
+  /**
+   * Web only. Custom content in place of the `indicator` text.
+   */
+  indicatorSlot?: import("@solidjs/web").JSX.Element | undefined;
 }
 // END GENERATED from spec/components/Avatar.json

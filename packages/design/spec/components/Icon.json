@@ -3,9 +3,12 @@
   "category": "data",
   "platforms": {
     "web": "done",
-    "slint": "planned"
+    "slint": "excluded"
   },
-  "excluded": null,
+  "excluded": {
+    "platform": "slint",
+    "reason": "Slint icons are a function (icon::icon), not a component."
+  },
   "description": "An icon from the shared collections, drawn at a token size. Decorative by default (hidden from assistive tech).",
   "guidance": "Use Icon for a standalone icon. Inside Button, Link, Badge and Avatar, use their icon props instead. An icon is decorative: put its meaning in visible text or in the parent's accessible name.",
   "props": [
@@ -35,7 +38,9 @@
   "keyboard": [],
   "strings": [],
   "theme": {
-    "slots": ["root"],
+    "slots": [
+      "root"
+    ],
     "base": {
       "root": "shrink-0 inline-flex items-center justify-center leading-none"
     },

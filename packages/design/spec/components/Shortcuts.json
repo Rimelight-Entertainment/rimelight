@@ -28,6 +28,26 @@
       "default": true,
       "description": "Render in a portal attached to `document.body` or the given element. Set to false to render inline.",
       "tsType": "boolean | HTMLElement | undefined"
+    },
+    {
+      "name": "ui",
+      "type": "ui",
+      "default": "",
+      "description": "Per-slot class overrides, merged over the theme.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "Object of class strings per slot; DOM only."
+    },
+    {
+      "name": "class",
+      "type": "class",
+      "default": "",
+      "description": "Extra classes on the root element.",
+      "platforms": [
+        "web"
+      ],
+      "reason": "CSS class; DOM only."
     }
   ],
   "slots": [],

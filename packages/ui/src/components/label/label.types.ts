@@ -22,6 +22,7 @@ export type RLLabelProps = InferThemeProps<typeof RLLabelTheme> & {
 export interface LabelProps {
   /**
    * Id of the control this label names.
+   * Web only: `for` is a Slint keyword; Slint labels are props on Field and Input.
    * @default ""
    */
   for?: string | undefined;
