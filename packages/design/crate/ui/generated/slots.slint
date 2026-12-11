@@ -2,191 +2,191 @@
 import { AccordionItem, BreadcrumbItem, CalendarDay, ListItem, MenuItem, NavigationMenuItem, SplitterPanel, StepItem, TabItem, TableCell, TableRow, TimelineItem, TreeItem } from "structs.slint";
 
 export interface AccordionLeadingContext {
-    property <AccordionItem> item;
+    in property <AccordionItem> item;
 }
 
 export interface AccordionTrailingContext {
-    property <AccordionItem> item;
+    in property <AccordionItem> item;
 }
 
 export interface AccordionBodyContext {
-    property <AccordionItem> item;
+    in property <AccordionItem> item;
 }
 
 export interface BreadcrumbItemContext {
-    property <BreadcrumbItem> item;
+    in property <BreadcrumbItem> item;
 }
 
 export interface BreadcrumbItemLeadingContext {
-    property <BreadcrumbItem> item;
+    in property <BreadcrumbItem> item;
 }
 
 export interface BreadcrumbItemLabelContext {
-    property <BreadcrumbItem> item;
+    in property <BreadcrumbItem> item;
 }
 
 export interface BreadcrumbItemTrailingContext {
-    property <BreadcrumbItem> item;
+    in property <BreadcrumbItem> item;
 }
 
 export interface CalendarWeekDayContext {
-    property <string> day;
+    in property <string> day;
 }
 
 export interface CalendarDayContext {
-    property <CalendarDay> item;
+    in property <CalendarDay> item;
 }
 
 export interface CalendarMonthCellContext {
-    property <string> month;
-    property <bool> selected;
-    property <bool> disabled;
+    in property <string> month;
+    in property <bool> selected;
+    in property <bool> disabled;
 }
 
 export interface CalendarYearCellContext {
-    property <string> year;
-    property <bool> selected;
-    property <bool> disabled;
+    in property <string> year;
+    in property <bool> selected;
+    in property <bool> disabled;
 }
 
 export interface CarouselItemContext {
-    property <string> item;
-    property <int> index;
+    in property <string> item;
+    in property <int> index;
 }
 
 export interface CollapsibleTriggerContext {
-    property <bool> open;
+    out property <bool> open;
 }
 
 export interface CommandPaletteTriggerContext {
-    property <bool> open;
+    out property <bool> open;
     callback toggle();
 }
 
 export interface ConfirmTriggerContext {
-    property <bool> focused;
-    property <bool> hovered;
-    property <bool> pressed;
+    out property <bool> focused;
+    out property <bool> hovered;
+    out property <bool> pressed;
 }
 
 export interface ContextMenuTriggerContext {
-    property <bool> focused;
-    property <bool> hovered;
-    property <bool> pressed;
+    out property <bool> focused;
+    out property <bool> hovered;
+    out property <bool> pressed;
 }
 
 export interface ContextMenuItemIconContext {
-    property <MenuItem> item;
+    in property <MenuItem> item;
 }
 
 export interface DropdownMenuTriggerContext {
-    property <bool> focused;
-    property <bool> hovered;
-    property <bool> pressed;
+    out property <bool> focused;
+    out property <bool> hovered;
+    out property <bool> pressed;
 }
 
 export interface DropdownMenuItemIconContext {
-    property <MenuItem> item;
+    in property <MenuItem> item;
 }
 
 export interface HoverCardTriggerContext {
-    property <bool> focused;
-    property <bool> hovered;
-    property <bool> pressed;
+    out property <bool> focused;
+    out property <bool> hovered;
+    out property <bool> pressed;
 }
 
 export interface ListboxItemContext {
-    property <ListItem> item;
+    in property <ListItem> item;
 }
 
 export interface ModalTriggerContext {
-    property <bool> focused;
-    property <bool> hovered;
-    property <bool> pressed;
+    out property <bool> focused;
+    out property <bool> hovered;
+    out property <bool> pressed;
 }
 
 export interface NavigationMenuPanelContext {
-    property <NavigationMenuItem> item;
+    in property <NavigationMenuItem> item;
 }
 
 export interface NavigationMenuItemContext {
-    property <NavigationMenuItem> item;
+    in property <NavigationMenuItem> item;
 }
 
 export interface PopoverTriggerContext {
-    property <bool> focused;
-    property <bool> hovered;
-    property <bool> pressed;
+    out property <bool> focused;
+    out property <bool> hovered;
+    out property <bool> pressed;
 }
 
 export interface SearchDialogTriggerContext {
-    property <bool> focused;
-    property <bool> hovered;
-    property <bool> pressed;
+    out property <bool> focused;
+    out property <bool> hovered;
+    out property <bool> pressed;
 }
 
 export interface SettingsModalTriggerContext {
-    property <bool> focused;
-    property <bool> hovered;
-    property <bool> pressed;
+    out property <bool> focused;
+    out property <bool> hovered;
+    out property <bool> pressed;
 }
 
 export interface SlideoverTriggerContext {
-    property <bool> focused;
-    property <bool> hovered;
-    property <bool> pressed;
+    out property <bool> focused;
+    out property <bool> hovered;
+    out property <bool> pressed;
 }
 
 export interface SplitterPanelContext {
-    property <SplitterPanel> item;
+    in property <SplitterPanel> item;
 }
 
 export interface StepperIndicatorContext {
-    property <StepItem> item;
+    in property <StepItem> item;
 }
 
 export interface StepperWrapperContext {
-    property <StepItem> item;
+    in property <StepItem> item;
 }
 
 export interface TableCellContext {
-    property <TableCell> item;
+    in property <TableCell> item;
 }
 
 export interface TableExpandedContext {
-    property <TableRow> item;
+    in property <TableRow> item;
 }
 
 export interface TabsTriggerContext {
-    property <TabItem> item;
+    in property <TabItem> item;
 }
 
 export interface TimelineIndicatorContext {
-    property <TimelineItem> item;
+    in property <TimelineItem> item;
 }
 
 export interface TimelineWrapperContext {
-    property <TimelineItem> item;
+    in property <TimelineItem> item;
 }
 
 export interface TimelineDateContext {
-    property <TimelineItem> item;
+    in property <TimelineItem> item;
 }
 
 export interface TimelineTitleContext {
-    property <TimelineItem> item;
+    in property <TimelineItem> item;
 }
 
 export interface TimelineDescriptionContext {
-    property <TimelineItem> item;
+    in property <TimelineItem> item;
 }
 
 export interface TooltipTriggerContext {
-    property <bool> focused;
-    property <bool> hovered;
-    property <bool> pressed;
+    out property <bool> focused;
+    out property <bool> hovered;
+    out property <bool> pressed;
 }
 
 export interface TreeItemContext {
-    property <TreeItem> item;
+    in property <TreeItem> item;
 }

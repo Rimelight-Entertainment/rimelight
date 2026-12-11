@@ -2539,12 +2539,12 @@ function specSlintFiles(
         if (s.kind === "items") {
           if (!s.part || !ctx.models.has(s.part))
             specSkip(`items slot ${s.name} has no model part`);
-          body = [`    property <${slintName(s.part, slotEnumRefs, slotRefs)}> item;`];
+          body = [`    in property <${slintName(s.part, slotEnumRefs, slotRefs)}> item;`];
         } else if (s.context) {
           body = Object.entries(s.context).map(([k, v]) =>
             v === "callback()"
               ? `    callback ${kebab(k)}();`
-              : `    property <${slintName(v, slotEnumRefs, slotRefs)}> ${kebab(k)};`,
+              : `    ${s.name === "trigger" ? "out" : "in"} property <${slintName(v, slotEnumRefs, slotRefs)}> ${kebab(k)};`,
           );
         } else {
           continue;
