@@ -187,22 +187,25 @@ const kebab = (name: string): string => name.replace(/([a-z0-9])([A-Z])/g, "$1-$
 
 // One defineTheme call per spec file with a `theme` block. The theme name is the kebab-case component name, which is
 // what the app's UIConfig.components.themes keys use; the export is RL<Name>Theme, as the components imported it.
-// The `placeholder` slot is the ::placeholder of the input (SCHEMA structure rule 3). The spec keeps the bare utilities
-// in that slot (the Slint side reads them). The web writes each one with the `placeholder:` variant into the input
-// slot, so the input is styled as its placeholder and the theme has no web-only modifier.
+// The `placeholder` slot is the ::placeholder of the field control (SCHEMA structure rule 3): the `input` slot, or
+// `textarea` for a textarea. The spec keeps the bare utilities in that slot (the Slint side reads them). The web writes
+// each one with the `placeholder:` variant into the control slot, so the control is styled as its placeholder and the
+// theme has no web-only modifier.
 function applyPlaceholderSlot(theme: unknown): unknown {
   if (theme === null || typeof theme !== "object") return theme;
   const base = (theme as { base?: Record<string, unknown> }).base;
   if (!base) return theme;
   const placeholder = base["placeholder"];
-  const input = base["input"];
-  if (typeof placeholder !== "string" || typeof input !== "string") return theme;
+  if (typeof placeholder !== "string") return theme;
+  const control = ["input", "textarea"].find((slot) => typeof base[slot] === "string");
+  if (control === undefined) return theme;
   const prefixed = placeholder
     .split(/\s+/)
     .filter(Boolean)
     .map((u) => `placeholder:${u}`)
     .join(" ");
-  return { ...theme, base: { ...base, input: `${input} ${prefixed}` } };
+  const current = base[control] as string;
+  return { ...theme, base: { ...base, [control]: `${current} ${prefixed}` } };
 }
 
 export function generateThemesSource(themes: SpecTheme[]): string {

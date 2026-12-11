@@ -50,8 +50,8 @@ describe("RLSplitter Component Test Suite", () => {
       expect(slotTag(html, "handle")).not.toBe("");
       expect(slotTag(html, "handle-control")).not.toBe("");
       expect(slotTag(html, "intersection")).not.toBe("");
-      expect(html).toContain("data-resizable-handle-start-target");
-      expect(html).toContain("data-resizable-handle-end-target");
+      expect(html).toContain("data-edge-start");
+      expect(html).toContain("data-edge-end");
       expect(html).toContain("Sidebar");
       expect(html).toContain("Content");
     });
@@ -196,8 +196,8 @@ describe("RLSplitter Component Test Suite", () => {
       const container = mountComponent(() => (
         <RLSplitter intersection={true} panels={[{ children: "A" }, { children: "B" }]} />
       ));
-      const startTarget = container.querySelector("[data-resizable-handle-start-target]");
-      const endTarget = container.querySelector("[data-resizable-handle-end-target]");
+      const startTarget = container.querySelector("[data-edge-start]");
+      const endTarget = container.querySelector("[data-edge-end]");
       expect(startTarget).not.toBeNull();
       expect(endTarget).not.toBeNull();
       expect(startTarget?.hasAttribute("data-intersecting")).toBe(true);

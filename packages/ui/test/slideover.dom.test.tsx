@@ -62,7 +62,7 @@ describe("RLSlideover", () => {
       mount(() => <RLSlideover triggerLabel="Open" title="Menu" />);
       expect(q('[data-slot="content"]')).toBeNull();
       click(q<HTMLButtonElement>('[data-slot="trigger"]'));
-      expect(q('[data-slot="content"]')?.getAttribute("data-state")).toBe("open");
+      expect(q('[data-slot="content"]')?.hasAttribute("data-open")).toBe(true);
     });
   });
 
@@ -154,7 +154,7 @@ describe("RLSlideover", () => {
     it("keeps content mounted while closed when unmountOnHide is false", () => {
       mount(() => <RLSlideover triggerLabel="Open" title="Menu" unmountOnHide={false} />);
       const content = q('[data-slot="content"]');
-      expect(content?.getAttribute("data-state")).toBe("closed");
+      expect(content?.hasAttribute("data-open")).toBe(false);
     });
 
     it("removes content while closed by default", () => {
@@ -173,13 +173,13 @@ describe("RLSlideover", () => {
 
     it("follows the controlled open prop", () => {
       mount(() => <RLSlideover title="Menu" open={true} />);
-      expect(q('[data-slot="content"]')?.getAttribute("data-state")).toBe("open");
+      expect(q('[data-slot="content"]')?.hasAttribute("data-open")).toBe(true);
     });
 
     it("keeps the controlled state when the close button is clicked and open is not updated", () => {
       mount(() => <RLSlideover title="Menu" open={true} onOpenChange={() => {}} />);
       click(q<HTMLButtonElement>('[data-slot="close"]'));
-      expect(q('[data-slot="content"]')?.getAttribute("data-state")).toBe("open");
+      expect(q('[data-slot="content"]')?.hasAttribute("data-open")).toBe(true);
     });
   });
 

@@ -12,6 +12,11 @@ export const RLTableOfContents: Component<RLTableOfContentsProps> = (props) => {
     as: "div",
     omit: OMIT_KEYS,
   });
+  // The depth variant is a theme value, not a state: a heading takes the variant for its depth.
+  const depthTwo = RLTableOfContentsTheme.use(props, () => ({ depth: "2" }));
+  const depthThree = RLTableOfContentsTheme.use(props, () => ({ depth: "3" }));
+  const depthClasses = (depth: number) =>
+    depth === 2 ? depthTwo() : depth === 3 ? depthThree() : classes();
 
   const [activeId, setActiveId] = createSignal("");
   const [open, setOpen] = createSignal(false);
@@ -70,7 +75,11 @@ export const RLTableOfContents: Component<RLTableOfContentsProps> = (props) => {
               <ul class={classes().list} data-slot="list">
                 <For each={filteredHeadings()}>
                   {(heading: TableOfContentsHeading) => (
-                    <li class={classes().item} data-slot="item" data-depth={heading.depth}>
+                    <li
+                      class={depthClasses(heading.depth).item}
+                      data-slot="item"
+                      data-depth={heading.depth}
+                    >
                       <RLLink
                         href={`#${heading.slug}`}
                         localize={false}
@@ -105,7 +114,7 @@ export const RLTableOfContents: Component<RLTableOfContentsProps> = (props) => {
           <summary
             class={classes().trigger}
             data-slot="trigger"
-            data-state={open() ? "open" : "closed"}
+            data-open={open() ? "" : undefined}
           >
             <span class={classes().triggerLabel} data-slot="trigger-label">
               <RLIcon
@@ -127,11 +136,15 @@ export const RLTableOfContents: Component<RLTableOfContentsProps> = (props) => {
             <ul class={classes().bodyList} data-slot="body-list">
               <For each={filteredHeadings()}>
                 {(heading) => (
-                  <li class={classes().bodyItem} data-slot="body-item" data-depth={heading.depth}>
+                  <li
+                    class={depthClasses(heading.depth).bodyItem}
+                    data-slot="body-item"
+                    data-depth={heading.depth}
+                  >
                     <RLLink
                       href={`#${heading.slug}`}
                       localize={false}
-                      class={classes().bodyLink}
+                      class={depthClasses(heading.depth).bodyLink}
                       data-slot="body-link"
                       data-depth={heading.depth}
                       onClick={() => {

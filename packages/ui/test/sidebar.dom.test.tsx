@@ -55,7 +55,7 @@ describe("RLSidebar", () => {
     it("marks an active leaf item with data-active and aria-current", () => {
       mount(() => <RLSidebar items={[{ label: "Overview", href: "/o", active: true }]} />);
       const link = q('[data-slot="root"] a');
-      expect(link?.hasAttribute("data-active")).toBe(true);
+      expect(link?.hasAttribute("data-active-item")).toBe(true);
       expect(link?.getAttribute("aria-current")).toBe("page");
     });
 
@@ -92,7 +92,7 @@ describe("RLSidebar", () => {
 
     it("marks a parent whose child is active as active", () => {
       mount(() => <RLSidebar items={items} />);
-      expect(q("summary")?.hasAttribute("data-active")).toBe(true);
+      expect(q("summary")?.hasAttribute("data-active-item")).toBe(true);
     });
 
     it("renders no items when the items prop is omitted", () => {

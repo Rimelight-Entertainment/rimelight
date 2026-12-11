@@ -86,7 +86,7 @@ export const RLToast: Component<RLToastProps> = (props) => {
       class={classes().root}
       data-slot="root"
       data-theme={theme()}
-      data-state={leaving() ? "closed" : "open"}
+      data-open={leaving() ? undefined : ""}
       data-duration={duration()}
       data-dismissible={isDismissible() ? "" : undefined}
       role={isError() ? "alert" : "status"}

@@ -240,7 +240,7 @@ export const RLNavigationMenu: Component<RLNavigationMenuProps> = (props) => {
                         aria-expanded={isOpen() ? "true" : "false"}
                         aria-haspopup="true"
                         aria-current={isActive() ? "page" : undefined}
-                        data-state={isOpen() ? "open" : "closed"}
+                        data-open={isOpen() ? "" : undefined}
                         onClick={(e: MouseEvent) => {
                           e.stopPropagation();
                           if (isOpen()) closeAll();
@@ -254,7 +254,7 @@ export const RLNavigationMenu: Component<RLNavigationMenuProps> = (props) => {
                         <RLIcon
                           name="chevron-down"
                           class={classes().chevron}
-                          data-state={isOpen() ? "open" : "closed"}
+                          data-open={isOpen() ? "" : undefined}
                         />
                       </RLButton>
                     </Show>
@@ -277,7 +277,7 @@ export const RLNavigationMenu: Component<RLNavigationMenuProps> = (props) => {
                     data-slot="content"
                     data-nav-content
                     data-item-index={i()}
-                    data-state={isOpen() ? "open" : "closed"}
+                    data-open={isOpen() ? "" : undefined}
                     role="region"
                   >
                     {renderPanel(item, i())}
@@ -297,14 +297,14 @@ export const RLNavigationMenu: Component<RLNavigationMenuProps> = (props) => {
           class={classes().viewportWrapper}
           data-slot="viewport-wrapper"
           data-nav-viewport-wrapper
-          data-state={openIndex() !== null ? "open" : "closed"}
+          data-open={openIndex() !== null ? "" : undefined}
           onMouseEnter={cancelClose}
         >
           <div
             class={classes().viewport}
             data-slot="viewport"
             data-nav-viewport
-            data-state={openIndex() !== null ? "open" : "closed"}
+            data-open={openIndex() !== null ? "" : undefined}
           >
             <For each={items()}>
               {(item, i) => (
@@ -314,7 +314,7 @@ export const RLNavigationMenu: Component<RLNavigationMenuProps> = (props) => {
                     data-slot="viewport-item"
                     data-nav-viewport-content
                     data-index={i()}
-                    data-state={openIndex() === i() ? "open" : "closed"}
+                    data-open={openIndex() === i() ? "" : undefined}
                   >
                     {renderPanel(item, i())}
                   </div>

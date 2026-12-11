@@ -39,8 +39,8 @@ describe("RLPackageManagers — selection and keyboard", () => {
   it("selects the first tab by default", () => {
     const container = mount(() => <RLPackageManagers pkg="react" />);
     expect(activeTab(container)?.textContent).toBe("npm");
-    expect(tabsOf(container)[0]?.getAttribute("data-state")).toBe("active");
-    expect(tabsOf(container)[1]?.getAttribute("data-state")).toBe("inactive");
+    expect(tabsOf(container)[0]?.hasAttribute("data-active-item")).toBe(true);
+    expect(tabsOf(container)[1]?.hasAttribute("data-active-item")).toBe(false);
     expect(tabsOf(container)[1]?.tabIndex).toBe(-1);
   });
 

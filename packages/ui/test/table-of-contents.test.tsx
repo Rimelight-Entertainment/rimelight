@@ -72,6 +72,6 @@ describe("RLTableOfContents", () => {
   it("reports the trigger state as open or closed", () => {
     const c = mountComponent(() => <RLTableOfContents headings={headings} collapsible />);
     const trigger = c.querySelector<HTMLElement>("[data-slot='trigger']")!;
-    expect(trigger.getAttribute("data-state")).toBe("closed");
+    expect(trigger.hasAttribute("data-open")).toBe(false);
   });
 });

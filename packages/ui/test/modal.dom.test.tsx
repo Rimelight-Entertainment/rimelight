@@ -43,12 +43,12 @@ describe("RLModal", () => {
     it("opens from the trigger when uncontrolled", () => {
       mount(() => <RLModal triggerLabel="Open" title="Hello" />);
       click(q('[data-slot="trigger"]'));
-      expect(q('[data-slot="content"]')?.getAttribute("data-state")).toBe("open");
+      expect(q('[data-slot="content"]')?.hasAttribute("data-open")).toBe(true);
     });
 
     it("keeps closed content mounted when unmountOnHide is false", () => {
       mount(() => <RLModal portal={false} unmountOnHide={false} />);
-      expect(q('[data-slot="content"]')?.getAttribute("data-state")).toBe("closed");
+      expect(q('[data-slot="content"]')?.hasAttribute("data-open")).toBe(false);
     });
 
     it("labels the dialog with its title and description", () => {
@@ -92,7 +92,7 @@ describe("RLModal", () => {
       mount(() => <RLModal portal={false} triggerLabel="Open" dismissible={false} />);
       click(q('[data-slot="trigger"]'));
       press("Escape");
-      expect(q('[data-slot="content"]')?.getAttribute("data-state")).toBe("open");
+      expect(q('[data-slot="content"]')?.hasAttribute("data-open")).toBe(true);
     });
 
     it("closes on an overlay click but not on a content click", () => {
@@ -147,7 +147,7 @@ describe("RLModal", () => {
       ));
       expect(q('[data-slot="trigger"]')).toBeNull();
       click(q('[data-testid="custom"]'));
-      expect(q('[data-slot="content"]')?.getAttribute("data-state")).toBe("open");
+      expect(q('[data-slot="content"]')?.hasAttribute("data-open")).toBe(true);
     });
 
     it("replaces the whole header with headerSlot", () => {

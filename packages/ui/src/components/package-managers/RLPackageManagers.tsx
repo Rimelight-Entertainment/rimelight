@@ -76,7 +76,7 @@ export const RLPackageManagers: Component<RLPackageManagersProps> = (props) => {
               tabindex={activeMgr() === tab.mgr ? 0 : -1}
               class={classes().trigger}
               data-slot="trigger"
-              data-state={activeMgr() === tab.mgr ? "active" : "inactive"}
+              data-active-item={activeMgr() === tab.mgr ? "" : undefined}
               data-value={tab.mgr}
               onClick={() => setSelected(tab.mgr)}
               onKeyDown={(event: KeyboardEvent) => onTabKeyDown(event, index())}

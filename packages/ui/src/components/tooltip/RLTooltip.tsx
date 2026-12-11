@@ -42,7 +42,7 @@ export const RLTooltip: Component<RLTooltipProps> = (props) => {
       <div
         class={classes().content}
         data-slot="content"
-        data-state={isOpen() ? "open" : "closed"}
+        data-open={isOpen() ? "" : undefined}
         role="tooltip"
       >
         <div class={classes().body} data-slot="body">

@@ -63,7 +63,7 @@ describe("RLScrollToTop", () => {
   it("renders hidden with its root and button before any scroll", () => {
     const html = renderSolid(RLScrollToTop);
     expect(html).toContain('data-slot="root"');
-    expect(html).toContain('data-state="hidden"');
+    expect(html).not.toContain("data-visible");
     expect(html).toContain('data-slot="button"');
     expect(html).toContain("aria-label=");
   });

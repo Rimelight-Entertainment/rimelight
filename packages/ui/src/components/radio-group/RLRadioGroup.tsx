@@ -1,6 +1,6 @@
 import type { RLRadioGroupProps } from "./radio-group.types";
 import { RLRadioGroupTheme } from "../../themes.generated";
-import { For, Show, type Component } from "solid-js";
+import { createSignal, For, Show, type Component } from "solid-js";
 import { createControllable } from "../../controllable";
 import { RLLabel } from "../label/RLLabel";
 
@@ -27,6 +27,8 @@ export const RLRadioGroup: Component<RLRadioGroupProps> = (props) => {
   });
 
   const groupName = () => props.name ?? id();
+  // The focused input's value. The ring is drawn on its control, which the input's focus cannot reach by CSS alone.
+  const [focusedValue, setFocusedValue] = createSignal<string | null>(null);
 
   return (
     <Tag
@@ -48,7 +50,7 @@ export const RLRadioGroup: Component<RLRadioGroupProps> = (props) => {
             <RLLabel
               class={classes().item}
               data-slot="item"
-              data-state={checked() ? "checked" : "unchecked"}
+              data-checked={checked() ? "" : undefined}
               data-disabled={props.disabled || item.disabled ? "" : undefined}
             >
               <input
@@ -60,8 +62,16 @@ export const RLRadioGroup: Component<RLRadioGroupProps> = (props) => {
                 class={classes().input}
                 data-slot="input"
                 onChange={() => setValue(item.value)}
+                onFocus={(e) =>
+                  setFocusedValue(e.currentTarget.matches(":focus-visible") ? item.value : null)
+                }
+                onBlur={() => setFocusedValue(null)}
               />
-              <span class={classes().control} data-slot="control">
+              <span
+                class={classes().control}
+                data-slot="control"
+                data-focus-visible={focusedValue() === item.value ? "" : undefined}
+              >
                 <span class={classes().indicator} data-slot="indicator" />
               </span>
               <Show when={item.label || item.description}>

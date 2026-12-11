@@ -5,11 +5,18 @@ import { RLLabelTheme } from "../../themes.generated";
 export const RLLabel: Component<RLLabelProps> = (props) => {
   const { Tag, classes, rest, children, theme } = RLLabelTheme.setup(props, {
     as: "label",
-    omit: ["for"] as const,
+    omit: ["for", "disabled"] as const,
   });
 
   return (
-    <Tag data-slot="root" data-theme={theme()} class={classes().root} for={props.for} {...rest}>
+    <Tag
+      data-slot="root"
+      data-theme={theme()}
+      data-disabled={props.disabled ? "" : undefined}
+      class={classes().root}
+      for={props.for}
+      {...rest}
+    >
       {children()}
     </Tag>
   );

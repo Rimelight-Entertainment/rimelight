@@ -134,7 +134,7 @@ export const RLModal: Component<RLModalProps> = (props) => {
       <div
         class={classes().overlay}
         data-slot="overlay"
-        data-state={isOpen() ? "open" : "closed"}
+        data-open={isOpen() ? "" : undefined}
         onClick={(e) => {
           if (e.target === e.currentTarget) {
             handleDismiss();
@@ -148,7 +148,7 @@ export const RLModal: Component<RLModalProps> = (props) => {
           aria-label={props["aria-label"]}
           aria-labelledby={props["aria-labelledby"] ?? (titleNode() ? titleId() : undefined)}
           aria-describedby={props["aria-describedby"] ?? (descriptionNode() ? descId() : undefined)}
-          data-state={isOpen() ? "open" : "closed"}
+          data-open={isOpen() ? "" : undefined}
           data-slot="content"
           class={classes().content}
           tabindex={-1}

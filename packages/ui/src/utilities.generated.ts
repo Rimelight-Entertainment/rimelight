@@ -645,7 +645,12 @@ export const UI_STATES: readonly UiStateDef[] = [
   { name: "hover", uiState: "hovered", web: [":hover"] },
   { name: "active", uiState: "pressed", web: [":active"] },
   { name: "focus", uiState: "focused", web: [":focus"] },
-  { name: "focus-visible", uiState: "focus-visible", web: [":focus-visible"] },
+  {
+    name: "focus-visible",
+    uiState: "focus-visible",
+    web: [":focus-visible"],
+    attribute: "data-focus-visible",
+  },
   { name: "focus-within", uiState: "focus-within", web: [":focus-within"] },
   {
     name: "disabled",

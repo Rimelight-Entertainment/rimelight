@@ -49,7 +49,7 @@ export const RLTabs: Component<RLTabsProps> = (props) => {
   const updateIndicator = () => {
     const list = listRef;
     if (!list) return;
-    const activeEl = list.querySelector<HTMLElement>(`[role=tab][data-state=active]`);
+    const activeEl = list.querySelector<HTMLElement>(`[role=tab][data-active-item]`);
     if (!activeEl || getComputedStyle(activeEl).display === "none") {
       setIndicator(HIDDEN_INDICATOR);
       return;
@@ -114,7 +114,9 @@ export const RLTabs: Component<RLTabsProps> = (props) => {
             "--rl-indicator-w": indicator().w,
             "--rl-indicator-h": indicator().h,
           }}
-        />
+        >
+          <span class={classes().indicatorLine} data-slot="indicator-line" />
+        </div>
 
         <For each={renderedListItems()}>
           {(item, index) => {
@@ -130,7 +132,7 @@ export const RLTabs: Component<RLTabsProps> = (props) => {
                 data-slot="trigger"
                 role="tab"
                 data-value={itemVal()}
-                data-state={active() ? "active" : "inactive"}
+                data-active-item={active() ? "" : undefined}
                 disabled={item.disabled}
                 onClick={() => setCurrentValue(itemVal())}
               >
@@ -198,7 +200,7 @@ export const RLTabs: Component<RLTabsProps> = (props) => {
                         type="button"
                         class={classes().overflowItem}
                         data-slot="overflow-item"
-                        data-state={active() ? "active" : "inactive"}
+                        data-active-item={active() ? "" : undefined}
                         onClick={() => setCurrentValue(itemVal())}
                       >
                         <span class={classes().label}>{item.label}</span>

@@ -131,10 +131,17 @@ export const RLScrollArea: Component<RLScrollAreaProps> = (props) => {
       style={{ "--rl-scroll-area-height": heightValue() }}
       {...rest}
     >
+      {/* The native scrollbar is hidden; the custom `scrollbar` slot is the only one shown. */}
+      <style>
+        {
+          "[data-scroll-area-viewport]{scrollbar-width:none}[data-scroll-area-viewport]::-webkit-scrollbar{display:none}"
+        }
+      </style>
       <div
         ref={(el) => (viewportRef = el)}
         class={classes().viewport}
         data-slot="viewport"
+        data-scroll-area-viewport=""
         onScroll={handleScroll}
       >
         {children()}
@@ -146,6 +153,7 @@ export const RLScrollArea: Component<RLScrollAreaProps> = (props) => {
           class={classes().scrollbar}
           data-slot="scrollbar"
           data-orientation="vertical"
+          data-vertical=""
           aria-hidden="true"
         >
           <div ref={(el) => (vThumbRef = el)} class={classes().thumb} data-slot="thumb" />
@@ -158,6 +166,7 @@ export const RLScrollArea: Component<RLScrollAreaProps> = (props) => {
           class={classes().scrollbar}
           data-slot="scrollbar"
           data-orientation="horizontal"
+          data-horizontal=""
           aria-hidden="true"
         >
           <div ref={(el) => (hThumbRef = el)} class={classes().thumb} data-slot="thumb" />

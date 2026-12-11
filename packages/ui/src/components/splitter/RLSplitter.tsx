@@ -1017,7 +1017,7 @@ export const RLSplitter: Component<RLSplitterProps> = (props) => {
                   data-slot="handle"
                   data-resizable-handle={i()}
                   data-orientation={effectiveOrientation()}
-                  data-active={handleActive() ? "" : undefined}
+                  data-selected={handleActive() ? "" : undefined}
                   data-dragging={handleDragging() ? "" : undefined}
                   data-resizing={isResizing() ? "" : undefined}
                   data-collapse={handleAction() === "collapse" ? "" : undefined}
@@ -1052,7 +1052,7 @@ export const RLSplitter: Component<RLSplitterProps> = (props) => {
                     class={classes().intersection}
                     data-slot="intersection"
                     data-intersecting={handleIntersection() ? "" : undefined}
-                    data-resizable-handle-start-target=""
+                    data-edge-start=""
                     data-cross={crossActiveHandle() === i() ? "" : undefined}
                     onPointerDown={(e) => {
                       if (handleIntersection()) startHandleDrag(i(), e, true, false);
@@ -1062,7 +1062,7 @@ export const RLSplitter: Component<RLSplitterProps> = (props) => {
                   <div
                     class={classes().handleControl}
                     data-slot="handle-control"
-                    data-active={handleActive() ? "" : undefined}
+                    data-selected={handleActive() ? "" : undefined}
                     data-dragging={handleDragging() ? "" : undefined}
                     data-collapse={handleAction() === "collapse" ? "" : undefined}
                     data-collapsed={adjacentCollapsed() ? "" : undefined}
@@ -1074,7 +1074,7 @@ export const RLSplitter: Component<RLSplitterProps> = (props) => {
                     class={classes().intersection}
                     data-slot="intersection"
                     data-intersecting={handleIntersection() ? "" : undefined}
-                    data-resizable-handle-end-target=""
+                    data-edge-end=""
                     data-cross={crossActiveHandle() === i() ? "" : undefined}
                     onPointerDown={(e) => {
                       if (handleIntersection()) startHandleDrag(i(), e, true, false);

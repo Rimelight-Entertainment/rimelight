@@ -48,16 +48,24 @@ export const RLSkeleton: Component<RLSkeletonProps> = (props) => {
   );
 
   return (
-    <Tag class={rootClass()} data-slot="root" data-theme={theme()} {...rest}>
+    <Tag
+      class={rootClass()}
+      data-slot="root"
+      data-theme={theme()}
+      data-loading={isMasking() ? "" : undefined}
+      {...rest}
+    >
       <Show when={isMasking()} fallback={children()}>
         <div
           ref={(el) => {
             measureRef = el;
           }}
-          class={classes().measure}
-          data-slot="measure"
+          class={classes().content}
+          data-slot="content"
           aria-hidden="true"
         >
+          {/* Content marked `data-skeleton-ignore` keeps its look: the content slot hides everything else while loading. */}
+          <style>{"[data-skeleton-ignore]{visibility:visible}"}</style>
           {children()}
         </div>
         <div class={classes().overlay} data-slot="overlay">

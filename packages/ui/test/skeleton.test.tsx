@@ -9,19 +9,19 @@ describe("RLSkeleton", () => {
     it("renders a root without measure or overlay layers", () => {
       const html = renderToString(() => <RLSkeleton />);
       expect(html).toContain('data-slot="root"');
-      expect(html).not.toContain('data-slot="measure"');
+      expect(html).not.toContain('data-slot="content"');
       expect(html).not.toContain('data-slot="overlay"');
     });
   });
 
   describe("with children", () => {
-    it("renders measure and overlay layers while loading", () => {
+    it("renders content and overlay layers while loading", () => {
       const html = renderToString(() => (
         <RLSkeleton loading={true}>
           <p>Profile description</p>
         </RLSkeleton>
       ));
-      expect(html).toContain('data-slot="measure"');
+      expect(html).toContain('data-slot="content"');
       expect(html).toContain('data-slot="overlay"');
     });
 
@@ -32,13 +32,13 @@ describe("RLSkeleton", () => {
         </RLSkeleton>
       ));
       expect(html).toContain("Profile description");
-      expect(html).not.toContain('data-slot="measure"');
+      expect(html).not.toContain('data-slot="content"');
       expect(html).not.toContain('data-slot="overlay"');
     });
   });
 
   describe("mounted", () => {
-    it("keeps the measure layer in the live DOM while loading", () => {
+    it("keeps the content layer in the live DOM while loading", () => {
       const container = mountComponent(() => (
         <RLSkeleton loading={true}>
           <div>
@@ -47,7 +47,7 @@ describe("RLSkeleton", () => {
         </RLSkeleton>
       ));
 
-      expect(container.querySelector('[data-slot="measure"]')).not.toBeNull();
+      expect(container.querySelector('[data-slot="content"]')).not.toBeNull();
       expect(container.querySelector('[data-slot="overlay"]')).not.toBeNull();
     });
   });

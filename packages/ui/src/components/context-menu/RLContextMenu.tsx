@@ -677,7 +677,6 @@ export const RLContextMenu: Component<RLContextMenuProps> = (props) => {
       <div
         class={classes().overlay}
         data-slot="overlay"
-        data-state={isOpen() ? "open" : "closed"}
         onClick={closeMenu}
         onContextMenu={(e) => {
           e.preventDefault();
@@ -702,7 +701,6 @@ export const RLContextMenu: Component<RLContextMenuProps> = (props) => {
           tabindex={-1}
           aria-orientation="vertical"
           data-slot="body"
-          data-state={isOpen() ? "open" : "closed"}
           data-side={placement()}
           data-align={align()}
           class={classes().body}
@@ -736,7 +734,6 @@ export const RLContextMenu: Component<RLContextMenuProps> = (props) => {
         id={menuId()}
         class={classes().trigger}
         data-slot="trigger"
-        data-state={isOpen() ? "open" : "closed"}
         data-disabled={disabled() ? "" : undefined}
         aria-haspopup="menu"
         aria-expanded={isOpen() ? "true" : "false"}

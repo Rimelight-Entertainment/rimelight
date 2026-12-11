@@ -37,7 +37,7 @@ export const RLScrollToTop: Component<RLScrollToTopProps> = (props) => {
     <Tag
       class={classes().root}
       data-slot="root"
-      data-state={isVisible() ? "visible" : "hidden"}
+      data-visible={isVisible() ? "" : undefined}
       data-theme={theme()}
       {...rest}
     >

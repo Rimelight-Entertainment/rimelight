@@ -14,7 +14,11 @@ function triggersOf(container: HTMLElement): HTMLButtonElement[] {
 
 function statesOf(container: HTMLElement): (string | null)[] {
   return Array.from(container.querySelectorAll('[data-slot="item"]')).map((item) =>
-    item.getAttribute("data-state"),
+    item.hasAttribute("data-completed")
+      ? "completed"
+      : item.hasAttribute("data-current")
+        ? "active"
+        : "inactive",
   );
 }
 

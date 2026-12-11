@@ -83,7 +83,8 @@ export const RLStepper: Component<RLStepperProps> = (props) => {
                 data-slot="item"
                 data-index={index()}
                 data-value={itemValue(item, index())}
-                data-state={stateOf(index())}
+                data-completed={stateOf(index()) === "completed" ? "" : undefined}
+                data-current={stateOf(index()) === "active" ? "" : undefined}
                 data-disabled={isItemDisabled(item, index()) ? "" : undefined}
               >
                 <div class={classes().container} data-slot="container">
@@ -151,7 +152,7 @@ export const RLStepper: Component<RLStepperProps> = (props) => {
                 <div
                   class={classes().separator}
                   data-slot="separator"
-                  data-state={index() < currentIndex() ? "completed" : "inactive"}
+                  data-completed={index() < currentIndex() ? "" : undefined}
                 />
               </Show>
             </>
@@ -167,7 +168,6 @@ export const RLStepper: Component<RLStepperProps> = (props) => {
               class={classes().panel}
               data-slot="panel"
               data-value={itemValue(item, index())}
-              data-state={index() === currentIndex() ? "active" : "inactive"}
               hidden={index() === currentIndex() ? undefined : "until-found"}
             >
               <Show when={item.content}>{(content) => <div>{content()}</div>}</Show>

@@ -32,21 +32,39 @@ describe("RLTimeline", () => {
 
   it("marks entries before value as completed and the matching entry as active", () => {
     const container = mountComponent(() => <RLTimeline items={items} value="review" />);
-    const states = itemNodes(container).map((node) => node.getAttribute("data-state"));
+    const states = itemNodes(container).map((node) =>
+      node.hasAttribute("data-completed")
+        ? "completed"
+        : node.hasAttribute("data-current")
+          ? "active"
+          : null,
+    );
 
     expect(states).toEqual(["completed", "active", null]);
   });
 
   it("accepts a numeric value as the item index", () => {
     const container = mountComponent(() => <RLTimeline items={items} value={2} />);
-    const states = itemNodes(container).map((node) => node.getAttribute("data-state"));
+    const states = itemNodes(container).map((node) =>
+      node.hasAttribute("data-completed")
+        ? "completed"
+        : node.hasAttribute("data-current")
+          ? "active"
+          : null,
+    );
 
     expect(states).toEqual(["completed", "completed", "active"]);
   });
 
   it("uses defaultValue when value is not set", () => {
     const container = mountComponent(() => <RLTimeline items={items} defaultValue="draft" />);
-    const states = itemNodes(container).map((node) => node.getAttribute("data-state"));
+    const states = itemNodes(container).map((node) =>
+      node.hasAttribute("data-completed")
+        ? "completed"
+        : node.hasAttribute("data-current")
+          ? "active"
+          : null,
+    );
 
     expect(states).toEqual(["active", null, null]);
   });

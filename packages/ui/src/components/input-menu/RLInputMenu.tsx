@@ -162,6 +162,7 @@ export const RLInputMenu: Component<RLInputMenuProps> = (props) => {
                     data-slot="item"
                     data-value={item.value}
                     data-label={item.label}
+                    data-disabled={disabledFlag()}
                     data-input-menu-item
                     onClick={(e) => handleItemClick(e, item)}
                   >

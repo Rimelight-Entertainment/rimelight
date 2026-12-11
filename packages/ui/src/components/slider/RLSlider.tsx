@@ -1,6 +1,6 @@
 import type { RLSliderProps } from "./slider.types";
 import { RLSliderTheme } from "../../themes.generated";
-import { createMemo, type Component } from "solid-js";
+import { createMemo, createSignal, type Component } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { createControllable } from "../../controllable";
 
@@ -43,6 +43,8 @@ export const RLSlider: Component<RLSliderProps> = (props) => {
     if (!isNaN(num)) setValue(num);
   };
 
+  // The input is the focused element; its focus-visible state is set on the thumb it drives.
+  const [focusVisible, setFocusVisible] = createSignal(false);
   return (
     <Tag
       data-slot="root"
@@ -71,9 +73,16 @@ export const RLSlider: Component<RLSliderProps> = (props) => {
         class={classes().input}
         data-slot="input"
         onInput={handleInput}
+        onFocus={(e) => setFocusVisible(e.currentTarget.matches(":focus-visible"))}
+        onBlur={() => setFocusVisible(false)}
       />
 
-      <div class={classes().thumb} data-slot="thumb" aria-hidden="true" />
+      <div
+        class={classes().thumb}
+        data-slot="thumb"
+        aria-hidden="true"
+        data-focus-visible={focusVisible() ? "" : undefined}
+      />
     </Tag>
   );
 };

@@ -21,17 +21,17 @@ describe("RLTooltip", () => {
 
   it("is closed by default", () => {
     const html = renderSolid(RLTooltip, { body: "Hint" }, "Hover me");
-    expect(contentOf(html)).toContain('data-state="closed"');
+    expect(contentOf(html)).not.toContain("data-open");
   });
 
   it("opens when defaultOpen is set", () => {
     const html = renderSolid(RLTooltip, { body: "Hint", defaultOpen: true }, "Hover me");
-    expect(contentOf(html)).toContain('data-state="open"');
+    expect(contentOf(html)).toContain('data-open=""');
   });
 
   it("follows the controlled open prop", () => {
     const html = renderSolid(RLTooltip, { body: "Hint", open: true }, "Hover me");
-    expect(contentOf(html)).toContain('data-state="open"');
+    expect(contentOf(html)).toContain('data-open=""');
   });
 
   it("defaults placement to top", () => {

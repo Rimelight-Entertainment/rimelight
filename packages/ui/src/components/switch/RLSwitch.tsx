@@ -1,4 +1,4 @@
-import { createMemo, Show, type Component } from "solid-js";
+import { createMemo, createSignal, Show, type Component } from "solid-js";
 import type { RLSwitchProps } from "./switch.types";
 import { RLSwitchTheme } from "../../themes.generated";
 import { createControllable } from "../../controllable";
@@ -29,6 +29,9 @@ export const RLSwitch: Component<RLSwitchProps> = (props) => {
 
   const hasLabel = createMemo(() => Boolean(props.label || children()));
 
+  // The input is the focused element; its focus-visible state is set on the thumb.
+  const [focusVisible, setFocusVisible] = createSignal(false);
+
   const handleChange = (event: Event & { currentTarget: HTMLInputElement }) => {
     setChecked(event.currentTarget.checked);
     props.onChange?.(event);
@@ -48,9 +51,20 @@ export const RLSwitch: Component<RLSwitchProps> = (props) => {
         aria-labelledby={props["aria-labelledby"]}
         aria-describedby={props["aria-describedby"]}
         onChange={handleChange}
+        onFocus={(e) => setFocusVisible(e.currentTarget.matches(":focus-visible"))}
+        onBlur={() => setFocusVisible(false)}
       />
-      <div class={classes().track} data-slot="track">
-        <div class={classes().thumb} data-slot="thumb" />
+      <div
+        class={classes().track}
+        data-slot="track"
+        data-checked={checked() ? "" : undefined}
+        data-disabled={props.disabled ? "" : undefined}
+      >
+        <div
+          class={classes().thumb}
+          data-slot="thumb"
+          data-focus-visible={focusVisible() ? "" : undefined}
+        />
       </div>
       <Show when={hasLabel()}>
         <span class={classes().label} data-slot="label">

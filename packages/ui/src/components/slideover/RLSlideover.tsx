@@ -82,11 +82,7 @@ export const RLSlideover: Component<RLSlideoverProps> = (props) => {
           </Show>
         </Show>
 
-        <div
-          class={classes().content}
-          data-slot="content"
-          data-state={isOpen() ? "open" : "closed"}
-        >
+        <div class={classes().content} data-slot="content" data-open={isOpen() ? "" : undefined}>
           <Show when={isDismissible()}>
             <RLButton
               variant="ghost"

@@ -67,7 +67,12 @@ export const RLTimeline: Component<RLTimelineProps> = (props) => {
             const isLast = () => index() === items().length - 1;
 
             return (
-              <div data-slot="item" class={classes().item} data-state={state()}>
+              <div
+                data-slot="item"
+                class={classes().item}
+                data-completed={state() === "completed" ? "" : undefined}
+                data-current={state() === "active" ? "" : undefined}
+              >
                 <div data-slot="container" class={classes().container}>
                   <span data-slot="indicator" class={classes().indicator}>
                     <RLAvatar

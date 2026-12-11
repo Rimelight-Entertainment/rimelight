@@ -278,7 +278,7 @@ describe("@rimelight/ui state vocabulary (spec `states`)", () => {
       ".unselected\\:hover\\:p-1:hover:not(:is([aria-selected=true],[data-selected])){",
     );
     expect(await cssOf("focus-visible:first:p-1")).toContain(
-      ".focus-visible\\:first\\:p-1:is(:first-child,[data-first]):focus-visible{",
+      ".focus-visible\\:first\\:p-1:is(:first-child,[data-first]):is(:focus-visible,[data-focus-visible]){",
     );
   });
 

@@ -15,7 +15,7 @@ const bodies = (c: HTMLElement) =>
   Array.from(c.querySelectorAll<HTMLElement>("[data-slot='body']"));
 const activeValue = (c: HTMLElement) =>
   triggers(c)
-    .find((t) => t.getAttribute("data-state") === "active")
+    .find((t) => t.hasAttribute("data-active-item"))
     ?.getAttribute("data-value");
 
 describe("RLTabs", () => {

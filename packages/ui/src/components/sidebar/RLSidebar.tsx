@@ -37,6 +37,8 @@ const SidebarItemList = (props: SidebarItemListProps): JSX.Element => {
         {(item) => {
           const hasChildren = () => (item.children?.length ?? 0) > 0;
           const isActive = () => item.active || hasActiveChild(item);
+          const [toggled, setToggled] = createSignal<boolean | undefined>(undefined);
+          const detailsOpen = () => toggled() ?? isActive();
           const badge = () => normalizeBadge(item.badge);
 
           return (
@@ -53,7 +55,7 @@ const SidebarItemList = (props: SidebarItemListProps): JSX.Element => {
                     class={
                       props.depth === 1 ? props.itemClasses.itemLink : props.itemClasses.subItemLink
                     }
-                    data-active={isActive() ? "" : undefined}
+                    data-active-item={isActive() ? "" : undefined}
                     aria-current={isActive() ? "page" : undefined}
                   >
                     <Show when={item.icon}>
@@ -87,14 +89,21 @@ const SidebarItemList = (props: SidebarItemListProps): JSX.Element => {
                   </RLLink>
                 }
               >
-                <details open={isActive()} class={props.itemClasses.itemDetails}>
+                <details
+                  open={isActive()}
+                  class={props.itemClasses.itemDetails}
+                  onToggle={(e) => {
+                    const open = e.currentTarget.open;
+                    if (open !== detailsOpen()) setToggled(open);
+                  }}
+                >
                   <summary
                     class={
                       props.depth === 1
                         ? props.itemClasses.itemSummary
                         : props.itemClasses.subItemLink
                     }
-                    data-active={isActive() ? "" : undefined}
+                    data-active-item={isActive() ? "" : undefined}
                     data-slot="item-summary"
                   >
                     <Show when={item.icon}>
@@ -125,7 +134,11 @@ const SidebarItemList = (props: SidebarItemListProps): JSX.Element => {
                         </RLBadge>
                       )}
                     </Show>
-                    <RLIcon name="chevron-right" class={props.itemClasses.itemChevron} />
+                    <RLIcon
+                      name="chevron-right"
+                      class={props.itemClasses.itemChevron}
+                      data-open={detailsOpen() ? "" : undefined}
+                    />
                   </summary>
                   <div
                     class={

@@ -48,9 +48,7 @@ describe("RLNavigationMenu", () => {
     const root = mount(() => <RLNavigationMenu items={items} />);
     click(trigger(root));
     expect(trigger(root)?.getAttribute("aria-expanded")).toBe("true");
-    expect(root.querySelector("[data-nav-viewport-content]")?.getAttribute("data-state")).toBe(
-      "open",
-    );
+    expect(root.querySelector("[data-nav-viewport-content]")?.hasAttribute("data-open")).toBe(true);
     click(trigger(root));
     expect(trigger(root)?.getAttribute("aria-expanded")).toBe("false");
   });
@@ -82,8 +80,8 @@ describe("RLNavigationMenu", () => {
   it("renders vertical items as closed accordions until their trigger opens them", () => {
     const root = mount(() => <RLNavigationMenu items={items} orientation="vertical" />);
     expect(root.querySelector("[data-nav-viewport-wrapper]")).toBeNull();
-    expect(root.querySelector("[data-nav-content]")?.getAttribute("data-state")).toBe("closed");
+    expect(root.querySelector("[data-nav-content]")?.hasAttribute("data-open")).toBe(false);
     click(trigger(root));
-    expect(root.querySelector("[data-nav-content]")?.getAttribute("data-state")).toBe("open");
+    expect(root.querySelector("[data-nav-content]")?.hasAttribute("data-open")).toBe(true);
   });
 });

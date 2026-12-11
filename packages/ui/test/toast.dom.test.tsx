@@ -30,7 +30,7 @@ describe("RLToast", () => {
     container.querySelector<HTMLButtonElement>("button")?.click();
     flush();
 
-    expect(root(container)?.getAttribute("data-state")).toBe("closed");
+    expect(root(container)?.hasAttribute("data-open")).toBe(false);
     expect(onDismiss).not.toHaveBeenCalled();
     vi.advanceTimersByTime(300);
     expect(onDismiss).toHaveBeenCalledTimes(1);
@@ -40,10 +40,10 @@ describe("RLToast", () => {
     vi.useFakeTimers();
     const container = mount(() => <RLToast title="Hi" duration={1000} />);
 
-    expect(root(container)?.getAttribute("data-state")).toBe("open");
+    expect(root(container)?.hasAttribute("data-open")).toBe(true);
     vi.advanceTimersByTime(1000);
     flush();
-    expect(root(container)?.getAttribute("data-state")).toBe("closed");
+    expect(root(container)?.hasAttribute("data-open")).toBe(false);
   });
 
   it("never auto-dismisses when duration is 0", () => {
@@ -51,7 +51,7 @@ describe("RLToast", () => {
     const container = mount(() => <RLToast title="Sticky" duration={0} />);
 
     vi.advanceTimersByTime(60_000);
-    expect(root(container)?.getAttribute("data-state")).toBe("open");
+    expect(root(container)?.hasAttribute("data-open")).toBe(true);
   });
 
   it("never auto-dismisses a non-dismissible toast", () => {
@@ -59,6 +59,6 @@ describe("RLToast", () => {
     const container = mount(() => <RLToast title="Consent" duration={1000} dismissible={false} />);
 
     vi.advanceTimersByTime(60_000);
-    expect(root(container)?.getAttribute("data-state")).toBe("open");
+    expect(root(container)?.hasAttribute("data-open")).toBe(true);
   });
 });

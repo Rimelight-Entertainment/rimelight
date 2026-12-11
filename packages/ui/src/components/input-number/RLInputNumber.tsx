@@ -95,7 +95,8 @@ export const RLInputNumber: Component<RLInputNumberProps> = (props) => {
       <div class={inputClasses().root} data-slot="wrapper">
         <input
           ref={(el) => (inputRef = el)}
-          type="number"
+          type="text"
+          inputmode="decimal"
           name={props.name}
           value={current() ?? ""}
           placeholder={props.placeholder}

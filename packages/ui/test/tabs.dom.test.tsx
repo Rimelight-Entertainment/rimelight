@@ -27,7 +27,7 @@ function click(el: HTMLElement | null | undefined): void {
 const triggers = (c: HTMLElement) => Array.from(c.querySelectorAll<HTMLElement>("[role='tab']"));
 const activeValue = (c: HTMLElement) =>
   triggers(c)
-    .find((t) => t.getAttribute("data-state") === "active")
+    .find((t) => t.hasAttribute("data-active-item"))
     ?.getAttribute("data-value");
 
 afterEach(() => {
