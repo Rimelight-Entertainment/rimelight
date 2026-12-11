@@ -2324,6 +2324,20 @@ function specHandNames(text: string, name: string): Set<string> {
   return names;
 }
 
+// The web types are TypeScript that the repo's formatter (vp fmt) rewrites, so the generated block is formatted
+// before it is written or compared: a union written on one line becomes the formatter's layout. The formatter reads
+// the text from stdin and takes the file path only to pick its config; nothing is written by it.
+function formatTs(abs: string, content: string): string {
+  const r = spawnSync(`pnpm exec vp fmt --stdin-filepath=${JSON.stringify(abs)}`, {
+    cwd: HERE,
+    shell: true,
+    encoding: "utf8",
+    input: content,
+  });
+  if (r.status !== 0) fail(`vp fmt failed for ${abs}: ${r.stderr || r.stdout}`);
+  return r.stdout;
+}
+
 function specWebFiles(
   comps: SpecComponent[],
   ctx: SpecCtx,
@@ -2347,7 +2361,13 @@ function specWebFiles(
         ...(c.types ?? []).map((t) => t.name),
       ])
         if (hand.has(n)) specSkip(`${n} is already exported by the hand-written types`);
-      files.set(`../ui/src/components/${dir}/${dir}.types.ts`, spliceSpecBlock(text, c.name, body));
+      files.set(
+        `../ui/src/components/${dir}/${dir}.types.ts`,
+        formatTs(
+          join(uiDir, "src", "components", dir, `${dir}.types.ts`),
+          spliceSpecBlock(text, c.name, body),
+        ),
+      );
     } catch (e) {
       if (!(e instanceof SpecSkip)) throw e;
       skipped.push(`web ${c.name}: ${e.message}`);
