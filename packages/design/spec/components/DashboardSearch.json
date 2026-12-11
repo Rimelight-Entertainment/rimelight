@@ -54,7 +54,8 @@
       "input",
       "close",
       "closeIcon",
-      "body"
+      "body",
+      "placeholder"
     ],
     "base": {
       "modal": "fixed inset-0 z-50 flex items-start justify-center sm:pt-16",
@@ -62,10 +63,11 @@
       "dialog": "relative w-full h-full sm:h-[28rem] sm:max-w-3xl bg-default border border-default sm:rounded-xl shadow-2xl overflow-hidden",
       "header": "flex items-center gap-2 border-b-1 border-default px-4",
       "icon": "size-5 shrink-0 text-muted",
-      "input": "flex-1 h-12 bg-transparent border-0 outline-none text-default placeholder:text-muted",
+      "input": "flex-1 h-12 bg-transparent border-0 outline-none text-default",
       "close": "shrink-0 size-8 flex items-center justify-center rounded-md hover:bg-muted text-muted",
       "closeIcon": "size-4",
-      "body": "p-4 text-sm text-muted text-center"
+      "body": "p-4 text-sm text-muted text-center",
+      "placeholder": "text-muted"
     },
     "variants": {},
     "compoundVariants": [],

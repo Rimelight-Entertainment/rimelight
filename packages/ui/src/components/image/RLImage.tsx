@@ -346,6 +346,13 @@ export const RLImage: Component<RLImageProps> = (props) => {
             if (e.target === e.currentTarget) setOpen(false);
           }}
         >
+          {/* The dimmed page behind the dialog (the ::backdrop of a native dialog, rendered as a slot). */}
+          <div
+            class={classes().backdrop}
+            data-slot="backdrop"
+            aria-hidden="true"
+            onClick={() => setOpen(false)}
+          />
           <div class={classes().dialogBody}>
             <div class={classes().preview} onClick={() => setZoom(!zoom())}>
               {previewContent()}

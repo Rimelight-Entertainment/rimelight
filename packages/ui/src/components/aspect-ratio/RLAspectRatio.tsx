@@ -25,7 +25,9 @@ export const RLAspectRatio: Component<RLAspectRatioProps> = (props) => {
         aria-hidden="true"
       />
       <div class={classes().content} data-slot="content">
-        {children()}
+        <div class={classes().media} data-slot="media">
+          {children()}
+        </div>
       </div>
     </>
   );

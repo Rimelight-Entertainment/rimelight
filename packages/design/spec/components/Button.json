@@ -227,9 +227,9 @@
     "slots": ["root", "label", "leadingIcon", "leadingAvatar", "trailingIcon", "externalHint"],
     "base": {
       "root": [
-        "font-medium inline-flex items-center disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75",
+        "font-medium inline-flex items-center disabled:cursor-not-allowed disabled:opacity-75",
         "transition-colors outline-none select-none no-underline leading-none",
-        "aria-invalid:border-error aria-invalid:ring-error/20"
+        "invalid:border-error invalid:ring-error/20"
       ],
       "label": "truncate leading-none",
       "leadingIcon": "shrink-0 inline-flex items-center justify-center leading-none",
@@ -241,30 +241,30 @@
       "color": "auto",
       "fieldGroup": {
         "horizontal": {
-          "root": "first:rounded-e-none last:rounded-s-none [&:not(:first-child):not(:last-child)]:rounded-none [&:not(:first-child)]:-ms-px focus-visible:z-[1]"
+          "root": "grouped:first:rounded-e-none grouped:last:rounded-s-none grouped:middle:rounded-none grouped:middle:-ms-px grouped:last:-ms-px focus-visible:z-[1]"
         },
         "vertical": {
-          "root": "first:rounded-b-none last:rounded-t-none [&:not(:first-child):not(:last-child)]:rounded-none [&:not(:first-child)]:-mt-px focus-visible:z-[1]"
+          "root": "grouped:first:rounded-b-none grouped:last:rounded-t-none grouped:middle:rounded-none grouped:middle:-mt-px grouped:last:-mt-px focus-visible:z-[1]"
         }
       },
       "variant": {
         "solid": {
-          "root": "bg-tone text-on-accent hover:bg-tone-hover active:bg-tone-hover disabled:bg-tone aria-disabled:bg-tone focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tone"
+          "root": "bg-tone text-on-accent hover:bg-tone-hover active:bg-tone-hover disabled:bg-tone focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tone"
         },
         "outline": {
-          "root": "ring ring-inset ring-tone/50 text-tone hover:bg-tone/10 active:bg-tone/10 disabled:bg-transparent aria-disabled:bg-transparent focus:outline-none focus-visible:ring-2 focus-visible:ring-tone"
+          "root": "ring ring-inset ring-tone/50 text-tone hover:bg-tone/10 active:bg-tone/10 disabled:bg-transparent focus:outline-none focus-visible:ring-2 focus-visible:ring-tone"
         },
         "soft": {
-          "root": "text-tone bg-tone/10 hover:bg-tone/15 active:bg-tone/15 focus:outline-none focus-visible:bg-tone/15 disabled:bg-tone/10 aria-disabled:bg-tone/10"
+          "root": "text-tone bg-tone/10 hover:bg-tone/15 active:bg-tone/15 focus:outline-none focus-visible:bg-tone/15 disabled:bg-tone/10"
         },
         "subtle": {
-          "root": "text-tone ring ring-inset ring-tone/25 bg-tone/10 hover:bg-tone/15 active:bg-tone/15 disabled:bg-tone/10 aria-disabled:bg-tone/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-tone"
+          "root": "text-tone ring ring-inset ring-tone/25 bg-tone/10 hover:bg-tone/15 active:bg-tone/15 disabled:bg-tone/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-tone"
         },
         "ghost": {
-          "root": "text-tone hover:bg-tone/10 active:bg-tone/10 focus:outline-none focus-visible:bg-tone/10 disabled:bg-transparent aria-disabled:bg-transparent"
+          "root": "text-tone hover:bg-tone/10 active:bg-tone/10 focus:outline-none focus-visible:bg-tone/10 disabled:bg-transparent"
         },
         "link": {
-          "root": "text-tone hover:text-tone/75 active:text-tone/75 disabled:text-tone aria-disabled:text-tone focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-tone"
+          "root": "text-tone hover:text-tone/75 active:text-tone/75 disabled:text-tone focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-tone"
         },
         "unstyled": {
           "root": "cursor-pointer focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tone"
@@ -333,35 +333,35 @@
         "color": "neutral",
         "variant": "solid",
         "class": {
-          "root": "text-on-accent bg-ink hover:bg-ink/90 hover:text-on-accent active:bg-ink/90 active:text-on-accent disabled:bg-ink disabled:text-on-accent aria-disabled:bg-ink aria-disabled:text-on-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-border-strong"
+          "root": "text-on-accent bg-ink hover:bg-ink/90 hover:text-on-accent active:bg-ink/90 active:text-on-accent disabled:bg-ink disabled:text-on-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-border-strong"
         }
       },
       {
         "color": "neutral",
         "variant": "outline",
         "class": {
-          "root": "ring ring-inset ring-accented text-default bg-default hover:bg-elevated active:bg-elevated disabled:bg-default aria-disabled:bg-default focus:outline-none focus-visible:ring-2 focus-visible:ring-border-strong"
+          "root": "ring ring-inset ring-accented text-default bg-default hover:bg-elevated active:bg-elevated disabled:bg-default focus:outline-none focus-visible:ring-2 focus-visible:ring-border-strong"
         }
       },
       {
         "color": "neutral",
         "variant": "soft",
         "class": {
-          "root": "text-default bg-elevated hover:bg-accented/75 active:bg-accented/75 focus:outline-none focus-visible:bg-accented/75 disabled:bg-elevated aria-disabled:bg-elevated"
+          "root": "text-default bg-elevated hover:bg-accented/75 active:bg-accented/75 focus:outline-none focus-visible:bg-accented/75 disabled:bg-elevated"
         }
       },
       {
         "color": "neutral",
         "variant": "subtle",
         "class": {
-          "root": "ring ring-inset ring-accented text-default bg-elevated hover:bg-accented/75 active:bg-accented/75 disabled:bg-elevated aria-disabled:bg-elevated focus:outline-none focus-visible:ring-2 focus-visible:ring-border-strong"
+          "root": "ring ring-inset ring-accented text-default bg-elevated hover:bg-accented/75 active:bg-accented/75 disabled:bg-elevated focus:outline-none focus-visible:ring-2 focus-visible:ring-border-strong"
         }
       },
       {
         "color": "neutral",
         "variant": "ghost",
         "class": {
-          "root": "text-default hover:bg-elevated active:bg-elevated focus:outline-none focus-visible:bg-elevated hover:disabled:bg-transparent hover:aria-disabled:bg-transparent"
+          "root": "text-default hover:bg-elevated active:bg-elevated focus:outline-none focus-visible:bg-elevated hover:disabled:bg-transparent"
         }
       },
       {

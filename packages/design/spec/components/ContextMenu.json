@@ -201,15 +201,15 @@
     ],
     "base": {
       "root": "contents",
-      "trigger": "select-none outline-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[disabled]:cursor-not-allowed",
+      "trigger": "select-none outline-none disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed",
       "overlay": "fixed inset-0 z-50 bg-transparent",
       "positioner": "fixed z-50 pointer-events-auto outline-none left-[var(--rl-menu-x,0px)] top-[var(--rl-menu-y,0px)]",
       "body": "rounded-lg border border-default bg-elevated p-1 text-ink shadow-lg ring-1 ring-scrim/5 focus:outline-none flex flex-col gap-0.5 select-none",
       "submenu": "absolute left-full top-0 ml-1 z-50",
       "group": "flex flex-col gap-0.5",
       "groupLabel": "px-2 py-1 text-xs font-semibold tracking-wider text-muted select-none",
-      "item": "group relative flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-sm text-left outline-none cursor-pointer select-none transition-colors hover:bg-accented hover:text-ink data-[highlighted]:bg-accented data-[highlighted]:text-ink data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[disabled]:cursor-not-allowed data-[danger]:text-error data-[danger]:hover:bg-error/10 data-[danger]:focus-visible:bg-error/10 data-[danger]:data-[highlighted]:bg-error/10",
-      "itemLeading": "inline-flex shrink-0 items-center justify-center text-muted group-hover:text-ink group-data-[highlighted]:text-ink group-data-[danger]:text-error",
+      "item": "group relative flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-sm text-left outline-none cursor-pointer select-none transition-colors hover:bg-accented hover:text-ink highlighted:bg-accented highlighted:text-ink disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed danger:text-error danger:hover:bg-error/10 danger:focus-visible:bg-error/10 danger:highlighted:bg-error/10",
+      "itemLeading": "inline-flex shrink-0 items-center justify-center text-muted group-hover:text-ink group-highlighted:text-ink group-danger:text-error",
       "itemLeadingIcon": "shrink-0 size-4",
       "itemWrapper": "flex min-w-0 flex-1 flex-col text-left",
       "itemLabel": "truncate font-normal leading-tight",
@@ -227,7 +227,7 @@
       "size": {
         "sm": {
           "body": "min-w-36 p-1",
-          "groupLabel": "py-1 text-[11px] [line-height:var(--un-leading,_var(--text-xs-lineHeight))]",
+          "groupLabel": "py-1 text-[11px] leading-normal",
           "item": "text-xs",
           "itemLeadingIcon": "",
           "itemDescription": "text-[11px]",

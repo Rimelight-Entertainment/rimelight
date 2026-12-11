@@ -62,7 +62,7 @@
       "body": [
         "absolute z-50 w-80 rounded-lg border border-default bg-elevated p-4 text-ink shadow-md outline-none",
         "transition-all duration-200 invisible opacity-0 scale-95 origin-center pointer-events-none",
-        "data-[state=open]:visible data-[state=open]:opacity-100 data-[state=open]:scale-100 data-[state=open]:pointer-events-auto"
+        "open:visible open:opacity-100 open:scale-100 open:pointer-events-auto"
       ]
     },
     "variants": {

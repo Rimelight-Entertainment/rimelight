@@ -31,16 +31,16 @@ afterEach(() => {
 describe("RLHoverCard", () => {
   it("starts closed and opens when the trigger receives focus", () => {
     const container = mount(() => <RLHoverCard triggerLabel="Who">Card</RLHoverCard>);
-    expect(body(container).getAttribute("data-state")).toBe("closed");
+    expect(body(container).hasAttribute("data-open")).toBe(false);
     fire(trigger(container), new FocusEvent("focus"));
-    expect(body(container).getAttribute("data-state")).toBe("open");
+    expect(body(container).hasAttribute("data-open")).toBe(true);
   });
 
   it("closes when the trigger loses focus", () => {
     const container = mount(() => <RLHoverCard defaultOpen>Card</RLHoverCard>);
-    expect(body(container).getAttribute("data-state")).toBe("open");
+    expect(body(container).hasAttribute("data-open")).toBe(true);
     fire(trigger(container), new FocusEvent("blur"));
-    expect(body(container).getAttribute("data-state")).toBe("closed");
+    expect(body(container).hasAttribute("data-open")).toBe(false);
   });
 
   it("closes on Escape and reports the change through onOpenChange", () => {
@@ -51,7 +51,7 @@ describe("RLHoverCard", () => {
       </RLHoverCard>
     ));
     fire(trigger(container), new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
-    expect(body(container).getAttribute("data-state")).toBe("closed");
+    expect(body(container).hasAttribute("data-open")).toBe(false);
     expect(onOpenChange).toHaveBeenCalledWith(false);
   });
 });

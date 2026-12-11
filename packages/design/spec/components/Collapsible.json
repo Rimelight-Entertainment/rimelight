@@ -25,9 +25,7 @@
       "type": "bool",
       "default": true,
       "description": "Removes the content from the DOM while closed.",
-      "platforms": [
-        "web"
-      ],
+      "platforms": ["web"],
       "reason": "DOM detail."
     }
   ],
@@ -55,15 +53,11 @@
   ],
   "parts": [],
   "theme": {
-    "slots": [
-      "root",
-      "trigger",
-      "body"
-    ],
+    "slots": ["root", "trigger", "body"],
     "base": {
       "root": "w-full",
       "trigger": "w-full",
-      "body": "data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] data-[state=closed]:overflow-hidden"
+      "body": "open:animate-[collapsible-down_200ms_var(--ease-out)] closed:animate-[collapsible-up_200ms_var(--ease-out)] closed:overflow-hidden"
     },
     "variants": {
       "disabled": {

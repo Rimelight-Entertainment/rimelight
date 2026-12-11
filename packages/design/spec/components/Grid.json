@@ -19,14 +19,7 @@
     {
       "name": "gap",
       "type": {
-        "enum": [
-          "none",
-          "xs",
-          "sm",
-          "md",
-          "lg",
-          "xl"
-        ]
+        "enum": ["none", "xs", "sm", "md", "lg", "xl"]
       },
       "default": "md",
       "description": ""
@@ -34,9 +27,7 @@
     {
       "name": "stagger",
       "type": {
-        "enum": [
-          "true"
-        ]
+        "enum": ["true"]
       },
       "default": false,
       "description": ""
@@ -46,11 +37,10 @@
   "events": [],
   "controlled": [],
   "theme": {
-    "slots": [
-      "root"
-    ],
+    "slots": ["root", "cell"],
     "base": {
-      "root": "grid w-full [&>*]:mt-0!"
+      "root": "grid w-full",
+      "cell": "mt-0!"
     },
     "variants": {
       "cols": {
@@ -95,7 +85,7 @@
       },
       "stagger": {
         "true": {
-          "root": "pb-20 [&>:nth-child(2n)]:translate-y-20"
+          "cell": "even:translate-y-20"
         }
       }
     },

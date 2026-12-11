@@ -74,7 +74,7 @@ export const RLDashboardSidebar: Component<RLDashboardSidebarProps> = (props) =>
       <div
         data-dashboard-sidebar-overlay
         data-slot="overlay"
-        data-mobile-open={isMobileOpen() ? "" : undefined}
+        data-open={isMobileOpen() ? "" : undefined}
         class={classes().overlay}
         onClick={() => setMobileOpen(false)}
       />
@@ -87,7 +87,7 @@ export const RLDashboardSidebar: Component<RLDashboardSidebarProps> = (props) =>
         data-side={props.side ?? "left"}
         data-collapsible={props.collapsible === true ? "" : undefined}
         data-collapsed={props.collapsible === true && isCollapsed() ? "" : undefined}
-        data-mobile-open={isMobileOpen() ? "" : undefined}
+        data-open={isMobileOpen() ? "" : undefined}
         data-slot="root"
         data-theme={theme()}
         class={classes().root}

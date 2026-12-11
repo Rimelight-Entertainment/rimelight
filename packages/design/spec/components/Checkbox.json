@@ -159,7 +159,7 @@
     "base": {
       "root": "relative flex items-start cursor-pointer select-none",
       "container": "flex items-center",
-      "input": "sr-only peer",
+      "input": "sr-only",
       "base": "rounded-sm ring-1 ring-inset ring-accented focus-visible:outline-none bg-default transition-all duration-150 shrink-0",
       "indicator": "flex items-center justify-center size-full transition-opacity duration-150 rounded-xs",
       "icon": "shrink-0",
@@ -172,7 +172,7 @@
         "list": {},
         "card": {
           "root": [
-            "border border-default rounded-lg hover:not-has-disabled:not-has-aria-disabled:not-has-focus-visible:not-has-data-[state=checked]:bg-elevated/50",
+            "border border-default rounded-lg hover:unchecked:bg-elevated/50 hover:disabled:bg-transparent",
             "transition-all duration-150"
           ]
         }
@@ -252,7 +252,7 @@
         "layout": "card",
         "highlight": false,
         "class": {
-          "root": "hover:not-has-disabled:not-has-aria-disabled:not-has-focus-visible:not-has-data-[state=checked]:border-accented"
+          "root": "hover:unchecked:border-accented hover:disabled:border-default"
         }
       },
       {
@@ -328,7 +328,7 @@
       {
         "layout": "card",
         "class": {
-          "root": "outline-tone/25 has-focus-visible:outline-3 not-has-disabled:has-focus-visible:border-tone has-focus-visible:z-[1]"
+          "root": "outline-tone/25 focus-visible:outline-3 focus-visible:border-tone focus-visible:z-[1]"
         }
       },
       {
@@ -356,7 +356,7 @@
         "layout": "list",
         "hasIndicator": false,
         "class": {
-          "root": "outline-tone/25 has-focus-visible:outline-3 not-has-disabled:has-focus-visible:border-tone has-focus-visible:z-[1]"
+          "root": "outline-tone/25 focus-visible:outline-3 focus-visible:border-tone focus-visible:z-[1]"
         }
       },
       {
@@ -370,7 +370,7 @@
         "hasIndicator": false,
         "highlight": true,
         "class": {
-          "root": "not-has-disabled:not-has-aria-disabled:border-tone not-has-disabled:not-has-aria-disabled:has-data-[state=checked]:border-tone"
+          "root": "border-tone disabled:border-default"
         }
       },
       {
@@ -403,7 +403,7 @@
         "hasIndicator": false,
         "highlight": true,
         "class": {
-          "root": "not-has-disabled:not-has-aria-disabled:border-ink not-has-disabled:not-has-aria-disabled:has-data-[state=checked]:border-ink"
+          "root": "border-ink disabled:border-default"
         }
       },
       {

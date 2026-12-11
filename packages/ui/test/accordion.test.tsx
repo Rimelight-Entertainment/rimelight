@@ -14,8 +14,7 @@ const SAMPLE_ITEMS: AccordionItem[] = [
   { label: "Accessibility", content: "ARIA patterns and focus management." },
 ];
 
-const countOpenItems = (html: string) =>
-  (html.match(/<details[^>]*data-state="open"/g) ?? []).length;
+const countOpenItems = (html: string) => (html.match(/<details[^>]*data-open/g) ?? []).length;
 
 describe("RLAccordion", () => {
   describe("Summary mode (summary + children)", () => {

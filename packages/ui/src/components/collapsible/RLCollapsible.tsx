@@ -56,7 +56,7 @@ export const RLCollapsible: Component<RLCollapsibleProps> = (props) => {
       class={classes().root}
       data-slot="root"
       data-theme={theme()}
-      data-state={isOpen() ? "open" : "closed"}
+      data-open={isOpen() ? "" : undefined}
       data-disabled={isDisabled() ? "" : undefined}
       {...rest}
     >
@@ -67,7 +67,7 @@ export const RLCollapsible: Component<RLCollapsibleProps> = (props) => {
           data-slot="trigger"
           aria-controls={contentId()}
           aria-expanded={isOpen() ? "true" : "false"}
-          data-state={isOpen() ? "open" : "closed"}
+          data-open={isOpen() ? "" : undefined}
           data-disabled={isDisabled() ? "" : undefined}
           onClick={handleToggle}
           onKeyDown={(e) => {
@@ -97,7 +97,7 @@ export const RLCollapsible: Component<RLCollapsibleProps> = (props) => {
               id={contentId()}
               class={classes().body}
               data-slot="body"
-              data-state={isOpen() ? "open" : "closed"}
+              data-open={isOpen() ? "" : undefined}
               data-disabled={isDisabled() ? "" : undefined}
               hidden={!isOpen() ? true : undefined}
             >
@@ -110,7 +110,7 @@ export const RLCollapsible: Component<RLCollapsibleProps> = (props) => {
               id={contentId()}
               class={classes().body}
               data-slot="body"
-              data-state="open"
+              data-open=""
               data-disabled={isDisabled() ? "" : undefined}
             >
               {contentContent()}

@@ -217,7 +217,7 @@
       "handleIcon"
     ],
     "base": {
-      "root": "relative select-none overflow-hidden touch-none group isolate data-[disabled]:opacity-60 data-[disabled]:cursor-not-allowed",
+      "root": "relative select-none overflow-hidden touch-none group isolate disabled:opacity-60 disabled:cursor-not-allowed",
       "container": "relative w-full h-full overflow-hidden",
       "after": "w-full h-full block select-none",
       "before": "absolute inset-0 w-full h-full block select-none pointer-events-none [clip-path:var(--rl-compare-clip,inset(0_0_0_0))]",
@@ -225,7 +225,7 @@
       "beforeLabel": "absolute z-2 pointer-events-none transition-opacity font-medium tracking-wide inline-flex items-center justify-center select-none",
       "afterLabel": "absolute z-2 pointer-events-none transition-opacity font-medium tracking-wide inline-flex items-center justify-center select-none",
       "divider": "absolute z-1 pointer-events-none transition-colors",
-      "handle": "absolute z-3 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center rounded-full border shadow-md transition-shadow cursor-grab active:cursor-grabbing focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 select-none touch-none group-data-[disabled]:cursor-not-allowed group-data-[disabled]:shadow-none",
+      "handle": "absolute z-3 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center rounded-full border shadow-md transition-shadow cursor-grab active:cursor-grabbing focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 select-none touch-none group-disabled:cursor-not-allowed group-disabled:shadow-none",
       "handleIcon": "shrink-0 transition-transform text-current pointer-events-none select-none inline-flex items-center justify-center"
     },
     "variants": {

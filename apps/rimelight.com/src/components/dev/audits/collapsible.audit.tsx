@@ -304,7 +304,7 @@ export const collapsibleAudit: ComponentAuditDefinition = {
       criterion: "Full WAI-ARIA compliance",
       status: "pass",
       notes:
-        "Trigger has aria-expanded and aria-controls linked with body ID; data-state and data-disabled attributes applied.",
+        "Trigger has aria-expanded and aria-controls linked with body ID; data-open and data-disabled attributes applied.",
     },
     {
       criterion: "Theme token resolution",

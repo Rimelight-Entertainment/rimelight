@@ -32,7 +32,11 @@ export const RLDashboardPanel: Component<RLDashboardPanelProps> = (props) => {
       <Show when={props.resizable}>
         <Show
           when={slots.handleSlot()}
-          fallback={<div data-slot="handle" class={classes().handle} />}
+          fallback={
+            <div data-slot="handle" class={classes().handle}>
+              <span data-slot="grip" class={classes().grip} />
+            </div>
+          }
         >
           {slots.handleSlot()}
         </Show>

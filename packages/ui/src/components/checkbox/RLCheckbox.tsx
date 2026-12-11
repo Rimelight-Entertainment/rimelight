@@ -48,6 +48,14 @@ export const RLCheckbox: Component<RLCheckboxProps> = (props) => {
     if (isIndeterminate()) return "indeterminate";
     return isChecked() ? "checked" : "unchecked";
   };
+  // The part that is styled carries the state: checked, unchecked (not checked, indeterminate included) and
+  // indeterminate are boolean data attributes, and focus-visible is set when the input has keyboard focus.
+  const stateAttrs = () => ({
+    "data-checked": checkState() === "checked" ? "" : undefined,
+    "data-unchecked": checkState() !== "checked" ? "" : undefined,
+    "data-indeterminate": checkState() === "indeterminate" ? "" : undefined,
+  });
+  const [focusVisible, setFocusVisible] = createSignal(false);
 
   const size = () => props.size ?? "md";
   const color = () => props.color ?? "primary";
@@ -94,7 +102,8 @@ export const RLCheckbox: Component<RLCheckboxProps> = (props) => {
       class={classes().root}
       data-slot="root"
       data-theme={theme()}
-      data-state={checkState()}
+      {...stateAttrs()}
+      data-focus-visible={focusVisible() ? "" : undefined}
       data-disabled={disabled() ? "" : undefined}
     >
       <div class={classes().container} data-slot="container">
@@ -118,6 +127,8 @@ export const RLCheckbox: Component<RLCheckboxProps> = (props) => {
           aria-required={required() ? "true" : undefined}
           aria-disabled={disabled() ? "true" : undefined}
           onChange={handleChange}
+          onFocus={(e) => setFocusVisible(e.currentTarget.matches(":focus-visible"))}
+          onBlur={() => setFocusVisible(false)}
           class={classes().input}
           {...rest}
         />
@@ -125,11 +136,12 @@ export const RLCheckbox: Component<RLCheckboxProps> = (props) => {
         <span
           class={classes().base}
           data-slot="base"
-          data-state={checkState()}
+          {...stateAttrs()}
+          data-focus-visible={focusVisible() ? "" : undefined}
           data-disabled={disabled() ? "" : undefined}
         >
           <Show when={hasIndicator()}>
-            <span class={classes().indicator} data-slot="indicator" data-state={checkState()}>
+            <span class={classes().indicator} data-slot="indicator" {...stateAttrs()}>
               <RLIcon
                 name={activeIcon()}
                 class={classes().icon}

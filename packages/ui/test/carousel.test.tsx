@@ -91,8 +91,8 @@ describe("RLCarousel", () => {
 
     it("marks the start index slide as the active item", () => {
       const html = render(() => <RLCarousel items={slides} startIndex={1} />);
-      expect(html).toMatch(/data-state="active"/);
-      expect(count(html, /data-state="active"/g)).toBe(1);
+      expect(html).toMatch(/data-active-item/);
+      expect(count(html, /data-active-item/g)).toBe(1);
     });
 
     it("adds state classes to the snapped slide when stateClasses is enabled", () => {
@@ -163,7 +163,7 @@ describe("RLCarousel", () => {
 
     it("marks the selected dot as active", () => {
       const html = render(() => <RLCarousel items={slides} hasDots startIndex={2} />);
-      const activeDot = html.match(/<button\b[^>]*data-slot="dot"[^>]*data-state="active"[^>]*>/);
+      const activeDot = html.match(/<button\b[^>]*data-slot="dot"[^>]*data-active-item[^>]*>/);
       expect(activeDot).not.toBeNull();
     });
   });

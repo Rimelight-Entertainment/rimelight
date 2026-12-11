@@ -96,8 +96,9 @@ export const RLDropdownMenu: Component<RLDropdownMenuProps> = (props) => {
     return [props.items as DropdownMenuItem[]];
   });
 
+  // An item with its own colour takes the tone utilities (text-tone, hover:bg-tone) with the rl-color class.
   const itemClass = (item: DropdownMenuItem) =>
-    item.color ? `${classes().item} rl-color-${item.color}` : classes().item;
+    item.color ? `${classes().item} ${classes().itemTone} rl-color-${item.color}` : classes().item;
 
   return (
     <Tag

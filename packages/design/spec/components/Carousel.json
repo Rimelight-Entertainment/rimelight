@@ -191,16 +191,16 @@
       "captionDescription"
     ],
     "base": {
-      "root": "relative focus:outline-none select-none group/carousel w-full",
+      "root": "relative focus:outline-none select-none group w-full",
       "viewport": "overflow-hidden cursor-grab active:cursor-grabbing w-full",
       "container": "items-start backface-hidden [transform:var(--rl-carousel-transform,none)] [transition:var(--rl-carousel-transition,none)]",
       "item": "min-w-0 shrink-0 basis-full relative",
       "prev": "absolute rounded-full z-10 cursor-pointer p-1.5 bg-default/80 hover:bg-default shadow-md border border-default text-ink inline-flex items-center justify-center transition-colors disabled:opacity-40 disabled:pointer-events-none",
       "next": "absolute rounded-full z-10 cursor-pointer p-1.5 bg-default/80 hover:bg-default shadow-md border border-default text-ink inline-flex items-center justify-center transition-colors disabled:opacity-40 disabled:pointer-events-none",
       "dots": "absolute flex items-center justify-center z-10",
-      "dot": "cursor-pointer size-1.5 rounded-full bg-muted/60 hover:bg-muted focus-visible:outline-2 focus-visible:outline-primary transition-all border-none p-0 data-[state=active]:bg-primary data-[state=active]:scale-125",
-      "media": "relative w-full aspect-video select-none pointer-events-none [&>img]:h-full",
-      "image": "w-full h-auto object-cover rounded-lg select-none pointer-events-none",
+      "dot": "cursor-pointer size-1.5 rounded-full bg-muted/60 hover:bg-muted focus-visible:outline-2 focus-visible:outline-primary transition-all border-none p-0 active-item:bg-primary active-item:scale-125",
+      "media": "relative w-full aspect-video select-none pointer-events-none",
+      "image": "h-full",
       "caption": "absolute bottom-4 left-4 right-4 p-4 rounded-lg bg-scrim/60 backdrop-blur-sm text-on-scrim",
       "captionTitle": "text-sm font-semibold",
       "captionDescription": "text-xs opacity-95 mt-1"
@@ -225,7 +225,7 @@
       "fade": {
         "true": {
           "container": "grid grid-cols-1 grid-rows-1 relative w-full overflow-hidden",
-          "item": "col-start-1 row-start-1 w-full min-w-0 transition-opacity ease-in-out [transition-duration:var(--rl-carousel-duration,500ms)] data-[state=active]:z-10 data-[state=active]:opacity-100 data-[state=active]:pointer-events-auto data-[state=inactive]:z-0 data-[state=inactive]:opacity-0 data-[state=inactive]:pointer-events-none"
+          "item": "[transition-duration:var(--rl-carousel-duration,500ms)] col-start-1 row-start-1 w-full min-w-0 transition-opacity ease-in-out active-item:z-10 active-item:opacity-100 active-item:pointer-events-auto inactive:z-0 inactive:opacity-0 inactive:pointer-events-none"
         },
         "false": {
           "container": "flex"

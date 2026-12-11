@@ -7,6 +7,7 @@ export const RLDashboardResizeHandle: Component<RLDashboardResizeHandleProps> = 
 
   return (
     <Tag data-slot="root" data-theme={theme()} class={classes().root} role="separator" {...rest}>
+      <span data-slot="grip" class={classes().grip} />
       {children()}
     </Tag>
   );

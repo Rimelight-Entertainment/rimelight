@@ -464,7 +464,7 @@ export const RLCarousel = <T = unknown,>(props: RLCarouselProps<T>) => {
             {(i) => (
               <div
                 data-slot="item"
-                data-state={isSnapped(i) ? "active" : "inactive"}
+                data-active-item={isSnapped(i) ? "" : undefined}
                 class={itemClassNames(i)}
                 role="group"
                 aria-roledescription="slide"
@@ -523,7 +523,7 @@ export const RLCarousel = <T = unknown,>(props: RLCarouselProps<T>) => {
                 color="neutral"
                 role="tab"
                 data-slot="dot"
-                data-state={isSnapped(i) ? "active" : "inactive"}
+                data-active-item={isSnapped(i) ? "" : undefined}
                 aria-selected={isSnapped(i) ? "true" : "false"}
                 aria-label={`${uiT("carousel.goToSlide")} ${i + 1}`}
                 class={classes().dot}

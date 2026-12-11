@@ -1,6 +1,6 @@
 import type { AccordionItem, AccordionValue, RLAccordionProps } from "./accordion.types";
 import { RLAccordionTheme } from "../../themes.generated";
-import { createMemo, For, Show, untrack, type Component } from "solid-js";
+import { createMemo, createSignal, For, Show, untrack, type Component } from "solid-js";
 import { RLIcon } from "../icon/RLIcon";
 import { createControllable } from "../../controllable";
 import { renderSlot } from "../../slot";
@@ -74,23 +74,30 @@ export const RLAccordion: Component<RLAccordionProps> = (props) => {
     );
   };
 
-  const renderTrailing = (item: AccordionItem, index: number) => {
+  const renderTrailing = (item: AccordionItem, index: number, open: boolean) => {
     const custom = renderSlot(slots.trailingSlot(), { item, index });
     if (custom !== undefined && custom !== null) return custom;
     const iconName = item.trailingIcon ?? props.trailingIcon ?? "chevron-down";
     if (!iconName) return null;
     return (
-      <span class={classes().trailingIcon} data-slot="trailing-icon">
+      <span
+        class={classes().trailingIcon}
+        data-slot="trailing-icon"
+        data-open={open ? "" : undefined}
+      >
         <RLIcon name={iconName} size="md" />
       </span>
     );
   };
 
-  const renderBody = (item: AccordionItem, index: number, open: boolean) => (
-    <div class={classes().body} data-slot="body" data-state={open ? "open" : "closed"}>
+  const renderBody = (item: AccordionItem, index: number) => (
+    <div class={classes().body} data-slot="body">
       {renderSlot(slots.bodySlot(), { item, index }) ?? item.content}
     </div>
   );
+
+  // The summary-only form has no controlled value, so its open state follows the native toggle.
+  const [summaryOpen, setSummaryOpen] = createSignal(false);
 
   return (
     <Show
@@ -101,6 +108,9 @@ export const RLAccordion: Component<RLAccordionProps> = (props) => {
           data-slot="root"
           data-theme={theme()}
           name={props.name}
+          onToggle={(event: Event) =>
+            setSummaryOpen((event.currentTarget as HTMLDetailsElement).open)
+          }
           {...rest}
         >
           <summary
@@ -114,7 +124,7 @@ export const RLAccordion: Component<RLAccordionProps> = (props) => {
             <span class={classes().label} data-slot="label">
               {props.summary}
             </span>
-            {renderTrailing(summaryItem(), 0)}
+            {renderTrailing(summaryItem(), 0, summaryOpen())}
           </summary>
 
           <div class={classes().body} data-slot="body">
@@ -151,7 +161,7 @@ export const RLAccordion: Component<RLAccordionProps> = (props) => {
                 class={itemClasses().item}
                 data-slot="item"
                 data-value={val()}
-                data-state={open() ? "open" : "closed"}
+                data-open={open() ? "" : undefined}
                 name={props.name}
                 open={open()}
               >
@@ -169,11 +179,11 @@ export const RLAccordion: Component<RLAccordionProps> = (props) => {
                   <span class={itemClasses().label} data-slot="label">
                     {item.label}
                   </span>
-                  {renderTrailing(item, index())}
+                  {renderTrailing(item, index(), open())}
                 </summary>
 
                 <Show when={props.unmountOnHide === false || open()}>
-                  {renderBody(item, index(), open())}
+                  {renderBody(item, index())}
                 </Show>
               </details>
             );

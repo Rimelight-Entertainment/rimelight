@@ -86,7 +86,7 @@ describe("RLCheckbox", () => {
 
   it("sets the presence flag data-disabled when disabled", () => {
     const html = render(() => <RLCheckbox label="A" disabled />);
-    expect(html).toMatch(/data-disabled=""/);
+    expect(html).toMatch(/data-disabled(=""|[\s>])/);
     expect(html).toContain('aria-disabled="true"');
   });
 

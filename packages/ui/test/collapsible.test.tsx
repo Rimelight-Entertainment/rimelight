@@ -40,7 +40,7 @@ describe("RLCollapsible", () => {
       const root = slotTag(html, "root");
       const trigger = slotTag(html, "trigger");
 
-      expect(attr(root, "data-state")).toBe("closed");
+      expect(attr(root, "data-open")).toBeUndefined();
       expect(attr(trigger, "aria-expanded")).toBe("false");
       expect(slotTag(html, "body")).toBe("");
     });
@@ -48,7 +48,7 @@ describe("RLCollapsible", () => {
     it("opens when defaultOpen is set", () => {
       const html = render(() => <RLCollapsible defaultOpen>Trigger</RLCollapsible>);
 
-      expect(attr(slotTag(html, "root"), "data-state")).toBe("open");
+      expect(attr(slotTag(html, "root"), "data-open")).toBe("");
       expect(attr(slotTag(html, "trigger"), "aria-expanded")).toBe("true");
       expect(slotTag(html, "body")).not.toBe("");
     });
@@ -83,7 +83,7 @@ describe("RLCollapsible", () => {
       const body = slotTag(html, "body");
 
       expect(html).toContain("Kept body");
-      expect(attr(body, "data-state")).toBe("closed");
+      expect(attr(body, "data-open")).toBeUndefined();
       expect(body).toContain("hidden");
     });
   });

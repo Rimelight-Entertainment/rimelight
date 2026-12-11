@@ -27,7 +27,9 @@ describe("RLAspectRatio", () => {
 
   it("places children inside the content slot, not the spacer", () => {
     const html = renderSolid(RLAspectRatio, { ratio: 1 }, () => <span>media</span>);
-    expect(html).toMatch(/data-slot="content"[^>]*>\s*<span>media<\/span>/);
+    expect(html).toMatch(
+      /data-slot="content"[^>]*>\s*<div[^>]*data-slot="media"[^>]*>\s*<span>media<\/span>/,
+    );
   });
 
   it("hides the spacer from assistive technology", () => {

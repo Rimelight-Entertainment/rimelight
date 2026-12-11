@@ -142,8 +142,12 @@ export const RLError: Component<RLErrorProps> = (props) => {
 
         <Show when={hasDetails()}>
           <details class={classes().details} data-slot="details">
-            <summary>{uiT("error.details")}</summary>
-            <pre>{errorDetails(props.error)}</pre>
+            <summary class={classes().summary} data-slot="summary">
+              {uiT("error.details")}
+            </summary>
+            <pre class={classes().code} data-slot="code">
+              {errorDetails(props.error)}
+            </pre>
           </details>
         </Show>
 

@@ -146,7 +146,7 @@
   "parts": [],
   "strings": [],
   "theme": {
-    "slots": ["root", "fieldset", "legend", "item"],
+    "slots": ["root", "fieldset", "legend", "item", "indicator"],
     "base": {
       "root": "relative",
       "fieldset": "flex gap-x-2",
@@ -171,7 +171,7 @@
         },
         "table": {
           "item": [
-            "border border-default has-aria-disabled:cursor-not-allowed hover:not-has-disabled:not-has-aria-disabled:not-has-focus-visible:not-has-data-[state=checked]:bg-elevated/50",
+            "border border-default disabled:cursor-not-allowed hover:unchecked:bg-elevated/50 hover:disabled:bg-transparent",
             "transition-colors"
           ]
         }
@@ -200,7 +200,7 @@
       },
       "required": {
         "true": {
-          "legend": "after:content-['*'] after:ms-0.5 after:text-error"
+          "indicator": "ms-0.5 text-error"
         }
       },
       "highlight": {}
@@ -209,14 +209,14 @@
       {
         "layout": "table",
         "class": {
-          "item": "outline-tone/25 has-focus-visible:outline-3 not-has-disabled:has-focus-visible:border-tone has-focus-visible:z-[1] has-data-[state=checked]:bg-tone/10 has-data-[state=checked]:border-tone/50 has-data-[state=checked]:z-[2]"
+          "item": "outline-tone/25 focus-visible:outline-3 focus-visible:border-tone focus-visible:z-[1] checked:bg-tone/10 checked:border-tone/50 checked:z-[2]"
         }
       },
       {
         "layout": "table",
         "highlight": false,
         "class": {
-          "item": "hover:not-has-disabled:not-has-aria-disabled:not-has-focus-visible:not-has-data-[state=checked]:border-accented hover:not-has-disabled:not-has-aria-disabled:not-has-focus-visible:not-has-data-[state=checked]:z-[1]"
+          "item": "hover:unchecked:border-accented hover:unchecked:z-[1] hover:disabled:border-default"
         }
       },
       {
@@ -258,7 +258,7 @@
         "orientation": "horizontal",
         "layout": "table",
         "class": {
-          "item": "first-of-type:rounded-s-lg last-of-type:rounded-e-lg",
+          "item": "first:rounded-s-lg last:rounded-e-lg",
           "fieldset": "-space-x-px"
         }
       },
@@ -266,7 +266,7 @@
         "orientation": "vertical",
         "layout": "table",
         "class": {
-          "item": "first-of-type:rounded-t-lg last-of-type:rounded-b-lg",
+          "item": "first:rounded-t-lg last:rounded-b-lg",
           "fieldset": "-space-y-px"
         }
       },
@@ -274,7 +274,7 @@
         "color": "neutral",
         "layout": "table",
         "class": {
-          "item": "has-data-[state=checked]:bg-elevated has-data-[state=checked]:border-ink/50 has-data-[state=checked]:z-[2]"
+          "item": "checked:bg-elevated checked:border-ink/50 checked:z-[2]"
         }
       }
     ],

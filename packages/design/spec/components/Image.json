@@ -276,25 +276,26 @@
       "downloadIcon",
       "closeForm",
       "close",
-      "closeIcon"
+      "closeIcon",
+      "backdrop"
     ],
     "base": {
-      "root": "relative inline-block group/image overflow-hidden rounded-lg",
+      "root": "relative inline-block group overflow-hidden rounded-lg",
       "figure": "m-0 p-0 inline-flex flex-col max-w-full rounded-[inherit] overflow-hidden",
       "caption": "mt-2 text-xs text-muted text-center italic",
       "trigger": "cursor-pointer overflow-hidden rounded-[inherit] block hover:scale-[1.02] active:scale-95 transition-transform duration-300",
       "staticTrigger": "overflow-hidden rounded-[inherit] block",
       "triggerImage": "max-w-full h-auto object-cover rounded-[inherit]",
-      "colorMode": "rl-image-color-mode relative flex h-full w-full items-center justify-center overflow-hidden rounded-[inherit] [&>img]:size-full",
+      "colorMode": "rl-image-color-mode relative flex h-full w-full items-center justify-center overflow-hidden rounded-[inherit]",
       "fallback": "flex w-full h-full min-h-40 items-center justify-center gap-2 rounded-lg bg-elevated text-muted",
       "fallbackIcon": "size-8",
       "fallbackLabel": "text-sm",
-      "dialog": "backdrop:bg-scrim/60 max-w-[98vw] sm:max-w-[95vw] w-fit max-h-[90vh] rounded-xl p-0 overflow-hidden border-0 m-auto",
-      "dialogBody": "flex flex-col bg-default text-ink max-h-[90vh]",
+      "dialog": "max-w-[98vw] sm:max-w-[95vw] w-fit max-h-[90vh] rounded-xl p-0 overflow-hidden border-0 m-auto",
+      "dialogBody": "relative flex flex-col bg-default text-ink max-h-[90vh]",
       "preview": "flex-1 min-h-0 flex items-center justify-center p-4 overflow-hidden",
       "previewPicture": "max-w-full max-h-[65vh] flex items-center justify-center overflow-hidden",
       "previewColorMode": "rl-image-color-mode max-w-full max-h-[65vh] relative flex items-center justify-center overflow-hidden",
-      "image": "object-contain object-contain max-w-full max-h-[65vh] rounded-lg",
+      "image": "object-contain max-w-full max-h-[65vh] rounded-lg",
       "divider": "border-default mx-4 mb-3 shrink-0",
       "fileInfo": "flex items-center justify-between px-4 pb-4 shrink-0",
       "infoList": "flex flex-col text-sm",
@@ -309,7 +310,8 @@
       "downloadIcon": "size-4 shrink-0",
       "closeForm": "absolute top-2 right-2",
       "close": "inline-flex items-center justify-center size-8 rounded-full bg-default/80 hover:bg-accented text-muted hover:text-ink transition-colors",
-      "closeIcon": "size-4"
+      "closeIcon": "size-4",
+      "backdrop": "fixed inset-0 bg-scrim/60"
     },
     "variants": {
       "fit": {
@@ -342,11 +344,11 @@
       },
       "colorLayer": {
         "light": {
-          "triggerImage": "rl-img-light",
+          "triggerImage": "rl-img-light size-full",
           "image": "rl-img-light"
         },
         "dark": {
-          "triggerImage": "rl-img-dark hidden",
+          "triggerImage": "rl-img-dark hidden size-full",
           "image": "rl-img-dark hidden"
         },
         "none": {}

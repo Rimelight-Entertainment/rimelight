@@ -52,7 +52,7 @@ export const RLHoverCard: Component<RLHoverCardProps> = (props) => {
         </Show>
       </div>
 
-      <div class={classes().body} data-slot="body" data-state={isOpen() ? "open" : "closed"}>
+      <div class={classes().body} data-slot="body" data-open={isOpen() ? "" : undefined}>
         {children()}
       </div>
     </Tag>
