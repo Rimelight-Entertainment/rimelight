@@ -463,6 +463,25 @@ or slot, a type composite uses a weight that is not a font-weight token, a patte
 shared name is claimed by two groups, an `overrides` entry names an unknown group, or an unresolved colour name
 resolves to a known role.
 
+## App config
+
+The app config is one JSON shape, read by the web from the Vite plugin options (`ui({ ... })`) and by Slint from
+`rimelight_ui_kit::ui::configure`:
+
+```json
+{
+  "ui": { "<component>": { "<slot>": "<utility classes>" } },
+  "icons": { "<alias>": "set:name" },
+  "colors": { "<palette>": { "...": "..." } }
+}
+```
+
+- `ui` keys are the kebab-case component names (the `defineTheme` name). Each value maps a theme slot to a class string.
+  It is applied after the theme's base, variant and compound layers and before the component's `ui` prop and `class`:
+  `base < variant < compound < app config < ui < class`.
+- `icons` and `colors` are described in the icon and colour sections above.
+- The shape has no variant, compound, default-variant or slot keys. A per-slot class string is the only override.
+
 ## Generated UI data (`crate/src/ui_data.rs`, `crate/ui/ui-state.slint`)
 
 `node generate.ts` also writes the tables the shared Rust/Slint resolver reads, so the native side parses utilities and

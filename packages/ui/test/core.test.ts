@@ -44,17 +44,10 @@ describe("@rimelight/ui core resolver", () => {
     expect(slots["icon"]).toBe("size-4");
   });
 
-  it("should deep merge custom overrides without losing base slots", () => {
+  it("should apply app config ui classes per slot without losing base slots", () => {
     setUIConfig({
-      components: {
-        themes: {
-          testOverride: {
-            base: { label: "overridden-label" },
-            variants: {
-              size: { sm: { root: "override-sm" } },
-            },
-          },
-        },
+      ui: {
+        testOverride: { label: "overridden-label" },
       },
     });
 
@@ -76,13 +69,42 @@ describe("@rimelight/ui core resolver", () => {
     const themeFn = defineTheme("testOverride", baseTheme);
     const slots = themeFn({ size: "sm" });
 
-    // slot 'icon' should not be lost even though testOverride only defined 'label'
+    // slot 'icon' should not be lost even though the app config only set 'label'
     expect(slots["icon"]).toBe("size-4");
-    // base.root should still be present
     expect(slots["root"]).toContain("flex items-center");
-    // overridden variant and base slot should apply
-    expect(slots["root"]).toContain("override-sm");
+    expect(slots["root"]).toContain("p-2");
+    expect(slots["label"]).toContain("text-xs");
     expect(slots["label"]).toContain("overridden-label");
+
+    setUIConfig(null);
+  });
+
+  it("merges base < variant < compound < app config < ui < class", () => {
+    setUIConfig({
+      ui: {
+        orderProbe: { root: "app-layer" },
+      },
+    });
+
+    const themeFn = defineTheme("orderProbe", {
+      slots: ["root"],
+      base: { root: "base-layer" },
+      variants: { size: { sm: { root: "variant-layer" } } },
+      compoundVariants: [{ size: "sm", class: { root: "compound-layer" } }],
+    });
+    const root = themeFn({ size: "sm", ui: { root: "ui-layer" }, class: "class-layer" })["root"];
+
+    const order = [
+      "base-layer",
+      "variant-layer",
+      "compound-layer",
+      "app-layer",
+      "ui-layer",
+      "class-layer",
+    ];
+    const positions = order.map((c) => root.indexOf(c));
+    expect(positions.every((p) => p >= 0)).toBe(true);
+    expect([...positions].sort((a, b) => a - b)).toEqual(positions);
 
     setUIConfig(null);
   });

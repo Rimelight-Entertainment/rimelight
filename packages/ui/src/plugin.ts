@@ -13,7 +13,7 @@ export const ui = ({ unocss = {}, ...cfg }: UIConfig = {}): Plugin[] => {
     ...(cfg.icons ? { icons: cfg.icons } : {}),
     ...(cfg.shortcuts ? { shortcuts: cfg.shortcuts } : {}),
     ...(cfg.logos ? { logos: cfg.logos } : {}),
-    ...(cfg.components ? { components: cfg.components } : {}),
+    ...(cfg.ui ? { ui: cfg.ui } : {}),
   };
 
   return [

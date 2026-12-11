@@ -61,9 +61,7 @@ interface CompiledCV<S extends string> {
   entries: SlotEntry<S>[];
 }
 
-// One layer of a theme (the component's own theme, or the app's override for it): per-slot base classes, the
-// variant options and the compound variants. The app layer is compiled on its own so the merge order can follow
-// README 4.3: theme base < variant < compound < app config < ui < class.
+// One layer of a theme: per-slot base classes, the variant options and the compound variants.
 interface CompiledLayer<S extends string> {
   base: Record<S, string>;
   variants: Record<string, Record<string, SlotEntry<S>[]>>;
@@ -77,7 +75,6 @@ interface CompiledTheme<S extends string> {
   defaultVariants: Record<string, any>;
   normalizedDefaults: Record<string, string | undefined>;
   theme: CompiledLayer<S>;
-  app: CompiledLayer<S> | undefined;
   variantKeys: string[];
 }
 
@@ -144,27 +141,19 @@ function compileCompoundVariants<S extends string>(
   return result;
 }
 
-function compileTheme<S extends string>(
-  baseConfig: ThemeConfig<S, any>,
-  customConfig?: ThemeConfig<string, any>,
-): CompiledTheme<S> {
-  const slots = (customConfig?.slots ?? baseConfig.slots ?? ["root" as S]) as readonly S[];
+function compileTheme<S extends string>(baseConfig: ThemeConfig<S, any>): CompiledTheme<S> {
+  const slots = (baseConfig.slots ?? ["root" as S]) as readonly S[];
   const actualRootSlot = (slots.includes("root" as S) ? "root" : slots[0] || "root") as S;
-  const autoColor =
-    customConfig?.variants?.["color"] === "auto" || baseConfig.variants?.["color"] === "auto";
-  const defaultVariants: Record<string, any> = {
-    ...baseConfig.defaultVariants,
-    ...customConfig?.defaultVariants,
-  };
+  const autoColor = baseConfig.variants?.["color"] === "auto";
+  const defaultVariants: Record<string, any> = { ...baseConfig.defaultVariants };
   const normalizedDefaults: Record<string, string | undefined> = {};
   for (const k in defaultVariants) {
     normalizedDefaults[k] = normalizeKey(defaultVariants[k]);
   }
 
   const variantKeySet = new Set<string>();
-  for (const config of [baseConfig, customConfig]) {
-    if (!config?.variants) continue;
-    for (const k in config.variants) {
+  if (baseConfig.variants) {
+    for (const k in baseConfig.variants) {
       if (!(k === "color" && autoColor)) variantKeySet.add(k);
     }
   }
@@ -176,7 +165,6 @@ function compileTheme<S extends string>(
     defaultVariants,
     normalizedDefaults,
     theme: compileLayer(baseConfig, slots),
-    app: customConfig ? compileLayer(customConfig, slots) : undefined,
     variantKeys: Array.from(variantKeySet),
   };
 }
@@ -307,22 +295,11 @@ export function defineTheme<
   let cachedExtraRef: readonly PropertyKey[] | undefined;
   let cachedMergedOmitKeys: PropertyKey[] | undefined;
 
-  let cachedCustomRef: ThemeConfig<string> | undefined;
-  let cachedCompiled: CompiledTheme<S> = staticCompiled;
-
-  const getCompiled = (custom: ThemeConfig<string> | undefined): CompiledTheme<S> => {
-    if (!custom) return staticCompiled;
-    if (custom === cachedCustomRef) return cachedCompiled;
-    cachedCustomRef = custom;
-    cachedCompiled = compileTheme(themeConfig, custom);
-    return cachedCompiled;
-  };
-
   const resolve = (props: any = {}, overrides?: Record<string, any>): Record<S, string> => {
     const currentConfig = getUIConfig();
-    const custom = currentConfig?.components?.themes?.[name];
-    const { slots, actualRootSlot, autoColor, normalizedDefaults, theme, app, variantKeys } =
-      getCompiled(custom);
+    const appUi = currentConfig?.ui?.[name];
+    const { slots, actualRootSlot, autoColor, normalizedDefaults, theme, variantKeys } =
+      staticCompiled;
 
     // The selected option of one variant (or compound matcher) prop, with the theme default when unset.
     const select = (key: string): string | undefined => {
@@ -400,13 +377,12 @@ export function defineTheme<
       }
     }
 
-    if (app) {
+    if (appUi) {
       for (let i = 0; i < slots.length; i++) {
         const s = slots[i]!;
-        const cls = app.base[s];
+        const cls = appUi[s];
         if (cls) res[s] = res[s] ? `${res[s]} ${cls}` : cls;
       }
-      applyLayer(res, app);
     }
 
     if (ui) {

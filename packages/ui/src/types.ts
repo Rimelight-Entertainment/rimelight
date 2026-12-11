@@ -101,6 +101,9 @@ export interface PresetOptions {
   presets?: { wind?: boolean; typography?: boolean; icons?: boolean; fonts?: boolean };
 }
 
+/** Shared app config shape (SCHEMA "App config"): `{ <component>: { <slot>: "classes" } }`. */
+export type AppUI = Record<string, Record<string, string>>;
+
 export interface UIConfig extends PresetOptions {
   /**
    * Whether to strip default theme classes from all components.
@@ -115,11 +118,10 @@ export interface UIConfig extends PresetOptions {
    */
   logos?: Record<string, string | Record<string, string | undefined>>;
   /**
-   * Global component configuration overrides.
+   * App-wide class overrides: component name (kebab-case) -> slot -> classes. Applied after the
+   * theme's base, variant and compound layers and before the `ui` prop and `class`.
    */
-  components?: {
-    themes?: Record<string, ThemeConfig<string>>;
-  };
+  ui?: AppUI;
   /**
    * Custom UnoCSS configuration overrides.
    */

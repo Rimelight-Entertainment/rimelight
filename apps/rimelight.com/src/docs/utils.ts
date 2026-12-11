@@ -21,14 +21,10 @@ export function filterProps(
 }
 
 export function generateThemeCode(componentName: string, theme: ThemeMeta): string {
-  const componentConfig: Record<string, unknown> = {
-    ...(Object.keys(theme.base).length ? { base: theme.base } : {}),
-    ...(Object.keys(theme.variants).length ? { variants: theme.variants } : {}),
-    ...(theme.compoundVariants.length ? { compoundVariants: theme.compoundVariants } : {}),
-    ...(Object.keys(theme.defaultVariants).length
-      ? { defaultVariants: theme.defaultVariants }
-      : {}),
-  };
+  const slots = Object.entries(theme.base).map(([slot, classes]) => {
+    const value = Array.isArray(classes) ? classes.join(" ") : classes;
+    return `          ${slot}: ${JSON.stringify(value)}`;
+  });
 
   return `// vite.config.ts
 import { defineConfig } from "vite"
@@ -37,9 +33,9 @@ import { ui } from "@rimelight/ui/plugin"
 export default defineConfig({
   plugins: [
     ui({
-      components: {
-        themes: {
-          ${componentName}: ${JSON.stringify(componentConfig, null, 10).replace(/\n/g, "\n          ")}
+      ui: {
+        ${componentName}: {
+${slots.join(",\n")}
         }
       }
     })

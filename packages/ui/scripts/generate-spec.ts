@@ -186,7 +186,7 @@ export interface SpecTheme {
 const kebab = (name: string): string => name.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
 
 // One defineTheme call per spec file with a `theme` block. The theme name is the kebab-case component name, which is
-// what the app's UIConfig.components.themes keys use; the export is RL<Name>Theme, as the components imported it.
+// what the app's UIConfig.ui keys use; the export is RL<Name>Theme, as the components imported it.
 // The `placeholder` slot is the ::placeholder of the field control (SCHEMA structure rule 3): the `input` slot, or
 // `textarea` for a textarea. The spec keeps the bare utilities in that slot (the Slint side reads them). The web writes
 // each one with the `placeholder:` variant into the control slot, so the control is styled as its placeholder and the
