@@ -1,0 +1,4 @@
+{
+  "extends": "@rimelight/config/tsconfig/solid",
+  "include": ["src/**/*", "vite.config.ts"]
+}

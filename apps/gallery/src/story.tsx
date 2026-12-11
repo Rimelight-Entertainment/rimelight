@@ -1,0 +1,249 @@
+import type { Component } from "solid-js";
+import { For, Show, createMemo, onSettled } from "solid-js";
+import { Dynamic, isServer, type JSX } from "@solidjs/web";
+import { setCurrentLocale } from "@rimelight/i18n";
+import { RLAvatar } from "@rimelight/ui/components/avatar/RLAvatar.tsx";
+import { RLAvatarGroup } from "@rimelight/ui/components/avatar-group/RLAvatarGroup.tsx";
+import { RLBadge } from "@rimelight/ui/components/badge/RLBadge.tsx";
+import { RLButton } from "@rimelight/ui/components/button/RLButton.tsx";
+import { RLChip } from "@rimelight/ui/components/chip/RLChip.tsx";
+import { RLIcon } from "@rimelight/ui/components/icon/RLIcon.tsx";
+import { RLKbd } from "@rimelight/ui/components/kbd/RLKbd.tsx";
+import { RLLabel } from "@rimelight/ui/components/label/RLLabel.tsx";
+import { RLLink } from "@rimelight/ui/components/link/RLLink.tsx";
+import { RLMeter } from "@rimelight/ui/components/meter/RLMeter.tsx";
+import { RLProgress } from "@rimelight/ui/components/progress/RLProgress.tsx";
+import { RLSeparator } from "@rimelight/ui/components/separator/RLSeparator.tsx";
+import { RLSkeleton } from "@rimelight/ui/components/skeleton/RLSkeleton.tsx";
+import { RLSpinner } from "@rimelight/ui/components/spinner/RLSpinner.tsx";
+import { RLTooltip } from "@rimelight/ui/components/tooltip/RLTooltip.tsx";
+import {
+  findRootPath,
+  type ComponentNodeSpec,
+  type LayoutNodeSpec,
+  type NodeSpec,
+  type PropValues,
+  type StageOptions,
+  type StepSpec,
+  type VariantSpec,
+  VIEWPORT_WIDTH,
+} from "./model.ts";
+
+/**
+ * Spec component name to the @rimelight/ui component. A story that names a component
+ * missing here renders a visible "not mapped" marker instead of failing the page.
+ */
+const COMPONENTS: Record<string, Component<any>> = {
+  Avatar: RLAvatar,
+  AvatarGroup: RLAvatarGroup,
+  Badge: RLBadge,
+  Button: RLButton,
+  Chip: RLChip,
+  Icon: RLIcon,
+  Kbd: RLKbd,
+  Label: RLLabel,
+  Link: RLLink,
+  Meter: RLMeter,
+  Progress: RLProgress,
+  Separator: RLSeparator,
+  Skeleton: RLSkeleton,
+  Spinner: RLSpinner,
+  Tooltip: RLTooltip,
+};
+
+/** Stands in for a component the registry does not know. The node's `data-node` still marks its place. */
+const Unmapped = () => <span class="gallery-unmapped">Component not mapped in the gallery</span>;
+
+interface TreeContext {
+  chrome: () => boolean;
+  overrides: () => PropValues;
+  rootAt: () => string | undefined;
+}
+
+interface NodeProps {
+  node: NodeSpec;
+  /** Node path, dot separated: the `data-node` attribute and the steps' `path`. */
+  at: string;
+  ctx: TreeContext;
+}
+
+/** A slot's nodes as JSX, wrapped under the slot's own path so steps can address them. */
+function nodesOf(nodes: NodeSpec[], at: string, ctx: TreeContext): JSX.Element {
+  return (
+    <For each={nodes}>
+      {(node, i) => <NodeView node={node} at={`${at}.${i()}`} ctx={ctx} />}
+    </For>
+  );
+}
+
+function ComponentNode(props: NodeProps) {
+  const node = () => props.node as ComponentNodeSpec;
+
+  // Slots become `<name>Slot` props (SCHEMA: web prop `leadingSlot`); the default slot is `children`.
+  const merged = createMemo<PropValues>(() => {
+    const spec = node();
+    const values: PropValues = { ...spec.props };
+    for (const [name, slot] of Object.entries(spec.slots)) {
+      // A slot is a list of nodes, one node, or text (SCHEMA: `slots`).
+      if (typeof slot === "string") values[`${name}Slot`] = slot;
+      else values[`${name}Slot`] = nodesOf(Array.isArray(slot) ? slot : [slot], `${props.at}/${name}`, props.ctx);
+    }
+    if (props.at === props.ctx.rootAt()) Object.assign(values, props.ctx.overrides());
+    return values;
+  });
+
+  const Comp = () => COMPONENTS[node().component] ?? Unmapped;
+
+  return (
+    <div data-node={props.at} data-forced={node().forced[0]} style={{ display: "contents" }}>
+      <Dynamic
+        component={Comp()}
+        {...merged()}
+      >
+        {typeof node().children === "string" ? (node().children as string) : nodesOf(node().children as NodeSpec[], props.at, props.ctx)}
+      </Dynamic>
+    </div>
+  );
+}
+
+function LayoutNode(props: NodeProps) {
+  const node = () => props.node as LayoutNodeSpec;
+  return (
+    <div
+      data-node={props.at}
+      class={["gallery-layout", { "is-column": node().layout === "column" }]}
+    >
+      <Show when={props.ctx.chrome() && node().caption}>
+        {(caption) => <p class="gallery-caption">{caption()}</p>}
+      </Show>
+      <For each={node().children}>
+        {(child, i) => <NodeView node={child} at={`${props.at}.${i()}`} ctx={props.ctx} />}
+      </For>
+    </div>
+  );
+}
+
+function NodeView(props: NodeProps) {
+  return (
+    <Show when={props.node.kind === "layout"} fallback={<ComponentNode node={props.node} at={props.at} ctx={props.ctx} />}>
+      <LayoutNode node={props.node} at={props.at} ctx={props.ctx} />
+    </Show>
+  );
+}
+
+// ---------- client-only behaviour: forced states, afterRender actions, steps ----------
+
+const FOCUSABLE = 'button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
+
+function firstFocusable(root: Element): HTMLElement | null {
+  return root.querySelector<HTMLElement>(FOCUSABLE);
+}
+
+function dispatch(target: HTMLElement, type: string, init: EventInit = {}) {
+  target.dispatchEvent(new Event(type, { bubbles: true, cancelable: true, ...init }));
+}
+
+function runSteps(root: HTMLElement, steps: StepSpec[]) {
+  for (const step of steps) {
+    const wrapper = root.querySelector<HTMLElement>(`[data-node="${step.path.join(".")}"]`);
+    if (!wrapper) continue;
+    const target = firstFocusable(wrapper) ?? (wrapper.firstElementChild as HTMLElement | null) ?? wrapper;
+    switch (step.do) {
+      case "focus":
+        target.focus();
+        break;
+      case "hover":
+        dispatch(target, "pointerover");
+        dispatch(target, "mouseover");
+        break;
+      case "press":
+        for (const type of ["pointerdown", "mousedown", "pointerup", "mouseup", "click"]) dispatch(target, type);
+        break;
+      case "open":
+        target.click();
+        break;
+    }
+    if (step.key) {
+      target.dispatchEvent(new KeyboardEvent("keydown", { key: step.key, bubbles: true, cancelable: true }));
+    }
+  }
+}
+
+function runAfterRender(root: HTMLElement, action: string) {
+  switch (action) {
+    case "focusFirstChip":
+      firstFocusable(root)?.focus();
+      break;
+    case "focusSidebar":
+      document.querySelector<HTMLElement>("[data-sidebar] button")?.focus();
+      break;
+    case "openPopover":
+      root.querySelector<HTMLElement>("[aria-haspopup], [data-part='trigger']")?.click();
+      break;
+  }
+}
+
+// ---------- the stage ----------
+
+export interface StageProps {
+  story: () => { id: string };
+  variant: () => VariantSpec;
+  options: () => StageOptions;
+  overrides: () => PropValues;
+}
+
+/**
+ * Renders one story variant (or a foundations page's canvas). The canvas carries the
+ * story id, variant, theme, locale, viewport, text scale and motion as attributes and
+ * styles, and gets `data-hydrated` once hydration has settled on the client.
+ */
+export function Stage(props: StageProps) {
+  let canvas: HTMLElement | undefined;
+  const rootAt = createMemo(() => findRootPath(props.variant().tree));
+  const ctx: TreeContext = {
+    chrome: () => props.options().chrome,
+    overrides: () => props.overrides(),
+    rootAt,
+  };
+
+  onSettled(() => {
+    if (isServer || !canvas) return;
+    const root = canvas;
+    root.setAttribute("data-hydrated", "");
+    for (const forced of root.querySelectorAll<HTMLElement>('[data-forced="focus"]')) {
+      firstFocusable(forced)?.focus();
+    }
+    runAfterRender(root, props.variant().afterRender);
+    runSteps(root, props.variant().steps);
+  });
+
+  return (
+    <div
+      ref={(el: HTMLElement) => (canvas = el)}
+      class={["gallery-canvas", { "is-reduced-motion": props.options().motion === "reduced" }]}
+      data-story={props.story().id}
+      data-variant={props.variant().id}
+      data-theme={props.options().theme}
+      data-motion={props.options().motion}
+      data-viewport={props.options().viewport}
+      style={{
+        width: VIEWPORT_WIDTH[props.options().viewport],
+        "font-size": `${props.options().scale}%`,
+      }}
+    >
+      <Show when={props.options().locale} keyed>
+        {(locale) => {
+          // Built-in strings are read when a component renders, so a locale change re-renders the content.
+          setCurrentLocale(locale);
+          return (
+            <div class="gallery-content" lang={locale}>
+              <For each={props.variant().tree}>
+                {(node, i) => <NodeView node={node} at={String(i())} ctx={ctx} />}
+              </For>
+            </div>
+          );
+        }}
+      </Show>
+    </div>
+  );
+}

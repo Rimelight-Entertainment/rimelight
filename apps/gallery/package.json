@@ -1,0 +1,35 @@
+{
+  "name": "rimelight-gallery",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Rimelight component gallery: stories, foundations and the parity view",
+  "license": "MIT",
+  "author": {
+    "name": "Rimelight Entertainment"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Rimelight-Entertainment/rimelight.git",
+    "directory": "apps/gallery"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "vp dev",
+    "build": "vp build && vp build --ssr src/entry-server.tsx --outDir node_modules/.gallery-ssr && node scripts/prerender.ts",
+    "preview": "vp preview",
+    "check": "vp check --fix"
+  },
+  "dependencies": {
+    "@rimelight/design": "workspace:*",
+    "@rimelight/i18n": "workspace:*",
+    "@rimelight/ui": "workspace:*",
+    "@solidjs/web": "2.0.4",
+    "solid-js": "2.0.4"
+  },
+  "devDependencies": {
+    "@rimelight/config": "workspace:*",
+    "@solidjs/vite-plugin": "3.0.1",
+    "typescript": "7.1.0-beta"
+  },
+  "packageManager": "pnpm@12.26.0"
+}

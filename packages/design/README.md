@@ -769,6 +769,14 @@ page.
 
 Exit: any story can be opened side by side in a browser, and the parity report runs on CI.
 
+**Status (2026-12-11).** Step 2 is written, not yet run: `apps/gallery` has the Solid 2 entries (`src/entry-server.tsx`,
+`src/entry-client.tsx`), the dev SSR middleware and static prerender (`vite.config.ts`, `scripts/prerender.ts`), the
+story renderer (`src/story.tsx`), the frame with URL state (`src/app.tsx`, `src/model.ts`), the props panel from the spec
+(`src/props-panel.tsx`), Foundations from `tokens.json` and `icons.json` (`src/foundations.tsx`), and the `/parity`
+placeholder (`src/parity.tsx`). It is not installed, built or type-checked: run `pnpm install` at the root, then
+`vp dev` in `apps/gallery`. Open: the wasm file names and `/slint/` path are guesses; `forced` states are only recorded
+as `data-forced` (no component styles them yet); `text scale` sets the canvas font size, so only rem/em-sized parts grow.
+
 ### Phase 5: migrate components, tier by tier
 
 Per tier: spec → web change → Slint change → every consumer fixed (rimelight.com, Space, Media, Personal, the `*_ui`
