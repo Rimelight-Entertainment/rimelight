@@ -55,10 +55,11 @@
   "slots": [
     {
       "name": "trigger",
-      "description": "Element in the page that opens the panel. Typed.",
+      "description": "Element in the page that opens the panel. Typed read-only state (`focused`, `hovered`, `pressed`); the panel opens on the press edge.",
       "context": {
-        "open": "bool",
-        "toggle": "callback()"
+        "focused": "bool",
+        "hovered": "bool",
+        "pressed": "bool"
       }
     },
     {

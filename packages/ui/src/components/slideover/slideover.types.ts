@@ -115,9 +115,13 @@ export interface SlideoverProps {
    */
   unmountOnHide?: boolean | undefined;
   /**
-   * Element in the page that opens the panel. Typed.
+   * Element in the page that opens the panel. Typed read-only state (`focused`, `hovered`, `pressed`); the panel opens on the press edge.
    */
-  triggerSlot?: (ctx: { open: boolean; toggle: () => void }) => import("@solidjs/web").JSX.Element;
+  triggerSlot?: (ctx: {
+    focused: boolean;
+    hovered: boolean;
+    pressed: boolean;
+  }) => import("@solidjs/web").JSX.Element;
   /**
    * Panel content: ModalHeader, ModalBody and ModalFooter placed by the caller.
    */

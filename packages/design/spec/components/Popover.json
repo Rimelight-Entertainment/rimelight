@@ -55,10 +55,11 @@
   "slots": [
     {
       "name": "trigger",
-      "description": "Element in the page that opens the popover. Typed: receives `open` and `toggle()`.",
+      "description": "Element that opens the popover, placed inside the popover. Typed: read-only state (`focused`, `hovered`, `pressed`). The popover opens on the press edge (`pressed` going true).",
       "context": {
-        "open": "bool",
-        "toggle": "callback()"
+        "focused": "bool",
+        "hovered": "bool",
+        "pressed": "bool"
       }
     },
     {

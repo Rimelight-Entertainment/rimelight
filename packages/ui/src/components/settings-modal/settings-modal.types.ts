@@ -30,9 +30,13 @@ export interface SettingsModalProps {
    */
   ariaLabel?: string | undefined;
   /**
-   * Element that opens the dialog. Typed: receives `open` and `toggle()`.
+   * Element that opens the dialog. Typed read-only state (`focused`, `hovered`, `pressed`); the dialog opens on the press edge.
    */
-  triggerSlot?: (ctx: { open: boolean; toggle: () => void }) => import("@solidjs/web").JSX.Element;
+  triggerSlot?: (ctx: {
+    focused: boolean;
+    hovered: boolean;
+    pressed: boolean;
+  }) => import("@solidjs/web").JSX.Element;
   /**
    * The SettingsSection parts.
    */

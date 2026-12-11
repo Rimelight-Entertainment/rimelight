@@ -141,9 +141,13 @@ export interface DropdownMenuProps {
    */
   "aria-describedby"?: string | undefined;
   /**
-   * Element in the page that opens the menu. Required on Slint (typed slot has no default). Replaces the web label, icon and children trigger props.
+   * Element that opens the menu, placed inside the menu. Required on Slint (typed slot has no default). Replaces the web label, icon and children trigger props. Typed read-only state (`focused`, `hovered`, `pressed`); the menu opens on the press edge and on Down.
    */
-  triggerSlot?: (ctx: { open: boolean; toggle: () => void }) => import("@solidjs/web").JSX.Element;
+  triggerSlot?: (ctx: {
+    focused: boolean;
+    hovered: boolean;
+    pressed: boolean;
+  }) => import("@solidjs/web").JSX.Element;
   /**
    * Leading element of each row that has no `iconSlot` and no `icon`. Context: the item.
    */

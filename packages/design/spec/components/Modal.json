@@ -111,10 +111,11 @@
   "slots": [
     {
       "name": "trigger",
-      "description": "Element in the page that opens the dialog. Typed: receives `open` and `toggle()`.",
+      "description": "Element in the page that opens the dialog. Typed read-only state (`focused`, `hovered`, `pressed`); the dialog opens on the press edge.",
       "context": {
-        "open": "bool",
-        "toggle": "callback()"
+        "focused": "bool",
+        "hovered": "bool",
+        "pressed": "bool"
       }
     },
     {

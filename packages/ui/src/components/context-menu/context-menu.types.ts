@@ -402,9 +402,13 @@ export interface ContextMenuProps {
    */
   as?: import("@solidjs/web").ValidComponent | undefined;
   /**
-   * Region that opens the menu on right click or long press. Slint: the region element the menu is attached to.
+   * Region that opens the menu on right click or long press. Slint: the region element the menu is attached to. Typed read-only state (`focused`, `hovered`, `pressed`).
    */
-  triggerSlot?: import("@solidjs/web").JSX.Element | undefined;
+  triggerSlot?: (ctx: {
+    focused: boolean;
+    hovered: boolean;
+    pressed: boolean;
+  }) => import("@solidjs/web").JSX.Element;
   /**
    * Content in the popup, after the rows, for content that is not a row.
    */

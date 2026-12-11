@@ -35,9 +35,11 @@
   "slots": [
     {
       "name": "trigger",
-      "description": "Element in the page that the card attaches to. Typed: receives `open`.",
+      "description": "Element in the page that the card attaches to. Typed read-only state (`focused`, `hovered`, `pressed`).",
       "context": {
-        "open": "bool"
+        "focused": "bool",
+        "hovered": "bool",
+        "pressed": "bool"
       }
     },
     {

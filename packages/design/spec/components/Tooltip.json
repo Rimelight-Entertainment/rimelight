@@ -48,7 +48,8 @@
       "description": "The element the tooltip is attached to. Caller places it.",
       "context": {
         "focused": "bool",
-        "hovered": "bool"
+        "hovered": "bool",
+        "pressed": "bool"
       }
     },
     {

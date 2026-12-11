@@ -133,7 +133,12 @@
   "slots": [
     {
       "name": "trigger",
-      "description": "Region that opens the menu on right click or long press. Slint: the region element the menu is attached to."
+      "description": "Region that opens the menu on right click or long press. Slint: the region element the menu is attached to. Typed read-only state (`focused`, `hovered`, `pressed`).",
+      "context": {
+        "focused": "bool",
+        "hovered": "bool",
+        "pressed": "bool"
+      }
     },
     {
       "name": "children",

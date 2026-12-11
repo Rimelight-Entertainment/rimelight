@@ -250,10 +250,11 @@
   "slots": [
     {
       "name": "trigger",
-      "description": "Element in the page that opens the menu. Required on Slint (typed slot has no default). Replaces the web label, icon and children trigger props.",
+      "description": "Element that opens the menu, placed inside the menu. Required on Slint (typed slot has no default). Replaces the web label, icon and children trigger props. Typed read-only state (`focused`, `hovered`, `pressed`); the menu opens on the press edge and on Down.",
       "context": {
-        "open": "bool",
-        "toggle": "callback()"
+        "focused": "bool",
+        "hovered": "bool",
+        "pressed": "bool"
       }
     },
     {

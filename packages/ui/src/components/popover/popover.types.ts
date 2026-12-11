@@ -69,9 +69,13 @@ export interface PopoverProps {
    */
   ariaLabel?: string | undefined;
   /**
-   * Element in the page that opens the popover. Typed: receives `open` and `toggle()`.
+   * Element that opens the popover, placed inside the popover. Typed: read-only state (`focused`, `hovered`, `pressed`). The popover opens on the press edge (`pressed` going true).
    */
-  triggerSlot?: (ctx: { open: boolean; toggle: () => void }) => import("@solidjs/web").JSX.Element;
+  triggerSlot?: (ctx: {
+    focused: boolean;
+    hovered: boolean;
+    pressed: boolean;
+  }) => import("@solidjs/web").JSX.Element;
   /**
    * Panel content, placed inside the popup (`@children`).
    */

@@ -55,9 +55,13 @@ export interface HoverCardProps {
    */
   align?: "start" | "center" | "end" | undefined;
   /**
-   * Element in the page that the card attaches to. Typed: receives `open`.
+   * Element in the page that the card attaches to. Typed read-only state (`focused`, `hovered`, `pressed`).
    */
-  triggerSlot?: ((ctx: { open: boolean }) => import("@solidjs/web").JSX.Element) | undefined;
+  triggerSlot?: (ctx: {
+    focused: boolean;
+    hovered: boolean;
+    pressed: boolean;
+  }) => import("@solidjs/web").JSX.Element;
   /**
    * Card content, placed inside the popup.
    */

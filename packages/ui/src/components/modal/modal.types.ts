@@ -217,9 +217,13 @@ export interface ModalProps {
    */
   unmountOnHide?: boolean | undefined;
   /**
-   * Element in the page that opens the dialog. Typed: receives `open` and `toggle()`.
+   * Element in the page that opens the dialog. Typed read-only state (`focused`, `hovered`, `pressed`); the dialog opens on the press edge.
    */
-  triggerSlot?: (ctx: { open: boolean; toggle: () => void }) => import("@solidjs/web").JSX.Element;
+  triggerSlot?: (ctx: {
+    focused: boolean;
+    hovered: boolean;
+    pressed: boolean;
+  }) => import("@solidjs/web").JSX.Element;
   /**
    * Dialog content: ModalHeader, ModalBody and ModalFooter placed by the caller. The close control is drawn by Modal when dismissible.
    */

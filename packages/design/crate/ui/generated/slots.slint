@@ -64,8 +64,15 @@ export interface CommandPaletteTriggerContext {
 }
 
 export interface ConfirmTriggerContext {
-    property <bool> open;
-    callback toggle();
+    property <bool> focused;
+    property <bool> hovered;
+    property <bool> pressed;
+}
+
+export interface ContextMenuTriggerContext {
+    property <bool> focused;
+    property <bool> hovered;
+    property <bool> pressed;
 }
 
 export interface ContextMenuItemIconContext {
@@ -73,8 +80,9 @@ export interface ContextMenuItemIconContext {
 }
 
 export interface DropdownMenuTriggerContext {
-    property <bool> open;
-    callback toggle();
+    property <bool> focused;
+    property <bool> hovered;
+    property <bool> pressed;
 }
 
 export interface DropdownMenuItemIconContext {
@@ -82,7 +90,9 @@ export interface DropdownMenuItemIconContext {
 }
 
 export interface HoverCardTriggerContext {
-    property <bool> open;
+    property <bool> focused;
+    property <bool> hovered;
+    property <bool> pressed;
 }
 
 export interface ListboxItemContext {
@@ -90,8 +100,9 @@ export interface ListboxItemContext {
 }
 
 export interface ModalTriggerContext {
-    property <bool> open;
-    callback toggle();
+    property <bool> focused;
+    property <bool> hovered;
+    property <bool> pressed;
 }
 
 export interface NavigationMenuPanelContext {
@@ -103,23 +114,27 @@ export interface NavigationMenuItemContext {
 }
 
 export interface PopoverTriggerContext {
-    property <bool> open;
-    callback toggle();
+    property <bool> focused;
+    property <bool> hovered;
+    property <bool> pressed;
 }
 
 export interface SearchDialogTriggerContext {
-    property <bool> open;
-    callback toggle();
+    property <bool> focused;
+    property <bool> hovered;
+    property <bool> pressed;
 }
 
 export interface SettingsModalTriggerContext {
-    property <bool> open;
-    callback toggle();
+    property <bool> focused;
+    property <bool> hovered;
+    property <bool> pressed;
 }
 
 export interface SlideoverTriggerContext {
-    property <bool> open;
-    callback toggle();
+    property <bool> focused;
+    property <bool> hovered;
+    property <bool> pressed;
 }
 
 export interface SplitterPanelContext {
@@ -169,6 +184,7 @@ export interface TimelineDescriptionContext {
 export interface TooltipTriggerContext {
     property <bool> focused;
     property <bool> hovered;
+    property <bool> pressed;
 }
 
 export interface TreeItemContext {
