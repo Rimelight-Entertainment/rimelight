@@ -1763,6 +1763,7 @@ export const RLContextMenuTheme = defineTheme("context-menu", {
     "itemTrailing",
     "itemKbds",
     "itemKbd",
+    "itemMark",
     "itemIndicator",
     "itemSubIndicator",
     "separator",
@@ -1789,6 +1790,7 @@ export const RLContextMenuTheme = defineTheme("context-menu", {
     itemDescription: "truncate text-xs text-muted leading-tight mt-0.5",
     itemTrailing: "ms-auto inline-flex shrink-0 items-center gap-1.5 text-xs text-muted",
     itemKbds: "inline-flex items-center gap-0.5",
+    itemMark: "inline-block size-1.5 shrink-0 rounded-full bg-tone",
     itemKbd:
       "inline-flex items-center justify-center text-[10px] font-mono opacity-80 bg-muted px-1 py-0.5 rounded border border-default leading-none",
     itemIndicator: "inline-flex shrink-0 items-center justify-center size-4 text-primary",
@@ -2033,6 +2035,7 @@ export const RLDropdownMenuTheme = defineTheme("dropdown-menu", {
     "itemLabel",
     "itemTrailing",
     "itemTrailingKbds",
+    "itemMark",
     "itemIndicator",
     "itemIndicatorIcon",
     "shortcut",
@@ -2056,6 +2059,7 @@ export const RLDropdownMenuTheme = defineTheme("dropdown-menu", {
     itemTrailing: "ms-auto inline-flex gap-1.5 items-center text-xs text-muted",
     itemTrailingKbds:
       "hidden lg:inline-flex items-center gap-0.5 text-[10px] font-mono opacity-70 bg-muted px-1 rounded border border-default",
+    itemMark: "inline-block size-1.5 shrink-0 rounded-full bg-tone",
     itemIndicator:
       "shrink-0 size-4 flex items-center justify-center border border-default rounded bg-default",
     itemIndicatorIcon: "text-primary",

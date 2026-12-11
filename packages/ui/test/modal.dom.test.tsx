@@ -81,6 +81,16 @@ describe("RLModal", () => {
       expect(onUpdateOpen).toHaveBeenCalledWith(false);
     });
 
+    it("labels the close control with ariaLabel when set", () => {
+      mount(() => <RLModal open portal={false} title="T" ariaLabel="Dismiss settings" />);
+      expect(q('[data-slot="close"]')?.getAttribute("aria-label")).toBe("Dismiss settings");
+    });
+
+    it("falls back to the modal.close string when ariaLabel is empty", () => {
+      mount(() => <RLModal open portal={false} title="T" />);
+      expect(q('[data-slot="close"]')?.getAttribute("aria-label")).toBe("Close modal");
+    });
+
     it("closes an uncontrolled dialog on Escape", () => {
       mount(() => <RLModal portal={false} triggerLabel="Open" />);
       click(q('[data-slot="trigger"]'));

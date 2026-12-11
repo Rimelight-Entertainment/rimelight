@@ -24,6 +24,7 @@ import { isServer, type JSX } from "@solidjs/web";
 import { RLDropdownMenuTheme } from "../../themes.generated";
 import { RLInput } from "../input/RLInput";
 import { RLDropdownMenu } from "../dropdown-menu/RLDropdownMenu";
+import type { CheckState } from "../dropdown-menu/dropdown-menu.types";
 import { RLIcon } from "../icon/RLIcon";
 import { RLButton } from "../button/RLButton";
 import { uiT } from "../../locale";
@@ -1201,10 +1202,12 @@ export const RLTable = <T = unknown,>(props: RLTableProps<T>): JSX.Element => {
         return {
           id: colId,
           label: rawLabel.charAt(0).toUpperCase() + rawLabel.slice(1),
-          type: "checkbox" as const,
-          checked: currentColumnVisibility()[colId] !== false,
-          onUpdateChecked: (checked: boolean) => {
-            tableApi.setColumnVisibility(colId, checked);
+          kind: "checkbox" as const,
+          checked: (currentColumnVisibility()[colId] !== false
+            ? "checked"
+            : "unchecked") as CheckState,
+          onUpdateChecked: (checked: CheckState) => {
+            tableApi.setColumnVisibility(colId, checked === "checked");
           },
         };
       }),

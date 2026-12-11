@@ -225,7 +225,10 @@
     "cycle-description": "Alternar entre os modos de tema sistema, claro e escuro"
   },
   "toast": {
-    "dismiss": "Dispensar notificação"
+    "close": "Fechar notificação"
+  },
+  "image-viewer": {
+    "close": "Fechar visualizador"
   },
   "tree": {
     "expand": "Expandir",

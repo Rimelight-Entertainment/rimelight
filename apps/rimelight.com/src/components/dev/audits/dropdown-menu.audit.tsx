@@ -14,7 +14,12 @@ const groupedItems = [
   ],
   [
     { kind: "group" as const, label: "Workspace" },
-    { kind: "checkbox" as const, label: "Show hidden", checked: true, onUpdateChecked: () => {} },
+    {
+      kind: "checkbox" as const,
+      label: "Show hidden",
+      checked: "checked" as const,
+      onUpdateChecked: () => {},
+    },
     { kind: "separator" as const },
     { kind: "action" as const, label: "Documentation", href: "/docs", target: "_blank" },
     { label: "Delete", color: "error", disabled: false, onSelect: () => {} },

@@ -21,6 +21,7 @@ const OMIT_KEYS = [
   "description",
   "duration",
   "dismissible",
+  "ariaLabel",
   "onDismiss",
 ] as const;
 
@@ -140,7 +141,7 @@ export const RLToast: Component<RLToastProps> = (props) => {
           variant="ghost"
           size="xs"
           class={classes().close}
-          aria-label={uiT("toast.dismiss")}
+          aria-label={props.ariaLabel || uiT("toast.close")}
           onClick={dismiss}
         />
       </Show>

@@ -64,7 +64,7 @@
       "name": "ariaLabel",
       "type": "string",
       "default": "",
-      "description": "Accessible name of the dialog when no ModalHeader title is used."
+      "description": "Accessible name of the close control. Falls back to the `modal.close` string."
     },
     {
       "name": "aria-describedby",

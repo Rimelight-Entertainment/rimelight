@@ -8,10 +8,18 @@
   },
   "excluded": null,
   "description": "Slint-only lightbox.",
-  "props": [],
+  "props": [
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "default": "",
+      "description": "Accessible name of the close control. Empty uses the built-in `image-viewer.close` string."
+    }
+  ],
   "slots": [],
   "events": [],
   "controlled": [],
+  "strings": ["image-viewer.close"],
   "theme": null,
   "seed": {
     "slintProps": [

@@ -27,6 +27,7 @@ export type ContextMenuSlot =
   | "itemTrailing"
   | "itemKbds"
   | "itemKbd"
+  | "itemMark"
   | "itemIndicator"
   | "itemSubIndicator"
   | "separator"
@@ -419,6 +420,8 @@ export interface ContextMenuProps {
   /**
    * A checkbox or radio row changed.
    */
-  onUpdateChecked?: ((value: string, checked: boolean) => void) | undefined;
+  onUpdateChecked?:
+    | ((value: string, checked: "unchecked" | "checked" | "indeterminate") => void)
+    | undefined;
 }
 // END GENERATED from spec/components/ContextMenu.json

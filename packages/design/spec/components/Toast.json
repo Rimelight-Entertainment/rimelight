@@ -37,8 +37,15 @@
       "type": "bool",
       "default": true,
       "description": "Shows the close control and allows the timeout to dismiss it."
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "default": "",
+      "description": "Accessible name of the close control. Empty uses the built-in `toast.close` string."
     }
   ],
+  "strings": ["toast.close"],
   "model": [
     {
       "name": "ToastItem",

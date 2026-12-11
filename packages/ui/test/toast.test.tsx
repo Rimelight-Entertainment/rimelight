@@ -88,6 +88,17 @@ describe("RLToast", () => {
     expect(closeButton(container)).toBeNull();
   });
 
+  it("names the close control with ariaLabel, or the built-in close string when it is empty", () => {
+    const named = mountComponent(() => (
+      <RLToast title="Hi" duration={0} ariaLabel="Dismiss upload result" />
+    ));
+    const fallback = mountComponent(() => <RLToast title="Hi" duration={0} ariaLabel="" />);
+
+    expect(closeButton(named)?.getAttribute("aria-label")).toBe("Dismiss upload result");
+    expect(closeButton(fallback)?.getAttribute("aria-label")).toBe("Close notification");
+    expect(root(named)?.hasAttribute("ariaLabel")).toBe(false);
+  });
+
   it("merges class onto the root", () => {
     const container = mountComponent(() => (
       <RLToast title="Hi" duration={0} class="custom-toast" />

@@ -1,4 +1,4 @@
-import type { RLDropdownMenuProps, MenuItem } from "./dropdown-menu.types";
+import type { CheckState, RLDropdownMenuProps, MenuItem } from "./dropdown-menu.types";
 import { RLDropdownMenuTheme } from "../../themes.generated";
 import { createMemo, createSignal, onSettled, For, Show, type Component } from "solid-js";
 import { Portal } from "@solidjs/web";
@@ -213,9 +213,24 @@ export const RLDropdownMenu: Component<RLDropdownMenuProps> = (props) => {
                         };
 
                         const renderTrailingContent = () => {
-                          if (!item.shortcut && (!item.kbds || item.kbds.length === 0)) return null;
+                          if (
+                            !item.mark &&
+                            !item.shortcut &&
+                            (!item.kbds || item.kbds.length === 0)
+                          )
+                            return null;
                           return (
                             <span class={classes().itemTrailing}>
+                              <Show when={item.mark}>
+                                {(mark) => (
+                                  <span
+                                    class={`${classes().itemMark} rl-color-${mark()}`}
+                                    data-slot="item-mark"
+                                    data-color={mark()}
+                                    aria-hidden="true"
+                                  />
+                                )}
+                              </Show>
                               <Show when={item.shortcut}>
                                 {(shortcut) => <span class={classes().shortcut}>{shortcut()}</span>}
                               </Show>
@@ -251,7 +266,8 @@ export const RLDropdownMenu: Component<RLDropdownMenuProps> = (props) => {
                         }
 
                         if (item.kind === "checkbox") {
-                          const isChecked = () => !!item.checked;
+                          const state = (): CheckState => item.checked ?? "unchecked";
+                          const isChecked = () => state() === "checked";
                           return (
                             <RLButton
                               type="button"
@@ -262,17 +278,23 @@ export const RLDropdownMenu: Component<RLDropdownMenuProps> = (props) => {
                               data-slot="item"
                               data-color={item.color}
                               role="menuitemcheckbox"
-                              aria-checked={isChecked() ? "true" : "false"}
+                              aria-checked={
+                                state() === "indeterminate"
+                                  ? "mixed"
+                                  : isChecked()
+                                    ? "true"
+                                    : "false"
+                              }
                               onClick={(e: MouseEvent) => {
-                                const next = !isChecked();
+                                const next: CheckState = isChecked() ? "unchecked" : "checked";
                                 item.onUpdateChecked?.(next);
                                 item.onSelect?.(e);
                               }}
                             >
                               <span class={classes().itemIndicator}>
-                                <Show when={isChecked()}>
+                                <Show when={state() !== "unchecked"}>
                                   <RLIcon
-                                    name="check"
+                                    name={isChecked() ? "check" : "minus"}
                                     size="xs"
                                     class={classes().itemIndicatorIcon}
                                   />

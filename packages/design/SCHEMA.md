@@ -251,6 +251,12 @@ controlled value is one value; the web `defaultX` props are removed (2026-12-10)
 | `date`/`time`                                  | ISO string                    | `string` (ISO), helpers in Rust                                                      |
 | optional                                       | `undefined`                   | the spec default (Slint has no undefined); a three-way choice is an enum with `auto` |
 
+Slint `UiPalette` is the ten palettes plus `none`, the last member (so the palette ordinals do not move). `none` means no
+palette colour: it resolves to transparent (Rust `palette_choice` finds no palette for it, so the tone is transparent).
+A component with a `palette` prop treats `none` as no fill, ring or text colour. The web palette type has no `none`; an
+unset web palette is `undefined`. Slint has no struct defaults, so a Slint row that means "no palette" writes
+`UiPalette.none` (MenuItem `mark` is the first case: unset on Slint is `none`).
+
 #### Type language beyond the scalars (2026-12-11)
 
 | Spec type                        | TypeScript (web)                                 | Slint                                                                     |

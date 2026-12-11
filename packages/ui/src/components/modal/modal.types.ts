@@ -10,6 +10,10 @@ export type RLModalProps = Omit<
   "size" | "backdrop" | "scrollable" | "transition" | "fullscreen" | "modal" | "role"
 > & {
   /**
+   * Accessible name of the close control. Falls back to the `modal.close` string.
+   */
+  ariaLabel?: string | undefined;
+  /**
    * Heading rendered in the default header. Ignored when `titleSlot` or `headerSlot` is set.
    */
   title?: string | undefined;
@@ -178,7 +182,7 @@ export interface ModalProps {
    */
   role?: "dialog" | "alertdialog" | undefined;
   /**
-   * Accessible name of the dialog when no ModalHeader title is used.
+   * Accessible name of the close control. Falls back to the `modal.close` string.
    * @default ""
    */
   ariaLabel?: string | undefined;

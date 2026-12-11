@@ -31,6 +31,12 @@ export type RLToastProps = Omit<InferThemeProps<typeof RLToastTheme>, "color"> &
    */
   dismissible?: boolean | undefined;
   /**
+   * Accessible name of the close control. Empty uses the built-in `toast.close` string.
+   *
+   * @default ""
+   */
+  ariaLabel?: string | undefined;
+  /**
    * Called after the toast is dismissed.
    */
   onDismiss?: (() => void) | undefined;
@@ -95,6 +101,11 @@ export interface ToastProps {
    * @default true
    */
   dismissible?: boolean | undefined;
+  /**
+   * Accessible name of the close control. Empty uses the built-in `toast.close` string.
+   * @default ""
+   */
+  ariaLabel?: string | undefined;
   /**
    * Extra content below the text, for example action buttons.
    */

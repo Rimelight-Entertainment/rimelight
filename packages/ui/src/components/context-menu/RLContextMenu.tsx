@@ -20,7 +20,7 @@ import type {
   ContextMenuSection,
   RLContextMenuProps,
 } from "./context-menu.types";
-import type { MenuItem } from "../dropdown-menu/dropdown-menu.types";
+import type { CheckState, MenuItem } from "../dropdown-menu/dropdown-menu.types";
 
 const OMIT_KEYS = [
   "align",
@@ -108,7 +108,9 @@ function normalizeMenuSections(items: ContextMenuItems | undefined): ContextMenu
 const MenuLayer: Component<ContextMenuLayerProps> = (props) => {
   const [highlightedIndex, setHighlightedIndex] = createSignal<number>(-1);
   const [openSubmenuIndex, setOpenSubmenuIndex] = createSignal<number | null>(null);
-  const [uncontrolledChecked, setUncontrolledChecked] = createSignal<Record<number, boolean>>({});
+  const [uncontrolledChecked, setUncontrolledChecked] = createSignal<Record<number, CheckState>>(
+    {},
+  );
   const [uncontrolledRadioGroups, setUncontrolledRadioGroups] = createSignal<
     Record<string, string>
   >({});
@@ -169,26 +171,24 @@ const MenuLayer: Component<ContextMenuLayerProps> = (props) => {
     act.onUpdateOpen?.(nextOpen);
   };
 
-  const isItemChecked = (item: MenuItem, flatIdx: number): boolean => {
+  // The check state of a checkbox or radio row. An unset state is tracked here when the row is uncontrolled.
+  const checkStateOf = (item: MenuItem, flatIdx: number): CheckState => {
     if (item.kind === "checkbox") {
-      const cb = item as MenuItem;
-      if (cb.checked !== undefined) return Boolean(cb.checked);
-      const map = uncontrolledChecked();
-      if (flatIdx in map) return Boolean(map[flatIdx]);
-      return false;
+      if (item.checked !== undefined) return item.checked;
+      return uncontrolledChecked()[flatIdx] ?? "unchecked";
     }
     if (item.kind === "radio") {
-      const rd = item as MenuItem;
-      if (rd.checked !== undefined) return Boolean(rd.checked);
-      const grp = rd.group ?? "__default__";
+      if (item.checked !== undefined) return item.checked;
+      const grp = item.group ?? "__default__";
       const map = uncontrolledRadioGroups();
-      if (grp in map && rd.value !== undefined) {
-        return map[grp] === rd.value;
-      }
-      return false;
+      if (grp in map && item.value !== undefined && map[grp] === item.value) return "checked";
+      return "unchecked";
     }
-    return false;
+    return "unchecked";
   };
+
+  const isItemChecked = (item: MenuItem, flatIdx: number): boolean =>
+    checkStateOf(item, flatIdx) === "checked";
 
   const activateItem = (item: MenuItem, flatIdx: number, e: Event = new Event("select")) => {
     if (item.disabled || item.kind === "separator" || item.kind === "group") return;
@@ -201,7 +201,8 @@ const MenuLayer: Component<ContextMenuLayerProps> = (props) => {
 
     if (item.kind === "checkbox") {
       const cb = item;
-      const next = !isItemChecked(cb, flatIdx);
+      // An indeterminate or unchecked box becomes checked; a checked box becomes unchecked.
+      const next: CheckState = isItemChecked(cb, flatIdx) ? "unchecked" : "checked";
       if (cb.checked === undefined) {
         setUncontrolledChecked((prev) => ({ ...prev, [flatIdx]: next }));
       }
@@ -219,7 +220,7 @@ const MenuLayer: Component<ContextMenuLayerProps> = (props) => {
         setUncontrolledRadioGroups((prev) => ({ ...prev, [grp]: val }));
       }
       rd.onUpdateValue?.(val);
-      rd.onUpdateChecked?.(true);
+      rd.onUpdateChecked?.("checked");
       rd.onSelect?.(e);
       props.closeRoot();
       return;
@@ -279,7 +280,8 @@ const MenuLayer: Component<ContextMenuLayerProps> = (props) => {
     const isDisabled = () => Boolean(item.disabled);
     const isDanger = () => item.color === "error";
     const isHighlighted = () => highlightedIndex() === flatIdx;
-    const isSelected = () => isItemChecked(item, flatIdx);
+    const checkState = () => checkStateOf(item, flatIdx);
+    const isSelected = () => checkState() === "checked";
     const isSubmenu = () => hasSubmenu(item);
     const isSubOpen = () => isSubmenuOpenFor(item, flatIdx);
     const isCheckable = () => item.kind === "checkbox" || item.kind === "radio";
@@ -329,7 +331,15 @@ const MenuLayer: Component<ContextMenuLayerProps> = (props) => {
           role={role()}
           tabindex={isDisabled() ? -1 : 0}
           aria-disabled={isDisabled() ? "true" : undefined}
-          aria-checked={isCheckable() ? (isSelected() ? "true" : "false") : undefined}
+          aria-checked={
+            isCheckable()
+              ? checkState() === "indeterminate"
+                ? "mixed"
+                : isSelected()
+                  ? "true"
+                  : "false"
+              : undefined
+          }
           aria-haspopup={isSubmenu() ? "menu" : undefined}
           aria-expanded={isSubmenu() ? (isSubOpen() ? "true" : "false") : undefined}
           data-slot="item"
@@ -361,9 +371,9 @@ const MenuLayer: Component<ContextMenuLayerProps> = (props) => {
               <Show
                 when={hasLeadingIcon()}
                 fallback={
-                  <Show when={isSelected()}>
+                  <Show when={checkState() !== "unchecked"}>
                     <RLIcon
-                      name={props.checkedIcon()}
+                      name={checkState() === "indeterminate" ? "minus" : props.checkedIcon()}
                       class={props.menuClasses().itemIndicator}
                       data-slot="item-indicator"
                     />
@@ -390,8 +400,18 @@ const MenuLayer: Component<ContextMenuLayerProps> = (props) => {
           </div>
 
           {/* Trailing: Kbds + Submenu indicator */}
-          <Show when={(item.kbds && item.kbds.length > 0) || isSubmenu()}>
+          <Show when={item.mark || (item.kbds && item.kbds.length > 0) || isSubmenu()}>
             <span class={props.menuClasses().itemTrailing} data-slot="item-trailing">
+              <Show when={item.mark}>
+                {(mark) => (
+                  <span
+                    class={`${props.menuClasses().itemMark} rl-color-${mark()}`}
+                    data-slot="item-mark"
+                    data-color={mark()}
+                    aria-hidden="true"
+                  />
+                )}
+              </Show>
               <Show when={item.kbds && item.kbds.length > 0}>
                 <span class={props.menuClasses().itemKbds} data-slot="item-kbds">
                   <For each={item.kbds}>

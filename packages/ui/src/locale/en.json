@@ -225,7 +225,10 @@
     "cycle-description": "Cycle between system, light, and dark theme mode"
   },
   "toast": {
-    "dismiss": "Dismiss notification"
+    "close": "Close notification"
+  },
+  "image-viewer": {
+    "close": "Close image viewer"
   },
   "tree": {
     "expand": "Expand",

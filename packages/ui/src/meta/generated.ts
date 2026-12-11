@@ -6406,6 +6406,7 @@ export const componentMeta: ComponentMetaMap = {
         "itemTrailing",
         "itemKbds",
         "itemKbd",
+        "itemMark",
         "itemIndicator",
         "itemSubIndicator",
         "separator",
@@ -6432,6 +6433,7 @@ export const componentMeta: ComponentMetaMap = {
         itemDescription: "truncate text-xs text-muted leading-tight mt-0.5",
         itemTrailing: "ms-auto inline-flex shrink-0 items-center gap-1.5 text-xs text-muted",
         itemKbds: "inline-flex items-center gap-0.5",
+        itemMark: "inline-block size-1.5 shrink-0 rounded-full bg-tone",
         itemKbd:
           "inline-flex items-center justify-center text-[10px] font-mono opacity-80 bg-muted px-1 py-0.5 rounded border border-default leading-none",
         itemIndicator: "inline-flex shrink-0 items-center justify-center size-4 text-primary",
@@ -7237,6 +7239,7 @@ export const componentMeta: ComponentMetaMap = {
         "itemLabel",
         "itemTrailing",
         "itemTrailingKbds",
+        "itemMark",
         "itemIndicator",
         "itemIndicatorIcon",
         "shortcut",
@@ -7260,6 +7263,7 @@ export const componentMeta: ComponentMetaMap = {
         itemTrailing: "ms-auto inline-flex gap-1.5 items-center text-xs text-muted",
         itemTrailingKbds:
           "hidden lg:inline-flex items-center gap-0.5 text-[10px] font-mono opacity-70 bg-muted px-1 rounded border border-default",
+        itemMark: "inline-block size-1.5 shrink-0 rounded-full bg-tone",
         itemIndicator:
           "shrink-0 size-4 flex items-center justify-center border border-default rounded bg-default",
         itemIndicatorIcon: "text-primary",
@@ -11269,6 +11273,13 @@ export const componentMeta: ComponentMetaMap = {
     solidComponent: "RLModal.tsx",
     frameworks: ["solid"],
     props: [
+      {
+        name: "ariaLabel",
+        type: "string | undefined",
+        required: false,
+        description:
+          "Accessible name of the close control. Falls back to the `modal.close` string.",
+      },
       {
         name: "title",
         type: "string | undefined",
@@ -16032,6 +16043,14 @@ export const componentMeta: ComponentMetaMap = {
         description:
           "Whether the toast can be dismissed by the close button or the timeout. Non-dismissible toasts never time out.",
         default: "true",
+      },
+      {
+        name: "ariaLabel",
+        type: "string | undefined",
+        required: false,
+        description:
+          "Accessible name of the close control. Empty uses the built-in `toast.close` string.",
+        default: '""',
       },
       {
         name: "onDismiss",

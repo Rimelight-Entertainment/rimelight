@@ -76,6 +76,11 @@
       "name": "MenuItem",
       "fields": [
         {
+          "name": "id",
+          "type": "string",
+          "description": "Unique within the list. Slint: a submenu's items name it in `parent`. Web: optional key."
+        },
+        {
           "name": "label",
           "type": "string",
           "description": "Visible text of the item."
@@ -102,6 +107,11 @@
           "name": "shortcut",
           "type": "string",
           "description": "Shortcut text shown at the end."
+        },
+        {
+          "name": "mark",
+          "type": "palette",
+          "description": "Coloured dot drawn after the label, before the shortcut. Unset means no dot. Slint: the field is UiPalette, and `none` (the last member) is unset, so Slint rows set `mark: UiPalette.none` when there is no dot. Slint has no struct defaults, so the Slint default is written in each row, not generated."
         },
         {
           "name": "kbds",
@@ -164,12 +174,12 @@
         {
           "name": "color",
           "type": "palette",
-          "description": "Intent colour of the item."
+          "description": "Intent colour of the item. `error` is the destructive colour (there is no separate danger flag)."
         },
         {
           "name": "checked",
-          "type": "bool",
-          "description": "Checked state of a checkbox item."
+          "type": "CheckState",
+          "description": "Check state of a checkbox row: `unchecked` an empty box, `checked` a tick, `indeterminate` a dash (mixed). Unset means no state is tracked. A radio row is checked or unset."
         },
         {
           "name": "disabled",
@@ -199,18 +209,23 @@
             "fn": [
               {
                 "name": "checked",
-                "type": "bool"
+                "type": "CheckState"
               }
             ]
           },
-          "description": "Called when a checkbox item changes."
+          "description": "Called with the new check state when a checkbox item changes."
         },
         {
           "name": "children",
-          "type": {
-            "union": ["[MenuItem]", "[[MenuItem]]"]
-          },
-          "description": "Child items, a single list or grouped lists."
+          "type": "[MenuItem]",
+          "platforms": ["web"],
+          "description": "Items of a submenu row (web: nested). Slint structs cannot recurse, so there the rows are flat and a child names its submenu in `parent`."
+        },
+        {
+          "name": "parent",
+          "type": "string",
+          "platforms": ["slint"],
+          "description": "Slint: the `id` of the submenu row this item belongs to, or empty for a top-level item. Web uses `children`."
         },
         {
           "name": "href",
@@ -223,6 +238,13 @@
           "description": "Link target attribute."
         }
       ]
+    }
+  ],
+  "types": [
+    {
+      "name": "CheckState",
+      "enum": ["unchecked", "checked", "indeterminate"],
+      "description": "Check state of a checkbox row. Shared with Checkbox and ContextMenu."
     }
   ],
   "slots": [
@@ -261,7 +283,7 @@
         },
         {
           "name": "checked",
-          "type": "bool"
+          "type": "CheckState"
         }
       ],
       "description": "A checkbox row changed. The menu stays open."
@@ -292,6 +314,7 @@
       "itemLabel",
       "itemTrailing",
       "itemTrailingKbds",
+      "itemMark",
       "itemIndicator",
       "itemIndicatorIcon",
       "shortcut",
@@ -313,6 +336,7 @@
       "itemLabel": "truncate flex-1 text-left",
       "itemTrailing": "ms-auto inline-flex gap-1.5 items-center text-xs text-muted",
       "itemTrailingKbds": "hidden lg:inline-flex items-center gap-0.5 text-[10px] font-mono opacity-70 bg-muted px-1 rounded border border-default",
+      "itemMark": "inline-block size-1.5 shrink-0 rounded-full bg-tone",
       "itemIndicator": "shrink-0 size-4 flex items-center justify-center border border-default rounded bg-default",
       "itemIndicatorIcon": "text-primary",
       "shortcut": "ml-auto text-xs tracking-widest text-muted",

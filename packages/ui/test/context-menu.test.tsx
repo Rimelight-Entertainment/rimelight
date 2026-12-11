@@ -214,10 +214,23 @@ describe("RLContextMenu", () => {
 
     it("reports checked state for checkbox and radio items through aria-checked", () => {
       const items: MenuItem[] = [
-        { kind: "checkbox", label: "Pin item", checked: true },
+        { kind: "checkbox", label: "Pin item", checked: "checked" },
+        { kind: "checkbox", label: "Some files", checked: "indeterminate" },
         { kind: "separator" },
-        { kind: "radio", label: "High priority", group: "priority", value: "high", checked: true },
-        { kind: "radio", label: "Low priority", group: "priority", value: "low", checked: false },
+        {
+          kind: "radio",
+          label: "High priority",
+          group: "priority",
+          value: "high",
+          checked: "checked",
+        },
+        {
+          kind: "radio",
+          label: "Low priority",
+          group: "priority",
+          value: "low",
+          checked: "unchecked",
+        },
       ];
 
       const html = render(() => (
@@ -230,6 +243,7 @@ describe("RLContextMenu", () => {
       expect(html).toContain('role="menuitemradio"');
       expect(html).toContain('aria-checked="true"');
       expect(html).toContain('aria-checked="false"');
+      expect(html).toContain('aria-checked="mixed"');
       expect(slotTag(html, "item-indicator")).not.toBe("");
     });
 
@@ -342,6 +356,19 @@ describe("RLContextMenu", () => {
       expect(html).toContain("own-leading");
       expect(html.split("fallback-leading").length - 1).toBe(1);
       expect(html).toContain("Plain");
+    });
+  });
+
+  describe("Item mark", () => {
+    it("draws a palette dot for an item with a mark", () => {
+      const html = render(() => (
+        <RLContextMenu open portal={false} items={[{ label: "Build", mark: "warning" }]}>
+          Surface
+        </RLContextMenu>
+      ));
+
+      expect(slotTag(html, "item-mark")).toContain("rl-color-warning");
+      expect(attr(slotTag(html, "item-mark"), "data-color")).toBe("warning");
     });
   });
 });

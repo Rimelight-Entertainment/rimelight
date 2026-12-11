@@ -88,6 +88,11 @@ export type RLDropdownMenuProps = InferThemeProps<typeof RLDropdownMenuTheme> & 
  * Props of `DropdownMenu`, generated from spec/components/DropdownMenu.json.
  * Every prop is optional. An unset prop takes its `@default`.
  */
+/**
+ * Check state of a checkbox row. Shared with Checkbox and ContextMenu.
+ */
+export type CheckState = "unchecked" | "checked" | "indeterminate";
+
 export interface DropdownMenuProps {
   /**
    * Rows of the menu. Separators, labels and checkbox items are rows of type `separator`, `label` and `checkbox`; there are no nested arrays (review O-5).
@@ -150,10 +155,16 @@ export interface DropdownMenuProps {
   /**
    * A checkbox row changed. The menu stays open.
    */
-  onUpdateChecked?: ((value: string, checked: boolean) => void) | undefined;
+  onUpdateChecked?:
+    | ((value: string, checked: "unchecked" | "checked" | "indeterminate") => void)
+    | undefined;
 }
 
 export interface MenuItem {
+  /**
+   * Unique within the list. Slint: a submenu's items name it in `parent`. Web: optional key.
+   */
+  id?: string | undefined;
   /**
    * Visible text of the item.
    */
@@ -174,6 +185,22 @@ export interface MenuItem {
    * Shortcut text shown at the end.
    */
   shortcut?: string | undefined;
+  /**
+   * Coloured dot drawn after the label, before the shortcut. Unset means no dot. Slint: the field is UiPalette, and `none` (the last member) is unset, so Slint rows set `mark: UiPalette.none` when there is no dot. Slint has no struct defaults, so the Slint default is written in each row, not generated.
+   */
+  mark?:
+    | "neutral"
+    | "primary"
+    | "secondary"
+    | "info"
+    | "success"
+    | "warning"
+    | "error"
+    | "commentary"
+    | "ideation"
+    | "source"
+    | (string & {})
+    | undefined;
   /**
    * Key labels shown at the end.
    */
@@ -207,7 +234,7 @@ export interface MenuItem {
    */
   onUpdateValue?: ((value: string) => void) | undefined;
   /**
-   * Intent colour of the item.
+   * Intent colour of the item. `error` is the destructive colour (there is no separate danger flag).
    */
   color?:
     | "neutral"
@@ -223,9 +250,9 @@ export interface MenuItem {
     | (string & {})
     | undefined;
   /**
-   * Checked state of a checkbox item.
+   * Check state of a checkbox row: `unchecked` an empty box, `checked` a tick, `indeterminate` a dash (mixed). Unset means no state is tracked. A radio row is checked or unset.
    */
-  checked?: boolean | undefined;
+  checked?: "unchecked" | "checked" | "indeterminate" | undefined;
   /**
    * Disables the item.
    */
@@ -239,13 +266,13 @@ export interface MenuItem {
    */
   onSelect?: ((e: Event) => void) | undefined;
   /**
-   * Called when a checkbox item changes.
+   * Called with the new check state when a checkbox item changes.
    */
-  onUpdateChecked?: ((checked: boolean) => void) | undefined;
+  onUpdateChecked?: ((checked: "unchecked" | "checked" | "indeterminate") => void) | undefined;
   /**
-   * Child items, a single list or grouped lists.
+   * Items of a submenu row (web: nested). Slint structs cannot recurse, so there the rows are flat and a child names its submenu in `parent`.
    */
-  children?: MenuItem[] | MenuItem[][] | undefined;
+  children?: MenuItem[] | undefined;
   /**
    * Link target. Renders the item as a link.
    */

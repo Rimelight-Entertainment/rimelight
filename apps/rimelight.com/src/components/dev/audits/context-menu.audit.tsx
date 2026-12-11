@@ -55,7 +55,7 @@ export const ContextMenuSandbox = (): JSX.Element => {
           label: "Name",
           value: "name",
           group: "sort",
-          checked: sortBy() === "name",
+          checked: sortBy() === "name" ? "checked" : "unchecked",
           onSelect: () => {
             setSortBy("name");
             setLastAction("Sort: Name");
@@ -66,7 +66,7 @@ export const ContextMenuSandbox = (): JSX.Element => {
           label: "Date modified",
           value: "date",
           group: "sort",
-          checked: sortBy() === "date",
+          checked: sortBy() === "date" ? "checked" : "unchecked",
           onSelect: () => {
             setSortBy("date");
             setLastAction("Sort: Date");
@@ -77,7 +77,7 @@ export const ContextMenuSandbox = (): JSX.Element => {
           label: "Size",
           value: "size",
           group: "sort",
-          checked: sortBy() === "size",
+          checked: sortBy() === "size" ? "checked" : "unchecked",
           onSelect: () => {
             setSortBy("size");
             setLastAction("Sort: Size");
@@ -89,19 +89,19 @@ export const ContextMenuSandbox = (): JSX.Element => {
     {
       kind: "checkbox",
       label: "Show hidden files",
-      checked: showHidden(),
+      checked: showHidden() ? "checked" : "unchecked",
       onUpdateChecked: (checked) => {
-        setShowHidden(checked);
-        setLastAction(`Hidden files: ${checked ? "Shown" : "Hidden"}`);
+        setShowHidden(checked === "checked");
+        setLastAction(`Hidden files: ${checked === "checked" ? "Shown" : "Hidden"}`);
       },
     },
     {
       kind: "checkbox",
       label: "Compact view",
-      checked: compactMode(),
+      checked: compactMode() ? "checked" : "unchecked",
       onUpdateChecked: (checked) => {
-        setCompactMode(checked);
-        setLastAction(`Compact view: ${checked ? "On" : "Off"}`);
+        setCompactMode(checked === "checked");
+        setLastAction(`Compact view: ${checked === "checked" ? "On" : "Off"}`);
       },
     },
     { kind: "separator" },
@@ -346,7 +346,7 @@ const testScenarios: TestScenario[] = [
                       label: "Light Theme",
                       value: "light",
                       group: "theme",
-                      checked: selectedTheme() === "light",
+                      checked: selectedTheme() === "light" ? "checked" : "unchecked",
                       onSelect: () => {
                         setSelectedTheme("light");
                       },
@@ -356,7 +356,7 @@ const testScenarios: TestScenario[] = [
                       label: "Dark Theme",
                       value: "dark",
                       group: "theme",
-                      checked: selectedTheme() === "dark",
+                      checked: selectedTheme() === "dark" ? "checked" : "unchecked",
                       onSelect: () => {
                         setSelectedTheme("dark");
                       },
@@ -366,7 +366,7 @@ const testScenarios: TestScenario[] = [
                       label: "System Match",
                       value: "system",
                       group: "theme",
-                      checked: selectedTheme() === "system",
+                      checked: selectedTheme() === "system" ? "checked" : "unchecked",
                       onSelect: () => {
                         setSelectedTheme("system");
                       },

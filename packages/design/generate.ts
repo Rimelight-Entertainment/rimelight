@@ -2278,6 +2278,8 @@ function specWebBody(c: SpecComponent, ctx: SpecCtx): string[] {
     out.push(`export interface ${m.name} {`);
     for (const raw of m.fields) {
       const f = specField(raw);
+      // A field that is not on the web (a Slint-only field, such as the flat `parent` of a submenu row) is left out.
+      if (f.platforms && !f.platforms.includes("web")) continue;
       // specTsMember adds `| undefined` to an optional field (exactOptionalPropertyTypes).
       const fieldType = specTs(f.type, ctx);
       out.push(...specTsMember(f.name, fieldType, specFieldDoc(f), "  ", f.required === true));
@@ -2586,7 +2588,9 @@ function specSlintFiles(
 
   const importLine = (names: Set<string>, from: string): string[] =>
     names.size === 0 ? [] : [`import { ${[...names].sort().join(", ")} } from "${from}";`];
-  const palette = `export enum UiPalette {\n${ctx.ramps.map((v) => `    ${slintValue(v)}`).join(",\n")}\n}`;
+  // Slint only: `none` (no palette colour) is the last member, so the ordinals of the palettes do not move. The web
+  // palette type has no `none`; an unset web palette is `undefined`.
+  const palette = `export enum UiPalette {\n${[...ctx.ramps, "none"].map((v) => `    ${slintValue(v)}`).join(",\n")}\n}`;
   const size = `export enum Size {\n${ctx.sizes.map((v) => `    ${slintValue(v)}`).join(",\n")}\n}`;
   const files = new Map<string, string>();
   const section = (lines: string[]): string => lines.join("\n");

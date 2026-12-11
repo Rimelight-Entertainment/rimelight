@@ -188,7 +188,7 @@ export const RLModal: Component<RLModalProps> = (props) => {
                           size="sm"
                           shape="square"
                           icon="x"
-                          aria-label={uiT("modal.close")}
+                          aria-label={props.ariaLabel || uiT("modal.close")}
                           data-slot="close"
                           class={classes().close}
                           onClick={handleDismiss}
