@@ -17,7 +17,10 @@
     "dev": "vp dev",
     "build": "vp build && vp build --ssr src/entry-server.tsx --outDir node_modules/.gallery-ssr && node scripts/prerender.ts",
     "preview": "vp preview",
-    "check": "vp check --fix"
+    "check": "vp check --fix",
+    "parity:capture": "vpx scripts/parity/capture.ts",
+    "parity:compare": "vpx scripts/parity/compare.ts",
+    "parity": "pnpm run build && pnpm run parity:capture && pnpm run parity:compare"
   },
   "dependencies": {
     "@rimelight/design": "workspace:*",
@@ -27,8 +30,12 @@
     "solid-js": "2.0.4"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.10.1",
     "@rimelight/config": "workspace:*",
     "@solidjs/vite-plugin": "3.0.1",
+    "pixelmatch": "7.1.0",
+    "playwright": "1.55.0",
+    "pngjs": "7.0.0",
     "typescript": "7.1.0-beta"
   },
   "packageManager": "pnpm@12.26.0"

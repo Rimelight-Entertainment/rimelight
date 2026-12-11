@@ -777,6 +777,17 @@ placeholder (`src/parity.tsx`). It is not installed, built or type-checked: run 
 `vp dev` in `apps/gallery`. Open: the wasm file names and `/slint/` path are guesses; `forced` states are only recorded
 as `data-forced` (no component styles them yet); `text scale` sets the canvas font size, so only rem/em-sized parts grow.
 
+**Status (2026-12-11), step 5, web half.** Written, not run (no install, build or browser yet). `apps/gallery/scripts/parity/`
+holds `capture.ts` (Playwright over the prerendered `dist/`, writes `parity-out/web/`), `compare.ts` (geometry 1 px,
+colour ΔE, pixelmatch heatmap, ratchet in `parity-thresholds.json`, writes `report.json` and `report.html`) and
+`shared.ts`. The data shape is `apps/gallery/src/parity-report.ts`, read by the Report tab in `parity.tsx`. Scripts:
+`pnpm parity:capture`, `pnpm parity:compare`, `pnpm parity` (build first). Report mode: only harness errors exit 1. The
+native capture (`parity-out/slint/`) does not exist yet, so every case reports `missing-native`. Open: `data-part` is set
+from `data-slot` (kebab to camel) after hydration in `story.tsx`; the other states (dark, tablet, phone) are not
+prerendered, so the markup check runs on the default state only. Prod builds hide Solid's hydration warnings, so the
+markup comparison is the hydration signal. Playwright needs `playwright install chromium` once; package versions are
+pinned but unverified against the release-age rule.
+
 ### Phase 5: migrate components, tier by tier
 
 Per tier: spec → web change → Slint change → every consumer fixed (rimelight.com, Space, Media, Personal, the `*_ui`

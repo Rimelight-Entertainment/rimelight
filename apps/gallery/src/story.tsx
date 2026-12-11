@@ -210,6 +210,12 @@ export function Stage(props: StageProps) {
     if (isServer || !canvas) return;
     const root = canvas;
     root.setAttribute("data-hydrated", "");
+    // The ui components mark their parts with data-slot in kebab case. The parity pipeline (README 5.5) reads
+    // data-part with the spec's theme slot names in camel case, the same names as the Slint element ids.
+    for (const slot of root.querySelectorAll<HTMLElement>("[data-slot]")) {
+      const name = slot.getAttribute("data-slot") ?? "";
+      slot.setAttribute("data-part", name.replace(/-([a-z0-9])/g, (_, c: string) => c.toUpperCase()));
+    }
     for (const forced of root.querySelectorAll<HTMLElement>('[data-forced="focus"]')) {
       firstFocusable(forced)?.focus();
     }
