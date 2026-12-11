@@ -5,12 +5,15 @@
 //!
 //! - `src/generated.rs`: the `Rgba` type, the `tokens` module of constants and the `ROLES` table.
 //! - `ui/tokens.slint`: the `Tokens` global and the `ThemeChoice` enum for Slint apps.
+//! - `src/ui_data.rs`: the utility tables and the component themes (`ui_data`), built from `spec/utilities.json`
+//!   and `spec/components/*.json`. `ui/ui-state.slint` is the shared `UiState` struct.
 //!
-//! Do not edit the generated files by hand. Change `tokens.json` and run `node generate.ts`.
+//! Do not edit the generated files by hand. Change the sources and run `node generate.ts`.
 
 #![forbid(unsafe_code)]
 
 mod generated;
+pub mod ui_data;
 
 pub use generated::*;
 

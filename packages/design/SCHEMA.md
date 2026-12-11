@@ -461,3 +461,44 @@ token path or palette does not exist in `tokens.json`, a role is not a colour to
 or slot, a type composite uses a weight that is not a font-weight token, a pattern is duplicated or names an unknown group or scale, a concrete
 shared name is claimed by two groups, an `overrides` entry names an unknown group, or an unresolved colour name
 resolves to a known role.
+
+## Generated UI data (`crate/src/ui_data.rs`, `crate/ui/ui-state.slint`)
+
+`node generate.ts` also writes the tables the shared Rust/Slint resolver reads, so the native side parses utilities and
+themes by table instead of hand-coded matches. Both files are in the `--check` set. The `crate` is not in the npm
+`files` list, so `package.json` is unchanged.
+
+- **`crate/src/ui_data.rs`** (std only, `#![forbid(unsafe_code)]` in the crate). Public items:
+  - `Classes`, `Values`, `When`, `Compound`, `Theme`: the theme types, moved from the native `ui/themes.rs`.
+  - `THEMES: &[Theme]`: one entry per spec `theme` block (146). `name` is the kebab-case spec name (`dropdown-menu`).
+    `base` and `variants` are `(slot, classes)` lists. Array class values are joined with a space. A variant whose value
+    is a string (`color: "auto"`) is not a table: it is a prop the component maps to a compound, so it is omitted.
+    `compound.when` lists the non-class keys; boolean values are written `"true"` or `"false"`.
+  - `StateDef { name, ui_state }`, `STATES`: the 48 states of `utilities.json`.
+  - `Modifier { name, kind, shared, source, min_width }`, `MODIFIERS`, `GROUP_PREFIX` (`"group-"`). `min_width` is the
+    shared breakpoint in px at the 16px root (`sm` 640, `md` 768, `lg` 1024, `xl` 1280), read from the `breakpoint` tokens.
+  - `Value` (`Px`, `Percent`, `Em`, `Ms`, `Num`, `Bezier([f32; 4])`, `Css(&str)`), used by the `SCALE_*` tables. The
+    `SCALE_*` names are `SCALE_` plus the scale name in SCREAMING_SNAKE_CASE (`SCALE_SPACING`, `SCALE_Z_INDEX`).
+    Unitless numbers of the px scales (spacing, border and ring widths, radius, container, translate, blur, stroke)
+    are `Px`. `TypeStyle { size, leading, weight, family }` feeds `SCALE_TYPE_STYLE`. `FontSize { size, leading }`
+    feeds `SCALE_FONT_SIZE`. `ShadowLayer { x, y, blur, spread, light, dark }` feeds `SCALE_SHADOW`, with the colour
+    of each theme as `crate::Rgba`. `SCALE_FONT_FAMILY` lists the family stacks.
+  - Colour: `COLOUR_ROLES` (utility name to token path), `COLOUR_INTENTS` (name to `[text, bg, border, ring]` role
+    names), `COLOUR_PALETTES` (name to ramp path), `COLOUR_SHADES`, `COLOUR_BARE_SHADE`, `COLOUR_PALETTE_ROLES`
+    (`PaletteRole { name, shade, dark_shade, generated }`), `COLOUR_KEYWORDS`.
+  - `Tone { utility, group, shade, replaces }` and `TONE`: the `color`-prop utilities (`bg-tone`, `text-tone-base`).
+  - `GROUPS: &[(group, css property)]`, and `GROUP_OVERRIDES: &[(group, [groups it replaces])]`: the conflict table.
+  - `FAMILIES: &[(id, shared)]` and `PATTERNS: &[Pattern]`. A `Pattern` is a `keyword` (exact), or a `prefix` plus
+    `-` and a `values` scale (`negative` allows a leading `-`), or a `matches` regular expression (web only). `shared`
+    is the platform, `kind` is `colour` for the colour patterns, and `group` is the conflict group. A resolver matches
+    the longest prefix first (`px` before `p`, `border-x` before `border`).
+- **`crate/ui/ui-state.slint`**: `export struct UiState`, one `bool` per state, named by its `uiState` (`hovered`,
+  `pressed`, `focus-visible`, `active-item`, `drop-top`, ...). It replaces the hand-written `UiState` in
+  `rimelight_ui/ui/ui.slint` of the native repo; the native change (delete that struct, import this one) is still to do. The `unselected`,
+  `closed`, `inactive` and `unchecked` states are their own bools; the component sets them, the resolver does not
+  derive them.
+
+Not expressible as tables (left to the resolver, for the owner to decide): the grammar of arbitrary values (`[12px]`,
+`[#abc/50]`, `[var(...)]`, `[prop:value]`) and the `/alpha` suffix, the `!` important suffix and the `group-<state>` rule
+(a parameter, so the resolver reads `GROUP_PREFIX`). The `hover`/`focus` states map to `hovered`/`focused`, but
+`group/<name>` and the `has-*`, `not-*` and `peer-*` selectors are web-only and have no table.

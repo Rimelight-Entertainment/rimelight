@@ -741,6 +741,8 @@ owner has approved the review lists.
 Exit: the web renders unchanged from spec-driven themes (screenshot diff of the docs site shows no change); the Slint
 spikes draw entirely from `Ui`.
 
+**Status (2026-12-10): step 3 (generator half) done.** `node generate.ts` writes `crate/src/ui_data.rs` (the `THEMES` of all 146 spec theme blocks, the state, modifier, scale, colour, tone and conflict-group tables, and the `Pattern` table) and `crate/ui/ui-state.slint` (the shared `UiState`, one bool per state). `node generate.ts --check` covers both. Open: the native resolver and the removal of its hand-ported themes and `UiState` (the native side, phase 2 step 3 consumer half).
+
 ### Phase 3: generation and conformance
 
 1. Generate web prop types, Slint enums/structs/interfaces/globals, icon tables, locale tables.
