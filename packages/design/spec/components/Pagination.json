@@ -6,13 +6,13 @@
     "slint": "done"
   },
   "excluded": null,
-  "description": "Page controls for a numbered list of pages. Controlled page. Slint: pagination.slint (renames `total` to `totalPages`, `page-changed` to `pageChange`).",
+  "description": "Page controls for a numbered list of pages. Controlled page. Slint: pagination.slint (renames `total` to `totalPages`, `page-changed` to `onUpdatePage`).",
   "props": [
     {
       "name": "page",
       "type": "int",
       "default": 1,
-      "description": "Current page, 1-based. Controlled: bind with `pageChange`."
+      "description": "Current page, 1-based. Controlled: bind with `onUpdatePage`."
     },
     {
       "name": "totalPages",
@@ -25,7 +25,7 @@
   "slots": [],
   "events": [
     {
-      "name": "pageChange",
+      "name": "updatePage",
       "args": [
         {
           "name": "page",
@@ -38,7 +38,7 @@
   "controlled": [
     {
       "prop": "page",
-      "event": "pageChange",
+      "event": "updatePage",
       "default": 1
     }
   ],

@@ -14,13 +14,7 @@
   "controlled": [],
   "theme": null,
   "seed": {
-    "slintProps": [
-      "icon",
-      "title",
-      "detail",
-      "keys",
-      "accent"
-    ],
+    "slintProps": ["icon", "title", "detail", "keys", "accent"],
     "notes": "Launch tile with a keyboard hint. Shared in rimelight_ui (WS4 ST4.2); Media uses this one."
   }
 }

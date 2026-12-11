@@ -2,7 +2,7 @@ import { describe, it, expect } from "vite-plus/test";
 import { flush } from "solid-js";
 import { mountComponent } from "./utils/browser-render";
 import { RLTable } from "../src/components/table/RLTable";
-import type { TableApi, TableColumn } from "../src/components/table/table.types";
+import type { TableApi, WebTableColumn } from "../src/components/table/table.types";
 
 describe("RLTable — DOM & TableApi interactions", () => {
   const sampleData = [
@@ -11,7 +11,7 @@ describe("RLTable — DOM & TableApi interactions", () => {
     { id: "3", name: "Charlie", role: "Developer", score: 88, details: { team: "UI" } },
   ];
 
-  const columns: TableColumn<any>[] = [
+  const columns: WebTableColumn<any>[] = [
     { accessorKey: "id", header: "ID" },
     { accessorKey: "name", header: "Name" },
     { accessorKey: "role", header: "Role" },

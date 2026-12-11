@@ -52,14 +52,14 @@ export const ThemeSelectorSandbox = (): JSX.Element => {
             </button>
           )}
         </For>
-        <span class="text-muted">last onValueChange: {lastValue()}</span>
+        <span class="text-muted">last onUpdateValue: {lastValue()}</span>
       </div>
 
       <RLThemeSelector
         mode={mode()}
         color={color()}
         size={size()}
-        onValueChange={(theme) => setLastValue(theme)}
+        onUpdateValue={(theme) => setLastValue(theme)}
       />
     </div>
   );
@@ -107,9 +107,9 @@ export const themeSelectorAudit: ComponentAuditDefinition = {
     },
     {
       id: "on-value-change",
-      title: "onValueChange",
+      title: "onUpdateValue",
       description: "Called with the chosen preference after the theme is applied.",
-      render: () => <RLThemeSelector onValueChange={() => {}} />,
+      render: () => <RLThemeSelector onUpdateValue={() => {}} />,
     },
     {
       id: "children",

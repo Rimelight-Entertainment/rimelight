@@ -12,13 +12,13 @@
       "name": "value",
       "type": "string",
       "default": "",
-      "description": "ISO date (YYYY-MM-DD), or the range start. Controlled with `valueChange`."
+      "description": "ISO date (YYYY-MM-DD), or the range start. Controlled with `onUpdateValue`."
     },
     {
       "name": "valueEnd",
       "type": "string",
       "default": "",
-      "description": "ISO date of the range end when `range` is set. Controlled with `valueEndChange`."
+      "description": "ISO date of the range end when `range` is set. Controlled with `onUpdateValueEnd`."
     },
     {
       "name": "range",
@@ -91,41 +91,52 @@
   "slots": [],
   "events": [
     {
-      "name": "valueChange",
-      "args": [
-        "value: string"
-      ],
+      "name": "updateValue",
+      "args": ["value: string"],
       "description": "Fires when the start date changes."
     },
     {
-      "name": "valueEndChange",
-      "args": [
-        "valueEnd: string"
-      ],
+      "name": "updateValueEnd",
+      "args": ["valueEnd: string"],
       "description": "Fires when the end date changes (range only)."
     }
   ],
   "controlled": [
     {
       "prop": "value",
-      "event": "valueChange",
+      "event": "updateValue",
       "default": ""
     },
     {
       "prop": "valueEnd",
-      "event": "valueEndChange",
+      "event": "updateValueEnd",
       "default": ""
     }
   ],
   "parts": [],
   "strings": [],
   "theme": {
-    "slots": [
-      "root",
-      "input"
-    ],
+    "slots": ["root", "input"],
     "base": {},
-    "variants": {},
+    "variants": {
+      "size": {
+        "xs": {
+          "input": "text-xs leading-none px-2 h-control-xs"
+        },
+        "sm": {
+          "input": "text-xs leading-none px-2.5 h-control-sm"
+        },
+        "md": {
+          "input": "text-sm leading-none px-2.5 h-control-md"
+        },
+        "lg": {
+          "input": "text-sm leading-none px-3 h-control-lg"
+        },
+        "xl": {
+          "input": "text-base leading-none px-3 h-control-xl"
+        }
+      }
+    },
     "compoundVariants": [],
     "defaultVariants": {}
   },

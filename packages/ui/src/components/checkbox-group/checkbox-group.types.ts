@@ -58,11 +58,6 @@ export type RLCheckboxGroupProps<T extends CheckboxGroupItem = CheckboxGroupItem
   value?: CheckboxGroupItemValue[] | undefined;
 
   /**
-   * The initial uncontrolled array of selected values.
-   */
-  defaultValue?: CheckboxGroupItemValue[] | undefined;
-
-  /**
    * Size scale for all checkboxes in the group.
    * @default 'md'
    */
@@ -138,7 +133,7 @@ export type RLCheckboxGroupProps<T extends CheckboxGroupItem = CheckboxGroupItem
   /**
    * Value change callback.
    */
-  onValueChange?: ((value: CheckboxGroupItemValue[]) => void) | undefined;
+  onUpdateValue?: ((value: CheckboxGroupItemValue[]) => void) | undefined;
 
   /**
    * Replaces the legend. Renders instead of the `legend` prop.
@@ -155,3 +150,120 @@ export type RLCheckboxGroupProps<T extends CheckboxGroupItem = CheckboxGroupItem
    */
   descriptionSlot?: SlotRenderer<{ item: CheckboxGroupItemObject }>;
 };
+
+// BEGIN GENERATED from spec/components/CheckboxGroup.json (packages/design/generate.ts). Do not edit.
+/**
+ * Props of `CheckboxGroup`, generated from spec/components/CheckboxGroup.json.
+ * Every prop is optional. An unset prop takes its `@default`.
+ */
+export interface CheckboxGroupProps {
+  /**
+   * Choices. Fields are fixed: value, label, description, icon (no key remapping).
+   * @default []
+   */
+  items?: CheckboxItem[] | undefined;
+  /**
+   * Values that are checked. Controlled with `onUpdateValue`.
+   * @default []
+   */
+  value?: string[] | undefined;
+  /**
+   * Group legend.
+   * @default ""
+   */
+  label?: string | undefined;
+  /**
+   * Form field name.
+   * @default ""
+   */
+  name?: string | undefined;
+  /**
+   * Row layout.
+   * @default "list"
+   */
+  layout?: "list" | "card" | "table" | undefined;
+  /**
+   * Direction of the items.
+   * @default "vertical"
+   */
+  orientation?: "horizontal" | "vertical" | undefined;
+  /**
+   * Palette for checked items.
+   * @default "primary"
+   */
+  color?:
+    | "neutral"
+    | "primary"
+    | "secondary"
+    | "info"
+    | "success"
+    | "warning"
+    | "error"
+    | "commentary"
+    | "ideation"
+    | "source"
+    | (string & {})
+    | undefined;
+  /**
+   * Box size token.
+   * @default "md"
+   */
+  size?: "xs" | "sm" | "md" | "lg" | "xl" | undefined;
+  /**
+   * Highlights checked rows.
+   * @default false
+   */
+  highlight?: boolean | undefined;
+  /**
+   * Default icon for items without their own.
+   * @default ""
+   */
+  icon?: string | undefined;
+  /**
+   * Most items that can be checked. 0 means no limit.
+   * @default 0
+   */
+  max?: number | undefined;
+  /**
+   * At least one item must be checked.
+   * @default false
+   */
+  required?: boolean | undefined;
+  /**
+   * Blocks interaction.
+   * @default false
+   */
+  disabled?: boolean | undefined;
+  /**
+   * Custom content for each item row.
+   */
+  itemSlot?: import("@solidjs/web").JSX.Element | undefined;
+  /**
+   * Fires when the checked values change.
+   */
+  onUpdateValue?: ((value: string[]) => void) | undefined;
+}
+
+export interface CheckboxItem {
+  /**
+   * @default ""
+   */
+  value?: string | undefined;
+  /**
+   * @default ""
+   */
+  label?: string | undefined;
+  /**
+   * @default ""
+   */
+  description?: string | undefined;
+  /**
+   * @default ""
+   */
+  icon?: string | undefined;
+  /**
+   * @default false
+   */
+  disabled?: boolean | undefined;
+}
+// END GENERATED from spec/components/CheckboxGroup.json

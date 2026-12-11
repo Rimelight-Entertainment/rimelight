@@ -12,7 +12,7 @@
       "name": "value",
       "type": "string",
       "default": "",
-      "description": "Time as HH:MM. Controlled with `valueChange`."
+      "description": "Time as HH:MM. Controlled with `onUpdateValue`."
     },
     {
       "name": "min",
@@ -79,32 +79,45 @@
   "slots": [],
   "events": [
     {
-      "name": "valueChange",
-      "args": [
-        "value: string"
-      ],
+      "name": "updateValue",
+      "args": ["value: string"],
       "description": "Fires when the time changes."
     }
   ],
   "controlled": [
     {
       "prop": "value",
-      "event": "valueChange",
+      "event": "updateValue",
       "default": ""
     }
   ],
   "parts": [],
   "strings": [],
   "theme": {
-    "slots": [
-      "root",
-      "input"
-    ],
+    "slots": ["root", "input"],
     "base": {
       "root": "w-full",
       "input": "tabular-nums"
     },
-    "variants": {},
+    "variants": {
+      "size": {
+        "xs": {
+          "input": "text-xs leading-none px-2 h-control-xs"
+        },
+        "sm": {
+          "input": "text-xs leading-none px-2.5 h-control-sm"
+        },
+        "md": {
+          "input": "text-sm leading-none px-2.5 h-control-md"
+        },
+        "lg": {
+          "input": "text-sm leading-none px-3 h-control-lg"
+        },
+        "xl": {
+          "input": "text-base leading-none px-3 h-control-xl"
+        }
+      }
+    },
     "compoundVariants": [],
     "defaultVariants": {}
   },

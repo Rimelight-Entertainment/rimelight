@@ -168,7 +168,7 @@ export const CompareSandbox = (): JSX.Element => {
       <div class="max-w-2xl w-full mx-auto aspect-video">
         <RLCompare
           value={value()}
-          onValueChange={setValue}
+          onUpdateValue={setValue}
           orientation={orientation()}
           size={size()}
           variant={variant()}
@@ -310,7 +310,7 @@ export const compareAudit: ComponentAuditDefinition = {
         "A custom before layer replaces the before image. The after layer still uses the image shorthand.",
       render: () => (
         <RLCompare
-          defaultValue={45}
+          value={45}
           afterSrc={IMG_AFTER}
           beforeLayerSlot={
             <div class="w-full h-full bg-scrim text-on-scrim p-6 flex flex-col justify-between">
@@ -342,7 +342,7 @@ export const compareAudit: ComponentAuditDefinition = {
         "A custom after layer replaces the after image. The before layer still uses the image shorthand.",
       render: () => (
         <RLCompare
-          defaultValue={55}
+          value={55}
           beforeSrc={IMG_BEFORE}
           afterLayerSlot={
             <div class="w-full h-full bg-default text-highlighted p-6 flex flex-col justify-between">
@@ -479,7 +479,7 @@ export const compareAudit: ComponentAuditDefinition = {
       criterion: "API and slot pattern parity",
       status: "pass",
       notes:
-        "Full support for value, defaultValue, min, max, step, orientation, beforeLayerSlot/afterLayerSlot, beforeSrc/afterSrc, before/after label slots, handleSlot, label positions, hover, autoplay, disabled, and sizes and variants.",
+        "Full support for value, value, min, max, step, orientation, beforeLayerSlot/afterLayerSlot, beforeSrc/afterSrc, before/after label slots, handleSlot, label positions, hover, autoplay, disabled, and sizes and variants.",
     },
     {
       criterion: "Full WAI-ARIA compliance",

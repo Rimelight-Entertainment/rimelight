@@ -38,24 +38,17 @@
     },
     {
       "name": "size",
-      "type": "string",
+      "type": "size",
       "default": "md",
-      "description": "Size scale, forwarded to the select.",
-      "tsType": "RLSelectProps[\"size\"]"
+      "description": "Size scale, forwarded to the select."
     },
     {
       "name": "variant",
-      "type": "string",
+      "type": {
+        "enum": ["solid", "ghost"]
+      },
       "default": "solid",
-      "description": "Visual style, forwarded to the select. `icon` mode defaults to `ghost`.",
-      "tsType": "RLSelectProps[\"variant\"]"
-    },
-    {
-      "name": "onValueChange",
-      "type": "string",
-      "default": null,
-      "description": "Called with the selected item before navigation.",
-      "tsType": "(item: LocaleItem) => void"
+      "description": "Visual style, forwarded to the select. `icon` mode defaults to `ghost`."
     }
   ],
   "slots": [
@@ -70,7 +63,7 @@
   ],
   "events": [
     {
-      "name": "valueChange",
+      "name": "updateValue",
       "args": [
         {
           "name": "item",
@@ -88,7 +81,32 @@
       "wrapper": "relative inline-block"
     },
     "variants": {
-      "color": "auto"
+      "color": "auto",
+      "size": {
+        "xs": {
+          "select": "text-xs h-control-xs"
+        },
+        "sm": {
+          "select": "text-xs h-control-sm"
+        },
+        "md": {
+          "select": "text-sm h-control-md"
+        },
+        "lg": {
+          "select": "text-sm h-control-lg"
+        },
+        "xl": {
+          "select": "text-base h-control-xl"
+        }
+      },
+      "variant": {
+        "solid": {
+          "select": "bg-default"
+        },
+        "ghost": {
+          "select": "bg-transparent border-transparent shadow-none"
+        }
+      }
     },
     "compoundVariants": [],
     "defaultVariants": {
@@ -98,5 +116,29 @@
   "seed": {
     "slintProps": [],
     "notes": "Web-only. Slint language pick lives inside the status bar and more drawer, not as a component."
-  }
+  },
+  "model": [
+    {
+      "name": "LocaleItem",
+      "fields": [
+        {
+          "name": "code",
+          "type": "string",
+          "description": "Locale code.",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Label shown for the locale.",
+          "required": true
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "description": "URL to navigate to when this locale is selected. When omitted, the current page in this locale."
+        }
+      ]
+    }
+  ]
 }

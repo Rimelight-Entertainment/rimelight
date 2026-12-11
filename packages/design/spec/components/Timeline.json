@@ -45,12 +45,40 @@
     {
       "name": "TimelineItem",
       "fields": [
-        ["value", "string", "", "Identifier. Empty falls back to the index."],
-        ["date", "string", "", "Date text above the title."],
-        ["title", "string", "", "Entry title."],
-        ["description", "string", "", "Entry description."],
-        ["icon", "icon", "", "Icon in the indicator."],
-        ["avatar", "string", "", "Image URL in the indicator instead of the icon."]
+        {
+          "name": "value",
+          "type": {
+            "union": ["string", "number"]
+          },
+          "description": "Value that identifies the entry for value. Defaults to the item's index."
+        },
+        {
+          "name": "date",
+          "type": "string",
+          "description": "Date text rendered above the title."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "description": "Title of the entry."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "description": "Description of the entry."
+        },
+        {
+          "name": "icon",
+          "type": "icon",
+          "description": "Icon name rendered inside the indicator when no avatar or indicatorSlot is set."
+        },
+        {
+          "name": "avatar",
+          "type": {
+            "props": "Avatar"
+          },
+          "description": "Avatar rendered inside the indicator."
+        }
       ]
     }
   ],
@@ -117,6 +145,33 @@
       "description": "text-muted text-wrap text-sm"
     },
     "variants": {
+      "size": {
+        "xs": {
+          "item": "gap-2",
+          "indicator": "size-control-xs",
+          "indicatorIcon": "size-3"
+        },
+        "sm": {
+          "item": "gap-2.5",
+          "indicator": "size-control-sm",
+          "indicatorIcon": "size-3.5"
+        },
+        "md": {
+          "item": "gap-3",
+          "indicator": "size-control-md",
+          "indicatorIcon": "size-4"
+        },
+        "lg": {
+          "item": "gap-3.5",
+          "indicator": "size-control-lg",
+          "indicatorIcon": "size-5"
+        },
+        "xl": {
+          "item": "gap-4",
+          "indicator": "size-control-xl",
+          "indicatorIcon": "size-6"
+        }
+      },
       "orientation": {
         "horizontal": {
           "root": "flex-row w-full",

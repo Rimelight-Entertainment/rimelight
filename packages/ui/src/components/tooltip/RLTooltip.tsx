@@ -5,7 +5,7 @@ import { RLTooltipTheme } from "../../themes.generated";
 import { createControllable } from "../../controllable";
 import { renderSlot } from "../../slot";
 
-const OMIT_KEYS = ["body", "placement", "open", "defaultOpen", "onOpenChange"] as const;
+const OMIT_KEYS = ["body", "placement", "open", "onUpdateOpen"] as const;
 
 export const RLTooltip: Component<RLTooltipProps> = (props) => {
   const { Tag, classes, rest, slots, children, theme } = RLTooltipTheme.setup(props, {
@@ -13,11 +13,7 @@ export const RLTooltip: Component<RLTooltipProps> = (props) => {
     slots: ["bodySlot"] as const,
   });
 
-  const [isOpen, setOpen] = createControllable(
-    () => props.open,
-    props.defaultOpen ?? false,
-    props.onOpenChange,
-  );
+  const [isOpen, setOpen] = createControllable(() => props.open, false, props.onUpdateOpen);
 
   return (
     <Tag

@@ -26,9 +26,7 @@
     },
     {
       "name": "stagger",
-      "type": {
-        "enum": ["true"]
-      },
+      "type": "bool",
       "default": false,
       "description": ""
     }

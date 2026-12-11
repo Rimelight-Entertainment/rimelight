@@ -43,13 +43,6 @@
       "type": "string",
       "default": "/",
       "description": "Target of the home button, localized automatically."
-    },
-    {
-      "name": "onError",
-      "type": "string",
-      "default": "console.error",
-      "description": "Called once per caught error, e.g. to report it.",
-      "tsType": "(error: unknown) => void"
     }
   ],
   "slots": [
@@ -68,18 +61,16 @@
       "name": "error",
       "args": [
         {
-          "name": "error",
-          "type": "unknown"
+          "name": "message",
+          "type": "string"
         }
       ],
-      "description": "Called once per caught error, e.g. to report it."
+      "description": "Called once per caught error, e.g. to report it. When no handler is set, the web component logs the error to the console."
     }
   ],
   "controlled": [],
   "theme": {
-    "slots": [
-      "root"
-    ],
+    "slots": ["root"],
     "base": {},
     "variants": {},
     "compoundVariants": [],

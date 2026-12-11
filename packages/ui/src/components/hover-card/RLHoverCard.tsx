@@ -4,7 +4,7 @@ import { RLHoverCardTheme } from "../../themes.generated";
 import { createControllable } from "../../controllable";
 import { renderSlot } from "../../slot";
 
-const OMIT_KEYS = ["triggerLabel", "side", "open", "defaultOpen", "onOpenChange"] as const;
+const OMIT_KEYS = ["triggerLabel", "side", "open", "onUpdateOpen"] as const;
 
 export const RLHoverCard: Component<RLHoverCardProps> = (props) => {
   const { Tag, classes, rest, slots, children, theme } = RLHoverCardTheme.setup(props, {
@@ -12,11 +12,7 @@ export const RLHoverCard: Component<RLHoverCardProps> = (props) => {
     slots: ["triggerSlot"] as const,
   });
 
-  const [isOpen, setOpen] = createControllable(
-    () => props.open,
-    props.defaultOpen ?? false,
-    props.onOpenChange,
-  );
+  const [isOpen, setOpen] = createControllable(() => props.open, false, props.onUpdateOpen);
 
   return (
     <Tag

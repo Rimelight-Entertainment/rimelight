@@ -71,18 +71,18 @@ export const TreeSandbox = (): JSX.Element => {
         >
           expand all
         </button>
-        <span class="text-muted">last onValueChange: {lastSelected()}</span>
+        <span class="text-muted">last onUpdateValue: {lastSelected()}</span>
       </div>
 
       <RLTree
         items={SAMPLE}
         value={value()}
-        onValueChange={(id) => {
+        onUpdateValue={(id) => {
           setValue(id);
           setLastSelected(id);
         }}
         expanded={expanded()}
-        onExpandedChange={(next) => setExpanded(next)}
+        onUpdateExpanded={(next) => setExpanded(next)}
       />
     </div>
   );
@@ -101,21 +101,16 @@ export const treeAudit: ComponentAuditDefinition = {
     {
       id: "uncontrolled-expansion",
       title: "Uncontrolled expansion",
-      description: "defaultExpanded opens the listed nodes; toggles update the state internally.",
-      render: () => <RLTree items={SAMPLE} defaultExpanded={["src"]} />,
+      description: "expanded opens the listed nodes; toggles update the state internally.",
+      render: () => <RLTree items={SAMPLE} expanded={["src"]} />,
     },
     {
       id: "selection",
       title: "Selection by id",
       description:
-        "value marks the matching row selected; clicking a label reports its id through onValueChange.",
+        "value marks the matching row selected; clicking a label reports its id through onUpdateValue.",
       render: () => (
-        <RLTree
-          items={SAMPLE}
-          value="docs/readme"
-          onValueChange={() => {}}
-          defaultExpanded={["docs"]}
-        />
+        <RLTree items={SAMPLE} value="docs/readme" onUpdateValue={() => {}} expanded={["docs"]} />
       ),
     },
     {
@@ -123,18 +118,19 @@ export const treeAudit: ComponentAuditDefinition = {
       title: "Disabled node",
       description:
         "Disabled rows show data-disabled, cannot be selected, and have no toggle when they have no children.",
-      render: () => <RLTree items={SAMPLE} defaultExpanded={["src"]} value="secrets" />,
+      render: () => <RLTree items={SAMPLE} expanded={["src"]} value="secrets" />,
     },
     {
       id: "item-class-and-attrs",
       title: "itemClass and itemAttrs",
-      description: "Per-row class and attributes receive the node and its depth.",
+      description:
+        "Per-row class and attributes receive the node; its depth is a field of the node.",
       render: () => (
         <RLTree
           items={SAMPLE}
-          defaultExpanded={["src", "src/app"]}
-          itemClass={(_item, depth) => (depth > 0 ? "opacity-80" : undefined)}
-          itemAttrs={(item, depth) => ({ "data-depth": String(depth), "data-id": item.id })}
+          expanded={["src", "src/app"]}
+          itemClass={(item) => ((item.depth ?? 0) > 0 ? "opacity-80" : undefined)}
+          itemAttrs={(item) => ({ "data-depth": String(item.depth ?? 0), "data-id": item.id })}
         />
       ),
     },
@@ -142,14 +138,14 @@ export const treeAudit: ComponentAuditDefinition = {
       id: "item-slot",
       title: "itemSlot",
       description:
-        "Render-function slot that replaces the default row label. Receives the node and depth.",
+        "Render-function slot that replaces the default row label. Receives the node; its depth is a field of the node.",
       render: () => (
         <RLTree
           items={SAMPLE}
-          defaultExpanded={["src"]}
-          itemSlot={({ item, depth }) => (
+          expanded={["src"]}
+          itemSlot={({ item }) => (
             <span class="flex items-center gap-2 px-2 py-1 text-sm">
-              <span class="text-muted">{"-".repeat(depth)}</span>
+              <span class="text-muted">{"-".repeat(item.depth ?? 0)}</span>
               <span class="font-semibold">{item.label}</span>
             </span>
           )}
@@ -161,7 +157,7 @@ export const treeAudit: ComponentAuditDefinition = {
       title: "Default slot (children)",
       description: "Children render after the item list inside the tree root.",
       render: () => (
-        <RLTree items={SAMPLE} defaultExpanded={["docs"]}>
+        <RLTree items={SAMPLE} expanded={["docs"]}>
           <p class="px-2 pt-2 text-xs text-muted">Footer content rendered after the items.</p>
         </RLTree>
       ),
@@ -184,7 +180,7 @@ export const treeAudit: ComponentAuditDefinition = {
       criterion: "Controlled selection and expansion",
       status: "pending",
       notes:
-        "value, onValueChange, expanded, and onExpandedChange are the only source of truth when provided.",
+        "value, onUpdateValue, expanded, and onUpdateExpanded are the only source of truth when provided.",
     },
     {
       criterion: "Slot parity (itemSlot, children)",

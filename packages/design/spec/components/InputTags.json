@@ -12,7 +12,7 @@
       "name": "items",
       "type": "[TagItem]",
       "default": [],
-      "description": "Tags shown. Controlled with `itemsChange`."
+      "description": "Tags shown. Controlled with `onUpdateItems`."
     },
     {
       "name": "displayLimit",
@@ -70,12 +70,13 @@
         {
           "name": "label",
           "type": "string",
-          "default": ""
+          "description": "Visible text of the tag.",
+          "required": true
         },
         {
           "name": "value",
           "type": "string",
-          "default": ""
+          "description": "Value of the tag. Defaults to the label when unset."
         }
       ]
     }
@@ -88,7 +89,7 @@
       "description": "Fires when the user adds a tag."
     },
     {
-      "name": "itemsChange",
+      "name": "updateItems",
       "args": ["items: [TagItem]"],
       "description": "Fires when tags are added or removed."
     }
@@ -96,7 +97,7 @@
   "controlled": [
     {
       "prop": "items",
-      "event": "itemsChange",
+      "event": "updateItems",
       "default": []
     }
   ],
@@ -125,7 +126,29 @@
       "placeholder": "text-muted"
     },
     "variants": {
-      "color": "auto"
+      "color": "auto",
+      "size": {
+        "xs": {
+          "tag": "px-1.5 text-[10px]",
+          "input": "text-xs h-control-xs"
+        },
+        "sm": {
+          "tag": "px-1.5 text-xs",
+          "input": "text-xs h-control-sm"
+        },
+        "md": {
+          "tag": "px-2 text-xs",
+          "input": "text-sm h-control-md"
+        },
+        "lg": {
+          "tag": "px-2.5 text-sm",
+          "input": "text-sm h-control-lg"
+        },
+        "xl": {
+          "tag": "px-3 text-sm",
+          "input": "text-base h-control-xl"
+        }
+      }
     },
     "compoundVariants": [
       {

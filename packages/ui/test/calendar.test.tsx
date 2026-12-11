@@ -199,7 +199,7 @@ describe("RLCalendar", () => {
       const invalid = render(() => (
         <RLCalendar
           placeholder={feb2022}
-          defaultValue={new Date(2022, 1, 20)}
+          value={new Date(2022, 1, 20)}
           isDateDisabled={() => true}
         />
       ));
@@ -225,9 +225,7 @@ describe("RLCalendar", () => {
 
   describe("selection modes", () => {
     it("single selection marks exactly one day", () => {
-      const html = render(() => (
-        <RLCalendar placeholder={feb2022} defaultValue={new Date(2022, 1, 15)} />
-      ));
+      const html = render(() => <RLCalendar placeholder={feb2022} value={new Date(2022, 1, 15)} />);
       expect(countMatches(html, /<td[^>]*data-slot="cell"[^>]*aria-selected="true"/g)).toBe(1);
     });
 
@@ -236,7 +234,7 @@ describe("RLCalendar", () => {
         <RLCalendar
           multiple
           placeholder={feb2022}
-          defaultValue={[new Date(2022, 1, 15), new Date(2022, 1, 16)]}
+          value={[new Date(2022, 1, 15), new Date(2022, 1, 16)]}
         />
       ));
       expect(countMatches(html, /<td[^>]*data-slot="cell"[^>]*aria-selected="true"/g)).toBe(2);
@@ -247,7 +245,7 @@ describe("RLCalendar", () => {
         <RLCalendar
           range
           placeholder={feb2022}
-          defaultValue={{ start: new Date(2022, 1, 14), end: new Date(2022, 1, 17) }}
+          value={{ start: new Date(2022, 1, 14), end: new Date(2022, 1, 17) }}
         />
       ));
       expect(countMatches(html, /<td[^>]*data-slot="cell"[^>]*aria-selected="true"/g)).toBe(4);

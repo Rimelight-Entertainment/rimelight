@@ -170,5 +170,70 @@
       "sidebar-width"
     ],
     "notes": "Web dashboard sidebar and its toggle and group parts are merged here. Slint sidebar includes the project switcher."
-  }
+  },
+  "model": [
+    {
+      "name": "SidebarBadge",
+      "fields": [
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Badge text.",
+          "required": true
+        },
+        {
+          "name": "color",
+          "type": "palette",
+          "description": "Badge colour."
+        },
+        {
+          "name": "variant",
+          "type": {
+            "enum": ["solid", "outline", "soft", "subtle", "ghost"]
+          },
+          "description": "Badge variant."
+        }
+      ]
+    },
+    {
+      "name": "SidebarItem",
+      "fields": [
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Visible label.",
+          "required": true
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "description": "Link target."
+        },
+        {
+          "name": "icon",
+          "type": "icon",
+          "description": "Icon name (built-in name, set:name, or i-<set>-<name> class), e.g. layers."
+        },
+        {
+          "name": "badge",
+          "type": {
+            "union": ["string", "SidebarBadge"]
+          },
+          "description": "Badge after the label."
+        },
+        {
+          "name": "active",
+          "type": "bool",
+          "description": "Marks the item as the current page."
+        },
+        {
+          "name": "children",
+          "type": {
+            "list": "SidebarItem"
+          },
+          "description": "Child items."
+        }
+      ]
+    }
+  ]
 }

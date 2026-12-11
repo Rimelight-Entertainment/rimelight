@@ -37,25 +37,9 @@
     },
     {
       "name": "menu",
-      "type": {
-        "enum": ["true"]
-      },
-      "default": null,
+      "type": "bool",
+      "default": false,
       "description": ""
-    },
-    {
-      "name": "onCollapseChange",
-      "type": "string",
-      "default": null,
-      "description": "Called when the collapsed state should change.",
-      "tsType": "(collapsed: boolean) => void"
-    },
-    {
-      "name": "onOpenMobileChange",
-      "type": "string",
-      "default": null,
-      "description": "Called when the mobile drawer should open or close.",
-      "tsType": "(open: boolean) => void"
     }
   ],
   "slots": [
@@ -70,11 +54,11 @@
   ],
   "events": [
     {
-      "name": "collapseChange",
+      "name": "updateCollapsed",
       "args": [
         {
           "name": "collapsed",
-          "type": "boolean"
+          "type": "bool"
         }
       ],
       "description": "Called when the collapsed state should change."
@@ -84,13 +68,18 @@
       "args": [
         {
           "name": "open",
-          "type": "boolean"
+          "type": "bool"
         }
       ],
       "description": "Called when the mobile drawer should open or close."
     }
   ],
   "controlled": [
+    {
+      "prop": "collapsed",
+      "event": "updateCollapsed",
+      "default": false
+    },
     {
       "prop": "openMobile",
       "event": "updateOpenMobile",

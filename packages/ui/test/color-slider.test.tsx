@@ -33,15 +33,13 @@ describe("RLColorSlider", () => {
       expect(attr(tagWithSlot(html, "root"), "data-value")).toBe(DEFAULT_COLOR_HEX);
     });
 
-    it("starts at defaultValue when uncontrolled", () => {
-      const html = render(() => <RLColorSlider channel="hue" defaultValue="#ff0000" />);
+    it("starts at value when uncontrolled", () => {
+      const html = render(() => <RLColorSlider channel="hue" value="#ff0000" />);
       expect(attr(tagWithSlot(html, "root"), "data-value")).toBe("#ff0000");
     });
 
     it("reflects controlled value over defaultValue", () => {
-      const html = render(() => (
-        <RLColorSlider channel="hue" value="#00ff00" defaultValue="#ff0000" />
-      ));
+      const html = render(() => <RLColorSlider channel="hue" value="#00ff00" />);
       expect(attr(tagWithSlot(html, "root"), "data-value")).toBe("#00ff00");
     });
   });
@@ -129,7 +127,7 @@ describe("RLColorSlider", () => {
     });
 
     it("renders a hidden input carrying the hex value when name is set", () => {
-      const html = render(() => <RLColorSlider channel="hue" name="hue" defaultValue="#ff0000" />);
+      const html = render(() => <RLColorSlider channel="hue" name="hue" value="#ff0000" />);
       const input = html.match(/<input[^>]*type="hidden"[^>]*>/)?.[0] ?? "";
       expect(attr(input, "name")).toBe("hue");
       expect(attr(input, "value")).toBe("#ff0000");

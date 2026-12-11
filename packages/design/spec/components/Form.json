@@ -34,9 +34,7 @@
   "events": [
     {
       "name": "submit",
-      "args": [
-        "values: [FormValue]"
-      ],
+      "args": ["values: [FormValue]"],
       "description": "Fires on submit with each named control's value."
     }
   ],
@@ -44,9 +42,7 @@
   "parts": [],
   "strings": [],
   "theme": {
-    "slots": [
-      "root"
-    ],
+    "slots": ["root"],
     "base": {
       "root": "space-y-6"
     },

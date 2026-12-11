@@ -44,3 +44,26 @@ export type RLRouteAnnouncerProps = InferThemeProps<typeof RLRouteAnnouncerTheme
    */
   progress?: boolean | RouteAnnouncerProgressOptions;
 };
+
+// BEGIN GENERATED from spec/components/RouteAnnouncer.json (packages/design/generate.ts). Do not edit.
+/**
+ * Props of `RouteAnnouncer`, generated from spec/components/RouteAnnouncer.json.
+ * Every prop is optional. An unset prop takes its `@default`.
+ */
+export interface RouteAnnouncerProps {
+  /**
+   * Custom prefix to announce when `document.title` is empty.
+   * @default null
+   */
+  prefix?: string | undefined;
+  /**
+   * Whether to display the visual top navigation progress bar during async route transitions. Pass an options object to set the progress bar color, size and class.
+   * @default true
+   */
+  progress?: string | undefined;
+  /**
+   * @default "md"
+   */
+  size?: "xs" | "sm" | "md" | "lg" | "xl" | undefined;
+}
+// END GENERATED from spec/components/RouteAnnouncer.json

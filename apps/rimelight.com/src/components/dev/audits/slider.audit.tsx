@@ -32,7 +32,7 @@ export const SliderSandbox = (): JSX.Element => {
       <div class="p-8 rounded-xl border border-default bg-elevated/10 flex justify-center">
         <RLSlider
           value={value()}
-          onValueChange={setValue}
+          onUpdateValue={setValue}
           orientation={orientation()}
           disabled={disabled()}
           aria-label="Sandbox slider"
@@ -56,16 +56,14 @@ export const sliderAudit: ComponentAuditDefinition = {
     {
       id: "uncontrolled",
       title: "Uncontrolled",
-      description: "Starts at defaultValue and tracks the thumb internally.",
-      render: () => <RLSlider defaultValue={25} aria-label="Uncontrolled slider" />,
+      description: "Starts at value and tracks the thumb internally.",
+      render: () => <RLSlider value={25} aria-label="Uncontrolled slider" />,
     },
     {
       id: "stepped",
       title: "Min, max, step",
       description: "Range 0 to 100 in steps of 10.",
-      render: () => (
-        <RLSlider defaultValue={50} min={0} max={100} step={10} aria-label="Stepped slider" />
-      ),
+      render: () => <RLSlider value={50} min={0} max={100} step={10} aria-label="Stepped slider" />,
     },
     {
       id: "vertical",
@@ -73,7 +71,7 @@ export const sliderAudit: ComponentAuditDefinition = {
       description: "Vertical orientation in a fixed-height container.",
       render: () => (
         <div class="h-40">
-          <RLSlider defaultValue={70} orientation="vertical" aria-label="Vertical slider" />
+          <RLSlider value={70} orientation="vertical" aria-label="Vertical slider" />
         </div>
       ),
     },
@@ -81,7 +79,7 @@ export const sliderAudit: ComponentAuditDefinition = {
       id: "disabled",
       title: "Disabled",
       description: "Thumb and track are not interactive.",
-      render: () => <RLSlider defaultValue={30} disabled aria-label="Disabled slider" />,
+      render: () => <RLSlider value={30} disabled aria-label="Disabled slider" />,
     },
   ],
   checklist: [

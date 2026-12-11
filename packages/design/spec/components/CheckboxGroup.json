@@ -18,7 +18,7 @@
       "name": "value",
       "type": "[string]",
       "default": [],
-      "description": "Values that are checked. Controlled with `valueChange`."
+      "description": "Values that are checked. Controlled with `onUpdateValue`."
     },
     {
       "name": "label",
@@ -131,7 +131,7 @@
   ],
   "events": [
     {
-      "name": "valueChange",
+      "name": "updateValue",
       "args": ["value: [string]"],
       "description": "Fires when the checked values change."
     }
@@ -139,7 +139,7 @@
   "controlled": [
     {
       "prop": "value",
-      "event": "valueChange",
+      "event": "updateValue",
       "default": []
     }
   ],

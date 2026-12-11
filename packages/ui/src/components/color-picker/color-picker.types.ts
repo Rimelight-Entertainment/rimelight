@@ -4,22 +4,41 @@ import type { RLColorPickerTheme } from "../../themes.generated";
 /**
  * Props for `RLColorPicker`. Combines a color area, a hue slider, and a hex field around one color.
  */
-export type RLColorPickerProps = InferThemeProps<typeof RLColorPickerTheme> & {
+export type RLColorPickerProps = InferThemeProps<typeof RLColorPickerTheme> &
+  Pick<ColorPickerProps, "onUpdateValue"> & {
+    /**
+     * Controlled hex color. Leave undefined to let the picker manage its own color.
+     * @default undefined
+     */
+    value?: string | undefined;
+    /**
+     * Called with the new hex color on every change.
+     * @default undefined
+     */
+    onUpdateValue?: ((value: string) => void) | undefined;
+    /**
+     * Disables every control.
+     * @default false
+     */
+    disabled?: boolean | undefined;
+    /**
+     * Accessible name for the picker group.
+     * @default "Color picker"
+     */
+    "aria-label"?: string | undefined;
+  };
+
+// BEGIN GENERATED from spec/components/ColorPicker.json (packages/design/generate.ts). Do not edit.
+/**
+ * Props of `ColorPicker`, generated from spec/components/ColorPicker.json.
+ * Every prop is optional. An unset prop takes its `@default`.
+ */
+export interface ColorPickerProps {
   /**
    * Controlled hex color. Leave undefined to let the picker manage its own color.
-   * @default undefined
-   */
-  value?: string | undefined;
-  /**
-   * Initial hex color when uncontrolled.
    * @default "#ff0000"
    */
-  defaultValue?: string | undefined;
-  /**
-   * Called with the new hex color on every change.
-   * @default undefined
-   */
-  onValueChange?: ((value: string) => void) | undefined;
+  value?: string | undefined;
   /**
    * Disables every control.
    * @default false
@@ -29,5 +48,10 @@ export type RLColorPickerProps = InferThemeProps<typeof RLColorPickerTheme> & {
    * Accessible name for the picker group.
    * @default "Color picker"
    */
-  "aria-label"?: string | undefined;
-};
+  ariaLabel?: string | undefined;
+  /**
+   * Called with the new hex color on every change.
+   */
+  onUpdateValue?: ((value: string) => void) | undefined;
+}
+// END GENERATED from spec/components/ColorPicker.json

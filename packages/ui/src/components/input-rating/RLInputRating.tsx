@@ -12,12 +12,11 @@ const OMIT_KEYS = [
   "step",
   "required",
   "name",
-  "defaultValue",
   "value",
   "length",
   "clearable",
   "hoverable",
-  "onValueChange",
+  "onUpdateValue",
 ] as const;
 
 export const RLInputRating: Component<RLInputRatingProps> = (props) => {
@@ -30,8 +29,8 @@ export const RLInputRating: Component<RLInputRatingProps> = (props) => {
 
   const [value, setValue] = createControllable(
     () => props.value,
-    props.defaultValue ?? 0,
-    (next) => props.onValueChange?.(next),
+    0,
+    (next) => props.onUpdateValue?.(next),
   );
 
   const [hoverValue, setHoverValue] = createSignal<number | null>(null);

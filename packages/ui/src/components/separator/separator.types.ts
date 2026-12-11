@@ -43,3 +43,69 @@ export type RLSeparatorProps = InferThemeProps<typeof RLSeparatorTheme> & {
    */
   iconSlot?: SlotRenderer;
 };
+
+// BEGIN GENERATED from spec/components/Separator.json (packages/design/generate.ts). Do not edit.
+/**
+ * Props of `Separator`, generated from spec/components/Separator.json.
+ * Every prop is optional. An unset prop takes its `@default`.
+ */
+export interface SeparatorProps {
+  /**
+   * Direction of the rule.
+   * @default "horizontal"
+   */
+  orientation?: "horizontal" | "vertical" | undefined;
+  /**
+   * Hides the rule from assistive tech. Set false when the separator divides regions.
+   * @default true
+   */
+  decorative?: boolean | undefined;
+  /**
+   * Text in the middle of the rule.
+   * @default ""
+   */
+  label?: string | undefined;
+  /**
+   * Icon in the middle of the rule.
+   * @default ""
+   */
+  icon?: string | undefined;
+  /**
+   * Image URL in the middle of the rule.
+   * @default ""
+   */
+  avatar?: string | undefined;
+  /**
+   * Palette for the rule colour.
+   * @default "primary"
+   */
+  color?:
+    | "neutral"
+    | "primary"
+    | "secondary"
+    | "info"
+    | "success"
+    | "warning"
+    | "error"
+    | "commentary"
+    | "ideation"
+    | "source"
+    | (string & {})
+    | undefined;
+  /**
+   * Size token for the label and icon.
+   * @default "md"
+   */
+  size?: "xs" | "sm" | "md" | "lg" | "xl" | undefined;
+  /**
+   * Line style.
+   * @default "solid"
+   */
+  type?: "solid" | "dashed" | "dotted" | undefined;
+  /**
+   * Where the middle item sits.
+   * @default "center"
+   */
+  position?: "start" | "center" | "end" | undefined;
+}
+// END GENERATED from spec/components/Separator.json

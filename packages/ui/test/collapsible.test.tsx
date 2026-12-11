@@ -45,23 +45,18 @@ describe("RLCollapsible", () => {
       expect(slotTag(html, "body")).toBe("");
     });
 
-    it("opens when defaultOpen is set", () => {
-      const html = render(() => <RLCollapsible defaultOpen>Trigger</RLCollapsible>);
+    it("opens when open is set", () => {
+      const html = render(() => <RLCollapsible open>Trigger</RLCollapsible>);
 
       expect(attr(slotTag(html, "root"), "data-open")).toBe("");
       expect(attr(slotTag(html, "trigger"), "aria-expanded")).toBe("true");
       expect(slotTag(html, "body")).not.toBe("");
     });
 
-    it("follows the controlled open prop over defaultOpen", () => {
-      const html = render(() => (
-        <RLCollapsible open defaultOpen={false}>
-          Trigger
-        </RLCollapsible>
-      ));
+    it("follows the controlled open prop", () => {
+      const html = render(() => <RLCollapsible open={false}>Trigger</RLCollapsible>);
 
-      expect(attr(slotTag(html, "trigger"), "aria-expanded")).toBe("true");
-      expect(slotTag(html, "body")).not.toBe("");
+      expect(attr(slotTag(html, "trigger"), "aria-expanded")).toBe("false");
     });
   });
 
@@ -98,7 +93,7 @@ describe("RLCollapsible", () => {
 
     it("renders children as the body when triggerSlot is set", () => {
       const html = render(() => (
-        <RLCollapsible defaultOpen triggerSlot={<span>Custom trigger</span>}>
+        <RLCollapsible open triggerSlot={<span>Custom trigger</span>}>
           Body children
         </RLCollapsible>
       ));
@@ -110,7 +105,7 @@ describe("RLCollapsible", () => {
     it("passes the open state to a triggerSlot render function", () => {
       const html = render(() => (
         <RLCollapsible
-          defaultOpen
+          open
           triggerSlot={({ open }) => <span>{open ? "is-open" : "is-closed"}</span>}
         />
       ));
@@ -121,7 +116,7 @@ describe("RLCollapsible", () => {
     it("passes the open state to a bodySlot render function", () => {
       const html = render(() => (
         <RLCollapsible
-          defaultOpen
+          open
           bodySlot={({ open }) => <span>{open ? "body-open" : "body-closed"}</span>}
         >
           Trigger
@@ -133,7 +128,7 @@ describe("RLCollapsible", () => {
     });
 
     it("renders no body when neither bodySlot nor triggerSlot is set and content is empty", () => {
-      const html = render(() => <RLCollapsible defaultOpen />);
+      const html = render(() => <RLCollapsible open />);
 
       expect(slotTag(html, "body")).toBe("");
     });
@@ -158,7 +153,7 @@ describe("RLCollapsible", () => {
   describe("Accessibility", () => {
     it("links the trigger to the body with aria-controls when the body is mounted", () => {
       const html = render(() => (
-        <RLCollapsible defaultOpen bodySlot={<p>Body</p>}>
+        <RLCollapsible open bodySlot={<p>Body</p>}>
           Trigger
         </RLCollapsible>
       ));

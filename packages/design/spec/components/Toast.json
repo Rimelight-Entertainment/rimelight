@@ -43,12 +43,45 @@
     {
       "name": "ToastItem",
       "fields": [
-        ["id", "string", "", "Unique id, used by Toaster `dismiss`."],
-        ["title", "string", "", "Main line."],
-        ["description", "string", "", "Second line."],
-        ["color", "palette", "primary", "Intent colour."],
-        ["duration", "int", 6000, "Time on screen in ms."],
-        ["dismissible", "bool", true, "Can be closed."]
+        {
+          "name": "id",
+          "type": "string",
+          "description": "Unique id, used by Toaster dismiss.",
+          "required": true
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "description": "Main line.",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "description": "Second line."
+        },
+        {
+          "name": "color",
+          "type": "palette",
+          "description": "Intent colour."
+        },
+        {
+          "name": "duration",
+          "type": "int",
+          "description": "Time on screen in ms."
+        },
+        {
+          "name": "dismissible",
+          "type": "bool",
+          "description": "Can be closed."
+        },
+        {
+          "name": "onDismiss",
+          "type": {
+            "fn": []
+          },
+          "description": "Called when the toast is dismissed."
+        }
       ]
     }
   ],

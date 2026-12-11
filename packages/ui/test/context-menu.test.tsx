@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vite-plus/test";
 import { renderToString } from "@solidjs/web";
 import { RLContextMenu } from "../src/components/context-menu/RLContextMenu";
-import type { ContextMenuItem } from "../src/components/context-menu/context-menu.types";
+import type { MenuItem } from "../src/components/dropdown-menu/dropdown-menu.types";
 import { cleanHtml } from "./utils/normalize";
 
 function render(fn: () => any): string {
@@ -93,7 +93,7 @@ describe("RLContextMenu", () => {
               icon: "copy",
               kbds: ["Ctrl", "C"],
             },
-            { type: "separator" },
+            { kind: "separator" },
             {
               label: "Delete",
               icon: "i-lucide-trash",
@@ -131,9 +131,9 @@ describe("RLContextMenu", () => {
       expect(slotTag(html, "item")).toContain("data-danger");
     });
 
-    it("renders when defaultOpen is true", () => {
+    it("renders when open is true", () => {
       const html = render(() => (
-        <RLContextMenu defaultOpen portal={false} items={[{ label: "Inspect" }]}>
+        <RLContextMenu open portal={false} items={[{ label: "Inspect" }]}>
           Surface
         </RLContextMenu>
       ));
@@ -172,11 +172,11 @@ describe("RLContextMenu", () => {
 
   describe("Items", () => {
     it("renders group items with a group label", () => {
-      const items: ContextMenuItem[] = [
+      const items: MenuItem[] = [
         {
-          type: "group",
+          kind: "group",
           label: "Actions",
-          items: [
+          children: [
             { label: "Copy path", icon: "copy" },
             { label: "Rename file", icon: "i-lucide-pen" },
           ],
@@ -213,11 +213,11 @@ describe("RLContextMenu", () => {
     });
 
     it("reports checked state for checkbox and radio items through aria-checked", () => {
-      const items: ContextMenuItem[] = [
-        { type: "checkbox", label: "Pin item", checked: true },
-        { type: "separator" },
-        { type: "radio", label: "High priority", group: "priority", value: "high", checked: true },
-        { type: "radio", label: "Low priority", group: "priority", value: "low", checked: false },
+      const items: MenuItem[] = [
+        { kind: "checkbox", label: "Pin item", checked: true },
+        { kind: "separator" },
+        { kind: "radio", label: "High priority", group: "priority", value: "high", checked: true },
+        { kind: "radio", label: "Low priority", group: "priority", value: "low", checked: false },
       ];
 
       const html = render(() => (
@@ -234,7 +234,7 @@ describe("RLContextMenu", () => {
     });
 
     it("renders submenu items with an indicator and the open submenu body", () => {
-      const items: ContextMenuItem[] = [
+      const items: MenuItem[] = [
         {
           label: "Sort by",
           open: true,
@@ -321,6 +321,27 @@ describe("RLContextMenu", () => {
       expect(html).toContain("custom-item-render");
       expect(html).toContain("Custom: Action 1");
       expect(slotTag(html, "item")).toBe("");
+    });
+
+    it("renders iconSlot, then icon, then itemIconSlot as the leading element of a row", () => {
+      const html = render(() => (
+        <RLContextMenu
+          open
+          portal={false}
+          itemIconSlot={(item) => <span class="fallback-leading">{item.label}</span>}
+          items={[
+            { label: "Own", iconSlot: <span class="own-leading" /> },
+            { label: "Named", icon: "copy" },
+            { label: "Plain" },
+          ]}
+        >
+          Surface
+        </RLContextMenu>
+      ));
+
+      expect(html).toContain("own-leading");
+      expect(html.split("fallback-leading").length - 1).toBe(1);
+      expect(html).toContain("Plain");
     });
   });
 });

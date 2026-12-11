@@ -41,8 +41,8 @@ describe("RLDrawer", () => {
       expect(html).not.toContain("Body text");
     });
 
-    it("renders the dialog and children when defaultOpen is true", () => {
-      const html = renderSolid(RLDrawer, { defaultOpen: true }, <p>Body text</p>);
+    it("renders the dialog and children when open is true", () => {
+      const html = renderSolid(RLDrawer, { open: true }, <p>Body text</p>);
       expect(html).toContain('data-slot="body"');
       expect(html).toContain("Body text");
     });
@@ -141,8 +141,8 @@ describe("RLDrawer", () => {
     it("does not leak side, open, or callback props to the DOM", () => {
       const html = renderSolid(RLDrawer, {
         side: "left",
-        defaultOpen: true,
-        onOpenChange: () => {},
+        open: true,
+        onUpdateOpen: () => {},
         lockScroll: false,
         dismissible: true,
       });

@@ -9,12 +9,6 @@ export type RLDrawerProps = Omit<InferThemeProps<typeof RLDrawerTheme>, "side"> 
    */
   open?: boolean | undefined;
   /**
-   * Initial open state when uncontrolled.
-   *
-   * @default false
-   */
-  defaultOpen?: boolean | undefined;
-  /**
    * Edge of the viewport the drawer attaches to.
    *
    * @default "bottom"
@@ -67,5 +61,5 @@ export type RLDrawerProps = Omit<InferThemeProps<typeof RLDrawerTheme>, "side"> 
   /**
    * Called whenever the open state changes.
    */
-  onOpenChange?: ((open: boolean) => void) | undefined;
+  onUpdateOpen?: ((open: boolean) => void) | undefined;
 };

@@ -76,9 +76,9 @@
     },
     {
       "name": "avatar",
-      "type": "string",
+      "type": { "union": ["string", { "props": "Avatar" }] },
       "default": "",
-      "description": "Image URL shown before the label. Web also accepts an avatar object; see review."
+      "description": "Image URL shown before the label, or an Avatar object on the web. Slint takes the image URL."
     },
     {
       "name": "tooltip",
@@ -172,11 +172,17 @@
     },
     {
       "name": "current",
+      "type": "bool",
+      "default": false,
+      "description": "Marks the link as the current item. Sets `aria-current` to `currentType`."
+    },
+    {
+      "name": "currentType",
       "type": {
-        "enum": ["page", "step", "location", "date", "time", "true", "false"]
+        "enum": ["page", "step", "location", "date", "time"]
       },
       "default": "page",
-      "description": "Value of `aria-current` when the link is the current item."
+      "description": "Value of `aria-current` when `current` is true."
     },
     {
       "name": "localize",
@@ -191,6 +197,86 @@
       "type": "string",
       "default": "",
       "description": "Accessible name. Web `ariaLabel`; Slint `accessible-name`."
+    },
+    {
+      "name": "leading",
+      "type": "bool",
+      "default": false,
+      "description": "Shows the leading icon (`icon` or `leadingIcon`) for a labelled button.",
+      "platforms": ["web"],
+      "reason": "Web flag for icon position; Slint places the icon from `leadingIcon`."
+    },
+    {
+      "name": "trailing",
+      "type": "bool",
+      "default": false,
+      "description": "Shows the trailing icon (`icon` or `trailingIcon`) for a labelled button.",
+      "platforms": ["web"],
+      "reason": "Web flag for icon position; Slint places the icon from `trailingIcon`."
+    },
+    {
+      "name": "noExternalIcon",
+      "type": "bool",
+      "default": false,
+      "description": "Hides the external-link icon of an external `href`.",
+      "platforms": ["web"],
+      "reason": "External link hint is a web convention; native buttons do not open links in a browser."
+    },
+    {
+      "name": "noRel",
+      "type": "bool",
+      "default": false,
+      "description": "Omits the `rel` attribute on an `<a>`.",
+      "platforms": ["web"],
+      "reason": "DOM attribute; native buttons have no rel."
+    },
+    {
+      "name": "activeClass",
+      "type": "class",
+      "default": "",
+      "description": "Extra CSS classes applied while `active`.",
+      "platforms": ["web"],
+      "reason": "CSS class; native styling comes from the theme."
+    },
+    {
+      "name": "inactiveClass",
+      "type": "class",
+      "default": "",
+      "description": "Extra CSS classes applied while not `active`.",
+      "platforms": ["web"],
+      "reason": "CSS class; native styling comes from the theme."
+    },
+    {
+      "name": "fieldGroup",
+      "type": "string",
+      "default": "",
+      "description": "Position in a button group: `horizontal` or `vertical`. Empty for a standalone button.",
+      "platforms": ["web"],
+      "reason": "Grouped corners are a CSS composition; native groups are laid out by the container."
+    },
+    {
+      "name": "class",
+      "type": "class",
+      "default": "",
+      "description": "Extra classes on the root element.",
+      "platforms": ["web"],
+      "reason": "CSS class; DOM only."
+    },
+    {
+      "name": "ui",
+      "type": "ui",
+      "default": "",
+      "description": "Per-slot class overrides, merged over the theme.",
+      "platforms": ["web"],
+      "reason": "Object of class strings per slot; DOM only."
+    },
+    {
+      "name": "as",
+      "type": "tag",
+      "default": "button",
+      "description": "Element the root renders as.",
+      "platforms": ["web"],
+      "reason": "DOM tag; no meaning outside the DOM."
     }
   ],
   "model": [],
@@ -213,11 +299,6 @@
       "name": "click",
       "args": [],
       "description": "Fires when the button is activated (not while disabled or loading)."
-    },
-    {
-      "name": "keyDown",
-      "args": ["key: string"],
-      "description": "Fires on a key press while the button has focus."
     }
   ],
   "controlled": [],

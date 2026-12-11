@@ -94,7 +94,7 @@ export function buildDocsNavFromPages(pages: any[], options: DocsNavOptions = {}
     features: "i-lucide-layers",
     components: "i-lucide-blocks",
     foundation: "i-lucide-layout",
-    company: "i-lucide-building-2",
+    company: "i-lucide-building-complex",
     guides: "i-lucide-compass",
     api: "i-lucide-code-2",
     website: "i-lucide-globe",

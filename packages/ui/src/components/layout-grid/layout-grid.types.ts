@@ -202,3 +202,142 @@ export interface GridMetrics {
   innerColumns: GridColumnStyle[];
   outerColumns: GridColumnStyle[];
 }
+
+// BEGIN GENERATED from spec/components/LayoutGrid.json (packages/design/generate.ts). Do not edit.
+/**
+ * Props of `LayoutGrid`, generated from spec/components/LayoutGrid.json.
+ * Every prop is optional. An unset prop takes its `@default`.
+ */
+export interface LayoutGridProps {
+  /**
+   * Number of columns at the base breakpoint.
+   * @default 4
+   */
+  cols?: number | undefined;
+  /**
+   * Number of columns at the sm breakpoint.
+   * @default 4
+   */
+  smCols?: number | undefined;
+  /**
+   * Number of columns at the md breakpoint.
+   * @default 8
+   */
+  mdCols?: number | undefined;
+  /**
+   * Number of columns at the lg breakpoint.
+   * @default 12
+   */
+  lgCols?: number | undefined;
+  /**
+   * Number of columns at the xl breakpoint.
+   * @default 12
+   */
+  xlCols?: number | undefined;
+  /**
+   * Minimum viewport width in pixels for the sm breakpoint.
+   * @default 640
+   */
+  smBreakpoint?: number | undefined;
+  /**
+   * Minimum viewport width in pixels for the md breakpoint.
+   * @default 768
+   */
+  mdBreakpoint?: number | undefined;
+  /**
+   * Minimum viewport width in pixels for the lg breakpoint.
+   * @default 1024
+   */
+  lgBreakpoint?: number | undefined;
+  /**
+   * Minimum viewport width in pixels for the xl breakpoint.
+   * @default 1280
+   */
+  xlBreakpoint?: number | undefined;
+  /**
+   * Gutter between columns in rem, one value per breakpoint or a single value for all.
+   * @default null
+   */
+  gutter?: string | undefined;
+  /**
+   * Outer margin in rem, one value per breakpoint or a single value for all.
+   * @default null
+   */
+  margin?: string | undefined;
+  /**
+   * Color of the main column guides.
+   * @default "var(--rl-error-500)"
+   */
+  gridColor?: string | undefined;
+  /**
+   * Opacity of the main column guide background.
+   * @default 0.1
+   */
+  gridOpacity?: number | undefined;
+  /**
+   * Maximum width of the main container in px, or a value containing `vw`.
+   * @default "1440px"
+   */
+  maxWidth?: number | undefined;
+  /**
+   * Maximum width of the inner (content) region in px, or a value containing `vw`.
+   * @default "768px"
+   */
+  innerMaxWidth?: number | undefined;
+  /**
+   * Color of the columns that fall inside the inner region.
+   * @default "var(--rl-success-500)"
+   */
+  innerGridColor?: string | undefined;
+  /**
+   * Opacity of the inner column background.
+   * @default 0.1
+   */
+  innerGridOpacity?: number | undefined;
+  /**
+   * Whether the inner column background is painted.
+   * @default true
+   */
+  showInnerBackground?: boolean | undefined;
+  /**
+   * Whether the main column background is painted.
+   * @default true
+   */
+  showBackground?: boolean | undefined;
+  /**
+   * Whether full-width columns are drawn outside the main container.
+   * @default true
+   */
+  showFullWidth?: boolean | undefined;
+  /**
+   * Color of the full-width columns drawn outside the main container.
+   * @default "var(--rl-info-500)"
+   */
+  fullWidthGridColor?: string | undefined;
+  /**
+   * Opacity of the full-width column background.
+   * @default 0.05
+   */
+  fullWidthGridOpacity?: number | undefined;
+  /**
+   * Whether the full-width column background is painted.
+   * @default true
+   */
+  showFullWidthBackground?: boolean | undefined;
+  /**
+   * Stacking order of the overlay.
+   * @default 1000
+   */
+  zIndex?: number | undefined;
+  /**
+   * Keyboard shortcut that toggles the overlay.
+   * @default "meta_shift_g"
+   */
+  shortcut?: string | undefined;
+  /**
+   * Render only in development builds.
+   * @default true
+   */
+  devOnly?: boolean | undefined;
+}
+// END GENERATED from spec/components/LayoutGrid.json

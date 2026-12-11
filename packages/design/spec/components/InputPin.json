@@ -17,11 +17,7 @@
     {
       "name": "type",
       "type": {
-        "enum": [
-          "numeric",
-          "text",
-          "alphanumeric"
-        ]
+        "enum": ["numeric", "text", "alphanumeric"]
       },
       "default": "numeric",
       "description": "Accepted characters."
@@ -30,7 +26,7 @@
       "name": "value",
       "type": "string",
       "default": "",
-      "description": "Entered characters. Controlled with `valueChange`."
+      "description": "Entered characters. Controlled with `onUpdateValue`."
     },
     {
       "name": "name",
@@ -67,44 +63,51 @@
   "slots": [],
   "events": [
     {
-      "name": "valueChange",
-      "args": [
-        "value: string"
-      ],
+      "name": "updateValue",
+      "args": ["value: string"],
       "description": "Fires on each edit."
     },
     {
       "name": "complete",
-      "args": [
-        "value: string"
-      ],
+      "args": ["value: string"],
       "description": "Fires when every cell is filled."
     }
   ],
   "controlled": [
     {
       "prop": "value",
-      "event": "valueChange",
+      "event": "updateValue",
       "default": ""
     }
   ],
   "parts": [],
-  "strings": [
-    "input-pin.label"
-  ],
+  "strings": ["input-pin.label"],
   "theme": {
-    "slots": [
-      "root",
-      "group",
-      "cell",
-      "input"
-    ],
+    "slots": ["root", "group", "cell", "input"],
     "base": {
       "group": "flex items-center gap-2",
-      "cell": "w-12 h-12 flex items-center justify-center rounded-md",
+      "cell": "flex items-center justify-center rounded-md",
       "input": "w-full text-center"
     },
-    "variants": {},
+    "variants": {
+      "size": {
+        "xs": {
+          "cell": "size-control-xs text-xs"
+        },
+        "sm": {
+          "cell": "size-control-sm text-xs"
+        },
+        "md": {
+          "cell": "size-control-md text-sm"
+        },
+        "lg": {
+          "cell": "size-control-lg text-sm"
+        },
+        "xl": {
+          "cell": "size-control-xl text-base"
+        }
+      }
+    },
     "compoundVariants": [],
     "defaultVariants": {}
   },

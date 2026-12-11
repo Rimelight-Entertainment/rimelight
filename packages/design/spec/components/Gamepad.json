@@ -20,7 +20,7 @@
     {
       "name": "groups",
       "type": {
-        "list": "HighlightGroup"
+        "list": "GamepadHighlightGroup"
       },
       "default": null,
       "description": "Highlight groups, each with a label, button ids, and highlight color."
@@ -85,5 +85,31 @@
   "seed": {
     "slintProps": [],
     "notes": "Web-only controller diagram."
-  }
+  },
+  "model": [
+    {
+      "name": "GamepadHighlightGroup",
+      "fields": [
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Legend text for the group. Omit to colour the buttons without adding a legend item."
+        },
+        {
+          "name": "buttons",
+          "type": {
+            "list": "string"
+          },
+          "description": "Button ids in the group (e.g. \"A\", \"DPadUp\").",
+          "required": true
+        },
+        {
+          "name": "color",
+          "type": "string",
+          "description": "Fill colour for the group's buttons and its legend dot.",
+          "required": true
+        }
+      ]
+    }
+  ]
 }

@@ -25,8 +25,8 @@ describe("RLInputNumber", () => {
       expect(attr(slotTag(html, "input"), "value")).toBe("7");
     });
 
-    it("renders the defaultValue when uncontrolled", () => {
-      const html = render(() => <RLInputNumber defaultValue={3} />);
+    it("renders the value when uncontrolled", () => {
+      const html = render(() => <RLInputNumber value={3} />);
 
       expect(attr(slotTag(html, "input"), "value")).toBe("3");
     });

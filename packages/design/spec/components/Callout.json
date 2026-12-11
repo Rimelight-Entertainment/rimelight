@@ -64,7 +64,7 @@
       "name": "open",
       "type": "bool",
       "default": true,
-      "description": "Controlled open state. Dismissal sets it to false through `openChange`."
+      "description": "Controlled open state. Dismissal sets it to false through `onUpdateOpen`."
     },
     {
       "name": "ariaLabel",
@@ -120,7 +120,7 @@
   "controlled": [
     {
       "prop": "open",
-      "event": "openChange",
+      "event": "updateOpen",
       "default": true
     }
   ],

@@ -1,5 +1,5 @@
 import { describe, it, expect, afterEach, vi } from "vite-plus/test";
-import { flush } from "solid-js";
+import { createSignal, flush } from "solid-js";
 import { render } from "@solidjs/web";
 import { RLShortcuts } from "../src/components/shortcuts/RLShortcuts";
 import { defineShortcuts, activeShortcutsStore, setShortcutsModalOpen } from "../src/shortcuts";
@@ -106,15 +106,15 @@ describe("RLShortcuts", () => {
       expect(q('[data-slot="root"]')).toBeNull();
     });
 
-    it("renders the dialog when defaultOpen is set", () => {
-      mount(() => <RLShortcuts defaultOpen />);
+    it("renders the dialog when open is set", () => {
+      mount(() => <RLShortcuts open />);
       const dialog = q('[data-slot="dialog"]');
       expect(dialog?.getAttribute("role")).toBe("dialog");
       expect(dialog?.getAttribute("aria-modal")).toBe("true");
     });
 
     it("labels the dialog with its title", () => {
-      mount(() => <RLShortcuts defaultOpen />);
+      mount(() => <RLShortcuts open />);
       const dialog = q<HTMLElement>('[data-slot="dialog"]');
       const labelledBy = dialog?.getAttribute("aria-labelledby");
       expect(labelledBy).toBeTruthy();
@@ -146,7 +146,7 @@ describe("RLShortcuts", () => {
       });
       disposers.push(cleanup);
 
-      mount(() => <RLShortcuts defaultOpen />);
+      mount(() => <RLShortcuts open />);
       const names = Array.from(document.querySelectorAll('[data-slot="name"]')).map(
         (el) => el.textContent,
       );
@@ -160,27 +160,38 @@ describe("RLShortcuts", () => {
 
   describe("closing", () => {
     it("closes when the close button is clicked", () => {
-      const onOpenChange = vi.fn();
-      mount(() => <RLShortcuts defaultOpen onOpenChange={onOpenChange} />);
+      const onUpdateOpen = vi.fn();
+      const [o, setO] = createSignal(true);
+      mount(() => (
+        <RLShortcuts
+          open={o()}
+          onUpdateOpen={(v) => {
+            onUpdateOpen(v);
+            setO(v);
+          }}
+        />
+      ));
       click(q<HTMLButtonElement>('[data-slot="close"]'));
-      expect(onOpenChange).toHaveBeenCalledWith(false);
+      expect(onUpdateOpen).toHaveBeenCalledWith(false);
       expect(q('[data-slot="root"]')).toBeNull();
     });
 
     it("closes on Escape", () => {
-      mount(() => <RLShortcuts defaultOpen />);
+      const [o, setO] = createSignal(true);
+      mount(() => <RLShortcuts open={o()} onUpdateOpen={setO} />);
       pressEscape();
       expect(q('[data-slot="root"]')).toBeNull();
     });
 
     it("closes when the backdrop is clicked", () => {
-      mount(() => <RLShortcuts defaultOpen />);
+      const [o, setO] = createSignal(true);
+      mount(() => <RLShortcuts open={o()} onUpdateOpen={setO} />);
       click(q<HTMLElement>('[data-slot="root"]'));
       expect(q('[data-slot="root"]')).toBeNull();
     });
 
     it("stays open when the dialog itself is clicked", () => {
-      mount(() => <RLShortcuts defaultOpen />);
+      mount(() => <RLShortcuts open />);
       click(q<HTMLElement>('[data-slot="dialog"]'));
       expect(q('[data-slot="root"]')).not.toBeNull();
     });
@@ -188,12 +199,12 @@ describe("RLShortcuts", () => {
 
   describe("portal", () => {
     it("renders inline inside its container when portal is false", () => {
-      const container = mount(() => <RLShortcuts defaultOpen portal={false} />);
+      const container = mount(() => <RLShortcuts open portal={false} />);
       expect(container.querySelector('[data-slot="root"]')).not.toBeNull();
     });
 
     it("renders into document.body by default", () => {
-      const container = mount(() => <RLShortcuts defaultOpen />);
+      const container = mount(() => <RLShortcuts open />);
       expect(container.querySelector('[data-slot="root"]')).toBeNull();
       expect(document.body.querySelector('[data-slot="root"]')).not.toBeNull();
     });

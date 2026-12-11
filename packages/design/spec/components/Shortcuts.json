@@ -28,13 +28,6 @@
       "default": true,
       "description": "Render in a portal attached to `document.body` or the given element. Set to false to render inline.",
       "tsType": "boolean | HTMLElement | undefined"
-    },
-    {
-      "name": "onOpenChange",
-      "type": "string",
-      "default": null,
-      "description": "Called with the next open state whenever it changes.",
-      "tsType": "((open: boolean) => void) | undefined"
     }
   ],
   "slots": [],
@@ -44,7 +37,7 @@
       "args": [
         {
           "name": "open",
-          "type": "boolean"
+          "type": "bool"
         }
       ],
       "description": "Called with the next open state whenever it changes."

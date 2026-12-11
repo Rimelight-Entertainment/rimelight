@@ -108,11 +108,6 @@ export type RLCheckboxProps = Omit<
   id?: string | undefined;
 
   /**
-   * The checked state of the checkbox when it is initially rendered (uncontrolled).
-   */
-  defaultChecked?: boolean | "indeterminate" | undefined;
-
-  /**
    * The controlled checked state of the checkbox.
    */
   checked?: boolean | "indeterminate" | undefined;
@@ -169,7 +164,7 @@ export type RLCheckboxProps = Omit<
   /**
    * Checked state change callback.
    */
-  onCheckedChange?: ((checked: boolean) => void) | undefined;
+  onUpdateChecked?: ((checked: boolean) => void) | undefined;
 
   /**
    * Replaces the label text. Receives the `label` prop.
@@ -181,3 +176,121 @@ export type RLCheckboxProps = Omit<
    */
   descriptionSlot?: SlotRenderer<{ description: string | undefined }>;
 };
+
+// BEGIN GENERATED from spec/components/Checkbox.json (packages/design/generate.ts). Do not edit.
+/**
+ * Props of `Checkbox`, generated from spec/components/Checkbox.json.
+ * Every prop is optional. An unset prop takes its `@default`.
+ */
+export interface CheckboxProps {
+  /**
+   * Check state. Controlled with `onUpdateChecked`. Replaces the old boolean `checked` and `indeterminate` props (2026-12-10).
+   * @default "unchecked"
+   */
+  checked?: "unchecked" | "checked" | "indeterminate" | undefined;
+  /**
+   * Value submitted with the form when checked.
+   * @default "on"
+   */
+  value?: string | undefined;
+  /**
+   * Form field name.
+   * @default ""
+   */
+  name?: string | undefined;
+  /**
+   * Visible label.
+   * @default ""
+   */
+  label?: string | undefined;
+  /**
+   * Text under the label.
+   * @default ""
+   */
+  description?: string | undefined;
+  /**
+   * Palette for the checked state.
+   * @default "primary"
+   */
+  color?:
+    | "neutral"
+    | "primary"
+    | "secondary"
+    | "info"
+    | "success"
+    | "warning"
+    | "error"
+    | "commentary"
+    | "ideation"
+    | "source"
+    | (string & {})
+    | undefined;
+  /**
+   * Box size token.
+   * @default "md"
+   */
+  size?: "xs" | "sm" | "md" | "lg" | "xl" | undefined;
+  /**
+   * Plain row or bordered card.
+   * @default "list"
+   */
+  layout?: "list" | "card" | undefined;
+  /**
+   * Side of the box relative to the label.
+   * @default "start"
+   */
+  side?: "start" | "end" | undefined;
+  /**
+   * Shows the check box. Off for label-only selectors.
+   * @default true
+   */
+  hasIndicator?: boolean | undefined;
+  /**
+   * Highlights the row when checked.
+   * @default false
+   */
+  highlight?: boolean | undefined;
+  /**
+   * Icon drawn when checked.
+   * @default "check"
+   */
+  icon?: string | undefined;
+  /**
+   * Icon drawn when indeterminate.
+   * @default "minus"
+   */
+  indeterminateIcon?: string | undefined;
+  /**
+   * Blocks interaction.
+   * @default false
+   */
+  disabled?: boolean | undefined;
+  /**
+   * Marks the field as required for the form.
+   * @default false
+   */
+  required?: boolean | undefined;
+  /**
+   * Shows the error styling.
+   * @default false
+   */
+  invalid?: boolean | undefined;
+  /**
+   * Accessible name when there is no visible label.
+   * @default ""
+   */
+  ariaLabel?: string | undefined;
+  /**
+   * Custom label content. Replaces `label`.
+   */
+  labelSlot?: import("@solidjs/web").JSX.Element | undefined;
+  /**
+   * Custom description content.
+   */
+  descriptionSlot?: import("@solidjs/web").JSX.Element | undefined;
+  /**
+   * Fires when the user toggles the check.
+   */
+  onUpdateChecked?: ((checked: "unchecked" | "checked" | "indeterminate") => void) | undefined;
+}
+// END GENERATED from spec/components/Checkbox.json

@@ -37,6 +37,20 @@ const OMIT_KEYS = [
   "aria-current",
 ] as const;
 
+const CURRENT_TYPES = ["page", "step", "location", "date", "time"] as const;
+function isCurrentType(value: unknown): value is (typeof CURRENT_TYPES)[number] {
+  return typeof value === "string" && (CURRENT_TYPES as readonly string[]).includes(value);
+}
+
+// Maps the banner's aria-current onto the link's current flag and aria-current value.
+function linkCurrent(value: unknown): {
+  current: boolean;
+  currentType: (typeof CURRENT_TYPES)[number] | undefined;
+} {
+  if (isCurrentType(value)) return { current: true, currentType: value };
+  return { current: value === true, currentType: undefined };
+}
+
 export const RLBanner: Component<RLBannerProps> = (props) => {
   const isLink = () => Boolean(props.href);
 
@@ -133,12 +147,8 @@ export const RLBanner: Component<RLBannerProps> = (props) => {
           rel: props.rel,
           active: props.active,
           disabled: props.disabled,
-          current:
-            typeof props["aria-current"] === "boolean"
-              ? props["aria-current"]
-                ? "true"
-                : "false"
-              : props["aria-current"],
+          current: linkCurrent(props["aria-current"]).current,
+          currentType: linkCurrent(props["aria-current"]).currentType,
         })
       : undefined,
   );

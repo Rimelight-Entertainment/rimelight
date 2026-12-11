@@ -11,3 +11,22 @@ export type RLIconProps = InferThemeProps<typeof RLIconTheme> & {
    */
   name: string;
 };
+
+// BEGIN GENERATED from spec/components/Icon.json (packages/design/generate.ts). Do not edit.
+/**
+ * Props of `Icon`, generated from spec/components/Icon.json.
+ * Every prop is optional. An unset prop takes its `@default`.
+ */
+export interface IconProps {
+  /**
+   * Icon name, `set:name` or a Rimelight name. Required.
+   * @default ""
+   */
+  name?: string | undefined;
+  /**
+   * Icon size token.
+   * @default "md"
+   */
+  size?: "xs" | "sm" | "md" | "lg" | "xl" | undefined;
+}
+// END GENERATED from spec/components/Icon.json

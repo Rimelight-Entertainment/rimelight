@@ -35,18 +35,50 @@
     {
       "name": "NavigationMenuItem",
       "fields": [
-        ["label", "string", "", "Link text, or group title when it has children."],
-        ["description", "string", "", "Second line in a panel."],
-        ["icon", "icon", "", "Icon before the label."],
-        ["href", "string", "", "Link target."],
-        ["active", "bool", false, "Forces the active state. Empty means follow the current path."],
-        ["panel", "string", "", "Key the `panel` slot reads to choose content."],
-        [
-          "children",
-          "[NavigationMenuItem]",
-          [],
-          "Child links. A child with children is a titled group."
-        ]
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Visible label of the link, or of the group title when the item has children."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "description": "Secondary text rendered under the label."
+        },
+        {
+          "name": "icon",
+          "type": "icon",
+          "description": "Icon name rendered before the label."
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "description": "Link target."
+        },
+        {
+          "name": "localize",
+          "type": {
+            "union": ["bool", "string"]
+          },
+          "description": "Localize this item's internal link. A locale code targets that locale; false keeps the href as-is. Default true."
+        },
+        {
+          "name": "active",
+          "type": "bool",
+          "description": "Forces the active state. When unset, the active state follows the current path."
+        },
+        {
+          "name": "panel",
+          "type": "string",
+          "description": "Key into the menu's panels prop. When set and a matching renderer exists, that renderer replaces the default child list as this item's (mega-menu) panel."
+        },
+        {
+          "name": "children",
+          "type": {
+            "list": "NavigationMenuItem"
+          },
+          "description": "Child links. A child that has its own children renders as a titled group."
+        }
       ]
     }
   ],

@@ -485,7 +485,7 @@ export const buttonAudit: ComponentAuditDefinition = {
       criterion: "Exclusively named exports",
       status: "pass",
       notes:
-        "RLButton, RLButtonProps, ButtonClickHandler and button.helpers exports are all named.",
+        "RLButton, ButtonWebProps, ButtonClickHandler and button.helpers exports are all named.",
     },
     {
       criterion: "Audited components render bare (no harness wrappers)",

@@ -10,8 +10,7 @@ import { renderSlot } from "../../slot";
 const OMIT_KEYS = [
   "items",
   "value",
-  "defaultValue",
-  "onValueChange",
+  "onUpdateValue",
   "linear",
   "disabled",
   "onNext",
@@ -32,8 +31,8 @@ export const RLStepper: Component<RLStepperProps> = (props) => {
 
   const [currentValue, setCurrentValue] = createControllable<string | number>(
     () => props.value,
-    props.defaultValue ?? (props.items?.[0] ? itemValue(props.items[0], 0) : 0),
-    props.onValueChange,
+    props.items?.[0] ? itemValue(props.items[0], 0) : 0,
+    props.onUpdateValue,
   );
 
   const currentIndex = (): number => {

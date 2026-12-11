@@ -18,7 +18,7 @@
       "name": "value",
       "type": "string",
       "default": "",
-      "description": "Selected value. Empty means nothing is selected. Controlled with `valueChange`."
+      "description": "Selected value. Empty means nothing is selected. Controlled with `onUpdateValue`."
     },
     {
       "name": "name",
@@ -89,7 +89,7 @@
   "slots": [],
   "events": [
     {
-      "name": "valueChange",
+      "name": "updateValue",
       "args": ["value: string"],
       "description": "Fires when the selection changes."
     }
@@ -97,7 +97,7 @@
   "controlled": [
     {
       "prop": "value",
-      "event": "valueChange",
+      "event": "updateValue",
       "default": ""
     }
   ],

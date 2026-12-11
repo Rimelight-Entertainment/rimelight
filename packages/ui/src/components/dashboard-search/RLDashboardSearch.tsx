@@ -6,18 +6,14 @@ import { RLButton } from "../button/RLButton";
 import { uiT } from "../../locale";
 import { createControllable } from "../../controllable";
 
-const OMIT_KEYS = ["open", "defaultOpen", "onOpenChange"] as const;
+const OMIT_KEYS = ["open", "onUpdateOpen"] as const;
 
 export const RLDashboardSearch: Component<RLDashboardSearchProps> = (props) => {
   const { Tag, classes, rest, children, theme } = RLDashboardSearchTheme.setup(props, {
     omit: OMIT_KEYS,
   });
 
-  const [isOpen, setOpen] = createControllable(
-    () => props.open,
-    props.defaultOpen ?? false,
-    props.onOpenChange,
-  );
+  const [isOpen, setOpen] = createControllable(() => props.open, false, props.onUpdateOpen);
   let inputRef: HTMLInputElement | null = null;
 
   const setOpenState = (open: boolean) => {

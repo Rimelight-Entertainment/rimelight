@@ -9,3 +9,25 @@ export type RLGridProps = Omit<InferThemeProps<typeof RLGridTheme>, "cols"> & {
    */
   cols?: 1 | 2 | 3 | 4 | 5 | 6;
 };
+
+// BEGIN GENERATED from spec/components/Grid.json (packages/design/generate.ts). Do not edit.
+/**
+ * Props of `Grid`, generated from spec/components/Grid.json.
+ * Every prop is optional. An unset prop takes its `@default`.
+ */
+export interface GridProps {
+  /**
+   * Number of columns at the largest breakpoint.
+   * @default 2
+   */
+  cols?: string | undefined;
+  /**
+   * @default "md"
+   */
+  gap?: "none" | "xs" | "sm" | "md" | "lg" | "xl" | undefined;
+  /**
+   * @default false
+   */
+  stagger?: boolean | undefined;
+}
+// END GENERATED from spec/components/Grid.json

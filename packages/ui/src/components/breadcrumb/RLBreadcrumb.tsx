@@ -10,7 +10,7 @@ import type {
   RLBreadcrumbProps,
 } from "./breadcrumb.types";
 import { RLBreadcrumbTheme } from "../../themes.generated";
-import type { RLAvatarProps } from "../avatar/avatar.types";
+import type { AvatarProps } from "../avatar/avatar.types";
 import { RLIcon } from "../icon/RLIcon";
 import { RLAvatar } from "../avatar/RLAvatar";
 import { RLButton } from "../button/RLButton";
@@ -20,7 +20,7 @@ import { renderSlot } from "../../slot";
 
 const OMIT_KEYS = ["items", "separatorIcon", "labelKey", "maxVisible", "itemAttrs"] as const;
 
-const avatarProps = (avatar: RLAvatarProps | string): RLAvatarProps =>
+const avatarProps = (avatar: AvatarProps | string): AvatarProps =>
   typeof avatar === "string" ? { src: avatar } : avatar;
 
 export const RLBreadcrumb = <T extends BreadcrumbItem = BreadcrumbItem>(
@@ -91,7 +91,7 @@ export const RLBreadcrumb = <T extends BreadcrumbItem = BreadcrumbItem>(
     return {
       ...base,
       ...item.ui,
-      ...(item.class ? { link: [base?.link, item.ui?.link, item.class] } : {}),
+      ...(item.class ? { link: [base?.link, item.ui?.["link"], item.class] } : {}),
     };
   };
 
@@ -252,6 +252,7 @@ export const RLBreadcrumb = <T extends BreadcrumbItem = BreadcrumbItem>(
               rel={item.rel}
               external={item.external}
               active={state.active}
+              current={state.active}
               disabled={state.disabled}
               noExternalIcon
               localize={false}

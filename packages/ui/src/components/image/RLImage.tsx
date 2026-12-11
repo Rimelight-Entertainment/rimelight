@@ -37,7 +37,7 @@ const OMIT_KEYS = [
   "metaSize",
   "metaAlt",
   "metaDownload",
-  "onOpenChange",
+  "onUpdateOpen",
 ] as const;
 
 export const RLImage: Component<RLImageProps> = (props) => {
@@ -92,7 +92,7 @@ export const RLImage: Component<RLImageProps> = (props) => {
   const [open, setOpen] = createControllable(
     () => props.open,
     false,
-    (next) => props.onOpenChange?.(next),
+    (next) => props.onUpdateOpen?.(next),
   );
   const [zoom, setZoom] = createSignal(false);
   const [metaSizeTxt, setMetaSizeTxt] = createSignal(

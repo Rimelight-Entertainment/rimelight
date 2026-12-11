@@ -30,7 +30,6 @@ import { uiT } from "../../locale";
 const OMIT_KEYS = [
   "orientation",
   "value",
-  "defaultValue",
   "disabled",
   "keyboardDelta",
   "panels",
@@ -39,7 +38,7 @@ const OMIT_KEYS = [
   "intersection",
   "handleIcon",
   "translations",
-  "onValueChange",
+  "onUpdateValue",
   "onResizeStart",
   "onResizeEnd",
   "onHandleKeyDown",
@@ -49,12 +48,10 @@ const OMIT_KEYS = [
 const PANEL_ITEM_KEYS = new Set([
   "id",
   "children",
-  "defaultSize",
   "min",
   "max",
   "collapsible",
   "collapsibleMin",
-  "defaultCollapsed",
   "collapsed",
   "onCollapse",
   "onExpand",
@@ -187,16 +184,14 @@ export const RLSplitter: Component<RLSplitterProps> = (props) => {
     if (kids.length > 0) {
       return kids.map((kid) => ({ children: kid }));
     }
-    const count = props.value?.length ?? props.defaultValue?.length ?? 2;
+    const count = props.value?.length ?? 2;
     return Array.from({ length: Math.max(1, count) }, () => ({}));
   });
 
   let rootRef: HTMLDivElement | undefined;
   const [measuredSize, setMeasuredSize] = createSignal(0);
 
-  const fallbackTotalPx = createMemo(() =>
-    inferFallbackTotalPx(props.value ?? props.defaultValue, false),
-  );
+  const fallbackTotalPx = createMemo(() => inferFallbackTotalPx(props.value, false));
 
   const getTotalPx = (): number => {
     const domSize = rootRef ? (isHorizontal() ? rootRef.clientWidth : rootRef.clientHeight) : 0;
@@ -235,8 +230,7 @@ export const RLSplitter: Component<RLSplitterProps> = (props) => {
     if (panel.collapsed !== undefined) return panel.collapsed;
     const map = internalCollapsed();
     if (idx in map) return Boolean(map[idx]);
-    if (panel.defaultCollapsed) return true;
-    const rawSource = props.value ?? props.defaultValue;
+    const rawSource = props.value;
     if (rawSource && rawSource[idx] !== undefined) {
       const totalPx = getTotalPx();
       const valPx = resolveValuePx(rawSource[idx], totalPx, false);
@@ -319,7 +313,7 @@ export const RLSplitter: Component<RLSplitterProps> = (props) => {
       if (b.collapsible && isCol) {
         return b.collapsibleMinPx;
       }
-      const rawVal = rawInput?.[idx] ?? panels[idx]?.defaultSize;
+      const rawVal = rawInput?.[idx];
       return resolveValuePx(rawVal, totalPx, isLegacyPct);
     });
 
@@ -384,7 +378,7 @@ export const RLSplitter: Component<RLSplitterProps> = (props) => {
 
   const computeInitialRatios = (): number[] => {
     const total = fallbackTotalPx();
-    const raw = props.value ?? props.defaultValue;
+    const raw = props.value;
     const px = normalizeSizesToTotal(raw, false, total);
     return px.map((v) => (total > 0 ? (v / total) * 100 : 100 / Math.max(1, px.length)));
   };
@@ -424,7 +418,7 @@ export const RLSplitter: Component<RLSplitterProps> = (props) => {
       setInternalPcts(pcts);
     }
     const rounded = nextPx.map((v) => Math.round(v));
-    props.onValueChange?.(rounded);
+    props.onUpdateValue?.(rounded);
   };
 
   const setCollapsedState = (panelIdx: number, collapsed: boolean, reportedPx: number) => {

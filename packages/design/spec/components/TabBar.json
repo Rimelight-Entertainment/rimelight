@@ -14,10 +14,7 @@
   "controlled": [],
   "theme": null,
   "seed": {
-    "slintProps": [
-      "items",
-      "selected"
-    ],
+    "slintProps": ["items", "selected"],
     "notes": "Slint-only bar of tabs."
   }
 }

@@ -28,9 +28,7 @@
   "events": [],
   "controlled": [],
   "theme": {
-    "slots": [
-      "root"
-    ],
+    "slots": ["root"],
     "base": {
       "root": "flex h-full min-h-0 w-full flex-col"
     },

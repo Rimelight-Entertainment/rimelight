@@ -58,11 +58,17 @@
     },
     {
       "name": "current",
+      "type": "bool",
+      "default": false,
+      "description": "Marks the link as the current item. Sets `aria-current` to `currentType`."
+    },
+    {
+      "name": "currentType",
       "type": {
-        "enum": ["page", "step", "location", "date", "time", "true", "false"]
+        "enum": ["page", "step", "location", "date", "time"]
       },
       "default": "page",
-      "description": "Value of `aria-current` when current."
+      "description": "Value of `aria-current` when `current` is true."
     },
     {
       "name": "active",

@@ -13,24 +13,19 @@ import { renderSlot } from "../../slot";
 import { RLIcon } from "../icon/RLIcon";
 import { RLContextMenuTheme } from "../../themes.generated";
 import type {
-  ContextMenuActionItem,
-  ContextMenuCheckboxItem,
   ContextMenuCoords,
-  ContextMenuGroupItem,
-  ContextMenuItem,
   ContextMenuItemRenderArgs,
   ContextMenuItems,
   ContextMenuLayerProps,
-  ContextMenuRadioItem,
   ContextMenuSection,
   RLContextMenuProps,
 } from "./context-menu.types";
+import type { MenuItem } from "../dropdown-menu/dropdown-menu.types";
 
 const OMIT_KEYS = [
   "align",
-  "defaultOpen",
   "open",
-  "onOpenChange",
+  "onUpdateOpen",
   "disabled",
   "gutter",
   "id",
@@ -55,7 +50,7 @@ function normalizeMenuSections(items: ContextMenuItems | undefined): ContextMenu
 
   if (Array.isArray(items[0])) {
     const sections: ContextMenuSection[] = [];
-    const groups = items as ContextMenuItem[][];
+    const groups = items as MenuItem[][];
     for (let i = 0; i < groups.length; i++) {
       const groupItems = groups[i];
       if (!groupItems || groupItems.length === 0) continue;
@@ -70,9 +65,9 @@ function normalizeMenuSections(items: ContextMenuItems | undefined): ContextMenu
     return sections;
   }
 
-  const flat = items as ContextMenuItem[];
+  const flat = items as MenuItem[];
   const sections: ContextMenuSection[] = [];
-  let currentUngrouped: ContextMenuItem[] = [];
+  let currentUngrouped: MenuItem[] = [];
 
   const flushUngrouped = () => {
     if (currentUngrouped.length > 0) {
@@ -87,16 +82,16 @@ function normalizeMenuSections(items: ContextMenuItems | undefined): ContextMenu
   for (let i = 0; i < flat.length; i++) {
     const it = flat[i];
     if (!it) continue;
-    if (it.type === "separator") {
+    if (it.kind === "separator") {
       flushUngrouped();
       sections.push({ type: "separator" });
-    } else if (it.type === "group") {
+    } else if (it.kind === "group") {
       flushUngrouped();
-      const grp = it as ContextMenuGroupItem;
+      const grp = it as MenuItem;
       sections.push({
         type: "group",
         label: grp.label,
-        items: grp.items ?? [],
+        items: (grp.children ?? []).flat(),
       });
     } else {
       currentUngrouped.push(it);
@@ -119,7 +114,7 @@ const MenuLayer: Component<ContextMenuLayerProps> = (props) => {
   >({});
 
   const flatItems = createMemo(() => {
-    const list: Array<{ item: ContextMenuItem; flatIndex: number }> = [];
+    const list: Array<{ item: MenuItem; flatIndex: number }> = [];
     let counter = 0;
     for (const section of props.sections) {
       if (section.type === "group" && section.items) {
@@ -142,7 +137,7 @@ const MenuLayer: Component<ContextMenuLayerProps> = (props) => {
     for (let attempts = 0; attempts < items.length; attempts++) {
       next = (next + step + items.length) % items.length;
       const candidate = items[next];
-      if (candidate && !candidate.item.disabled && candidate.item.type !== "separator") {
+      if (candidate && !candidate.item.disabled && candidate.item.kind !== "separator") {
         setHighlightedIndex(candidate.flatIndex);
         itemEls.get(candidate.flatIndex)?.focus();
         return;
@@ -150,53 +145,53 @@ const MenuLayer: Component<ContextMenuLayerProps> = (props) => {
     }
   };
 
-  const hasSubmenu = (item: ContextMenuItem): boolean => {
-    if (item.type && item.type !== "item") return false;
-    const act = item as ContextMenuActionItem;
+  const hasSubmenu = (item: MenuItem): boolean => {
+    if (item.kind && item.kind !== "action") return false;
+    const act = item as MenuItem;
     return Array.isArray(act.children) && act.children.length > 0;
   };
 
-  const isSubmenuOpenFor = (item: ContextMenuItem, flatIdx: number): boolean => {
+  const isSubmenuOpenFor = (item: MenuItem, flatIdx: number): boolean => {
     if (!hasSubmenu(item)) return false;
-    const act = item as ContextMenuActionItem;
+    const act = item as MenuItem;
     if (act.open !== undefined) return Boolean(act.open);
     return openSubmenuIndex() === flatIdx;
   };
 
-  const setSubmenuOpenFor = (item: ContextMenuItem, flatIdx: number, nextOpen: boolean) => {
+  const setSubmenuOpenFor = (item: MenuItem, flatIdx: number, nextOpen: boolean) => {
     if (!hasSubmenu(item)) return;
-    const act = item as ContextMenuActionItem;
+    const act = item as MenuItem;
     if (act.open === undefined) {
       setOpenSubmenuIndex(
         nextOpen ? flatIdx : openSubmenuIndex() === flatIdx ? null : openSubmenuIndex(),
       );
     }
-    act.onOpenChange?.(nextOpen);
+    act.onUpdateOpen?.(nextOpen);
   };
 
-  const isItemChecked = (item: ContextMenuItem, flatIdx: number): boolean => {
-    if (item.type === "checkbox") {
-      const cb = item as ContextMenuCheckboxItem;
+  const isItemChecked = (item: MenuItem, flatIdx: number): boolean => {
+    if (item.kind === "checkbox") {
+      const cb = item as MenuItem;
       if (cb.checked !== undefined) return Boolean(cb.checked);
       const map = uncontrolledChecked();
       if (flatIdx in map) return Boolean(map[flatIdx]);
-      return Boolean(cb.defaultChecked);
+      return false;
     }
-    if (item.type === "radio") {
-      const rd = item as ContextMenuRadioItem;
+    if (item.kind === "radio") {
+      const rd = item as MenuItem;
       if (rd.checked !== undefined) return Boolean(rd.checked);
       const grp = rd.group ?? "__default__";
       const map = uncontrolledRadioGroups();
       if (grp in map && rd.value !== undefined) {
         return map[grp] === rd.value;
       }
-      return Boolean(rd.defaultChecked);
+      return false;
     }
     return false;
   };
 
-  const activateItem = (item: ContextMenuItem, flatIdx: number, e?: Event) => {
-    if (item.disabled || item.type === "separator" || item.type === "group") return;
+  const activateItem = (item: MenuItem, flatIdx: number, e: Event = new Event("select")) => {
+    if (item.disabled || item.kind === "separator" || item.kind === "group") return;
 
     if (hasSubmenu(item)) {
       setSubmenuOpenFor(item, flatIdx, true);
@@ -204,27 +199,27 @@ const MenuLayer: Component<ContextMenuLayerProps> = (props) => {
       return;
     }
 
-    if (item.type === "checkbox") {
+    if (item.kind === "checkbox") {
       const cb = item;
       const next = !isItemChecked(cb, flatIdx);
       if (cb.checked === undefined) {
         setUncontrolledChecked((prev) => ({ ...prev, [flatIdx]: next }));
       }
-      cb.onCheckedChange?.(next);
+      cb.onUpdateChecked?.(next);
       cb.onSelect?.(e);
       props.closeRoot();
       return;
     }
 
-    if (item.type === "radio") {
+    if (item.kind === "radio") {
       const rd = item;
       const grp = rd.group ?? "__default__";
       const val = rd.value ?? "";
       if (rd.checked === undefined) {
         setUncontrolledRadioGroups((prev) => ({ ...prev, [grp]: val }));
       }
-      rd.onValueChange?.(val);
-      rd.onCheckedChange?.(true);
+      rd.onUpdateValue?.(val);
+      rd.onUpdateChecked?.(true);
       rd.onSelect?.(e);
       props.closeRoot();
       return;
@@ -276,8 +271,8 @@ const MenuLayer: Component<ContextMenuLayerProps> = (props) => {
     }
   };
 
-  const renderItem = (item: ContextMenuItem, flatIdx: number) => {
-    if (item.type === "separator") {
+  const renderItem = (item: MenuItem, flatIdx: number) => {
+    if (item.kind === "separator") {
       return <div role="separator" data-slot="separator" class={props.menuClasses().separator} />;
     }
 
@@ -287,7 +282,7 @@ const MenuLayer: Component<ContextMenuLayerProps> = (props) => {
     const isSelected = () => isItemChecked(item, flatIdx);
     const isSubmenu = () => hasSubmenu(item);
     const isSubOpen = () => isSubmenuOpenFor(item, flatIdx);
-    const isCheckable = () => item.type === "checkbox" || item.type === "radio";
+    const isCheckable = () => item.kind === "checkbox" || item.kind === "radio";
 
     const itemSlot = props.renderItem;
     if (itemSlot) {
@@ -304,25 +299,25 @@ const MenuLayer: Component<ContextMenuLayerProps> = (props) => {
     }
 
     const role = () => {
-      if (item.type === "checkbox") return "menuitemcheckbox";
-      if (item.type === "radio") return "menuitemradio";
+      if (item.kind === "checkbox") return "menuitemcheckbox";
+      if (item.kind === "radio") return "menuitemradio";
       return "menuitem";
     };
 
-    const leadingIcon = (): JSX.Element | string | undefined => item.iconSlot ?? item.icon;
+    // A row's leading element: its own iconSlot, else its icon name, else the itemIconSlot render function.
+    const hasLeadingIcon = (): boolean =>
+      item.iconSlot !== undefined || Boolean(item.icon) || props.renderIcon !== undefined;
 
     const renderLeadingIcon = (): JSX.Element => {
-      const leading = leadingIcon();
-      if (typeof leading === "string") {
-        return (
-          <RLIcon
-            name={leading}
-            class={props.menuClasses().itemLeadingIcon}
-            data-slot="item-leading-icon"
-          />
-        );
-      }
-      return leading;
+      if (item.iconSlot !== undefined) return item.iconSlot;
+      if (!item.icon && props.renderIcon) return props.renderIcon(item);
+      return (
+        <RLIcon
+          name={item.icon ?? ""}
+          class={props.menuClasses().itemLeadingIcon}
+          data-slot="item-leading-icon"
+        />
+      );
     };
 
     return (
@@ -361,10 +356,10 @@ const MenuLayer: Component<ContextMenuLayerProps> = (props) => {
           }}
         >
           {/* Leading Icon / Check Indicator */}
-          <Show when={leadingIcon() || isCheckable()}>
+          <Show when={hasLeadingIcon() || isCheckable()}>
             <span class={props.menuClasses().itemLeading} data-slot="item-leading">
               <Show
-                when={leadingIcon()}
+                when={hasLeadingIcon()}
                 fallback={
                   <Show when={isSelected()}>
                     <RLIcon
@@ -429,11 +424,12 @@ const MenuLayer: Component<ContextMenuLayerProps> = (props) => {
           >
             <div class={props.menuClasses().body} data-slot="body" role="menu" tabindex={-1}>
               <MenuLayer
-                sections={normalizeMenuSections((item as ContextMenuActionItem).children)}
+                sections={normalizeMenuSections((item as MenuItem).children)}
                 menuClasses={props.menuClasses}
                 checkedIcon={props.checkedIcon}
                 submenuIcon={props.submenuIcon}
                 renderItem={props.renderItem}
+                renderIcon={props.renderIcon}
                 isSubmenu={true}
                 closeLayer={() => setSubmenuOpenFor(item, flatIdx, false)}
                 closeRoot={props.closeRoot}
@@ -486,17 +482,20 @@ export const RLContextMenu: Component<RLContextMenuProps> = (props) => {
     theme,
   } = RLContextMenuTheme.setup(props, {
     omit: OMIT_KEYS,
-    slots: ["topSlot", "bottomSlot", "itemSlot", "triggerSlot", "bodySlot"] as const,
+    slots: [
+      "topSlot",
+      "bottomSlot",
+      "itemSlot",
+      "itemIconSlot",
+      "triggerSlot",
+      "bodySlot",
+    ] as const,
     variants: () => ({
       size: props.size ?? "md",
     }),
   });
 
-  const [isOpen, setOpen] = createControllable(
-    () => props.open,
-    props.defaultOpen ?? false,
-    props.onOpenChange,
-  );
+  const [isOpen, setOpen] = createControllable(() => props.open, false, props.onUpdateOpen);
 
   const [coords, setCoords] = createSignal<ContextMenuCoords>({ x: 0, y: 0 });
 
@@ -715,6 +714,7 @@ export const RLContextMenu: Component<RLContextMenuProps> = (props) => {
               checkedIcon={checkedIcon}
               submenuIcon={submenuIcon}
               renderItem={slots.itemSlot()}
+              renderIcon={slots.itemIconSlot()}
               closeRoot={closeMenu}
             />
           </Show>

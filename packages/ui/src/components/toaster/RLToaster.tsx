@@ -1,6 +1,5 @@
 import type { Component } from "solid-js";
 import type { RLToasterProps } from "./toaster.types";
-import type { ThemeColor } from "../../types";
 import { RLToasterTheme } from "../../themes.generated";
 import { For, onSettled } from "solid-js";
 import { toasts, removeToast, addToast, type ToastItem } from "../toast/store";
@@ -25,7 +24,7 @@ export const RLToaster: Component<RLToasterProps> = (props) => {
     const url = new URL(window.location.href);
     let toastTitle = url.searchParams.get("toast_title");
     const toastDesc = url.searchParams.get("toast_desc") ?? undefined;
-    const toastColor = (url.searchParams.get("toast_color") || "success") as ThemeColor;
+    const toastColor = (url.searchParams.get("toast_color") || "success") as ToastItem["color"];
 
     if (!toastTitle) {
       if (url.searchParams.has("signed_in")) {

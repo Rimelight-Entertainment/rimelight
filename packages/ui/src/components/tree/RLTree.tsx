@@ -1,5 +1,5 @@
 import { For, Show, type Component } from "solid-js";
-import type { RLTreeProps, TreeItem, TreeSlotContext } from "./tree.types";
+import type { RLTreeProps, TreeItem } from "./tree.types";
 import { RLTreeTheme } from "../../themes.generated";
 import { RLIcon } from "../icon/RLIcon";
 import { RLButton } from "../button/RLButton";
@@ -10,13 +10,18 @@ import { uiT } from "../../locale";
 const OMIT_KEYS = [
   "items",
   "value",
-  "onValueChange",
+  "onUpdateValue",
   "expanded",
-  "defaultExpanded",
-  "onExpandedChange",
+  "onUpdateExpanded",
   "itemAttrs",
   "itemClass",
 ] as const;
+
+// The item as the callbacks see it: its depth is a field of the item.
+const withDepth = (node: { item: TreeItem; depth: number }): TreeItem => ({
+  ...node.item,
+  depth: node.depth,
+});
 
 export const RLTree: Component<RLTreeProps> = (props) => {
   const { Tag, classes, rest, slots, children, theme } = RLTreeTheme.setup(props, {
@@ -25,25 +30,23 @@ export const RLTree: Component<RLTreeProps> = (props) => {
   });
   const [expanded, setExpanded] = createControllable<string[]>(
     () => props.expanded,
-    props.defaultExpanded ?? [],
-    (next) => props.onExpandedChange?.(next),
+    [],
+    (next) => props.onUpdateExpanded?.(next),
   );
   const isOpen = (id: string) => expanded().includes(id);
   const toggle = (id: string) =>
     setExpanded(isOpen(id) ? expanded().filter((x) => x !== id) : [...expanded(), id]);
   const select = (item: TreeItem) => {
-    if (!item.disabled) props.onValueChange?.(item.id);
+    if (!item.disabled) props.onUpdateValue?.(item.id);
   };
 
-  const Node: Component<TreeSlotContext> = (node) => {
+  const Node: Component<{ item: TreeItem; depth: number }> = (node) => {
     const hasChildren = () => (node.item.children?.length ?? 0) > 0;
     const selected = () => props.value === node.item.id;
     return (
       <div class={classes().item} data-slot="item" role="none">
         <div
-          class={[classes().row, props.itemClass?.(node.item, node.depth)]
-            .filter(Boolean)
-            .join(" ")}
+          class={[classes().row, props.itemClass?.(withDepth(node))].filter(Boolean).join(" ")}
           style={{ "--rl-tree-indent": `${node.depth * 12 + 4}px` }}
           data-slot="row"
           data-disabled={node.item.disabled ? "" : undefined}
@@ -52,7 +55,7 @@ export const RLTree: Component<RLTreeProps> = (props) => {
           aria-selected={selected() ? "true" : "false"}
           aria-expanded={hasChildren() ? (isOpen(node.item.id) ? "true" : "false") : undefined}
           aria-disabled={node.item.disabled ? "true" : undefined}
-          {...(props.itemAttrs?.(node.item, node.depth) ?? {})}
+          {...(props.itemAttrs?.(withDepth(node)) ?? {})}
         >
           <RLButton
             variant="ghost"
@@ -94,7 +97,7 @@ export const RLTree: Component<RLTreeProps> = (props) => {
               </RLButton>
             }
           >
-            {renderSlot(slots.itemSlot(), { item: node.item, depth: node.depth })}
+            {renderSlot(slots.itemSlot(), { item: withDepth(node) })}
           </Show>
         </div>
         <Show when={hasChildren() && isOpen(node.item.id)}>

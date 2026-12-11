@@ -96,12 +96,12 @@ export const colorAreaAudit: ComponentAuditDefinition = {
     {
       id: "controlled-value",
       title: "Controlled value",
-      description: "Hex value controlled through value and onValueChange.",
+      description: "Hex value controlled through value and onUpdateValue.",
       render: () => {
         const [value, setValue] = createSignal("#3b82f6");
         return (
           <div class="flex flex-col gap-2">
-            <RLColorArea value={value()} onValueChange={setValue} aria-label="Controlled" />
+            <RLColorArea value={value()} onUpdateValue={setValue} aria-label="Controlled" />
             <span class="text-xs font-mono text-muted">{value()}</span>
           </div>
         );
@@ -111,7 +111,7 @@ export const colorAreaAudit: ComponentAuditDefinition = {
       id: "default-value",
       title: "Default value",
       description: "Uncontrolled initial hex value.",
-      render: () => <RLColorArea defaultValue="#22c55e" aria-label="Default value" />,
+      render: () => <RLColorArea value="#22c55e" aria-label="Default value" />,
     },
     {
       id: "disabled",

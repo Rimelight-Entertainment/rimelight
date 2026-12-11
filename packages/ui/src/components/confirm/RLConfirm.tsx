@@ -16,14 +16,13 @@ const OMIT_KEYS = [
   "cancelLabel",
   "triggerLabel",
   "open",
-  "defaultOpen",
   "size",
   "dismissible",
   "portal",
   "transition",
   "lockScroll",
   "unmountOnHide",
-  "onOpenChange",
+  "onUpdateOpen",
   "onConfirm",
   "onCancel",
 ] as const;
@@ -34,11 +33,7 @@ export const RLConfirm: Component<RLConfirmProps> = (props) => {
     slots: ["triggerSlot", "titleSlot", "descriptionSlot", "footerSlot"] as const,
   });
 
-  const [isOpen, setOpen] = createControllable(
-    () => props.open,
-    props.defaultOpen ?? false,
-    props.onOpenChange,
-  );
+  const [isOpen, setOpen] = createControllable(() => props.open, false, props.onUpdateOpen);
 
   const cancelText = () => props.cancelLabel ?? uiT("confirm.cancel");
   const actionText = () => props.actionLabel ?? uiT("confirm.confirm");
@@ -115,7 +110,7 @@ export const RLConfirm: Component<RLConfirmProps> = (props) => {
       footerSlot={renderFooter}
       class={classes().root}
       ui={ui()}
-      onOpenChange={handleOpenChange}
+      onUpdateOpen={handleOpenChange}
       {...rest}
     >
       {children()}

@@ -11,7 +11,7 @@ import type { RLErrorBoundaryTheme } from "../../themes.generated";
  */
 export type RLErrorBoundaryProps = Omit<
   InferThemeProps<typeof RLErrorBoundaryTheme>,
-  "children"
+  "children" | "onError"
 > & {
   /**
    * Content to protect. Any error thrown while rendering it (including rejected
@@ -34,16 +34,16 @@ export type RLErrorBoundaryProps = Omit<
   resetKey?: unknown;
 
   /**
-   * Called once per caught error, e.g. to report it.
-   * @default console.error
-   */
-  onError?: (error: unknown) => void;
-
-  /**
    * Props forwarded to the default `RLError` (`fullscreen`, `color`, …).
    * @default undefined
    */
   errorProps?: Omit<RLErrorProps, "error">;
+
+  /**
+   * Called once per caught error, e.g. to report it. When no handler is set, the web
+   * component logs the error to the console.
+   */
+  onError?: (message: string, error: unknown) => void;
 
   /**
    * Label of the retry button shown for 5xx errors.
@@ -63,3 +63,49 @@ export type RLErrorBoundaryProps = Omit<
    */
   homeHref?: string;
 };
+
+// BEGIN GENERATED from spec/components/ErrorBoundary.json (packages/design/generate.ts). Do not edit.
+/**
+ * Props of `ErrorBoundary`, generated from spec/components/ErrorBoundary.json.
+ * Every prop is optional. An unset prop takes its `@default`.
+ */
+export interface ErrorBoundaryProps {
+  /**
+   * When this value changes while an error is shown, the boundary resets. Pass the route pathname so navigating away clears the error.
+   * @default null
+   */
+  resetKey?: string | undefined;
+  /**
+   * Props forwarded to the default `RLError` (`fullscreen`, `color`, …).
+   * @default null
+   */
+  errorProps?: string | undefined;
+  /**
+   * Label of the retry button shown for 5xx errors.
+   * @default null
+   */
+  retryLabel?: string | undefined;
+  /**
+   * Label of the home button.
+   * @default null
+   */
+  homeLabel?: string | undefined;
+  /**
+   * Target of the home button, localized automatically.
+   * @default "/"
+   */
+  homeHref?: string | undefined;
+  /**
+   * Content to protect. Any error thrown while rendering it (including rejected async reads) is caught here.
+   */
+  children?: import("@solidjs/web").JSX.Element | undefined;
+  /**
+   * Fully custom fallback. Receives `{ error, reset }`, where `reset` re-runs the children. When omitted, `RLError` is rendered.
+   */
+  onFallbackSlot?: (() => void) | undefined;
+  /**
+   * Called once per caught error, e.g. to report it. When no handler is set, the web component logs the error to the console.
+   */
+  onError?: ((message: string) => void) | undefined;
+}
+// END GENERATED from spec/components/ErrorBoundary.json

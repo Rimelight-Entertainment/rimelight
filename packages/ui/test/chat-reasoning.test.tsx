@@ -28,8 +28,8 @@ describe("RLChatReasoning", () => {
       expect(html).toContain("Thought process");
     });
 
-    it("opens the block when defaultOpen is set", () => {
-      const html = render(() => <RLChatReasoning defaultOpen />);
+    it("opens the block when open is set", () => {
+      const html = render(() => <RLChatReasoning open />);
       expect(html).toMatch(/<details[^>]*\sopen/);
     });
 

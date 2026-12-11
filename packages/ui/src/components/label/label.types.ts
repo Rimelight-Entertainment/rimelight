@@ -13,3 +13,26 @@ export type RLLabelProps = InferThemeProps<typeof RLLabelTheme> & {
    */
   disabled?: boolean | undefined;
 };
+
+// BEGIN GENERATED from spec/components/Label.json (packages/design/generate.ts). Do not edit.
+/**
+ * Props of `Label`, generated from spec/components/Label.json.
+ * Every prop is optional. An unset prop takes its `@default`.
+ */
+export interface LabelProps {
+  /**
+   * Id of the control this label names.
+   * @default ""
+   */
+  for?: string | undefined;
+  /**
+   * Size token.
+   * @default "md"
+   */
+  size?: "xs" | "sm" | "md" | "lg" | "xl" | undefined;
+  /**
+   * Label text.
+   */
+  children?: import("@solidjs/web").JSX.Element | undefined;
+}
+// END GENERATED from spec/components/Label.json

@@ -11,14 +11,9 @@ export type RLTextareaProps = Omit<
    */
   value?: string | undefined;
   /**
-   * Initial text when uncontrolled.
-   * @default ""
-   */
-  defaultValue?: string | undefined;
-  /**
    * Called with the next text on each input.
    */
-  onValueChange?: (value: string) => void;
+  onUpdateValue?: (value: string) => void;
   /**
    * Shows the error styling.
    * @default false
@@ -72,3 +67,89 @@ export type RLTextareaProps = Omit<
   /** Native keydown event on the textarea. */
   onKeyDown?: (event: KeyboardEvent & { currentTarget: HTMLTextAreaElement }) => void;
 };
+
+// BEGIN GENERATED from spec/components/Textarea.json (packages/design/generate.ts). Do not edit.
+/**
+ * Props of `Textarea`, generated from spec/components/Textarea.json.
+ * Every prop is optional. An unset prop takes its `@default`.
+ */
+export interface TextareaProps {
+  /**
+   * Current text. Controlled with `onUpdateValue`.
+   * @default ""
+   */
+  value?: string | undefined;
+  /**
+   * Hint shown while empty.
+   * @default ""
+   */
+  placeholder?: string | undefined;
+  /**
+   * Form field name.
+   * @default ""
+   */
+  name?: string | undefined;
+  /**
+   * Visible rows. With `autoGrow`, the minimum height.
+   * @default 4
+   */
+  rows?: number | undefined;
+  /**
+   * Most rows the field grows to when `autoGrow` is set.
+   * @default 8
+   */
+  maxRows?: number | undefined;
+  /**
+   * Grows with its content up to `maxRows`.
+   * @default false
+   */
+  autoGrow?: boolean | undefined;
+  /**
+   * Enter submits and Shift+Enter inserts a newline. Used by chat composers.
+   * @default false
+   */
+  submitOnEnter?: boolean | undefined;
+  /**
+   * Text size and padding token.
+   * @default "md"
+   */
+  size?: "xs" | "sm" | "md" | "lg" | "xl" | undefined;
+  /**
+   * Shows the error styling.
+   * @default false
+   */
+  invalid?: boolean | undefined;
+  /**
+   * Blocks editing.
+   * @default false
+   */
+  disabled?: boolean | undefined;
+  /**
+   * Shows the value but blocks editing.
+   * @default false
+   */
+  readonly?: boolean | undefined;
+  /**
+   * Marks the field as required for the form.
+   * @default false
+   */
+  required?: boolean | undefined;
+  /**
+   * Accessible name.
+   * @default ""
+   */
+  ariaLabel?: string | undefined;
+  /**
+   * Fires on each edit.
+   */
+  onUpdateValue?: ((value: string) => void) | undefined;
+  /**
+   * Fires on Enter when `submitOnEnter` is set.
+   */
+  onSubmit?: ((value: string) => void) | undefined;
+  /**
+   * Fires on Escape.
+   */
+  onCancel?: (() => void) | undefined;
+}
+// END GENERATED from spec/components/Textarea.json

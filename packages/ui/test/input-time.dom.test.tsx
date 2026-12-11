@@ -38,19 +38,19 @@ describe("RLInputTime", () => {
       expect(input(root)?.value).toBe("10:30");
     });
 
-    it("renders defaultValue when no value is controlled", () => {
-      const root = mount(() => <RLInputTime defaultValue="09:00" />);
+    it("renders value when no value is controlled", () => {
+      const root = mount(() => <RLInputTime value="09:00" />);
       expect(input(root)?.value).toBe("09:00");
     });
 
     it("prefers value over defaultValue", () => {
-      const root = mount(() => <RLInputTime value="18:15" defaultValue="09:00" />);
+      const root = mount(() => <RLInputTime value="18:15" />);
       expect(input(root)?.value).toBe("18:15");
     });
 
-    it("calls onValueChange with the new time when the user changes it", () => {
+    it("calls onUpdateValue with the new time when the user changes it", () => {
       const changes: string[] = [];
-      const root = mount(() => <RLInputTime onValueChange={(v) => changes.push(v)} />);
+      const root = mount(() => <RLInputTime onUpdateValue={(v) => changes.push(v)} />);
       const el = input(root);
       if (el) el.value = "14:45";
       dispatch(el, new Event("change", { bubbles: true }));

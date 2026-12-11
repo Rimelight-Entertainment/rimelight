@@ -119,10 +119,10 @@ describe("RLFileUpload", () => {
       const html = renderSolid(RLFileUpload, {
         title: "Upload",
         icon: "i-lucide-file",
-        onValueChange: () => {},
+        onUpdateValue: () => {},
       });
       expect(html).not.toContain('icon="');
-      expect(html).not.toContain("onValueChange");
+      expect(html).not.toContain("onUpdateValue");
     });
 
     it("forwards id and data attributes to the root", () => {

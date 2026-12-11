@@ -12,7 +12,7 @@ const OMIT_KEYS = [
   "locales",
   "currentLocale",
   "mode",
-  "onValueChange",
+  "onUpdateValue",
   "leadingIcon",
   "size",
   "variant",
@@ -53,7 +53,7 @@ export const RLLocaleSelector: Component<RLLocaleSelectorProps> = (props) => {
       window.location.pathname + window.location.search,
     );
     if (!selection) return;
-    props.onValueChange?.(selection);
+    props.onUpdateValue?.(selection);
     if (selection.href) window.location.href = selection.href;
   };
 

@@ -47,25 +47,90 @@
     {
       "name": "BreadcrumbItem",
       "fields": [
-        ["label", "string", "", "Visible text."],
-        ["icon", "icon", "", "Icon before the label."],
-        ["href", "string", "", "Link target. Empty renders plain text."],
-        ["active", "bool", false, "Marks the current page."],
-        ["disabled", "bool", false, "Disables the link."],
-        [
-          "external",
-          "bool",
-          false,
-          "Opens as an external link.",
-          "Link attributes; Slint has no link role."
-        ],
-        [
-          "target",
-          "string",
-          "",
-          "Link target attribute.",
-          "Link attributes; Slint has no link role."
-        ]
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Visible label. Read from labelKey when that prop is set."
+        },
+        {
+          "name": "icon",
+          "type": "icon",
+          "description": "Icon name rendered before the label."
+        },
+        {
+          "name": "avatar",
+          "type": {
+            "union": [
+              "string",
+              {
+                "props": "Avatar"
+              }
+            ]
+          },
+          "description": "Avatar rendered before the label. A string is used as the avatar src."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "description": "Extra classes applied to this item's link."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "description": "Per-item slot class overrides."
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "description": "Link target. Items without href render as plain text."
+        },
+        {
+          "name": "onSelect",
+          "type": {
+            "fn": [
+              {
+                "name": "item",
+                "type": "BreadcrumbItem"
+              }
+            ]
+          },
+          "description": "Called when a non-link item is clicked (an item with onSelect renders as a button)."
+        },
+        {
+          "name": "external",
+          "type": "bool",
+          "description": "Opens the link as external (adds the link attributes resolved by resolveLinkAttrs).",
+          "platforms": ["web"]
+        },
+        {
+          "name": "target",
+          "type": "string",
+          "description": "Link target attribute.",
+          "platforms": ["web"]
+        },
+        {
+          "name": "rel",
+          "type": {
+            "union": ["string", "null"]
+          },
+          "description": "Link rel attribute. null removes it.",
+          "platforms": ["web"]
+        },
+        {
+          "name": "active",
+          "type": "bool",
+          "description": "Marks the item as the current page. Defaults to the last item."
+        },
+        {
+          "name": "disabled",
+          "type": "bool",
+          "description": "Disables the item link."
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "description": "Accessible name of the link."
+        }
       ]
     }
   ],

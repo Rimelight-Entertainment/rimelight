@@ -54,3 +54,45 @@ export type RLFormFieldProps = InferThemeProps<typeof RLFormFieldTheme> & {
    */
   hintSlot?: SlotRenderer;
 };
+
+// BEGIN GENERATED from spec/components/FormField.json (packages/design/generate.ts). Do not edit.
+/**
+ * Props of `FormField`, generated from spec/components/FormField.json.
+ * Every prop is optional. An unset prop takes its `@default`.
+ */
+export interface FormFieldProps {
+  /**
+   * Label text.
+   * @default ""
+   */
+  label?: string | undefined;
+  /**
+   * Text under the label. Slint `help` maps here.
+   * @default ""
+   */
+  description?: string | undefined;
+  /**
+   * Error message. Replaces the description while set.
+   * @default ""
+   */
+  error?: string | undefined;
+  /**
+   * Shows the required marker.
+   * @default false
+   */
+  required?: boolean | undefined;
+  /**
+   * Label and text size token.
+   * @default "md"
+   */
+  size?: "xs" | "sm" | "md" | "lg" | "xl" | undefined;
+  /**
+   * The control.
+   */
+  children?: import("@solidjs/web").JSX.Element | undefined;
+  /**
+   * Extra text beside the label.
+   */
+  hintSlot?: import("@solidjs/web").JSX.Element | undefined;
+}
+// END GENERATED from spec/components/FormField.json

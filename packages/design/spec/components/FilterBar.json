@@ -14,13 +14,7 @@
   "controlled": [],
   "theme": null,
   "seed": {
-    "slintProps": [
-      "query",
-      "chips",
-      "placeholder",
-      "search-label",
-      "clear-all-label"
-    ],
+    "slintProps": ["query", "chips", "placeholder", "search-label", "clear-all-label"],
     "notes": "Slint-only search with removable filter chips."
   }
 }

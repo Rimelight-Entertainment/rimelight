@@ -1,25 +1,12 @@
 import type { JSX } from "@solidjs/web";
 import type { InferThemeProps } from "../../resolver";
 import type { SlotRenderer } from "../../types";
-import type { RLButtonProps } from "../button/button.types";
+import type { ButtonWebProps } from "../button/button.types";
 import type { RLCarouselTheme } from "../../themes.generated";
 
-export interface CarouselSlide {
-  /** Image source for an object-shaped item. */
-  src?: string | undefined;
-  /** Image source for an object-shaped item; takes precedence over `src`. */
-  imageSrc?: string | undefined;
-  /** Accessible text for the image. */
-  alt?: string | undefined;
-  /** Caption heading rendered over the image. */
-  title?: string | undefined;
-  /** Caption body rendered under the title. */
-  description?: string | undefined;
-}
-
-export interface CarouselItemContext<T> {
-  /** The item being rendered. */
-  item: T;
+export interface CarouselItemContext {
+  /** The image URL being rendered. */
+  item: string;
   /** Zero-based index of the item. */
   index: number;
 }
@@ -45,14 +32,14 @@ export interface CarouselStateClassesOptions {
   inView?: string | undefined;
 }
 
-export type RLCarouselProps<T = unknown> = Omit<
+export type RLCarouselProps = Omit<
   InferThemeProps<typeof RLCarouselTheme>,
   "children" | "fade" | "onSelect" | "ref"
 > & {
   /**
-   * List of items to render in the carousel. When omitted, `children` render the slides.
+   * Image URLs, one slide each. When omitted, `children` render the slides.
    */
-  items?: T[] | undefined;
+  items?: string[] | undefined;
 
   /**
    * Places the arrows and dots inside the slides or outside them.
@@ -64,7 +51,7 @@ export type RLCarouselProps<T = unknown> = Omit<
    * Button configuration for the previous arrow. Setting `prev` or `next` also shows the arrows.
    * @default { variant: 'link', color: 'neutral', size: 'md' }
    */
-  prev?: Omit<RLButtonProps, "href" | "to"> | undefined;
+  prev?: Omit<ButtonWebProps, "href" | "to"> | undefined;
 
   /**
    * Icon name displayed in the previous arrow.
@@ -81,7 +68,7 @@ export type RLCarouselProps<T = unknown> = Omit<
    * Button configuration for the next arrow. Setting `prev` or `next` also shows the arrows.
    * @default { variant: 'link', color: 'neutral', size: 'md' }
    */
-  next?: Omit<RLButtonProps, "href" | "to"> | undefined;
+  next?: Omit<ButtonWebProps, "href" | "to"> | undefined;
 
   /**
    * Icon name displayed in the next arrow.
@@ -180,9 +167,14 @@ export type RLCarouselProps<T = unknown> = Omit<
   watchFocus?: boolean | undefined;
 
   /**
-   * Slide content. Pass JSX for static slides, or a function that receives each item and its index.
+   * Static slide content.
    */
-  children?: JSX.Element | ((ctx: CarouselItemContext<T>) => JSX.Element) | undefined;
+  children?: JSX.Element | undefined;
+
+  /**
+   * Renders each item (an image URL). Receives the URL and its index.
+   */
+  itemSlot?: SlotRenderer<CarouselItemContext> | undefined;
 
   /**
    * Called with the selected index whenever the selected slide changes.
@@ -204,3 +196,136 @@ export interface CarouselHandle {
   canScrollNext: () => boolean;
   canScrollPrev: () => boolean;
 }
+
+// BEGIN GENERATED from spec/components/Carousel.json (packages/design/generate.ts). Do not edit.
+/**
+ * Props of `Carousel`, generated from spec/components/Carousel.json.
+ * Every prop is optional. An unset prop takes its `@default`.
+ */
+export interface CarouselProps {
+  /**
+   * Image URLs, one per slide.
+   * @default null
+   */
+  items?: string[] | undefined;
+  /**
+   * Button configuration for the previous arrow. Setting `prev` or `next` also shows the arrows.
+   * @default null
+   */
+  prev?: string | undefined;
+  /**
+   * Icon name displayed in the previous arrow.
+   * @default "chevron-left"
+   */
+  prevIcon?: string | undefined;
+  /**
+   * Button configuration for the next arrow. Setting `prev` or `next` also shows the arrows.
+   * @default null
+   */
+  next?: string | undefined;
+  /**
+   * Icon name displayed in the next arrow.
+   * @default "chevron-right"
+   */
+  nextIcon?: string | undefined;
+  /**
+   * Places the arrows and dots inside the slides or outside them.
+   * @default "outside"
+   */
+  controls?: "inside" | "outside" | undefined;
+  /**
+   * Display previous and next arrows to scroll the carousel.
+   * @default false
+   */
+  arrows?: boolean | undefined;
+  /**
+   * Display dots to scroll to a specific slide.
+   * @default false
+   */
+  hasDots?: boolean | undefined;
+  /**
+   * Enable autoplay, or pass an options object.
+   * @default false
+   */
+  autoplay?: string | undefined;
+  /**
+   * Enable continuous auto scroll, or pass an options object.
+   * @default false
+   */
+  autoScroll?: string | undefined;
+  /**
+   * Add state classes to slides: `snapped` on the active slide and `inView` on visible slides. Pass an object to rename the classes.
+   * @default false
+   */
+  stateClasses?: string | undefined;
+  /**
+   * Cross-fade slides instead of sliding them.
+   * @default false
+   */
+  fade?: boolean | undefined;
+  /**
+   * Navigate slides with the mouse wheel or trackpad.
+   * @default false
+   */
+  wheelGestures?: boolean | undefined;
+  /**
+   * Number of slides to scroll on navigation.
+   * @default 1
+   */
+  slidesToScroll?: number | undefined;
+  /**
+   * Drag distance in pixels before a drag gesture activates.
+   * @default 10
+   */
+  dragThreshold?: number | undefined;
+  /**
+   * Wrap navigation from the last slide to the first and back.
+   * @default false
+   */
+  loop?: boolean | undefined;
+  /**
+   * Transition duration in milliseconds.
+   * @default 500
+   */
+  duration?: number | undefined;
+  /**
+   * Index of the initially selected slide.
+   * @default 0
+   */
+  startIndex?: number | undefined;
+  /**
+   * Enable pointer dragging.
+   * @default true
+   */
+  watchDrag?: boolean | undefined;
+  /**
+   * Enable keyboard navigation.
+   * @default true
+   */
+  watchFocus?: boolean | undefined;
+  /**
+   * @default "horizontal"
+   */
+  orientation?: "vertical" | "horizontal" | undefined;
+  /**
+   * Renders one slide. Context: the image URL and its index.
+   */
+  itemSlot?: (ctx: { item: string; index: number }) => import("@solidjs/web").JSX.Element;
+  /**
+   * Custom content rendered inside the previous arrow instead of `prevIcon`.
+   */
+  prevSlot?: import("@solidjs/web").JSX.Element | undefined;
+  /**
+   * Custom content rendered inside the next arrow instead of `nextIcon`.
+   */
+  nextSlot?: import("@solidjs/web").JSX.Element | undefined;
+  /**
+   * Slide content. Pass JSX for static slides, or a function that receives each item and its index.
+   */
+  children?: import("@solidjs/web").JSX.Element | undefined;
+  /**
+   * Called with the selected index whenever the selected slide changes.
+   */
+  onSelect?: ((selectedIndex: number) => void) | undefined;
+}
+// END GENERATED from spec/components/Carousel.json

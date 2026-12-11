@@ -14,11 +14,7 @@
   "controlled": [],
   "theme": null,
   "seed": {
-    "slintProps": [
-      "label",
-      "tone",
-      "accessible-name"
-    ],
+    "slintProps": ["label", "tone", "accessible-name"],
     "notes": "Slint-only read-only status indicator."
   }
 }

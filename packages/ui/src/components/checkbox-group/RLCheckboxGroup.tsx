@@ -15,7 +15,6 @@ const OMIT_KEYS = [
   "legend",
   "items",
   "value",
-  "defaultValue",
   "icon",
   "side",
   "hasIndicator",
@@ -25,7 +24,7 @@ const OMIT_KEYS = [
   "valueKey",
   "labelKey",
   "descriptionKey",
-  "onValueChange",
+  "onUpdateValue",
 ] as const;
 
 export const RLCheckboxGroup = <T extends CheckboxGroupItem = CheckboxGroupItem>(
@@ -49,9 +48,7 @@ export const RLCheckboxGroup = <T extends CheckboxGroupItem = CheckboxGroupItem>
   const childLayout = (): CheckboxLayout | undefined =>
     props.layout === "table" ? "list" : props.layout;
 
-  const [internalValue, setInternalValue] = createSignal<CheckboxGroupItemValue[]>([
-    ...(props.defaultValue ?? []),
-  ]);
+  const [internalValue, setInternalValue] = createSignal<CheckboxGroupItemValue[]>([]);
 
   const selectedValues = () => props.value ?? internalValue();
 
@@ -103,7 +100,7 @@ export const RLCheckboxGroup = <T extends CheckboxGroupItem = CheckboxGroupItem>
     }
 
     setInternalValue(next);
-    props.onValueChange?.(next);
+    props.onUpdateValue?.(next);
   };
 
   return (
@@ -171,7 +168,7 @@ export const RLCheckboxGroup = <T extends CheckboxGroupItem = CheckboxGroupItem>
                     disabled={itemDisabled()}
                     ui={childUi()}
                     class={item.class}
-                    onCheckedChange={(checked) => {
+                    onUpdateChecked={(checked) => {
                       if (item.value !== undefined) toggleValue(item.value, checked);
                     }}
                     labelSlot={

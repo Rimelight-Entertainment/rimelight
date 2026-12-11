@@ -1,5 +1,5 @@
 import { describe, it, expect, afterEach } from "vite-plus/test";
-import { flush } from "solid-js";
+import { createSignal, flush } from "solid-js";
 import { render } from "@solidjs/web";
 import { RLPagination } from "../src/components/pagination/RLPagination";
 import { uiT } from "../src/locale";
@@ -54,8 +54,8 @@ describe("RLPagination", () => {
       expect(ellipses(root)).toHaveLength(0);
     });
 
-    it("marks defaultPage as the current page", () => {
-      const root = mount(() => <RLPagination totalPages={5} defaultPage={3} />);
+    it("marks page as the current page", () => {
+      const root = mount(() => <RLPagination totalPages={5} page={3} />);
       expect(pageButton(root, 3)?.getAttribute("aria-current")).toBe("page");
       expect(pageButton(root, 1)?.hasAttribute("aria-current")).toBe(false);
     });
@@ -88,7 +88,7 @@ describe("RLPagination", () => {
     it("moves to the page whose number is clicked", () => {
       const pages: number[] = [];
       const root = mount(() => (
-        <RLPagination totalPages={5} onValueChange={(p) => pages.push(p)} />
+        <RLPagination totalPages={5} onUpdateValue={(p) => pages.push(p)} />
       ));
       click(pageButton(root, 4));
       expect(pages).toEqual([4]);
@@ -97,8 +97,16 @@ describe("RLPagination", () => {
 
     it("moves forward and back with the next and previous controls", () => {
       const pages: number[] = [];
+      const [pg, setPg] = createSignal(2);
       const root = mount(() => (
-        <RLPagination totalPages={5} defaultPage={2} onValueChange={(p) => pages.push(p)} />
+        <RLPagination
+          totalPages={5}
+          page={pg()}
+          onUpdateValue={(p) => {
+            pages.push(p);
+            setPg(p);
+          }}
+        />
       ));
       click(nextButton(root));
       click(previousButton(root));
@@ -107,7 +115,7 @@ describe("RLPagination", () => {
     });
 
     it("does not change the displayed page for a controlled page without an update", () => {
-      const root = mount(() => <RLPagination totalPages={5} page={2} onValueChange={() => {}} />);
+      const root = mount(() => <RLPagination totalPages={5} page={2} onUpdateValue={() => {}} />);
       click(pageButton(root, 5));
       expect(pageButton(root, 2)?.getAttribute("aria-current")).toBe("page");
       expect(pageButton(root, 5)?.hasAttribute("aria-current")).toBe(false);

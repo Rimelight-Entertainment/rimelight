@@ -101,8 +101,8 @@ describe("RLAccordion", () => {
       expect((html.match(/data-slot="trailing-icon"/g) ?? []).length).toBe(3);
     });
 
-    it("renders the body of the item selected by defaultValue and opens it", () => {
-      const html = renderSolid(RLAccordion, { items: SAMPLE_ITEMS, defaultValue: "1" });
+    it("renders the body of the item selected by value and opens it", () => {
+      const html = renderSolid(RLAccordion, { items: SAMPLE_ITEMS, value: "1" });
       expect(countOpenItems(html)).toBe(1);
       expect(html).toContain("Reactive primitives and tokens.");
       expect(html).not.toContain("Installation and quick start guide.");
@@ -192,7 +192,7 @@ describe("RLAccordion", () => {
     it("renders bodySlot output in place of item.content for open items", () => {
       const html = renderSolid(RLAccordion, {
         items: SAMPLE_ITEMS,
-        defaultValue: "1",
+        value: "1",
         bodySlot: ({ item, index }: { item: AccordionItem; index: number }) => (
           <p data-testid="custom-body">
             {index}:{item.label}

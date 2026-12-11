@@ -52,14 +52,99 @@ export type RLToastProps = Omit<InferThemeProps<typeof RLToastTheme>, "color"> &
   actionsSlot?: SlotRenderer | undefined;
 };
 
+// BEGIN GENERATED from spec/components/Toast.json (packages/design/generate.ts). Do not edit.
 /**
- * A toast queued in the global store. Created by `addToast` and removed by `removeToast`.
+ * Props of `Toast`, generated from spec/components/Toast.json.
+ * Every prop is optional. An unset prop takes its `@default`.
  */
-export interface ToastItem {
-  id: string;
-  title: string;
-  description?: string;
-  color?: ThemeColor;
-  duration?: number;
-  onDismiss?: () => void;
+export interface ToastProps {
+  /**
+   * Main line of the toast.
+   * @default ""
+   */
+  title?: string | undefined;
+  /**
+   * Second line of the toast.
+   * @default ""
+   */
+  description?: string | undefined;
+  /**
+   * Intent colour. Drives the icon and border.
+   * @default "primary"
+   */
+  color?:
+    | "neutral"
+    | "primary"
+    | "secondary"
+    | "info"
+    | "success"
+    | "warning"
+    | "error"
+    | "commentary"
+    | "ideation"
+    | "source"
+    | (string & {})
+    | undefined;
+  /**
+   * Time on screen in ms. 0 keeps it until dismissed. Non-dismissible toasts never time out.
+   * @default 6000
+   */
+  duration?: number | undefined;
+  /**
+   * Shows the close control and allows the timeout to dismiss it.
+   * @default true
+   */
+  dismissible?: boolean | undefined;
+  /**
+   * Extra content below the text, for example action buttons.
+   */
+  children?: import("@solidjs/web").JSX.Element | undefined;
+  /**
+   * Dismissed by the close control or the timeout (web onDismiss).
+   */
+  onDismissed?: (() => void) | undefined;
 }
+
+export interface ToastItem {
+  /**
+   * Unique id, used by Toaster dismiss.
+   */
+  id: string;
+  /**
+   * Main line.
+   */
+  title: string;
+  /**
+   * Second line.
+   */
+  description?: string | undefined;
+  /**
+   * Intent colour.
+   */
+  color?:
+    | "neutral"
+    | "primary"
+    | "secondary"
+    | "info"
+    | "success"
+    | "warning"
+    | "error"
+    | "commentary"
+    | "ideation"
+    | "source"
+    | (string & {})
+    | undefined;
+  /**
+   * Time on screen in ms.
+   */
+  duration?: number | undefined;
+  /**
+   * Can be closed.
+   */
+  dismissible?: boolean | undefined;
+  /**
+   * Called when the toast is dismissed.
+   */
+  onDismiss?: (() => void) | undefined;
+}
+// END GENERATED from spec/components/Toast.json

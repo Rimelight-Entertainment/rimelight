@@ -1,7 +1,6 @@
 import type {
   RLNavigationMenuProps,
   NavigationMenuItem,
-  NavigationMenuChildItem,
   NavigationMenuPanelContext,
   NavigationMenuItemContext,
 } from "./navigation-menu.types";
@@ -19,13 +18,13 @@ const OMIT_KEYS = ["items", "panels"] as const;
 const LOCALE_PREFIX = /^\/[a-z]{2}(?:-[a-zA-Z]{2})?(?=\/|$)/;
 const normalizePath = (p: string) => p.replace(LOCALE_PREFIX, "").replace(/\/+$/, "") || "/";
 
-/** Items accept either `href` or `to` (RLLink convention). Internal hrefs are localized. */
-const resolveHref = (item: NavigationMenuChildItem): string | undefined => {
-  const h = item.href ?? item.to;
+/** An item's `href`. Internal hrefs are localized. */
+const resolveHref = (item: NavigationMenuItem): string | undefined => {
+  const h = item.href;
   return typeof h === "string" ? localizeHref(h, item.localize) : undefined;
 };
 
-const hasChildren = (item: NavigationMenuChildItem) => !!item.children && item.children.length > 0;
+const hasChildren = (item: NavigationMenuItem) => !!item.children && item.children.length > 0;
 
 export const RLNavigationMenu: Component<RLNavigationMenuProps> = (props) => {
   const { Tag, classes, rest, slots, children, theme } = RLNavigationMenuTheme.setup(props, {
@@ -100,7 +99,7 @@ export const RLNavigationMenu: Component<RLNavigationMenuProps> = (props) => {
     };
   });
 
-  const ChildLink = (p: { child: NavigationMenuChildItem }) => (
+  const ChildLink = (p: { child: NavigationMenuItem }) => (
     <RLLink
       href={resolveHref(p.child) ?? "#"}
       localize={false}

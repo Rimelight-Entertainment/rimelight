@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { RLButtonProps } from "../button/button.types";
+import type { ButtonWebProps } from "../button/button.types";
 import type { RLShareTheme } from "../../themes.generated";
 
 /**
@@ -7,7 +7,7 @@ import type { RLShareTheme } from "../../themes.generated";
  * the active/loading/square props are owned by the component. `@status stable`.
  */
 export type RLShareProps = Omit<
-  InferThemeProps<typeof RLShareTheme> & RLButtonProps,
+  InferThemeProps<typeof RLShareTheme> & ButtonWebProps,
   | "href"
   | "label"
   | "leadingIcon"
@@ -20,3 +20,11 @@ export type RLShareProps = Omit<
   | "activeVariant"
   | "onClick"
 >;
+
+// BEGIN GENERATED from spec/components/Share.json (packages/design/generate.ts). Do not edit.
+/**
+ * Props of `Share`, generated from spec/components/Share.json.
+ * Every prop is optional. An unset prop takes its `@default`.
+ */
+export interface ShareProps {}
+// END GENERATED from spec/components/Share.json

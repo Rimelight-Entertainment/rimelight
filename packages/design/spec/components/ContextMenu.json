@@ -12,7 +12,7 @@
       "name": "items",
       "type": "[MenuItem]",
       "default": [],
-      "description": "Rows of the menu. Submenus use `children` on a MenuItem of type `item` (Slint: flat list with parent ids)."
+      "description": "Rows of the menu. Submenus use `children` on a MenuItem of kind `action` (Slint: flat list with parent ids)."
     },
     {
       "name": "align",
@@ -40,7 +40,7 @@
       "name": "open",
       "type": "bool",
       "default": false,
-      "description": "Controlled open state. Bind with `openChange`."
+      "description": "Controlled open state. Bind with `onUpdateOpen`."
     },
     {
       "name": "disabled",
@@ -138,6 +138,12 @@
     {
       "name": "children",
       "description": "Content in the popup, after the rows, for content that is not a row."
+    },
+    {
+      "name": "itemIcon",
+      "description": "Leading element of each row that has no `iconSlot` and no `icon`. Context: the item.",
+      "kind": "items",
+      "part": "MenuItem"
     }
   ],
   "events": [
@@ -152,7 +158,7 @@
       "description": "A row was chosen."
     },
     {
-      "name": "checkedChange",
+      "name": "updateChecked",
       "args": [
         {
           "name": "value",
@@ -169,7 +175,7 @@
   "controlled": [
     {
       "prop": "open",
-      "event": "openChange",
+      "event": "updateOpen",
       "default": false
     }
   ],
@@ -225,6 +231,15 @@
     },
     "variants": {
       "size": {
+        "xs": {
+          "body": "min-w-32 p-0.5",
+          "groupLabel": "py-0.5 text-[10px] leading-normal",
+          "item": "px-1.5 py-1 text-xs gap-1.5",
+          "itemLeadingIcon": "size-3.5",
+          "itemDescription": "text-[10px]",
+          "itemIndicator": "size-3.5",
+          "itemSubIndicator": "size-3.5"
+        },
         "sm": {
           "body": "min-w-36 p-1",
           "groupLabel": "py-1 text-[11px] leading-normal",
@@ -251,6 +266,15 @@
           "itemDescription": "text-xs",
           "itemIndicator": "size-4",
           "itemSubIndicator": "size-4"
+        },
+        "xl": {
+          "body": "min-w-60 p-2",
+          "groupLabel": "px-3 py-2 text-sm",
+          "item": "px-3 py-2.5 text-base gap-3",
+          "itemLeadingIcon": "size-5",
+          "itemDescription": "text-sm",
+          "itemIndicator": "size-5",
+          "itemSubIndicator": "size-5"
         }
       }
     },

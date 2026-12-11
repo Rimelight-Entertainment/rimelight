@@ -12,7 +12,7 @@
       "name": "value",
       "type": "float",
       "default": 0,
-      "description": "Current number. Controlled with `valueChange`. An empty field has no equivalent yet (owner decision)."
+      "description": "Current number. Controlled with `onUpdateValue`. An empty field has no equivalent yet (owner decision)."
     },
     {
       "name": "min",
@@ -85,7 +85,7 @@
   "slots": [],
   "events": [
     {
-      "name": "valueChange",
+      "name": "updateValue",
       "args": ["value: float"],
       "description": "Fires when the value changes by typing, stepping or blur."
     },
@@ -103,12 +103,12 @@
   "controlled": [
     {
       "prop": "value",
-      "event": "valueChange",
+      "event": "updateValue",
       "default": 0
     }
   ],
   "parts": [],
-  "strings": ["input-number.increase", "input-number.decrease"],
+  "strings": ["input-number.increment", "input-number.decrement"],
   "theme": {
     "slots": ["root", "wrapper", "input", "stepper", "increment", "decrement"],
     "base": {
@@ -118,7 +118,25 @@
       "increment": "flex size-6 items-center justify-center rounded-sm text-muted hover:bg-muted/60 hover:text-ink disabled:cursor-not-allowed disabled:opacity-50",
       "decrement": "flex size-6 items-center justify-center rounded-sm text-muted hover:bg-muted/60 hover:text-ink disabled:cursor-not-allowed disabled:opacity-50"
     },
-    "variants": {},
+    "variants": {
+      "size": {
+        "xs": {
+          "input": "text-xs leading-none pl-2 h-control-xs"
+        },
+        "sm": {
+          "input": "text-xs leading-none pl-2.5 h-control-sm"
+        },
+        "md": {
+          "input": "text-sm leading-none pl-2.5 h-control-md"
+        },
+        "lg": {
+          "input": "text-sm leading-none pl-3 h-control-lg"
+        },
+        "xl": {
+          "input": "text-base leading-none pl-3 h-control-xl"
+        }
+      }
+    },
     "compoundVariants": [],
     "defaultVariants": {}
   },

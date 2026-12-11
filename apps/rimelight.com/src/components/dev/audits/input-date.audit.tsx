@@ -31,7 +31,7 @@ export const InputDateSandbox = (): JSX.Element => {
       <RLInputDate
         size={size()}
         value={value()}
-        onValueChange={setValue}
+        onUpdateValue={setValue}
         min="2025-01-01"
         max="2030-12-31"
         step={1}
@@ -66,19 +66,19 @@ export const inputDateAudit: ComponentAuditDefinition = {
     },
     {
       id: "uncontrolled",
-      title: "defaultValue (uncontrolled)",
+      title: "value (uncontrolled)",
       description: "Initial value without a controlled value prop.",
-      render: () => <RLInputDate defaultValue="2026-03-01" name="start" aria-label="Start date" />,
+      render: () => <RLInputDate value="2026-03-01" name="start" aria-label="Start date" />,
     },
     {
       id: "controlled",
-      title: "value with onValueChange",
-      description: "Controlled value. onValueChange receives the new date string.",
+      title: "value with onUpdateValue",
+      description: "Controlled value. onUpdateValue receives the new date string.",
       render: () => {
         const [value, setValue] = createSignal("2026-06-10");
         return (
           <div class="flex flex-col gap-2">
-            <RLInputDate value={value()} onValueChange={setValue} aria-label="Controlled date" />
+            <RLInputDate value={value()} onUpdateValue={setValue} aria-label="Controlled date" />
             <span class="text-xs">{value()}</span>
           </div>
         );
@@ -98,8 +98,8 @@ export const inputDateAudit: ComponentAuditDefinition = {
       description: "Each state flag on its own input.",
       render: () => (
         <div class="flex flex-col gap-2">
-          <RLInputDate disabled={true} defaultValue="2026-01-01" aria-label="Disabled date" />
-          <RLInputDate readonly={true} defaultValue="2026-01-01" aria-label="Readonly date" />
+          <RLInputDate disabled={true} value="2026-01-01" aria-label="Disabled date" />
+          <RLInputDate readonly={true} value="2026-01-01" aria-label="Readonly date" />
           <RLInputDate required={true} aria-label="Required date" />
         </div>
       ),

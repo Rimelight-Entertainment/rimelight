@@ -1,5 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
-import type { ButtonClickHandler, RLButtonProps } from "../button/button.types";
+import type { ButtonClickHandler, ButtonWebProps } from "../button/button.types";
 import type { RLCopyMarkdownTheme } from "../../themes.generated";
 
 /**
@@ -7,7 +7,7 @@ import type { RLCopyMarkdownTheme } from "../../themes.generated";
  * button's defaults apply (`color`, `variant`, `size`).
  */
 export type RLCopyMarkdownProps = InferThemeProps<typeof RLCopyMarkdownTheme> &
-  Omit<RLButtonProps, "ui" | "class" | "as" | "theme" | "children" | "onClick"> & {
+  Omit<ButtonWebProps, "ui" | "class" | "as" | "theme" | "children" | "onClick"> & {
     /**
      * Raw markdown content copied to the clipboard.
      */
@@ -17,3 +17,22 @@ export type RLCopyMarkdownProps = InferThemeProps<typeof RLCopyMarkdownTheme> &
      */
     onClick?: ButtonClickHandler | undefined;
   };
+
+// BEGIN GENERATED from spec/components/CopyMarkdown.json (packages/design/generate.ts). Do not edit.
+/**
+ * Props of `CopyMarkdown`, generated from spec/components/CopyMarkdown.json.
+ * Every prop is optional. An unset prop takes its `@default`.
+ */
+export interface CopyMarkdownProps {
+  /**
+   * Raw markdown content copied to the clipboard.
+   * @default null
+   */
+  raw?: string | undefined;
+  /**
+   * Click handler. Runs after the markdown is copied, so a consumer handler cannot replace the copy.
+   * @default null
+   */
+  onClick?: string | undefined;
+}
+// END GENERATED from spec/components/CopyMarkdown.json

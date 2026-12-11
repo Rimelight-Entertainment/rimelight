@@ -6,7 +6,7 @@ import { renderSlot } from "../../slot";
 import { RLAvatar } from "../avatar/RLAvatar";
 import { RLIcon } from "../icon/RLIcon";
 
-const OMIT_KEYS = ["items", "size", "orientation", "value", "defaultValue", "reverse"] as const;
+const OMIT_KEYS = ["items", "size", "orientation", "value", "reverse"] as const;
 
 export const RLTimeline: Component<RLTimelineProps> = (props) => {
   const reverse = (): boolean => props.reverse === true;
@@ -31,7 +31,7 @@ export const RLTimeline: Component<RLTimelineProps> = (props) => {
   const getItemValue = (item: TimelineItem, index: number): string | number => item.value ?? index;
 
   const getItemState = (index: number): "active" | "completed" | undefined => {
-    const activeVal = props.value ?? props.defaultValue;
+    const activeVal = props.value;
     if (activeVal === undefined) return undefined;
 
     let currentIndex = -1;

@@ -37,38 +37,38 @@ afterEach(() => {
 
 describe("RLTabs", () => {
   it("selects a tab on click and reports the value", () => {
-    const onValueChange = vi.fn();
-    const c = mount(() => <RLTabs items={items} onValueChange={onValueChange} />);
+    const onUpdateValue = vi.fn();
+    const c = mount(() => <RLTabs items={items} onUpdateValue={onUpdateValue} />);
     click(triggers(c)[1]);
     expect(activeValue(c)).toBe("two");
-    expect(onValueChange).toHaveBeenCalledWith("two");
+    expect(onUpdateValue).toHaveBeenCalledWith("two");
   });
 
   it("keeps the active tab fixed when controlled by value", () => {
-    const onValueChange = vi.fn();
-    const c = mount(() => <RLTabs items={items} value="one" onValueChange={onValueChange} />);
+    const onUpdateValue = vi.fn();
+    const c = mount(() => <RLTabs items={items} value="one" onUpdateValue={onUpdateValue} />);
     click(triggers(c)[1]);
-    expect(onValueChange).toHaveBeenCalledWith("two");
+    expect(onUpdateValue).toHaveBeenCalledWith("two");
     expect(activeValue(c)).toBe("one");
   });
 
   it("does not select a disabled tab", () => {
-    const onValueChange = vi.fn();
-    const c = mount(() => <RLTabs items={items} onValueChange={onValueChange} />);
+    const onUpdateValue = vi.fn();
+    const c = mount(() => <RLTabs items={items} onUpdateValue={onUpdateValue} />);
     click(triggers(c)[2]);
-    expect(onValueChange).not.toHaveBeenCalled();
+    expect(onUpdateValue).not.toHaveBeenCalled();
     expect(activeValue(c)).toBe("one");
   });
 
   it("moves tabs beyond maxTabs into the overflow menu", () => {
-    const onValueChange = vi.fn();
+    const onUpdateValue = vi.fn();
     const many = [
       { label: "A", value: "a" },
       { label: "B", value: "b" },
       { label: "C", value: "c" },
       { label: "D", value: "d" },
     ];
-    const c = mount(() => <RLTabs items={many} maxTabs={2} onValueChange={onValueChange} />);
+    const c = mount(() => <RLTabs items={many} maxTabs={2} onUpdateValue={onUpdateValue} />);
     expect(triggers(c)).toHaveLength(2);
 
     const overflowTrigger = c.querySelector<HTMLButtonElement>("[data-slot='overflow-trigger']");
@@ -80,7 +80,7 @@ describe("RLTabs", () => {
     );
     expect(overflowItems.map((b) => b.textContent?.trim())).toEqual(["C", "D"]);
     click(overflowItems[1]);
-    expect(onValueChange).toHaveBeenCalledWith("d");
+    expect(onUpdateValue).toHaveBeenCalledWith("d");
     expect(c.querySelector("[data-slot='overflow-menu']")).toBeNull();
   });
 });

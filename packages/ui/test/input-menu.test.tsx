@@ -38,8 +38,8 @@ describe("RLInputMenu", () => {
       expect(valueText).toBe("Pick one");
     });
 
-    it("shows the label of the defaultValue item in the trigger", () => {
-      const html = render(() => <RLInputMenu items={items} defaultValue="b" />);
+    it("shows the label of the value item in the trigger", () => {
+      const html = render(() => <RLInputMenu items={items} value="b" />);
       const valueText = html.match(/data-input-menu-value[^>]*>([^<]*)</)?.[1];
 
       expect(valueText).toBe("Beta");
@@ -47,13 +47,13 @@ describe("RLInputMenu", () => {
     });
 
     it("follows the controlled value over defaultValue", () => {
-      const html = render(() => <RLInputMenu items={items} value="Alpha" defaultValue="b" />);
+      const html = render(() => <RLInputMenu items={items} value="Alpha" />);
 
       expect(hiddenValue(html)).toBe("Alpha");
     });
 
     it("submits the hidden input under the name prop", () => {
-      const html = render(() => <RLInputMenu items={items} name="choice" defaultValue="b" />);
+      const html = render(() => <RLInputMenu items={items} name="choice" value="b" />);
       const hidden = html.match(/<input[^>]*data-input-menu-hidden-input[^>]*>/)?.[0] ?? "";
 
       expect(attr(hidden, "name")).toBe("choice");

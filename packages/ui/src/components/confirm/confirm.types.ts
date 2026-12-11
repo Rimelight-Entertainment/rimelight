@@ -52,12 +52,6 @@ export type RLConfirmProps = Omit<InferThemeProps<typeof RLConfirmTheme>, "color
    */
   open?: boolean | undefined;
   /**
-   * Initial open state when uncontrolled.
-   *
-   * @default false
-   */
-  defaultOpen?: boolean | undefined;
-  /**
    * Dialog width preset. Forwarded to the modal, which defaults to `"md"`.
    */
   size?: ModalSize | undefined;
@@ -115,7 +109,7 @@ export type RLConfirmProps = Omit<InferThemeProps<typeof RLConfirmTheme>, "color
   /**
    * Called whenever the open state changes.
    */
-  onOpenChange?: ((open: boolean) => void) | undefined;
+  onUpdateOpen?: ((open: boolean) => void) | undefined;
   /**
    * Called when the confirm action button is clicked.
    */
@@ -125,3 +119,114 @@ export type RLConfirmProps = Omit<InferThemeProps<typeof RLConfirmTheme>, "color
    */
   onCancel?: (() => void) | undefined;
 };
+
+// BEGIN GENERATED from spec/components/Confirm.json (packages/design/generate.ts). Do not edit.
+/**
+ * Props of `Confirm`, generated from spec/components/Confirm.json.
+ * Every prop is optional. An unset prop takes its `@default`.
+ */
+export interface ConfirmProps {
+  /**
+   * Title of the dialog. Rendered in the ModalHeader.
+   * @default ""
+   */
+  title?: string | undefined;
+  /**
+   * Explanation under the title.
+   * @default ""
+   */
+  description?: string | undefined;
+  /**
+   * Label of the confirm button.
+   * @default "Confirm"
+   */
+  actionLabel?: string | undefined;
+  /**
+   * Label of the cancel button.
+   * @default "Cancel"
+   */
+  cancelLabel?: string | undefined;
+  /**
+   * Colour of the confirm button. Use error for destructive actions (replaces Slint `danger`).
+   * @default "primary"
+   */
+  color?:
+    | "neutral"
+    | "primary"
+    | "secondary"
+    | "info"
+    | "success"
+    | "warning"
+    | "error"
+    | "commentary"
+    | "ideation"
+    | "source"
+    | (string & {})
+    | undefined;
+  /**
+   * Width preset, as Modal.
+   * @default "md"
+   */
+  size?: "xs" | "sm" | "md" | "lg" | "xl" | undefined;
+  /**
+   * Controlled open state. Bind with `onUpdateOpen`.
+   * @default false
+   */
+  open?: boolean | undefined;
+  /**
+   * Close control, Escape and scrim press cancel the dialog.
+   * @default true
+   */
+  dismissible?: boolean | undefined;
+  /**
+   * Animates opening and closing.
+   * @default true
+   */
+  transition?: boolean | undefined;
+  /**
+   * Accessible name, forwarded to the dialog.
+   * @default ""
+   */
+  ariaLabel?: string | undefined;
+  /**
+   * Element id that describes the dialog.
+   * Web only: DOM id reference; Slint uses the description.
+   * @default ""
+   */
+  "aria-describedby"?: string | undefined;
+  /**
+   * Renders into a portal.
+   * Web only: DOM portal.
+   * @default true
+   */
+  portal?: boolean | undefined;
+  /**
+   * Locks document scrolling.
+   * Web only: DOM scroll lock.
+   * @default true
+   */
+  lockScroll?: boolean | undefined;
+  /**
+   * Removes the dialog from the DOM while closed.
+   * Web only: DOM detail.
+   * @default true
+   */
+  unmountOnHide?: boolean | undefined;
+  /**
+   * Element in the page that opens the dialog. Typed.
+   */
+  triggerSlot?: (ctx: { open: boolean; toggle: () => void }) => import("@solidjs/web").JSX.Element;
+  /**
+   * Extra body content between the description and the buttons.
+   */
+  children?: import("@solidjs/web").JSX.Element | undefined;
+  /**
+   * The confirm button was pressed.
+   */
+  onConfirm?: (() => void) | undefined;
+  /**
+   * Cancelled by the cancel button, close control, Escape or scrim press.
+   */
+  onCancel?: (() => void) | undefined;
+}
+// END GENERATED from spec/components/Confirm.json

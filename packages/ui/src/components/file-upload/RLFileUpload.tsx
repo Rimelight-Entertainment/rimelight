@@ -9,7 +9,7 @@ export const RLFileUpload: Component<RLFileUploadProps> = (props) => {
   const [dragging, setDragging] = createSignal(false);
 
   const { Tag, classes, rest, children, slots, theme } = RLFileUploadTheme.setup(props, {
-    omit: ["accept", "multiple", "title", "description", "icon", "onValueChange"] as const,
+    omit: ["accept", "multiple", "title", "description", "icon", "onUpdateValue"] as const,
     slots: ["iconSlot"] as const,
     variants: () => ({ dragging: dragging() }),
   });
@@ -43,7 +43,7 @@ export const RLFileUpload: Component<RLFileUploadProps> = (props) => {
 
   const handleInputChange = (e: Event & { currentTarget: HTMLInputElement }) => {
     showFiles(e.currentTarget.files);
-    props.onValueChange?.(Array.from(e.currentTarget.files ?? []));
+    props.onUpdateValue?.(Array.from(e.currentTarget.files ?? []));
   };
 
   const handleDragOver = (e: DragEvent) => {
@@ -64,7 +64,7 @@ export const RLFileUpload: Component<RLFileUploadProps> = (props) => {
       void err;
     }
     showFiles(dt.files);
-    props.onValueChange?.(Array.from(dt.files));
+    props.onUpdateValue?.(Array.from(dt.files));
   };
 
   return (

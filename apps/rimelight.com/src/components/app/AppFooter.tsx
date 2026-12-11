@@ -5,7 +5,7 @@ import { RLButton } from "@rimelight/ui/components/button/RLButton.tsx";
 import { RLLinkGroup } from "@rimelight/ui/components/link-group/RLLinkGroup.tsx";
 import { RLThemeSelector } from "@rimelight/ui/components/theme-selector/RLThemeSelector.tsx";
 import { RLLocaleSelector } from "@rimelight/ui/components/locale-selector/RLLocaleSelector.tsx";
-import type { RLButtonProps } from "@rimelight/ui/components/button/button.types.ts";
+import type { ButtonWebProps } from "@rimelight/ui/components/button/button.types.ts";
 import type { RLLinkGroupProps } from "@rimelight/ui/components/link-group/link-group.types.ts";
 import { t, getLocaleUrl } from "@rimelight/i18n";
 import NewsletterSignup from "./NewsletterSignup";
@@ -52,7 +52,7 @@ export const AppFooter: Component = () => {
     },
   ];
 
-  const socials = (): RLButtonProps[] => [
+  const socials = (): ButtonWebProps[] => [
     {
       leadingIcon: "i-logos-instagram-icon?mask text-white hover:text-primary-500",
       href: "https://www.instagram.com/idantity.me",

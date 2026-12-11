@@ -7,11 +7,6 @@ export type RLPaginationProps = InferThemeProps<typeof RLPaginationTheme> & {
    */
   page?: number | undefined;
   /**
-   * The initial page (1-indexed) when uncontrolled.
-   * @default 1
-   */
-  defaultPage?: number | undefined;
-  /**
    * Total number of pages.
    * @default 1
    */
@@ -19,5 +14,28 @@ export type RLPaginationProps = InferThemeProps<typeof RLPaginationTheme> & {
   /**
    * Called with the next page number when the user selects a page.
    */
-  onValueChange?: ((page: number) => void) | undefined;
+  onUpdateValue?: ((page: number) => void) | undefined;
 };
+
+// BEGIN GENERATED from spec/components/Pagination.json (packages/design/generate.ts). Do not edit.
+/**
+ * Props of `Pagination`, generated from spec/components/Pagination.json.
+ * Every prop is optional. An unset prop takes its `@default`.
+ */
+export interface PaginationProps {
+  /**
+   * Current page, 1-based. Controlled: bind with `onUpdatePage`.
+   * @default 1
+   */
+  page?: number | undefined;
+  /**
+   * Number of pages.
+   * @default 1
+   */
+  totalPages?: number | undefined;
+  /**
+   * The user chose a page.
+   */
+  onUpdatePage?: ((page: number) => void) | undefined;
+}
+// END GENERATED from spec/components/Pagination.json

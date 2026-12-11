@@ -18,6 +18,7 @@ const OMIT_KEYS = [
   "rel",
   "noRel",
   "current",
+  "currentType",
 ] as const;
 
 export const RLLink: Component<RLLinkProps> = (props) => {

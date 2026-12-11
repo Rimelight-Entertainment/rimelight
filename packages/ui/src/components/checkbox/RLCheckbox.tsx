@@ -14,8 +14,7 @@ const OMIT_KEYS = [
   "indeterminateIcon",
   "indeterminate",
   "value",
-  "defaultChecked",
-  "onCheckedChange",
+  "onUpdateChecked",
   "onChange",
   "ref",
   "autofocus",
@@ -28,9 +27,7 @@ const OMIT_KEYS = [
 ] as const;
 
 export const RLCheckbox: Component<RLCheckboxProps> = (props) => {
-  const [internalChecked, setInternalChecked] = createSignal<boolean | "indeterminate">(
-    props.defaultChecked ?? false,
-  );
+  const [internalChecked, setInternalChecked] = createSignal<boolean | "indeterminate">(false);
 
   const isIndeterminate = () => {
     if (props.indeterminate === true) return true;
@@ -89,7 +86,7 @@ export const RLCheckbox: Component<RLCheckboxProps> = (props) => {
     if (props.checked === undefined) {
       setInternalChecked(next);
     }
-    props.onCheckedChange?.(next);
+    props.onUpdateChecked?.(next);
     props.onChange?.(e);
   };
 

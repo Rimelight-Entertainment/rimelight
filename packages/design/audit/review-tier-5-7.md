@@ -5,15 +5,15 @@ Tiers 1-4 files were not touched. Every file in scope now has `tier` and `catego
 
 ## Counts
 
-| Tier | Files | Notes |
-| ---- | ----- | ----- |
-| 1 | 9 | Tag, IconButton, CopyMarkdown, FloatingAction, ScrollToTop, SpeedDial, AvatarStack, ProgressRing, Shortcuts |
-| 2 | 10 | Date, DatePicker, DateRangePicker, TimePicker, TagsInput, PinInput, LocaleSelector, ThemeSelector, ButtonGroup, SegmentedControl |
-| 3 | 3 | ShortcutsDialog, SearchDialog, MoreDrawer |
-| 4 | 10 | LinkGroup, TableOfContents, PrevNext, Dock, List, Spoiler, TabStrip, PageState, ErrorBoundary, Placeholder |
-| 5 | 35 | Layout, page parts, shell (Header, Footer, Sidebar, Rail, StatusBar, TabBar, Toolbar, SignInScreen, AccountMenu), Dashboard parts |
-| 6 | 47 | Charts, colour set, FileUpload/AttachmentGrid, media, chat set, editor, marketing, Share, QrCode, User, Tour, Marquee |
-| 7 | 12 | Slint-only: Stat, ActivityFeed, Tile, RecentList, FilterBar, DescriptionList, ViewSwitcher, FileTile, PresenceDot, StatusDot, ActionRow, QuickAction |
+| Tier | Files | Notes                                                                                                                                                |
+| ---- | ----- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1    | 9     | Tag, IconButton, CopyMarkdown, FloatingAction, ScrollToTop, SpeedDial, AvatarStack, ProgressRing, Shortcuts                                          |
+| 2    | 10    | Date, DatePicker, DateRangePicker, TimePicker, TagsInput, PinInput, LocaleSelector, ThemeSelector, ButtonGroup, SegmentedControl                     |
+| 3    | 3     | ShortcutsDialog, SearchDialog, MoreDrawer                                                                                                            |
+| 4    | 10    | LinkGroup, TableOfContents, PrevNext, Dock, List, Spoiler, TabStrip, PageState, ErrorBoundary, Placeholder                                           |
+| 5    | 35    | Layout, page parts, shell (Header, Footer, Sidebar, Rail, StatusBar, TabBar, Toolbar, SignInScreen, AccountMenu), Dashboard parts                    |
+| 6    | 47    | Charts, colour set, FileUpload/AttachmentGrid, media, chat set, editor, marketing, Share, QrCode, User, Tour, Marquee                                |
+| 7    | 12    | Slint-only: Stat, ActivityFeed, Tile, RecentList, FilterBar, DescriptionList, ViewSwitcher, FileTile, PresenceDot, StatusDot, ActionRow, QuickAction |
 
 Platform-only marks (`excluded`): 5 (see the list at the end). Superseded 2026-12-10: the three mockups are not excluded, so 2 remain (RouteAnnouncer and ErrorBoundary).
 
@@ -34,6 +34,7 @@ Props: 403 props across the 126 files. 108 of them keep type `string` with the r
 ## Tier 5 (layout and shell)
 
 Decided:
+
 - Page and its parts (Container, Main, Page, PageHeader, PageBody, PageAside, PageSection), Section, Surround,
   StickySurface, AspectRatio, Grid, LayoutGrid: category layout, parity kept.
 - Header, Footer, Sidebar, Toolbar and the Dashboard parts: category shell or layout, parity kept.
@@ -41,6 +42,7 @@ Decided:
   AccountMenu: web `planned`, parity kept (they are not platform-only).
 
 Owner:
+
 1. Dashboard* (10 files): web-only today, no Slint twin. Recommendation: keep parity (Slint `planned`). Confirm the
    Dashboard names stay (no canonical name in section 7).
 2. Page/ListPage/BoardPage/DetailPage: four page-level layouts. Superseded 2026-12-10: not library components; their spec files are deleted. Earlier recommendation: keep, and decide if the Slint
@@ -51,6 +53,7 @@ Owner:
 ## Tier 6 (shared remaining)
 
 Decided:
+
 - Chat set (Chat, ChatMessage, ChatMessages, ChatPalette, ChatPrompt, ChatPromptSubmit, ChatReasoning, ChatShimmer,
   ChatTool): web done, Slint `planned`. Kept because a chat UI has native meaning.
 - Colour set (ColorArea, ColorField, ColorPicker, ColorSlider), FileUpload, AttachmentGrid, media (Image,
@@ -59,6 +62,7 @@ Decided:
 - Chart, RadarChart: parity kept. RadarChart has no web source (Slint only).
 
 Owner:
+
 1. Chat set (9 files): keep parity, or mark web-only. Recommendation: keep parity; Space and Personal can use a chat
    surface. Decide before the Slint side is started.
 2. Marketing blocks (Logo, PackageManagers, Quote, Post, PricingPlan, PricingTable, Watermark): web done, no Slint.
@@ -75,6 +79,7 @@ Owner:
 Decided: kept with web `planned`. D2 says these get full parity, so the web side must be built.
 
 Owner:
+
 1. Stat, ActivityFeed, Tile, RecentList, FilterBar, DescriptionList, ViewSwitcher, FileTile, PresenceDot, StatusDot,
    ActionRow, QuickAction: no props were reconciled because there is no web source. Props are still the seed values
    and need the Slint source read in phase 5.
@@ -86,27 +91,27 @@ Owner:
 
 These are not platform-only. They are recorded because the spec files still exist, so the owner confirms each fold.
 
-| File | Folds into | Basis |
-| ---- | ---------- | ----- |
-| IconButton | Button with `icon` and `tooltip` | D9 |
-| ButtonGroup, SegmentedControl | FieldGroup with Buttons using `active` | D9 |
-| DatePicker, DateRangePicker | InputDate with `range` | section 7 |
-| TimePicker | InputTime | section 7 |
-| TagsInput | InputTags | section 7 |
-| PinInput | InputPin | section 7 (web name is input-pin) |
-| Tag | Chip (removable) or Badge (static) | section 7 |
-| MoreDrawer | Drawer (phone bottom sheet); superseded 2026-12-10: Drawer is folded into Slideover, and MoreDrawer's own fold is still open | section 7 |
-| LocaleSelector, ThemeSelector | Select | recommendation only |
+| File                          | Folds into                                                                                                                   | Basis                             |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | --------------------------------- |
+| IconButton                    | Button with `icon` and `tooltip`                                                                                             | D9                                |
+| ButtonGroup, SegmentedControl | FieldGroup with Buttons using `active`                                                                                       | D9                                |
+| DatePicker, DateRangePicker   | InputDate with `range`                                                                                                       | section 7                         |
+| TimePicker                    | InputTime                                                                                                                    | section 7                         |
+| TagsInput                     | InputTags                                                                                                                    | section 7                         |
+| PinInput                      | InputPin                                                                                                                     | section 7 (web name is input-pin) |
+| Tag                           | Chip (removable) or Badge (static)                                                                                           | section 7                         |
+| MoreDrawer                    | Drawer (phone bottom sheet); superseded 2026-12-10: Drawer is folded into Slideover, and MoreDrawer's own fold is still open | section 7                         |
+| LocaleSelector, ThemeSelector | Select                                                                                                                       | recommendation only               |
 
 ## Platform-only marks (`excluded`, D2): owner confirmation
 
-| Component | Platform | Reason as written in the spec |
-| --------- | -------- | ----------------------------- |
-| BrowserMockup | slint (superseded 2026-12-10: not excluded) | Draws a browser window frame around web content. A native app is already a window; there is no browser chrome to mock. |
-| PhoneMockup | slint (superseded 2026-12-10: not excluded) | Draws a phone device frame around a screen. Desktop native apps have no phone device frame to mock. |
-| WindowMockup | slint (superseded 2026-12-10: not excluded) | Draws a desktop window frame around a screenshot. Native apps are real windows; the mock would be a window inside a window. |
-| RouteAnnouncer | slint | Announces client-side (SPA) route changes to screen readers. Native apps have no client-side routes; window titles and focus handle this. |
-| ErrorBoundary | slint | Solid render-error boundary that replaces a failed subtree. Slint has no render tree errors to catch; Rust errors are handled by the app shell. |
+| Component      | Platform                                    | Reason as written in the spec                                                                                                                   |
+| -------------- | ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| BrowserMockup  | slint (superseded 2026-12-10: not excluded) | Draws a browser window frame around web content. A native app is already a window; there is no browser chrome to mock.                          |
+| PhoneMockup    | slint (superseded 2026-12-10: not excluded) | Draws a phone device frame around a screen. Desktop native apps have no phone device frame to mock.                                             |
+| WindowMockup   | slint (superseded 2026-12-10: not excluded) | Draws a desktop window frame around a screenshot. Native apps are real windows; the mock would be a window inside a window.                     |
+| RouteAnnouncer | slint                                       | Announces client-side (SPA) route changes to screen readers. Native apps have no client-side routes; window titles and focus handle this.       |
+| ErrorBoundary  | slint                                       | Solid render-error boundary that replaces a failed subtree. Slint has no render tree errors to catch; Rust errors are handled by the app shell. |
 
 Not marked, but candidates the owner may decide to mark: Dock (web dock, a native taskbar may cover it), Share (OS
 share sheet on native), Tour and Watermark (web overlay tours and watermarks have no native twin). Recommendation: keep

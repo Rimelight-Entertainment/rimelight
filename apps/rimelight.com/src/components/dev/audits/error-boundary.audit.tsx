@@ -112,7 +112,7 @@ export const errorBoundaryAudit: ComponentAuditDefinition = {
             <button type="button" class="text-xs underline" onClick={() => setKey((k) => k + 1)}>
               Change resetKey ({key()})
             </button>
-            <RLErrorBoundary resetKey={key()} onError={(e) => console.error(e)}>
+            <RLErrorBoundary resetKey={key()} onError={(_message, e) => console.error(e)}>
               <ThrowOnRender error={new Error("Reset key demo")} />
             </RLErrorBoundary>
           </div>

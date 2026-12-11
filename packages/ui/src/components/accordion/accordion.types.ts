@@ -1,43 +1,6 @@
-import type { ClassValue, SlotRenderer, ThemeUI } from "../../types";
+import type { SlotRenderer } from "../../types";
 import type { InferThemeProps } from "../../resolver";
 import type { RLAccordionTheme } from "../../themes.generated";
-
-export interface AccordionItem {
-  /**
-   * Visible label of the trigger.
-   */
-  label?: string | undefined;
-  /**
-   * Unique value identifying the item. Used for controlled state (`value` / `defaultValue`).
-   * Falls back to the item index as a string.
-   */
-  value?: string | undefined;
-  /**
-   * Icon name rendered before the label.
-   */
-  icon?: string | undefined;
-  /**
-   * Icon name rendered after the label. Overrides the component's `trailingIcon`.
-   */
-  trailingIcon?: string | undefined;
-  /**
-   * Body content rendered when the item is open.
-   */
-  content?: string | undefined;
-  /**
-   * Disables this item.
-   * @default false
-   */
-  disabled?: boolean | undefined;
-  /**
-   * Per-item slot class overrides, merged over the component `ui`.
-   */
-  ui?: ThemeUI | undefined;
-  /**
-   * Additional classes for this item's root slot.
-   */
-  class?: ClassValue | undefined;
-}
 
 export type AccordionValue = string | string[] | undefined;
 
@@ -62,18 +25,14 @@ export type RLAccordionProps = InferThemeProps<typeof RLAccordionTheme> & {
    */
   collapsible?: boolean | undefined;
   /**
-   * Initially open value(s) when uncontrolled. A string for `type="single"`, an array for `type="multiple"`.
-   */
-  defaultValue?: string | string[] | undefined;
-  /**
    * Controlled open value(s). A string for `type="single"`, an array for `type="multiple"`.
-   * Pair with `onValueChange`.
+   * Pair with `onUpdateValue`.
    */
   value?: string | string[] | undefined;
   /**
    * Called with the next open value(s) whenever the user changes them.
    */
-  onValueChange?: ((value: AccordionValue) => void) | undefined;
+  onUpdateValue?: ((value: AccordionValue) => void) | undefined;
   /**
    * Icon name displayed on the right side of each trigger, resolved via RLIcon.
    * @default "chevron-down"
@@ -108,3 +67,105 @@ export type RLAccordionProps = InferThemeProps<typeof RLAccordionTheme> & {
    */
   bodySlot?: SlotRenderer<{ item: AccordionItem; index: number }>;
 };
+
+// BEGIN GENERATED from spec/components/Accordion.json (packages/design/generate.ts). Do not edit.
+/**
+ * Props of `Accordion`, generated from spec/components/Accordion.json.
+ * Every prop is optional. An unset prop takes its `@default`.
+ */
+export interface AccordionProps {
+  /**
+   * Sections, in order.
+   * @default []
+   */
+  items?: AccordionItem[] | undefined;
+  /**
+   * Whether one or several items may be open.
+   * @default "single"
+   */
+  type?: "single" | "multiple" | undefined;
+  /**
+   * In single mode, the open item can be closed by its trigger.
+   * @default true
+   */
+  collapsible?: boolean | undefined;
+  /**
+   * Open item values. Controlled: bind with `onUpdateValue`. Single mode uses the first value (review O-9: web string form removed).
+   * @default []
+   */
+  value?: string[] | undefined;
+  /**
+   * Icon on the right of each trigger. Overridden per item.
+   * @default "chevron-down"
+   */
+  trailingIcon?: string | undefined;
+  /**
+   * Disables the whole accordion.
+   * @default false
+   */
+  disabled?: boolean | undefined;
+  /**
+   * Removes closed content from the DOM.
+   * Web only: DOM detail; Slint builds only open content.
+   * @default true
+   */
+  unmountOnHide?: boolean | undefined;
+  /**
+   * Native group name for the details elements.
+   * Web only: DOM detail; native has no details element.
+   * @default ""
+   */
+  name?: string | undefined;
+  /**
+   * Content before each label. Context: the item and its index.
+   */
+  leadingSlot?: ((item: AccordionItem) => import("@solidjs/web").JSX.Element) | undefined;
+  /**
+   * Content after each label. Context: the item and its index.
+   */
+  trailingSlot?: ((item: AccordionItem) => import("@solidjs/web").JSX.Element) | undefined;
+  /**
+   * Content of an open item. Context: the item and its index. Default: item.content.
+   */
+  bodySlot?: ((item: AccordionItem) => import("@solidjs/web").JSX.Element) | undefined;
+  /**
+   * The user changed the open items.
+   */
+  onUpdateValue?: ((value: string[]) => void) | undefined;
+}
+
+export interface AccordionItem {
+  /**
+   * Identifier. Empty falls back to the index. Used for controlled state (`value`).
+   */
+  value?: string | undefined;
+  /**
+   * Visible label of the trigger.
+   */
+  label?: string | undefined;
+  /**
+   * Icon name rendered before the label.
+   */
+  icon?: string | undefined;
+  /**
+   * Icon name rendered after the label. Overrides the list trailingIcon for this item.
+   */
+  trailingIcon?: string | undefined;
+  /**
+   * Body content rendered when the item is open.
+   */
+  content?: string | undefined;
+  /**
+   * Disables this item.
+   */
+  disabled?: boolean | undefined;
+  /**
+   * Per-item slot class overrides, merged over the component ui.
+   */
+  ui?: import("../../types").ThemeUI | undefined;
+  /**
+   * Additional classes for this item's root slot.
+   */
+  class?: import("../../types").ClassValue | undefined;
+}
+// END GENERATED from spec/components/Accordion.json

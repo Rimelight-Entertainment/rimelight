@@ -30,3 +30,31 @@ export type RLChatPromptSubmitProps = Omit<
    */
   "aria-label"?: string | undefined;
 };
+
+// BEGIN GENERATED from spec/components/ChatPromptSubmit.json (packages/design/generate.ts). Do not edit.
+/**
+ * Props of `ChatPromptSubmit`, generated from spec/components/ChatPromptSubmit.json.
+ * Every prop is optional. An unset prop takes its `@default`.
+ */
+export interface ChatPromptSubmitProps {
+  /**
+   * Request state. `streaming` shows a stop control; `submitted` shows a loading state.
+   * @default "ready"
+   */
+  status?: string | undefined;
+  /**
+   * Disables the button.
+   * @default false
+   */
+  disabled?: boolean | undefined;
+  /**
+   * Accessible name for the button.
+   * @default "\"Send message\" (or \"Stop generating\" while streaming)"
+   */
+  ariaLabel?: string | undefined;
+  /**
+   * Called when the stop control is pressed while `status` is `streaming`.
+   */
+  onStop?: (() => void) | undefined;
+}
+// END GENERATED from spec/components/ChatPromptSubmit.json

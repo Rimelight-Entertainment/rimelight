@@ -10,9 +10,8 @@ const OMIT_KEYS = [
   "summary",
   "type",
   "collapsible",
-  "defaultValue",
   "value",
-  "onValueChange",
+  "onUpdateValue",
   "trailingIcon",
   "disabled",
   "unmountOnHide",
@@ -42,8 +41,8 @@ export const RLAccordion: Component<RLAccordionProps> = (props) => {
 
   const [current, setValue] = createControllable<AccordionValue>(
     () => props.value,
-    props.defaultValue ?? (props.collapsible === false ? "0" : undefined),
-    props.onValueChange,
+    props.collapsible === false ? "0" : undefined,
+    props.onUpdateValue,
   );
 
   const openSingle = () => normalizeSingle(current());

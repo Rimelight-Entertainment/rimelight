@@ -14,3 +14,20 @@ export type RLQuoteProps = InferThemeProps<typeof RLQuoteTheme> & {
    */
   captionSlot?: SlotRenderer;
 };
+
+// BEGIN GENERATED from spec/components/Quote.json (packages/design/generate.ts). Do not edit.
+/**
+ * Props of `Quote`, generated from spec/components/Quote.json.
+ * Every prop is optional. An unset prop takes its `@default`.
+ */
+export interface QuoteProps {
+  /**
+   * Replaces the children as the quoted text.
+   */
+  quoteSlot?: import("@solidjs/web").JSX.Element | undefined;
+  /**
+   * Attribution rendered below the quote as a `figcaption`. Not rendered when omitted.
+   */
+  captionSlot?: import("@solidjs/web").JSX.Element | undefined;
+}
+// END GENERATED from spec/components/Quote.json

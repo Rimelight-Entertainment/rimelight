@@ -36,13 +36,13 @@ describe("RLChatTool", () => {
       expect(html).toContain("Tool output");
     });
 
-    it("opens the details when defaultOpen is set", () => {
-      const tag = rootTag(render(() => <RLChatTool defaultOpen />));
+    it("opens the details when open is set", () => {
+      const tag = rootTag(render(() => <RLChatTool open />));
       expect(tag).toMatch(/\sopen[\s>]/);
     });
 
-    it("does not leak toolName, status, or defaultOpen onto the DOM", () => {
-      const html = render(() => <RLChatTool toolName="search" status="running" defaultOpen />);
+    it("does not leak toolName, status, or open onto the DOM", () => {
+      const html = render(() => <RLChatTool toolName="search" status="running" open />);
       expect(html).not.toContain("toolName=");
       expect(html).not.toContain("defaultOpen");
     });

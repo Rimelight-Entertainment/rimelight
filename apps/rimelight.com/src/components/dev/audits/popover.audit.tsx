@@ -62,7 +62,7 @@ const testScenarios: TestScenario[] = [
     title: "Default slot (children)",
     description: "Children render inside the content panel when the popover is open.",
     render: () => (
-      <RLPopover defaultOpen triggerLabel="Trigger">
+      <RLPopover open triggerLabel="Trigger">
         <p>Body content passed as children.</p>
       </RLPopover>
     ),
@@ -112,7 +112,7 @@ const testScenarios: TestScenario[] = [
       <div class="flex flex-wrap gap-6 p-24">
         <For each={PLACEMENTS}>
           {(p) => (
-            <RLPopover placement={p} defaultOpen triggerLabel={p}>
+            <RLPopover placement={p} open triggerLabel={p}>
               <p>{p}</p>
             </RLPopover>
           )}
@@ -128,7 +128,7 @@ const testScenarios: TestScenario[] = [
       <div class="flex flex-wrap gap-6 p-24">
         <For each={SIZES}>
           {(s) => (
-            <RLPopover size={s} defaultOpen triggerLabel={s}>
+            <RLPopover size={s} open triggerLabel={s}>
               <p>Size {s}</p>
             </RLPopover>
           )}
@@ -140,13 +140,13 @@ const testScenarios: TestScenario[] = [
     id: "controlled",
     title: "Controlled open state",
     description:
-      "open and onOpenChange drive the open state. Clicks and outside clicks report changes.",
+      "open and onUpdateOpen drive the open state. Clicks and outside clicks report changes.",
     render: () => {
       const [open, setOpen] = createSignal(false);
       return (
         <div class="flex flex-col gap-2">
           <span>open: {String(open())}</span>
-          <RLPopover mode="click" open={open()} onOpenChange={setOpen} triggerLabel="Controlled">
+          <RLPopover mode="click" open={open()} onUpdateOpen={setOpen} triggerLabel="Controlled">
             <p>Controlled content.</p>
           </RLPopover>
         </div>

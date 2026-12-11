@@ -6,9 +6,8 @@ import { createControllable } from "../../controllable";
 
 const OMIT_KEYS = [
   "disabled",
-  "defaultOpen",
   "open",
-  "onOpenChange",
+  "onUpdateOpen",
   "unmountOnHide",
   "triggerSlot",
   "bodySlot",
@@ -21,11 +20,7 @@ export const RLCollapsible: Component<RLCollapsibleProps> = (props) => {
     variants: () => ({ disabled: props.disabled === true }),
   });
 
-  const [isOpen, setOpen] = createControllable(
-    () => props.open,
-    props.defaultOpen ?? false,
-    props.onOpenChange,
-  );
+  const [isOpen, setOpen] = createControllable(() => props.open, false, props.onUpdateOpen);
   const unmountOnHide = () => props.unmountOnHide !== false;
   const isDisabled = () => props.disabled === true;
 

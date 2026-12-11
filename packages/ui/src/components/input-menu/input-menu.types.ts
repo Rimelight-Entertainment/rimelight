@@ -1,13 +1,6 @@
 import type { InferThemeProps } from "../../resolver";
 import type { RLInputMenuTheme } from "../../themes.generated";
 
-export type InputMenuItem = {
-  /** Text shown in the list and in the trigger. */
-  label: string;
-  /** Value reported through `onValueChange` when the item is selected. */
-  value: string;
-};
-
 export type RLInputMenuProps = InferThemeProps<typeof RLInputMenuTheme> & {
   /**
    * Selectable options. A string is used as both label and value.
@@ -20,15 +13,10 @@ export type RLInputMenuProps = InferThemeProps<typeof RLInputMenuTheme> & {
    */
   value?: string | undefined;
   /**
-   * Initial value when uncontrolled.
-   * @default ""
-   */
-  defaultValue?: string;
-  /**
    * Called with the selected item's value.
    * @default undefined
    */
-  onValueChange?: (value: string) => void;
+  onUpdateValue?: (value: string) => void;
   /**
    * Text shown in the trigger when no item is selected.
    * @default undefined (falls back to the localized "Select item...")
@@ -65,3 +53,76 @@ export type RLInputMenuProps = InferThemeProps<typeof RLInputMenuTheme> & {
    */
   "aria-describedby"?: string | undefined;
 };
+
+// BEGIN GENERATED from spec/components/InputMenu.json (packages/design/generate.ts). Do not edit.
+/**
+ * Props of `InputMenu`, generated from spec/components/InputMenu.json.
+ * Every prop is optional. An unset prop takes its `@default`.
+ */
+export interface InputMenuProps {
+  /**
+   * Selected value, or the joined selection when `multiple`. Controlled with `onUpdateValue`. Owner decision: array value for multiple.
+   * @default ""
+   */
+  value?: string | undefined;
+  /**
+   * Text typed in the filter. Controlled with `onUpdateQuery`.
+   * @default ""
+   */
+  query?: string | undefined;
+  /**
+   * Choices, in order.
+   * @default []
+   */
+  items?: (string | InputMenuItem)[] | undefined;
+  /**
+   * Allows several selections. `value` then holds every selected value (folds Multiselect).
+   * @default false
+   */
+  multiple?: boolean | undefined;
+  /**
+   * Visible label above the field.
+   * @default ""
+   */
+  label?: string | undefined;
+  /**
+   * Shown when nothing is selected.
+   * @default ""
+   */
+  placeholder?: string | undefined;
+  /**
+   * Form field name.
+   * @default ""
+   */
+  name?: string | undefined;
+  /**
+   * Blocks interaction.
+   * @default false
+   */
+  disabled?: boolean | undefined;
+  /**
+   * Accessible name.
+   * @default ""
+   */
+  ariaLabel?: string | undefined;
+  /**
+   * Fires when the selection changes.
+   */
+  onUpdateValue?: ((value: string) => void) | undefined;
+  /**
+   * Fires as the filter text changes.
+   */
+  onUpdateQuery?: ((query: string) => void) | undefined;
+}
+
+export interface InputMenuItem {
+  /**
+   * Text shown in the list and in the trigger.
+   */
+  label: string;
+  /**
+   * Value reported through the value event when the item is selected.
+   */
+  value: string;
+}
+// END GENERATED from spec/components/InputMenu.json

@@ -174,8 +174,7 @@ export const CarouselSandbox = (): JSX.Element => {
           orientation={orientation()}
           ui={orientation() === "vertical" ? { container: "h-[320px]" } : undefined}
           class="w-full"
-        >
-          {({ item }: { item: unknown }) => (
+          itemSlot={({ item }) => (
             <img
               src={slideSrc(item)}
               alt={t("app.text.slide")}
@@ -184,7 +183,7 @@ export const CarouselSandbox = (): JSX.Element => {
               class="rounded-xl object-cover w-full aspect-square border border-default shadow-sm"
             />
           )}
-        </RLCarousel>
+        />
       </div>
     </div>
   );
@@ -202,8 +201,7 @@ export const ThumbnailsScenario = (): JSX.Element => {
         arrows
         class="w-full"
         onSelect={(i) => setActiveIndex(i)}
-      >
-        {({ item }: { item: unknown }) => (
+        itemSlot={({ item }) => (
           <img
             src={slideSrc(item)}
             alt={t("app.text.product-visual")}
@@ -212,7 +210,7 @@ export const ThumbnailsScenario = (): JSX.Element => {
             class="rounded-xl object-cover w-full aspect-square border border-default shadow-sm"
           />
         )}
-      </RLCarousel>
+      />
 
       <div class="flex gap-2 justify-between">
         <For each={SAMPLE_ITEMS}>
@@ -258,8 +256,9 @@ export const carouselAudit: ComponentAuditDefinition = {
       },
       render: () => (
         <div class="max-w-xs mx-auto">
-          <RLCarousel items={SAMPLE_ITEMS.slice(0, 4)}>
-            {({ item }: { item: unknown }) => (
+          <RLCarousel
+            items={SAMPLE_ITEMS.slice(0, 4)}
+            itemSlot={({ item }) => (
               <img
                 src={slideSrc(item)}
                 alt={"Item"}
@@ -268,7 +267,7 @@ export const carouselAudit: ComponentAuditDefinition = {
                 class="rounded-xl object-cover w-full aspect-square border border-default shadow-sm"
               />
             )}
-          </RLCarousel>
+          />
         </div>
       ),
     },
@@ -282,8 +281,11 @@ export const carouselAudit: ComponentAuditDefinition = {
       },
       render: () => (
         <div class="max-w-xs mx-auto">
-          <RLCarousel items={SAMPLE_ITEMS.slice(0, 4)} arrows hasDots>
-            {({ item }: { item: unknown }) => (
+          <RLCarousel
+            items={SAMPLE_ITEMS.slice(0, 4)}
+            arrows
+            hasDots
+            itemSlot={({ item }) => (
               <img
                 src={slideSrc(item)}
                 alt={"Item"}
@@ -292,7 +294,7 @@ export const carouselAudit: ComponentAuditDefinition = {
                 class="rounded-xl object-cover w-full aspect-square border border-default shadow-sm"
               />
             )}
-          </RLCarousel>
+          />
         </div>
       ),
     },
@@ -306,8 +308,12 @@ export const carouselAudit: ComponentAuditDefinition = {
       },
       render: () => (
         <div class="max-w-xs mx-auto">
-          <RLCarousel items={SAMPLE_ITEMS.slice(0, 4)} arrows hasDots controls="inside">
-            {({ item }: { item: unknown }) => (
+          <RLCarousel
+            items={SAMPLE_ITEMS.slice(0, 4)}
+            arrows
+            hasDots
+            controls="inside"
+            itemSlot={({ item }) => (
               <img
                 src={slideSrc(item)}
                 alt={"Inside Controls Item"}
@@ -316,7 +322,7 @@ export const carouselAudit: ComponentAuditDefinition = {
                 class="rounded-xl object-cover w-full aspect-square border border-default shadow-sm"
               />
             )}
-          </RLCarousel>
+          />
         </div>
       ),
     },
@@ -355,8 +361,7 @@ export const carouselAudit: ComponentAuditDefinition = {
             items={SAMPLE_ITEMS.slice(0, 4)}
             arrows
             prevSlot={() => <span class="text-sm font-semibold">Back</span>}
-          >
-            {({ item }: { item: unknown }) => (
+            itemSlot={({ item }) => (
               <img
                 src={slideSrc(item)}
                 alt={"Item"}
@@ -365,7 +370,7 @@ export const carouselAudit: ComponentAuditDefinition = {
                 class="rounded-xl object-cover w-full aspect-square border border-default shadow-sm"
               />
             )}
-          </RLCarousel>
+          />
         </div>
       ),
     },
@@ -379,8 +384,7 @@ export const carouselAudit: ComponentAuditDefinition = {
             items={SAMPLE_ITEMS.slice(0, 4)}
             arrows
             nextSlot={() => <span class="text-sm font-semibold">Forward</span>}
-          >
-            {({ item }: { item: unknown }) => (
+            itemSlot={({ item }) => (
               <img
                 src={slideSrc(item)}
                 alt={"Item"}
@@ -389,7 +393,7 @@ export const carouselAudit: ComponentAuditDefinition = {
                 class="rounded-xl object-cover w-full aspect-square border border-default shadow-sm"
               />
             )}
-          </RLCarousel>
+          />
         </div>
       ),
     },
@@ -409,8 +413,7 @@ export const carouselAudit: ComponentAuditDefinition = {
           loop
           ui={{ item: "basis-1/3 ps-2" }}
           class="w-full max-w-lg mx-auto"
-        >
-          {({ item }: { item: unknown }) => (
+          itemSlot={({ item }) => (
             <img
               src={slideSrc(item)}
               alt={"Multi item"}
@@ -419,7 +422,7 @@ export const carouselAudit: ComponentAuditDefinition = {
               class="rounded-xl object-cover w-full aspect-square border border-default shadow-sm"
             />
           )}
-        </RLCarousel>
+        />
       ),
     },
     {
@@ -438,8 +441,7 @@ export const carouselAudit: ComponentAuditDefinition = {
             arrows
             hasDots
             ui={{ container: "h-[336px]" }}
-          >
-            {({ item }: { item: unknown }) => (
+            itemSlot={({ item }) => (
               <img
                 src={slideSrc(item)}
                 alt={"Vertical item"}
@@ -448,7 +450,7 @@ export const carouselAudit: ComponentAuditDefinition = {
                 class="rounded-2xl object-cover w-full aspect-square border border-default shadow-sm"
               />
             )}
-          </RLCarousel>
+          />
         </div>
       ),
     },
@@ -462,8 +464,12 @@ export const carouselAudit: ComponentAuditDefinition = {
       },
       render: () => (
         <div class="max-w-xs mx-auto">
-          <RLCarousel items={SAMPLE_ITEMS.slice(0, 4)} fade arrows hasDots>
-            {({ item }: { item: unknown }) => (
+          <RLCarousel
+            items={SAMPLE_ITEMS.slice(0, 4)}
+            fade
+            arrows
+            hasDots
+            itemSlot={({ item }) => (
               <img
                 src={slideSrc(item)}
                 alt={"Fade item"}
@@ -472,7 +478,7 @@ export const carouselAudit: ComponentAuditDefinition = {
                 class="rounded-2xl object-cover w-full aspect-square border border-default shadow-sm"
               />
             )}
-          </RLCarousel>
+          />
         </div>
       ),
     },
@@ -493,8 +499,7 @@ export const carouselAudit: ComponentAuditDefinition = {
             ui={{
               item: "basis-[70%] transition-opacity [&:not(.is-snapped)]:opacity-25 ps-2",
             }}
-          >
-            {({ item }: { item: unknown }) => (
+            itemSlot={({ item }) => (
               <img
                 src={slideSrc(item)}
                 alt={"Class names slide"}
@@ -503,7 +508,7 @@ export const carouselAudit: ComponentAuditDefinition = {
                 class="rounded-2xl object-cover w-full aspect-square border border-default shadow-sm"
               />
             )}
-          </RLCarousel>
+          />
         </div>
       ),
     },

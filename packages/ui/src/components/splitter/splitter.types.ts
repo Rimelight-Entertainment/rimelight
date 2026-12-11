@@ -119,10 +119,6 @@ export interface SplitterPanelItem {
    */
   children?: JSX.Element | ((state: SplitterPanelState) => JSX.Element);
   /**
-   * Initial size for this panel when root `defaultValue` is not provided.
-   */
-  defaultSize?: SplitterSize;
-  /**
    * Minimum size constraint (pixel number like `240` or percentage string like `'20%'`).
    * @default 0
    */
@@ -142,11 +138,6 @@ export interface SplitterPanelItem {
    * @default 0
    */
   collapsibleMin?: SplitterSize;
-  /**
-   * Initial collapsed state for uncontrolled panels.
-   * @default false
-   */
-  defaultCollapsed?: boolean;
   /**
    * Controlled collapsed state for the panel.
    */
@@ -184,11 +175,6 @@ export type RLSplitterProps = InferThemeProps<typeof RLSplitterTheme> & {
    * Controlled panel sizes (pixel numbers like `280` or percentage strings like `'30%'`).
    */
   value?: readonly SplitterSize[];
-
-  /**
-   * Initial uncontrolled panel sizes (pixel numbers like `240` or percentage strings like `'30%'`).
-   */
-  defaultValue?: readonly SplitterSize[];
 
   /**
    * Step delta applied when resizing a focused handle with arrow keys.
@@ -232,7 +218,7 @@ export type RLSplitterProps = InferThemeProps<typeof RLSplitterTheme> & {
   /**
    * Callback fired with exact pixel sizes whenever panel sizes change.
    */
-  onValueChange?: (sizes: number[]) => void;
+  onUpdateValue?: (sizes: number[]) => void;
 
   /**
    * Callback fired when pointer dragging starts on a handle.
@@ -270,3 +256,120 @@ export interface PanelBounds {
   collapsibleMinPx: number;
   resizable: boolean;
 }
+
+// BEGIN GENERATED from spec/components/Splitter.json (packages/design/generate.ts). Do not edit.
+/**
+ * Props of `Splitter`, generated from spec/components/Splitter.json.
+ * Every prop is optional. An unset prop takes its `@default`.
+ */
+export interface SplitterProps {
+  /**
+   * Panels, in order. Content goes in the panel slot.
+   * @default []
+   */
+  panels?: SplitterPanel[] | undefined;
+  /**
+   * Panel sizes, px or NN%. Controlled: bind with `onUpdateValue`.
+   * @default []
+   */
+  value?: (number | `${number}%`)[] | undefined;
+  /**
+   * Panels side by side or stacked.
+   * @default "horizontal"
+   */
+  orientation?: "horizontal" | "vertical" | undefined;
+  /**
+   * Step for arrow keys on a focused handle.
+   * @default "10%"
+   */
+  keyboardDelta?: number | `${number}%` | undefined;
+  /**
+   * What a handle does by default.
+   * @default "resize"
+   */
+  action?: "resize" | "collapse" | undefined;
+  /**
+   * Icon on the handle. Empty uses grip-vertical or grip-horizontal.
+   * @default ""
+   */
+  handleIcon?: string | undefined;
+  /**
+   * Corner handles that resize both axes.
+   * Web only: Corner dragging is not in the Slint spike; planned.
+   * @default false
+   */
+  intersection?: boolean | undefined;
+  /**
+   * Handle labels.
+   * Web only: Web i18n; use the shared locale table (strings) on both sides (review).
+   * @default {}
+   */
+  translations?: object | undefined;
+  /**
+   * Content of a panel. Context: size, percentage, collapsed, resizing and index.
+   */
+  panelSlot?: ((item: SplitterPanel) => import("@solidjs/web").JSX.Element) | undefined;
+  /**
+   * Replaces the grip on a handle. Context: collapsed, dragging, active, index, orientation.
+   */
+  handleControlSlot?: import("@solidjs/web").JSX.Element | undefined;
+  /**
+   * Panel sizes changed (pixels).
+   */
+  onUpdateValue?: ((sizes: number[]) => void) | undefined;
+  /**
+   * A drag started on a handle.
+   */
+  onResizeStart?: ((index: number) => void) | undefined;
+  /**
+   * A drag ended on a handle.
+   */
+  onResizeEnd?: ((index: number) => void) | undefined;
+  /**
+   * A panel collapsed.
+   */
+  onCollapse?: ((index: number) => void) | undefined;
+  /**
+   * A panel expanded.
+   */
+  onExpand?: ((index: number) => void) | undefined;
+}
+
+export interface SplitterPanel {
+  /**
+   * Identifier.
+   * @default ""
+   */
+  id?: string | undefined;
+  /**
+   * Minimum size.
+   * @default 0
+   */
+  min?: number | `${number}%` | undefined;
+  /**
+   * Maximum size. 0 means no maximum.
+   * @default 0
+   */
+  max?: number | `${number}%` | undefined;
+  /**
+   * Can be resized by its handle.
+   * @default true
+   */
+  resizable?: boolean | undefined;
+  /**
+   * Can collapse to collapsibleMin.
+   * @default false
+   */
+  collapsible?: boolean | undefined;
+  /**
+   * Size left when collapsed.
+   * @default 0
+   */
+  collapsibleMin?: number | `${number}%` | undefined;
+  /**
+   * Collapsed state. Controlled per panel.
+   * @default false
+   */
+  collapsed?: boolean | undefined;
+}
+// END GENERATED from spec/components/Splitter.json

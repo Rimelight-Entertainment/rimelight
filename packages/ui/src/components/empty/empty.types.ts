@@ -1,13 +1,13 @@
 import type { JSX } from "@solidjs/web";
 import type { InferThemeProps } from "../../resolver";
 import type { RLAvatarProps } from "../avatar/avatar.types";
-import type { RLButtonProps } from "../button/button.types";
+import type { ButtonWebProps } from "../button/button.types";
 import type { RLEmptyTheme } from "../../themes.generated";
 
 /**
  * Action rendered as a button in the empty state. Extends the button props.
  */
-export type EmptyAction = Omit<RLButtonProps, "children" | "label" | "leadingIcon" | "size"> & {
+export type EmptyAction = Omit<ButtonWebProps, "children" | "label" | "leadingIcon" | "size"> & {
   /**
    * Button text.
    */
@@ -108,3 +108,63 @@ export type RLEmptyProps = InferThemeProps<typeof RLEmptyTheme> & {
    */
   footerSlot?: JSX.Element;
 };
+
+// BEGIN GENERATED from spec/components/Empty.json (packages/design/generate.ts). Do not edit.
+/**
+ * Props of `Empty`, generated from spec/components/Empty.json.
+ * Every prop is optional. An unset prop takes its `@default`.
+ */
+export interface EmptyProps {
+  /**
+   * Heading.
+   * @default ""
+   */
+  title?: string | undefined;
+  /**
+   * Text under the heading.
+   * @default ""
+   */
+  description?: string | undefined;
+  /**
+   * Icon above the title. Empty means none.
+   * @default ""
+   */
+  icon?: string | undefined;
+  /**
+   * Image URL above the title when no icon is set.
+   * @default ""
+   */
+  avatar?: string | undefined;
+  /**
+   * Shows the loading icon instead of the icon.
+   * @default false
+   */
+  loading?: boolean | undefined;
+  /**
+   * Icon shown while loading.
+   * @default "loader-circle"
+   */
+  loadingIcon?: string | undefined;
+  /**
+   * Buttons under the text.
+   * @default []
+   */
+  actions?: import("../banner/banner.types").ActionButton[] | undefined;
+  /**
+   * Replaces the icon or avatar.
+   */
+  leadingSlot?: import("@solidjs/web").JSX.Element | undefined;
+  /**
+   * Content at the bottom.
+   */
+  footerSlot?: import("@solidjs/web").JSX.Element | undefined;
+  /**
+   * Body content under the description.
+   */
+  children?: import("@solidjs/web").JSX.Element | undefined;
+  /**
+   * An action button was pressed.
+   */
+  onAction?: ((value: string) => void) | undefined;
+}
+// END GENERATED from spec/components/Empty.json

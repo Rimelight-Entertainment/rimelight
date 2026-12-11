@@ -20,7 +20,7 @@
       "name": "value",
       "type": "string",
       "default": "",
-      "description": "Current text. Controlled with `valueChange`."
+      "description": "Current text. Controlled with `onUpdateValue`."
     },
     {
       "name": "placeholder",
@@ -124,7 +124,7 @@
   ],
   "events": [
     {
-      "name": "valueChange",
+      "name": "updateValue",
       "args": ["value: string"],
       "description": "Fires on each edit."
     },
@@ -148,7 +148,7 @@
   "controlled": [
     {
       "prop": "value",
-      "event": "valueChange",
+      "event": "updateValue",
       "default": ""
     }
   ],
@@ -165,6 +165,7 @@
     },
     "variants": {
       "variant": {
+        "solid": {},
         "ghost": {
           "root": "bg-transparent border-none"
         }

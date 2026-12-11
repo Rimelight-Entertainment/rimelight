@@ -23,25 +23,25 @@ afterEach(() => {
 });
 
 describe("RLTextarea — DOM behavior", () => {
-  it("starts from defaultValue when uncontrolled", () => {
-    expect(textarea(mount(() => <RLTextarea defaultValue="hello" />)).value).toBe("hello");
+  it("starts from value when uncontrolled", () => {
+    expect(textarea(mount(() => <RLTextarea value="hello" />)).value).toBe("hello");
   });
 
   it("shows the controlled value", () => {
     expect(textarea(mount(() => <RLTextarea value="fixed" />)).value).toBe("fixed");
   });
 
-  it("reports each input through onValueChange and onInput", () => {
-    const onValueChange = vi.fn();
+  it("reports each input through onUpdateValue and onInput", () => {
+    const onUpdateValue = vi.fn();
     const onInput = vi.fn();
     const el = textarea(
-      mount(() => <RLTextarea onValueChange={onValueChange} onInput={onInput} />),
+      mount(() => <RLTextarea onUpdateValue={onUpdateValue} onInput={onInput} />),
     );
 
     el.value = "abc";
     el.dispatchEvent(new Event("input", { bubbles: true }));
 
-    expect(onValueChange).toHaveBeenCalledWith("abc");
+    expect(onUpdateValue).toHaveBeenCalledWith("abc");
     expect(onInput).toHaveBeenCalledTimes(1);
   });
 

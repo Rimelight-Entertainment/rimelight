@@ -32,10 +32,15 @@ const OVERLAY_FIXTURES: Record<string, { open: true; portal?: false }> = {
   shortcuts: { open: true, portal: false },
 };
 
-/** Per-folder fixture props. Carousel renders its render-prop children once per item, so it needs one item. */
-const FIXTURE_PROPS: Record<string, Record<string, unknown>> = {
-  carousel: { items: [{ title: "a" }] },
-};
+/** Per-folder fixture props. */
+const FIXTURE_PROPS: Record<string, Record<string, unknown>> = {};
+
+/**
+ * The children fixture. Carousel takes static JSX slides (its render-prop form is gone: `items` are image URLs and
+ * `children` is JSX), so its slide is the element itself. Other components take a render function.
+ */
+const childrenFixture = (folder: string): unknown =>
+  folder === "carousel" ? <span data-test-child="" /> : () => <span data-test-child="" />;
 
 const components = listComponentFolders().filter((c) => c.rlFile !== undefined);
 
@@ -104,7 +109,7 @@ describe.each(components)("render $folder", (c) => {
   if (c.rlFile && usesChildren(c.rlFile) && c.folder !== "marquee") {
     it("renders children exactly once", () => {
       const overlay = OVERLAY_FIXTURES[c.folder] ?? {};
-      mount(Comp(), { ...props(), ...overlay, children: () => <span data-test-child="" /> });
+      mount(Comp(), { ...props(), ...overlay, children: childrenFixture(c.folder) });
       expect(document.querySelectorAll("[data-test-child]").length).toBe(1);
     });
   }

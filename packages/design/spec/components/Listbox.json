@@ -18,7 +18,7 @@
       "name": "value",
       "type": "[string]",
       "default": [],
-      "description": "Selected values. Controlled: bind with `valueChange`."
+      "description": "Selected values. Controlled: bind with `onUpdateValue`."
     },
     {
       "name": "multiple",
@@ -37,36 +37,11 @@
     {
       "name": "ListItem",
       "fields": [
-        [
-          "value",
-          "string",
-          "",
-          "Identifier."
-        ],
-        [
-          "label",
-          "string",
-          "",
-          "Row text."
-        ],
-        [
-          "icon",
-          "icon",
-          "",
-          "Icon before the label."
-        ],
-        [
-          "description",
-          "string",
-          "",
-          "Second line."
-        ],
-        [
-          "disabled",
-          "bool",
-          false,
-          "Not selectable."
-        ]
+        ["value", "string", "", "Identifier."],
+        ["label", "string", "", "Row text."],
+        ["icon", "icon", "", "Icon before the label."],
+        ["description", "string", "", "Second line."],
+        ["disabled", "bool", false, "Not selectable."]
       ]
     }
   ],
@@ -75,12 +50,12 @@
       "name": "item",
       "description": "Renders one row. Context: the row, its index and whether it is selected.",
       "kind": "items",
-      "part": "ListboxItem"
+      "part": "ListItem"
     }
   ],
   "events": [
     {
-      "name": "valueChange",
+      "name": "updateValue",
       "args": [
         {
           "name": "value",
@@ -103,17 +78,13 @@
   "controlled": [
     {
       "prop": "value",
-      "event": "valueChange",
+      "event": "updateValue",
       "default": []
     }
   ],
-  "parts": [
-    "ListboxItem"
-  ],
+  "parts": ["ListboxItem"],
   "theme": {
-    "slots": [
-      "root"
-    ],
+    "slots": ["root"],
     "base": {},
     "variants": {},
     "compoundVariants": [],

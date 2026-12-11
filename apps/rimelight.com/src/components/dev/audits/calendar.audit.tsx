@@ -153,9 +153,9 @@ export const CalendarSandbox = (): JSX.Element => {
         readonly={readonly()}
         fixedWeeks={fixedWeeks()}
         numberOfMonths={numberOfMonths()}
-        defaultPlaceholder={FEB}
+        placeholder={FEB}
         value={value()}
-        onValueChange={(next) => {
+        onUpdateValue={(next) => {
           setValue(next ?? null);
         }}
       />
@@ -191,9 +191,7 @@ export const calendarAudit: ComponentAuditDefinition = {
       },
       description:
         "Default single selection with a controlled value, today marker, roving tabindex and per-day full-date aria-labels.",
-      render: () => (
-        <RLCalendar defaultPlaceholder={FEB} defaultValue={d(2022, 1, 17)} initialFocus />
-      ),
+      render: () => <RLCalendar placeholder={FEB} value={d(2022, 1, 17)} initialFocus />,
     },
     {
       id: "multiple-selection",
@@ -204,8 +202,8 @@ export const calendarAudit: ComponentAuditDefinition = {
       render: () => (
         <RLCalendar
           multiple
-          defaultPlaceholder={FEB}
-          defaultValue={[d(2022, 1, 14), d(2022, 1, 18), d(2022, 1, 24)]}
+          placeholder={FEB}
+          value={[d(2022, 1, 14), d(2022, 1, 18), d(2022, 1, 24)]}
         />
       ),
     },
@@ -219,8 +217,8 @@ export const calendarAudit: ComponentAuditDefinition = {
       render: () => (
         <RLCalendar
           range
-          defaultPlaceholder={FEB}
-          defaultValue={{ start: d(2022, 1, 10), end: d(2022, 1, 19) }}
+          placeholder={FEB}
+          value={{ start: d(2022, 1, 10), end: d(2022, 1, 19) }}
         />
       ),
     },
@@ -233,8 +231,8 @@ export const calendarAudit: ComponentAuditDefinition = {
         "`type='month'` renders a 12-cell month grid, `type='year'` a decade-aligned 12-year grid; both omit the weekday header and cycle navigation labels to Previous/Next year.",
       render: () => (
         <div class="flex flex-wrap gap-8">
-          <RLCalendar type="month" defaultPlaceholder={FEB} />
-          <RLCalendar type="year" defaultPlaceholder={FEB} />
+          <RLCalendar type="month" placeholder={FEB} />
+          <RLCalendar type="year" placeholder={FEB} />
         </div>
       ),
     },
@@ -245,7 +243,7 @@ export const calendarAudit: ComponentAuditDefinition = {
       },
       description:
         "The heading renders a button that cycles views down to the type's minimum view and wraps back.",
-      render: () => <RLCalendar defaultPlaceholder={FEB} defaultValue={d(2022, 1, 17)} />,
+      render: () => <RLCalendar placeholder={FEB} value={d(2022, 1, 17)} />,
     },
     {
       id: "week-numbers",
@@ -254,7 +252,7 @@ export const calendarAudit: ComponentAuditDefinition = {
       },
       description:
         "`weekNumbers` adds a leading week-number cell per row and widens the grid to 8 columns.",
-      render: () => <RLCalendar weekNumbers defaultPlaceholder={FEB} />,
+      render: () => <RLCalendar weekNumbers placeholder={FEB} />,
     },
     {
       id: "multi-month",
@@ -262,7 +260,7 @@ export const calendarAudit: ComponentAuditDefinition = {
         return t("app.text.multiple-months-numberofmonths");
       },
       description: "`numberOfMonths=2` renders two side-by-side month grids sharing one heading.",
-      render: () => <RLCalendar numberOfMonths={2} defaultPlaceholder={FEB} />,
+      render: () => <RLCalendar numberOfMonths={2} placeholder={FEB} />,
     },
     {
       id: "disabled-dates",
@@ -273,7 +271,7 @@ export const calendarAudit: ComponentAuditDefinition = {
         "`isDateDisabled`, `isDateUnavailable`, `minValue` and `maxValue` mark cells with data-disabled / data-unavailable and block selection; nav buttons clamp at min/max.",
       render: () => (
         <RLCalendar
-          defaultPlaceholder={FEB}
+          placeholder={FEB}
           minValue={d(2022, 1, 7)}
           maxValue={d(2022, 1, 24)}
           isDateDisabled={(date) => date.getDay() === 0 || date.getDay() === 6}
@@ -290,8 +288,8 @@ export const calendarAudit: ComponentAuditDefinition = {
         "Root carries data-disabled/data-readonly, all day cells become aria-disabled, navigation buttons are disabled.",
       render: () => (
         <div class="flex flex-wrap gap-8">
-          <RLCalendar disabled defaultPlaceholder={FEB} />
-          <RLCalendar readonly defaultPlaceholder={FEB} />
+          <RLCalendar disabled placeholder={FEB} />
+          <RLCalendar readonly placeholder={FEB} />
         </div>
       ),
     },
@@ -318,8 +316,8 @@ export const calendarAudit: ComponentAuditDefinition = {
                         color={c}
                         variant={v}
                         size="sm"
-                        defaultPlaceholder={FEB}
-                        defaultValue={d(2022, 1, 17)}
+                        placeholder={FEB}
+                        value={d(2022, 1, 17)}
                       />
                     </div>
                   )}
@@ -344,7 +342,7 @@ export const calendarAudit: ComponentAuditDefinition = {
             {(s) => (
               <div class="flex flex-col gap-1">
                 <span class="text-[10px] font-mono text-muted">{s}</span>
-                <RLCalendar size={s} defaultPlaceholder={FEB} defaultValue={d(2022, 1, 17)} />
+                <RLCalendar size={s} placeholder={FEB} value={d(2022, 1, 17)} />
               </div>
             )}
           </For>
@@ -357,7 +355,7 @@ export const calendarAudit: ComponentAuditDefinition = {
       description: "`headingSlot` replaces the heading label and the view control.",
       render: () => (
         <RLCalendar
-          defaultPlaceholder={FEB}
+          placeholder={FEB}
           headingSlot={<span class="text-success font-bold">{"CUSTOM HEADING"}</span>}
         />
       ),
@@ -368,7 +366,7 @@ export const calendarAudit: ComponentAuditDefinition = {
       description: "`prevSlot` replaces the previous-month chevron content.",
       render: () => (
         <RLCalendar
-          defaultPlaceholder={FEB}
+          placeholder={FEB}
           prevSlot={<span class="text-primary font-bold">{"PREV"}</span>}
         />
       ),
@@ -379,7 +377,7 @@ export const calendarAudit: ComponentAuditDefinition = {
       description: "`nextSlot` replaces the next-month chevron content.",
       render: () => (
         <RLCalendar
-          defaultPlaceholder={FEB}
+          placeholder={FEB}
           nextSlot={<span class="text-primary font-bold">{"NEXT"}</span>}
         />
       ),
@@ -390,7 +388,7 @@ export const calendarAudit: ComponentAuditDefinition = {
       description: "`weekDaySlot` replaces each weekday header label.",
       render: () => (
         <RLCalendar
-          defaultPlaceholder={FEB}
+          placeholder={FEB}
           weekDaySlot={(ctx) => (
             <span class="text-primary">{ctx.day.slice(0, 2).toUpperCase()}</span>
           )}
@@ -403,7 +401,7 @@ export const calendarAudit: ComponentAuditDefinition = {
       description: "`daySlot` replaces the day number and receives the day as a Date.",
       render: () => (
         <RLCalendar
-          defaultPlaceholder={FEB}
+          placeholder={FEB}
           daySlot={(ctx) => (
             <span class={ctx.day.getDate() === 17 ? "text-error font-bold" : ""}>
               {ctx.day.getDate()}
@@ -419,7 +417,7 @@ export const calendarAudit: ComponentAuditDefinition = {
       render: () => (
         <RLCalendar
           type="month"
-          defaultPlaceholder={FEB}
+          placeholder={FEB}
           monthCellSlot={(ctx) => (
             <span class="text-info">{ctx.month.toLocaleString("en", { month: "long" })}</span>
           )}
@@ -433,7 +431,7 @@ export const calendarAudit: ComponentAuditDefinition = {
       render: () => (
         <RLCalendar
           type="year"
-          defaultPlaceholder={FEB}
+          placeholder={FEB}
           yearCellSlot={(ctx) => <span class="text-info">{ctx.year.getFullYear()}</span>}
         />
       ),
@@ -443,7 +441,7 @@ export const calendarAudit: ComponentAuditDefinition = {
       title: "Default Slot (children)",
       description: "Children render inside the root, after the header and grid body.",
       render: () => (
-        <RLCalendar defaultPlaceholder={FEB}>
+        <RLCalendar placeholder={FEB}>
           <span class="text-xs text-muted">{"Default slot content"}</span>
         </RLCalendar>
       ),
@@ -455,7 +453,7 @@ export const calendarAudit: ComponentAuditDefinition = {
       },
       description:
         "`calendarLabel` prefixes the root aria-label: `<label>, <heading>` (Nuxt UI omits this prop; Rimelight addition).",
-      render: () => <RLCalendar calendarLabel="Appointment Date" defaultPlaceholder={FEB} />,
+      render: () => <RLCalendar calendarLabel="Appointment Date" placeholder={FEB} />,
     },
     {
       id: "ui-overrides",
@@ -465,8 +463,8 @@ export const calendarAudit: ComponentAuditDefinition = {
       },
       render: () => (
         <RLCalendar
-          defaultPlaceholder={FEB}
-          defaultValue={d(2022, 1, 17)}
+          placeholder={FEB}
+          value={d(2022, 1, 17)}
           ui={{
             root: "rounded-xl border border-default p-4 bg-elevated/30",
             cellTrigger: "rounded-lg!",
@@ -480,7 +478,7 @@ export const calendarAudit: ComponentAuditDefinition = {
       criterion: "API parity (Calendar)",
       status: "pass",
       notes:
-        "Props: as, type, prevIcon/nextIcon, prevSlot/nextSlot, viewControl, monthControls, yearControls, color, variant, size, range, multiple, value/defaultValue, placeholder/defaultPlaceholder, weekNumbers, allowNonContiguousRanges, pagedNavigation, preventDeselect, maximumDays, weekStartsOn, weekdayFormat, fixedWeeks, minValue, maxValue, locale, numberOfMonths, disabled, readonly, initialFocus, isDateDisabled/isDateUnavailable, isMonthDisabled/isMonthUnavailable, isYearDisabled/isYearUnavailable, nextPage/prevPage, disableDaysOutsideCurrentView, fixedDate, calendarLabel, ui, class. Emits: onValueChange, onPlaceholderChange, onValidValueChange, onStartValueChange.",
+        "Props: as, type, prevIcon/nextIcon, prevSlot/nextSlot, viewControl, monthControls, yearControls, color, variant, size, range, multiple, value/value, placeholder/placeholder, weekNumbers, allowNonContiguousRanges, pagedNavigation, preventDeselect, maximumDays, weekStartsOn, weekdayFormat, fixedWeeks, minValue, maxValue, locale, numberOfMonths, disabled, readonly, initialFocus, isDateDisabled/isDateUnavailable, isMonthDisabled/isMonthUnavailable, isYearDisabled/isYearUnavailable, nextPage/prevPage, disableDaysOutsideCurrentView, fixedDate, calendarLabel, ui, class. Emits: onUpdateValue, onUpdatePlaceholder, onValidValueChange, onStartValueChange.",
     },
     {
       criterion: "Slot pattern parity",

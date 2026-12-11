@@ -1,4 +1,4 @@
-import type { RLDropdownMenuProps, DropdownMenuItem } from "./dropdown-menu.types";
+import type { RLDropdownMenuProps, MenuItem } from "./dropdown-menu.types";
 import { RLDropdownMenuTheme } from "../../themes.generated";
 import { createMemo, createSignal, onSettled, For, Show, type Component } from "solid-js";
 import { Portal } from "@solidjs/web";
@@ -17,8 +17,7 @@ const OMIT_KEYS = [
   "body",
   "disabled",
   "open",
-  "defaultOpen",
-  "onOpenChange",
+  "onUpdateOpen",
   "aria-label",
   "aria-labelledby",
   "aria-describedby",
@@ -27,14 +26,10 @@ const OMIT_KEYS = [
 export const RLDropdownMenu: Component<RLDropdownMenuProps> = (props) => {
   const { Tag, classes, rest, slots, children, theme } = RLDropdownMenuTheme.setup(props, {
     omit: OMIT_KEYS,
-    slots: ["triggerSlot"] as const,
+    slots: ["triggerSlot", "itemIconSlot"] as const,
   });
 
-  const [isOpen, setOpen] = createControllable(
-    () => props.open,
-    props.defaultOpen ?? false,
-    props.onOpenChange,
-  );
+  const [isOpen, setOpen] = createControllable(() => props.open, false, props.onUpdateOpen);
   const [coords, setCoords] = createSignal<{
     top: number;
     left?: number | undefined;
@@ -88,16 +83,16 @@ export const RLDropdownMenu: Component<RLDropdownMenuProps> = (props) => {
     };
   });
 
-  const itemGroups = createMemo<DropdownMenuItem[][]>(() => {
+  const itemGroups = createMemo<MenuItem[][]>(() => {
     if (!props.items) return [];
     if (props.items.length > 0 && Array.isArray(props.items[0])) {
-      return props.items as DropdownMenuItem[][];
+      return props.items as MenuItem[][];
     }
-    return [props.items as DropdownMenuItem[]];
+    return [props.items as MenuItem[]];
   });
 
   // An item with its own colour takes the tone utilities (text-tone, hover:bg-tone) with the rl-color class.
-  const itemClass = (item: DropdownMenuItem) =>
+  const itemClass = (item: MenuItem) =>
     item.color ? `${classes().item} ${classes().itemTone} rl-color-${item.color}` : classes().item;
 
   return (
@@ -184,10 +179,10 @@ export const RLDropdownMenu: Component<RLDropdownMenuProps> = (props) => {
                     </Show>
                     <For each={group}>
                       {(item) => {
-                        if (item.type === "separator") {
+                        if (item.kind === "separator") {
                           return <div class={classes().separator} />;
                         }
-                        if (item.type === "label") {
+                        if (item.kind === "group") {
                           return <div class={classes().label}>{item.label}</div>;
                         }
 
@@ -202,6 +197,7 @@ export const RLDropdownMenu: Component<RLDropdownMenuProps> = (props) => {
                               />
                             );
                           }
+                          if (item.iconSlot !== undefined) return item.iconSlot;
                           if (item.icon) {
                             return (
                               <RLIcon
@@ -211,6 +207,8 @@ export const RLDropdownMenu: Component<RLDropdownMenuProps> = (props) => {
                               />
                             );
                           }
+                          const customIcon = slots.itemIconSlot();
+                          if (customIcon) return renderSlot(customIcon, item);
                           return null;
                         };
 
@@ -252,7 +250,7 @@ export const RLDropdownMenu: Component<RLDropdownMenuProps> = (props) => {
                           );
                         }
 
-                        if (item.type === "checkbox") {
+                        if (item.kind === "checkbox") {
                           const isChecked = () => !!item.checked;
                           return (
                             <RLButton
@@ -267,7 +265,7 @@ export const RLDropdownMenu: Component<RLDropdownMenuProps> = (props) => {
                               aria-checked={isChecked() ? "true" : "false"}
                               onClick={(e: MouseEvent) => {
                                 const next = !isChecked();
-                                item.onCheckedChange?.(next);
+                                item.onUpdateChecked?.(next);
                                 item.onSelect?.(e);
                               }}
                             >

@@ -29,3 +29,79 @@ export type RLAvatarGroupProps = InferThemeProps<typeof RLAvatarGroupTheme> & {
    */
   max?: number | undefined;
 };
+
+// BEGIN GENERATED from spec/components/AvatarGroup.json (packages/design/generate.ts). Do not edit.
+/**
+ * Props of `AvatarGroup`, generated from spec/components/AvatarGroup.json.
+ * Every prop is optional. An unset prop takes its `@default`.
+ */
+export interface AvatarGroupProps {
+  /**
+   * Avatars to show, in order.
+   * @default []
+   */
+  items?: AvatarItem[] | undefined;
+  /**
+   * Maximum avatars shown before the overflow count. 0 shows all.
+   * @default 0
+   */
+  max?: number | undefined;
+  /**
+   * Size of every avatar.
+   * @default "md"
+   */
+  size?: "xs" | "sm" | "md" | "lg" | "xl" | undefined;
+  /**
+   * Default palette for avatars without their own color.
+   * @default "primary"
+   */
+  color?:
+    | "neutral"
+    | "primary"
+    | "secondary"
+    | "info"
+    | "success"
+    | "warning"
+    | "error"
+    | "commentary"
+    | "ideation"
+    | "source"
+    | (string & {})
+    | undefined;
+  /**
+   * Custom overflow element in place of the count.
+   */
+  moreSlot?: import("@solidjs/web").JSX.Element | undefined;
+}
+
+export interface AvatarItem {
+  /**
+   * @default ""
+   */
+  src?: string | undefined;
+  /**
+   * @default ""
+   */
+  alt?: string | undefined;
+  /**
+   * @default ""
+   */
+  text?: string | undefined;
+  /**
+   * @default "primary"
+   */
+  color?:
+    | "neutral"
+    | "primary"
+    | "secondary"
+    | "info"
+    | "success"
+    | "warning"
+    | "error"
+    | "commentary"
+    | "ideation"
+    | "source"
+    | (string & {})
+    | undefined;
+}
+// END GENERATED from spec/components/AvatarGroup.json

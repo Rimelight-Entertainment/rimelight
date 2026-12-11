@@ -14,12 +14,7 @@
   "controlled": [],
   "theme": null,
   "seed": {
-    "slintProps": [
-      "options",
-      "active",
-      "trigger-height",
-      "accessible-name"
-    ],
+    "slintProps": ["options", "active", "trigger-height", "accessible-name"],
     "notes": "Slint-only view picker."
   }
 }

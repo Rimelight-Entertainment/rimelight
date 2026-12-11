@@ -13,6 +13,8 @@
       "name": "variant",
       "type": "string",
       "default": "logomark",
+      "open": true,
+      "reason": "Keys of the user-configured `logos` map; the set of logo sets is not fixed by the design system.",
       "description": "Logo set key from the UI config `logos` map (e.g. `logomark`, `wordmark`)."
     },
     {

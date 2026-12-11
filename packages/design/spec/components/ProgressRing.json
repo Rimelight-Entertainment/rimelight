@@ -14,12 +14,7 @@
   "controlled": [],
   "theme": null,
   "seed": {
-    "slintProps": [
-      "value",
-      "colour",
-      "centre-text",
-      "thickness"
-    ],
+    "slintProps": ["value", "colour", "centre-text", "thickness"],
     "notes": "Slint-only: a ring with an arc from the top, for one fraction of a goal. Lives in chart.slint with the other charts."
   }
 }

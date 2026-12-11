@@ -6,7 +6,6 @@ import { RLInputTheme } from "../../themes.generated";
 
 const OMIT_KEYS = [
   "value",
-  "defaultValue",
   "name",
   "placeholder",
   "disabled",
@@ -17,7 +16,7 @@ const OMIT_KEYS = [
   "step",
   "size",
   "onInput",
-  "onValueChange",
+  "onUpdateValue",
   "onBlur",
   "onFocus",
   "onKeyDown",
@@ -37,7 +36,7 @@ export const RLInputTime: Component<RLInputTimeProps> = (props) => {
       <input
         type="time"
         name={props.name}
-        value={props.value ?? props.defaultValue ?? ""}
+        value={props.value ?? ""}
         placeholder={props.placeholder}
         disabled={props.disabled}
         readonly={props.readonly}
@@ -53,7 +52,7 @@ export const RLInputTime: Component<RLInputTimeProps> = (props) => {
         onKeyDown={props.onKeyDown}
         ref={props.ref}
         {...rest}
-        onChange={(e) => props.onValueChange?.(e.currentTarget.value)}
+        onChange={(e) => props.onUpdateValue?.(e.currentTarget.value)}
       />
       {children()}
     </Tag>

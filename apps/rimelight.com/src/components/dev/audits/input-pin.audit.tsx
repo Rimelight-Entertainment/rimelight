@@ -42,7 +42,7 @@ export const InputPinSandbox = (): JSX.Element => {
         type={type()}
         length={length()}
         value={value()}
-        onValueChange={setValue}
+        onUpdateValue={setValue}
         onComplete={(code) => console.info("complete", code)}
         disabled={disabled()}
         name="otp"
@@ -80,19 +80,19 @@ export const inputPinAudit: ComponentAuditDefinition = {
     },
     {
       id: "length-and-default-value",
-      title: "length and defaultValue (uncontrolled)",
+      title: "length and value (uncontrolled)",
       description: "Six cells with an initial value.",
-      render: () => <RLInputPin length={6} defaultValue="123" aria-label="Six digit code" />,
+      render: () => <RLInputPin length={6} value="123" aria-label="Six digit code" />,
     },
     {
       id: "controlled",
-      title: "value with onValueChange",
-      description: "Controlled value. onValueChange receives the full code on each change.",
+      title: "value with onUpdateValue",
+      description: "Controlled value. onUpdateValue receives the full code on each change.",
       render: () => {
         const [value, setValue] = createSignal("42");
         return (
           <div class="flex flex-col gap-2">
-            <RLInputPin value={value()} onValueChange={setValue} aria-label="Controlled code" />
+            <RLInputPin value={value()} onUpdateValue={setValue} aria-label="Controlled code" />
             <span class="text-xs">{value()}</span>
           </div>
         );
@@ -138,7 +138,7 @@ export const inputPinAudit: ComponentAuditDefinition = {
       description: "Each state flag on its own group.",
       render: () => (
         <div class="flex flex-col gap-2">
-          <RLInputPin disabled={true} defaultValue="12" aria-label="Disabled code" />
+          <RLInputPin disabled={true} value="12" aria-label="Disabled code" />
           <RLInputPin required={true} aria-label="Required code" />
         </div>
       ),

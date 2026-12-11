@@ -124,7 +124,7 @@ export const accordionAudit: ComponentAuditDefinition = {
   category: "Data Display",
   status: "Auditing",
   description:
-    "A collapsible content panel component built on native HTML5 <details> & <summary> elements with props (type, value/defaultValue + onValueChange, collapsible, unmountOnHide, slots) plus extras (summary/children single mode, name).",
+    "A collapsible content panel component built on native HTML5 <details> & <summary> elements with props (type, value/value + onUpdateValue, collapsible, unmountOnHide, slots) plus extras (summary/children single mode, name).",
   importPath: "@rimelight/ui/components/accordion/RLAccordion.tsx",
   renderSandbox: () => <AccordionSandbox />,
   testScenarios: [
@@ -392,7 +392,7 @@ export const accordionAudit: ComponentAuditDefinition = {
         return t("app.text.controlled-value-onchange-nuxt-v-model");
       },
       description:
-        "Maps to Nuxt's v-model / update:modelValue. External buttons drive the open item; clicking triggers reports through onValueChange.",
+        "Maps to Nuxt's v-model / update:modelValue. External buttons drive the open item; clicking triggers reports through onUpdateValue.",
       render: () => {
         const [active, setActive] = createSignal<string | undefined>("0");
         const ids = ["0", "1", "2"];
@@ -422,7 +422,7 @@ export const accordionAudit: ComponentAuditDefinition = {
             </div>
             <RLAccordion
               value={active()}
-              onValueChange={(v) => {
+              onUpdateValue={(v) => {
                 setActive(v as string | undefined);
               }}
               items={[
@@ -455,12 +455,12 @@ export const accordionAudit: ComponentAuditDefinition = {
     },
     {
       id: "default-value",
-      title: "defaultValue Uncontrolled (Nuxt: default-value)",
+      title: "value Uncontrolled (Nuxt: default-value)",
       description:
         "Second item starts open with no JS state held by the parent. String for single mode.",
       render: () => (
         <RLAccordion
-          defaultValue="1"
+          value="1"
           items={[
             {
               get label() {
@@ -474,7 +474,7 @@ export const accordionAudit: ComponentAuditDefinition = {
                 return t("app.text.item-1");
               },
               value: "1",
-              content: "Starts open via defaultValue.",
+              content: "Starts open through the value prop.",
             },
             {
               get label() {
@@ -489,12 +489,12 @@ export const accordionAudit: ComponentAuditDefinition = {
     },
     {
       id: "type-multiple",
-      title: 'type="multiple" + array defaultValue (Nuxt: type)',
+      title: 'type="multiple" + array value (Nuxt: type)',
       description: "Nuxt-shaped API. Two items start open; toggling one leaves the other open.",
       render: () => (
         <RLAccordion
           type="multiple"
-          defaultValue={["m0", "m2"]}
+          value={["m0", "m2"]}
           items={[
             {
               get label() {
@@ -529,7 +529,7 @@ export const accordionAudit: ComponentAuditDefinition = {
       render: () => (
         <RLAccordion
           collapsible={false}
-          defaultValue="c0"
+          value="c0"
           items={[
             {
               get label() {
@@ -557,7 +557,7 @@ export const accordionAudit: ComponentAuditDefinition = {
       render: () => (
         <>
           <RLAccordion
-            defaultValue="u0"
+            value="u0"
             items={[
               {
                 get label() {
@@ -593,7 +593,7 @@ export const accordionAudit: ComponentAuditDefinition = {
       },
       render: () => (
         <RLAccordion
-          defaultValue="k2"
+          value="k2"
           items={[
             {
               value: "k1",
@@ -735,7 +735,7 @@ export const accordionAudit: ComponentAuditDefinition = {
       render: () => (
         <RLAccordion
           type="multiple"
-          defaultValue={["s0", "s1"]}
+          value={["s0", "s1"]}
           bodySlot={({ item }) =>
             item.value === "s1" ? (
               <p class="text-sm text-primary font-medium">{item.content} ★</p>
@@ -874,7 +874,7 @@ export const accordionAudit: ComponentAuditDefinition = {
         "Collapsed bodies unmount by default; unmountOnHide={false} keeps them mounted. See unmount-behavior scenario.",
     },
     {
-      criterion: "Controlled and uncontrolled value (value / defaultValue / onValueChange)",
+      criterion: "Controlled and uncontrolled value (value / value / onUpdateValue)",
       status: "pending",
       notes: "See controlled-value and default-value scenarios.",
     },
@@ -888,7 +888,7 @@ export const accordionAudit: ComponentAuditDefinition = {
       criterion: "v-model naming (Nuxt: modelValue)",
       status: "warn",
       notes:
-        "Intentional mapping: the Solid codebase idiom is value + onValueChange (RLTabs precedent), not modelValue / update:modelValue.",
+        "Intentional mapping: the Solid codebase idiom is value + onUpdateValue (RLTabs precedent), not modelValue / update:modelValue.",
     },
     {
       criterion: "Open/close keyframe animations (Nuxt content slot)",

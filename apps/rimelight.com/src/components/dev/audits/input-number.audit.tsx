@@ -43,7 +43,7 @@ export const InputNumberSandbox = (): JSX.Element => {
       <RLInputNumber
         size={size()}
         value={value()}
-        onValueChange={setValue}
+        onUpdateValue={setValue}
         min={min()}
         max={max()}
         step={step()}
@@ -78,21 +78,21 @@ export const inputNumberAudit: ComponentAuditDefinition = {
     },
     {
       id: "uncontrolled",
-      title: "defaultValue (uncontrolled)",
+      title: "value (uncontrolled)",
       description: "Initial value without a controlled value prop.",
-      render: () => <RLInputNumber defaultValue={3} aria-label="Default quantity" />,
+      render: () => <RLInputNumber value={3} aria-label="Default quantity" />,
     },
     {
       id: "controlled",
-      title: "value with onValueChange",
-      description: "Controlled value. onValueChange receives the clamped number.",
+      title: "value with onUpdateValue",
+      description: "Controlled value. onUpdateValue receives the clamped number.",
       render: () => {
         const [value, setValue] = createSignal<number | undefined>(1);
         return (
           <div class="flex flex-col gap-2">
             <RLInputNumber
               value={value()}
-              onValueChange={setValue}
+              onUpdateValue={setValue}
               aria-label="Controlled quantity"
             />
             <span class="text-xs">{value() ?? "empty"}</span>
@@ -104,15 +104,13 @@ export const inputNumberAudit: ComponentAuditDefinition = {
       id: "min-max",
       title: "min and max clamping",
       description: "Values outside min and max are clamped.",
-      render: () => (
-        <RLInputNumber min={1} max={5} defaultValue={3} aria-label="Bounded quantity" />
-      ),
+      render: () => <RLInputNumber min={1} max={5} value={3} aria-label="Bounded quantity" />,
     },
     {
       id: "step",
       title: "step prop",
       description: "Stepper buttons, arrow keys, and wheel move by 0.5.",
-      render: () => <RLInputNumber step={0.5} defaultValue={1} aria-label="Half steps" />,
+      render: () => <RLInputNumber step={0.5} value={1} aria-label="Half steps" />,
     },
     {
       id: "states",
@@ -120,8 +118,8 @@ export const inputNumberAudit: ComponentAuditDefinition = {
       description: "Each state flag on its own input.",
       render: () => (
         <div class="flex flex-col gap-2">
-          <RLInputNumber disabled={true} defaultValue={2} aria-label="Disabled number" />
-          <RLInputNumber readonly={true} defaultValue={2} aria-label="Readonly number" />
+          <RLInputNumber disabled={true} value={2} aria-label="Disabled number" />
+          <RLInputNumber readonly={true} value={2} aria-label="Readonly number" />
           <RLInputNumber required={true} placeholder="Required" aria-label="Required number" />
         </div>
       ),

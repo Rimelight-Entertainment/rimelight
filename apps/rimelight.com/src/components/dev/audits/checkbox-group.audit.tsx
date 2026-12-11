@@ -75,7 +75,7 @@ export const CheckboxGroupSandbox = (): JSX.Element => {
         layout={layout()}
         size={size()}
         orientation={orientation()}
-        defaultValue={["alpha"]}
+        value={["alpha"]}
       />
     </div>
   );
@@ -174,7 +174,7 @@ export const checkboxGroupAudit: ComponentAuditDefinition = {
     {
       id: "controlled-value",
       title: "Controlled value",
-      description: "Selected values controlled through value and onValueChange.",
+      description: "Selected values controlled through value and onUpdateValue.",
       render: () => {
         const [value, setValue] = createSignal<(string | number)[]>(["beta"]);
         return (
@@ -183,7 +183,7 @@ export const checkboxGroupAudit: ComponentAuditDefinition = {
               legend="Controlled"
               items={ITEMS}
               value={value()}
-              onValueChange={setValue}
+              onUpdateValue={setValue}
             />
             <span class="text-xs text-muted">Selected: {value().join(", ") || "none"}</span>
           </div>

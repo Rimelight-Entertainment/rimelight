@@ -23,7 +23,6 @@ import type {
 
 const OMIT_KEYS = [
   "colorSpace",
-  "defaultValue",
   "value",
   "disabled",
   "name",
@@ -34,8 +33,8 @@ const OMIT_KEYS = [
   "aria-label",
   "aria-labelledby",
   "aria-describedby",
-  "onValueChange",
-  "onValueChangeEnd",
+  "onUpdateValue",
+  "onUpdateValueEnd",
 ] as const;
 
 export const RLColorArea: Component<RLColorAreaProps> = (props) => {
@@ -49,8 +48,8 @@ export const RLColorArea: Component<RLColorAreaProps> = (props) => {
 
   const [value, setValue] = createControllable(
     () => props.value,
-    props.defaultValue ?? DEFAULT_COLOR_AREA_HEX,
-    (next) => props.onValueChange?.(next),
+    DEFAULT_COLOR_AREA_HEX,
+    (next) => props.onUpdateValue?.(next),
   );
   const [isDragging, setIsDragging] = createSignal(false);
   let areaRef: HTMLDivElement | undefined;
@@ -206,7 +205,7 @@ export const RLColorArea: Component<RLColorAreaProps> = (props) => {
     } catch {
       // Pointer capture may already be released by the browser.
     }
-    props.onValueChangeEnd?.(value());
+    props.onUpdateValueEnd?.(value());
   };
 
   const handleKeyDown = (e: KeyboardEvent) => {

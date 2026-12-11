@@ -14,10 +14,7 @@
   "controlled": [],
   "theme": null,
   "seed": {
-    "slintProps": [
-      "item",
-      "tile-width"
-    ],
+    "slintProps": ["item", "tile-width"],
     "notes": "Slint AttachmentTile and Media FileKindTile are file tiles; Slint also has a grid (see AttachmentGrid). The Slint FileKindTile (WS4 ST4.2) is in tile.slint, with top-colour and bottom-colour overridable (defaults from the extension-file-kind tokens and palette ramps)."
   }
 }

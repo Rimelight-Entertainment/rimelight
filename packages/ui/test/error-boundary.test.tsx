@@ -32,7 +32,11 @@ describe("RLErrorBoundary", () => {
     const boom = new Error("crash");
     const seen: unknown[] = [];
     mountComponent(() => (
-      <RLErrorBoundary onError={(e) => seen.push(e)}>
+      <RLErrorBoundary
+        onError={(_message, e) => {
+          seen.push(e);
+        }}
+      >
         <Throws error={boom} />
       </RLErrorBoundary>
     ));

@@ -42,30 +42,20 @@ export type RLCalendarProps = Omit<
    */
   value?: CalendarModelValue;
   /**
-   * Initial value when uncontrolled.
-   * @default undefined
-   */
-  defaultValue?: CalendarModelValue;
-  /**
    * Called with the next value whenever the selection changes.
    * @default undefined
    */
-  onValueChange?: (value: CalendarModelValue | undefined) => void;
+  onUpdateValue?: (value: CalendarModelValue | undefined) => void;
   /**
    * Month/year shown in the calendar. Providing it makes the placeholder controlled.
    * @default undefined
    */
   placeholder?: Date;
   /**
-   * Initial placeholder when uncontrolled. Falls back to the selected value, then today.
-   * @default undefined
-   */
-  defaultPlaceholder?: Date;
-  /**
    * Called with the next placeholder date whenever navigation changes it.
    * @default undefined
    */
-  onPlaceholderChange?: (date: Date) => void;
+  onUpdatePlaceholder?: (date: Date) => void;
   /**
    * Select a date range instead of a single date.
    * @default false
@@ -257,3 +247,255 @@ export type RLCalendarProps = Omit<
    */
   yearCellSlot?: SlotRenderer<{ selected: boolean; disabled: boolean; year: Date }>;
 };
+
+// BEGIN GENERATED from spec/components/Calendar.json (packages/design/generate.ts). Do not edit.
+/**
+ * Props of `Calendar`, generated from spec/components/Calendar.json.
+ * Every prop is optional. An unset prop takes its `@default`.
+ */
+export interface CalendarProps {
+  /**
+   * Granularity. Month and year start in the matching view.
+   * @default "date"
+   */
+  type?: "date" | "month" | "year" | undefined;
+  /**
+   * Selected date (or range start). Controlled: bind with `onUpdateValue`. Empty means none.
+   * @default ""
+   */
+  value?: string | undefined;
+  /**
+   * Range end when range is on. Controlled with `rangeChange`.
+   * @default ""
+   */
+  rangeEnd?: string | undefined;
+  /**
+   * Month shown when no value is selected. Controlled with `onUpdatePlaceholder`.
+   * @default ""
+   */
+  placeholder?: string | undefined;
+  /**
+   * Select a range.
+   * @default false
+   */
+  range?: boolean | undefined;
+  /**
+   * Select several dates.
+   * @default false
+   */
+  multiple?: boolean | undefined;
+  /**
+   * A click on the selected date keeps it.
+   * @default false
+   */
+  preventDeselect?: boolean | undefined;
+  /**
+   * Longest allowed range in days. 0 means no limit.
+   * @default 0
+   */
+  maximumDays?: number | undefined;
+  /**
+   * Earliest selectable date. Empty means none.
+   * @default ""
+   */
+  minValue?: string | undefined;
+  /**
+   * Latest selectable date. Empty means none.
+   * @default ""
+   */
+  maxValue?: string | undefined;
+  /**
+   * Dates that cannot be selected. Replaces isDateDisabled on both sides (review O-16).
+   * @default []
+   */
+  disabledDates?: string[] | undefined;
+  /**
+   * Dates shown but unavailable.
+   * @default []
+   */
+  unavailableDates?: string[] | undefined;
+  /**
+   * Disables the calendar.
+   * @default false
+   */
+  disabled?: boolean | undefined;
+  /**
+   * Navigation works; selection does not.
+   * @default false
+   */
+  readonly?: boolean | undefined;
+  /**
+   * BCP 47 locale for labels and the week start.
+   * @default "en"
+   */
+  locale?: string | undefined;
+  /**
+   * First day of the week, 0 = Sunday. Web derives it from locale when unset (review).
+   * @default 0
+   */
+  weekStartsOn?: number | undefined;
+  /**
+   * Adds a leading week-number cell to each row in day view. Widens the grid to eight columns.
+   * @default false
+   */
+  weekNumbers?: boolean | undefined;
+  /**
+   * Weekday labels format.
+   * @default "narrow"
+   */
+  weekdayFormat?: "narrow" | "short" | "long" | undefined;
+  /**
+   * Always six week rows, so the height is stable.
+   * @default true
+   */
+  fixedWeeks?: boolean | undefined;
+  /**
+   * Hides days from adjacent months.
+   * @default false
+   */
+  disableDaysOutsideCurrentView?: boolean | undefined;
+  /**
+   * Month grids shown side by side.
+   * @default 1
+   */
+  numberOfMonths?: number | undefined;
+  /**
+   * Focuses the selected or today's day on mount.
+   * @default false
+   */
+  initialFocus?: boolean | undefined;
+  /**
+   * Shows the day, month and year switch.
+   * @default true
+   */
+  viewControl?: boolean | undefined;
+  /**
+   * Shows previous and next month buttons in month and year views.
+   * @default true
+   */
+  monthControls?: boolean | undefined;
+  /**
+   * Shows previous and next year buttons in the day view.
+   * @default true
+   */
+  yearControls?: boolean | undefined;
+  /**
+   * Icon of the previous button.
+   * @default "chevron-left"
+   */
+  prevIcon?: string | undefined;
+  /**
+   * Icon of the next button.
+   * @default "chevron-right"
+   */
+  nextIcon?: string | undefined;
+  /**
+   * Accessible name. The heading is appended.
+   * @default "Event Date"
+   */
+  ariaLabel?: string | undefined;
+  /**
+   * Ranges may span unavailable dates.
+   * @default true
+   */
+  allowNonContiguousRanges?: boolean | undefined;
+  /**
+   * Navigates by a page of months when numberOfMonths is above 1.
+   * @default false
+   */
+  pagedNavigation?: boolean | undefined;
+  /**
+   * Custom previous page date.
+   * Web only: Function prop; web only until decided (review O-16).
+   * @default ""
+   */
+  prevPage?: (() => unknown) | undefined;
+  /**
+   * Custom next page date.
+   * Web only: Function prop; web only until decided (review O-16).
+   * @default ""
+   */
+  nextPage?: (() => unknown) | undefined;
+  /**
+   * Replaces the heading label.
+   */
+  headingSlot?: import("@solidjs/web").JSX.Element | undefined;
+  /**
+   * Replaces the previous button icon.
+   */
+  prevSlot?: import("@solidjs/web").JSX.Element | undefined;
+  /**
+   * Replaces the next button icon.
+   */
+  nextSlot?: import("@solidjs/web").JSX.Element | undefined;
+  /**
+   * Replaces a weekday header cell. Context: the label.
+   */
+  weekDaySlot?: ((ctx: { day: string }) => import("@solidjs/web").JSX.Element) | undefined;
+  /**
+   * Replaces a day cell. Context: the date.
+   */
+  daySlot?: ((item: CalendarDay) => import("@solidjs/web").JSX.Element) | undefined;
+  /**
+   * Replaces a month cell in the month view.
+   */
+  monthCellSlot?: (ctx: {
+    month: string;
+    selected: boolean;
+    disabled: boolean;
+  }) => import("@solidjs/web").JSX.Element;
+  /**
+   * Replaces a year cell in the year view.
+   */
+  yearCellSlot?: (ctx: {
+    year: string;
+    selected: boolean;
+    disabled: boolean;
+  }) => import("@solidjs/web").JSX.Element;
+  /**
+   * Selection changed.
+   */
+  onUpdateValue?: ((value: string) => void) | undefined;
+  /**
+   * A complete range was picked.
+   */
+  onRangeChange?: ((start: string, end: string) => void) | undefined;
+  /**
+   * Navigation changed the month shown.
+   */
+  onUpdatePlaceholder?: ((value: string) => void) | undefined;
+}
+
+export interface CalendarDay {
+  /**
+   * The day.
+   * @default ""
+   */
+  date?: string | undefined;
+  /**
+   * Part of the selection.
+   * @default false
+   */
+  selected?: boolean | undefined;
+  /**
+   * Today.
+   * @default false
+   */
+  today?: boolean | undefined;
+  /**
+   * Belongs to the month shown.
+   * @default true
+   */
+  inMonth?: boolean | undefined;
+  /**
+   * Cannot be selected.
+   * @default false
+   */
+  disabled?: boolean | undefined;
+  /**
+   * Shown but not selectable.
+   * @default false
+   */
+  unavailable?: boolean | undefined;
+}
+// END GENERATED from spec/components/Calendar.json

@@ -9,7 +9,6 @@ import { renderSlot } from "../../slot";
 
 const OMIT_KEYS = [
   "value",
-  "defaultValue",
   "min",
   "max",
   "step",
@@ -28,7 +27,7 @@ const OMIT_KEYS = [
   "autoplay",
   "autoplayDuration",
   "disabled",
-  "onValueChange",
+  "onUpdateValue",
   "aria-label",
   "aria-labelledby",
 ] as const;
@@ -69,8 +68,8 @@ export const RLCompare: Component<RLCompareProps> = (props) => {
 
   const [valueState, setValueState] = createControllable(
     () => props.value,
-    props.defaultValue ?? 50,
-    (next) => props.onValueChange?.(next),
+    50,
+    (next) => props.onUpdateValue?.(next),
   );
 
   const clampedValue = () => Math.min(max(), Math.max(min(), valueState()));

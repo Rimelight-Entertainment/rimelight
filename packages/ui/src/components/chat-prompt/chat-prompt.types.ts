@@ -11,15 +11,10 @@ export type RLChatPromptProps = InferThemeProps<typeof RLChatPromptTheme> & {
    */
   value?: string | undefined;
   /**
-   * Initial text when uncontrolled.
-   * @default ""
-   */
-  defaultValue?: string | undefined;
-  /**
    * Called with the new text on every edit, including the clear after a submit.
    * @default undefined
    */
-  onValueChange?: ((value: string) => void) | undefined;
+  onUpdateValue?: ((value: string) => void) | undefined;
   /**
    * Called with the trimmed text when the prompt is submitted. Blank text is never submitted.
    * @default undefined
@@ -46,3 +41,45 @@ export type RLChatPromptProps = InferThemeProps<typeof RLChatPromptTheme> & {
    */
   "aria-label"?: string | undefined;
 };
+
+// BEGIN GENERATED from spec/components/ChatPrompt.json (packages/design/generate.ts). Do not edit.
+/**
+ * Props of `ChatPrompt`, generated from spec/components/ChatPrompt.json.
+ * Every prop is optional. An unset prop takes its `@default`.
+ */
+export interface ChatPromptProps {
+  /**
+   * Controlled text. Leave undefined to let the prompt manage its own text.
+   * @default ""
+   */
+  value?: string | undefined;
+  /**
+   * Text shown while the field is empty.
+   * @default "Type a message"
+   */
+  placeholder?: string | undefined;
+  /**
+   * Form field name for the text.
+   * @default null
+   */
+  name?: string | undefined;
+  /**
+   * Disables the field and submission.
+   * @default false
+   */
+  disabled?: boolean | undefined;
+  /**
+   * Accessible name for the text field.
+   * @default "Message"
+   */
+  ariaLabel?: string | undefined;
+  /**
+   * Called with the new text on every edit, including the clear after a submit.
+   */
+  onUpdateValue?: ((value: string) => void) | undefined;
+  /**
+   * Called with the trimmed text when the prompt is submitted. Blank text is never submitted.
+   */
+  onSubmit?: ((value: string) => void) | undefined;
+}
+// END GENERATED from spec/components/ChatPrompt.json

@@ -80,7 +80,7 @@ export const SwitchSandbox = (): JSX.Element => {
           checked={checked()}
           disabled={disabled()}
           label={label()}
-          onValueChange={setChecked}
+          onUpdateValue={setChecked}
         />
       </div>
     </div>
@@ -89,7 +89,7 @@ export const SwitchSandbox = (): JSX.Element => {
 
 const ControlledExample = (): JSX.Element => {
   const [on, setOn] = createSignal(false);
-  return <RLSwitch checked={on()} onValueChange={setOn} label={on() ? "On" : "Off"} />;
+  return <RLSwitch checked={on()} onUpdateValue={setOn} label={on() ? "On" : "Off"} />;
 };
 
 export const switchAudit: ComponentAuditDefinition = {
@@ -111,8 +111,8 @@ export const switchAudit: ComponentAuditDefinition = {
     {
       id: "checked",
       title: "Checked",
-      description: "Starts on through defaultChecked.",
-      render: () => <RLSwitch defaultChecked aria-label="Notifications" />,
+      description: "Starts on through checked.",
+      render: () => <RLSwitch checked aria-label="Notifications" />,
     },
     {
       id: "label-prop",
@@ -142,9 +142,7 @@ export const switchAudit: ComponentAuditDefinition = {
       description: "Checked track uses the selected palette.",
       render: () => (
         <div class="flex flex-col gap-3">
-          <For each={COLORS}>
-            {(option) => <RLSwitch color={option} defaultChecked label={option} />}
-          </For>
+          <For each={COLORS}>{(option) => <RLSwitch color={option} checked label={option} />}</For>
         </div>
       ),
     },
@@ -155,14 +153,14 @@ export const switchAudit: ComponentAuditDefinition = {
       render: () => (
         <div class="flex flex-col gap-3">
           <RLSwitch disabled label="Disabled off" />
-          <RLSwitch disabled defaultChecked label="Disabled on" />
+          <RLSwitch disabled checked label="Disabled on" />
         </div>
       ),
     },
     {
       id: "controlled",
       title: "Controlled",
-      description: "Checked state owned by the parent and updated through onValueChange.",
+      description: "Checked state owned by the parent and updated through onUpdateValue.",
       render: () => <ControlledExample />,
     },
   ],

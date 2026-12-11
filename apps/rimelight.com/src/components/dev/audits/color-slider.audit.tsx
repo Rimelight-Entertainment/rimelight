@@ -33,7 +33,7 @@ export const ColorSliderSandbox = (): JSX.Element => {
         channel="hue"
         orientation={orientation()}
         value={value()}
-        onValueChange={setValue}
+        onUpdateValue={setValue}
         aria-label="Hue"
       />
       <span class="text-xs font-mono text-muted">{value()}</span>
@@ -110,7 +110,7 @@ export const colorSliderAudit: ComponentAuditDefinition = {
     {
       id: "controlled-value",
       title: "Controlled value",
-      description: "Hex value controlled through value and onValueChange.",
+      description: "Hex value controlled through value and onUpdateValue.",
       render: () => {
         const [value, setValue] = createSignal("#22c55e");
         return (
@@ -118,7 +118,7 @@ export const colorSliderAudit: ComponentAuditDefinition = {
             <RLColorSlider
               channel="hue"
               value={value()}
-              onValueChange={setValue}
+              onUpdateValue={setValue}
               aria-label="Controlled"
             />
             <span class="text-xs font-mono text-muted">{value()}</span>
@@ -130,9 +130,7 @@ export const colorSliderAudit: ComponentAuditDefinition = {
       id: "default-value",
       title: "Default value",
       description: "Uncontrolled initial hex value.",
-      render: () => (
-        <RLColorSlider channel="hue" defaultValue="#f59e0b" aria-label="Default value" />
-      ),
+      render: () => <RLColorSlider channel="hue" value="#f59e0b" aria-label="Default value" />,
     },
     {
       id: "step",

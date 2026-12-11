@@ -251,6 +251,37 @@ controlled value is one value; the web `defaultX` props are removed (2026-12-10)
 | `date`/`time`                                  | ISO string                    | `string` (ISO), helpers in Rust                                                      |
 | optional                                       | `undefined`                   | the spec default (Slint has no undefined); a three-way choice is an enum with `auto` |
 
+#### Type language beyond the scalars (2026-12-11)
+
+| Spec type                        | TypeScript (web)                                 | Slint                                                                     |
+| -------------------------------- | ------------------------------------------------ | ------------------------------------------------------------------------- |
+| `"ui"`                           | `import("../../types").ThemeUI` (slot overrides) | no field: a `ui` object is web-only (the Slint side takes class strings)  |
+| `"class"`                        | `import("../../types").ClassValue`               | `string` (one utility class string)                                       |
+| `"null"`                         | `null`                                           | `string` when it appears in a union                                       |
+| `"Event"`                        | `Event`                                          | no field (callbacks are web-only)                                         |
+| `{ "union": [A, B, …] }`         | `A                                               | B                                                                         | …`                                    | `string`, for any union (a numeric member is written as text) |
+| `{ "fn": [{ "name", "type" }] }` | `(name: T, …) => void`                           | no field: a callback in a model is web-only                               |
+| `{ "list": <name or string> }`   | `<type>[]`                                       | `[<name>]`; any other element type is a generator error for a model field |
+| `{ "props": "Button" }`          | `import("../button/button.types").ButtonProps`   | no field: props types have no Slint struct                                |
+| a name from a spec `types` entry | `export type Name = "a"                          | "b"`                                                                      | `export enum Name` (in `enums.slint`) |
+
+Rules that go with these types:
+
+- **Named enums.** A component may declare `"types": [{ "name": "ThemePreference", "enum": ["light", "dark", "system"] }]`. The
+  name is a type anywhere in the spec. It is owned by the component that declares it (one owner per name, like models).
+- **Models are owned once.** A model (`"model"`) is defined by one component. Another component uses it by name: on the web
+  the generator writes an inline `import("../<owner>/<owner>.types").<Name>`, so no import line is needed. Slint has one
+  `structs.slint` for all models.
+- **Field form.** A model field is `[name, type, default, description]` or an object
+  `{ "name", "type", "description", "default", "required", "platforms" }`. `required: true` drops the `?`. An optional web
+  field also takes `| undefined`, as the hand-written model types did (exactOptionalPropertyTypes). A field with a fifth
+  array element, or `"platforms"` without `slint`, is web-only.
+- **Off Slint, always.** A web-only field, a callback (`fn`), a `ui` object, a props type, and a field that refers back to its
+  own model (Slint structs cannot recurse; the Slint component flattens the tree, as for `TreeItem.children`) have no Slint field.
+- **Controlled pairs.** A controlled value is one prop plus its `updateX` event: `value` + `onUpdateValue`, `open` +
+  `onUpdateOpen` (2026-12-10). `defaultX` props do not exist on the web; the controlled prop's `default` is the initial value.
+- **Avatar objects.** An avatar is the Avatar component's props type: `{ "union": ["string", { "props": "Avatar" }] }`.
+
 ### Defaults
 
 Every prop has a default in the spec. "Unset" means "the default".
@@ -263,6 +294,7 @@ Every prop has a default in the spec. "Unset" means "the default".
 - **Accessible name.** `ariaLabel` is the one accessible-name prop.
 - **Overlays.** `trigger` is a named slot and `open` is the controlled value. `@children` is the only content slot in the popup. Header, body and footer are exported parts (ModalHeader, ModalBody, ModalFooter). Menu rows come from an `items` model, with the DropdownMenuPanel and MenuItemRow parts for custom rows. Web region slots (headerSlot, footerSlot, bodySlot, actionsSlot) and `triggerLabel` are not part of the API.
 - **Slint-pending props.** A prop that is on the web but not yet on Slint is kept in the spec with `"slint": "planned"` on the prop. It is not web-only (D2).
+- **Open keys.** A string prop whose values are keys of a user-configured map is marked `"open": true` with a `"reason"`, e.g. Logo's `variant` (keys of the `logos` map). It is typed `string`, its doc gets an `Open key:` line, and the theme-variant conformance check (rule 2) skips it. Only a `string` prop may be open; the generator skips a component with an open prop that is not a string or has no reason.
 - **Checkbox.** `checked` is `unchecked`, `checked` or `indeterminate`.
 - **Status.** Only RouteAnnouncer and ErrorBoundary are excluded. The mockups, chat set and marketing blocks are planned on Slint.
 

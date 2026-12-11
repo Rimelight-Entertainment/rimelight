@@ -42,8 +42,8 @@ describe("RLTree", () => {
     expect(rowFor(container, "Docs")?.getAttribute("aria-expanded")).toBe("false");
   });
 
-  it("starts expanded from defaultExpanded and shows the children", () => {
-    const container = mountComponent(() => <RLTree items={items} defaultExpanded={["docs"]} />);
+  it("starts expanded from expanded and shows the children", () => {
+    const container = mountComponent(() => <RLTree items={items} expanded={["docs"]} />);
 
     expect(container.querySelectorAll('[role="treeitem"]')).toHaveLength(3);
     expect(rowFor(container, "Intro")?.getAttribute("aria-level")).toBe("2");
@@ -59,14 +59,14 @@ describe("RLTree", () => {
     expect(leafToggle?.disabled).toBe(true);
   });
 
-  it("renders itemSlot with the node and its depth instead of the default label", () => {
+  it("renders itemSlot with the node (its depth is a field) instead of the default label", () => {
     const container = mountComponent(() => (
       <RLTree
         items={items}
-        defaultExpanded={["docs"]}
-        itemSlot={({ item, depth }) => (
+        expanded={["docs"]}
+        itemSlot={({ item }) => (
           <span data-testid="custom-row">
-            {item.label}:{depth}
+            {item.label}:{item.depth}
           </span>
         )}
       />

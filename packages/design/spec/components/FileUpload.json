@@ -41,26 +41,15 @@
     },
     {
       "name": "disabled",
-      "type": {
-        "enum": ["true"]
-      },
+      "type": "bool",
       "default": false,
       "description": ""
     },
     {
       "name": "dragging",
-      "type": {
-        "enum": ["true"]
-      },
+      "type": "bool",
       "default": false,
       "description": ""
-    },
-    {
-      "name": "onValueChange",
-      "type": "string",
-      "default": null,
-      "description": "Called with the selected or dropped files whenever the selection changes.",
-      "tsType": "(files: File[]) => void"
     }
   ],
   "slots": [
@@ -71,11 +60,11 @@
   ],
   "events": [
     {
-      "name": "valueChange",
+      "name": "updateValue",
       "args": [
         {
           "name": "files",
-          "type": "File[]"
+          "type": "[File]"
         }
       ],
       "description": "Called with the selected or dropped files whenever the selection changes."

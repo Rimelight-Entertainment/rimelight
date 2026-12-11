@@ -233,7 +233,7 @@ export const slideoverAudit: ComponentAuditDefinition = {
     {
       id: "controlled",
       title: "Controlled open state",
-      description: "The open prop and onOpenChange drive the sheet from outside.",
+      description: "The open prop and onUpdateOpen drive the sheet from outside.",
       render: () => {
         const [open, setOpen] = createSignal(false);
         return (
@@ -247,7 +247,7 @@ export const slideoverAudit: ComponentAuditDefinition = {
             <RLSlideover
               title="Controlled"
               open={open()}
-              onOpenChange={setOpen}
+              onUpdateOpen={setOpen}
               triggerLabel="Trigger"
             >
               <p class="text-sm text-muted">Open state is owned by the parent.</p>

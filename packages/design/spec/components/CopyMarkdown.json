@@ -27,9 +27,7 @@
   "events": [],
   "controlled": [],
   "theme": {
-    "slots": [
-      "root"
-    ],
+    "slots": ["root"],
     "base": {
       "root": "rl-copy-markdown"
     },

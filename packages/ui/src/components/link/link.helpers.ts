@@ -40,7 +40,7 @@ export function resolveLinkAttrs(props: Partial<RLLinkProps>) {
       : (props.rel ??
         (isExternal || (target && target !== "_self") ? "noopener noreferrer" : undefined));
 
-  const ariaCurrent = props.active ? (props.current ?? "page") : undefined;
+  const ariaCurrent = props.current ? (props.currentType ?? "page") : undefined;
 
   const href = props.disabled ? undefined : localizeHref(props.href, props.localize, isExternal);
   const ariaDisabled: "true" | undefined = props.disabled ? "true" : undefined;

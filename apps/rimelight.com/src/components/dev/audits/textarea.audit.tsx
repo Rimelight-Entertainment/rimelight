@@ -101,7 +101,7 @@ export const TextareaSandbox = (): JSX.Element => {
 
 const ControlledExample = (): JSX.Element => {
   const [value, setValue] = createSignal("Controlled text");
-  return <RLTextarea value={value()} onValueChange={setValue} />;
+  return <RLTextarea value={value()} onUpdateValue={setValue} />;
 };
 
 export const textareaAudit: ComponentAuditDefinition = {
@@ -148,30 +148,30 @@ export const textareaAudit: ComponentAuditDefinition = {
       id: "invalid",
       title: "Invalid",
       description: "Error border and focus ring with aria-invalid set.",
-      render: () => <RLTextarea invalid defaultValue="This value is not valid" />,
+      render: () => <RLTextarea invalid value="This value is not valid" />,
     },
     {
       id: "disabled",
       title: "Disabled",
       description: "Disabled field that cannot be edited.",
-      render: () => <RLTextarea disabled defaultValue="Disabled text" />,
+      render: () => <RLTextarea disabled value="Disabled text" />,
     },
     {
       id: "readonly",
       title: "Read-only",
       description: "Read-only field that shows its value without editing.",
-      render: () => <RLTextarea readonly defaultValue="Read-only text" />,
+      render: () => <RLTextarea readonly value="Read-only text" />,
     },
     {
       id: "uncontrolled",
       title: "Uncontrolled default value",
-      description: "Starts from defaultValue and keeps its own state.",
-      render: () => <RLTextarea defaultValue="Uncontrolled starting text" />,
+      description: "Starts from value and keeps its own state.",
+      render: () => <RLTextarea value="Uncontrolled starting text" />,
     },
     {
       id: "controlled",
       title: "Controlled value",
-      description: "Value owned by the parent and updated through onValueChange.",
+      description: "Value owned by the parent and updated through onUpdateValue.",
       render: () => <ControlledExample />,
     },
   ],

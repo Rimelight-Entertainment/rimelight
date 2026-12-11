@@ -354,7 +354,16 @@ export function rimelightUiPreset({ colors, icons, fonts, presets = {} }: UIConf
     presets: [
       presets.wind !== false && presetWind4(),
       presets.typography !== false && presetTypography(),
-      presets.icons !== false && presetIcons(),
+      presets.icons !== false &&
+        presetIcons({
+          // The Rimelight collection (README 4.5); lucide loads from @iconify-json/lucide by default.
+          collections: {
+            rimelight: () =>
+              import("@rimelight/design/icons.json", { with: { type: "json" } }).then(
+                (m) => m.default,
+              ),
+          },
+        }),
       webFontsPreset,
       {
         name: "rimelight-theme",

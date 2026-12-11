@@ -17,11 +17,6 @@ export type RLInputTimeProps = Omit<
    */
   value?: string;
   /**
-   * Initial time value for the uncontrolled input.
-   * @default undefined
-   */
-  defaultValue?: string;
-  /**
    * Name for forms.
    * @default undefined
    */
@@ -70,7 +65,7 @@ export type RLInputTimeProps = Omit<
    * Called with the new value when the user changes the time.
    * @default undefined
    */
-  onValueChange?: (value: string) => void;
+  onUpdateValue?: (value: string) => void;
   /**
    * Native `blur` event handler.
    * @default undefined
@@ -92,3 +87,71 @@ export type RLInputTimeProps = Omit<
    */
   ref?: HTMLInputElement | ((el: HTMLInputElement) => void);
 };
+
+// BEGIN GENERATED from spec/components/InputTime.json (packages/design/generate.ts). Do not edit.
+/**
+ * Props of `InputTime`, generated from spec/components/InputTime.json.
+ * Every prop is optional. An unset prop takes its `@default`.
+ */
+export interface InputTimeProps {
+  /**
+   * Time as HH:MM. Controlled with `onUpdateValue`.
+   * @default ""
+   */
+  value?: string | undefined;
+  /**
+   * Earliest allowed HH:MM. Empty means none.
+   * @default ""
+   */
+  min?: string | undefined;
+  /**
+   * Latest allowed HH:MM. Empty means none.
+   * @default ""
+   */
+  max?: string | undefined;
+  /**
+   * Hint shown while empty.
+   * @default ""
+   */
+  placeholder?: string | undefined;
+  /**
+   * Form field name.
+   * @default ""
+   */
+  name?: string | undefined;
+  /**
+   * Control size token.
+   * @default "md"
+   */
+  size?: "xs" | "sm" | "md" | "lg" | "xl" | undefined;
+  /**
+   * Blocks editing.
+   * @default false
+   */
+  disabled?: boolean | undefined;
+  /**
+   * Shows the value but blocks editing.
+   * @default false
+   */
+  readonly?: boolean | undefined;
+  /**
+   * Marks the field as required for the form.
+   * @default false
+   */
+  required?: boolean | undefined;
+  /**
+   * Shows the error styling.
+   * @default false
+   */
+  invalid?: boolean | undefined;
+  /**
+   * Accessible name.
+   * @default ""
+   */
+  ariaLabel?: string | undefined;
+  /**
+   * Fires when the time changes.
+   */
+  onUpdateValue?: ((value: string) => void) | undefined;
+}
+// END GENERATED from spec/components/InputTime.json

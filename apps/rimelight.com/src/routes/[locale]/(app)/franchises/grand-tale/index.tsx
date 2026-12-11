@@ -2,10 +2,10 @@ import { type Component } from "solid-js";
 import { RLPageSection } from "@rimelight/ui/components/page-section/RLPageSection.tsx";
 import { RLVideo } from "@rimelight/ui/components/video/RLVideo.tsx";
 import { t, getLocaleUrl } from "@rimelight/i18n";
-import type { RLButtonProps } from "@rimelight/ui/components/button/button.types.ts";
+import type { ButtonWebProps } from "@rimelight/ui/components/button/button.types.ts";
 
 export const GrandTaleIndexPage: Component = () => {
-  const heroLinks = (): RLButtonProps[] => [
+  const heroLinks = (): ButtonWebProps[] => [
     {
       label: t("page.franchises.grand.tale.home.hero.button"),
       href: getLocaleUrl("/franchises/grand-tale/download"),
@@ -16,7 +16,7 @@ export const GrandTaleIndexPage: Component = () => {
     },
   ];
 
-  const overviewLinks = (): RLButtonProps[] => [
+  const overviewLinks = (): ButtonWebProps[] => [
     {
       label: t("page.franchises.grand.tale.home.overview.button"),
       href: getLocaleUrl("/franchises/grand-tale/about"),

@@ -2,8 +2,6 @@ import type { JSX } from "@solidjs/web";
 import type {
   CarouselAutoplayOptions,
   CarouselAutoScrollOptions,
-  CarouselItemContext,
-  CarouselSlide,
   CarouselStateClassesOptions,
   RLCarouselProps,
 } from "./carousel.types";
@@ -54,7 +52,7 @@ function parseBasisPercent(customClass?: string): number {
   return 100;
 }
 
-export const RLCarousel = <T = unknown,>(props: RLCarouselProps<T>) => {
+export const RLCarousel = (props: RLCarouselProps) => {
   const [index, setIndex] = createSignal(props.startIndex ?? 0);
   const [isHovered, setIsHovered] = createSignal(false);
 
@@ -64,7 +62,7 @@ export const RLCarousel = <T = unknown,>(props: RLCarouselProps<T>) => {
   const isLoop = () => Boolean(props.loop);
   const isFade = () => Boolean(props.fade);
   const duration = () => props.duration ?? 500;
-  const resolvedItems = (): T[] => props.items ?? [];
+  const resolvedItems = (): string[] => props.items ?? [];
 
   const {
     Tag,
@@ -75,7 +73,7 @@ export const RLCarousel = <T = unknown,>(props: RLCarouselProps<T>) => {
     children: childNodes,
   } = RLCarouselTheme.setup(props, {
     omit: OMIT_KEYS,
-    slots: ["prevSlot", "nextSlot"] as const,
+    slots: ["prevSlot", "nextSlot", "itemSlot"] as const,
     variants: () => ({
       orientation: orientation(),
       controls: controlsPlacement(),
@@ -86,7 +84,7 @@ export const RLCarousel = <T = unknown,>(props: RLCarouselProps<T>) => {
   const prevUi = () => ({ ...props.prev?.ui, root: classes().prev });
   const nextUi = () => ({ ...props.next?.ui, root: classes().next });
 
-  const slideChildren = () => childNodes() as RLCarouselProps<T>["children"];
+  const slideChildren = () => childNodes() as RLCarouselProps["children"];
 
   const resolvedChildren = children(() => {
     const nodes = slideChildren();
@@ -345,60 +343,15 @@ export const RLCarousel = <T = unknown,>(props: RLCarouselProps<T>) => {
     }
   };
 
-  const itemContent = (item: T, i: number): JSX.Element => {
-    const renderer = slideChildren();
-    if (typeof renderer === "function") {
-      const ctx: CarouselItemContext<T> = { item, index: i };
-      return renderer(ctx);
-    }
-
-    if (typeof item === "string") {
-      return <RLImage src={item} alt="" lightbox={false} ui={triggerImageUi()} />;
-    }
-
-    if (typeof item === "object" && item !== null) {
-      const slide = item as CarouselSlide;
-      const imageSource = slide.imageSrc || slide.src;
-      return (
-        <div data-slot="media" class={classes().media}>
-          <Show when={imageSource}>
-            {(src) => (
-              <RLImage
-                src={src()}
-                alt={slide.alt || slide.title || ""}
-                lightbox={false}
-                ui={triggerImageUi()}
-              />
-            )}
-          </Show>
-          <Show when={slide.title || slide.description}>
-            <div data-slot="caption" class={classes().caption}>
-              <Show when={slide.title}>
-                {(title) => (
-                  <h4 data-slot="caption-title" class={classes().captionTitle}>
-                    {title()}
-                  </h4>
-                )}
-              </Show>
-              <Show when={slide.description}>
-                {(description) => (
-                  <p data-slot="caption-description" class={classes().captionDescription}>
-                    {description()}
-                  </p>
-                )}
-              </Show>
-            </div>
-          </Show>
-        </div>
-      );
-    }
-
-    return String(item);
+  const itemContent = (item: string, i: number): JSX.Element => {
+    const custom = slots.itemSlot();
+    if (custom) return renderSlot(custom, { item, index: i });
+    return <RLImage src={item} alt="" lightbox={false} ui={triggerImageUi()} />;
   };
 
   const slideContent = (i: number): JSX.Element => {
     const items = resolvedItems();
-    if (items.length > 0) return itemContent(items[i] as T, i);
+    if (items.length > 0) return itemContent(items[i] ?? "", i);
     return resolvedChildren.toArray()[i];
   };
 

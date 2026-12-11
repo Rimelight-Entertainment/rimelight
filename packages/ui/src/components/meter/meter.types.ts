@@ -6,3 +6,44 @@ import type { RLMeterTheme } from "../../themes.generated";
  * @status stub
  */
 export type RLMeterProps = InferThemeProps<typeof RLMeterTheme>;
+
+// BEGIN GENERATED from spec/components/Meter.json (packages/design/generate.ts). Do not edit.
+/**
+ * Props of `Meter`, generated from spec/components/Meter.json.
+ * Every prop is optional. An unset prop takes its `@default`.
+ */
+export interface MeterProps {
+  /**
+   * Current value.
+   * @default 0
+   */
+  value?: number | undefined;
+  /**
+   * Lowest value of the range.
+   * @default 0
+   */
+  min?: number | undefined;
+  /**
+   * Highest value of the range.
+   * @default 1
+   */
+  max?: number | undefined;
+  /**
+   * Palette for the fill.
+   * @default "primary"
+   */
+  color?:
+    | "neutral"
+    | "primary"
+    | "secondary"
+    | "info"
+    | "success"
+    | "warning"
+    | "error"
+    | "commentary"
+    | "ideation"
+    | "source"
+    | (string & {})
+    | undefined;
+}
+// END GENERATED from spec/components/Meter.json

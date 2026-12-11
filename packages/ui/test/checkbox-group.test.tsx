@@ -32,8 +32,8 @@ describe("RLCheckboxGroup", () => {
     expect(ariaCheckedList(html)).toEqual(["false", "true", "false"]);
   });
 
-  it("checks the items present in defaultValue when uncontrolled", () => {
-    const html = render(() => <RLCheckboxGroup items={["a", "b"]} defaultValue={["a"]} />);
+  it("checks the items present in value when uncontrolled", () => {
+    const html = render(() => <RLCheckboxGroup items={["a", "b"]} value={["a"]} />);
     expect(ariaCheckedList(html)).toEqual(["true", "false"]);
   });
 

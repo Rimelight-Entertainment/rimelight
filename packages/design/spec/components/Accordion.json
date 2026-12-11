@@ -32,7 +32,7 @@
       "name": "value",
       "type": "[string]",
       "default": [],
-      "description": "Open item values. Controlled: bind with `valueChange`. Single mode uses the first value (review O-9: web string form removed)."
+      "description": "Open item values. Controlled: bind with `onUpdateValue`. Single mode uses the first value (review O-9: web string form removed)."
     },
     {
       "name": "trailingIcon",
@@ -67,12 +67,46 @@
     {
       "name": "AccordionItem",
       "fields": [
-        ["value", "string", "", "Identifier. Empty falls back to the index."],
-        ["label", "string", "", "Trigger text."],
-        ["icon", "icon", "", "Icon before the label."],
-        ["trailingIcon", "icon", "", "Overrides the list trailingIcon for this item."],
-        ["content", "string", "", "Body text when open."],
-        ["disabled", "bool", false, "Disables this item."]
+        {
+          "name": "value",
+          "type": "string",
+          "description": "Identifier. Empty falls back to the index. Used for controlled state (`value`)."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Visible label of the trigger."
+        },
+        {
+          "name": "icon",
+          "type": "icon",
+          "description": "Icon name rendered before the label."
+        },
+        {
+          "name": "trailingIcon",
+          "type": "icon",
+          "description": "Icon name rendered after the label. Overrides the list trailingIcon for this item."
+        },
+        {
+          "name": "content",
+          "type": "string",
+          "description": "Body content rendered when the item is open."
+        },
+        {
+          "name": "disabled",
+          "type": "bool",
+          "description": "Disables this item."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "description": "Per-item slot class overrides, merged over the component ui."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "description": "Additional classes for this item's root slot."
+        }
       ]
     }
   ],
@@ -98,7 +132,7 @@
   ],
   "events": [
     {
-      "name": "valueChange",
+      "name": "updateValue",
       "args": [
         {
           "name": "value",
@@ -111,7 +145,7 @@
   "controlled": [
     {
       "prop": "value",
-      "event": "valueChange",
+      "event": "updateValue",
       "default": []
     }
   ],

@@ -7,8 +7,8 @@ import { RLLabel } from "../label/RLLabel";
 export const RLRadioGroup: Component<RLRadioGroupProps> = (props) => {
   const [value, setValue] = createControllable<string | null>(
     () => props.value,
-    props.defaultValue ?? null,
-    (next) => props.onValueChange?.(next),
+    null,
+    (next) => props.onUpdateValue?.(next),
   );
 
   const { Tag, classes, rest, theme, id } = RLRadioGroupTheme.setup(props, {
@@ -16,8 +16,7 @@ export const RLRadioGroup: Component<RLRadioGroupProps> = (props) => {
     omit: [
       "items",
       "value",
-      "defaultValue",
-      "onValueChange",
+      "onUpdateValue",
       "disabled",
       "name",
       "aria-label",

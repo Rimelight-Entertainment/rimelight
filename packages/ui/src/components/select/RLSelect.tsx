@@ -10,7 +10,6 @@ const OMIT_KEYS = [
   "id",
   "name",
   "value",
-  "defaultValue",
   "placeholder",
   "disabled",
   "required",
@@ -44,7 +43,7 @@ export const RLSelect: Component<RLSelectProps> = (props) => {
   const showPlaceholder = createMemo(() => Boolean(props.placeholder) && !props.multiple);
   const iconLayout = createMemo(() => props.layout === "icon");
 
-  const [internalValue, setInternalValue] = createSignal(props.defaultValue);
+  const [internalValue, setInternalValue] = createSignal<RLSelectProps["value"]>(undefined);
   const currentValue = createMemo(() =>
     props.value !== undefined ? props.value : internalValue(),
   );

@@ -32,7 +32,7 @@ const InputTimeSandbox = (): JSX.Element => {
         min="08:00"
         max="18:00"
         step={900}
-        onValueChange={setValue}
+        onUpdateValue={setValue}
       />
     </div>
   );
@@ -44,19 +44,19 @@ const testScenarios: TestScenario[] = [
     title: "Default slot (children)",
     description: "Children render after the time input inside the root.",
     render: () => (
-      <RLInputTime defaultValue="12:00">
+      <RLInputTime value="12:00">
         <span>Local time</span>
       </RLInputTime>
     ),
   },
   {
     id: "value-props",
-    title: "value and defaultValue",
-    description: "value is controlled; defaultValue seeds an uncontrolled input.",
+    title: "value",
+    description: "value is controlled; value seeds an uncontrolled input.",
     render: () => (
       <div class="flex flex-col gap-3">
-        <RLInputTime value="14:45" onValueChange={() => {}} />
-        <RLInputTime defaultValue="07:15" />
+        <RLInputTime value="14:45" onUpdateValue={() => {}} />
+        <RLInputTime value="07:15" />
       </div>
     ),
   },
@@ -73,7 +73,7 @@ const testScenarios: TestScenario[] = [
     render: () => (
       <div class="flex flex-col gap-3">
         <RLInputTime name="start-time" required />
-        <RLInputTime name="end-time" placeholder="HH:MM" readonly defaultValue="17:00" />
+        <RLInputTime name="end-time" placeholder="HH:MM" readonly value="17:00" />
       </div>
     ),
   },
@@ -81,7 +81,7 @@ const testScenarios: TestScenario[] = [
     id: "disabled",
     title: "disabled",
     description: "Disabled input cannot be changed.",
-    render: () => <RLInputTime disabled defaultValue="10:00" />,
+    render: () => <RLInputTime disabled value="10:00" />,
   },
   {
     id: "sizes",
@@ -89,7 +89,7 @@ const testScenarios: TestScenario[] = [
     description: "xs, sm, md (default), lg, and xl.",
     render: () => (
       <div class="flex flex-col gap-3">
-        <For each={SIZES}>{(s) => <RLInputTime size={s} defaultValue="09:00" />}</For>
+        <For each={SIZES}>{(s) => <RLInputTime size={s} value="09:00" />}</For>
       </div>
     ),
   },
@@ -97,11 +97,11 @@ const testScenarios: TestScenario[] = [
     id: "events",
     title: "Event handlers",
     description:
-      "onValueChange, onInput, onFocus, onBlur, and onKeyDown are wired. Each logs to the console.",
+      "onUpdateValue, onInput, onFocus, onBlur, and onKeyDown are wired. Each logs to the console.",
     render: () => (
       <RLInputTime
-        defaultValue="11:00"
-        onValueChange={(v) => console.info("onValueChange", v)}
+        value="11:00"
+        onUpdateValue={(v) => console.info("onUpdateValue", v)}
         onInput={() => console.info("onInput")}
         onFocus={() => console.info("onFocus")}
         onBlur={() => console.info("onBlur")}

@@ -19,47 +19,101 @@ export type RLColorFieldChannel =
  */
 export type RLColorFieldColorSpace = "hsl" | "rgb" | "hsb";
 
-export type RLColorFieldProps = InferThemeProps<typeof RLColorFieldTheme> & {
+export type RLColorFieldProps = InferThemeProps<typeof RLColorFieldTheme> &
+  Pick<ColorFieldProps, "onUpdateValue"> & {
+    /**
+     * Channel edited by the field. Without a channel the field edits the full hex value.
+     * @default undefined
+     */
+    channel?: RLColorFieldChannel;
+    /**
+     * Color space used to read and write `channel`.
+     * @default "hsl"
+     */
+    colorSpace?: RLColorFieldColorSpace;
+    /**
+     * Controlled hex value. When set, the field does not keep its own state.
+     * @default undefined
+     */
+    value?: string;
+    /**
+     * Accessible name of the text input. Use when the field has no visible label.
+     * @default undefined
+     */
+    "aria-label"?: string | undefined;
+    /**
+     * Element id that labels the text input.
+     * @default undefined
+     */
+    "aria-labelledby"?: string | undefined;
+    /**
+     * Element id that describes the text input.
+     * @default undefined
+     */
+    "aria-describedby"?: string | undefined;
+    /**
+     * Called with the new hex value on every change.
+     * @default undefined
+     */
+    onUpdateValue?: (val: string) => void;
+    /**
+     * Disabled state.
+     * @default false
+     */
+    disabled?: boolean | undefined;
+    /**
+     * Disables changing the channel with the mouse wheel.
+     * @default false
+     */
+    disableWheelChange?: boolean;
+    /**
+     * Readonly state.
+     * @default false
+     */
+    readonly?: boolean;
+    /**
+     * Required state.
+     * @default false
+     */
+    required?: boolean;
+    /**
+     * Name for forms. Renders a hidden input carrying the hex value.
+     * @default undefined
+     */
+    name?: string;
+    /**
+     * Placeholder text for the text input.
+     * @default undefined
+     */
+    placeholder?: string;
+    /**
+     * Increment used by arrow keys and the mouse wheel. Shift multiplies it by 10.
+     * @default 1
+     */
+    step?: number;
+  };
+
+// BEGIN GENERATED from spec/components/ColorField.json (packages/design/generate.ts). Do not edit.
+/**
+ * Props of `ColorField`, generated from spec/components/ColorField.json.
+ * Every prop is optional. An unset prop takes its `@default`.
+ */
+export interface ColorFieldProps {
   /**
    * Channel edited by the field. Without a channel the field edits the full hex value.
-   * @default undefined
+   * @default null
    */
-  channel?: RLColorFieldChannel;
+  channel?: string | undefined;
   /**
    * Color space used to read and write `channel`.
    * @default "hsl"
    */
-  colorSpace?: RLColorFieldColorSpace;
-  /**
-   * Uncontrolled initial hex value.
-   * @default DEFAULT_COLOR_HEX
-   */
-  defaultValue?: string;
+  colorSpace?: string | undefined;
   /**
    * Controlled hex value. When set, the field does not keep its own state.
-   * @default undefined
+   * @default null
    */
-  value?: string;
-  /**
-   * Accessible name of the text input. Use when the field has no visible label.
-   * @default undefined
-   */
-  "aria-label"?: string | undefined;
-  /**
-   * Element id that labels the text input.
-   * @default undefined
-   */
-  "aria-labelledby"?: string | undefined;
-  /**
-   * Element id that describes the text input.
-   * @default undefined
-   */
-  "aria-describedby"?: string | undefined;
-  /**
-   * Called with the new hex value on every change.
-   * @default undefined
-   */
-  onValueChange?: (val: string) => void;
+  value?: string | undefined;
   /**
    * Disabled state.
    * @default false
@@ -69,30 +123,45 @@ export type RLColorFieldProps = InferThemeProps<typeof RLColorFieldTheme> & {
    * Disables changing the channel with the mouse wheel.
    * @default false
    */
-  disableWheelChange?: boolean;
+  disableWheelChange?: boolean | undefined;
   /**
    * Readonly state.
    * @default false
    */
-  readonly?: boolean;
+  readonly?: boolean | undefined;
   /**
    * Required state.
    * @default false
    */
-  required?: boolean;
+  required?: boolean | undefined;
   /**
    * Name for forms. Renders a hidden input carrying the hex value.
-   * @default undefined
+   * @default null
    */
-  name?: string;
+  name?: string | undefined;
   /**
    * Placeholder text for the text input.
-   * @default undefined
+   * @default null
    */
-  placeholder?: string;
+  placeholder?: string | undefined;
   /**
    * Increment used by arrow keys and the mouse wheel. Shift multiplies it by 10.
    * @default 1
    */
-  step?: number;
-};
+  step?: number | undefined;
+  /**
+   * Accessible name of the text input. Use when the field has no visible label.
+   * @default null
+   */
+  ariaLabel?: string | undefined;
+  /**
+   * Element id that describes the text input.
+   * @default null
+   */
+  "aria-describedby"?: string | undefined;
+  /**
+   * Called with the new hex value on every change.
+   */
+  onUpdateValue?: ((val: string) => void) | undefined;
+}
+// END GENERATED from spec/components/ColorField.json

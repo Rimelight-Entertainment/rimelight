@@ -683,6 +683,7 @@ export function generate(sourceText: string, sourceLabel: string = "tokens.json"
   files.set("crate/src/generated.rs", rustOutput(leaves));
   files.set("generated/contrast.md", contrastOutput(checks));
   for (const [rel, text] of uiDataFiles(root, join(HERE, "spec"))) files.set(rel, text);
+  for (const [rel, text] of specFiles(root, join(HERE, "spec"))) files.set(rel, text);
   return { files, checks };
 }
 
@@ -1952,8 +1953,1354 @@ function uiStateSlint(spec: any): string {
 function uiDataFiles(root: any, specDir: string): Map<string, string> {
   const spec = JSON.parse(readFileSync(join(specDir, "utilities.json"), "utf8"));
   const files = new Map<string, string>();
-  files.set("crate/src/ui_data.rs", uiDataRust(root, spec, specDir));
+  files.set("crate/src/ui_data.rs", uiDataRust(root, spec, specDir) + uiStringsRust());
   files.set("crate/ui/ui-state.slint", uiStateSlint(spec));
+  return files;
+}
+
+// ---------------------------------------------------------------------------
+// Spec outputs (spec/components/*.json, and the locale table in packages/ui/src/locale).
+//   web:   ../ui/src/components/<dir>/<dir>.types.ts. A generated block (props, models, events, slots) is appended
+//          after the hand-written types, or replaced in place; the rest of the file is kept as it is.
+//   slint: crate/ui/generated/{enums,structs,slots,ui-strings}.slint
+//   rust:  UI_STRINGS in crate/src/ui_data.rs (en and pt values), appended to the UI data file.
+// ---------------------------------------------------------------------------
+
+// A spec type: a name ("string", "[Item]", a model), an enum, a list of a name, a union of types, or a callback.
+// `fn` is a callback with named arguments; it exists on the web only (a model field of this type is not on Slint).
+// `props` is the props type of another component (its generated `<Name>Props`), e.g. the Button links of a PageSection.
+type SpecType =
+  | string
+  | {
+      enum?: string[];
+      list?: SpecType;
+      union?: SpecType[];
+      fn?: Array<{ name: string; type: SpecType }>;
+      props?: string;
+    };
+
+interface SpecProp {
+  name: string;
+  type: SpecType;
+  default?: unknown;
+  description?: string;
+  platforms?: string[];
+  reason?: string;
+  slint?: string;
+  // A string prop whose values are open keys (a user-configured map), not a closed set. `reason` says what the keys are.
+  open?: boolean;
+}
+
+// A model field. `required` drops the `?`. `platforms` lists the platforms the field exists on (Slint skips it when it
+// does not list slint). Array form: [name, type, default, description, reason]; a reason makes the field web-only.
+interface SpecField {
+  name: string;
+  type: SpecType;
+  default?: unknown;
+  description?: string | undefined;
+  required?: boolean;
+  platforms?: string[] | undefined;
+}
+
+interface SpecComponent {
+  name: string;
+  platforms: Record<string, string>;
+  excluded: null | { platform: string; reason: string };
+  description?: string;
+  props: SpecProp[];
+  model?: Array<{ name: string; fields: unknown[] }>;
+  // Named enums, usable as types by this component and, when they are its own, by others (Slint: enums.slint).
+  types?: Array<{ name: string; enum: string[]; description?: string }>;
+  slots?: Array<{
+    name: string;
+    description?: string;
+    kind?: string;
+    part?: string;
+    context?: Record<string, string>;
+  }>;
+  events?: Array<{
+    name: string;
+    args?: Array<string | { name: string; type: SpecType }>;
+    description?: string;
+  }>;
+  strings?: string[];
+}
+
+// Thrown when a component cannot be generated cleanly. The component is left out and reported.
+class SpecSkip extends Error {}
+function specSkip(why: string): never {
+  throw new SpecSkip(why);
+}
+
+// The names a component's types may refer to: every model (both sides). On the web a model owned by another component
+// is imported inline from that component's types file. `owners` maps a model to its owning component.
+interface SpecCtx {
+  models: Set<string>;
+  // Named enums (a spec `types` entry): usable as a type name, owned like models.
+  enums: Set<string>;
+  owners: Map<string, string>;
+  self?: string;
+  ramps: string[];
+  sizes: string[];
+}
+
+const SPEC_JSX = 'import("@solidjs/web").JSX.Element';
+const specQ = (s: string): string => JSON.stringify(s);
+const specPascal = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
+const specWrap = (t: string): string => (/[|>]/.test(t) ? `(${t})` : t);
+
+// Spec type names with a fixed TypeScript type. palette and size are unions built from the tokens.
+const SPEC_TS: Record<string, string> = {
+  string: "string",
+  icon: "string",
+  date: "string",
+  time: "string",
+  tag: 'import("@solidjs/web").ValidComponent',
+  bool: "boolean",
+  number: "number",
+  int: "number",
+  float: "number",
+  length: "number",
+  lengthOrPercent: "number | `${number}%`",
+  object: "object",
+  unknown: "unknown",
+  // The DOM File, an event argument of FileUpload (web only).
+  File: "File",
+  callback: "() => unknown",
+  // The checkbox state (the checked prop of Checkbox.json), used as an event argument type.
+  CheckState: '"unchecked" | "checked" | "indeterminate"',
+  null: "null",
+  // Utility strings (README 4.3): `ui` is a per-slot override object, `class` is one class string.
+  // Slint has `class` as a string and no `ui` (a field of type `ui` is web-only).
+  ui: 'import("../../types").ThemeUI',
+  class: 'import("../../types").ClassValue',
+  Event: "Event",
+  // A rendered element (web only, for example a model row's custom icon). Slint has no element type.
+  element: SPEC_JSX,
+};
+
+function specTsName(name: string, ctx: SpecCtx): string {
+  // Web: the token palettes, plus app-registered colours (ThemeColor), which the web accepts. Slint has the closed enum.
+  if (name === "palette") return `${ctx.ramps.map(specQ).join(" | ")} | (string & {})`;
+  if (name === "size") return ctx.sizes.map(specQ).join(" | ");
+  if (SPEC_TS[name] !== undefined) return SPEC_TS[name] ?? "";
+  if (ctx.models.has(name) || ctx.enums.has(name)) {
+    const owner = ctx.owners.get(name);
+    if (owner !== undefined && ctx.self !== undefined && owner !== ctx.self) {
+      const dir = kebab(owner);
+      return `import("../${dir}/${dir}.types").${name}`;
+    }
+    return name;
+  }
+  return specSkip(`unknown type ${name}`);
+}
+
+function specTs(t: SpecType, ctx: SpecCtx): string {
+  if (typeof t === "object") {
+    if (Array.isArray(t.enum)) return t.enum.map((v) => specQ(String(v))).join(" | ");
+    if (t.list !== undefined) return `${specWrap(specTs(t.list, ctx))}[]`;
+    if (typeof t.props === "string") {
+      const dir = kebab(t.props);
+      return `import("../${dir}/${dir}.types").${t.props}Props`;
+    }
+    if (Array.isArray(t.union)) return t.union.map((m) => specWrap(specTs(m, ctx))).join(" | ");
+    if (Array.isArray(t.fn))
+      return `(${t.fn.map((a) => `${a.name}: ${specTs(a.type, ctx)}`).join(", ")}) => void`;
+    return specSkip(`unsupported type ${JSON.stringify(t)}`);
+  }
+  // A list of anything: "[string]", "[Item]", "[[Item]]".
+  if (t.startsWith("[") && t.endsWith("]")) return `${specWrap(specTs(t.slice(1, -1), ctx))}[]`;
+  return specTsName(t, ctx);
+}
+
+// The type names a spec type mentions ("fn" for a callback, "ui" for a utility object). Used to keep fields off Slint.
+function specTypeNames(t: SpecType): string[] {
+  if (typeof t === "string") return [t.replace(/[[\]]/g, "")];
+  if (Array.isArray(t.enum)) return [];
+  if (t.list !== undefined) return specTypeNames(t.list);
+  if (typeof t.props === "string") return [];
+  if (Array.isArray(t.union)) return t.union.flatMap(specTypeNames);
+  if (Array.isArray(t.fn)) return ["fn"];
+  return [];
+}
+
+function specJsDoc(lines: string[], indent: string): string[] {
+  const body = lines
+    .flatMap((l) => l.split("\n"))
+    .map((l) => (l === "" ? `${indent} *` : `${indent} * ${l.replace(/\*\//g, "*\\/")}`));
+  return [`${indent}/**`, ...body, `${indent} */`];
+}
+
+// One optional member with its JSDoc. A union longer than the line limit is broken one member per line.
+function specTsMember(
+  name: string,
+  type: string,
+  doc: string[],
+  indent = "  ",
+  required = false,
+): string[] {
+  const head = doc.length > 0 ? specJsDoc(doc, indent) : [];
+  // A name that is not an identifier (aria-describedby) is written as a quoted key.
+  const key = /^[A-Za-z_$][\w$]*$/.test(name) ? name : specQ(name);
+  const mark = required ? "" : "?";
+  // An optional member also takes `| undefined`: the consumer may pass an unset value through (exactOptionalPropertyTypes).
+  // A function type is wrapped so the `undefined` is not read as part of its return type.
+  const optional = required
+    ? type
+    : type.includes("=>")
+      ? `(${type}) | undefined`
+      : `${type} | undefined`;
+  const single = `${indent}${key}${mark}: ${optional};`;
+  // A slot context type that is too long is broken one field per line, as the formatter writes it.
+  const ctx = /^\(ctx: \{ (.*) \}\) => (.*)$/.exec(type);
+  if (single.length > 100 && ctx)
+    return [
+      ...head,
+      `${indent}${key}${mark}: (ctx: {`,
+      ...(ctx[1] ?? "").split("; ").map((e) => `${indent}  ${e};`),
+      `${indent}}) => ${ctx[2] ?? ""};`,
+    ];
+  if (single.length <= 100 || !optional.includes(" | ") || /[(=]/.test(optional))
+    return [...head, single];
+  const parts = optional.split(" | ");
+  return [
+    ...head,
+    `${indent}${key}${mark}:`,
+    ...parts.map((p, i) => `${indent}  | ${p}${i === parts.length - 1 ? ";" : ""}`),
+  ];
+}
+
+function specField(raw: unknown): SpecField {
+  if (Array.isArray(raw)) {
+    if (raw.length < 2) specSkip(`short model field ${JSON.stringify(raw)}`);
+    // A fifth element is the reason the field is web-only (link attributes, DOM detail).
+    return {
+      name: String(raw[0]),
+      type: raw[1] as SpecType,
+      default: raw[2],
+      description: raw[3] as string | undefined,
+      platforms: raw.length > 4 ? ["web"] : undefined,
+    };
+  }
+  return raw as SpecField;
+}
+
+function specEnumOf(t: SpecType): string[] | undefined {
+  return typeof t === "object" && Array.isArray(t.enum) ? t.enum.map(String) : undefined;
+}
+
+function specPropDoc(p: SpecProp): string[] {
+  const doc: string[] = [];
+  if (p.description) doc.push(p.description);
+  if (p.open) doc.push(`Open key: ${p.reason}`);
+  if (p.platforms && !p.platforms.includes("slint"))
+    doc.push(p.reason ? `Web only: ${p.reason}` : "Web only.");
+  else if (p.slint === "planned") doc.push("Not on Slint yet (planned).");
+  doc.push(`@default ${JSON.stringify(p.default)}`);
+  return doc;
+}
+
+function specFieldDoc(f: SpecField): string[] {
+  const doc: string[] = [];
+  if (f.description) doc.push(f.description);
+  if (f.default !== undefined) doc.push(`@default ${JSON.stringify(f.default)}`);
+  return doc;
+}
+
+// The web block of one component, without its markers.
+function specWebBody(c: SpecComponent, ctx: SpecCtx): string[] {
+  const out: string[] = [];
+  const seen = new Set<string>();
+  const once = (n: string): void => {
+    if (seen.has(n)) specSkip(`duplicate member ${n}`);
+    seen.add(n);
+  };
+  out.push(
+    ...specJsDoc(
+      [
+        `Props of \`${c.name}\`, generated from spec/components/${c.name}.json.`,
+        "Every prop is optional. An unset prop takes its `@default`.",
+      ],
+      "",
+    ),
+  );
+  for (const t of c.types ?? []) {
+    out.push(...specJsDoc(t.description ? [t.description] : [], ""));
+    out.push(`export type ${t.name} = ${t.enum.map(specQ).join(" | ")};`, "");
+  }
+  const propsAt = out.length;
+  out.push(`export interface ${c.name}Props {`);
+  for (const p of c.props) {
+    if (!("default" in p)) specSkip(`prop ${p.name} has no default`);
+    if (p.open && (p.type !== "string" || !p.reason))
+      specSkip(`prop ${p.name} is open but not a string with a reason`);
+    once(p.name);
+    out.push(...specTsMember(p.name, specTs(p.type, ctx), specPropDoc(p)));
+  }
+  for (const s of c.slots ?? []) {
+    const doc = s.description ? [s.description] : [];
+    if (s.name === "children") {
+      once("children");
+      out.push(...specTsMember("children", SPEC_JSX, doc));
+      continue;
+    }
+    const name = `${s.name}Slot`;
+    once(name);
+    let type = SPEC_JSX;
+    if (s.kind === "items") {
+      if (!s.part || !ctx.models.has(s.part)) specSkip(`items slot ${s.name} has no model part`);
+      type = `(item: ${s.part}) => ${SPEC_JSX}`;
+    } else if (s.context) {
+      const entries = Object.entries(s.context).map(
+        ([k, v]) => `${k}: ${v === "callback()" ? "() => void" : specTsName(v, ctx)}`,
+      );
+      type = `(ctx: { ${entries.join("; ")} }) => ${SPEC_JSX}`;
+    }
+    out.push(...specTsMember(name, type, doc));
+  }
+  for (const e of c.events ?? []) {
+    const name = `on${specPascal(e.name)}`;
+    once(name);
+    const params = (e.args ?? []).map((a) => {
+      if (typeof a !== "string") return `${a.name}: ${specTs(a.type, ctx)}`;
+      const i = a.indexOf(":");
+      if (i < 0) specSkip(`event ${e.name} has an argument without a type: ${a}`);
+      return `${a.slice(0, i).trim()}: ${specTs(a.slice(i + 1).trim(), ctx)}`;
+    });
+    out.push(
+      ...specTsMember(name, `(${params.join(", ")}) => void`, e.description ? [e.description] : []),
+    );
+  }
+  specClose(out, propsAt);
+  for (const m of c.model ?? []) {
+    out.push("");
+    const modelAt = out.length;
+    out.push(`export interface ${m.name} {`);
+    for (const raw of m.fields) {
+      const f = specField(raw);
+      // specTsMember adds `| undefined` to an optional field (exactOptionalPropertyTypes).
+      const fieldType = specTs(f.type, ctx);
+      out.push(...specTsMember(f.name, fieldType, specFieldDoc(f), "  ", f.required === true));
+    }
+    specClose(out, modelAt);
+  }
+  return out;
+}
+
+// Closes the interface opened at index `at`. An interface with no members is written as `{}`, as the formatter does.
+function specClose(out: string[], at: number): void {
+  if (out.length === at + 1) out[at] = (out[at] ?? "").replace(/ \{$/, " {}");
+  else out.push("}");
+}
+
+const specBegin = (name: string): string =>
+  `// BEGIN GENERATED from spec/components/${name}.json (packages/design/generate.ts). Do not edit.`;
+const specEnd = (name: string): string => `// END GENERATED from spec/components/${name}.json`;
+
+// Replaces the generated block of a component in a types file, or appends it when the file has none.
+function spliceSpecBlock(text: string, name: string, body: string[]): string {
+  const begin = specBegin(name);
+  const end = specEnd(name);
+  const block = [begin, ...body, end].join("\n");
+  if (text.trim() === "") return `${block}\n`;
+  const b = text.indexOf(begin);
+  const e = text.indexOf(end);
+  if (b >= 0 && e > b) return text.slice(0, b) + block + text.slice(e + end.length);
+  return `${text.replace(/\s*$/, "")}\n\n${block}\n`;
+}
+
+// Exported names of a types file outside the component's generated block.
+function specHandNames(text: string, name: string): Set<string> {
+  const begin = specBegin(name);
+  const end = specEnd(name);
+  const b = text.indexOf(begin);
+  const e = text.indexOf(end);
+  const hand = b >= 0 && e > b ? text.slice(0, b) + text.slice(e + end.length) : text;
+  const names = new Set<string>();
+  for (const m of hand.matchAll(
+    /export\s+(?:interface|type|const|function|class|enum)\s+([A-Za-z_$][\w$]*)/g,
+  ))
+    names.add(m[1] ?? "");
+  return names;
+}
+
+function specWebFiles(
+  comps: SpecComponent[],
+  ctx: SpecCtx,
+  uiDir: string,
+  skipped: string[],
+): Map<string, string> {
+  const files = new Map<string, string>();
+  for (const c of comps) {
+    if (c.platforms["web"] === "excluded" || c.excluded?.platform === "web") continue;
+    const dir = kebab(c.name);
+    const abs = join(uiDir, "src", "components", dir, `${dir}.types.ts`);
+    // A component with no hand-written types file gets one, holding only its generated block.
+    const text = existsSync(abs) ? readFileSync(abs, "utf8") : "";
+    try {
+      const own: SpecCtx = { ...ctx, self: c.name };
+      const body = specWebBody(c, own);
+      const hand = specHandNames(text, c.name);
+      for (const n of [
+        `${c.name}Props`,
+        ...(c.model ?? []).map((m) => m.name),
+        ...(c.types ?? []).map((t) => t.name),
+      ])
+        if (hand.has(n)) specSkip(`${n} is already exported by the hand-written types`);
+      files.set(`../ui/src/components/${dir}/${dir}.types.ts`, spliceSpecBlock(text, c.name, body));
+    } catch (e) {
+      if (!(e instanceof SpecSkip)) throw e;
+      skipped.push(`web ${c.name}: ${e.message}`);
+    }
+  }
+  return files;
+}
+
+// Slint keywords, which cannot be enum values: such a value is written with a `v-` prefix.
+const SLINT_KEYWORDS = new Set([
+  "true",
+  "false",
+  "if",
+  "else",
+  "for",
+  "in",
+  "out",
+  "in-out",
+  "property",
+  "callback",
+  "import",
+  "export",
+  "from",
+  "root",
+  "self",
+  "parent",
+  "pure",
+  "function",
+  "return",
+  "struct",
+  "enum",
+  "component",
+  "inherits",
+  "global",
+  "interface",
+  "slot",
+  "animate",
+  "states",
+  "when",
+  "with",
+  "as",
+  "void",
+  "const",
+  "mod",
+  "int",
+  "float",
+  "bool",
+  "string",
+  "color",
+  "brush",
+  "length",
+  "duration",
+  "angle",
+  "image",
+  "easing",
+  "model",
+  "percent",
+  "public",
+  "private",
+  "event",
+  "signal",
+  "sub",
+]);
+
+function slintValue(v: string): string {
+  const k = kebab(v);
+  return SLINT_KEYWORDS.has(k) || /^[0-9]/.test(k) ? `v-${k}` : k;
+}
+
+const SPEC_SLINT_SCALARS: Record<string, string> = {
+  string: "string",
+  icon: "string",
+  class: "string",
+  date: "string",
+  time: "string",
+  tag: "string",
+  lengthOrPercent: "string",
+  bool: "bool",
+  int: "int",
+  float: "float",
+  length: "length",
+};
+
+function slString(s: string): string {
+  return `"${s.replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"`;
+}
+
+const SLINT_HEADER = "generated by packages/design/generate.ts from spec/components, do not edit";
+
+// The Slint files of the components: enums (per prop), structs (models) and slot interfaces.
+function specSlintFiles(
+  comps: SpecComponent[],
+  ctx: SpecCtx,
+  skipped: string[],
+): Map<string, string> {
+  const taken = new Set<string>(["UiPalette", "Size"]);
+  const enumBlocks: string[] = [];
+  const structBlocks: string[] = [];
+  const slotBlocks: string[] = [];
+  const enumImports = new Set<string>();
+  const slotImports = new Set<string>();
+
+  for (const c of comps) {
+    if (c.excluded?.platform === "slint" || c.platforms["slint"] === "excluded") continue;
+    const names: string[] = [];
+    const enums: string[] = [];
+    const structs: string[] = [];
+    const slots: string[] = [];
+    const enumRefs = new Set<string>();
+    const slotRefs = new Set<string>();
+    try {
+      const enumDef = (enumName: string, values: string[]): string => {
+        const vals = values.map(slintValue);
+        if (new Set(vals).size !== vals.length) specSkip(`${enumName} has duplicate values`);
+        names.push(enumName);
+        enums.push(`export enum ${enumName} {\n${vals.map((v) => `    ${v}`).join(",\n")}\n}`);
+        return enumName;
+      };
+      // A Slint type name. Models are structs in the same file; enums are imported from enums.slint.
+      const slintName = (name: string, refs: Set<string>): string => {
+        if (name === "palette") {
+          refs.add("UiPalette");
+          return "UiPalette";
+        }
+        if (name === "size") {
+          refs.add("Size");
+          return "Size";
+        }
+        if (SPEC_SLINT_SCALARS[name] !== undefined) return SPEC_SLINT_SCALARS[name] ?? "";
+        if (ctx.enums.has(name)) {
+          refs.add(name);
+          return name;
+        }
+        if (ctx.models.has(name)) {
+          refs.add(name);
+          return name;
+        }
+        return specSkip(`no Slint type for ${name}`);
+      };
+
+      for (const t of c.types ?? []) enumDef(t.name, t.enum);
+      for (const p of c.props) {
+        if (p.platforms && !p.platforms.includes("slint")) continue;
+        const values = specEnumOf(p.type);
+        if (values) enumDef(`${c.name}${specPascal(p.name)}`, values);
+      }
+      for (const m of c.model ?? []) {
+        names.push(m.name);
+        const rows: string[] = [];
+        for (const raw of m.fields) {
+          const f = specField(raw);
+          // Off Slint: a web-only field, a callback, a utility object (`ui`) and a field that refers back to its own
+          // model (Slint structs cannot recurse; the Slint component flattens the tree).
+          const mentions = specTypeNames(f.type);
+          if (f.platforms && !f.platforms.includes("slint")) continue;
+          if (mentions.some((n) => n === "fn" || n === "ui" || n === m.name)) continue;
+          // A props type (an Avatar or a Button) has no Slint struct; the field is web-only.
+          if (typeof f.type === "object" && typeof f.type.props === "string") continue;
+          const values = specEnumOf(f.type);
+          let type: string;
+          if (values) {
+            // The enum of a model field is named after the model and the field.
+            type = enumDef(`${m.name}${specPascal(f.name)}`, values);
+            enumRefs.add(type);
+          } else if (typeof f.type === "object" && Array.isArray(f.type.union)) {
+            // A union of text and numbers (a badge, a size) is text on Slint.
+            type = "string";
+          } else if (typeof f.type === "object" && typeof f.type.list === "string") {
+            type = `[${slintName(f.type.list, enumRefs)}]`;
+          } else if (typeof f.type === "string" && f.type.startsWith("[") && f.type.endsWith("]")) {
+            type = `[${slintName(f.type.slice(1, -1), enumRefs)}]`;
+          } else if (typeof f.type === "string") {
+            type = slintName(f.type, enumRefs);
+          } else {
+            specSkip(`no Slint type for field ${f.name}`);
+          }
+          rows.push(`    ${kebab(f.name)}: ${type}`);
+        }
+        structs.push(`export struct ${m.name} {\n${rows.join(",\n")}\n}`);
+      }
+      for (const s of c.slots ?? []) {
+        let body: string[];
+        if (s.kind === "items") {
+          if (!s.part || !ctx.models.has(s.part))
+            specSkip(`items slot ${s.name} has no model part`);
+          body = [`    property <${slintName(s.part, slotRefs)}> item;`];
+        } else if (s.context) {
+          body = Object.entries(s.context).map(([k, v]) =>
+            v === "callback()"
+              ? `    callback ${kebab(k)}();`
+              : `    property <${slintName(v, slotRefs)}> ${kebab(k)};`,
+          );
+        } else {
+          continue;
+        }
+        names.push(`${c.name}${specPascal(s.name)}Context`);
+        slots.push(
+          `export interface ${c.name}${specPascal(s.name)}Context {\n${body.join("\n")}\n}`,
+        );
+      }
+      const clash = names.find((n) => taken.has(n));
+      if (clash) specSkip(`Slint name ${clash} is already used`);
+      if (new Set(names).size !== names.length) specSkip("duplicate Slint names");
+    } catch (e) {
+      if (!(e instanceof SpecSkip)) throw e;
+      skipped.push(`slint ${c.name}: ${e.message}`);
+      continue;
+    }
+    for (const n of names) taken.add(n);
+    enumBlocks.push(...enums);
+    structBlocks.push(...structs);
+    slotBlocks.push(...slots);
+    for (const r of enumRefs) enumImports.add(r);
+    for (const r of slotRefs) slotImports.add(r);
+  }
+
+  const importLine = (names: Set<string>, from: string): string[] =>
+    names.size === 0 ? [] : [`import { ${[...names].sort().join(", ")} } from "${from}";`];
+  const palette = `export enum UiPalette {\n${ctx.ramps.map((v) => `    ${slintValue(v)}`).join(",\n")}\n}`;
+  const size = `export enum Size {\n${ctx.sizes.map((v) => `    ${slintValue(v)}`).join(",\n")}\n}`;
+  const files = new Map<string, string>();
+  const section = (lines: string[]): string => lines.join("\n");
+  files.set(
+    "crate/ui/generated/enums.slint",
+    section([`// ${SLINT_HEADER}`, "", palette, "", size, "", ...enumBlocks.map((b) => `${b}\n`)]),
+  );
+  files.set(
+    "crate/ui/generated/structs.slint",
+    section([
+      `// ${SLINT_HEADER}`,
+      ...importLine(enumImports, "enums.slint"),
+      "",
+      ...structBlocks.map((b) => `${b}\n`),
+    ]),
+  );
+  files.set(
+    "crate/ui/generated/slots.slint",
+    section([
+      `// ${SLINT_HEADER}`,
+      ...importLine(slotImports, "structs.slint"),
+      "",
+      ...slotBlocks.map((b) => `${b}\n`),
+    ]),
+  );
+  return files;
+}
+
+// The locale table (packages/ui/src/locale), flattened to dotted keys in file order.
+function uiLocaleEntries(locale: string): Array<[string, string]> {
+  const dict = JSON.parse(
+    readFileSync(join(HERE, "..", "ui", "src", "locale", `${locale}.json`), "utf8"),
+  );
+  const out: Array<[string, string]> = [];
+  const walk = (node: Record<string, unknown>, prefix: string): void => {
+    for (const [k, v] of Object.entries(node)) {
+      const path = prefix ? `${prefix}.${k}` : k;
+      if (typeof v === "string") out.push([path, v]);
+      else walk(v as Record<string, unknown>, path);
+    }
+  };
+  walk(dict, "");
+  return out;
+}
+
+// UiStrings: one in-out string per locale key, set by the app for the current locale. Values are the en text.
+function uiStringsSlint(skipped: string[], comps: SpecComponent[]): string {
+  const en = uiLocaleEntries("en");
+  const keys = new Set(en.map(([k]) => k));
+  for (const c of comps)
+    for (const s of c.strings ?? [])
+      if (!keys.has(s)) skipped.push(`strings ${c.name}: "${s}" is not in the locale table`);
+  const rows = en.map(([k, v]) => {
+    const name = k.split(".").map(kebab).join("-");
+    return `    in-out property <string> ${name}: ${slString(v)};`;
+  });
+  if (new Set(en.map(([k]) => k.split(".").map(kebab).join("-"))).size !== en.length)
+    fail("locale keys collide as Slint names");
+  return [
+    `// generated by packages/design/generate.ts from packages/ui/src/locale and spec/components, do not edit`,
+    "",
+    "export global UiStrings {",
+    ...rows,
+    "}",
+    "",
+  ].join("\n");
+}
+
+// The locale table as Rust data: (key, en, pt). Appended to crate/src/ui_data.rs.
+function uiStringsRust(): string {
+  const en = uiLocaleEntries("en");
+  const pt = new Map(uiLocaleEntries("pt"));
+  const rows = en.map(([k, v]) => {
+    const p = pt.get(k);
+    if (p === undefined) fail(`locale: pt is missing ${k}`);
+    return `    (${rs(k)}, ${rs(v)}, ${rs(p)}),`;
+  });
+  return [
+    "",
+    "/// Built-in UI strings from `packages/ui/src/locale`: (dotted key, en, pt). An app sets the value for its locale.",
+    "pub const UI_STRINGS: &[(&str, &str, &str)] = &[",
+    ...rows,
+    "];",
+    "",
+  ].join("\n");
+}
+
+// Every output of the spec, keyed by its path relative to packages/design.
+function specFiles(root: any, specDir: string): Map<string, string> {
+  const skipped: string[] = [];
+  const comps: SpecComponent[] = readdirSync(join(specDir, "components"))
+    .filter((f) => f.endsWith(".json"))
+    .sort()
+    .map((f) => JSON.parse(readFileSync(join(specDir, "components", f), "utf8")));
+  // Every model is defined by exactly one component. A model name defined twice is an error.
+  const models = new Set<string>();
+  const enums = new Set<string>();
+  const owners = new Map<string, string>();
+  const claim = (name: string, owner: string): void => {
+    if (owners.has(name)) fail(`type ${name} is defined by ${owners.get(name)} and ${owner}`);
+    owners.set(name, owner);
+  };
+  for (const c of comps) {
+    for (const m of c.model ?? []) {
+      claim(m.name, c.name);
+      models.add(m.name);
+    }
+    for (const t of c.types ?? []) {
+      claim(t.name, c.name);
+      enums.add(t.name);
+    }
+  }
+  const ctx: SpecCtx = {
+    models,
+    enums,
+    owners,
+    ramps: Object.keys(root.ramp),
+    sizes: Object.keys(root.size.control),
+  };
+  const files = new Map<string, string>();
+  for (const [rel, text] of specWebFiles(comps, ctx, join(HERE, "..", "ui"), skipped))
+    files.set(rel, text);
+  for (const [rel, text] of specSlintFiles(comps, ctx, skipped)) files.set(rel, text);
+  files.set("crate/ui/generated/ui-strings.slint", uiStringsSlint(skipped, comps));
+  for (const s of skipped) console.warn(`spec: skipped ${s}`);
+  return files;
+}
+
+// ---------------------------------------------------------------------------
+// Icons (README 4.5). Own section, hand-written builder (no @iconify/tools, no new dependency).
+//   collection: icons/svg/*.svg -> generated/icons.json (IconifyJSON, prefix rimelight). Non-logo icons obey Lucide's
+//               rules; logo-* icons are multicolour brand logos and keep their colours.
+//   slint:      crate/ui/generated/icons.slint (the Icons global: used icons, icon-for, the alias table) and
+//               crate/ui/generated/icons/<name>.svg, read from the lucide and rimelight collections.
+// ---------------------------------------------------------------------------
+
+const ICON_LUCIDE_PIN = "1.2.163";
+const ICON_LUCIDE_DIR = join(HERE, "node_modules", "@iconify-json", "lucide");
+const ICON_SVG_DIR = join(HERE, "icons", "svg");
+const ICON_PREFIX = "rimelight";
+// What icon-for returns for a name it does not know: the fallback native icon-for has always used.
+const ICON_FALLBACK = "lucide:layout-dashboard";
+// Slint keywords that cannot be property names of the Icons global.
+const ICON_RESERVED = new Set([
+  "animate",
+  "as",
+  "callback",
+  "component",
+  "else",
+  "enum",
+  "export",
+  "false",
+  "for",
+  "from",
+  "function",
+  "global",
+  "if",
+  "import",
+  "in",
+  "in-out",
+  "out",
+  "parent",
+  "private",
+  "property",
+  "pure",
+  "public",
+  "return",
+  "root",
+  "self",
+  "states",
+  "struct",
+  "transition",
+  "true",
+  "use",
+  "with",
+]);
+// Elements a Lucide-style icon may draw with.
+const ICON_STROKE_TAGS = new Set([
+  "g",
+  "path",
+  "rect",
+  "circle",
+  "ellipse",
+  "line",
+  "polyline",
+  "polygon",
+]);
+
+// Every icon the native apps use, by bare name, after the renames of README 4.5 (palm-tree -> tree-palm, building-2 ->
+// building-complex, file-signature -> file-pen-line, gantt-chart -> chart-no-axes-gantt, history -> rotate-ccw-clock,
+// subtitles -> captions). Read-only scan of the native .slint files (Icons.<name>) and apps/rimelight-space
+// crates/space_nav/ICONS.txt on 2026-12-11. Each name must resolve in exactly one collection or the build fails.
+const ICON_USED: string[] = [
+  "activity",
+  "app-window",
+  "archive",
+  "arrow-down",
+  "arrow-down-a-z",
+  "arrow-left",
+  "arrow-left-right",
+  "arrow-up",
+  "at-sign",
+  "audio-lines",
+  "ban",
+  "banknote",
+  "book-marked",
+  "book-open",
+  "book-user",
+  "bookmark",
+  "bot",
+  "box",
+  "briefcase",
+  "briefcase-business",
+  "brush",
+  "building",
+  "building-complex",
+  "calendar-check",
+  "calendar-days",
+  "calendar-range",
+  "camera",
+  "captions",
+  "cast",
+  "chart-column",
+  "chart-no-axes-gantt",
+  "chart-pie",
+  "check",
+  "chevron-down",
+  "chevron-left",
+  "chevron-right",
+  "chevron-up",
+  "circle",
+  "circle-dot",
+  "clipboard-check",
+  "clipboard-list",
+  "clock",
+  "cloud",
+  "columns-2",
+  "compass",
+  "concierge-bell",
+  "contact",
+  "copy",
+  "credit-card",
+  "crop",
+  "database",
+  "door-open",
+  "download",
+  "ellipsis",
+  "eraser",
+  "block-add-above",
+  "block-add-below",
+  "block-duplicate-above",
+  "block-duplicate-below",
+  "boxes",
+  "bug",
+  "calendar",
+  "calendar-plus",
+  "circle-question-mark",
+  "circle-x",
+  "diamond",
+  "eye-off",
+  "folder-kanban",
+  "frame",
+  "image-plus",
+  "log-out",
+  "messages-square",
+  "mouse-pointer-2",
+  "power",
+  "slash",
+  "square-check",
+  "square-check-big",
+  "external-link",
+  "eye",
+  "file-chart-column",
+  "file-chart-line",
+  "file-check",
+  "file-code",
+  "file-pen",
+  "file-pen-line",
+  "file-plus",
+  "file-spreadsheet",
+  "file-text",
+  "film",
+  "fit",
+  "flag",
+  "flip-horizontal-2",
+  "flip-vertical-2",
+  "folder",
+  "folder-open",
+  "folder-plus",
+  "folder-search",
+  "folders",
+  "funnel",
+  "gamepad-2",
+  "gauge",
+  "git-branch",
+  "git-merge",
+  "git-pull-request",
+  "graduation-cap",
+  "grid-3x3",
+  "hand",
+  "hand-coins",
+  "handshake",
+  "hash",
+  "headset",
+  "heart-handshake",
+  "highlighter",
+  "id-card",
+  "image",
+  "inbox",
+  "indent-increase",
+  "info",
+  "kanban",
+  "key-round",
+  "keyboard",
+  "landmark",
+  "languages",
+  "laptop",
+  "lasso",
+  "layers",
+  "layout-dashboard",
+  "layout-panel-top",
+  "link",
+  "list",
+  "list-checks",
+  "list-indent",
+  "list-todo",
+  "list-tree",
+  "lock",
+  "mail",
+  "map",
+  "map-pin",
+  "maximize",
+  "md-editor",
+  "megaphone",
+  "menu",
+  "message-circle",
+  "message-square",
+  "message-square-reply",
+  "mic",
+  "minimize-2",
+  "minus",
+  "monitor",
+  "moon",
+  "move-up-right",
+  "music",
+  "network",
+  "newspaper",
+  "notebook",
+  "notebook-pen",
+  "package",
+  "package-check",
+  "paint-bucket",
+  "paperclip",
+  "pause",
+  "pen-tool",
+  "pencil",
+  "percent",
+  "phone-call",
+  "pie-chart",
+  "pin",
+  "pipette",
+  "plane",
+  "play",
+  "plug",
+  "plug-zap",
+  "plus",
+  "presentation",
+  "printer",
+  "receipt",
+  "receipt-text",
+  "record",
+  "redo-2",
+  "repeat",
+  "resize",
+  "rocket",
+  "rotate-ccw-clock",
+  "rotate-cw",
+  "save",
+  "save-as",
+  "scale",
+  "scan",
+  "school",
+  "scissors",
+  "scroll-text",
+  "search",
+  "send",
+  "settings",
+  "share-2",
+  "shield",
+  "shield-check",
+  "shopping-cart",
+  "skip-forward",
+  "smartphone",
+  "square",
+  "square-dashed",
+  "square-stop",
+  "stamp",
+  "star",
+  "step-back",
+  "step-forward",
+  "sun",
+  "table-properties",
+  "tag",
+  "target",
+  "text-scan",
+  "text-wrap",
+  "thumbs-up",
+  "ticket",
+  "timer",
+  "trash",
+  "tree-palm",
+  "truck",
+  "type",
+  "type-mono",
+  "type-sans",
+  "type-serif",
+  "undo-2",
+  "upload",
+  "user-check",
+  "user-cog",
+  "user-minus",
+  "user-plus",
+  "user-round",
+  "user-search",
+  "users",
+  "users-round",
+  "video",
+  "volume-2",
+  "volume-x",
+  "wallet",
+  "warehouse",
+  "webhook",
+  "workflow",
+  "x",
+  "zap",
+  "zoom-in",
+  "zoom-out",
+];
+
+// The semantic alias table (README 4.5): the names components ask for, as set:name. Mirrors DEFAULT_ICONS in
+// packages/ui/src/constants/icons.ts. App config can override aliases on both sides (SCHEMA.md, app config).
+const ICON_ALIASES: Record<string, string> = {
+  "align-left": "lucide:align-left",
+  "arrow-down": "lucide:arrow-down",
+  "arrow-left": "lucide:arrow-left",
+  "arrow-right": "lucide:arrow-right",
+  "arrow-up": "lucide:arrow-up",
+  bell: "lucide:bell",
+  check: "lucide:check",
+  "chevron-down": "lucide:chevron-down",
+  "chevron-left": "lucide:chevron-left",
+  "chevron-right": "lucide:chevron-right",
+  "chevrons-left": "lucide:chevrons-left",
+  "chevrons-right": "lucide:chevrons-right",
+  "chevrons-up-down": "lucide:chevrons-up-down",
+  "circle-alert": "lucide:circle-alert",
+  "circle-check": "lucide:circle-check",
+  clock: "lucide:clock",
+  "cloud-upload": "lucide:cloud-upload",
+  columns: "lucide:columns-2",
+  copy: "lucide:copy",
+  download: "lucide:download",
+  "ellipsis-vertical": "lucide:ellipsis-vertical",
+  "external-link": "lucide:external-link",
+  "fast-forward": "lucide:fast-forward",
+  "file-json": "lucide:file-json",
+  "file-question": "lucide:file-question-mark",
+  "file-question-mark": "lucide:file-question-mark",
+  "file-spreadsheet": "lucide:file-spreadsheet",
+  gauge: "lucide:gauge",
+  globe: "lucide:globe",
+  "grip-horizontal": "lucide:grip-horizontal",
+  "grip-vertical": "lucide:grip-vertical",
+  "hard-drive": "lucide:hard-drive",
+  house: "lucide:house",
+  image: "lucide:image",
+  "image-upscale": "lucide:image-upscale",
+  inbox: "lucide:inbox",
+  info: "lucide:info",
+  laptop: "lucide:laptop",
+  layers: "lucide:layers",
+  list: "lucide:list",
+  "loader-circle": "lucide:loader-circle",
+  lock: "lucide:lock",
+  menu: "lucide:menu",
+  minus: "lucide:minus",
+  moon: "lucide:moon",
+  "panel-left": "lucide:panel-left",
+  "panel-right": "lucide:panel-right",
+  pause: "lucide:pause",
+  play: "lucide:play",
+  quote: "lucide:quote",
+  repeat: "lucide:repeat",
+  "repeat-1": "lucide:repeat-1",
+  rewind: "lucide:rewind",
+  "rotate-ccw": "lucide:rotate-ccw",
+  "rotate-cw": "lucide:rotate-cw",
+  search: "lucide:search",
+  send: "lucide:send",
+  "server-crash": "lucide:server-crash",
+  "server-off": "lucide:server-off",
+  share: "lucide:share",
+  "shield-alert": "lucide:shield-alert",
+  "skip-back": "lucide:skip-back",
+  "skip-forward": "lucide:skip-forward",
+  sparkles: "lucide:sparkles",
+  square: "lucide:square",
+  star: "lucide:star",
+  sun: "lucide:sun",
+  "triangle-alert": "lucide:triangle-alert",
+  user: "lucide:user",
+  "volume-1": "lucide:volume-1",
+  "volume-2": "lucide:volume-2",
+  "volume-x": "lucide:volume-x",
+  x: "lucide:x",
+};
+
+interface IconBody {
+  body: string;
+  width: number;
+  height: number;
+}
+
+// IconifyJSON, the parts the builder reads and writes.
+interface IconSet {
+  prefix: string;
+  width?: number;
+  height?: number;
+  icons: Record<string, { body: string; width?: number; height?: number }>;
+  aliases?: Record<string, { parent: string; rotate?: number; hFlip?: boolean; vFlip?: boolean }>;
+  info?: Record<string, unknown>;
+}
+
+interface SvgSource {
+  attrs: Record<string, string>;
+  inner: string;
+}
+
+function parseSvgSource(path: string): SvgSource {
+  const text = readFileSync(path, "utf8")
+    .replace(/<\?xml[^>]*>/, "")
+    .replace(/<!--[\s\S]*?-->/g, "")
+    .trim();
+  const m = /^<svg\b([^>]*)>([\s\S]*)<\/svg>$/.exec(text);
+  if (!m) fail(`${path.split(/[\\/]/).pop()}: not a single <svg> element`);
+  const attrs: Record<string, string> = {};
+  for (const a of m[1]!.matchAll(/([\w:-]+)="([^"]*)"/g)) attrs[a[1]!] = a[2]!;
+  return { attrs, inner: m[2]!.replace(/>\s+</g, "><").trim() };
+}
+
+// Lucide's drawing rules (README 4.5, D14): 24x24 view box, 2 px stroke, round caps and joins, no fills. The root
+// sets the shared attributes; children may repeat them or stroke with currentColor, and may not fill.
+function lucideRuleErrors(src: SvgSource): string[] {
+  const errors: string[] = [];
+  const a = src.attrs;
+  if (a["viewBox"] !== "0 0 24 24")
+    errors.push(`viewBox must be "0 0 24 24", is "${a["viewBox"] ?? ""}"`);
+  if (a["width"] !== "24" || a["height"] !== "24") errors.push("width and height must be 24");
+  if (a["stroke-width"] !== "2")
+    errors.push(`stroke-width must be 2, is "${a["stroke-width"] ?? ""}"`);
+  if (a["stroke-linecap"] !== "round") errors.push("stroke-linecap must be round");
+  if (a["stroke-linejoin"] !== "round") errors.push("stroke-linejoin must be round");
+  if (a["fill"] !== "none") errors.push(`root fill must be none, is "${a["fill"] ?? "(unset)"}"`);
+  for (const el of src.inner.matchAll(/<([a-zA-Z][\w-]*)([^>]*?)\/?>/g)) {
+    const tag = el[1]!;
+    if (!ICON_STROKE_TAGS.has(tag)) errors.push(`element <${tag}> is not a stroke primitive`);
+    const at: Record<string, string> = {};
+    for (const x of el[2]!.matchAll(/([\w:-]+)="([^"]*)"/g)) at[x[1]!] = x[2]!;
+    if (at["fill"] !== undefined && at["fill"] !== "none")
+      errors.push(`<${tag}> fill="${at["fill"]}" (no fills)`);
+    if (at["stroke-width"] !== undefined && at["stroke-width"] !== "2")
+      errors.push(`<${tag}> stroke-width="${at["stroke-width"]}" (must be 2)`);
+    if (at["stroke-linecap"] !== undefined && at["stroke-linecap"] !== "round")
+      errors.push(`<${tag}> stroke-linecap must be round`);
+    if (at["stroke-linejoin"] !== undefined && at["stroke-linejoin"] !== "round")
+      errors.push(`<${tag}> stroke-linejoin must be round`);
+    if (at["stroke"] !== undefined && at["stroke"] !== "currentColor" && at["stroke"] !== "none")
+      errors.push(`<${tag}> stroke="${at["stroke"]}" (must be currentColor)`);
+  }
+  return errors;
+}
+
+// The pinned Lucide collection. Fails if the installed version is not the workspace pin.
+function readLucide(): IconSet {
+  const pkg = JSON.parse(readFileSync(join(ICON_LUCIDE_DIR, "package.json"), "utf8")) as {
+    version: string;
+  };
+  if (pkg.version !== ICON_LUCIDE_PIN)
+    fail(
+      `@iconify-json/lucide is ${pkg.version}, the workspace pin is ${ICON_LUCIDE_PIN} (README 4.5)`,
+    );
+  return JSON.parse(readFileSync(join(ICON_LUCIDE_DIR, "icons.json"), "utf8")) as IconSet;
+}
+
+// The Rimelight collection from icons/svg. Every non-logo icon is stored with Lucide's stroke group, as Lucide stores
+// its own; logos keep their own size and colours.
+function buildRimelight(version: string): IconSet {
+  const errors: string[] = [];
+  const icons: IconSet["icons"] = {};
+  const files = readdirSync(ICON_SVG_DIR)
+    .filter((f) => f.endsWith(".svg"))
+    .sort();
+  for (const file of files) {
+    const name = file.slice(0, -4);
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(name)) {
+      errors.push(`${file}: icon names are lowercase kebab-case`);
+      continue;
+    }
+    const src = parseSvgSource(join(ICON_SVG_DIR, file));
+    if (name.startsWith("logo-")) {
+      const width = Number(src.attrs["width"]);
+      const height = Number(src.attrs["height"]);
+      if (!(width > 0 && height > 0)) errors.push(`${file}: a logo needs numeric width and height`);
+      icons[name] = { body: src.inner, width, height };
+    } else {
+      for (const e of lucideRuleErrors(src)) errors.push(`${file}: ${e}`);
+      icons[name] = {
+        body: `<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">${src.inner}</g>`,
+      };
+    }
+  }
+  if (errors.length > 0)
+    fail(`Rimelight icons break the icon rules (README 4.5):\n  ${errors.join("\n  ")}`);
+  return {
+    prefix: ICON_PREFIX,
+    width: 24,
+    height: 24,
+    icons,
+    info: {
+      name: "Rimelight",
+      version,
+      total: Object.keys(icons).length,
+      author: { name: "Rimelight Entertainment" },
+      license: { title: "MIT", spdx: "MIT" },
+    },
+  };
+}
+
+// Every icon of one collection, aliases resolved to the drawing of their parent.
+function flattenSet(set: IconSet): Map<string, IconBody> {
+  const out = new Map<string, IconBody>();
+  const w = set.width ?? 16;
+  const h = set.height ?? 16;
+  for (const [name, ic] of Object.entries(set.icons))
+    out.set(name, { body: ic.body, width: ic.width ?? w, height: ic.height ?? h });
+  for (const [name, al] of Object.entries(set.aliases ?? {})) {
+    if (al.rotate || al.hFlip || al.vFlip)
+      fail(`${set.prefix}:${name}: aliases with transforms are not supported`);
+    const parent = set.icons[al.parent];
+    if (!parent) fail(`${set.prefix}:${name}: alias parent ${al.parent} is not in the collection`);
+    out.set(name, { body: parent.body, width: parent.width ?? w, height: parent.height ?? h });
+  }
+  return out;
+}
+
+// The Slint icon output: the Icons global, and one SVG per used icon. Keys are relative to packages/design.
+function iconOutput(): Map<string, string> {
+  const pkg = JSON.parse(readFileSync(join(HERE, "package.json"), "utf8")) as { version: string };
+  const lucide = readLucide();
+  const rimelight = buildRimelight(pkg.version);
+  const sets = new Map<string, Map<string, IconBody>>([
+    ["lucide", flattenSet(lucide)],
+    ["rimelight", flattenSet(rimelight)],
+  ]);
+
+  // Resolves `set:name` to its drawing, or fails: a name in no collection is an error.
+  const resolve = (ref: string): IconBody => {
+    const [set, name] = ref.split(":");
+    const icon = set && name ? sets.get(set)?.get(name) : undefined;
+    if (!icon) fail(`icon ${ref} is not in any collection`);
+    return icon;
+  };
+
+  // A bare name (the Slint property) must resolve in exactly one collection.
+  const qualify = (bare: string): string => {
+    const hits = [...sets.keys()].filter((s) => sets.get(s)!.has(bare)).map((s) => `${s}:${bare}`);
+    if (hits.length !== 1)
+      fail(
+        `icon "${bare}": ${hits.length === 0 ? "not in any collection" : `in ${hits.join(" and ")}`}`,
+      );
+    return hits[0]!;
+  };
+
+  const used = new Set<string>(ICON_USED);
+  for (const [alias, target] of Object.entries(ICON_ALIASES)) {
+    resolve(target);
+    used.add(target.split(":")[1]!);
+    if (ICON_RESERVED.has(alias)) fail(`icon alias "${alias}" is a Slint keyword`);
+  }
+  resolve(ICON_FALLBACK);
+  used.add(ICON_FALLBACK.split(":")[1]!);
+  const bare = [...used].sort();
+  for (const b of bare) {
+    if (!/^[a-z][a-z0-9-]*$/.test(b) || ICON_RESERVED.has(b))
+      fail(`icon "${b}" cannot be a Slint property name`);
+  }
+
+  const props = bare.map((b) => `    out property <image> ${b}: @image-url("icons/${b}.svg");`);
+  const arms: Array<[string, string]> = bare.map((b) => [qualify(b), b]);
+  for (const [alias, target] of Object.entries(ICON_ALIASES))
+    arms.push([alias, target.split(":")[1]!]);
+  arms.sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+  const branches = arms.map(
+    ([key, prop]) => `        if (name == ${JSON.stringify(key)}) { return ${prop}; }`,
+  );
+  const fallback = ICON_FALLBACK.split(":")[1]!;
+
+  const files = new Map<string, string>();
+  files.set("generated/icons.json", `${JSON.stringify(rimelight, null, 2)}\n`);
+  files.set(
+    "crate/ui/generated/icons.slint",
+    [
+      "// generated by packages/design/generate.ts from the Iconify collections and the spec icon aliases, do not edit",
+      "// The Slint Icons global (README 4.5): the icons native apps use, plus the alias table. icon-for takes",
+      "// set:name (lucide:house, rimelight:fit) or an alias (house); any other name gets the fallback icon.",
+      "",
+      "export global Icons {",
+      ...props,
+      "",
+      "    public pure function icon-for(name: string) -> image {",
+      ...branches,
+      `        return ${fallback};`,
+      "    }",
+      "}",
+      "",
+    ].join("\n"),
+  );
+  for (const b of bare) {
+    const icon = resolve(qualify(b));
+    files.set(
+      `crate/ui/generated/icons/${b}.svg`,
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${icon.width}" height="${icon.height}" viewBox="0 0 ${icon.width} ${icon.height}">${icon.body}</svg>\n`,
+    );
+  }
   return files;
 }
 
@@ -2008,6 +3355,8 @@ function main(): void {
   const args = parseArgs(process.argv.slice(2));
   const text = readFileSync(args.source, "utf8");
   const { files, checks } = generate(text, args.source);
+  // Icons (README 4.5): the collection JSON and the Slint Icons global, checked with the rest.
+  for (const [rel, content] of iconOutput()) files.set(rel, content);
   const failing = checks.filter((c) => c.status === "FAIL");
   const summary = `contrast: ${checks.length} checks, ${checks.filter((c) => c.status === "PASS").length} PASS, ${failing.length} FAIL, ${checks.filter((c) => c.status === "EXEMPT").length} EXEMPT`;
 
@@ -2017,10 +3366,17 @@ function main(): void {
     rmSync(scratch, { recursive: true, force: true });
     const differ: string[] = [];
     try {
-      formatFiles(writeAll(scratch, files));
-      for (const [rel] of files) {
+      // Only the formatted outputs go through the scratch folder. The others are compared in memory, so a check
+      // never writes outside the scratch folder (the web types live under ../ui).
+      formatFiles(
+        writeAll(
+          scratch,
+          [...files].filter(([rel]) => FORMATTED.test(rel)),
+        ),
+      );
+      for (const [rel, content] of files) {
         const abs = join(args.outDir, rel);
-        const expected = readFileSync(join(scratch, rel), "utf8");
+        const expected = FORMATTED.test(rel) ? readFileSync(join(scratch, rel), "utf8") : content;
         if (!existsSync(abs)) differ.push(`${rel} (missing)`);
         else if (readFileSync(abs, "utf8") !== expected) differ.push(`${rel} (differs)`);
       }

@@ -442,7 +442,7 @@ export const calloutAudit: ComponentAuditDefinition = {
       criterion: "Nuxt UI v4 Callout Parity",
       status: "pass",
       notes:
-        "Full support for as, title, description, icon, avatar, color (auto), variant (solid, outline, soft, subtle), orientation (vertical, horizontal), actions, dismissible, closeIcon, ui, class, and onDismiss/onOpenChange parity.",
+        "Full support for as, title, description, icon, avatar, color (auto), variant (solid, outline, soft, subtle), orientation (vertical, horizontal), actions, dismissible, closeIcon, ui, class, and onDismiss/onUpdateOpen parity.",
     },
     {
       criterion: "Slot pattern parity (leading, title, description, actions, close)",

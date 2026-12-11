@@ -14,12 +14,7 @@
   "controlled": [],
   "theme": null,
   "seed": {
-    "slintProps": [
-      "items",
-      "focus-index",
-      "accessible-name",
-      "forced-state"
-    ],
+    "slintProps": ["items", "focus-index", "accessible-name", "forced-state"],
     "notes": "Web is a slot container; Slint is roving-focus items with icon labels. The children-based bar (left and right split with a spacer) is ToolbarRow in the same Slint file; Media uses ToolbarRow from rimelight_ui."
   }
 }

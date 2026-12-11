@@ -44,15 +44,9 @@ export type RLRadioGroupProps = Omit<InferThemeProps<typeof RLRadioGroupTheme>, 
    */
   value?: string | null | undefined;
   /**
-   * Initially selected value when uncontrolled.
-   *
-   * @default null
-   */
-  defaultValue?: string | null | undefined;
-  /**
    * Called with the newly selected value.
    */
-  onValueChange?: (value: string | null) => void;
+  onUpdateValue?: (value: string | null) => void;
   /**
    * Layout axis of the options.
    *
@@ -90,3 +84,87 @@ export type RLRadioGroupProps = Omit<InferThemeProps<typeof RLRadioGroupTheme>, 
    */
   "aria-describedby"?: string;
 };
+
+// BEGIN GENERATED from spec/components/RadioGroup.json (packages/design/generate.ts). Do not edit.
+/**
+ * Props of `RadioGroup`, generated from spec/components/RadioGroup.json.
+ * Every prop is optional. An unset prop takes its `@default`.
+ */
+export interface RadioGroupProps {
+  /**
+   * Options, in order.
+   * @default []
+   */
+  items?: RadioItem[] | undefined;
+  /**
+   * Selected value. Empty means nothing is selected. Controlled with `onUpdateValue`.
+   * @default ""
+   */
+  value?: string | undefined;
+  /**
+   * Form field name.
+   * @default ""
+   */
+  name?: string | undefined;
+  /**
+   * Direction of the options.
+   * @default "vertical"
+   */
+  orientation?: "horizontal" | "vertical" | undefined;
+  /**
+   * Palette for the selected option.
+   * @default "primary"
+   */
+  color?:
+    | "neutral"
+    | "primary"
+    | "secondary"
+    | "info"
+    | "success"
+    | "warning"
+    | "error"
+    | "commentary"
+    | "ideation"
+    | "source"
+    | (string & {})
+    | undefined;
+  /**
+   * Blocks interaction.
+   * @default false
+   */
+  disabled?: boolean | undefined;
+  /**
+   * Shows the error styling.
+   * @default false
+   */
+  invalid?: boolean | undefined;
+  /**
+   * Accessible name of the group.
+   * @default ""
+   */
+  ariaLabel?: string | undefined;
+  /**
+   * Fires when the selection changes.
+   */
+  onUpdateValue?: ((value: string) => void) | undefined;
+}
+
+export interface RadioItem {
+  /**
+   * @default ""
+   */
+  value?: string | undefined;
+  /**
+   * @default ""
+   */
+  label?: string | undefined;
+  /**
+   * @default ""
+   */
+  description?: string | undefined;
+  /**
+   * @default false
+   */
+  disabled?: boolean | undefined;
+}
+// END GENERATED from spec/components/RadioGroup.json

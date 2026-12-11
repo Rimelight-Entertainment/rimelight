@@ -88,13 +88,6 @@
       "type": "bool",
       "default": false,
       "description": "Previews the value under the pointer on hover."
-    },
-    {
-      "name": "onValueChange",
-      "type": "string",
-      "default": null,
-      "description": "Called with the next value when the user changes the rating.",
-      "tsType": "(value: number) => void"
     }
   ],
   "slots": [],

@@ -47,14 +47,7 @@
   "events": [],
   "controlled": [],
   "theme": {
-    "slots": [
-      "root",
-      "trigger",
-      "image",
-      "icon",
-      "iframe",
-      "transcript"
-    ],
+    "slots": ["root", "trigger", "image", "icon", "iframe", "transcript"],
     "base": {
       "root": "relative aspect-video h-full w-full cursor-pointer overflow-hidden",
       "trigger": "group absolute inset-0 aspect-video h-full w-full overflow-hidden p-0",

@@ -7,15 +7,7 @@ import { RLButton } from "../button/RLButton";
 import { uiT } from "../../locale";
 import { createControllable } from "../../controllable";
 
-const OMIT_KEYS = [
-  "items",
-  "value",
-  "defaultValue",
-  "onValueChange",
-  "body",
-  "unmountOnHide",
-  "maxTabs",
-] as const;
+const OMIT_KEYS = ["items", "value", "onUpdateValue", "body", "unmountOnHide", "maxTabs"] as const;
 
 const itemValue = (item: TabItem, index: number) => item.value ?? String(index);
 
@@ -32,8 +24,8 @@ export const RLTabs: Component<RLTabsProps> = (props) => {
 
   const [currentValue, setCurrentValue] = createControllable(
     () => props.value,
-    props.defaultValue ?? itemValue(props.items?.[0] ?? {}, 0),
-    props.onValueChange,
+    itemValue(props.items?.[0] ?? {}, 0),
+    props.onUpdateValue,
   );
 
   let listRef: HTMLDivElement | null = null;

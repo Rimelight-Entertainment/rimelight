@@ -18,7 +18,7 @@
       "name": "value",
       "type": "[lengthOrPercent]",
       "default": [],
-      "description": "Panel sizes, px or NN%. Controlled: bind with `valueChange`."
+      "description": "Panel sizes, px or NN%. Controlled: bind with `onUpdateValue`."
     },
     {
       "name": "orientation",
@@ -70,7 +70,6 @@
       "name": "SplitterPanel",
       "fields": [
         ["id", "string", "", "Identifier."],
-        ["defaultSize", "lengthOrPercent", "", "Initial size. Empty shares the rest."],
         ["min", "lengthOrPercent", 0, "Minimum size."],
         ["max", "lengthOrPercent", 0, "Maximum size. 0 means no maximum."],
         ["resizable", "bool", true, "Can be resized by its handle."],
@@ -94,7 +93,7 @@
   ],
   "events": [
     {
-      "name": "valueChange",
+      "name": "updateValue",
       "args": [
         {
           "name": "sizes",
@@ -147,7 +146,7 @@
   "controlled": [
     {
       "prop": "value",
-      "event": "valueChange",
+      "event": "updateValue",
       "default": []
     }
   ],

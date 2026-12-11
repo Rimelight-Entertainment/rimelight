@@ -71,9 +71,9 @@ describe("RLCompare", () => {
       expect(attr(handle, "aria-valuetext")).toBe("50%");
     });
 
-    it("uses defaultValue as the initial position", () => {
+    it("uses value as the initial position", () => {
       const handle = slotTag(
-        render(() => <RLCompare defaultValue={30} />),
+        render(() => <RLCompare value={30} />),
         "handle",
       );
 
@@ -82,7 +82,7 @@ describe("RLCompare", () => {
 
     it("prefers a controlled value over defaultValue", () => {
       const handle = slotTag(
-        render(() => <RLCompare value={70} defaultValue={30} />),
+        render(() => <RLCompare value={70} />),
         "handle",
       );
 
@@ -180,10 +180,7 @@ describe("RLCompare", () => {
 
     it("passes the current value to a render function beforeLayerSlot", () => {
       const html = render(() => (
-        <RLCompare
-          defaultValue={25}
-          beforeLayerSlot={(value) => <span>{`before ${value}`}</span>}
-        />
+        <RLCompare value={25} beforeLayerSlot={(value) => <span>{`before ${value}`}</span>} />
       ));
 
       expect(html).toContain("before 25");
@@ -191,7 +188,7 @@ describe("RLCompare", () => {
 
     it("passes the current value to a render function afterLayerSlot", () => {
       const html = render(() => (
-        <RLCompare defaultValue={60} afterLayerSlot={(value) => <span>{`after ${value}`}</span>} />
+        <RLCompare value={60} afterLayerSlot={(value) => <span>{`after ${value}`}</span>} />
       ));
 
       expect(html).toContain("after 60");
@@ -258,7 +255,7 @@ describe("RLCompare", () => {
       const html = render(() => (
         <RLCompare
           orientation="vertical"
-          defaultValue={40}
+          value={40}
           handleSlot={({ orientation, value }) => <span>{`${orientation}:${value}`}</span>}
         />
       ));

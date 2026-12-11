@@ -21,7 +21,7 @@ describe("RLRadioGroup", () => {
 
   it("selects the default value", () => {
     const container = mountComponent(() => (
-      <RLRadioGroup items={ITEMS} defaultValue="b" aria-label="Choice" />
+      <RLRadioGroup items={ITEMS} value="b" aria-label="Choice" />
     ));
     const inputs = getInputs(container);
     expect(inputs[1]?.checked).toBe(true);

@@ -29,19 +29,14 @@ afterEach(() => {
 });
 
 describe("RLRadioGroup — client interaction", () => {
-  it("reports the selected value through onValueChange", () => {
-    const onValueChange = vi.fn();
+  it("reports the selected value through onUpdateValue", () => {
+    const onUpdateValue = vi.fn();
     const container = mountComponent(() => (
-      <RLRadioGroup
-        items={ITEMS}
-        defaultValue="a"
-        onValueChange={onValueChange}
-        aria-label="Choice"
-      />
+      <RLRadioGroup items={ITEMS} value="a" onUpdateValue={onUpdateValue} aria-label="Choice" />
     ));
     const inputs = getInputs(container);
     inputs[1]?.click();
-    expect(onValueChange).toHaveBeenCalledWith("b");
+    expect(onUpdateValue).toHaveBeenCalledWith("b");
     expect(inputs[1]?.checked).toBe(true);
   });
 });

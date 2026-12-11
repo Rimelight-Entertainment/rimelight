@@ -18,7 +18,7 @@
       "name": "value",
       "type": "string",
       "default": "",
-      "description": "Active step value. Controlled: bind with `valueChange`. Empty means the first step."
+      "description": "Active step value. Controlled: bind with `onUpdateValue`. Empty means the first step."
     },
     {
       "name": "linear",
@@ -76,7 +76,7 @@
   ],
   "events": [
     {
-      "name": "valueChange",
+      "name": "updateValue",
       "args": [
         {
           "name": "value",
@@ -117,7 +117,7 @@
   "controlled": [
     {
       "prop": "value",
-      "event": "valueChange",
+      "event": "updateValue",
       "default": ""
     }
   ],

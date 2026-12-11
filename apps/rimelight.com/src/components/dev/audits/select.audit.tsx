@@ -161,9 +161,9 @@ export const selectAudit: ComponentAuditDefinition = {
     },
     {
       id: "default-value",
-      title: "defaultValue",
+      title: "value",
       description: "Starts with Banana selected.",
-      render: () => <RLSelect items={ITEMS} defaultValue="banana" />,
+      render: () => <RLSelect items={ITEMS} value="banana" />,
     },
     {
       id: "controlled-value",
@@ -175,7 +175,7 @@ export const selectAudit: ComponentAuditDefinition = {
       id: "multiple",
       title: "multiple",
       description: "Multiple selection with an array value.",
-      render: () => <RLSelect items={ITEMS} multiple defaultValue={["apple", "cherry"]} />,
+      render: () => <RLSelect items={ITEMS} multiple value={["apple", "cherry"]} />,
     },
     {
       id: "name-required",

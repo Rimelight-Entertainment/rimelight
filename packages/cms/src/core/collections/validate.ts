@@ -56,7 +56,12 @@ function checkScalar(
               if (itemField.required) return `item is missing ${itemKey}`;
               continue;
             }
-            const problem = checkScalar(itemKey, itemField, itemValue, item as Record<string, unknown>);
+            const problem = checkScalar(
+              itemKey,
+              itemField,
+              itemValue,
+              item as Record<string, unknown>,
+            );
             if (problem) return `item ${itemKey} ${problem}`;
           }
         }

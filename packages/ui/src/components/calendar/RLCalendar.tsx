@@ -44,7 +44,7 @@ import {
   type WeekStartsOn,
 } from "./calendar.helpers";
 import { RLButton } from "../button/RLButton";
-import type { RLButtonProps } from "../button/button.types";
+import type { ButtonWebProps } from "../button/button.types";
 import { createControllable } from "../../controllable";
 import { renderSlot } from "../../slot";
 import { uiT } from "../../locale";
@@ -55,11 +55,9 @@ const OMIT_KEYS = [
   "weekStartsOn",
   "locale",
   "value",
-  "defaultValue",
-  "onValueChange",
+  "onUpdateValue",
   "placeholder",
-  "defaultPlaceholder",
-  "onPlaceholderChange",
+  "onUpdatePlaceholder",
   "range",
   "multiple",
   "preventDeselect",
@@ -119,8 +117,8 @@ export const RLCalendar: Component<RLCalendarProps> = (props) => {
   const controlledValue = () => props.value !== undefined;
   const [currentValue, setCurrentValue] = createControllable<CalendarModelValue | undefined>(
     () => props.value,
-    props.defaultValue,
-    (next) => props.onValueChange?.(next),
+    undefined,
+    (next) => props.onUpdateValue?.(next),
   );
   const commitValue = (next: CalendarModelValue | null | undefined) =>
     setCurrentValue(next ?? undefined);
@@ -129,10 +127,10 @@ export const RLCalendar: Component<RLCalendarProps> = (props) => {
     () => props.placeholder,
     resolveInitialPlaceholder(
       props.placeholder,
-      props.defaultPlaceholder,
-      untrack(() => props.value ?? props.defaultValue),
+      undefined,
+      untrack(() => props.value),
     ),
-    (next) => props.onPlaceholderChange?.(next),
+    (next) => props.onUpdatePlaceholder?.(next),
   );
   const setPlaceholder = (d: Date) => setPlaceholderValue(startOfDay(d));
 
@@ -477,7 +475,7 @@ export const RLCalendar: Component<RLCalendarProps> = (props) => {
   });
 
   // ---- render helpers ----
-  const controlProps = (icon: string | undefined, label: string): RLButtonProps => ({
+  const controlProps = (icon: string | undefined, label: string): ButtonWebProps => ({
     color: "neutral",
     variant: "ghost",
     size: props.size,

@@ -1,7 +1,8 @@
 import type { JSX, ValidComponent } from "@solidjs/web";
-import type { SlotRenderer, ThemeColor } from "../../types";
+import type { SlotRenderer } from "../../types";
 import type { InferThemeProps } from "../../resolver";
 import type { RLContextMenuTheme } from "../../themes.generated";
+import type { MenuItem } from "../dropdown-menu/dropdown-menu.types";
 
 export type ContextMenuAlign = "start" | "center" | "end";
 export type ContextMenuPlacement = "top" | "right" | "bottom" | "left";
@@ -47,145 +48,7 @@ export interface ContextMenuCoords {
   y: number;
 }
 
-export interface ContextMenuItemBase {
-  /**
-   * Primary label text or element.
-   */
-  label?: JSX.Element | undefined;
-  /**
-   * Secondary description text displayed below the label.
-   */
-  description?: JSX.Element | undefined;
-  /**
-   * Icon name displayed at the start of the item.
-   */
-  icon?: string | undefined;
-  /**
-   * Custom element displayed at the start of the item instead of `icon`.
-   */
-  iconSlot?: JSX.Element | undefined;
-  /**
-   * Array of keyboard shortcuts to display as keys.
-   */
-  kbds?: string[] | undefined;
-  /**
-   * Intent color of the item. `"error"` renders a destructive item.
-   *
-   * @default "neutral"
-   */
-  color?: ThemeColor | undefined;
-  /**
-   * Whether the item is non-interactive.
-   *
-   * @default false
-   */
-  disabled?: boolean | undefined;
-}
-
-export interface ContextMenuActionItem extends ContextMenuItemBase {
-  type?: "item" | undefined;
-  /**
-   * Controlled open state for submenus.
-   */
-  open?: boolean | undefined;
-  /**
-   * Initial open state for submenus.
-   */
-  defaultOpen?: boolean | undefined;
-  /**
-   * Callback fired when a submenu's open state changes.
-   */
-  onOpenChange?: ((open: boolean) => void) | undefined;
-  /**
-   * Nested menu items for creating submenus.
-   */
-  children?: ContextMenuItem[] | ContextMenuItem[][] | undefined;
-  /**
-   * Event handler called when the item is activated.
-   */
-  onSelect?: ((event?: Event) => void) | undefined;
-  /**
-   * Optional link destination.
-   */
-  href?: string | undefined;
-  /**
-   * Optional link target.
-   */
-  target?: string | undefined;
-}
-
-export interface ContextMenuCheckboxItem extends ContextMenuItemBase {
-  type: "checkbox";
-  /**
-   * Controlled checked state for checkbox items.
-   */
-  checked?: boolean | undefined;
-  /**
-   * Initial checked state for uncontrolled checkbox items.
-   */
-  defaultChecked?: boolean | undefined;
-  /**
-   * Event handler called when a checkbox item's state changes.
-   */
-  onCheckedChange?: ((checked: boolean) => void) | undefined;
-  /**
-   * Event handler called when the item is activated.
-   */
-  onSelect?: ((event?: Event) => void) | undefined;
-}
-
-export interface ContextMenuRadioItem extends ContextMenuItemBase {
-  type: "radio";
-  /**
-   * Radio group identifier. Radio items with the same group are mutually exclusive.
-   */
-  group?: string | undefined;
-  /**
-   * Radio item value reported by onValueChange and used for grouped selection.
-   */
-  value?: string | undefined;
-  /**
-   * Controlled checked state for radio items.
-   */
-  checked?: boolean | undefined;
-  /**
-   * Initial checked state for uncontrolled radio items.
-   */
-  defaultChecked?: boolean | undefined;
-  /**
-   * Event handler called when a radio item is selected.
-   */
-  onValueChange?: ((value: string) => void) | undefined;
-  /**
-   * Event handler called when a radio item's checked state changes.
-   */
-  onCheckedChange?: ((checked: boolean) => void) | undefined;
-  /**
-   * Event handler called when the item is activated.
-   */
-  onSelect?: ((event?: Event) => void) | undefined;
-}
-
-export interface ContextMenuGroupItem extends ContextMenuItemBase {
-  type: "group";
-  /**
-   * Child items in this group.
-   */
-  items?: ContextMenuItem[] | undefined;
-}
-
-export interface ContextMenuSeparatorItem extends ContextMenuItemBase {
-  type: "separator";
-}
-
-export type ContextMenuItem =
-  | ContextMenuActionItem
-  | ContextMenuCheckboxItem
-  | ContextMenuRadioItem
-  | ContextMenuGroupItem
-  | ContextMenuSeparatorItem;
-
-export type ContextMenuItems = Array<ContextMenuItem | ContextMenuItem[]>;
+export type ContextMenuItems = Array<MenuItem | MenuItem[]>;
 
 /** A rendered section of the menu: a group of items or a separator. */
 export interface ContextMenuSection {
@@ -200,7 +63,7 @@ export interface ContextMenuSection {
   /**
    * Items rendered inside the group.
    */
-  items?: ContextMenuItem[] | undefined;
+  items?: MenuItem[] | undefined;
 }
 
 export interface ContextMenuTopRenderArgs {
@@ -229,7 +92,7 @@ export interface ContextMenuItemRenderArgs {
   /**
    * Item being rendered.
    */
-  item: ContextMenuItem;
+  item: MenuItem;
   /**
    * Flat index of the item across all sections.
    */
@@ -270,19 +133,13 @@ export type RLContextMenuProps = Omit<InferThemeProps<typeof RLContextMenuTheme>
    */
   align?: ContextMenuAlign | undefined;
   /**
-   * Initial open state when uncontrolled.
-   *
-   * @default false
-   */
-  defaultOpen?: boolean | undefined;
-  /**
    * Controlled open state.
    */
   open?: boolean | undefined;
   /**
    * Called whenever the open state changes.
    */
-  onOpenChange?: ((open: boolean) => void) | undefined;
+  onUpdateOpen?: ((open: boolean) => void) | undefined;
   /**
    * Whether trigger interactions should be ignored.
    *
@@ -358,6 +215,10 @@ export type RLContextMenuProps = Omit<InferThemeProps<typeof RLContextMenuTheme>
    */
   itemSlot?: ((args: ContextMenuItemRenderArgs) => JSX.Element) | undefined;
   /**
+   * Leading element of each row without its own `iconSlot` or `icon`. Receives the item.
+   */
+  itemIconSlot?: ((item: MenuItem) => JSX.Element) | undefined;
+  /**
    * Trigger element when not using `children`.
    */
   triggerSlot?: SlotRenderer | undefined;
@@ -424,6 +285,10 @@ export type ContextMenuLayerProps = {
    */
   renderItem?: ((args: ContextMenuItemRenderArgs) => JSX.Element) | undefined;
   /**
+   * Leading element of each row without its own `iconSlot` or `icon`.
+   */
+  renderIcon?: ((item: MenuItem) => JSX.Element) | undefined;
+  /**
    * Whether this layer is a submenu.
    */
   isSubmenu?: boolean | undefined;
@@ -436,3 +301,124 @@ export type ContextMenuLayerProps = {
    */
   closeRoot: () => void;
 };
+
+// BEGIN GENERATED from spec/components/ContextMenu.json (packages/design/generate.ts). Do not edit.
+/**
+ * Props of `ContextMenu`, generated from spec/components/ContextMenu.json.
+ * Every prop is optional. An unset prop takes its `@default`.
+ */
+export interface ContextMenuProps {
+  /**
+   * Rows of the menu. Submenus use `children` on a MenuItem of kind `action` (Slint: flat list with parent ids).
+   * @default []
+   */
+  items?: import("../dropdown-menu/dropdown-menu.types").MenuItem[] | undefined;
+  /**
+   * Alignment along the cross axis.
+   * @default "start"
+   */
+  align?: "start" | "center" | "end" | undefined;
+  /**
+   * Preferred side relative to the pointer.
+   * @default "right"
+   */
+  placement?: "top" | "right" | "bottom" | "left" | undefined;
+  /**
+   * Visual size of the rows.
+   * @default "md"
+   */
+  size?: "xs" | "sm" | "md" | "lg" | "xl" | undefined;
+  /**
+   * Controlled open state. Bind with `onUpdateOpen`.
+   * @default false
+   */
+  open?: boolean | undefined;
+  /**
+   * Ignores pointer and keyboard opening.
+   * @default false
+   */
+  disabled?: boolean | undefined;
+  /**
+   * Long press duration in ms for touch and pen. Slint: planned for phone.
+   * @default 700
+   */
+  longPressDelay?: number | undefined;
+  /**
+   * Icon for checked checkbox and radio rows.
+   * @default "check"
+   */
+  checkedIcon?: string | undefined;
+  /**
+   * Icon for rows that open a submenu.
+   * @default "chevron-right"
+   */
+  submenuIcon?: string | undefined;
+  /**
+   * Accessible name of the region.
+   * @default ""
+   */
+  ariaLabel?: string | undefined;
+  /**
+   * Gap between anchor and menu. Floating-ui positioning detail.
+   * Web only: Floating-ui positioning detail; Slint positions at the pointer.
+   * @default 0
+   */
+  gutter?: number | undefined;
+  /**
+   * Cross-axis offset.
+   * Web only: Floating-ui positioning detail; Slint positions at the pointer.
+   * @default 0
+   */
+  shift?: number | undefined;
+  /**
+   * Padding inside the viewport when positioning.
+   * Web only: Floating-ui positioning detail; Slint positions at the pointer.
+   * @default 4
+   */
+  overflowPadding?: number | undefined;
+  /**
+   * Locks body scroll while open.
+   * Web only: DOM scroll lock; native has no document scroll.
+   * @default true
+   */
+  preventScroll?: boolean | undefined;
+  /**
+   * Renders the menu in a portal.
+   * Web only: DOM portal; native menus are always top-level popups.
+   * @default true
+   */
+  portal?: boolean | undefined;
+  /**
+   * Removes the content when closed.
+   * Web only: DOM detail; native popups exist only while shown.
+   * @default true
+   */
+  unmountOnHide?: boolean | undefined;
+  /**
+   * Element the root renders as.
+   * Web only: DOM tag; no meaning outside the DOM.
+   * @default "div"
+   */
+  as?: import("@solidjs/web").ValidComponent | undefined;
+  /**
+   * Region that opens the menu on right click or long press. Slint: the region element the menu is attached to.
+   */
+  triggerSlot?: import("@solidjs/web").JSX.Element | undefined;
+  /**
+   * Content in the popup, after the rows, for content that is not a row.
+   */
+  children?: import("@solidjs/web").JSX.Element | undefined;
+  /**
+   * Leading element of each row that has no `iconSlot` and no `icon`. Context: the item.
+   */
+  itemIconSlot?: ((item: MenuItem) => import("@solidjs/web").JSX.Element) | undefined;
+  /**
+   * A row was chosen.
+   */
+  onSelect?: ((value: string) => void) | undefined;
+  /**
+   * A checkbox or radio row changed.
+   */
+  onUpdateChecked?: ((value: string, checked: boolean) => void) | undefined;
+}
+// END GENERATED from spec/components/ContextMenu.json

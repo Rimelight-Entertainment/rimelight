@@ -14,13 +14,6 @@
       "type": "bool",
       "default": false,
       "description": "Controlled open state of the search dialog. Omit to let the component manage it."
-    },
-    {
-      "name": "onOpenChange",
-      "type": "string",
-      "default": null,
-      "description": "Called when the dialog should open or close.",
-      "tsType": "(open: boolean) => void"
     }
   ],
   "slots": [],
@@ -30,7 +23,7 @@
       "args": [
         {
           "name": "open",
-          "type": "boolean"
+          "type": "bool"
         }
       ],
       "description": "Called when the dialog should open or close."

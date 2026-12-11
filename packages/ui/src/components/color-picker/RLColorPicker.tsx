@@ -8,13 +8,13 @@ import { RLColorArea } from "../color-area/RLColorArea";
 import { RLColorField } from "../color-field/RLColorField";
 import { RLColorSlider } from "../color-slider/RLColorSlider";
 
-const OMIT_KEYS = ["value", "defaultValue", "onValueChange", "disabled", "aria-label"] as const;
+const OMIT_KEYS = ["value", "onUpdateValue", "disabled", "aria-label"] as const;
 
 export const RLColorPicker: Component<RLColorPickerProps> = (props) => {
   const [color, setColor] = createControllable<string>(
     () => props.value,
-    props.defaultValue ?? DEFAULT_COLOR_AREA_HEX,
-    (next) => props.onValueChange?.(next),
+    DEFAULT_COLOR_AREA_HEX,
+    (next) => props.onUpdateValue?.(next),
   );
   const { Tag, classes, rest, theme } = RLColorPickerTheme.setup(props, { omit: OMIT_KEYS });
 
@@ -31,20 +31,20 @@ export const RLColorPicker: Component<RLColorPickerProps> = (props) => {
       <RLColorArea
         class={classes().area}
         value={color()}
-        onValueChange={setColor}
+        onUpdateValue={setColor}
         disabled={props.disabled}
       />
       <RLColorSlider
         class={classes().hue}
         channel="hue"
         value={color()}
-        onValueChange={setColor}
+        onUpdateValue={setColor}
         disabled={props.disabled}
       />
       <RLColorField
         class={classes().field}
         value={color()}
-        onValueChange={setColor}
+        onUpdateValue={setColor}
         disabled={props.disabled}
       />
     </Tag>

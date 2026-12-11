@@ -206,13 +206,6 @@
       },
       "default": "off",
       "description": ""
-    },
-    {
-      "name": "onOpenChange",
-      "type": "string",
-      "default": null,
-      "description": "Event fired when the lightbox opens or closes.",
-      "tsType": "((open: boolean) => void) | undefined"
     }
   ],
   "slots": [
@@ -231,7 +224,7 @@
       "args": [
         {
           "name": "open",
-          "type": "boolean"
+          "type": "bool"
         }
       ],
       "description": "Event fired when the lightbox opens or closes."

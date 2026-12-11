@@ -65,25 +65,19 @@
     },
     {
       "name": "padded",
-      "type": {
-        "enum": ["false"]
-      },
+      "type": "bool",
       "default": true,
       "description": ""
     },
     {
       "name": "shadow",
-      "type": {
-        "enum": ["true", "false"]
-      },
+      "type": "bool",
       "default": true,
       "description": ""
     },
     {
       "name": "rounded",
-      "type": {
-        "enum": ["true", "false"]
-      },
+      "type": "bool",
       "default": true,
       "description": ""
     }

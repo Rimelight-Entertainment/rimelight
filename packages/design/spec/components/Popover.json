@@ -20,7 +20,7 @@
       "name": "open",
       "type": "bool",
       "default": false,
-      "description": "Controlled open state. Bind with `openChange`; unset means the popover keeps its own state."
+      "description": "Controlled open state. Bind with `onUpdateOpen`; unset means the popover keeps its own state."
     },
     {
       "name": "align",
@@ -70,7 +70,7 @@
   "controlled": [
     {
       "prop": "open",
-      "event": "openChange",
+      "event": "updateOpen",
       "default": false
     }
   ],

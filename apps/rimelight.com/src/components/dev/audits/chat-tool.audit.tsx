@@ -38,7 +38,7 @@ export const chatToolAudit: ComponentAuditDefinition = {
       title: "Completed",
       description: "Completed tool call with output in the body.",
       render: () => (
-        <RLChatTool toolName="search_docs" status="completed" defaultOpen>
+        <RLChatTool toolName="search_docs" status="completed" open>
           <p>Found 3 matching pages.</p>
         </RLChatTool>
       ),
@@ -52,7 +52,7 @@ export const chatToolAudit: ComponentAuditDefinition = {
   ],
   checklist: [
     { criterion: "Status label comes from the locale for every status", status: "pending" },
-    { criterion: "defaultOpen opens the record on first render only", status: "pending" },
+    { criterion: "open opens the record on first render only", status: "pending" },
     { criterion: "Name, status, and body each render through their own slot", status: "pending" },
   ],
 };

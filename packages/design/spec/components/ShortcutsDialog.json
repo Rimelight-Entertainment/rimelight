@@ -14,15 +14,7 @@
   "controlled": [],
   "theme": null,
   "seed": {
-    "slintProps": [
-      "title",
-      "label",
-      "keys",
-      "mac-keys",
-      "other-keys",
-      "has-other",
-      "planned"
-    ],
+    "slintProps": ["title", "label", "keys", "mac-keys", "other-keys", "has-other", "planned"],
     "notes": "Media ShortcutsCtl is a global helper for this dialog, not a component."
   }
 }

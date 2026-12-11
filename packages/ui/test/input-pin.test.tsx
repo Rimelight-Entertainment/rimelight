@@ -42,8 +42,8 @@ describe("RLInputPin", () => {
       expect(attr(inputs[3]!, "value")).toBe("");
     });
 
-    it("uses the defaultValue when uncontrolled", () => {
-      const html = render(() => <RLInputPin length={3} defaultValue="9" />);
+    it("uses the value when uncontrolled", () => {
+      const html = render(() => <RLInputPin length={3} value="9" />);
       const inputs = slotTags(html, "input");
 
       expect(attr(inputs[0]!, "value")).toBe("9");

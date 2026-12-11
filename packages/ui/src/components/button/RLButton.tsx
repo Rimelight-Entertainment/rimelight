@@ -1,12 +1,11 @@
-import type { RLButtonProps, ButtonSlotPresence } from "./button.types";
-import type { RLAvatarProps } from "../avatar/avatar.types";
+import type { ButtonSlotPresence, ButtonWebProps } from "./button.types";
+import type { AvatarProps } from "../avatar/avatar.types";
 import { RLButtonTheme } from "../../themes.generated";
 import { createMemo, createSignal, Show, type Component } from "solid-js";
 
 import { resolveLinkAttrs } from "../link/link.helpers";
 import {
   isThenable,
-  resolveButtonVariant,
   resolveKeyboardAction,
   runClickHandlers,
   toClickHandlers,
@@ -44,6 +43,7 @@ const OMIT_KEYS = [
   "rel",
   "noRel",
   "current",
+  "currentType",
   "ref",
 ] as const;
 
@@ -59,7 +59,7 @@ const shallowEqual = <T extends Record<string, unknown>>(prev: T, next: T): bool
   return true;
 };
 
-export const RLButton: Component<RLButtonProps> = (props) => {
+export const RLButton: Component<ButtonWebProps> = (props) => {
   const [autoLoading, setAutoLoading] = createSignal(false);
 
   const leadingFlag = () => (typeof props.leading === "boolean" ? props.leading : undefined);
@@ -80,6 +80,7 @@ export const RLButton: Component<RLButtonProps> = (props) => {
         rel: props.noRel ? "" : (props.rel ?? undefined),
         active: props.active,
         current: props.current,
+        currentType: props.currentType,
         disabled: isDisabled(),
       }),
     { equals: shallowEqual },
@@ -115,10 +116,8 @@ export const RLButton: Component<RLButtonProps> = (props) => {
     );
 
   const buttonVariants = (s: ButtonSlotPresence, childrenAccessor: () => unknown) => ({
-    ...resolveButtonVariant(
-      props.active && props.activeVariant ? props.activeVariant : props.variant,
-      props.active && props.activeColor ? props.activeColor : props.color,
-    ),
+    variant: props.active && props.activeVariant ? props.activeVariant : props.variant,
+    color: props.active && props.activeColor ? props.activeColor : props.color,
     size: props.size,
     justify: props.justify,
     block: props.block,
@@ -154,7 +153,7 @@ export const RLButton: Component<RLButtonProps> = (props) => {
       }).root,
   );
 
-  const avatarProps = (): RLAvatarProps => {
+  const avatarProps = (): AvatarProps => {
     const avatar = props.avatar;
     if (typeof avatar === "string") return { src: avatar, size: "xs" };
     return { ...avatar, size: avatar?.size ?? "xs" };

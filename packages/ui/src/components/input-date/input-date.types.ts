@@ -17,11 +17,6 @@ export type RLInputDateProps = Omit<
    */
   value?: string;
   /**
-   * Initial date value for the uncontrolled input.
-   * @default undefined
-   */
-  defaultValue?: string;
-  /**
    * Name for forms.
    * @default undefined
    */
@@ -85,7 +80,7 @@ export type RLInputDateProps = Omit<
    * Called with the new value when the user changes the date.
    * @default undefined
    */
-  onValueChange?: (value: string) => void;
+  onUpdateValue?: (value: string) => void;
   /**
    * Native `blur` event handler.
    * @default undefined
@@ -107,3 +102,85 @@ export type RLInputDateProps = Omit<
    */
   ref?: HTMLInputElement | ((el: HTMLInputElement) => void);
 };
+
+// BEGIN GENERATED from spec/components/InputDate.json (packages/design/generate.ts). Do not edit.
+/**
+ * Props of `InputDate`, generated from spec/components/InputDate.json.
+ * Every prop is optional. An unset prop takes its `@default`.
+ */
+export interface InputDateProps {
+  /**
+   * ISO date (YYYY-MM-DD), or the range start. Controlled with `onUpdateValue`.
+   * @default ""
+   */
+  value?: string | undefined;
+  /**
+   * ISO date of the range end when `range` is set. Controlled with `onUpdateValueEnd`.
+   * @default ""
+   */
+  valueEnd?: string | undefined;
+  /**
+   * Picks a start and an end date (folds DateRangePicker).
+   * @default false
+   */
+  range?: boolean | undefined;
+  /**
+   * Earliest allowed ISO date. Empty means none.
+   * @default ""
+   */
+  min?: string | undefined;
+  /**
+   * Latest allowed ISO date. Empty means none.
+   * @default ""
+   */
+  max?: string | undefined;
+  /**
+   * Hint shown while empty.
+   * @default ""
+   */
+  placeholder?: string | undefined;
+  /**
+   * Form field name.
+   * @default ""
+   */
+  name?: string | undefined;
+  /**
+   * Control size token.
+   * @default "md"
+   */
+  size?: "xs" | "sm" | "md" | "lg" | "xl" | undefined;
+  /**
+   * Blocks editing.
+   * @default false
+   */
+  disabled?: boolean | undefined;
+  /**
+   * Shows the value but blocks editing.
+   * @default false
+   */
+  readonly?: boolean | undefined;
+  /**
+   * Marks the field as required for the form.
+   * @default false
+   */
+  required?: boolean | undefined;
+  /**
+   * Shows the error styling.
+   * @default false
+   */
+  invalid?: boolean | undefined;
+  /**
+   * Accessible name.
+   * @default ""
+   */
+  ariaLabel?: string | undefined;
+  /**
+   * Fires when the start date changes.
+   */
+  onUpdateValue?: ((value: string) => void) | undefined;
+  /**
+   * Fires when the end date changes (range only).
+   */
+  onUpdateValueEnd?: ((valueEnd: string) => void) | undefined;
+}
+// END GENERATED from spec/components/InputDate.json

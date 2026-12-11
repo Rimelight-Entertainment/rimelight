@@ -143,7 +143,7 @@ export const ModalSandbox = (): JSX.Element => {
       <div>
         <RLModal
           open={open()}
-          onOpenChange={setOpen}
+          onUpdateOpen={setOpen}
           size={size()}
           scrollable={scrollable()}
           fullscreen={fullscreen()}
@@ -216,7 +216,7 @@ export const modalAudit: ComponentAuditDefinition = {
                   </RLButton>
                   <RLModal
                     open={activeSize() === s}
-                    onOpenChange={(v) => !v && setActiveSize(null)}
+                    onUpdateOpen={(v) => !v && setActiveSize(null)}
                     size={s}
                     title={`Modal Size: ${s.toUpperCase()}`}
                     description={`This dialog demonstrates size="${s}".`}
@@ -256,7 +256,7 @@ export const modalAudit: ComponentAuditDefinition = {
             </RLButton>
             <RLModal
               open={open()}
-              onOpenChange={setOpen}
+              onUpdateOpen={setOpen}
               scrollable
               title={"Terms of Service & Privacy Policy"}
               description="Please review all sections carefully."
@@ -308,7 +308,7 @@ export const modalAudit: ComponentAuditDefinition = {
 
             <RLModal
               open={firstOpen()}
-              onOpenChange={setFirstOpen}
+              onUpdateOpen={setFirstOpen}
               titleSlot={() => (
                 <span class="text-primary font-bold">{"Step 1: Configuration"}</span>
               )}
@@ -337,7 +337,7 @@ export const modalAudit: ComponentAuditDefinition = {
 
               <RLModal
                 open={secondOpen()}
-                onOpenChange={setSecondOpen}
+                onUpdateOpen={setSecondOpen}
                 title={"Step 2: Confirmation"}
                 description="Review summary before final deployment."
                 footerSlot={() => (
@@ -385,7 +385,7 @@ export const modalAudit: ComponentAuditDefinition = {
             </RLButton>
             <RLModal
               open={open()}
-              onOpenChange={setOpen}
+              onUpdateOpen={setOpen}
               title={"Custom Styled Modal"}
               description="Enhanced styling overrides on all dialog slots."
               ui={{
@@ -422,7 +422,7 @@ export const modalAudit: ComponentAuditDefinition = {
         return (
           <RLModal
             open={open()}
-            onOpenChange={setOpen}
+            onUpdateOpen={setOpen}
             triggerSlot={
               <RLButton variant="subtle" onClick={() => setOpen(true)}>
                 Open Slot Modal
@@ -452,7 +452,7 @@ export const modalAudit: ComponentAuditDefinition = {
       criterion: "API and slot pattern parity",
       status: "pass",
       notes:
-        "Full support for title, description, open (controlled via onOpenChange), defaultOpen, size, backdrop, scrollable, transition, fullscreen, modal, portal, dismissible, unmountOnHide, triggerSlot, headerSlot, titleSlot, descriptionSlot, actionsSlot, closeSlot, bodySlot, footerSlot, and children.",
+        "Full support for title, description, open (controlled via onUpdateOpen), open, size, backdrop, scrollable, transition, fullscreen, modal, portal, dismissible, unmountOnHide, triggerSlot, headerSlot, titleSlot, descriptionSlot, actionsSlot, closeSlot, bodySlot, footerSlot, and children.",
     },
     {
       criterion: "Full WAI-ARIA compliance",

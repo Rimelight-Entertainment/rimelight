@@ -136,7 +136,7 @@ export const stepperAudit: ComponentAuditDefinition = {
       title: "Children in the body slot",
       description: "Children render above the step panels; the active panel shows its content.",
       render: () => (
-        <RLStepper items={ITEMS} defaultValue={1}>
+        <RLStepper items={ITEMS} value={1}>
           <p class="text-xs text-muted">Shared copy shown above every step.</p>
         </RLStepper>
       ),
@@ -148,7 +148,7 @@ export const stepperAudit: ComponentAuditDefinition = {
       render: () => (
         <RLStepper
           items={ITEMS}
-          defaultValue={1}
+          value={1}
           indicatorSlot={(ctx) =>
             ctx.state === "completed" ? <RLIcon name="check" /> : <span>{ctx.index + 1}</span>
           }
@@ -169,7 +169,7 @@ export const stepperAudit: ComponentAuditDefinition = {
     {
       id: "controlled",
       title: "Controlled value",
-      description: "Active step driven by the value prop; onValueChange reports user activations.",
+      description: "Active step driven by the value prop; onUpdateValue reports user activations.",
       render: () => {
         const [value, setValue] = createSignal<string | number>("billing");
         return (
@@ -180,7 +180,7 @@ export const stepperAudit: ComponentAuditDefinition = {
                 value: ["account", "billing", "review", "done"][index],
               }))}
               value={value()}
-              onValueChange={setValue}
+              onUpdateValue={setValue}
             />
             <span class="text-xs text-muted">Active value: {String(value())}</span>
           </div>
@@ -208,13 +208,13 @@ export const stepperAudit: ComponentAuditDefinition = {
       id: "vertical",
       title: "Vertical",
       description: "Vertical orientation with the default size.",
-      render: () => <RLStepper items={ITEMS} orientation="vertical" defaultValue={2} />,
+      render: () => <RLStepper items={ITEMS} orientation="vertical" value={2} />,
     },
     {
       id: "disabled",
       title: "All steps disabled",
       description: "disabled blocks every trigger.",
-      render: () => <RLStepper items={ITEMS} disabled defaultValue={1} />,
+      render: () => <RLStepper items={ITEMS} disabled value={1} />,
     },
   ],
   checklist: [

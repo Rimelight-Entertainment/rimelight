@@ -52,7 +52,9 @@
     {
       "name": "links",
       "type": {
-        "list": "RLButtonProps"
+        "list": {
+          "props": "Button"
+        }
       },
       "default": null,
       "description": "Links rendered in the footer."
@@ -87,18 +89,14 @@
     },
     {
       "name": "hasHeadline",
-      "type": {
-        "enum": ["true"]
-      },
-      "default": null,
+      "type": "bool",
+      "default": false,
       "description": ""
     },
     {
       "name": "hasTitle",
-      "type": {
-        "enum": ["true"]
-      },
-      "default": null,
+      "type": "bool",
+      "default": false,
       "description": ""
     },
     {

@@ -14,12 +14,7 @@
   "controlled": [],
   "theme": null,
   "seed": {
-    "slintProps": [
-      "rows",
-      "focus-row",
-      "accessible-name",
-      "forced-state"
-    ],
+    "slintProps": ["rows", "focus-row", "accessible-name", "forced-state"],
     "notes": "Web listbox props not extracted from types. Slint List emits picked(row)."
   }
 }

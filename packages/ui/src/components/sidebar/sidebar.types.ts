@@ -1,28 +1,6 @@
 import type { JSX } from "@solidjs/web";
 import type { InferThemeProps } from "../../resolver";
-import type { RLBadgeProps } from "../badge/badge.types";
 import type { RLSidebarTheme } from "../../themes.generated";
-
-/**
- * Badge shown beside a sidebar item. Shape follows `RLBadgeProps`: `label` is rendered as the
- * badge text; `color` and `variant` pass through to `RLBadge`.
- */
-export type SidebarBadge = Pick<RLBadgeProps, "color" | "variant"> & {
-  /**
-   * Badge text, rendered as the `RLBadge` `label`.
-   */
-  label: string;
-};
-
-export interface SidebarItem {
-  label: string;
-  href?: string | undefined;
-  /** Icon name (built-in name, `set:name`, or `i-<set>-<name>` class), e.g. `layers`. */
-  icon?: string | undefined;
-  badge?: string | SidebarBadge | undefined;
-  active?: boolean | undefined;
-  children?: SidebarItem[] | undefined;
-}
 
 export interface SidebarScope {
   id?: string | undefined;
@@ -92,3 +70,106 @@ export type SidebarItemListProps = {
    */
   itemClasses: SidebarClasses;
 };
+
+// BEGIN GENERATED from spec/components/Sidebar.json (packages/design/generate.ts). Do not edit.
+/**
+ * Props of `Sidebar`, generated from spec/components/Sidebar.json.
+ * Every prop is optional. An unset prop takes its `@default`.
+ */
+export interface SidebarProps {
+  /**
+   * The navigation items. Rendered when no children are passed. @default []
+   * @default null
+   */
+  items?: SidebarItem[] | undefined;
+  /**
+   * Header logo text, shown when no `headerSlot` is given. @default undefined
+   * @default null
+   */
+  logo?: string | undefined;
+  /**
+   * Nesting level: 1 for top-level items, deeper for children.
+   * @default null
+   */
+  depth?: number | undefined;
+  /**
+   * Resolved sidebar theme classes.
+   * @default null
+   */
+  itemClasses?: string | undefined;
+  /**
+   * @default "left"
+   */
+  side?: "left" | "right" | undefined;
+  /**
+   * @default "none"
+   */
+  collapsible?: "icon" | "offcanvas" | undefined;
+  /**
+   * @default "sidebar"
+   */
+  layout?: "floating" | "inset" | undefined;
+  /**
+   * Custom header content. @default undefined
+   */
+  headerSlot?: import("@solidjs/web").JSX.Element | undefined;
+  /**
+   * Custom footer content. @default undefined
+   */
+  footerSlot?: import("@solidjs/web").JSX.Element | undefined;
+}
+
+export interface SidebarBadge {
+  /**
+   * Badge text.
+   */
+  label: string;
+  /**
+   * Badge colour.
+   */
+  color?:
+    | "neutral"
+    | "primary"
+    | "secondary"
+    | "info"
+    | "success"
+    | "warning"
+    | "error"
+    | "commentary"
+    | "ideation"
+    | "source"
+    | (string & {})
+    | undefined;
+  /**
+   * Badge variant.
+   */
+  variant?: "solid" | "outline" | "soft" | "subtle" | "ghost" | undefined;
+}
+
+export interface SidebarItem {
+  /**
+   * Visible label.
+   */
+  label: string;
+  /**
+   * Link target.
+   */
+  href?: string | undefined;
+  /**
+   * Icon name (built-in name, set:name, or i-<set>-<name> class), e.g. layers.
+   */
+  icon?: string | undefined;
+  /**
+   * Badge after the label.
+   */
+  badge?: string | SidebarBadge | undefined;
+  /**
+   * Marks the item as the current page.
+   */
+  active?: boolean | undefined;
+  /**
+   * Child items.
+   */
+  children?: SidebarItem[] | undefined;
+}
+// END GENERATED from spec/components/Sidebar.json

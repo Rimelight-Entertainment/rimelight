@@ -31,14 +31,14 @@ describe("RLInputDate", () => {
       expect(attr(inputTag(html), "value")).toBe("2024-05-01");
     });
 
-    it("renders the defaultValue when uncontrolled", () => {
-      const html = render(() => <RLInputDate defaultValue="2023-12-31" />);
+    it("renders the value when uncontrolled", () => {
+      const html = render(() => <RLInputDate value="2023-12-31" />);
 
       expect(attr(inputTag(html), "value")).toBe("2023-12-31");
     });
 
     it("prefers value over defaultValue", () => {
-      const html = render(() => <RLInputDate value="2024-01-01" defaultValue="2020-01-01" />);
+      const html = render(() => <RLInputDate value="2024-01-01" />);
 
       expect(attr(inputTag(html), "value")).toBe("2024-01-01");
     });

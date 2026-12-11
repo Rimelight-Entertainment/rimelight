@@ -4,12 +4,12 @@ import { RLLocaleSelector } from "@rimelight/ui/components/locale-selector/RLLoc
 import { AUDIT_COLORS, type ComponentAuditDefinition, type TestScenario } from "./types";
 
 const MODES = ["select", "icon"] as const;
-const VARIANTS = ["solid", "outline", "soft", "subtle", "ghost", "link"] as const;
+const VARIANTS = ["solid", "ghost"] as const;
 const SIZES = ["xs", "sm", "md", "lg", "xl"] as const;
 
 const LocaleSelectorSandbox = (): JSX.Element => {
   const [mode, setMode] = createSignal<(typeof MODES)[number]>("select");
-  const [variant, setVariant] = createSignal<(typeof VARIANTS)[number]>("outline");
+  const [variant, setVariant] = createSignal<(typeof VARIANTS)[number]>("solid");
   const [size, setSize] = createSignal<(typeof SIZES)[number]>("md");
   const [color, setColor] = createSignal<string>("primary");
 
@@ -133,8 +133,7 @@ const testScenarios: TestScenario[] = [
   {
     id: "variants-sizes-colors",
     title: "Variants, sizes, and colors",
-    description:
-      "variant forwards to the select: solid, outline (default), soft, subtle, ghost, link.",
+    description: "variant forwards to the select: solid (default), ghost.",
     render: () => (
       <div class="flex flex-col gap-3">
         <For each={VARIANTS}>
@@ -151,14 +150,14 @@ const testScenarios: TestScenario[] = [
   },
   {
     id: "on-value-change",
-    title: "onValueChange",
+    title: "onUpdateValue",
     description:
       "Called with the selected LocaleItem. Logs only; the navigation step is handled by the component.",
     render: () => (
       <RLLocaleSelector
         locales={["en", "de"]}
         currentLocale="en"
-        onValueChange={(item) => console.info("onValueChange", item)}
+        onUpdateValue={(item) => console.info("onUpdateValue", item)}
       />
     ),
   },

@@ -26,13 +26,13 @@
       "name": "open",
       "type": "bool",
       "default": false,
-      "description": "Whether the section is expanded. Controlled with `openChange`."
+      "description": "Whether the section is expanded. Controlled with `onUpdateOpen`."
     }
   ],
   "slots": [],
   "events": [
     {
-      "name": "openChange",
+      "name": "updateOpen",
       "args": ["open: bool"],
       "description": "Fires when the section opens or closes."
     }
@@ -40,7 +40,7 @@
   "controlled": [
     {
       "prop": "open",
-      "event": "openChange",
+      "event": "updateOpen",
       "default": false
     }
   ],

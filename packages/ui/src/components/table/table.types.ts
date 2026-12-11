@@ -3,14 +3,14 @@ import type { InferThemeProps } from "../../resolver";
 import type { RLTableTheme } from "../../themes.generated";
 export interface TableColumnMeta {
   class?: {
-    td?: string | ((row: TableRow) => string);
-    th?: string | ((column: TableColumn) => string);
+    td?: string | ((row: WebTableRow) => string);
+    th?: string | ((column: WebTableColumn) => string);
   };
   colspan?: {
-    td?: number | string | ((row: TableRow) => number | string);
+    td?: number | string | ((row: WebTableRow) => number | string);
   };
   rowspan?: {
-    td?: number | string | ((row: TableRow) => number | string);
+    td?: number | string | ((row: WebTableRow) => number | string);
   };
 }
 
@@ -18,7 +18,7 @@ export type AnyData = Record<string, any>;
 
 export type GroupedItem<T = any> =
   | { type: "group"; group: TableGroup<T>; depth: number }
-  | { type: "row"; row: TableRow<T> };
+  | { type: "row"; row: WebTableRow<T> };
 
 export type TableAggregationFn<T = any> =
   | "count"
@@ -30,42 +30,40 @@ export type TableAggregationFn<T = any> =
   | "median"
   | "unique"
   | "uniqueCount"
-  | ((values: any[], rows: TableRow<T>[]) => any);
+  | ((values: any[], rows: WebTableRow<T>[]) => any);
 
-import type { DropdownMenuItem } from "../dropdown-menu/dropdown-menu.types";
+import type { MenuItem } from "../dropdown-menu/dropdown-menu.types";
 
-export interface TableColumn<T = any> {
+/**
+ * Web-only column: the TanStack generic. It extends the spec's declarative `TableColumn` (the shape Slint shares)
+ * and adds the DOM and TanStack parts, which have no meaning in a native table. `header` widens the spec's string.
+ */
+export interface WebTableColumn<T = any> extends Omit<TableColumn, "header"> {
   id?: string;
   accessorKey?: keyof T | string;
   accessorFn?: (row: T) => any;
-  header?: string | ((props: { column: TableColumn<T>; table: TableApi<T> }) => any);
+  header?: string | ((props: { column: WebTableColumn<T>; table: TableApi<T> }) => any);
   cell?: (props: {
-    row: TableRow<T>;
-    getValue: () => any;
+    row: WebTableRow<T>;
+    value: any;
+    editing: boolean;
     renderValue: () => any;
-    isEditing?: () => boolean;
     setEditing?: (editing: boolean) => void;
-    column: TableColumn<T>;
+    column: WebTableColumn<T>;
     table: TableApi<T>;
   }) => any;
-  actions?:
-    | ((row: TableRow<T>) => DropdownMenuItem[] | DropdownMenuItem[][])
-    | DropdownMenuItem[]
-    | DropdownMenuItem[][];
-  items?:
-    | ((row: TableRow<T>) => DropdownMenuItem[] | DropdownMenuItem[][])
-    | DropdownMenuItem[]
-    | DropdownMenuItem[][];
+  actions?: ((row: WebTableRow<T>) => MenuItem[] | MenuItem[][]) | MenuItem[] | MenuItem[][];
+  items?: ((row: WebTableRow<T>) => MenuItem[] | MenuItem[][]) | MenuItem[] | MenuItem[][];
   aggregatedCell?: (props: {
-    row: TableRow<T>;
-    getValue: () => any;
+    row: WebTableRow<T>;
+    value: any;
+    editing: boolean;
     renderValue: () => any;
-    isEditing?: () => boolean;
     setEditing?: (editing: boolean) => void;
-    column: TableColumn<T>;
+    column: WebTableColumn<T>;
     table: TableApi<T>;
   }) => any;
-  footer?: string | ((props: { column: TableColumn<T>; table: TableApi<T> }) => any);
+  footer?: string | ((props: { column: WebTableColumn<T>; table: TableApi<T> }) => any);
   meta?: TableColumnMeta;
   enableSorting?: boolean;
   enableHiding?: boolean;
@@ -76,7 +74,10 @@ export interface TableColumn<T = any> {
   maxSize?: number | string;
 }
 
-export interface TableRow<T = any> {
+/**
+ * Web-only row: the TanStack row. It extends the spec's declarative `TableRow` and adds the row API.
+ */
+export interface WebTableRow<T = any> extends TableRow {
   id: string;
   original: T;
   index: number;
@@ -95,7 +96,7 @@ export interface TableRow<T = any> {
   pin: (position: boolean | "top" | "bottom") => void;
   getIsGrouped: () => boolean;
   getCanExpand: () => boolean;
-  subRows?: TableRow<T>[];
+  subRows?: WebTableRow<T>[];
 }
 
 export interface TableGroup<T = any> {
@@ -103,12 +104,12 @@ export interface TableGroup<T = any> {
   columnId: string;
   value: any;
   depth?: number;
-  rows: TableRow<T>[];
+  rows: WebTableRow<T>[];
 }
 
 export interface TableMeta<T = any> {
   class?: {
-    tr?: string | ((row: TableRow<T>) => string);
+    tr?: string | ((row: WebTableRow<T>) => string);
   };
 }
 
@@ -163,14 +164,14 @@ export interface TableVirtualizeOptions {
  */
 export interface TableApi<T = any> {
   tableRef: HTMLTableElement | null;
-  getFilteredRows(): TableRow<T>[];
-  getFlatRows(): TableRow<T>[];
-  getSortedRows(): TableRow<T>[];
-  getSelectedRows(): TableRow<T>[];
-  getFilteredSelectedRowModel(): { rows: TableRow<T>[]; flatRows: TableRow<T>[] };
-  getFilteredRowModel(): { rows: TableRow<T>[]; flatRows: TableRow<T>[] };
-  getAllColumns(): TableColumn<T>[];
-  getColumn(id: string): TableColumn<T> | undefined;
+  getFilteredRows(): WebTableRow<T>[];
+  getFlatRows(): WebTableRow<T>[];
+  getSortedRows(): WebTableRow<T>[];
+  getSelectedRows(): WebTableRow<T>[];
+  getFilteredSelectedRowModel(): { rows: WebTableRow<T>[]; flatRows: WebTableRow<T>[] };
+  getFilteredRowModel(): { rows: WebTableRow<T>[]; flatRows: WebTableRow<T>[] };
+  getAllColumns(): WebTableColumn<T>[];
+  getColumn(id: string): WebTableColumn<T> | undefined;
   getIsAllRowsSelected(): boolean;
   getIsSomeRowsSelected(): boolean;
   toggleAllRowsSelected(selected?: boolean): void;
@@ -224,7 +225,7 @@ export type RLTableProps<T = unknown> = Omit<InferThemeProps<typeof RLTableTheme
   /**
    * Column definitions.
    */
-  columns?: TableColumn<T>[] | undefined;
+  columns?: WebTableColumn<T>[] | undefined;
   /**
    * Accessible table caption (visually hidden or styled).
    */
@@ -325,7 +326,7 @@ export type RLTableProps<T = unknown> = Omit<InferThemeProps<typeof RLTableTheme
    * Custom predicate to determine whether a row can be expanded. Defaults to checking if subRows
    * exist.
    */
-  getRowCanExpand?: ((row: TableRow<T>) => boolean) | undefined;
+  getRowCanExpand?: ((row: WebTableRow<T>) => boolean) | undefined;
   /**
    * Custom row ID extractor. Defaults to `row.id ?? String(index)`.
    */
@@ -333,15 +334,15 @@ export type RLTableProps<T = unknown> = Omit<InferThemeProps<typeof RLTableTheme
   /**
    * Called when a data row is clicked (skips clicks on interactive elements).
    */
-  onSelect?: ((e: Event, row: TableRow<T>) => void) | undefined;
+  onSelect?: ((e: Event, row: WebTableRow<T>) => void) | undefined;
   /**
    * Called when the pointer enters or leaves a row (`null` on leave).
    */
-  onHover?: ((e: Event, row: TableRow<T> | null) => void) | undefined;
+  onHover?: ((e: Event, row: WebTableRow<T> | null) => void) | undefined;
   /**
    * Called on row right-click.
    */
-  onContextmenu?: ((e: Event, row: TableRow<T>) => void) | undefined;
+  onContextmenu?: ((e: Event, row: WebTableRow<T>) => void) | undefined;
   // Controlled-mode callbacks — provide these to take ownership of state externally
   onSortingChange?: ((state: SortingState) => void) | undefined;
   onColumnFiltersChange?: ((state: ColumnFiltersState) => void) | undefined;
@@ -349,7 +350,7 @@ export type RLTableProps<T = unknown> = Omit<InferThemeProps<typeof RLTableTheme
   onColumnVisibilityChange?: ((state: Record<string, boolean>) => void) | undefined;
   onColumnPinningChange?: ((state: TableColumnPinningState) => void) | undefined;
   onRowSelectionChange?: ((state: Record<string, boolean>) => void) | undefined;
-  onExpandedChange?: ((state: Record<string, boolean>) => void) | undefined;
+  onUpdateExpanded?: ((state: Record<string, boolean>) => void) | undefined;
   onRowPinningChange?: ((state: TableRowPinningState) => void) | undefined;
   onPaginationChange?: ((state: TablePaginationState) => void) | undefined;
   /**
@@ -384,13 +385,13 @@ export type RLTableProps<T = unknown> = Omit<InferThemeProps<typeof RLTableTheme
    */
   onRowReorder?: ((newOrder: T[], fromIndex: number, toIndex: number) => void) | undefined;
   /** Whether a data row can be dragged (sets `draggable`). */
-  rowDraggable?: ((row: TableRow<T>) => boolean) | undefined;
+  rowDraggable?: ((row: WebTableRow<T>) => boolean) | undefined;
   /** Extra class names for a data row (for example a drop-target highlight). */
-  rowClass?: ((row: TableRow<T>) => string | undefined) | undefined;
-  onRowDragStart?: ((e: DragEvent, row: TableRow<T>) => void) | undefined;
-  onRowDragOver?: ((e: DragEvent, row: TableRow<T>) => void) | undefined;
-  onRowDragLeave?: ((e: DragEvent, row: TableRow<T>) => void) | undefined;
-  onRowDrop?: ((e: DragEvent, row: TableRow<T>) => void) | undefined;
+  rowClass?: ((row: WebTableRow<T>) => string | undefined) | undefined;
+  onRowDragStart?: ((e: DragEvent, row: WebTableRow<T>) => void) | undefined;
+  onRowDragOver?: ((e: DragEvent, row: WebTableRow<T>) => void) | undefined;
+  onRowDragLeave?: ((e: DragEvent, row: WebTableRow<T>) => void) | undefined;
+  onRowDrop?: ((e: DragEvent, row: WebTableRow<T>) => void) | undefined;
   /**
    * Active cell being edited — `{ rowId: string, columnId: string } | null`.
    */
@@ -420,9 +421,9 @@ export type RLTableProps<T = unknown> = Omit<InferThemeProps<typeof RLTableTheme
    * Row actions dropdown definition. Generates an Actions column automatically.
    */
   actions?:
-    | ((row: TableRow<T>) => DropdownMenuItem[] | DropdownMenuItem[][])
-    | DropdownMenuItem[]
-    | DropdownMenuItem[][]
+    | ((row: WebTableRow<T>) => MenuItem[] | MenuItem[][])
+    | MenuItem[]
+    | MenuItem[][]
     | undefined;
   /**
    * Handler receiving the imperative table API once it is created.
@@ -443,7 +444,7 @@ export type RLTableProps<T = unknown> = Omit<InferThemeProps<typeof RLTableTheme
   /**
    * Detail content rendered beneath an expanded row.
    */
-  expandedContentSlot?: SlotRenderer<{ row: TableRow<T>; table: TableApi<T> }>;
+  expandedContentSlot?: SlotRenderer<{ row: WebTableRow<T>; table: TableApi<T> }>;
   /**
    * Replaces the default loading indicator.
    */
@@ -461,3 +462,247 @@ export type RLTableProps<T = unknown> = Omit<InferThemeProps<typeof RLTableTheme
    */
   bodyBottomSlot?: SlotRenderer<{ table: TableApi<T> }>;
 };
+
+// BEGIN GENERATED from spec/components/Table.json (packages/design/generate.ts). Do not edit.
+/**
+ * Props of `Table`, generated from spec/components/Table.json.
+ * Every prop is optional. An unset prop takes its `@default`.
+ */
+export interface TableProps {
+  /**
+   * Accessible caption of the table.
+   * @default ""
+   */
+  caption?: string | undefined;
+  /**
+   * Column id being sorted. Controlled with `onUpdateSortColumn`.
+   * @default ""
+   */
+  sortColumn?: string | undefined;
+  /**
+   * Sort direction.
+   * @default false
+   */
+  sortDescending?: boolean | undefined;
+  /**
+   * Selected row ids. Controlled with `onUpdateSelected`. Web: rowSelection record.
+   * @default []
+   */
+  selected?: string[] | undefined;
+  /**
+   * Alternating row background.
+   * @default false
+   */
+  striped?: boolean | undefined;
+  /**
+   * Cell borders.
+   * @default false
+   */
+  bordered?: boolean | undefined;
+  /**
+   * Highlights the row under the pointer.
+   * @default true
+   */
+  hoverable?: boolean | undefined;
+  /**
+   * Keeps the header and/or footer visible while scrolling.
+   * @default "none"
+   */
+  sticky?: "none" | "header" | "footer" | "both" | undefined;
+  /**
+   * Shows the loading state instead of rows.
+   * @default false
+   */
+  loading?: boolean | undefined;
+  /**
+   * Text when there are no rows.
+   * @default "No data available"
+   */
+  empty?: string | undefined;
+  /**
+   * Shows a filter field in the toolbar.
+   * @default false
+   */
+  searchable?: boolean | undefined;
+  /**
+   * Placeholder of the filter field.
+   * @default "Filter table..."
+   */
+  searchPlaceholder?: string | undefined;
+  /**
+   * Renders only visible rows. Slint ListView does this natively.
+   * @default false
+   */
+  virtualize?: boolean | undefined;
+  /**
+   * Group by column ids.
+   * Not on Slint yet (planned).
+   * @default []
+   */
+  grouping?: string[] | undefined;
+  /**
+   * Pinned columns.
+   * Not on Slint yet (planned).
+   * @default {}
+   */
+  columnPinning?: object | undefined;
+  /**
+   * Pinned rows.
+   * Not on Slint yet (planned).
+   * @default {}
+   */
+  rowPinning?: object | undefined;
+  /**
+   * Drag column edges.
+   * Not on Slint yet (planned).
+   * @default false
+   */
+  columnResizing?: boolean | undefined;
+  /**
+   * Drag columns to reorder.
+   * Not on Slint yet (planned).
+   * @default false
+   */
+  columnReordering?: boolean | undefined;
+  /**
+   * Drag rows to reorder.
+   * Not on Slint yet (planned).
+   * @default false
+   */
+  rowReordering?: boolean | undefined;
+  /**
+   * Editable cells.
+   * Not on Slint yet (planned).
+   * @default false
+   */
+  editing?: boolean | undefined;
+  /**
+   * CSV and JSON export menu.
+   * Not on Slint yet (planned).
+   * @default false
+   */
+  exportable?: boolean | undefined;
+  /**
+   * Show or hide columns.
+   * Not on Slint yet (planned).
+   * @default {}
+   */
+  columnVisibility?: object | undefined;
+  /**
+   * Page index and size. Use the Pagination component beside the table instead.
+   * Not on Slint yet (planned).
+   * @default {}
+   */
+  pagination?: object | undefined;
+  /**
+   * Imperative API.
+   * Web only: Web only: an imperative handle has no Slint equivalent.
+   * @default ""
+   */
+  onApi?: (() => unknown) | undefined;
+  /**
+   * Replaces the toolbar above the table.
+   */
+  toolbarSlot?: import("@solidjs/web").JSX.Element | undefined;
+  /**
+   * Replaces the empty text.
+   */
+  emptySlot?: import("@solidjs/web").JSX.Element | undefined;
+  /**
+   * Replaces the loading state.
+   */
+  loadingSlot?: import("@solidjs/web").JSX.Element | undefined;
+  /**
+   * Renders one cell of a column. Context: the row and column.
+   */
+  cellSlot?: ((item: TableCell) => import("@solidjs/web").JSX.Element) | undefined;
+  /**
+   * Content under an expanded row. Web only until decided (review O-12).
+   */
+  expandedSlot?: ((item: TableRow) => import("@solidjs/web").JSX.Element) | undefined;
+  /**
+   * A row was picked.
+   */
+  onSelect?: ((id: string) => void) | undefined;
+  /**
+   * A row was activated (Enter or double click).
+   */
+  onRowActivate?: ((id: string) => void) | undefined;
+  /**
+   * The user asked to sort.
+   */
+  onUpdateSortColumn?: ((column: string, descending: boolean) => void) | undefined;
+  /**
+   * The selection changed.
+   */
+  onUpdateSelected?: ((ids: string[]) => void) | undefined;
+  /**
+   * A row was right clicked.
+   */
+  onContextMenu?: ((id: string) => void) | undefined;
+}
+
+export interface TableColumn {
+  /**
+   * Unique column id.
+   * @default ""
+   */
+  id?: string | undefined;
+  /**
+   * Header text.
+   * @default ""
+   */
+  header?: string | undefined;
+  /**
+   * Row field the cell shows as text.
+   * @default ""
+   */
+  field?: string | undefined;
+  /**
+   * Width in px. 0 sizes to content.
+   * @default 0
+   */
+  width?: number | undefined;
+  /**
+   * The column can be sorted.
+   * @default false
+   */
+  sortable?: boolean | undefined;
+}
+
+export interface TableRow {
+  /**
+   * Unique row id, used by `selected` and events.
+   * @default ""
+   */
+  id?: string | undefined;
+  /**
+   * Cell texts in column order (Slint). Web reads the data object by accessor; the spec maps both.
+   * @default []
+   */
+  cells?: string[] | undefined;
+  /**
+   * Row cannot be selected.
+   * @default false
+   */
+  disabled?: boolean | undefined;
+}
+
+export interface TableCell {
+  /**
+   * Column the cell belongs to.
+   * @default ""
+   */
+  columnId?: string | undefined;
+  /**
+   * Text the cell shows (the rendered value of the row field).
+   * @default ""
+   */
+  value?: string | undefined;
+  /**
+   * The cell is being edited.
+   * @default false
+   */
+  editing?: boolean | undefined;
+}
+// END GENERATED from spec/components/Table.json

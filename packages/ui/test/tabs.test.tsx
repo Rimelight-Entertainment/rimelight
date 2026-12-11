@@ -37,8 +37,8 @@ describe("RLTabs", () => {
     expect(activeValue(c)).toBe("one");
   });
 
-  it("activates defaultValue when uncontrolled", () => {
-    const c = mountComponent(() => <RLTabs items={items} defaultValue="two" />);
+  it("activates value when uncontrolled", () => {
+    const c = mountComponent(() => <RLTabs items={items} value="two" />);
     expect(activeValue(c)).toBe("two");
   });
 

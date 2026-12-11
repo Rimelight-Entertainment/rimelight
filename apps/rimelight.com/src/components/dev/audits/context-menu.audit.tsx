@@ -25,27 +25,33 @@ export const ContextMenuSandbox = (): JSX.Element => {
       label: "Cut",
       icon: "i-lucide-scissors",
       kbds: ["Ctrl", "X"],
-      onSelect: () => setLastAction("Cut"),
+      onSelect: () => {
+        setLastAction("Cut");
+      },
     },
     {
       label: "Copy",
       icon: "copy",
       kbds: ["Ctrl", "C"],
-      onSelect: () => setLastAction("Copy"),
+      onSelect: () => {
+        setLastAction("Copy");
+      },
     },
     {
       label: "Paste",
       icon: "i-lucide-clipboard",
       kbds: ["Ctrl", "V"],
-      onSelect: () => setLastAction("Paste"),
+      onSelect: () => {
+        setLastAction("Paste");
+      },
     },
-    { type: "separator" },
+    { kind: "separator" },
     {
       label: "Sort by",
       icon: "i-lucide-arrow-up-down",
       children: [
         {
-          type: "radio",
+          kind: "radio",
           label: "Name",
           value: "name",
           group: "sort",
@@ -56,7 +62,7 @@ export const ContextMenuSandbox = (): JSX.Element => {
           },
         },
         {
-          type: "radio",
+          kind: "radio",
           label: "Date modified",
           value: "date",
           group: "sort",
@@ -67,7 +73,7 @@ export const ContextMenuSandbox = (): JSX.Element => {
           },
         },
         {
-          type: "radio",
+          kind: "radio",
           label: "Size",
           value: "size",
           group: "sort",
@@ -79,32 +85,34 @@ export const ContextMenuSandbox = (): JSX.Element => {
         },
       ],
     },
-    { type: "separator" },
+    { kind: "separator" },
     {
-      type: "checkbox",
+      kind: "checkbox",
       label: "Show hidden files",
       checked: showHidden(),
-      onCheckedChange: (checked) => {
+      onUpdateChecked: (checked) => {
         setShowHidden(checked);
         setLastAction(`Hidden files: ${checked ? "Shown" : "Hidden"}`);
       },
     },
     {
-      type: "checkbox",
+      kind: "checkbox",
       label: "Compact view",
       checked: compactMode(),
-      onCheckedChange: (checked) => {
+      onUpdateChecked: (checked) => {
         setCompactMode(checked);
         setLastAction(`Compact view: ${checked ? "On" : "Off"}`);
       },
     },
-    { type: "separator" },
+    { kind: "separator" },
     {
       label: "Delete",
       icon: "i-lucide-trash",
       color: "error",
       kbds: ["Del"],
-      onSelect: () => setLastAction("Delete"),
+      onSelect: () => {
+        setLastAction("Delete");
+      },
     },
   ];
 
@@ -245,19 +253,25 @@ const testScenarios: TestScenario[] = [
                 {
                   label: "Open in Editor",
                   icon: "i-lucide-code",
-                  onSelect: () => setStatus("Opening document.tsx"),
+                  onSelect: () => {
+                    setStatus("Opening document.tsx");
+                  },
                 },
                 {
                   label: "Download",
                   icon: "download",
-                  onSelect: () => setStatus("Downloading document.tsx"),
+                  onSelect: () => {
+                    setStatus("Downloading document.tsx");
+                  },
                 },
-                { type: "separator" },
+                { kind: "separator" },
                 {
                   label: "Delete File",
                   icon: "i-lucide-trash",
                   color: "error",
-                  onSelect: () => setStatus("Deleted document.tsx"),
+                  onSelect: () => {
+                    setStatus("Deleted document.tsx");
+                  },
                 },
               ]}
             >
@@ -275,19 +289,25 @@ const testScenarios: TestScenario[] = [
                 {
                   label: "Preview Image",
                   icon: "i-lucide-eye",
-                  onSelect: () => setStatus("Previewing banner.png"),
+                  onSelect: () => {
+                    setStatus("Previewing banner.png");
+                  },
                 },
                 {
                   label: "Copy Image URL",
                   icon: "i-lucide-link",
-                  onSelect: () => setStatus("URL copied"),
+                  onSelect: () => {
+                    setStatus("URL copied");
+                  },
                 },
-                { type: "separator" },
+                { kind: "separator" },
                 {
                   label: "Move to Trash",
                   icon: "i-lucide-trash",
                   color: "error",
-                  onSelect: () => setStatus("Moved banner.png to trash"),
+                  onSelect: () => {
+                    setStatus("Moved banner.png to trash");
+                  },
                 },
               ]}
             >
@@ -322,28 +342,34 @@ const testScenarios: TestScenario[] = [
                   icon: "i-lucide-palette",
                   children: [
                     {
-                      type: "radio",
+                      kind: "radio",
                       label: "Light Theme",
                       value: "light",
                       group: "theme",
                       checked: selectedTheme() === "light",
-                      onSelect: () => setSelectedTheme("light"),
+                      onSelect: () => {
+                        setSelectedTheme("light");
+                      },
                     },
                     {
-                      type: "radio",
+                      kind: "radio",
                       label: "Dark Theme",
                       value: "dark",
                       group: "theme",
                       checked: selectedTheme() === "dark",
-                      onSelect: () => setSelectedTheme("dark"),
+                      onSelect: () => {
+                        setSelectedTheme("dark");
+                      },
                     },
                     {
-                      type: "radio",
+                      kind: "radio",
                       label: "System Match",
                       value: "system",
                       group: "theme",
                       checked: selectedTheme() === "system",
-                      onSelect: () => setSelectedTheme("system"),
+                      onSelect: () => {
+                        setSelectedTheme("system");
+                      },
                     },
                   ],
                 },
@@ -358,7 +384,7 @@ const testScenarios: TestScenario[] = [
                 },
               ],
             },
-            { type: "separator" },
+            { kind: "separator" },
             {
               label: "Quick Reload",
               icon: "rotate-cw",
@@ -414,7 +440,7 @@ const testScenarios: TestScenario[] = [
         items={[
           { label: "Account Settings", icon: "user" },
           { label: "Billing & Plans", icon: "i-lucide-credit-card" },
-          { type: "separator" },
+          { kind: "separator" },
           { label: "Log Out", icon: "i-lucide-log-out", color: "error" },
         ]}
       >
@@ -456,7 +482,7 @@ const testScenarios: TestScenario[] = [
             <span class="text-muted">#{args.index + 1}</span>
           </div>
         )}
-        items={[{ label: "First" }, { label: "Second" }, { type: "separator" }, { label: "Third" }]}
+        items={[{ label: "First" }, { label: "Second" }, { kind: "separator" }, { label: "Third" }]}
       >
         <div class="p-6 rounded-xl border border-default bg-elevated/10 text-center cursor-context-menu">
           <span class="text-xs text-muted font-mono">Right-click to see custom item markup</span>

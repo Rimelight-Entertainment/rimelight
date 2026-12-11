@@ -50,7 +50,7 @@
       "name": "open",
       "type": "bool",
       "default": false,
-      "description": "Controlled open state. Bind with `openChange`."
+      "description": "Controlled open state. Bind with `onUpdateOpen`."
     },
     {
       "name": "dismissible",
@@ -133,7 +133,7 @@
   "controlled": [
     {
       "prop": "open",
-      "event": "openChange",
+      "event": "updateOpen",
       "default": false
     }
   ],
@@ -145,7 +145,24 @@
       "actions": "flex items-center justify-between w-full"
     },
     "variants": {
-      "color": "auto"
+      "color": "auto",
+      "size": {
+        "xs": {
+          "root": "max-w-xs"
+        },
+        "sm": {
+          "root": "max-w-sm"
+        },
+        "md": {
+          "root": "max-w-lg"
+        },
+        "lg": {
+          "root": "max-w-2xl"
+        },
+        "xl": {
+          "root": "max-w-4xl"
+        }
+      }
     },
     "compoundVariants": [],
     "defaultVariants": {

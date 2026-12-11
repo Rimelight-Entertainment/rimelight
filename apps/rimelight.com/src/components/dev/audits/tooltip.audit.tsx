@@ -54,7 +54,7 @@ export const TooltipSandbox = (): JSX.Element => {
           body="Tooltip content"
           placement={placement()}
           open={open()}
-          onOpenChange={setOpen}
+          onUpdateOpen={setOpen}
         >
           <RLButton variant="outline">Hover or focus me</RLButton>
         </RLTooltip>
@@ -114,7 +114,7 @@ export const tooltipAudit: ComponentAuditDefinition = {
         <div class="flex flex-wrap gap-6 items-center">
           <For each={PLACEMENTS}>
             {(p) => (
-              <RLTooltip body={`Placement ${p}`} placement={p} defaultOpen>
+              <RLTooltip body={`Placement ${p}`} placement={p} open>
                 <RLButton variant="outline">{p}</RLButton>
               </RLTooltip>
             )}
@@ -124,10 +124,10 @@ export const tooltipAudit: ComponentAuditDefinition = {
     },
     {
       id: "default-open",
-      title: "defaultOpen",
+      title: "open",
       description: "Tooltip starts open and stays open until the trigger state changes.",
       render: () => (
-        <RLTooltip body="Starts open" defaultOpen>
+        <RLTooltip body="Starts open" open>
           <RLButton variant="outline">Trigger</RLButton>
         </RLTooltip>
       ),

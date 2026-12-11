@@ -34,20 +34,6 @@
       "description": "Disables the field and submission."
     },
     {
-      "name": "onValueChange",
-      "type": "string",
-      "default": null,
-      "description": "Called with the new text on every edit, including the clear after a submit.",
-      "tsType": "((value: string) => void) | undefined"
-    },
-    {
-      "name": "onSubmit",
-      "type": "string",
-      "default": null,
-      "description": "Called with the trimmed text when the prompt is submitted. Blank text is never submitted.",
-      "tsType": "((value: string) => void) | undefined"
-    },
-    {
       "name": "ariaLabel",
       "type": "string",
       "default": "Message",

@@ -9,11 +9,11 @@ import { RLAvatar } from "@rimelight/ui/components/avatar/RLAvatar.tsx";
 import { RLSearch } from "@rimelight/ui/components/search/RLSearch.tsx";
 import { RLDropdownMenu } from "@rimelight/ui/components/dropdown-menu/RLDropdownMenu.tsx";
 import { RLImage } from "@rimelight/ui/components/image/RLImage.tsx";
-import type { RLButtonProps } from "@rimelight/ui/components/button/button.types.ts";
+import type { ButtonWebProps } from "@rimelight/ui/components/button/button.types.ts";
 import type { RLLinkGroupProps } from "@rimelight/ui/components/link-group/link-group.types.ts";
 import { useShortcuts } from "@rimelight/ui/shortcuts";
 import type { NavigationMenuItem } from "@rimelight/ui/components/navigation-menu/navigation-menu.types.ts";
-import type { DropdownMenuItem } from "@rimelight/ui/components/dropdown-menu/dropdown-menu.types.ts";
+import type { MenuItem } from "@rimelight/ui/components/dropdown-menu/dropdown-menu.types.ts";
 import { t, getLocaleUrl } from "@rimelight/i18n";
 
 export interface AppHeaderProps {
@@ -364,7 +364,7 @@ export const AppHeader: Component<AppHeaderProps> = (props) => {
   const leftLinks = (): NavigationMenuItem[] => [
     {
       label: t("app.header.left-links.grand-tale.label"),
-      to: getLocaleUrl("/franchises/grand-tale"),
+      href: getLocaleUrl("/franchises/grand-tale"),
       panel: "grand-tale" as const,
       children: [
         {
@@ -372,27 +372,27 @@ export const AppHeader: Component<AppHeaderProps> = (props) => {
           children: [
             {
               label: t("app.header.link-groups.center.grand-tale.main.news"),
-              to: getLocaleUrl("/franchises/grand-tale/news"),
+              href: getLocaleUrl("/franchises/grand-tale/news"),
             },
             {
               label: t("app.header.link-groups.center.grand-tale.main.about"),
-              to: getLocaleUrl("/franchises/grand-tale/about"),
+              href: getLocaleUrl("/franchises/grand-tale/about"),
             },
             {
               label: t("app.header.link-groups.center.grand-tale.main.wiki"),
-              to: getLocaleUrl("/franchises/grand-tale/wiki"),
+              href: getLocaleUrl("/franchises/grand-tale/wiki"),
             },
             {
               label: t("app.header.link-groups.center.grand-tale.main.guides"),
-              to: getLocaleUrl("/franchises/grand-tale/guides"),
+              href: getLocaleUrl("/franchises/grand-tale/guides"),
             },
             {
               label: t("app.header.link-groups.center.grand-tale.main.forums"),
-              to: getLocaleUrl("/franchises/grand-tale/forums"),
+              href: getLocaleUrl("/franchises/grand-tale/forums"),
             },
             {
               label: t("app.header.link-groups.center.grand-tale.main.leaderboards"),
-              to: getLocaleUrl("/franchises/grand-tale/leaderboards"),
+              href: getLocaleUrl("/franchises/grand-tale/leaderboards"),
             },
           ],
         },
@@ -401,15 +401,15 @@ export const AppHeader: Component<AppHeaderProps> = (props) => {
           children: [
             {
               label: t("app.header.link-groups.center.grand-tale.series.children-of-the-light"),
-              to: getLocaleUrl("/franchises/grand-tale/wiki/series/children-of-the-light"),
+              href: getLocaleUrl("/franchises/grand-tale/wiki/series/children-of-the-light"),
             },
             {
               label: t("app.header.link-groups.center.grand-tale.series.grand-academy"),
-              to: getLocaleUrl("/franchises/grand-tale/wiki/series/grand-academy"),
+              href: getLocaleUrl("/franchises/grand-tale/wiki/series/grand-academy"),
             },
             {
               label: t("app.header.link-groups.center.grand-tale.series.goldy-adventures"),
-              to: getLocaleUrl("/franchises/grand-tale/wiki/series/goldy-adventures"),
+              href: getLocaleUrl("/franchises/grand-tale/wiki/series/goldy-adventures"),
             },
           ],
         },
@@ -418,7 +418,7 @@ export const AppHeader: Component<AppHeaderProps> = (props) => {
           children: [
             {
               label: t("app.header.link-groups.center.grand-tale.books.the-first-tale"),
-              to: getLocaleUrl("/franchises/grand-tale/wiki/books/the-first-tale"),
+              href: getLocaleUrl("/franchises/grand-tale/wiki/books/the-first-tale"),
             },
           ],
         },
@@ -427,7 +427,7 @@ export const AppHeader: Component<AppHeaderProps> = (props) => {
           children: [
             {
               label: t("app.header.link-groups.center.grand-tale.comics.ori-friends"),
-              to: getLocaleUrl("/franchises/grand-tale/wiki/comics/ori-and-friends"),
+              href: getLocaleUrl("/franchises/grand-tale/wiki/comics/ori-and-friends"),
             },
           ],
         },
@@ -442,11 +442,11 @@ export const AppHeader: Component<AppHeaderProps> = (props) => {
           children: [
             {
               label: t("app.header.link-groups.center.community.forums.rimelight"),
-              to: getLocaleUrl("/forums/rimelight"),
+              href: getLocaleUrl("/forums/rimelight"),
             },
             {
               label: t("app.header.link-groups.center.community.forums.grand-tale"),
-              to: getLocaleUrl("/forums/grand-tale"),
+              href: getLocaleUrl("/forums/grand-tale"),
             },
           ],
         },
@@ -455,7 +455,7 @@ export const AppHeader: Component<AppHeaderProps> = (props) => {
           children: [
             {
               label: t("app.header.link-groups.center.community.events.lightcon"),
-              to: getLocaleUrl("/events/lightcon"),
+              href: getLocaleUrl("/events/lightcon"),
             },
           ],
         },
@@ -463,7 +463,7 @@ export const AppHeader: Component<AppHeaderProps> = (props) => {
     },
     {
       label: t("app.header.left-links.company.label"),
-      to: getLocaleUrl("/company"),
+      href: getLocaleUrl("/company"),
       panel: "company" as const,
       children: [
         {
@@ -471,11 +471,11 @@ export const AppHeader: Component<AppHeaderProps> = (props) => {
           children: [
             {
               label: t("app.header.link-groups.center.company.main.studio.about-us"),
-              to: getLocaleUrl("/company/about"),
+              href: getLocaleUrl("/company/about"),
             },
             {
               label: t("app.header.link-groups.center.company.main.studio.partnerships"),
-              to: getLocaleUrl("/company/studio/partnerships"),
+              href: getLocaleUrl("/company/studio/partnerships"),
             },
           ],
         },
@@ -484,11 +484,11 @@ export const AppHeader: Component<AppHeaderProps> = (props) => {
           children: [
             {
               label: t("app.header.link-groups.center.company.main.careers.life"),
-              to: getLocaleUrl("/company/careers/culture"),
+              href: getLocaleUrl("/company/careers/culture"),
             },
             {
               label: t("app.header.link-groups.center.company.main.careers.jobs"),
-              to: getLocaleUrl("/company/careers"),
+              href: getLocaleUrl("/company/careers"),
             },
           ],
         },
@@ -497,7 +497,7 @@ export const AppHeader: Component<AppHeaderProps> = (props) => {
           children: [
             {
               label: t("app.header.link-groups.center.company.main.news.blog"),
-              to: getLocaleUrl("/company/blog"),
+              href: getLocaleUrl("/company/blog"),
             },
           ],
         },
@@ -506,7 +506,7 @@ export const AppHeader: Component<AppHeaderProps> = (props) => {
           children: [
             {
               label: t("app.header.link-groups.right.company.resources.docs"),
-              to: getLocaleUrl("/company/docs"),
+              href: getLocaleUrl("/company/docs"),
             },
           ],
         },
@@ -514,27 +514,27 @@ export const AppHeader: Component<AppHeaderProps> = (props) => {
     },
     {
       label: t("app.header.left-links.store.label"),
-      to: getLocaleUrl("/store"),
+      href: getLocaleUrl("/store"),
       panel: "store" as const,
       children: [
         {
           label: t("app.header.link-groups.center.store.main.digital-goods.title"),
-          to: getLocaleUrl("/store/digital"),
+          href: getLocaleUrl("/store/digital"),
         },
         {
           label: t("app.header.link-groups.center.store.main.deals.title"),
           children: [
             {
               label: t("app.header.link-groups.center.store.main.deals.new-releases"),
-              to: getLocaleUrl("/store/deals/new"),
+              href: getLocaleUrl("/store/deals/new"),
             },
             {
               label: t("app.header.link-groups.center.store.main.deals.sales"),
-              to: getLocaleUrl("/store/deals/sales"),
+              href: getLocaleUrl("/store/deals/sales"),
             },
             {
               label: t("app.header.link-groups.center.store.main.deals.bundles"),
-              to: getLocaleUrl("/store/deals/bundles"),
+              href: getLocaleUrl("/store/deals/bundles"),
             },
           ],
         },
@@ -543,15 +543,15 @@ export const AppHeader: Component<AppHeaderProps> = (props) => {
           children: [
             {
               label: t("app.header.link-groups.center.store.main.clothing.headwear"),
-              to: getLocaleUrl("/store/clothing/headwear"),
+              href: getLocaleUrl("/store/clothing/headwear"),
             },
             {
               label: t("app.header.link-groups.center.store.main.clothing.tops"),
-              to: getLocaleUrl("/store/clothing/tops"),
+              href: getLocaleUrl("/store/clothing/tops"),
             },
             {
               label: t("app.header.link-groups.center.store.main.clothing.bottoms"),
-              to: getLocaleUrl("/store/clothing/bottoms"),
+              href: getLocaleUrl("/store/clothing/bottoms"),
             },
           ],
         },
@@ -560,15 +560,15 @@ export const AppHeader: Component<AppHeaderProps> = (props) => {
           children: [
             {
               label: t("app.header.link-groups.center.store.main.accessories.jewelry"),
-              to: getLocaleUrl("/store/accessories/jewelry"),
+              href: getLocaleUrl("/store/accessories/jewelry"),
             },
             {
               label: t("app.header.link-groups.center.store.main.accessories.pins-patches"),
-              to: getLocaleUrl("/store/merch/pins"),
+              href: getLocaleUrl("/store/merch/pins"),
             },
             {
               label: t("app.header.link-groups.center.store.main.accessories.keychains"),
-              to: getLocaleUrl("/store/accessories/keychains"),
+              href: getLocaleUrl("/store/accessories/keychains"),
             },
           ],
         },
@@ -577,7 +577,7 @@ export const AppHeader: Component<AppHeaderProps> = (props) => {
           children: [
             {
               label: t("app.header.link-groups.center.store.main.apparel.bottles-mugs"),
-              to: getLocaleUrl("/store/apparel/bottles-mugs"),
+              href: getLocaleUrl("/store/apparel/bottles-mugs"),
             },
           ],
         },
@@ -586,11 +586,11 @@ export const AppHeader: Component<AppHeaderProps> = (props) => {
           children: [
             {
               label: t("app.header.link-groups.center.store.main.collectibles.figurines-statues"),
-              to: getLocaleUrl("/store/collectibles/figurines"),
+              href: getLocaleUrl("/store/collectibles/figurines"),
             },
             {
               label: t("app.header.link-groups.center.store.main.collectibles.plushies"),
-              to: getLocaleUrl("/store/merch/plushies"),
+              href: getLocaleUrl("/store/merch/plushies"),
             },
           ],
         },
@@ -599,15 +599,15 @@ export const AppHeader: Component<AppHeaderProps> = (props) => {
           children: [
             {
               label: t("app.header.link-groups.center.store.main.art.posters-prints"),
-              to: getLocaleUrl("/store/merch/posters"),
+              href: getLocaleUrl("/store/merch/posters"),
             },
             {
               label: t("app.header.link-groups.center.store.main.art.comics-books"),
-              to: getLocaleUrl("/store/art/books"),
+              href: getLocaleUrl("/store/art/books"),
             },
             {
               label: t("app.header.link-groups.center.store.main.art.physical-games"),
-              to: getLocaleUrl("/store/art/games"),
+              href: getLocaleUrl("/store/art/games"),
             },
           ],
         },
@@ -615,7 +615,7 @@ export const AppHeader: Component<AppHeaderProps> = (props) => {
     },
   ];
 
-  const actions = (): RLButtonProps[] => [
+  const actions = (): ButtonWebProps[] => [
     {
       color: "neutral",
       variant: "outline",
@@ -630,11 +630,11 @@ export const AppHeader: Component<AppHeaderProps> = (props) => {
     },
   ];
 
-  const userDropdownItems = (): DropdownMenuItem[] =>
+  const userDropdownItems = (): MenuItem[] =>
     props.session
       ? [
           {
-            type: "label",
+            kind: "group",
             label:
               currentUser()?.tag && currentUser()?.tag !== "0000"
                 ? `${currentUser()?.name} #${currentUser()?.tag}`
@@ -656,7 +656,7 @@ export const AppHeader: Component<AppHeaderProps> = (props) => {
             href: getLocaleUrl("/dashboard/settings"),
           },
           {
-            type: "separator",
+            kind: "separator",
           },
           {
             label: t("app.header.user.dropdown.sign-out"),

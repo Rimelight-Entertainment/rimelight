@@ -12,13 +12,13 @@
       "name": "open",
       "type": "bool",
       "default": false,
-      "description": "Controlled open state. Bind with `openChange`."
+      "description": "Controlled open state. Bind with `onUpdateOpen`."
     },
     {
       "name": "query",
       "type": "string",
       "default": "",
-      "description": "Search text. Controlled: bind with `queryChange`."
+      "description": "Search text. Controlled: bind with `onUpdateQuery`."
     },
     {
       "name": "items",
@@ -55,48 +55,13 @@
     {
       "name": "CommandItem",
       "fields": [
-        [
-          "value",
-          "string",
-          "",
-          "Identifier passed to `select`."
-        ],
-        [
-          "label",
-          "string",
-          "",
-          "Visible text."
-        ],
-        [
-          "icon",
-          "icon",
-          "",
-          "Icon before the label."
-        ],
-        [
-          "description",
-          "string",
-          "",
-          "Second line."
-        ],
-        [
-          "group",
-          "string",
-          "",
-          "Heading the item is listed under. Empty means no group."
-        ],
-        [
-          "kbds",
-          "[string]",
-          [],
-          "Keyboard shortcut keys shown at the end."
-        ],
-        [
-          "disabled",
-          "bool",
-          false,
-          "Not selectable."
-        ]
+        ["value", "string", "", "Identifier passed to `select`."],
+        ["label", "string", "", "Visible text."],
+        ["icon", "icon", "", "Icon before the label."],
+        ["description", "string", "", "Second line."],
+        ["group", "string", "", "Heading the item is listed under. Empty means no group."],
+        ["kbds", "[string]", [], "Keyboard shortcut keys shown at the end."],
+        ["disabled", "bool", false, "Not selectable."]
       ]
     }
   ],
@@ -129,36 +94,25 @@
   "controlled": [
     {
       "prop": "open",
-      "event": "openChange",
+      "event": "updateOpen",
       "default": false
     },
     {
       "prop": "query",
-      "event": "queryChange",
+      "event": "updateQuery",
       "default": ""
     }
   ],
-  "parts": [
-    "CommandItemRow: one row of the list (label, description, shortcut keys)."
-  ],
+  "parts": ["CommandItemRow: one row of the list (label, description, shortcut keys)."],
   "theme": {
-    "slots": [
-      "root"
-    ],
+    "slots": ["root"],
     "base": {},
     "variants": {},
     "compoundVariants": [],
     "defaultVariants": {}
   },
   "seed": {
-    "slintProps": [
-      "query",
-      "rows",
-      "highlight",
-      "empty-text",
-      "search-label",
-      "panel-width"
-    ],
+    "slintProps": ["query", "rows", "highlight", "empty-text", "search-label", "panel-width"],
     "notes": "Web dashboard-search and its trigger are merged here. Slint Ctrl+K opens from any focus."
   }
 }

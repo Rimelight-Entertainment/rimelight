@@ -1,0 +1,7 @@
+// BEGIN GENERATED from spec/components/Tile.json (packages/design/generate.ts). Do not edit.
+/**
+ * Props of `Tile`, generated from spec/components/Tile.json.
+ * Every prop is optional. An unset prop takes its `@default`.
+ */
+export interface TileProps {}
+// END GENERATED from spec/components/Tile.json

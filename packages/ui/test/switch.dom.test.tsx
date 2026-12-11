@@ -23,38 +23,38 @@ afterEach(() => {
 });
 
 describe("RLSwitch — DOM behavior", () => {
-  it("starts on when defaultChecked is set", () => {
-    expect(checkbox(mount(() => <RLSwitch defaultChecked />)).checked).toBe(true);
+  it("starts on when checked is set", () => {
+    expect(checkbox(mount(() => <RLSwitch checked />)).checked).toBe(true);
   });
 
   it("reflects a controlled checked value", () => {
     expect(checkbox(mount(() => <RLSwitch checked />)).checked).toBe(true);
   });
 
-  it("reports toggles through onValueChange and onChange", () => {
-    const onValueChange = vi.fn();
+  it("reports toggles through onUpdateValue and onChange", () => {
+    const onUpdateValue = vi.fn();
     const onChange = vi.fn();
     const el = checkbox(
-      mount(() => <RLSwitch onValueChange={onValueChange} onChange={onChange} />),
+      mount(() => <RLSwitch onUpdateValue={onUpdateValue} onChange={onChange} />),
     );
 
     el.checked = true;
     el.dispatchEvent(new Event("change"));
 
-    expect(onValueChange).toHaveBeenCalledWith(true);
+    expect(onUpdateValue).toHaveBeenCalledWith(true);
     expect(onChange).toHaveBeenCalledTimes(1);
   });
 
   it("tracks state across successive toggles when uncontrolled", () => {
-    const onValueChange = vi.fn();
-    const el = checkbox(mount(() => <RLSwitch onValueChange={onValueChange} />));
+    const onUpdateValue = vi.fn();
+    const el = checkbox(mount(() => <RLSwitch onUpdateValue={onUpdateValue} />));
 
     el.checked = true;
     el.dispatchEvent(new Event("change"));
     el.checked = false;
     el.dispatchEvent(new Event("change"));
 
-    expect(onValueChange.mock.calls.map((call) => call[0])).toEqual([true, false]);
+    expect(onUpdateValue.mock.calls.map((call) => call[0])).toEqual([true, false]);
   });
 
   it("disables the checkbox input", () => {

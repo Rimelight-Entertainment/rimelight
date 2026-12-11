@@ -2,7 +2,7 @@ import { describe, it, expect } from "vite-plus/test";
 
 import { RLTable } from "../src/components/table/RLTable";
 import { renderSolid } from "./utils/normalize";
-import type { TableApi, TableColumn, TableRow } from "../src/components/table/table.types";
+import type { TableApi, WebTableColumn, WebTableRow } from "../src/components/table/table.types";
 
 describe("RLTable Theme & Logic Suite", () => {
   describe("RLTable Rendering & Features", () => {
@@ -12,7 +12,7 @@ describe("RLTable Theme & Logic Suite", () => {
       { id: "3", name: "Charlie", role: "Developer", score: 88, details: { team: "UI" } },
     ];
 
-    const columns: TableColumn<(typeof sampleData)[0]>[] = [
+    const columns: WebTableColumn<(typeof sampleData)[0]>[] = [
       { accessorKey: "id", header: "ID" },
       { accessorKey: "name", header: "Name" },
       { accessorKey: "role", header: "Role" },
@@ -69,14 +69,14 @@ describe("RLTable Theme & Logic Suite", () => {
       expect(html).toContain('data-depth="1"');
     });
 
-    it("renders per-column cell overrides from TableColumn.cell", () => {
+    it("renders per-column cell overrides from WebTableColumn.cell", () => {
       const html = renderSolid(RLTable, {
         data: sampleData,
         columns: [
           {
             accessorKey: "name",
             header: "Name",
-            cell: ({ row }: { row: TableRow<(typeof sampleData)[0]> }) =>
+            cell: ({ row }: { row: WebTableRow<(typeof sampleData)[0]> }) =>
               row.original.name.toUpperCase(),
           },
         ],
@@ -221,13 +221,13 @@ describe("RLTable Theme & Logic Suite", () => {
     });
 
     it("renders actions dropdown column cleanly from actions property", () => {
-      const actionsCols: TableColumn<any>[] = [
+      const actionsCols: WebTableColumn<any>[] = [
         { accessorKey: "name", header: "Name" },
         {
           id: "actions",
           actions: (row) => [
             { label: "Edit", icon: "i-lucide-pencil", href: `/edit/${row.original.id}` },
-            { type: "separator" },
+            { kind: "separator" },
             { label: "Delete", icon: "i-lucide-trash-2", color: "error" },
           ],
         },
@@ -244,7 +244,7 @@ describe("RLTable Theme & Logic Suite", () => {
       const html = renderSolid(RLTable, {
         data: sampleData,
         columns: [{ accessorKey: "name", header: "Name" }],
-        actions: (row: TableRow<{ id: number }>) => [
+        actions: (row: WebTableRow<{ id: number }>) => [
           { label: "View Profile", href: `/profile/${row.original.id}` },
         ],
       });

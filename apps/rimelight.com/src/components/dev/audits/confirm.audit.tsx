@@ -85,7 +85,7 @@ export const ConfirmSandbox = (): JSX.Element => {
       <div class="space-y-3">
         <RLConfirm
           open={open()}
-          onOpenChange={setOpen}
+          onUpdateOpen={setOpen}
           color={variant() === "destructive" ? "error" : "primary"}
           title={title()}
           description={description()}
@@ -135,22 +135,22 @@ export const confirmAudit: ComponentAuditDefinition = {
       description:
         "Standard confirmation with primary CTA and destructive confirmation with error styled CTA.",
       render: () => {
-        const [defaultOpen, setDefaultOpen] = createSignal(false);
+        const [open, setOpen] = createSignal(false);
         const [destructOpen, setDestructOpen] = createSignal(false);
         return (
           <div class="flex flex-wrap gap-4 items-center">
-            <RLButton variant="outline" onClick={() => setDefaultOpen(true)}>
+            <RLButton variant="outline" onClick={() => setOpen(true)}>
               Standard Confirmation
             </RLButton>
             <RLConfirm
-              open={defaultOpen()}
-              onOpenChange={setDefaultOpen}
+              open={open()}
+              onUpdateOpen={setOpen}
               color="primary"
               title={"Publish Changes?"}
               description="Your drafted changes will immediately go live to all visitors."
               actionLabel="Publish Now"
-              onConfirm={() => setDefaultOpen(false)}
-              onCancel={() => setDefaultOpen(false)}
+              onConfirm={() => setOpen(false)}
+              onCancel={() => setOpen(false)}
             />
 
             <RLButton color="error" onClick={() => setDestructOpen(true)}>
@@ -158,7 +158,7 @@ export const confirmAudit: ComponentAuditDefinition = {
             </RLButton>
             <RLConfirm
               open={destructOpen()}
-              onOpenChange={setDestructOpen}
+              onUpdateOpen={setDestructOpen}
               color="error"
               title={"Delete Repository?"}
               description="This will immediately and irreversibly delete the repository and all branches."
@@ -180,7 +180,7 @@ export const confirmAudit: ComponentAuditDefinition = {
           <div>
             <RLConfirm
               open={open()}
-              onOpenChange={setOpen}
+              onUpdateOpen={setOpen}
               triggerLabel="Open with children"
               title="Review details"
               onConfirm={() => setOpen(false)}
@@ -202,7 +202,7 @@ export const confirmAudit: ComponentAuditDefinition = {
           <div>
             <RLConfirm
               open={open()}
-              onOpenChange={setOpen}
+              onUpdateOpen={setOpen}
               title="Archive project?"
               onConfirm={() => setOpen(false)}
               onCancel={() => setOpen(false)}
@@ -226,7 +226,7 @@ export const confirmAudit: ComponentAuditDefinition = {
           <div>
             <RLConfirm
               open={open()}
-              onOpenChange={setOpen}
+              onUpdateOpen={setOpen}
               triggerLabel="Open title slot"
               titleSlot={() => (
                 <span class="text-error font-bold">{"⚠️ Warning: Sensitive Action"}</span>
@@ -250,7 +250,7 @@ export const confirmAudit: ComponentAuditDefinition = {
           <div>
             <RLConfirm
               open={open()}
-              onOpenChange={setOpen}
+              onUpdateOpen={setOpen}
               triggerLabel="Open description slot"
               title="Export data?"
               descriptionSlot={() => (
@@ -275,7 +275,7 @@ export const confirmAudit: ComponentAuditDefinition = {
           <div>
             <RLConfirm
               open={open()}
-              onOpenChange={setOpen}
+              onUpdateOpen={setOpen}
               triggerLabel="Open footer slot"
               title="Acknowledge notice"
               footerSlot={() => (

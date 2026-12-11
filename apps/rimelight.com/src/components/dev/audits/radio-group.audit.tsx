@@ -44,7 +44,7 @@ export const RadioGroupSandbox = (): JSX.Element => {
         <RLRadioGroup
           items={PLANS}
           value={value()}
-          onValueChange={setValue}
+          onUpdateValue={setValue}
           orientation={orientation()}
           disabled={disabled()}
           aria-label="Plan"
@@ -74,7 +74,7 @@ export const radioGroupAudit: ComponentAuditDefinition = {
             { value: "a", label: "Option A" },
             { value: "b", label: "Option B" },
           ]}
-          defaultValue="a"
+          value="a"
           aria-label="Labels"
         />
       ),
@@ -83,7 +83,7 @@ export const radioGroupAudit: ComponentAuditDefinition = {
       id: "description-slot",
       title: "Description slot",
       description: "Each item shows a label and description in the body slot.",
-      render: () => <RLRadioGroup items={PLANS} defaultValue="free" aria-label="Descriptions" />,
+      render: () => <RLRadioGroup items={PLANS} value="free" aria-label="Descriptions" />,
     },
     {
       id: "horizontal",
@@ -97,7 +97,7 @@ export const radioGroupAudit: ComponentAuditDefinition = {
             { value: "lg", label: "Large" },
           ]}
           orientation="horizontal"
-          defaultValue="md"
+          value="md"
           aria-label="Size"
         />
       ),
@@ -106,7 +106,7 @@ export const radioGroupAudit: ComponentAuditDefinition = {
       id: "disabled-item",
       title: "Disabled item",
       description: "One item is disabled and cannot be selected.",
-      render: () => <RLRadioGroup items={PLANS} defaultValue="pro" aria-label="Disabled item" />,
+      render: () => <RLRadioGroup items={PLANS} value="pro" aria-label="Disabled item" />,
     },
   ],
   checklist: [

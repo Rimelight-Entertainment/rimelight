@@ -153,13 +153,6 @@
       "default": null,
       "description": "Accessible name for the slider handle.",
       "tsType": "string"
-    },
-    {
-      "name": "onValueChange",
-      "type": "string",
-      "default": null,
-      "description": "Callback fired when the value changes.",
-      "tsType": "(value: number) => void"
     }
   ],
   "slots": [

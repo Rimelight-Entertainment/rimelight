@@ -20,14 +20,14 @@ afterEach(() => {
 
 describe("RLDashboardSidebar", () => {
   it("closes the mobile drawer when the overlay is clicked", () => {
-    const onOpenMobileChange = vi.fn();
+    const onUpdateOpenMobile = vi.fn();
     const container = mount(() => (
-      <RLDashboardSidebar openMobile onOpenMobileChange={onOpenMobileChange}>
+      <RLDashboardSidebar openMobile onUpdateOpenMobile={onUpdateOpenMobile}>
         x
       </RLDashboardSidebar>
     ));
     (container.querySelector("[data-slot='overlay']") as HTMLElement).click();
     flush();
-    expect(onOpenMobileChange).toHaveBeenCalledWith(false);
+    expect(onUpdateOpenMobile).toHaveBeenCalledWith(false);
   });
 });

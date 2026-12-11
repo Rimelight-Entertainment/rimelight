@@ -5,7 +5,7 @@ import { RLChatReasoningTheme } from "../../themes.generated";
 import { uiT } from "../../locale";
 import { RLChatShimmer } from "../chat-shimmer/RLChatShimmer";
 
-const OMIT_KEYS = ["label", "streaming", "defaultOpen"] as const;
+const OMIT_KEYS = ["label", "streaming"] as const;
 
 export const RLChatReasoning: Component<RLChatReasoningProps> = (props) => {
   const { Tag, classes, rest, children, theme } = RLChatReasoningTheme.setup(props, {
@@ -18,7 +18,7 @@ export const RLChatReasoning: Component<RLChatReasoningProps> = (props) => {
       data-slot="root"
       data-theme={theme()}
       data-streaming={props.streaming ? "" : undefined}
-      open={props.defaultOpen}
+      open={props.open}
       class={classes().root}
       {...rest}
     >

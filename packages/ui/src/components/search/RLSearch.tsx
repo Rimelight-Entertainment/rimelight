@@ -15,8 +15,8 @@ import { renderSlot } from "../../slot";
 export const RLSearch: Component<RLSearchProps> = (props) => {
   const [open, setOpen] = createControllable<boolean>(
     () => props.open,
-    props.defaultOpen ?? false,
-    (next) => props.onOpenChange?.(next),
+    false,
+    (next) => props.onUpdateOpen?.(next),
   );
 
   const {
@@ -28,15 +28,7 @@ export const RLSearch: Component<RLSearchProps> = (props) => {
     slots,
     theme,
   } = RLSearchTheme.setup(props, {
-    omit: [
-      "id",
-      "endpoint",
-      "placeholder",
-      "messages",
-      "open",
-      "defaultOpen",
-      "onOpenChange",
-    ] as const,
+    omit: ["id", "endpoint", "placeholder", "messages", "open", "onUpdateOpen"] as const,
     slots: ["triggerSlot"] as const,
   });
 

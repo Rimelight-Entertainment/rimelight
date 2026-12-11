@@ -32,13 +32,13 @@ afterEach(() => {
 });
 
 describe("RLThemeSelector interactions", () => {
-  it("applies a chosen theme, reports it through onValueChange, and persists it", () => {
-    const onValueChange = vi.fn();
-    const container = mount(() => <RLThemeSelector onValueChange={onValueChange} />);
+  it("applies a chosen theme, reports it through onUpdateValue, and persists it", () => {
+    const onUpdateValue = vi.fn();
+    const container = mount(() => <RLThemeSelector onUpdateValue={onUpdateValue} />);
 
     choose(container, "dark");
 
-    expect(onValueChange).toHaveBeenCalledWith("dark");
+    expect(onUpdateValue).toHaveBeenCalledWith("dark");
     expect(root(container)?.getAttribute("data-state")).toBe("dark");
     expect(document.documentElement.getAttribute("data-theme")).toBe("dark");
     expect(document.cookie).toContain("dark");

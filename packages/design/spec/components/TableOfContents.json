@@ -71,8 +71,13 @@
     },
     "variants": {
       "depth": {
-        "2": { "bodyLink": "text-ink font-medium" },
-        "3": { "item": "ps-6", "bodyItem": "ps-4" }
+        "2": {
+          "bodyLink": "text-ink font-medium"
+        },
+        "3": {
+          "item": "ps-6",
+          "bodyItem": "ps-4"
+        }
       }
     },
     "compoundVariants": [],
@@ -81,5 +86,30 @@
   "seed": {
     "slintProps": [],
     "notes": "Web-only heading index."
-  }
+  },
+  "model": [
+    {
+      "name": "TableOfContentsHeading",
+      "fields": [
+        {
+          "name": "depth",
+          "type": "int",
+          "description": "Heading level, 1 to 6.",
+          "required": true
+        },
+        {
+          "name": "slug",
+          "type": "string",
+          "description": "Anchor id of the heading.",
+          "required": true
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "description": "Heading text.",
+          "required": true
+        }
+      ]
+    }
+  ]
 }

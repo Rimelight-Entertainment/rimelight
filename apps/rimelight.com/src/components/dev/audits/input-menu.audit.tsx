@@ -38,7 +38,7 @@ export const InputMenuSandbox = (): JSX.Element => {
         label="Department"
         items={objectItems}
         value={value()}
-        onValueChange={setValue}
+        onUpdateValue={setValue}
         size={size()}
         disabled={disabled()}
         placeholder="Choose a department"
@@ -90,21 +90,16 @@ export const inputMenuAudit: ComponentAuditDefinition = {
     },
     {
       id: "default-value",
-      title: "defaultValue (uncontrolled)",
+      title: "value (uncontrolled)",
       description: "Initial value without a controlled value prop.",
       render: () => (
-        <RLInputMenu
-          label="Team"
-          items={objectItems}
-          defaultValue="marketing"
-          aria-label="Default team"
-        />
+        <RLInputMenu label="Team" items={objectItems} value="marketing" aria-label="Default team" />
       ),
     },
     {
       id: "controlled",
-      title: "value with onValueChange",
-      description: "Controlled value. onValueChange receives the selected value.",
+      title: "value with onUpdateValue",
+      description: "Controlled value. onUpdateValue receives the selected value.",
       render: () => {
         const [value, setValue] = createSignal<string | undefined>("engineering");
         return (
@@ -113,7 +108,7 @@ export const inputMenuAudit: ComponentAuditDefinition = {
               label="Team"
               items={objectItems}
               value={value()}
-              onValueChange={setValue}
+              onUpdateValue={setValue}
               aria-label="Controlled team"
             />
             <span class="text-xs">{value() ?? "none"}</span>

@@ -52,7 +52,7 @@ export const SearchSandbox = (): JSX.Element => {
 
       {/* Preview Area */}
       <div class="p-8 rounded-xl border border-default bg-elevated/10 flex flex-wrap items-center justify-center gap-6">
-        <RLSearch endpoint={endpoint()} open={open()} onOpenChange={setOpen} />
+        <RLSearch endpoint={endpoint()} open={open()} onUpdateOpen={setOpen} />
       </div>
     </div>
   );
@@ -110,9 +110,9 @@ export const searchAudit: ComponentAuditDefinition = {
     },
     {
       id: "default-open",
-      title: "defaultOpen",
+      title: "open",
       description: "Modal starts open. Escape or the close control dismisses it.",
-      render: () => <RLSearch defaultOpen>Starts open</RLSearch>,
+      render: () => <RLSearch open>Starts open</RLSearch>,
     },
   ],
 };

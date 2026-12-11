@@ -12,15 +12,9 @@ export type RLSliderProps = Omit<
    */
   value?: number | undefined;
   /**
-   * Initial value when uncontrolled.
-   *
-   * @default min
-   */
-  defaultValue?: number | undefined;
-  /**
    * Called with the next value on each change.
    */
-  onValueChange?: (value: number) => void;
+  onUpdateValue?: (value: number) => void;
   /**
    * Smallest selectable value.
    *
@@ -76,3 +70,87 @@ export type RLSliderProps = Omit<
    */
   "aria-describedby"?: string;
 };
+
+// BEGIN GENERATED from spec/components/Slider.json (packages/design/generate.ts). Do not edit.
+/**
+ * Props of `Slider`, generated from spec/components/Slider.json.
+ * Every prop is optional. An unset prop takes its `@default`.
+ */
+export interface SliderProps {
+  /**
+   * Current value. Controlled with `onUpdateValue`.
+   * @default 0
+   */
+  value?: number | undefined;
+  /**
+   * Lowest value.
+   * @default 0
+   */
+  min?: number | undefined;
+  /**
+   * Highest value.
+   * @default 100
+   */
+  max?: number | undefined;
+  /**
+   * Step size.
+   * @default 1
+   */
+  step?: number | undefined;
+  /**
+   * Direction.
+   * @default "horizontal"
+   */
+  orientation?: "horizontal" | "vertical" | undefined;
+  /**
+   * Palette for the filled track.
+   * @default "primary"
+   */
+  color?:
+    | "neutral"
+    | "primary"
+    | "secondary"
+    | "info"
+    | "success"
+    | "warning"
+    | "error"
+    | "commentary"
+    | "ideation"
+    | "source"
+    | (string & {})
+    | undefined;
+  /**
+   * Form field name.
+   * @default ""
+   */
+  name?: string | undefined;
+  /**
+   * Shows the current value next to the slider.
+   * @default false
+   */
+  showValue?: boolean | undefined;
+  /**
+   * Unit shown after the value (for example "%").
+   * @default ""
+   */
+  valueSuffix?: string | undefined;
+  /**
+   * Blocks interaction.
+   * @default false
+   */
+  disabled?: boolean | undefined;
+  /**
+   * Accessible name.
+   * @default ""
+   */
+  ariaLabel?: string | undefined;
+  /**
+   * Fires while dragging.
+   */
+  onUpdateValue?: ((value: number) => void) | undefined;
+  /**
+   * Fires when the user releases the thumb.
+   */
+  onValueCommit?: ((value: number) => void) | undefined;
+}
+// END GENERATED from spec/components/Slider.json

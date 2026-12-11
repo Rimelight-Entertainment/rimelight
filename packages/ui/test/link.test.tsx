@@ -27,22 +27,24 @@ describe("RLLink", () => {
       expect(container.querySelector("[data-slot='label']")?.textContent).toContain("Docs");
     });
 
-    it("sets aria-current when active, using the current value", () => {
+    it("sets aria-current to currentType when current", () => {
       const container = mountComponent(() => (
-        <RLLink href="/docs" localize={false} label="Docs" active current="step" />
+        <RLLink href="/docs" localize={false} label="Docs" current currentType="step" />
       ));
       expect(anchorOf(container).getAttribute("aria-current")).toBe("step");
     });
 
-    it("defaults aria-current to page when active", () => {
+    it("defaults aria-current to page when current", () => {
       const container = mountComponent(() => (
-        <RLLink href="/docs" localize={false} label="Docs" active />
+        <RLLink href="/docs" localize={false} label="Docs" current />
       ));
       expect(anchorOf(container).getAttribute("aria-current")).toBe("page");
     });
 
-    it("omits aria-current when not active", () => {
-      const container = mountComponent(() => <RLLink href="/docs" localize={false} label="Docs" />);
+    it("omits aria-current when not current, even when active", () => {
+      const container = mountComponent(() => (
+        <RLLink href="/docs" localize={false} label="Docs" active />
+      ));
       expect(anchorOf(container).hasAttribute("aria-current")).toBe(false);
     });
   });

@@ -1,5 +1,5 @@
 import { describe, it, expect, afterEach } from "vite-plus/test";
-import { flush } from "solid-js";
+import { createSignal, flush } from "solid-js";
 import { render } from "@solidjs/web";
 import { RLPopover } from "../src/components/popover/RLPopover";
 
@@ -65,9 +65,9 @@ describe("RLPopover", () => {
       expect(root.textContent).not.toContain("Body text");
     });
 
-    it("shows the children when defaultOpen is set", () => {
+    it("shows the children when open is set", () => {
       const root = mount(() => (
-        <RLPopover defaultOpen>
+        <RLPopover open>
           <span>Body text</span>
         </RLPopover>
       ));
@@ -86,10 +86,10 @@ describe("RLPopover", () => {
       expect(content(root)).toBeNull();
     });
 
-    it("reports open state changes through onOpenChange", () => {
+    it("reports open state changes through onUpdateOpen", () => {
       const changes: boolean[] = [];
       const root = mount(() => (
-        <RLPopover triggerLabel="Open" onOpenChange={(open) => changes.push(open)}>
+        <RLPopover triggerLabel="Open" onUpdateOpen={(open) => changes.push(open)}>
           <span>Body text</span>
         </RLPopover>
       ));
@@ -101,7 +101,7 @@ describe("RLPopover", () => {
     it("keeps a controlled popover open until the parent updates open", () => {
       const changes: boolean[] = [];
       const root = mount(() => (
-        <RLPopover open onOpenChange={(open) => changes.push(open)}>
+        <RLPopover open onUpdateOpen={(open) => changes.push(open)}>
           <span>Body text</span>
         </RLPopover>
       ));
@@ -112,8 +112,9 @@ describe("RLPopover", () => {
     });
 
     it("closes when the document is clicked outside the popover", () => {
+      const [o, setO] = createSignal(true);
       const root = mount(() => (
-        <RLPopover defaultOpen triggerLabel="Open">
+        <RLPopover open={o()} onUpdateOpen={setO} triggerLabel="Open">
           <span>Body text</span>
         </RLPopover>
       ));

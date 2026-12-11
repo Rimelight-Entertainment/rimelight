@@ -10,7 +10,6 @@ import { uiT } from "../../locale";
 const OMIT_KEYS = [
   "size",
   "value",
-  "defaultValue",
   "min",
   "max",
   "step",
@@ -26,7 +25,7 @@ const OMIT_KEYS = [
   "onBlur",
   "onFocus",
   "onKeyDown",
-  "onValueChange",
+  "onUpdateValue",
 ] as const;
 
 export const RLInputNumber: Component<RLInputNumberProps> = (props) => {
@@ -45,9 +44,9 @@ export const RLInputNumber: Component<RLInputNumberProps> = (props) => {
 
   const [current, setCurrent] = createControllable<number | undefined>(
     () => props.value,
-    props.defaultValue,
+    undefined,
     (next) => {
-      if (next !== undefined) props.onValueChange?.(next);
+      if (next !== undefined) props.onUpdateValue?.(next);
     },
   );
 

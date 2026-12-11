@@ -9,7 +9,26 @@ export type RLChatToolStatus = "pending" | "running" | "completed" | "error";
 /**
  * Props for `RLChatTool`. A collapsible record of one tool call and its output.
  */
-export type RLChatToolProps = InferThemeProps<typeof RLChatToolTheme> & {
+export type RLChatToolProps = InferThemeProps<typeof RLChatToolTheme> &
+  Pick<ChatToolProps, "open" | "onUpdateOpen"> & {
+    /**
+     * Name of the tool shown in the summary.
+     * @default ""
+     */
+    toolName?: string | undefined;
+    /**
+     * Execution state, shown as a localized label in the summary.
+     * @default "pending"
+     */
+    status?: RLChatToolStatus | undefined;
+  };
+
+// BEGIN GENERATED from spec/components/ChatTool.json (packages/design/generate.ts). Do not edit.
+/**
+ * Props of `ChatTool`, generated from spec/components/ChatTool.json.
+ * Every prop is optional. An unset prop takes its `@default`.
+ */
+export interface ChatToolProps {
   /**
    * Name of the tool shown in the summary.
    * @default ""
@@ -19,10 +38,15 @@ export type RLChatToolProps = InferThemeProps<typeof RLChatToolTheme> & {
    * Execution state, shown as a localized label in the summary.
    * @default "pending"
    */
-  status?: RLChatToolStatus | undefined;
+  status?: string | undefined;
   /**
-   * Opens the tool details on first render.
+   * Whether the section is expanded. Controlled with `onUpdateOpen`.
    * @default false
    */
-  defaultOpen?: boolean | undefined;
-};
+  open?: boolean | undefined;
+  /**
+   * Fires when the section opens or closes.
+   */
+  onUpdateOpen?: ((open: boolean) => void) | undefined;
+}
+// END GENERATED from spec/components/ChatTool.json

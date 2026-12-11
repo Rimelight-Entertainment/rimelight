@@ -16,7 +16,7 @@ Phase 0 facts it rests on:
 Rule, for all overlays (modal family: Modal, Confirm, Slideover (Drawer folded in, 2026-12-10), CommandPalette; anchored family: Popover, HoverCard, DropdownMenu, ContextMenu, and later Select and InputMenu):
 
 1. **Anatomy is the same on both sides.** An overlay is: a `trigger` slot in the page (typed on Slint, context `open` and `toggle()`), a popup, and `@children` as the only content slot inside the popup. On Slint the overlay inherits `Rectangle` and owns `pop := PopupWindow { @children }` (as `dialog.slint` already does). It does not inherit `PopupWindow` (F1).
-2. **One state.** `open` is controlled: web `open` + `onOpenChange`; Slint `in-out property <bool> open` + `callback update-open(bool)`. Superseded 2026-12-10: `defaultOpen` is removed everywhere; `open` is the one controlled value. Dismissal (Escape, scrim, outside press, close control) asks through `openChange` and then sets `open` only when the caller did not bind it.
+2. **One state.** `open` is controlled: web `open` + `onUpdateOpen`; Slint `in-out property <bool> open` + `callback update-open(bool)`. Superseded 2026-12-10: `defaultOpen` is removed everywhere; `open` is the one controlled value. Dismissal (Escape, scrim, outside press, close control) asks through `onUpdateOpen` and then sets `open` only when the caller did not bind it.
 3. **No slots inside a popup.** Regions of a popup are exported parts the caller places in `@children` (F2). The removed slots are `headerSlot`, `titleSlot`, `descriptionSlot`, `bodySlot`, `footerSlot`, `actionsSlot`, `closeSlot`, `topSlot`, `bottomSlot`, `itemSlot`, `panelSlot`, `panels`, and `triggerLabel`/`label`/`icon` on triggers.
 4. **Items from a model.** Menu rows come from an `items` model (`MenuItem`, shared by DropdownMenu and ContextMenu). Per-row callbacks are replaced by `select(value)` and `checkedChange(value, checked)` events on the component. A model cannot hold callbacks on Slint.
 5. **Custom rows** are composed, not forwarded: the component exports its popup part (`DropdownMenuPanel`, `ContextMenuPanel` as `MenuPanel`) with `@children`, and its row part (`MenuItemRow`). A caller that needs its own loop puts its own trigger in the page and its rows in `MenuPanel` bound to its own `open`.
@@ -29,12 +29,20 @@ Web (Solid):
 
 ```tsx
 const [open, setOpen] = createSignal(false);
-<RLModal open={open()} onOpenChange={setOpen} size="md"
-  triggerSlot={(ctx) => <RLButton label="Rename" onClick={ctx.toggle} />}>
+<RLModal
+  open={open()}
+  onUpdateOpen={setOpen}
+  size="md"
+  triggerSlot={(ctx) => <RLButton label="Rename" onClick={ctx.toggle} />}
+>
   <RLModalHeader title="Rename" description="Choose a new name." />
-  <RLModalBody><RLInput value={name()} onInput={setName} /></RLModalBody>
-  <RLModalFooter><RLButton label="Save" onClick={save} /></RLModalFooter>
-</RLModal>
+  <RLModalBody>
+    <RLInput value={name()} onInput={setName} />
+  </RLModalBody>
+  <RLModalFooter>
+    <RLButton label="Save" onClick={save} />
+  </RLModalFooter>
+</RLModal>;
 ```
 
 Slint (syntax per the phase 0 spike; not compiled here, the phase 3 conformance build checks it):
@@ -62,7 +70,7 @@ Web:
     { type: "checkbox", label: "Pinned", value: "pin", checked: pinned() },
   ]}
   onSelect={(value) => run(value)}
-  onCheckedChange={(value, checked) => setPinned(checked)}
+  onUpdateChecked={(value, checked) => setPinned(checked)}
   triggerSlot={(ctx) => <RLButton label="Actions" onClick={ctx.toggle} />}
 />
 ```
@@ -95,7 +103,7 @@ Format: web status / Slint status, then the decisions taken in the spec. Owner i
 
 - **Popover** (done / in-progress). Anchored. Props: `mode` (click, hover, both), `open`, `align`, `side`, `sideOffset`, `aria-label`. Slint panel metrics (`gap`, `content-padding`, `panel-width`, `anchor-*`, `bounds-width`, `bottom-limit`, `content-spacing`) are internals and are dropped in favour of `ui`/`class`. O-3 on `mode`.
 - **HoverCard** (done / planned). Anchored. Same panel as Popover. No Slint code yet.
-- **DropdownMenu** (done / in-progress). Anchored; spike. Items from `items` (`MenuItem`), events `select` and `checkedChange`, `trigger` required on Slint. Web `label`, `icon`, `children`, `body` (align/side/sideOffset object) become flat props or go. O-2, O-4, O-5. `sideOffset` default 4 is not in the web source; to verify.
+- **DropdownMenu** (done / in-progress). Anchored; spike. Items from `items` (`MenuItem`), events `select` and `onUpdateChecked`, `trigger` required on Slint. Web `label`, `icon`, `children`, `body` (align/side/sideOffset object) become flat props or go. O-2, O-4, O-5. `sideOffset` default 4 is not in the web source; to verify.
 - **ContextMenu** (done / done). Region trigger. Keeps `placement`, `align`, `size`, `checkedIcon`, `submenuIcon`, `longPressDelay`. Floating-ui props (`gutter`, `shift`, `overflowPadding`), `preventScroll`, `portal`, `unmountOnHide` and `as` are web-only with reasons. Slots `top`, `bottom`, `children` and `item` (row override) replace the web render maps.
 - **Modal** (done / in-progress). Modal family. The Slint `Dialog` is renamed Modal (no alias, 2026-12-10). Props: `size`, `open`, `dismissible`, `backdrop`, `scrollable`, `transition`, `fullscreen`, `role`, `aria-label`. Web-only with reasons: `modal` (native popups are always modal), `lockScroll`, `portal`, `unmountOnHide`, `aria-labelledby`, `aria-describedby`. Parts `ModalHeader`, `ModalBody`, `ModalFooter` replace the four region slots. Events `opened` and `closed` replace the four transition callbacks. O-1, O-2.
 - **Confirm** (done / in-progress). Preset of Modal. Keeps `title`, `description`, `actionLabel`, `cancelLabel` (text is its fixed anatomy). `color` (palette, error for destructive) replaces Slint `danger`. Events `confirm` and `cancel`. Slint `ConfirmDialog`.
@@ -104,8 +112,8 @@ Format: web status / Slint status, then the decisions taken in the spec. Owner i
 - **Toast** (done / in-progress). A record (`ToastItem`, shown by Toaster). Keeps `title`, `description`, `color`, `duration`, `dismissible`. `titleSlot`, `descriptionSlot` and `actionsSlot` become `children`. Event `dismissed`. Slint `ToastItem` exported as `Toast`.
 - **Toaster** (done / in-progress). Region. Web reads the toast store (`addToast`/`removeToast`); Slint `ToastStack` takes the model. `dismiss(id)` event. O-7 on the web taking a `toasts` prop.
 - **Banner** (done / done). Page strip, dismissible. `actions` is an `ActionButton` model with `action(value)` events. Placement props (`sticky`, `fixed`, `hideOnScroll`, `stackIndex`, `contain`) are web-only and belong to the app shell. Link attributes (`external`, `rel`, `active`) are web-only until Slint has a link role (a11y gap). Slots `leading`, `trailing`, `actions`, `close`, children.
-- **Callout** (done / planned). Inline notice, not a strip. `variant` (solid, outline, soft, subtle) and `orientation` kept. `open` default true with `openChange`. Slots `icon`, `header`, `close`, children. Slint: none; build from the Banner parts.
-- **CommandPalette** (in-progress / planned). Web is a stub (theme only). The spec proposes an API: `open`, `query` (controlled with `queryChange`), `placeholder`, `emptyText`, `items` (`CommandItem`), event `select`. The seed says Slint `done`, but no `CommandPalette` exists in `rimelight_ui/ui/components` or `ui/spike`. O-8.
+- **Callout** (done / planned). Inline notice, not a strip. `variant` (solid, outline, soft, subtle) and `orientation` kept. `open` default true with `onUpdateOpen`. Slots `icon`, `header`, `close`, children. Slint: none; build from the Banner parts.
+- **CommandPalette** (in-progress / planned). Web is a stub (theme only). The spec proposes an API: `open`, `query` (controlled with `onUpdateQuery`), `placeholder`, `emptyText`, `items` (`CommandItem`), event `select`. The seed says Slint `done`, but no `CommandPalette` exists in `rimelight_ui/ui/components` or `ui/spike`. O-8.
 
 ### Tier 4
 
@@ -115,18 +123,18 @@ Format: web status / Slint status, then the decisions taken in the spec. Owner i
 - **Tabs** (done / in-progress). Items from `TabItem`. Web `body` becomes `panels`. `variant` values to be taken from `tabs.theme.ts` (the spec says `string` for now). Slint: `content-tabs.slint` exports `Tabs`, `tabs.slint` has `TabStrip`. Closable, draggable, pinned and context-menu tabs are native tab-bar features; they belong to the tier 5 TabBar, not to Tabs. O-11.
 - **Table** (done / in-progress). Shared core: columns, rows, caption, sorting, selection, sticky, loading, empty, search, virtualize, and the `cell` slot. The web has about 60 more props (grouping, pinning, resizing, reordering, editing, export, column visibility, pagination, imperative `onApi`). Ten of them are listed as deferred web-only. The rest are not in the spec yet. O-12.
 - **Tree** (done / in-progress). Nested `TreeItem` model; Slint flattens (Slint structs cannot recurse). `value` and `expanded` are controlled. `itemAttrs` and `itemClass` are web-only. Slots `item` and `after` (children).
-- **Listbox** (in-progress / in-progress). Web stub. Slint `List` is virtualised, with keyboard and multi-select. Proposed API: `items` (`ListItem`), `value` as a list, `multiple`, `valueChange`, `activate`. O-13.
-- **Pagination** (done / done). `page` controlled with `pageChange`; `total` becomes `totalPages`. Simplest entry.
+- **Listbox** (in-progress / in-progress). Web stub. Slint `List` is virtualised, with keyboard and multi-select. Proposed API: `items` (`ListItem`), `value` as a list, `multiple`, `onUpdateValue`, `activate`. O-13.
+- **Pagination** (done / done). `page` controlled with `onUpdatePage`; `total` becomes `totalPages`. Simplest entry.
 - **Breadcrumb** (done / done). Slint `Breadcrumbs` renamed. Items from `BreadcrumbItem` (was `[string]`). `labelKey` and `itemAttrs` are web-only. Slots `item`, `itemLeading`, `itemLabel`, `itemTrailing`, `separator`, and event `select(index)`.
 - **NavigationMenu** (done / planned). Web `panels` (render map) becomes one `panel` slot keyed by the item's `panel` field. `localize` is web-only. O-14.
-- **Stepper** (done / done). Items from `StepItem`. `value` controlled with `valueChange`; events `next` and `prev`. Slots `indicator` and `wrapper`. Slint `current` (index) becomes `value` (string).
+- **Stepper** (done / done). Items from `StepItem`. `value` controlled with `onUpdateValue`; events `next` and `prev`. Slots `indicator` and `wrapper`. Slint `current` (index) becomes `value` (string).
 - **Steps** (folded into Stepper, 2026-12-10; spec deleted). Web: a list container with a size and children, and no step part. Overlaps Stepper. O-15.
 - **Timeline** (done / done). Items from `TimelineItem`. `value` says which entries are complete (not controlled). Slots `indicator`, `wrapper`, `date`, `title`, `description`.
 - **Calendar** (done / in-progress). Slint `CalendarGrid` renamed. Core: `type`, `value` and `rangeEnd` (controlled), `placeholder`, `range`, `multiple`, min and max, `disabledDates` and `unavailableDates` as date lists, `locale`, `weekdayFormat`, the month and year controls, and the day slot. About 30 web props are not listed (render maps, function-based availability and navigation); `prevPage` and `nextPage` are web-only. O-16.
 - **Empty** (done / in-progress). Slint `EmptyState` renamed. `actions` as the shared `ActionButton` model (was one `action-label`). `compact` removed (density is `ui`). `loading` and `loadingIcon` are kept from the web.
 - **Error** (done / in-progress). Slint `ErrorState` renamed. Takes `status`, `details` and `actions` as values. The web's `error` object is web-only; the web reads status and details from it. `hasDetails` is removed; `details` is the one field. The web default action ("Go home") does not fit a value default; the spec default is none.
 - **ScrollArea** (done / done). `orientation`, `height` (0 fills the parent), `scrollHideDelay`, `ariaLabel`. Slint `forced-state` is not in the spec (see O-17).
-- **Splitter** (done / in-progress). Panels from `SplitterPanel`, with sizes as `lengthOrPercent` (a new type, see O-18). Events `valueChange`, `resizeStart`, `resizeEnd`, `collapse`, `expand`. Slint `ResizablePanel` covers one edge; the shell's two-pane `SplitPane` is the same feature and merges here. O-18 and the tier 5 hand-off.
+- **Splitter** (done / in-progress). Panels from `SplitterPanel`, with sizes as `lengthOrPercent` (a new type, see O-18). Events `onUpdateValue`, `resizeStart`, `resizeEnd`, `collapse`, `expand`. Slint `ResizablePanel` covers one edge; the shell's two-pane `SplitPane` is the same feature and merges here. O-18 and the tier 5 hand-off.
 
 ---
 

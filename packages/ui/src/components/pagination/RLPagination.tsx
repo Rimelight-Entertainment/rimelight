@@ -6,7 +6,7 @@ import { RLButton } from "../button/RLButton";
 import { uiT } from "../../locale";
 import { createControllable } from "../../controllable";
 
-const OMIT_KEYS = ["page", "defaultPage", "totalPages", "onValueChange"] as const;
+const OMIT_KEYS = ["page", "totalPages", "onUpdateValue"] as const;
 
 export const RLPagination: Component<RLPaginationProps> = (props) => {
   const { Tag, classes, rest, theme } = RLPaginationTheme.setup(props, {
@@ -16,8 +16,8 @@ export const RLPagination: Component<RLPaginationProps> = (props) => {
 
   const [currentPage, setCurrentPage] = createControllable(
     () => props.page,
-    props.defaultPage ?? 1,
-    props.onValueChange,
+    1,
+    props.onUpdateValue,
   );
   const totalPages = () => props.totalPages ?? 1;
 

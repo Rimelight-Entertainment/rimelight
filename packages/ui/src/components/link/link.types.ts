@@ -88,10 +88,16 @@ export type RLLinkProps = InferThemeProps<typeof RLLinkTheme> & {
   noRel?: boolean | undefined;
 
   /**
-   * Value of `aria-current` when the link is active.
+   * Marks the link as the current item. Sets `aria-current` to `currentType`.
+   * @default false
+   */
+  current?: boolean | undefined;
+
+  /**
+   * Value of `aria-current` when `current` is true.
    * @default "page"
    */
-  current?: "page" | "step" | "location" | "date" | "time" | "true" | "false" | undefined;
+  currentType?: "page" | "step" | "location" | "date" | "time" | undefined;
 
   /**
    * Screen reader accessibility label. When omitted on external links, "(opens in a new tab)" is
@@ -112,3 +118,95 @@ export type RLLinkProps = InferThemeProps<typeof RLLinkTheme> & {
    */
   disabled?: boolean | undefined;
 };
+
+// BEGIN GENERATED from spec/components/Link.json (packages/design/generate.ts). Do not edit.
+/**
+ * Props of `Link`, generated from spec/components/Link.json.
+ * Every prop is optional. An unset prop takes its `@default`.
+ */
+export interface LinkProps {
+  /**
+   * Link text.
+   * @default ""
+   */
+  label?: string | undefined;
+  /**
+   * URL. Renders an `<a>`.
+   * @default ""
+   */
+  href?: string | undefined;
+  /**
+   * Link target.
+   * @default ""
+   */
+  target?: string | undefined;
+  /**
+   * Marks the link as external.
+   * @default false
+   */
+  external?: boolean | undefined;
+  /**
+   * External indicator icon. Empty hides it.
+   * @default "external-link"
+   */
+  externalIcon?: string | undefined;
+  /**
+   * Link `rel`. Empty means no attribute.
+   * @default ""
+   */
+  rel?: string | undefined;
+  /**
+   * Icon before the label.
+   * @default ""
+   */
+  leadingIcon?: string | undefined;
+  /**
+   * Icon after the label.
+   * @default ""
+   */
+  trailingIcon?: string | undefined;
+  /**
+   * Marks the link as the current item. Sets `aria-current` to `currentType`.
+   * @default false
+   */
+  current?: boolean | undefined;
+  /**
+   * Value of `aria-current` when `current` is true.
+   * @default "page"
+   */
+  currentType?: "page" | "step" | "location" | "date" | "time" | undefined;
+  /**
+   * Shows the active (current section) styling.
+   * @default false
+   */
+  active?: boolean | undefined;
+  /**
+   * Blocks interaction and applies disabled styling.
+   * @default false
+   */
+  disabled?: boolean | undefined;
+  /**
+   * Prefixes internal hrefs with the current locale.
+   * Web only: Web routing only.
+   * @default true
+   */
+  localize?: boolean | undefined;
+  /**
+   * Accessible name. Web `ariaLabel`; Slint `accessible-name`.
+   * @default ""
+   */
+  ariaLabel?: string | undefined;
+  /**
+   * Custom content before the label. Replaces `leadingIcon`.
+   */
+  leadingSlot?: import("@solidjs/web").JSX.Element | undefined;
+  /**
+   * Custom content after the label. Replaces `trailingIcon`.
+   */
+  trailingSlot?: import("@solidjs/web").JSX.Element | undefined;
+  /**
+   * Fires on activation.
+   */
+  onClick?: (() => void) | undefined;
+}
+// END GENERATED from spec/components/Link.json

@@ -14,13 +14,7 @@
   "controlled": [],
   "theme": null,
   "seed": {
-    "slintProps": [
-      "axes",
-      "steps",
-      "series",
-      "empty-text",
-      "accessible-name"
-    ],
+    "slintProps": ["axes", "steps", "series", "empty-text", "accessible-name"],
     "notes": "Slint-only radar (spider) chart with one or more series. Web Chart has line, bar and donut only."
   }
 }

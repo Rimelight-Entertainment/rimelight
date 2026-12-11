@@ -12,7 +12,7 @@
       "name": "checked",
       "type": "bool",
       "default": false,
-      "description": "On state. Controlled with `checkedChange`."
+      "description": "On state. Controlled with `onUpdateChecked`."
     },
     {
       "name": "name",
@@ -69,7 +69,7 @@
   "slots": [],
   "events": [
     {
-      "name": "checkedChange",
+      "name": "updateChecked",
       "args": ["checked: bool"],
       "description": "Fires when the user toggles the switch."
     }
@@ -77,7 +77,7 @@
   "controlled": [
     {
       "prop": "checked",
-      "event": "checkedChange",
+      "event": "updateChecked",
       "default": false
     }
   ],

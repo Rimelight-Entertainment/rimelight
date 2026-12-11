@@ -32,7 +32,7 @@
       "name": "open",
       "type": "bool",
       "default": false,
-      "description": "Whether the tooltip is open. Controlled with `openChange`."
+      "description": "Whether the tooltip is open. Controlled with `onUpdateOpen`."
     }
   ],
   "model": [],
@@ -48,7 +48,7 @@
   ],
   "events": [
     {
-      "name": "openChange",
+      "name": "updateOpen",
       "args": ["open: bool"],
       "description": "Fires when the tooltip opens or closes."
     }
@@ -56,7 +56,7 @@
   "controlled": [
     {
       "prop": "open",
-      "event": "openChange",
+      "event": "updateOpen",
       "default": false
     }
   ],

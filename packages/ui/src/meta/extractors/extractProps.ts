@@ -23,7 +23,7 @@ export function extractPropsMeta(
   const source = readFileSync(file, "utf-8");
 
   const head = new RegExp(
-    `export\\s+(?:interface\\s+RL${componentName}Props\\b[^{]*|type\\s+RL${componentName}Props\\s*=[^{;]*)\\{`,
+    `export\\s+(?:interface\\s+(?:RL)?${componentName}Props\\b[^{]*|type\\s+(?:RL)?${componentName}Props\\s*=[^{;]*)\\{`,
   ).exec(source);
   if (!head) return { props: [], slots: [] };
   const body = sliceBalanced(source, head.index + head[0].length - 1);

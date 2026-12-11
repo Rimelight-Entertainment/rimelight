@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, afterEach } from "vite-plus/test";
-import { flush } from "solid-js";
+import { createSignal, flush } from "solid-js";
 import { render } from "@solidjs/web";
 import { RLSearch } from "../src/components/search/RLSearch";
 
@@ -49,7 +49,8 @@ describe("RLSearch — open and close", () => {
   });
 
   it("closes on Escape", () => {
-    const container = mount(() => <RLSearch defaultOpen />);
+    const [o, setO] = createSignal(true);
+    const container = mount(() => <RLSearch open={o()} onUpdateOpen={setO} />);
     expect(openDialog()).not.toBeNull();
     window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
     flush();
@@ -58,7 +59,8 @@ describe("RLSearch — open and close", () => {
   });
 
   it("closes on backdrop click but not on dialog click", () => {
-    mount(() => <RLSearch defaultOpen />);
+    const [o, setO] = createSignal(true);
+    mount(() => <RLSearch open={o()} onUpdateOpen={setO} />);
     const dialog = openDialog();
     dialog?.dispatchEvent(new Event("click", { bubbles: true }));
     flush();
@@ -70,12 +72,12 @@ describe("RLSearch — open and close", () => {
     expect(openDialog()).toBeNull();
   });
 
-  it("reflects a controlled open prop and reports close through onOpenChange", () => {
-    const onOpenChange = vi.fn();
-    mount(() => <RLSearch open onOpenChange={onOpenChange} />);
+  it("reflects a controlled open prop and reports close through onUpdateOpen", () => {
+    const onUpdateOpen = vi.fn();
+    mount(() => <RLSearch open onUpdateOpen={onUpdateOpen} />);
     expect(openDialog()).not.toBeNull();
     window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
-    expect(onOpenChange).toHaveBeenCalledWith(false);
+    expect(onUpdateOpen).toHaveBeenCalledWith(false);
     // Controlled: stays open until the parent changes `open`.
     expect(openDialog()).not.toBeNull();
   });
@@ -83,7 +85,7 @@ describe("RLSearch — open and close", () => {
 
 describe("RLSearch — search results", () => {
   it("shows the placeholder from props inside the dialog", () => {
-    mount(() => <RLSearch defaultOpen placeholder="Find docs" />);
+    mount(() => <RLSearch open placeholder="Find docs" />);
     const input = document.querySelector<HTMLInputElement>("[role='dialog'] input");
     expect(input?.getAttribute("placeholder")).toBe("Find docs");
   });
@@ -99,7 +101,7 @@ describe("RLSearch — search results", () => {
           ),
       ),
     );
-    mount(() => <RLSearch defaultOpen endpoint="/api/x" />);
+    mount(() => <RLSearch open endpoint="/api/x" />);
     const input = document.querySelector<HTMLInputElement>("[role='dialog'] input");
     if (!input) throw new Error("input missing");
     input.value = "guide";
@@ -117,7 +119,7 @@ describe("RLSearch — search results", () => {
       "fetch",
       vi.fn(async () => new Response("[]", { status: 200 })),
     );
-    mount(() => <RLSearch defaultOpen messages={{ noResultsLabel: "Nothing here" }} />);
+    mount(() => <RLSearch open messages={{ noResultsLabel: "Nothing here" }} />);
     const input = document.querySelector<HTMLInputElement>("[role='dialog'] input");
     if (!input) throw new Error("input missing");
     input.value = "zzz";
@@ -132,7 +134,7 @@ describe("RLSearch — search results", () => {
       vi.fn(async () => new Response("", { status: 500 })),
     );
     const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
-    mount(() => <RLSearch defaultOpen />);
+    mount(() => <RLSearch open />);
     const input = document.querySelector<HTMLInputElement>("[role='dialog'] input");
     if (!input) throw new Error("input missing");
     input.value = "boom";

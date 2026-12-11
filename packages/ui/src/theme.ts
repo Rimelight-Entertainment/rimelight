@@ -9,7 +9,8 @@ import { getRequestEvent, parseCookieHeader, serializeCookie } from "@solidjs/we
  * only the client knows the OS preference.
  */
 
-export type ThemePreference = "dark" | "light" | "system";
+import type { ThemePreference } from "./components/theme-selector/theme-selector.types";
+export type { ThemePreference };
 
 export const THEME_COOKIE = "theme";
 

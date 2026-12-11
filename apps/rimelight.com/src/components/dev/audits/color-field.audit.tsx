@@ -12,7 +12,7 @@ export const ColorFieldSandbox = (): JSX.Element => {
         aria-label="Color value"
         name="color"
         value={value()}
-        onValueChange={setValue}
+        onUpdateValue={setValue}
         step={1}
       />
       <span class="text-xs font-mono text-muted">{value()}</span>
@@ -61,12 +61,12 @@ export const colorFieldAudit: ComponentAuditDefinition = {
     {
       id: "controlled-value",
       title: "Controlled value",
-      description: "Hex value controlled through value and onValueChange.",
+      description: "Hex value controlled through value and onUpdateValue.",
       render: () => {
         const [value, setValue] = createSignal("#22c55e");
         return (
           <div class="flex flex-col gap-2">
-            <RLColorField value={value()} onValueChange={setValue} aria-label="Controlled" />
+            <RLColorField value={value()} onUpdateValue={setValue} aria-label="Controlled" />
             <span class="text-xs font-mono text-muted">{value()}</span>
           </div>
         );
@@ -76,7 +76,7 @@ export const colorFieldAudit: ComponentAuditDefinition = {
       id: "default-value",
       title: "Default value",
       description: "Uncontrolled initial hex value.",
-      render: () => <RLColorField defaultValue="#f59e0b" aria-label="Default value" />,
+      render: () => <RLColorField value="#f59e0b" aria-label="Default value" />,
     },
     {
       id: "step",

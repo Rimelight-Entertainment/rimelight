@@ -18,8 +18,7 @@ import { uiT } from "../../locale";
 const OMIT_KEYS = [
   "items",
   "value",
-  "defaultValue",
-  "onValueChange",
+  "onUpdateValue",
   "placeholder",
   "disabled",
   "name",
@@ -45,8 +44,8 @@ export const RLInputMenu: Component<RLInputMenuProps> = (props) => {
 
   const [currentValue, setCurrentValue] = createControllable<string>(
     () => props.value,
-    props.defaultValue ?? "",
-    (next) => props.onValueChange?.(next),
+    "",
+    (next) => props.onUpdateValue?.(next),
   );
 
   const selectedItem = createMemo(() =>

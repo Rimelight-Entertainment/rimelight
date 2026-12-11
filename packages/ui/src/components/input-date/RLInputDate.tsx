@@ -7,7 +7,6 @@ import { RLInputTheme } from "../../themes.generated";
 const OMIT_KEYS = [
   "size",
   "value",
-  "defaultValue",
   "name",
   "placeholder",
   "disabled",
@@ -20,7 +19,7 @@ const OMIT_KEYS = [
   "aria-labelledby",
   "aria-describedby",
   "onInput",
-  "onValueChange",
+  "onUpdateValue",
   "onBlur",
   "onFocus",
   "onKeyDown",
@@ -40,7 +39,7 @@ export const RLInputDate: Component<RLInputDateProps> = (props) => {
       <input
         type="date"
         name={props.name}
-        value={props.value ?? props.defaultValue ?? ""}
+        value={props.value ?? ""}
         placeholder={props.placeholder}
         disabled={props.disabled}
         readonly={props.readonly}
@@ -59,7 +58,7 @@ export const RLInputDate: Component<RLInputDateProps> = (props) => {
         onKeyDown={props.onKeyDown}
         ref={props.ref}
         {...rest}
-        onChange={(e) => props.onValueChange?.(e.currentTarget.value)}
+        onChange={(e) => props.onUpdateValue?.(e.currentTarget.value)}
       />
       {children()}
     </Tag>

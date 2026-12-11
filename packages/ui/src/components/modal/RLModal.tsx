@@ -9,7 +9,6 @@ import { renderSlot } from "../../slot";
 
 const OMIT_KEYS = [
   "open",
-  "defaultOpen",
   "title",
   "description",
   "portal",
@@ -21,7 +20,7 @@ const OMIT_KEYS = [
   "aria-label",
   "aria-labelledby",
   "aria-describedby",
-  "onOpenChange",
+  "onUpdateOpen",
   "onEnter",
   "onAfterEnter",
   "onLeave",
@@ -46,11 +45,7 @@ export const RLModal: Component<RLModalProps> = (props) => {
   const titleId = () => `${id()}-title`;
   const descId = () => `${id()}-desc`;
 
-  const [isOpen, setOpen] = createControllable(
-    () => props.open,
-    props.defaultOpen ?? false,
-    props.onOpenChange,
-  );
+  const [isOpen, setOpen] = createControllable(() => props.open, false, props.onUpdateOpen);
 
   const isModal = () => props.modal ?? true;
   const isDismissible = () => props.dismissible ?? true;

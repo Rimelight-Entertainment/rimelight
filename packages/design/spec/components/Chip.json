@@ -69,11 +69,25 @@
     "slots": ["root", "base", "label"],
     "base": {
       "root": "relative inline-flex items-center justify-center shrink-0",
-      "base": "rounded-full ring-2 ring-default flex items-center justify-center text-on-accent font-medium bg-tone text-[8px]",
+      "base": "rounded-full ring-2 ring-default flex items-center justify-center font-medium text-[8px]",
       "label": "whitespace-nowrap"
     },
     "variants": {
       "color": "auto",
+      "variant": {
+        "solid": {
+          "base": "bg-tone text-on-accent"
+        },
+        "outline": {
+          "base": "bg-transparent text-tone ring-tone"
+        },
+        "soft": {
+          "base": "bg-tone/10 text-tone"
+        },
+        "subtle": {
+          "base": "bg-tone/10 text-tone ring-tone/25"
+        }
+      },
       "size": {
         "xs": {
           "base": "h-1.5 min-w-1.5 p-0.5"

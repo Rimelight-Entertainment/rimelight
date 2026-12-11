@@ -97,7 +97,7 @@ const TabsSandbox = (): JSX.Element => {
           size={size()}
           items={ITEMS}
           value={value()}
-          onValueChange={setValue}
+          onUpdateValue={setValue}
           body={showContent()}
         />
       </div>

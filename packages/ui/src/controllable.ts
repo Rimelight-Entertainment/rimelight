@@ -1,7 +1,7 @@
 import { createSignal, type Accessor } from "solid-js";
 
 /**
- * Controlled/uncontrolled state for a `value` / `defaultValue` / `onValueChange` prop trio.
+ * Controlled/uncontrolled state for a `value` / `defaultValue` / `onUpdateValue` prop trio.
  *
  * Controlled when `value()` is not `undefined`: the parent owns the state and `set` only
  * reports the change. Uncontrolled otherwise: an internal signal seeded from `defaultValue`.

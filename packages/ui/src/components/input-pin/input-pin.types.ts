@@ -22,15 +22,10 @@ export type RLInputPinProps = Omit<
    */
   value?: string;
   /**
-   * Initial value when uncontrolled.
-   * @default ""
-   */
-  defaultValue?: string;
-  /**
    * Called with the new value whenever a digit changes.
    * @default undefined
    */
-  onValueChange?: (value: string) => void;
+  onUpdateValue?: (value: string) => void;
   /**
    * Form field name. Each cell is submitted as `${name}-${index}`.
    * @default undefined
@@ -82,3 +77,60 @@ export type RLInputPinProps = Omit<
    */
   onComplete?: (value: string) => void;
 };
+
+// BEGIN GENERATED from spec/components/InputPin.json (packages/design/generate.ts). Do not edit.
+/**
+ * Props of `InputPin`, generated from spec/components/InputPin.json.
+ * Every prop is optional. An unset prop takes its `@default`.
+ */
+export interface InputPinProps {
+  /**
+   * Number of cells.
+   * @default 4
+   */
+  length?: number | undefined;
+  /**
+   * Accepted characters.
+   * @default "numeric"
+   */
+  type?: "numeric" | "text" | "alphanumeric" | undefined;
+  /**
+   * Entered characters. Controlled with `onUpdateValue`.
+   * @default ""
+   */
+  value?: string | undefined;
+  /**
+   * Form field name.
+   * @default ""
+   */
+  name?: string | undefined;
+  /**
+   * Cell size token.
+   * @default "md"
+   */
+  size?: "xs" | "sm" | "md" | "lg" | "xl" | undefined;
+  /**
+   * Blocks editing.
+   * @default false
+   */
+  disabled?: boolean | undefined;
+  /**
+   * Marks the field as required for the form.
+   * @default false
+   */
+  required?: boolean | undefined;
+  /**
+   * Accessible group name.
+   * @default ""
+   */
+  ariaLabel?: string | undefined;
+  /**
+   * Fires on each edit.
+   */
+  onUpdateValue?: ((value: string) => void) | undefined;
+  /**
+   * Fires when every cell is filled.
+   */
+  onComplete?: ((value: string) => void) | undefined;
+}
+// END GENERATED from spec/components/InputPin.json

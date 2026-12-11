@@ -34,7 +34,7 @@ describe("RLSplitter Component Test Suite", () => {
     it("renders root, panel, handle, handle-control, and intersection slots", () => {
       const html = render(() => (
         <RLSplitter
-          defaultValue={["30%", "70%"]}
+          value={["30%", "70%"]}
           panels={[
             { min: "20%", children: <div>Sidebar</div> },
             { min: "30%", children: <div>Content</div> },
@@ -68,10 +68,7 @@ describe("RLSplitter Component Test Suite", () => {
 
     it("pairs declarative panel constraints with children fallback", () => {
       const html = render(() => (
-        <RLSplitter
-          defaultValue={["32%", "68%"]}
-          panels={[{ min: "25%", max: "45%" }, { min: "35%" }]}
-        >
+        <RLSplitter value={["32%", "68%"]} panels={[{ min: "25%", max: "45%" }, { min: "35%" }]}>
           <div>Inspector</div>
           <div>Viewport</div>
         </RLSplitter>
@@ -86,9 +83,9 @@ describe("RLSplitter Component Test Suite", () => {
   });
 
   describe("Sizing & Normalization", () => {
-    it("normalizes percentage defaultValue and sets flex-basis on panels", () => {
+    it("normalizes percentage value and sets flex-basis on panels", () => {
       const container = mountComponent(() => (
-        <RLSplitter defaultValue={["30%", "70%"]} panels={[{ children: "A" }, { children: "B" }]} />
+        <RLSplitter value={["30%", "70%"]} panels={[{ children: "A" }, { children: "B" }]} />
       ));
       const panels = container.querySelectorAll('[data-slot="panel"]');
       expect(panels.length).toBe(2);
@@ -116,7 +113,7 @@ describe("RLSplitter Component Test Suite", () => {
     it("supports multi-column layouts with 3 or more panels", () => {
       const container = mountComponent(() => (
         <RLSplitter
-          defaultValue={["20%", "35%", "45%"]}
+          value={["20%", "35%", "45%"]}
           panels={[
             { min: "15%", children: "Mailboxes" },
             { min: "25%", children: "Threads" },
@@ -146,12 +143,12 @@ describe("RLSplitter Component Test Suite", () => {
     it("marks collapsed panels and collapse handles with data-collapsed and data-collapse", () => {
       const container = mountComponent(() => (
         <RLSplitter
-          defaultValue={["25%", "75%"]}
+          value={["25%", "75%"]}
           panels={[
             {
               collapsible: true,
               collapsibleMin: 56,
-              defaultCollapsed: true,
+              collapsed: true,
               children: (state) => (
                 <span>{state.collapsed ? `Rail:${state.size}px` : "Full Sidebar"}</span>
               ),

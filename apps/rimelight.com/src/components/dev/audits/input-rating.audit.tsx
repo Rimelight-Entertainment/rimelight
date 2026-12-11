@@ -58,7 +58,7 @@ export const InputRatingSandbox = (): JSX.Element => {
         disabled={disabled()}
         readonly={readonly()}
         value={value()}
-        onValueChange={setValue}
+        onUpdateValue={setValue}
       />
       <span class="text-xs">value: {value()}</span>
     </div>
@@ -87,21 +87,21 @@ export const inputRatingAudit: ComponentAuditDefinition = {
     },
     {
       id: "uncontrolled",
-      title: "defaultValue (uncontrolled)",
+      title: "value (uncontrolled)",
       description: "Initial rating without a controlled value prop.",
-      render: () => <RLInputRating defaultValue={4} aria-label="Default rating" />,
+      render: () => <RLInputRating value={4} aria-label="Default rating" />,
     },
     {
       id: "controlled",
-      title: "value with onValueChange",
-      description: "Controlled value. onValueChange receives the next rating.",
+      title: "value with onUpdateValue",
+      description: "Controlled value. onUpdateValue receives the next rating.",
       render: () => {
         const [value, setValue] = createSignal(2);
         return (
           <div class="flex flex-col gap-2">
             <RLInputRating
               value={value()}
-              onValueChange={setValue}
+              onUpdateValue={setValue}
               aria-label="Controlled rating"
             />
             <span class="text-xs">{value()}</span>
@@ -114,7 +114,7 @@ export const inputRatingAudit: ComponentAuditDefinition = {
       title: "length and step",
       description: "Ten items with half-step increments.",
       render: () => (
-        <RLInputRating length={10} step={0.5} defaultValue={3.5} aria-label="Half step rating" />
+        <RLInputRating length={10} step={0.5} value={3.5} aria-label="Half step rating" />
       ),
     },
     {
@@ -125,7 +125,7 @@ export const inputRatingAudit: ComponentAuditDefinition = {
         <RLInputRating
           icon="i-lucide-heart"
           emptyIcon="i-lucide-heart"
-          defaultValue={2}
+          value={2}
           aria-label="Heart rating"
         />
       ),
@@ -136,12 +136,7 @@ export const inputRatingAudit: ComponentAuditDefinition = {
       description:
         "Clicking the current value clears it, and hovering previews the value under the pointer.",
       render: () => (
-        <RLInputRating
-          clearable={true}
-          hoverable={true}
-          defaultValue={3}
-          aria-label="Clearable rating"
-        />
+        <RLInputRating clearable={true} hoverable={true} value={3} aria-label="Clearable rating" />
       ),
     },
     {
@@ -151,9 +146,7 @@ export const inputRatingAudit: ComponentAuditDefinition = {
       render: () => (
         <div class="flex gap-6">
           <For each={ORIENTATIONS}>
-            {(o) => (
-              <RLInputRating orientation={o} defaultValue={3} aria-label={`Orientation ${o}`} />
-            )}
+            {(o) => <RLInputRating orientation={o} value={3} aria-label={`Orientation ${o}`} />}
           </For>
         </div>
       ),
@@ -164,8 +157,8 @@ export const inputRatingAudit: ComponentAuditDefinition = {
       description: "Each state flag and the hidden input name.",
       render: () => (
         <div class="flex flex-col gap-2">
-          <RLInputRating disabled={true} defaultValue={3} aria-label="Disabled rating" />
-          <RLInputRating readonly={true} defaultValue={4} aria-label="Readonly rating" />
+          <RLInputRating disabled={true} value={3} aria-label="Disabled rating" />
+          <RLInputRating readonly={true} value={4} aria-label="Readonly rating" />
           <RLInputRating required={true} name="rating" aria-label="Required rating" />
         </div>
       ),
@@ -177,7 +170,7 @@ export const inputRatingAudit: ComponentAuditDefinition = {
       render: () => (
         <div class="flex flex-col gap-2">
           <For each={SIZES}>
-            {(s) => <RLInputRating size={s} defaultValue={3} aria-label={`Size ${s}`} />}
+            {(s) => <RLInputRating size={s} value={3} aria-label={`Size ${s}`} />}
           </For>
         </div>
       ),

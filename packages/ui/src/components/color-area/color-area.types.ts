@@ -51,11 +51,6 @@ export type RLColorAreaProps = InferThemeProps<typeof RLColorAreaTheme> & {
    */
   value?: string;
   /**
-   * Initial hex color when uncontrolled.
-   * @default DEFAULT_COLOR_AREA_HEX
-   */
-  defaultValue?: string;
-  /**
    * Disables pointer and keyboard interaction.
    * @default false
    */
@@ -104,10 +99,77 @@ export type RLColorAreaProps = InferThemeProps<typeof RLColorAreaTheme> & {
    * Called with the new hex color on every change.
    * @default undefined
    */
-  onValueChange?: (value: string) => void;
+  onUpdateValue?: (value: string) => void;
   /**
    * Called with the final hex color when a pointer drag or key press ends.
    * @default undefined
    */
-  onValueChangeEnd?: (value: string) => void;
+  onUpdateValueEnd?: (value: string) => void;
 };
+
+// BEGIN GENERATED from spec/components/ColorArea.json (packages/design/generate.ts). Do not edit.
+/**
+ * Props of `ColorArea`, generated from spec/components/ColorArea.json.
+ * Every prop is optional. An unset prop takes its `@default`.
+ */
+export interface ColorAreaProps {
+  /**
+   * Color space both axes are expressed in.
+   * @default "hsl"
+   */
+  colorSpace?: string | undefined;
+  /**
+   * Controlled hex color. Leave undefined for uncontrolled use.
+   * @default null
+   */
+  value?: string | undefined;
+  /**
+   * Disables pointer and keyboard interaction.
+   * @default false
+   */
+  disabled?: boolean | undefined;
+  /**
+   * Form name of the hidden input holding the hex value. No input is rendered when omitted.
+   * @default null
+   */
+  name?: string | undefined;
+  /**
+   * Channel mapped to the horizontal axis.
+   * @default "saturation"
+   */
+  xChannel?: string | undefined;
+  /**
+   * Form name of the hidden input holding the x channel value. No input is rendered when omitted.
+   * @default null
+   */
+  xName?: string | undefined;
+  /**
+   * Channel mapped to the vertical axis.
+   * @default "lightness"
+   */
+  yChannel?: string | undefined;
+  /**
+   * Form name of the hidden input holding the y channel value. No input is rendered when omitted.
+   * @default null
+   */
+  yName?: string | undefined;
+  /**
+   * Accessible name of the thumb. Overrides the localized default.
+   * @default null
+   */
+  ariaLabel?: string | undefined;
+  /**
+   * Element id that describes the thumb.
+   * @default null
+   */
+  "aria-describedby"?: string | undefined;
+  /**
+   * Called with the new hex color on every change.
+   */
+  onUpdateValue?: ((value: string) => void) | undefined;
+  /**
+   * Called with the final hex color when a pointer drag or key press ends.
+   */
+  onValueChangeEnd?: ((value: string) => void) | undefined;
+}
+// END GENERATED from spec/components/ColorArea.json

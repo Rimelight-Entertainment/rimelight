@@ -34,9 +34,7 @@
   "events": [],
   "controlled": [],
   "theme": {
-    "slots": [
-      "root"
-    ],
+    "slots": ["root"],
     "base": {},
     "variants": {},
     "compoundVariants": [],

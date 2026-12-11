@@ -112,5 +112,29 @@
       "centre-text"
     ],
     "notes": "Slint: LineChart, BarChart and DonutChart (chart.slint, with ChartPoint, ChartSlice and ChartPalette). RadarChart is its own entry. Line and bar take a caller-set value range; hover tooltip on points. Web Chart types line, bar and donut are covered; area and legend are not yet."
-  }
+  },
+  "model": [
+    {
+      "name": "ChartDataPoint",
+      "fields": [
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Category label.",
+          "required": true
+        },
+        {
+          "name": "value",
+          "type": "float",
+          "description": "Value of the point.",
+          "required": true
+        },
+        {
+          "name": "color",
+          "type": "string",
+          "description": "Colour of the bar, line point or slice."
+        }
+      ]
+    }
+  ]
 }

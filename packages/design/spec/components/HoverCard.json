@@ -20,7 +20,7 @@
       "name": "open",
       "type": "bool",
       "default": false,
-      "description": "Controlled open state. Hover and focus request changes through `openChange`."
+      "description": "Controlled open state. Hover and focus request changes through `onUpdateOpen`."
     },
     {
       "name": "align",
@@ -49,7 +49,7 @@
   "controlled": [
     {
       "prop": "open",
-      "event": "openChange",
+      "event": "updateOpen",
       "default": false
     }
   ],

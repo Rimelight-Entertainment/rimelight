@@ -27,16 +27,10 @@ export type RLShortcutsProps = InferThemeProps<typeof RLShortcutsTheme> & {
   open?: boolean | undefined;
 
   /**
-   * Initial open state when uncontrolled.
-   * @default false
-   */
-  defaultOpen?: boolean | undefined;
-
-  /**
    * Called with the next open state whenever it changes.
    * @default undefined
    */
-  onOpenChange?: ((open: boolean) => void) | undefined;
+  onUpdateOpen?: ((open: boolean) => void) | undefined;
 
   /**
    * Render in a portal attached to `document.body` or the given element.
@@ -45,3 +39,31 @@ export type RLShortcutsProps = InferThemeProps<typeof RLShortcutsTheme> & {
    */
   portal?: boolean | HTMLElement | undefined;
 };
+
+// BEGIN GENERATED from spec/components/Shortcuts.json (packages/design/generate.ts). Do not edit.
+/**
+ * Props of `Shortcuts`, generated from spec/components/Shortcuts.json.
+ * Every prop is optional. An unset prop takes its `@default`.
+ */
+export interface ShortcutsProps {
+  /**
+   * Category labels keyed by category id. Merged over the configured categories.
+   * @default null
+   */
+  categories?: string | undefined;
+  /**
+   * Controlled open state. When set, the global shortcuts modal store is ignored.
+   * @default false
+   */
+  open?: boolean | undefined;
+  /**
+   * Render in a portal attached to `document.body` or the given element. Set to false to render inline.
+   * @default true
+   */
+  portal?: string | undefined;
+  /**
+   * Called with the next open state whenever it changes.
+   */
+  onUpdateOpen?: ((open: boolean) => void) | undefined;
+}
+// END GENERATED from spec/components/Shortcuts.json

@@ -18,7 +18,7 @@
       "name": "sortColumn",
       "type": "string",
       "default": "",
-      "description": "Column id being sorted. Controlled with `sortChange`."
+      "description": "Column id being sorted. Controlled with `onUpdateSortColumn`."
     },
     {
       "name": "sortDescending",
@@ -30,7 +30,7 @@
       "name": "selected",
       "type": "[string]",
       "default": [],
-      "description": "Selected row ids. Controlled with `selectionChange`. Web: rowSelection record."
+      "description": "Selected row ids. Controlled with `onUpdateSelected`. Web: rowSelection record."
     },
     {
       "name": "striped",
@@ -190,6 +190,14 @@
         ],
         ["disabled", "bool", false, "Row cannot be selected."]
       ]
+    },
+    {
+      "name": "TableCell",
+      "fields": [
+        ["columnId", "string", "", "Column the cell belongs to."],
+        ["value", "string", "", "Text the cell shows (the rendered value of the row field)."],
+        ["editing", "bool", false, "The cell is being edited."]
+      ]
     }
   ],
   "slots": [
@@ -240,7 +248,7 @@
       "description": "A row was activated (Enter or double click)."
     },
     {
-      "name": "sortChange",
+      "name": "updateSortColumn",
       "args": [
         {
           "name": "column",
@@ -254,7 +262,7 @@
       "description": "The user asked to sort."
     },
     {
-      "name": "selectionChange",
+      "name": "updateSelected",
       "args": [
         {
           "name": "ids",
@@ -277,12 +285,12 @@
   "controlled": [
     {
       "prop": "sortColumn",
-      "event": "sortChange",
+      "event": "updateSortColumn",
       "default": ""
     },
     {
       "prop": "selected",
-      "event": "selectionChange",
+      "event": "updateSelected",
       "default": []
     }
   ],

@@ -30,7 +30,7 @@ describe("RLStepper", () => {
   });
 
   it("marks steps before the default value as completed and the default as active", () => {
-    const container = mountComponent(() => <RLStepper items={steps} defaultValue={1} />);
+    const container = mountComponent(() => <RLStepper items={steps} value={1} />);
     expect(statesOf(container)).toEqual(["completed", "active", "inactive"]);
   });
 
@@ -55,7 +55,7 @@ describe("RLStepper", () => {
     const container = mountComponent(() => (
       <RLStepper
         items={steps}
-        defaultValue={1}
+        value={1}
         indicatorSlot={(ctx) => <em class="custom-indicator">{ctx.state}</em>}
       />
     ));
@@ -80,7 +80,7 @@ describe("RLStepper", () => {
 
   it("renders children in the body and shows only the active step panel", () => {
     const container = mountComponent(() => (
-      <RLStepper items={steps} defaultValue={1}>
+      <RLStepper items={steps} value={1}>
         <p>Intro copy</p>
       </RLStepper>
     ));

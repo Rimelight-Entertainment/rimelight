@@ -12,10 +12,7 @@
     {
       "name": "orientation",
       "type": {
-        "enum": [
-          "horizontal",
-          "vertical"
-        ]
+        "enum": ["horizontal", "vertical"]
       },
       "default": "vertical",
       "description": "Direction the grip moves: vertical for a column divider."
@@ -49,9 +46,7 @@
     },
     {
       "name": "drag",
-      "args": [
-        "delta: length"
-      ],
+      "args": ["delta: length"],
       "description": "Movement since the last event, in px."
     },
     {

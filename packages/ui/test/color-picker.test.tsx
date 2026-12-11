@@ -47,7 +47,7 @@ describe("RLColorPicker", () => {
     });
 
     it("does not leak value props onto the DOM", () => {
-      const html = render(() => <RLColorPicker value="#00ff00" defaultValue="#0000ff" />);
+      const html = render(() => <RLColorPicker value="#00ff00" />);
       expect(html).not.toContain("defaultValue");
     });
   });

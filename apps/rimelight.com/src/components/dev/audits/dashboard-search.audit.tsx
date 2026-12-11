@@ -37,7 +37,7 @@ export const dashboardSearchAudit: ComponentAuditDefinition = {
       title: "Default open",
       description: "Uncontrolled dialog that starts open.",
       render: () => (
-        <RLDashboardSearch defaultOpen>
+        <RLDashboardSearch open>
           <span class="text-xs text-muted">Host content</span>
         </RLDashboardSearch>
       ),
@@ -45,7 +45,7 @@ export const dashboardSearchAudit: ComponentAuditDefinition = {
     {
       id: "controlled-open",
       title: "Controlled open",
-      description: "Open state controlled through open and onOpenChange.",
+      description: "Open state controlled through open and onUpdateOpen.",
       render: () => {
         const [open, setOpen] = createSignal(false);
         return (
@@ -57,7 +57,7 @@ export const dashboardSearchAudit: ComponentAuditDefinition = {
             >
               {open() ? "Close from outside" : "Open from outside"}
             </button>
-            <RLDashboardSearch open={open()} onOpenChange={setOpen}>
+            <RLDashboardSearch open={open()} onUpdateOpen={setOpen}>
               <span class="text-xs text-muted">Controlled host</span>
             </RLDashboardSearch>
           </div>

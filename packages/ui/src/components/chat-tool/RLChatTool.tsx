@@ -3,7 +3,7 @@ import type { RLChatToolProps } from "./chat-tool.types";
 import { RLChatToolTheme } from "../../themes.generated";
 import { uiT } from "../../locale";
 
-const OMIT_KEYS = ["toolName", "status", "defaultOpen"] as const;
+const OMIT_KEYS = ["toolName", "status"] as const;
 
 export const RLChatTool: Component<RLChatToolProps> = (props) => {
   const { Tag, classes, rest, children, theme } = RLChatToolTheme.setup(props, {
@@ -16,7 +16,7 @@ export const RLChatTool: Component<RLChatToolProps> = (props) => {
       data-slot="root"
       data-theme={theme()}
       data-status={props.status ?? "pending"}
-      open={props.defaultOpen}
+      open={props.open}
       class={classes().root}
       {...rest}
     >

@@ -56,8 +56,8 @@ describe("RLTimeline", () => {
     expect(states).toEqual(["completed", "completed", "active"]);
   });
 
-  it("uses defaultValue when value is not set", () => {
-    const container = mountComponent(() => <RLTimeline items={items} defaultValue="draft" />);
+  it("uses value when value is not set", () => {
+    const container = mountComponent(() => <RLTimeline items={items} value="draft" />);
     const states = itemNodes(container).map((node) =>
       node.hasAttribute("data-completed")
         ? "completed"

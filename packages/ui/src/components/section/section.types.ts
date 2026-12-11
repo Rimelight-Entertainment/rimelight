@@ -1,0 +1,7 @@
+// BEGIN GENERATED from spec/components/Section.json (packages/design/generate.ts). Do not edit.
+/**
+ * Props of `Section`, generated from spec/components/Section.json.
+ * Every prop is optional. An unset prop takes its `@default`.
+ */
+export interface SectionProps {}
+// END GENERATED from spec/components/Section.json

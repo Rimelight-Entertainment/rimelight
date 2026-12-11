@@ -6,15 +6,14 @@ import { createControllable } from "../../controllable";
 export const RLTextarea: Component<RLTextareaProps> = (props) => {
   const [value, setValue] = createControllable<string>(
     () => props.value,
-    props.defaultValue ?? "",
-    (next) => props.onValueChange?.(next),
+    "",
+    (next) => props.onUpdateValue?.(next),
   );
 
   const { Tag, classes, rest, theme } = RLTextareaTheme.setup(props, {
     omit: [
       "value",
-      "defaultValue",
-      "onValueChange",
+      "onUpdateValue",
       "placeholder",
       "disabled",
       "readonly",

@@ -37,3 +37,31 @@ export interface WrappedCell {
   span: HTMLSpanElement;
   borderRadius: string;
 }
+
+// BEGIN GENERATED from spec/components/Skeleton.json (packages/design/generate.ts). Do not edit.
+/**
+ * Props of `Skeleton`, generated from spec/components/Skeleton.json.
+ * Every prop is optional. An unset prop takes its `@default`.
+ */
+export interface SkeletonProps {
+  /**
+   * Shows the placeholder over children while true.
+   * @default true
+   */
+  loading?: boolean | undefined;
+  /**
+   * Shape of the placeholder.
+   * @default "rounded"
+   */
+  shape?: "circle" | "rectangle" | "rounded" | undefined;
+  /**
+   * Corner radius in px when the measured radius is not available. 0 uses the measured radius.
+   * @default 0
+   */
+  fallbackBorderRadius?: number | undefined;
+  /**
+   * The content being loaded; masked while `loading`.
+   */
+  children?: import("@solidjs/web").JSX.Element | undefined;
+}
+// END GENERATED from spec/components/Skeleton.json

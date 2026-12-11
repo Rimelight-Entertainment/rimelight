@@ -6,8 +6,8 @@ const getInput = (container: HTMLElement) =>
   container.querySelector<HTMLInputElement>("input[type='range']")!;
 
 describe("RLSlider", () => {
-  it("starts at defaultValue when uncontrolled", () => {
-    const container = mountComponent(() => <RLSlider defaultValue={25} aria-label="Volume" />);
+  it("starts at value when uncontrolled", () => {
+    const container = mountComponent(() => <RLSlider value={25} aria-label="Volume" />);
     expect(getInput(container).value).toBe("25");
   });
 

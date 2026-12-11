@@ -6,23 +6,21 @@ import { createControllable } from "../../controllable";
 const OMIT_KEYS = [
   "collapsible",
   "collapsed",
-  "defaultCollapsed",
-  "onCollapseChange",
+  "onUpdateCollapsed",
   "openMobile",
-  "defaultOpenMobile",
-  "onOpenMobileChange",
+  "onUpdateOpenMobile",
 ] as const;
 
 export const RLDashboardSidebar: Component<RLDashboardSidebarProps> = (props) => {
   const [isCollapsed, setCollapsed] = createControllable(
     () => props.collapsed,
-    props.defaultCollapsed ?? false,
-    props.onCollapseChange,
+    false,
+    props.onUpdateCollapsed,
   );
   const [isMobileOpen, setMobileOpen] = createControllable(
     () => props.openMobile,
-    props.defaultOpenMobile ?? false,
-    props.onOpenMobileChange,
+    false,
+    props.onUpdateOpenMobile,
   );
 
   const { Tag, classes, rest, slots, children, theme } = RLDashboardSidebarTheme.setup(props, {

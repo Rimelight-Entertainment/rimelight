@@ -12,7 +12,7 @@
       "name": "value",
       "type": "float",
       "default": 0,
-      "description": "Current value. Controlled with `valueChange`."
+      "description": "Current value. Controlled with `onUpdateValue`."
     },
     {
       "name": "min",
@@ -81,7 +81,7 @@
   "slots": [],
   "events": [
     {
-      "name": "valueChange",
+      "name": "updateValue",
       "args": ["value: float"],
       "description": "Fires while dragging."
     },
@@ -95,7 +95,7 @@
   "controlled": [
     {
       "prop": "value",
-      "event": "valueChange",
+      "event": "updateValue",
       "default": 0
     }
   ],

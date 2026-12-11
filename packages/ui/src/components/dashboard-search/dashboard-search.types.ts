@@ -7,12 +7,25 @@ export type RLDashboardSearchProps = InferThemeProps<typeof RLDashboardSearchThe
    */
   open?: boolean;
   /**
-   * Initial open state when uncontrolled.
+   * Called when the dialog should open or close.
+   */
+  onUpdateOpen?: (open: boolean) => void;
+};
+
+// BEGIN GENERATED from spec/components/DashboardSearch.json (packages/design/generate.ts). Do not edit.
+/**
+ * Props of `DashboardSearch`, generated from spec/components/DashboardSearch.json.
+ * Every prop is optional. An unset prop takes its `@default`.
+ */
+export interface DashboardSearchProps {
+  /**
+   * Controlled open state of the search dialog. Omit to let the component manage it.
    * @default false
    */
-  defaultOpen?: boolean;
+  open?: boolean | undefined;
   /**
    * Called when the dialog should open or close.
    */
-  onOpenChange?: (open: boolean) => void;
-};
+  onUpdateOpen?: ((open: boolean) => void) | undefined;
+}
+// END GENERATED from spec/components/DashboardSearch.json

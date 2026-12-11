@@ -20,7 +20,7 @@
     {
       "name": "groups",
       "type": {
-        "list": "HighlightGroup"
+        "list": "KeyboardHighlightGroup"
       },
       "default": null,
       "description": "Groups of keys highlighted with their own color and legend label."
@@ -118,5 +118,30 @@
   "seed": {
     "slintProps": [],
     "notes": "Web-only on-screen keyboard diagram."
-  }
+  },
+  "model": [
+    {
+      "name": "KeyboardHighlightGroup",
+      "fields": [
+        {
+          "name": "keys",
+          "type": {
+            "list": "string"
+          },
+          "description": "Key ids in the group.",
+          "required": true
+        },
+        {
+          "name": "color",
+          "type": "string",
+          "description": "Fill colour for the group's keys."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Legend text for the group."
+        }
+      ]
+    }
+  ]
 }

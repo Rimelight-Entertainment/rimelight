@@ -6,7 +6,7 @@ import { RLButton } from "@rimelight/ui/components/button/RLButton.tsx";
 import { RLVideo } from "@rimelight/ui/components/video/RLVideo.tsx";
 import { RLGrid } from "@rimelight/ui/components/grid/RLGrid.tsx";
 import { RLImage } from "@rimelight/ui/components/image/RLImage.tsx";
-import type { RLButtonProps } from "@rimelight/ui/components/button/button.types.ts";
+import type { ButtonWebProps } from "@rimelight/ui/components/button/button.types.ts";
 import { content, type PublicEntry } from "@rimelight/cms/solid";
 import { RLPost } from "@rimelight/ui/components/post/RLPost.tsx";
 
@@ -25,7 +25,7 @@ export const HomePage: Component = () => {
     async () => (await content.entries("blog", { limit: 3, locale: activeLocale() })).entries,
   );
 
-  const heroLinks = (): RLButtonProps[] => [
+  const heroLinks = (): ButtonWebProps[] => [
     {
       label: t("page.home.section.hero.actions.join-us"),
       href: getLocaleUrl("/auth/sign-up"),
@@ -45,7 +45,7 @@ export const HomePage: Component = () => {
     },
   ];
 
-  const ctaLinks = (): RLButtonProps[] => [
+  const ctaLinks = (): ButtonWebProps[] => [
     {
       label: t("page.home.section.cta.actions.create-account"),
       href: getLocaleUrl("/auth/sign-up"),

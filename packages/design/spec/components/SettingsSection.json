@@ -31,9 +31,7 @@
   ],
   "events": [],
   "controlled": [],
-  "parts": [
-    "SettingsRow"
-  ],
+  "parts": ["SettingsRow"],
   "theme": null,
   "seed": {
     "slintProps": [],

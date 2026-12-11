@@ -10,13 +10,12 @@ import { renderSlot } from "../../slot";
 
 const OMIT_KEYS = [
   "open",
-  "defaultOpen",
   "title",
   "description",
   "triggerLabel",
   "dismissible",
   "unmountOnHide",
-  "onOpenChange",
+  "onUpdateOpen",
   "portal",
 ] as const;
 
@@ -31,11 +30,7 @@ export const RLSlideover: Component<RLSlideoverProps> = (props) => {
   // Resolved once, outside a reactive getter: Portal reads `mount` during the effect phase.
   const portalMount = typeof props.portal === "object" ? props.portal : undefined;
 
-  const [isOpen, setOpen] = createControllable(
-    () => props.open,
-    props.defaultOpen ?? false,
-    props.onOpenChange,
-  );
+  const [isOpen, setOpen] = createControllable(() => props.open, false, props.onUpdateOpen);
 
   const dismiss = () => {
     if (isDismissible()) {

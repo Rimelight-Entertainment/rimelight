@@ -20,10 +20,7 @@
   "events": [],
   "controlled": [],
   "theme": {
-    "slots": [
-      "root",
-      "icon"
-    ],
+    "slots": ["root", "icon"],
     "base": {
       "root": "lg:hidden inline-flex items-center justify-center rounded-md size-8 text-muted hover:text-default hover:bg-muted transition-colors",
       "icon": "size-5"

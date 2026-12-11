@@ -5,7 +5,7 @@ import { createControllable } from "../../controllable";
 import { renderSlot } from "../../slot";
 import { RLButton } from "../button/RLButton";
 
-const OMIT_KEYS = ["mode", "open", "defaultOpen", "triggerLabel", "onOpenChange"] as const;
+const OMIT_KEYS = ["mode", "open", "triggerLabel", "onUpdateOpen"] as const;
 
 export const RLPopover: Component<RLPopoverProps> = (props) => {
   const { Tag, classes, rest, slots, children, theme } = RLPopoverTheme.setup(props, {
@@ -13,11 +13,7 @@ export const RLPopover: Component<RLPopoverProps> = (props) => {
     slots: ["triggerSlot"] as const,
   });
 
-  const [isOpen, setOpen] = createControllable(
-    () => props.open,
-    props.defaultOpen ?? false,
-    props.onOpenChange,
-  );
+  const [isOpen, setOpen] = createControllable(() => props.open, false, props.onUpdateOpen);
   const [isHovered, setIsHovered] = createSignal(false);
 
   const mode = () => props.mode ?? "both";

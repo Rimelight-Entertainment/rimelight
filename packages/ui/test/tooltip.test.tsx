@@ -24,8 +24,8 @@ describe("RLTooltip", () => {
     expect(contentOf(html)).not.toContain("data-open");
   });
 
-  it("opens when defaultOpen is set", () => {
-    const html = renderSolid(RLTooltip, { body: "Hint", defaultOpen: true }, "Hover me");
+  it("opens when open is set", () => {
+    const html = renderSolid(RLTooltip, { body: "Hint", open: true }, "Hover me");
     expect(contentOf(html)).toContain('data-open=""');
   });
 

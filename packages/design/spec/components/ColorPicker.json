@@ -22,13 +22,6 @@
       "description": "Disables every control."
     },
     {
-      "name": "onValueChange",
-      "type": "string",
-      "default": null,
-      "description": "Called with the new hex color on every change.",
-      "tsType": "((value: string) => void) | undefined"
-    },
-    {
       "name": "ariaLabel",
       "type": "string",
       "default": "Color picker",

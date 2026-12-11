@@ -19,29 +19,29 @@ afterEach(() => {
 });
 
 describe("RLDashboardSearch", () => {
-  it("reports close through onOpenChange when Escape is pressed", () => {
-    const onOpenChange = vi.fn();
-    mount(() => <RLDashboardSearch open onOpenChange={onOpenChange} />);
+  it("reports close through onUpdateOpen when Escape is pressed", () => {
+    const onUpdateOpen = vi.fn();
+    mount(() => <RLDashboardSearch open onUpdateOpen={onUpdateOpen} />);
     document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
     flush();
-    expect(onOpenChange).toHaveBeenCalledWith(false);
+    expect(onUpdateOpen).toHaveBeenCalledWith(false);
   });
 
-  it("reports close through onOpenChange when the close button is clicked", () => {
-    const onOpenChange = vi.fn();
-    const container = mount(() => <RLDashboardSearch open onOpenChange={onOpenChange} />);
+  it("reports close through onUpdateOpen when the close button is clicked", () => {
+    const onUpdateOpen = vi.fn();
+    const container = mount(() => <RLDashboardSearch open onUpdateOpen={onUpdateOpen} />);
     (container.querySelector("[data-slot='close']") as HTMLButtonElement).click();
     flush();
-    expect(onOpenChange).toHaveBeenCalledWith(false);
+    expect(onUpdateOpen).toHaveBeenCalledWith(false);
   });
 
   it("toggles open with Ctrl+K", () => {
-    const onOpenChange = vi.fn();
-    mount(() => <RLDashboardSearch open={false} onOpenChange={onOpenChange} />);
+    const onUpdateOpen = vi.fn();
+    mount(() => <RLDashboardSearch open={false} onUpdateOpen={onUpdateOpen} />);
     document.dispatchEvent(
       new KeyboardEvent("keydown", { key: "k", ctrlKey: true, bubbles: true }),
     );
     flush();
-    expect(onOpenChange).toHaveBeenCalledWith(true);
+    expect(onUpdateOpen).toHaveBeenCalledWith(true);
   });
 });

@@ -35,9 +35,9 @@ describe("RLColorArea", () => {
       expect(attr(root, "data-color-space")).toBe("hsl");
     });
 
-    it("starts at defaultValue when uncontrolled", () => {
+    it("starts at value when uncontrolled", () => {
       const root = tagWithSlot(
-        render(() => <RLColorArea defaultValue="#0000ff" />),
+        render(() => <RLColorArea value="#0000ff" />),
         "root",
       );
       expect(attr(root, "data-value")).toBe("#0000ff");
@@ -45,7 +45,7 @@ describe("RLColorArea", () => {
 
     it("reflects controlled value over defaultValue", () => {
       const root = tagWithSlot(
-        render(() => <RLColorArea value="#00ff00" defaultValue="#0000ff" />),
+        render(() => <RLColorArea value="#00ff00" />),
         "root",
       );
       expect(attr(root, "data-value")).toBe("#00ff00");
@@ -123,7 +123,7 @@ describe("RLColorArea", () => {
 
     it("renders main, x, and y hidden inputs when their names are set", () => {
       const html = render(() => (
-        <RLColorArea name="color" xName="sat" yName="light" defaultValue="#ff0000" />
+        <RLColorArea name="color" xName="sat" yName="light" value="#ff0000" />
       ));
       expect(attr(hiddenInput(html, "data-main-input"), "name")).toBe("color");
       expect(attr(hiddenInput(html, "data-main-input"), "value")).toBe("#ff0000");

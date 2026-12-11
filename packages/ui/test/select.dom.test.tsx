@@ -58,11 +58,11 @@ describe("RLSelect — options and value", () => {
     expect(select(container).querySelectorAll("option")).toHaveLength(1);
   });
 
-  it("selects defaultValue, and the controlled value takes precedence over it", () => {
-    const uncontrolled = mount(() => <RLSelect items={["a", "b"]} defaultValue="b" />);
+  it("selects value, and the controlled value takes precedence over it", () => {
+    const uncontrolled = mount(() => <RLSelect items={["a", "b"]} value="b" />);
     expect(select(uncontrolled).value).toBe("b");
 
-    const controlled = mount(() => <RLSelect items={["a", "b"]} defaultValue="b" value="a" />);
+    const controlled = mount(() => <RLSelect items={["a", "b"]} value="a" />);
     expect(select(controlled).value).toBe("a");
   });
 

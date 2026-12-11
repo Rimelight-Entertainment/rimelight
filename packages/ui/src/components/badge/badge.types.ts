@@ -55,3 +55,72 @@ export type RLBadgeProps = InferThemeProps<typeof RLBadgeTheme> & {
    */
   trailingSlot?: SlotRenderer;
 };
+
+// BEGIN GENERATED from spec/components/Badge.json (packages/design/generate.ts). Do not edit.
+/**
+ * Props of `Badge`, generated from spec/components/Badge.json.
+ * Every prop is optional. An unset prop takes its `@default`.
+ */
+export interface BadgeProps {
+  /**
+   * Badge text. Numbers are passed as text; overflow formatting (for example "99+") is the caller's job.
+   * @default ""
+   */
+  label?: string | undefined;
+  /**
+   * Palette.
+   * @default "primary"
+   */
+  color?:
+    | "neutral"
+    | "primary"
+    | "secondary"
+    | "info"
+    | "success"
+    | "warning"
+    | "error"
+    | "commentary"
+    | "ideation"
+    | "source"
+    | (string & {})
+    | undefined;
+  /**
+   * Visual style.
+   * @default "solid"
+   */
+  variant?: "solid" | "outline" | "soft" | "subtle" | "ghost" | undefined;
+  /**
+   * Size token.
+   * @default "md"
+   */
+  size?: "xs" | "sm" | "md" | "lg" | "xl" | undefined;
+  /**
+   * Corner shape.
+   * @default "rounded"
+   */
+  shape?: "rounded" | "pill" | "square" | undefined;
+  /**
+   * Icon before the label.
+   * @default ""
+   */
+  leadingIcon?: string | undefined;
+  /**
+   * Icon after the label.
+   * @default ""
+   */
+  trailingIcon?: string | undefined;
+  /**
+   * Image URL shown before the label.
+   * @default ""
+   */
+  avatar?: string | undefined;
+  /**
+   * Custom content before the label.
+   */
+  leadingSlot?: import("@solidjs/web").JSX.Element | undefined;
+  /**
+   * Custom content after the label.
+   */
+  trailingSlot?: import("@solidjs/web").JSX.Element | undefined;
+}
+// END GENERATED from spec/components/Badge.json

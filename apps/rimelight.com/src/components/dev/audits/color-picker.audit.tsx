@@ -8,7 +8,7 @@ export const ColorPickerSandbox = (): JSX.Element => {
 
   return (
     <div class="flex flex-col gap-3 max-w-sm w-full">
-      <RLColorPicker value={color()} onValueChange={setColor} />
+      <RLColorPicker value={color()} onUpdateValue={setColor} />
       <p class="text-xs text-muted">Selected: {color()}</p>
     </div>
   );
@@ -33,12 +33,12 @@ export const colorPickerAudit: ComponentAuditDefinition = {
       id: "disabled",
       title: "Disabled",
       description: "All controls disabled.",
-      render: () => <RLColorPicker defaultValue="#3366ff" disabled />,
+      render: () => <RLColorPicker value="#3366ff" disabled />,
     },
   ],
   checklist: [
     { criterion: "Area, hue, and hex field stay in sync with one value", status: "pending" },
-    { criterion: "onValueChange receives the hex string on every change", status: "pending" },
+    { criterion: "onUpdateValue receives the hex string on every change", status: "pending" },
     { criterion: "Disabled flag reaches every control", status: "pending" },
   ],
 };

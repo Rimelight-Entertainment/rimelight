@@ -51,7 +51,7 @@ export const ShortcutsSandbox = (): JSX.Element => {
 
       <RLShortcuts
         open={open()}
-        onOpenChange={setOpen}
+        onUpdateOpen={setOpen}
         portal={portal()}
         categories={DEMO_CATEGORIES}
       />
@@ -72,7 +72,7 @@ export const shortcutsAudit: ComponentAuditDefinition = {
     {
       id: "controlled",
       title: "Controlled open state",
-      description: "The open prop and onOpenChange drive the dialog from outside.",
+      description: "The open prop and onUpdateOpen drive the dialog from outside.",
       render: () => {
         const [open, setOpen] = createSignal(false);
         return (
@@ -83,7 +83,7 @@ export const shortcutsAudit: ComponentAuditDefinition = {
             <Show when={open()}>
               <p class="text-sm text-muted">Dialog is open.</p>
             </Show>
-            <RLShortcuts open={open()} onOpenChange={setOpen} />
+            <RLShortcuts open={open()} onUpdateOpen={setOpen} />
           </div>
         );
       },
@@ -91,8 +91,8 @@ export const shortcutsAudit: ComponentAuditDefinition = {
     {
       id: "default-open",
       title: "Default open",
-      description: "defaultOpen shows the dialog on mount when uncontrolled.",
-      render: () => <RLShortcuts defaultOpen />,
+      description: "open shows the dialog on mount when uncontrolled.",
+      render: () => <RLShortcuts open />,
     },
     {
       id: "listed-shortcuts",
@@ -102,7 +102,7 @@ export const shortcutsAudit: ComponentAuditDefinition = {
       render: () => (
         <div class="flex flex-col gap-3">
           <ShortcutsDemoRegistration />
-          <RLShortcuts defaultOpen categories={DEMO_CATEGORIES} />
+          <RLShortcuts open categories={DEMO_CATEGORIES} />
         </div>
       ),
     },
@@ -114,7 +114,7 @@ export const shortcutsAudit: ComponentAuditDefinition = {
         const [open, setOpen] = createSignal(true);
         return (
           <div class="relative h-96 overflow-hidden rounded-xl border border-default">
-            <RLShortcuts open={open()} onOpenChange={setOpen} portal={false} />
+            <RLShortcuts open={open()} onUpdateOpen={setOpen} portal={false} />
           </div>
         );
       },

@@ -11,15 +11,14 @@ export const RLSlider: Component<RLSliderProps> = (props) => {
 
   const [value, setValue] = createControllable<number>(
     () => props.value,
-    props.defaultValue ?? min(),
-    (next) => props.onValueChange?.(next),
+    min(),
+    (next) => props.onUpdateValue?.(next),
   );
 
   const { Tag, classes, rest, theme } = RLSliderTheme.setup(props, {
     omit: [
       "value",
-      "defaultValue",
-      "onValueChange",
+      "onUpdateValue",
       "min",
       "max",
       "step",

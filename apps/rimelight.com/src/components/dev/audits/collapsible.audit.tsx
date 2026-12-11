@@ -82,7 +82,7 @@ export const CollapsibleSandbox = (): JSX.Element => {
         <RLCollapsible
           as={asTag()}
           open={isOpen()}
-          onOpenChange={setIsOpen}
+          onUpdateOpen={setIsOpen}
           disabled={isDisabled()}
           unmountOnHide={unmountOnHide()}
           class="flex flex-col gap-2 w-72"
@@ -185,7 +185,7 @@ export const collapsibleAudit: ComponentAuditDefinition = {
             </div>
             <RLCollapsible
               open={open()}
-              onOpenChange={setOpen}
+              onUpdateOpen={setOpen}
               class="flex flex-col gap-2"
               bodySlot={
                 <div class="p-4 rounded-lg bg-elevated/50 border border-default text-sm text-muted">
@@ -298,7 +298,7 @@ export const collapsibleAudit: ComponentAuditDefinition = {
       criterion: "API and slot pattern parity",
       status: "pass",
       notes:
-        "Full support for as, open, defaultOpen, disabled, unmountOnHide, ui, class, children/triggerSlot, and bodySlot.",
+        "Full support for as, open, open, disabled, unmountOnHide, ui, class, children/triggerSlot, and bodySlot.",
     },
     {
       criterion: "Full WAI-ARIA compliance",

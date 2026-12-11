@@ -13,10 +13,10 @@ const groupedItems = [
     { label: "Settings", icon: "i-lucide-settings", kbds: ["⌘", ","], onSelect: () => {} },
   ],
   [
-    { type: "label" as const, label: "Workspace" },
-    { type: "checkbox" as const, label: "Show hidden", checked: true, onCheckedChange: () => {} },
-    { type: "separator" as const },
-    { type: "link" as const, label: "Documentation", href: "/docs", target: "_blank" },
+    { kind: "group" as const, label: "Workspace" },
+    { kind: "checkbox" as const, label: "Show hidden", checked: true, onUpdateChecked: () => {} },
+    { kind: "separator" as const },
+    { kind: "action" as const, label: "Documentation", href: "/docs", target: "_blank" },
     { label: "Delete", color: "error", disabled: false, onSelect: () => {} },
   ],
 ];
@@ -67,7 +67,7 @@ export const DropdownMenuSandbox = (): JSX.Element => {
         disabled={disabled()}
         body={{ align: align(), side: side(), sideOffset: 8 }}
         aria-label="Actions menu"
-        onOpenChange={(open) => setLastOpen(open ? "open" : "closed")}
+        onUpdateOpen={(open) => setLastOpen(open ? "open" : "closed")}
       />
     </div>
   );
@@ -162,7 +162,7 @@ export const dropdownMenuAudit: ComponentAuditDefinition = {
     {
       id: "open-controlled",
       title: "Controlled open state",
-      description: "Open prop set to true with an onOpenChange handler.",
+      description: "Open prop set to true with an onUpdateOpen handler.",
       render: () => (
         <Show when={true}>
           <RLDropdownMenu
@@ -170,7 +170,7 @@ export const dropdownMenuAudit: ComponentAuditDefinition = {
             open={true}
             items={groupedItems}
             aria-label="Controlled menu"
-            onOpenChange={() => {}}
+            onUpdateOpen={() => {}}
           />
         </Show>
       ),

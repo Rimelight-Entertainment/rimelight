@@ -43,35 +43,35 @@ afterEach(() => {
 });
 
 describe("RLTree", () => {
-  it("reports the clicked item id through onValueChange", () => {
-    const onValueChange = vi.fn();
-    const container = mount(() => <RLTree items={items} onValueChange={onValueChange} />);
+  it("reports the clicked item id through onUpdateValue", () => {
+    const onUpdateValue = vi.fn();
+    const container = mount(() => <RLTree items={items} onUpdateValue={onUpdateValue} />);
 
     click(labelButton(container, "Docs"));
 
-    expect(onValueChange).toHaveBeenCalledWith("docs");
+    expect(onUpdateValue).toHaveBeenCalledWith("docs");
   });
 
   it("does not select a disabled item", () => {
-    const onValueChange = vi.fn();
-    const container = mount(() => <RLTree items={items} onValueChange={onValueChange} />);
+    const onUpdateValue = vi.fn();
+    const container = mount(() => <RLTree items={items} onUpdateValue={onUpdateValue} />);
 
     expect(rowFor(container, "Locked")?.hasAttribute("data-disabled")).toBe(true);
     expect(labelButton(container, "Locked")?.disabled).toBe(true);
     click(labelButton(container, "Locked"));
 
-    expect(onValueChange).not.toHaveBeenCalled();
+    expect(onUpdateValue).not.toHaveBeenCalled();
   });
 
-  it("reports expansion changes through onExpandedChange when the toggle is clicked", () => {
-    const onExpandedChange = vi.fn();
-    const container = mount(() => <RLTree items={items} onExpandedChange={onExpandedChange} />);
+  it("reports expansion changes through onUpdateExpanded when the toggle is clicked", () => {
+    const onUpdateExpanded = vi.fn();
+    const container = mount(() => <RLTree items={items} onUpdateExpanded={onUpdateExpanded} />);
     const toggle = rowFor(container, "Docs")?.querySelector<HTMLButtonElement>(
       '[data-slot="toggle"]',
     );
 
     click(toggle);
 
-    expect(onExpandedChange).toHaveBeenCalledWith(["docs"]);
+    expect(onUpdateExpanded).toHaveBeenCalledWith(["docs"]);
   });
 });

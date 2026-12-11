@@ -21,7 +21,7 @@ const PaginationSandbox = (): JSX.Element => {
         </button>
         <span>current page: {page()}</span>
       </div>
-      <RLPagination page={page()} totalPages={totalPages()} onValueChange={setPage} />
+      <RLPagination page={page()} totalPages={totalPages()} onUpdateValue={setPage} />
     </div>
   );
 };
@@ -29,20 +29,20 @@ const PaginationSandbox = (): JSX.Element => {
 const testScenarios: TestScenario[] = [
   {
     id: "uncontrolled",
-    title: "Uncontrolled (defaultPage)",
-    description: "defaultPage sets the starting page. Clicks update internal state.",
-    render: () => <RLPagination defaultPage={3} totalPages={8} />,
+    title: "Initial page",
+    description: "page sets the starting page. Clicks update internal state.",
+    render: () => <RLPagination page={3} totalPages={8} />,
   },
   {
     id: "controlled",
-    title: "Controlled (page + onValueChange)",
-    description: "page is driven by the parent; onValueChange reports each new page.",
+    title: "Controlled (page + onUpdateValue)",
+    description: "page is driven by the parent; onUpdateValue reports each new page.",
     render: () => {
       const [page, setPage] = createSignal(2);
       return (
         <div class="flex flex-col gap-2">
           <span>page: {page()}</span>
-          <RLPagination page={page()} totalPages={6} onValueChange={setPage} />
+          <RLPagination page={page()} totalPages={6} onUpdateValue={setPage} />
         </div>
       );
     },
@@ -51,13 +51,13 @@ const testScenarios: TestScenario[] = [
     id: "ellipsis",
     title: "Ellipsis (more than five pages)",
     description: "Ellipsis appears between page numbers when totalPages is greater than 5.",
-    render: () => <RLPagination defaultPage={10} totalPages={20} />,
+    render: () => <RLPagination page={10} totalPages={20} />,
   },
   {
     id: "small-range",
     title: "Small range (no ellipsis)",
     description: "Five or fewer pages render every page number without ellipsis.",
-    render: () => <RLPagination defaultPage={1} totalPages={5} />,
+    render: () => <RLPagination page={1} totalPages={5} />,
   },
   {
     id: "single-page",

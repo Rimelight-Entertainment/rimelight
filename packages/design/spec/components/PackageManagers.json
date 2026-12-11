@@ -75,5 +75,11 @@
   "seed": {
     "slintProps": [],
     "notes": "Web-only install command tabs."
-  }
+  },
+  "types": [
+    {
+      "name": "Manager",
+      "enum": ["npm", "pnpm", "yarn", "deno", "bun", "vp"]
+    }
+  ]
 }

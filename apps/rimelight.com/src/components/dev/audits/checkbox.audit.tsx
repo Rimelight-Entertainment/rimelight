@@ -254,19 +254,19 @@ export const checkboxAudit: ComponentAuditDefinition = {
             </div>
             <div class="flex items-center gap-2">
               <span class="text-xs text-muted">{"Checked:"}</span>
-              <RLCheckbox defaultChecked aria-label={"Checked bare"} />
+              <RLCheckbox checked aria-label={"Checked bare"} />
             </div>
             <div class="flex items-center gap-2">
               <span class="text-xs text-muted">{"Indeterminate:"}</span>
-              <RLCheckbox defaultChecked="indeterminate" aria-label={"Indeterminate bare"} />
+              <RLCheckbox checked="indeterminate" aria-label={"Indeterminate bare"} />
             </div>
             <div class="flex items-center gap-2">
               <span class="text-xs text-muted">{"Highlighted:"}</span>
-              <RLCheckbox defaultChecked highlight aria-label={"Highlighted bare"} />
+              <RLCheckbox checked highlight aria-label={"Highlighted bare"} />
             </div>
             <div class="flex items-center gap-2">
               <span class="text-xs text-muted">{"Disabled:"}</span>
-              <RLCheckbox disabled defaultChecked aria-label={"Disabled bare"} />
+              <RLCheckbox disabled checked aria-label={"Disabled bare"} />
             </div>
           </div>
 
@@ -275,7 +275,7 @@ export const checkboxAudit: ComponentAuditDefinition = {
             <For each={SIZES}>
               {(s) => (
                 <div class="flex items-center gap-1.5">
-                  <RLCheckbox size={s} defaultChecked aria-label={`Size ${s}`} />
+                  <RLCheckbox size={s} checked aria-label={`Size ${s}`} />
                   <span class="text-2xs font-mono text-muted">{s}</span>
                 </div>
               )}
@@ -287,7 +287,7 @@ export const checkboxAudit: ComponentAuditDefinition = {
             <For each={COLORS}>
               {(c) => (
                 <div class="flex items-center gap-1.5">
-                  <RLCheckbox color={c} defaultChecked aria-label={`Color ${c}`} />
+                  <RLCheckbox color={c} checked aria-label={`Color ${c}`} />
                   <span class="text-2xs font-mono text-muted">{c}</span>
                 </div>
               )}
@@ -306,10 +306,10 @@ export const checkboxAudit: ComponentAuditDefinition = {
       render: () => (
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
           <RLCheckbox label="Remember my login" />
-          <RLCheckbox defaultChecked label="Accept privacy policy" />
-          <RLCheckbox defaultChecked="indeterminate" label="Select all 42 items" />
+          <RLCheckbox checked label="Accept privacy policy" />
+          <RLCheckbox checked="indeterminate" label="Select all 42 items" />
           <RLCheckbox highlight label="Highlighted focus ring" />
-          <RLCheckbox layout="card" defaultChecked label="Card variant (label only)" />
+          <RLCheckbox layout="card" checked label="Card variant (label only)" />
           <RLCheckbox>
             <span class="font-medium text-highlighted">{"Inline JSX children"}</span>
           </RLCheckbox>
@@ -326,24 +326,20 @@ export const checkboxAudit: ComponentAuditDefinition = {
       render: () => (
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <RLCheckbox label="Unchecked by default" description="Click to toggle state." />
+          <RLCheckbox checked label="Checked initially" description="Uncontrolled initial value." />
           <RLCheckbox
-            defaultChecked
-            label="Checked initially"
-            description="Uncontrolled initial value."
-          />
-          <RLCheckbox
-            defaultChecked="indeterminate"
+            checked="indeterminate"
             label="Indeterminate State"
             description="Useful for select-all parent controls."
           />
           <RLCheckbox
-            defaultChecked="indeterminate"
+            checked="indeterminate"
             indeterminateIcon="i-lucide-plus"
             label="Custom Indeterminate Icon"
             description="Uses custom icon token."
           />
           <RLCheckbox disabled label="Disabled Unchecked" />
-          <RLCheckbox disabled defaultChecked label="Disabled Checked" />
+          <RLCheckbox disabled checked label="Disabled Checked" />
           <RLCheckbox
             required
             label="Required Checkbox"
@@ -366,7 +362,7 @@ export const checkboxAudit: ComponentAuditDefinition = {
             {(c) => (
               <RLCheckbox
                 color={c}
-                defaultChecked
+                checked
                 label={`Color: ${c}`}
                 description={`Using ${c} token theme.`}
               />
@@ -389,7 +385,7 @@ export const checkboxAudit: ComponentAuditDefinition = {
             {(s) => (
               <RLCheckbox
                 size={s}
-                defaultChecked
+                checked
                 label={`Size ${s.toUpperCase()}`}
                 description={`Checkbox scaled with size="${s}".`}
               />
@@ -409,14 +405,14 @@ export const checkboxAudit: ComponentAuditDefinition = {
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <RLCheckbox
             layout="card"
-            defaultChecked
+            checked
             label="Card Variant (Start Indicator)"
             description="Card container border and elevated background on hover."
           />
           <RLCheckbox
             layout="card"
             side="end"
-            defaultChecked
+            checked
             label="Card Variant (End Indicator)"
             description="Reversed layout with indicator aligned to end."
           />
@@ -424,7 +420,7 @@ export const checkboxAudit: ComponentAuditDefinition = {
             layout="card"
             hasIndicator={false}
             icon="star"
-            defaultChecked
+            checked
             label="Hidden Indicator (Card)"
             description="Icon displayed centrally above label."
           />
@@ -432,7 +428,7 @@ export const checkboxAudit: ComponentAuditDefinition = {
             layout="list"
             hasIndicator={false}
             icon="sparkles"
-            defaultChecked
+            checked
             label="Hidden Indicator (List)"
             description="Minimal layout with icon above text."
           />
@@ -486,7 +482,7 @@ export const checkboxAudit: ComponentAuditDefinition = {
               legend="Select Themes (Vertical List)"
               items={["System", "Light", "Dark"]}
               value={groupVal()}
-              onValueChange={(v: CheckboxGroupItemValue[]) => {
+              onUpdateValue={(v: CheckboxGroupItemValue[]) => {
                 setGroupVal(v);
               }}
             />
@@ -497,7 +493,7 @@ export const checkboxAudit: ComponentAuditDefinition = {
               layout="card"
               max={2}
               items={themeItems}
-              defaultValue={["system", "light"]}
+              value={["system", "light"]}
             />
 
             <RLCheckboxGroup
@@ -506,7 +502,7 @@ export const checkboxAudit: ComponentAuditDefinition = {
               layout="table"
               items={themeItems}
               value={tableVal()}
-              onValueChange={(v: CheckboxGroupItemValue[]) => {
+              onUpdateValue={(v: CheckboxGroupItemValue[]) => {
                 setTableVal(v);
               }}
             />
@@ -526,7 +522,7 @@ export const checkboxAudit: ComponentAuditDefinition = {
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <RLCheckbox
             label="Pro Feature"
-            defaultChecked
+            checked
             labelSlot={({ label }) => (
               <span class="flex items-center gap-1.5">
                 <strong class="text-highlighted">{label}</strong>
@@ -543,7 +539,7 @@ export const checkboxAudit: ComponentAuditDefinition = {
           <RLCheckbox
             label="Custom UI Tokens"
             description="Custom container, base, and label slot classes."
-            defaultChecked
+            checked
             ui={{
               root: "p-3 rounded-lg border border-primary/30 bg-primary/5",
               base: "ring-2 ring-primary",

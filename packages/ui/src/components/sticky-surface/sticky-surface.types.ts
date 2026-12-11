@@ -26,3 +26,32 @@ export type RLStickySurfaceProps = Omit<
   /** The root element owns its styling; `style` is not accepted. */
   style?: never;
 };
+
+// BEGIN GENERATED from spec/components/StickySurface.json (packages/design/generate.ts). Do not edit.
+/**
+ * Props of `StickySurface`, generated from spec/components/StickySurface.json.
+ * Every prop is optional. An unset prop takes its `@default`.
+ */
+export interface StickySurfaceProps {
+  /**
+   * Whether a shadow is applied once the surface is stuck to the top edge.
+   * @default true
+   */
+  stuckShadow?: boolean | undefined;
+  /**
+   * Pixels offset from top when sticky.
+   * @default 0
+   */
+  offsetTop?: number | undefined;
+  /**
+   * Z-index layer depth.
+   * @default 10
+   */
+  zIndex?: number | undefined;
+  /**
+   * The root element owns its styling; `style` is not accepted.
+   * @default null
+   */
+  style?: string | undefined;
+}
+// END GENERATED from spec/components/StickySurface.json

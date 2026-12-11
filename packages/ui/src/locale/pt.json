@@ -291,12 +291,22 @@
     "files-selected": "arquivos selecionados"
   },
   "input-menu": {
-    "placeholder": "Selecionar item..."
+    "placeholder": "Selecionar item...",
+    "no-results": "Nenhum resultado encontrado."
   },
   "input-tags": {
     "placeholder": "Adicionar tag…",
     "more": "+{count} mais"
   },
+  "input": {
+    "clear": "Limpar",
+    "show-password": "Mostrar senha",
+    "hide-password": "Ocultar senha"
+  },
+  "select": {
+    "placeholder": "Selecione uma opção..."
+  },
+  "close": "Fechar",
   "copy-markdown": {
     "copy": "Copiar Markdown",
     "copied": "Copiado!"

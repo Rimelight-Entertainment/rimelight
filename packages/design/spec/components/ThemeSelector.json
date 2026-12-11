@@ -12,10 +12,7 @@
     {
       "name": "mode",
       "type": {
-        "enum": [
-          "select",
-          "icon"
-        ]
+        "enum": ["select", "icon"]
       },
       "default": "select",
       "description": "Display mode. `icon` renders a compact icon-only trigger."
@@ -32,13 +29,6 @@
       "type": "size",
       "default": "md",
       "description": "Size of the trigger."
-    },
-    {
-      "name": "onValueChange",
-      "type": "string",
-      "default": null,
-      "description": "Called with the new preference after it is applied.",
-      "tsType": "((theme: ThemePreference) => void) | undefined"
     }
   ],
   "slots": [
@@ -49,7 +39,7 @@
   ],
   "events": [
     {
-      "name": "valueChange",
+      "name": "updateValue",
       "args": [
         {
           "name": "theme",
@@ -61,20 +51,41 @@
   ],
   "controlled": [],
   "theme": {
-    "slots": [
-      "root",
-      "wrapper"
-    ],
+    "slots": ["root", "wrapper"],
     "base": {
       "root": "inline-flex flex-col gap-1.5",
       "wrapper": "relative inline-block"
     },
-    "variants": {},
+    "variants": {
+      "size": {
+        "xs": {
+          "wrapper": "text-xs"
+        },
+        "sm": {
+          "wrapper": "text-xs"
+        },
+        "md": {
+          "wrapper": "text-sm"
+        },
+        "lg": {
+          "wrapper": "text-sm"
+        },
+        "xl": {
+          "wrapper": "text-base"
+        }
+      }
+    },
     "compoundVariants": [],
     "defaultVariants": {}
   },
   "seed": {
     "slintProps": [],
     "notes": "Web-only. Slint theme pick lives inside the status bar and more drawer."
-  }
+  },
+  "types": [
+    {
+      "name": "ThemePreference",
+      "enum": ["light", "dark", "system"]
+    }
+  ]
 }

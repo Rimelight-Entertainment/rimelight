@@ -14,13 +14,7 @@
   "controlled": [],
   "theme": null,
   "seed": {
-    "slintProps": [
-      "label",
-      "value",
-      "delta",
-      "direction",
-      "caption"
-    ],
+    "slintProps": ["label", "value", "delta", "direction", "caption"],
     "notes": "Slint-only KPI tile. Web Chart and Meter do not cover it."
   }
 }

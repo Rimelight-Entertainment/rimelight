@@ -11,7 +11,7 @@ import {
   type ThemePreference,
 } from "../../theme";
 
-const OMIT_KEYS = ["mode", "onValueChange", "color", "size"] as const;
+const OMIT_KEYS = ["mode", "onUpdateValue", "color", "size"] as const;
 
 export const RLThemeSelector: Component<RLThemeSelectorProps> = (props) => {
   const { Tag, children, classes, rest, theme } = RLThemeSelectorTheme.setup(props, {
@@ -39,7 +39,7 @@ export const RLThemeSelector: Component<RLThemeSelectorProps> = (props) => {
       }
       document.cookie = serializeThemePreference(preference);
     }
-    props.onValueChange?.(preference);
+    props.onUpdateValue?.(preference);
   };
 
   onSettled(() => {

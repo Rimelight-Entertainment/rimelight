@@ -2,12 +2,6 @@ import type { SlotRenderer, ThemeColor } from "../../types";
 import type { InferThemeProps } from "../../resolver";
 import type { RLSelectTheme } from "../../themes.generated";
 
-export interface SelectItem {
-  label?: string;
-  value?: string | number;
-  disabled?: boolean;
-}
-
 export type SelectVariant = "solid" | "outline" | "soft" | "subtle" | "ghost" | "link";
 export type SelectLayout = "default" | "icon";
 
@@ -29,11 +23,6 @@ export type RLSelectProps = Omit<
    * The controlled selected value.
    */
   value?: string | number | (string | number)[] | undefined;
-
-  /**
-   * The initial uncontrolled selected value.
-   */
-  defaultValue?: string | number | (string | number)[] | undefined;
 
   /**
    * Placeholder option shown when nothing is selected.
@@ -109,3 +98,116 @@ export type RLSelectProps = Omit<
    */
   ref?: HTMLSelectElement | ((el: HTMLSelectElement) => void) | undefined;
 };
+
+// BEGIN GENERATED from spec/components/Select.json (packages/design/generate.ts). Do not edit.
+/**
+ * Props of `Select`, generated from spec/components/Select.json.
+ * Every prop is optional. An unset prop takes its `@default`.
+ */
+export interface SelectProps {
+  /**
+   * Value of the selected item. Controlled with `onUpdateValue`.
+   * @default ""
+   */
+  value?: string | undefined;
+  /**
+   * Choices, in order.
+   * @default []
+   */
+  items?: SelectItem[] | undefined;
+  /**
+   * Shown when nothing is selected.
+   * @default ""
+   */
+  placeholder?: string | undefined;
+  /**
+   * Form field name.
+   * @default ""
+   */
+  name?: string | undefined;
+  /**
+   * Visual style.
+   * @default "solid"
+   */
+  variant?: "solid" | "outline" | "soft" | "subtle" | "ghost" | "link" | undefined;
+  /**
+   * `icon` shows only the selected icon in the trigger.
+   * @default "default"
+   */
+  layout?: "default" | "icon" | undefined;
+  /**
+   * Palette.
+   * @default "primary"
+   */
+  color?:
+    | "neutral"
+    | "primary"
+    | "secondary"
+    | "info"
+    | "success"
+    | "warning"
+    | "error"
+    | "commentary"
+    | "ideation"
+    | "source"
+    | (string & {})
+    | undefined;
+  /**
+   * Control size token.
+   * @default "md"
+   */
+  size?: "xs" | "sm" | "md" | "lg" | "xl" | undefined;
+  /**
+   * Icon in the trigger, before the label.
+   * @default ""
+   */
+  leadingIcon?: string | undefined;
+  /**
+   * Blocks interaction.
+   * @default false
+   */
+  disabled?: boolean | undefined;
+  /**
+   * Marks the field as required for the form.
+   * @default false
+   */
+  required?: boolean | undefined;
+  /**
+   * Shows the error styling.
+   * @default false
+   */
+  invalid?: boolean | undefined;
+  /**
+   * Accessible name.
+   * @default ""
+   */
+  ariaLabel?: string | undefined;
+  /**
+   * Custom content before the label. Replaces `leadingIcon`.
+   */
+  leadingSlot?: import("@solidjs/web").JSX.Element | undefined;
+  /**
+   * Fires when the user picks an item.
+   */
+  onUpdateValue?: ((value: string) => void) | undefined;
+  /**
+   * Fires when the list opens or closes.
+   */
+  onUpdateOpen?: ((open: boolean) => void) | undefined;
+}
+
+export interface SelectItem {
+  /**
+   * Visible label of the option.
+   */
+  label?: string | undefined;
+  /**
+   * Value reported when the option is chosen.
+   */
+  value?: string | number | undefined;
+  /**
+   * Disables this option.
+   */
+  disabled?: boolean | undefined;
+}
+// END GENERATED from spec/components/Select.json

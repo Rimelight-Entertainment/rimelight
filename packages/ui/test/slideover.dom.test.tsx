@@ -1,5 +1,5 @@
 import { describe, it, expect, afterEach, vi } from "vite-plus/test";
-import { flush } from "solid-js";
+import { createSignal, flush } from "solid-js";
 import { render } from "@solidjs/web";
 import { RLSlideover } from "../src/components/slideover/RLSlideover";
 
@@ -69,7 +69,7 @@ describe("RLSlideover", () => {
   describe("content", () => {
     it("renders children in the body slot", () => {
       mount(() => (
-        <RLSlideover triggerLabel="Open" title="Menu" defaultOpen>
+        <RLSlideover triggerLabel="Open" title="Menu" open>
           <p data-testid="child">Body text</p>
         </RLSlideover>
       ));
@@ -82,7 +82,7 @@ describe("RLSlideover", () => {
         <RLSlideover
           title="String title"
           titleSlot={<span data-testid="rich-title">Rich</span>}
-          defaultOpen
+          open
         />
       ));
       const title = q('[data-slot="title"]');
@@ -91,7 +91,7 @@ describe("RLSlideover", () => {
     });
 
     it("renders the description string when no descriptionSlot is given", () => {
-      mount(() => <RLSlideover title="Menu" description="Helpful text" defaultOpen />);
+      mount(() => <RLSlideover title="Menu" description="Helpful text" open />);
       expect(q('[data-slot="description"]')?.textContent).toBe("Helpful text");
     });
 
@@ -101,7 +101,7 @@ describe("RLSlideover", () => {
           title="Menu"
           description="String"
           descriptionSlot={<span data-testid="rich-desc">Rich</span>}
-          defaultOpen
+          open
         />
       ));
       expect(q('[data-slot="description"] [data-testid="rich-desc"]')).not.toBeNull();
@@ -109,42 +109,41 @@ describe("RLSlideover", () => {
 
     it("renders footerSlot only when provided", () => {
       mount(() => (
-        <RLSlideover
-          title="Menu"
-          footerSlot={<button data-testid="save">Save</button>}
-          defaultOpen
-        />
+        <RLSlideover title="Menu" footerSlot={<button data-testid="save">Save</button>} open />
       ));
       expect(q('[data-slot="footer"] [data-testid="save"]')).not.toBeNull();
     });
 
     it("omits the footer when footerSlot is not provided", () => {
-      mount(() => <RLSlideover title="Menu" defaultOpen />);
+      mount(() => <RLSlideover title="Menu" open />);
       expect(q('[data-slot="footer"]')).toBeNull();
     });
   });
 
   describe("closing", () => {
     it("closes when the close button is clicked", () => {
-      mount(() => <RLSlideover title="Menu" defaultOpen />);
+      const [o, setO] = createSignal(true);
+      mount(() => <RLSlideover title="Menu" open={o()} onUpdateOpen={setO} />);
       click(q<HTMLButtonElement>('[data-slot="close"]'));
       expect(q('[data-slot="content"]')).toBeNull();
     });
 
     it("closes on Escape", () => {
-      mount(() => <RLSlideover title="Menu" defaultOpen />);
+      const [o, setO] = createSignal(true);
+      mount(() => <RLSlideover title="Menu" open={o()} onUpdateOpen={setO} />);
       pressEscape();
       expect(q('[data-slot="content"]')).toBeNull();
     });
 
     it("closes when the backdrop is clicked", () => {
-      mount(() => <RLSlideover title="Menu" defaultOpen />);
+      const [o, setO] = createSignal(true);
+      mount(() => <RLSlideover title="Menu" open={o()} onUpdateOpen={setO} />);
       click(q<HTMLElement>('[data-slot="backdrop"]'));
       expect(q('[data-slot="content"]')).toBeNull();
     });
 
     it("hides the close button and ignores Escape and the backdrop when dismissible is false", () => {
-      mount(() => <RLSlideover title="Menu" dismissible={false} defaultOpen />);
+      mount(() => <RLSlideover title="Menu" dismissible={false} open />);
       expect(q('[data-slot="close"]')).toBeNull();
       expect(q('[data-slot="backdrop"]')).toBeNull();
       pressEscape();
@@ -164,11 +163,11 @@ describe("RLSlideover", () => {
   });
 
   describe("open state", () => {
-    it("reports changes through onOpenChange", () => {
-      const onOpenChange = vi.fn();
-      mount(() => <RLSlideover title="Menu" defaultOpen onOpenChange={onOpenChange} />);
+    it("reports changes through onUpdateOpen", () => {
+      const onUpdateOpen = vi.fn();
+      mount(() => <RLSlideover title="Menu" open onUpdateOpen={onUpdateOpen} />);
       click(q<HTMLButtonElement>('[data-slot="close"]'));
-      expect(onOpenChange).toHaveBeenCalledWith(false);
+      expect(onUpdateOpen).toHaveBeenCalledWith(false);
     });
 
     it("follows the controlled open prop", () => {
@@ -177,7 +176,7 @@ describe("RLSlideover", () => {
     });
 
     it("keeps the controlled state when the close button is clicked and open is not updated", () => {
-      mount(() => <RLSlideover title="Menu" open={true} onOpenChange={() => {}} />);
+      mount(() => <RLSlideover title="Menu" open={true} onUpdateOpen={() => {}} />);
       click(q<HTMLButtonElement>('[data-slot="close"]'));
       expect(q('[data-slot="content"]')?.hasAttribute("data-open")).toBe(true);
     });
@@ -185,13 +184,13 @@ describe("RLSlideover", () => {
 
   describe("portal", () => {
     it("renders inline inside the root when portal is false", () => {
-      const container = mount(() => <RLSlideover title="Menu" portal={false} defaultOpen />);
+      const container = mount(() => <RLSlideover title="Menu" portal={false} open />);
       const root = container.querySelector('[data-slot="root"]');
       expect(root?.querySelector('[data-slot="content"]')).not.toBeNull();
     });
 
     it("renders into document.body by default", () => {
-      const container = mount(() => <RLSlideover title="Menu" defaultOpen />);
+      const container = mount(() => <RLSlideover title="Menu" open />);
       const root = container.querySelector('[data-slot="root"]');
       expect(root?.querySelector('[data-slot="content"]')).toBeNull();
       expect(document.body.querySelector('[data-slot="content"]')).not.toBeNull();

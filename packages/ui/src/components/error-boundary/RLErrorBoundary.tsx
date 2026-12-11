@@ -35,7 +35,8 @@ export const RLErrorBoundary: Component<RLErrorBoundaryProps> = (props) => {
           const error = untrack(err);
           untrack(() => {
             const report = props.onError;
-            if (report) report(error);
+            const message = error instanceof Error ? error.message : String(error);
+            if (report) report(message, error);
             else console.error(error);
           });
 

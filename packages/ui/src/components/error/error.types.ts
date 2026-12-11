@@ -1,7 +1,7 @@
 import type { JSX } from "@solidjs/web";
 import type { ThemeColor } from "../../types";
 import type { InferThemeProps } from "../../resolver";
-import type { RLButtonProps } from "../button/button.types";
+import type { ButtonWebProps } from "../button/button.types";
 import type { RLErrorTheme } from "../../themes.generated";
 
 /**
@@ -29,7 +29,7 @@ export type ErrorAction = {
    * Button variant.
    * @default undefined; the button default applies.
    */
-  variant?: RLButtonProps["variant"];
+  variant?: ButtonWebProps["variant"];
 
   /**
    * Target URL. Renders the action as a link; `onClick` is not used when set.
@@ -41,7 +41,7 @@ export type ErrorAction = {
    * Click handler. Used only when `href` is not set.
    * @default undefined
    */
-  onClick?: RLButtonProps["onClick"];
+  onClick?: ButtonWebProps["onClick"];
 
   /**
    * Additional CSS classes for the button.
@@ -157,3 +157,65 @@ export type RLErrorProps = InferThemeProps<typeof RLErrorTheme> & {
    */
   footerSlot?: JSX.Element;
 };
+
+// BEGIN GENERATED from spec/components/Error.json (packages/design/generate.ts). Do not edit.
+/**
+ * Props of `Error`, generated from spec/components/Error.json.
+ * Every prop is optional. An unset prop takes its `@default`.
+ */
+export interface ErrorProps {
+  /**
+   * HTTP-style status. Picks the default icon, colour and title. The web reads it from the error when unset.
+   * @default 500
+   */
+  status?: number | undefined;
+  /**
+   * Heading. Empty uses a generic title for the status.
+   * @default ""
+   */
+  title?: string | undefined;
+  /**
+   * Text under the heading. Empty uses a generic message.
+   * @default ""
+   */
+  description?: string | undefined;
+  /**
+   * Icon. Empty uses an icon for the status.
+   * @default ""
+   */
+  icon?: string | undefined;
+  /**
+   * Technical detail shown in a collapsible panel. Web: from the error in development.
+   * @default ""
+   */
+  details?: string | undefined;
+  /**
+   * Hides the status pill.
+   * @default false
+   */
+  hideStatus?: boolean | undefined;
+  /**
+   * Buttons under the text. Empty means none; the web default is one Go home link.
+   * @default []
+   */
+  actions?: import("../banner/banner.types").ActionButton[] | undefined;
+  /**
+   * The thrown value.
+   * Web only: Not serialisable; the web reads status and details from it. Slint takes `details`.
+   * @default {}
+   */
+  error?: object | undefined;
+  /**
+   * Replaces the icon box.
+   */
+  iconSlot?: import("@solidjs/web").JSX.Element | undefined;
+  /**
+   * Content at the bottom of the card.
+   */
+  footerSlot?: import("@solidjs/web").JSX.Element | undefined;
+  /**
+   * An action button was pressed.
+   */
+  onAction?: ((value: string) => void) | undefined;
+}
+// END GENERATED from spec/components/Error.json

@@ -74,11 +74,11 @@ describe("RLModal", () => {
   });
 
   describe("dismissal", () => {
-    it("reports close requests from the close control through onOpenChange", () => {
-      const onOpenChange = vi.fn();
-      mount(() => <RLModal open portal={false} title="T" onOpenChange={onOpenChange} />);
+    it("reports close requests from the close control through onUpdateOpen", () => {
+      const onUpdateOpen = vi.fn();
+      mount(() => <RLModal open portal={false} title="T" onUpdateOpen={onUpdateOpen} />);
       click(q('[data-slot="close"]'));
-      expect(onOpenChange).toHaveBeenCalledWith(false);
+      expect(onUpdateOpen).toHaveBeenCalledWith(false);
     });
 
     it("closes an uncontrolled dialog on Escape", () => {
@@ -96,12 +96,12 @@ describe("RLModal", () => {
     });
 
     it("closes on an overlay click but not on a content click", () => {
-      const onOpenChange = vi.fn();
-      mount(() => <RLModal open portal={false} title="T" onOpenChange={onOpenChange} />);
+      const onUpdateOpen = vi.fn();
+      mount(() => <RLModal open portal={false} title="T" onUpdateOpen={onUpdateOpen} />);
       click(q('[data-slot="content"]'));
-      expect(onOpenChange).not.toHaveBeenCalled();
+      expect(onUpdateOpen).not.toHaveBeenCalled();
       click(q('[data-slot="overlay"]'));
-      expect(onOpenChange).toHaveBeenCalledTimes(1);
+      expect(onUpdateOpen).toHaveBeenCalledTimes(1);
     });
 
     it("omits the close control when dismissible is false", () => {
@@ -186,13 +186,13 @@ describe("RLModal", () => {
     });
 
     it("replaces the default close control with closeSlot and closes from it", () => {
-      const onOpenChange = vi.fn();
+      const onUpdateOpen = vi.fn();
       mount(() => (
         <RLModal
           open
           portal={false}
           title="T"
-          onOpenChange={onOpenChange}
+          onUpdateOpen={onUpdateOpen}
           closeSlot={
             <button type="button" data-testid="my-close">
               Done
@@ -202,7 +202,7 @@ describe("RLModal", () => {
       ));
       expect(q('[data-slot="close"]')).toBeNull();
       click(q('[data-testid="my-close"]'));
-      expect(onOpenChange).toHaveBeenCalledWith(false);
+      expect(onUpdateOpen).toHaveBeenCalledWith(false);
     });
 
     it("renders children as the body when bodySlot is absent", () => {

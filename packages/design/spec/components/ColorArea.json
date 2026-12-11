@@ -73,20 +73,6 @@
       "default": null,
       "description": "Element id that describes the thumb.",
       "tsType": "string | undefined"
-    },
-    {
-      "name": "onValueChange",
-      "type": "string",
-      "default": null,
-      "description": "Called with the new hex color on every change.",
-      "tsType": "(value: string) => void"
-    },
-    {
-      "name": "onValueChangeEnd",
-      "type": "string",
-      "default": null,
-      "description": "Called with the final hex color when a pointer drag or key press ends.",
-      "tsType": "(value: string) => void"
     }
   ],
   "slots": [],

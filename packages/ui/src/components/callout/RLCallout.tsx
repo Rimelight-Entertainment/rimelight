@@ -17,8 +17,7 @@ const OMIT_KEYS = [
   "dismissible",
   "closeIcon",
   "open",
-  "defaultOpen",
-  "onOpenChange",
+  "onUpdateOpen",
   "onDismiss",
   "aria-label",
   "aria-labelledby",
@@ -42,11 +41,7 @@ export const RLCallout: Component<RLCalloutProps> = (props) => {
     }),
   });
 
-  const [isOpen, setOpen] = createControllable(
-    () => props.open,
-    props.defaultOpen ?? true,
-    props.onOpenChange,
-  );
+  const [isOpen, setOpen] = createControllable(() => props.open, true, props.onUpdateOpen);
 
   const hasTitle = () => props.title !== undefined || slots.titleSlot() !== undefined;
   const hasDescription = () =>

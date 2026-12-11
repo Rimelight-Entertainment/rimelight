@@ -14,10 +14,7 @@
   "controlled": [],
   "theme": null,
   "seed": {
-    "slintProps": [
-      "items",
-      "has-more"
-    ],
+    "slintProps": ["items", "has-more"],
     "notes": "Slint-only activity list with Load more."
   }
 }

@@ -9,13 +9,12 @@ import { renderSlot } from "../../slot";
 
 const OMIT_KEYS = [
   "open",
-  "defaultOpen",
   "title",
   "description",
   "triggerLabel",
   "dismissible",
   "lockScroll",
-  "onOpenChange",
+  "onUpdateOpen",
 ] as const;
 
 export const RLDrawer: Component<RLDrawerProps> = (props) => {
@@ -24,11 +23,7 @@ export const RLDrawer: Component<RLDrawerProps> = (props) => {
     slots: ["triggerSlot", "titleSlot", "descriptionSlot", "footerSlot"] as const,
   });
 
-  const [isOpen, setOpen] = createControllable(
-    () => props.open,
-    props.defaultOpen ?? false,
-    props.onOpenChange,
-  );
+  const [isOpen, setOpen] = createControllable(() => props.open, false, props.onUpdateOpen);
 
   const handleDismiss = () => {
     if (props.dismissible ?? true) {

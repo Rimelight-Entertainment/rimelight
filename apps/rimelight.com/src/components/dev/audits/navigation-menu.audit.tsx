@@ -87,7 +87,7 @@ const testScenarios: TestScenario[] = [
     render: () => (
       <RLNavigationMenu
         items={[
-          { label: "Alias", to: "/alias", icon: "star", description: "Uses the to alias" },
+          { label: "Alias", href: "/alias", icon: "star", description: "Uses the href field" },
           { label: "Localized", href: "/about", localize: false },
         ]}
       />

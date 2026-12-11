@@ -14,10 +14,7 @@
   "controlled": [],
   "theme": null,
   "seed": {
-    "slintProps": [
-      "items",
-      "columns"
-    ],
+    "slintProps": ["items", "columns"],
     "notes": "Slint-only term and value list."
   }
 }

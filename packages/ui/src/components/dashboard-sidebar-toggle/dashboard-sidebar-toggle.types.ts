@@ -10,3 +10,17 @@ export type RLDashboardSidebarToggleProps = InferThemeProps<
    */
   icon?: string;
 };
+
+// BEGIN GENERATED from spec/components/DashboardSidebarToggle.json (packages/design/generate.ts). Do not edit.
+/**
+ * Props of `DashboardSidebarToggle`, generated from spec/components/DashboardSidebarToggle.json.
+ * Every prop is optional. An unset prop takes its `@default`.
+ */
+export interface DashboardSidebarToggleProps {
+  /**
+   * Icon name shown on the toggle button.
+   * @default "menu"
+   */
+  icon?: string | undefined;
+}
+// END GENERATED from spec/components/DashboardSidebarToggle.json

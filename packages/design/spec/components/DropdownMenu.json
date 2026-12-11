@@ -10,7 +10,9 @@
   "props": [
     {
       "name": "items",
-      "type": "[MenuItem]",
+      "type": {
+        "union": ["[MenuItem]", "[[MenuItem]]"]
+      },
       "default": [],
       "description": "Rows of the menu. Separators, labels and checkbox items are rows of type `separator`, `label` and `checkbox`; there are no nested arrays (review O-5)."
     },
@@ -52,7 +54,7 @@
       "name": "open",
       "type": "bool",
       "default": false,
-      "description": "Controlled open state. Bind with `openChange`."
+      "description": "Controlled open state. Bind with `onUpdateOpen`."
     },
     {
       "name": "ariaLabel",
@@ -69,7 +71,160 @@
       "reason": "DOM id reference; Slint uses aria-label."
     }
   ],
-  "model": [],
+  "model": [
+    {
+      "name": "MenuItem",
+      "fields": [
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Visible text of the item."
+        },
+        {
+          "name": "icon",
+          "type": "icon",
+          "description": "Icon name before the label."
+        },
+        {
+          "name": "iconSlot",
+          "type": "element",
+          "description": "Custom element at the start of the row, shown instead of `icon`. Slint renders the `itemIcon` slot.",
+          "platforms": ["web"]
+        },
+        {
+          "name": "avatar",
+          "type": {
+            "props": "Avatar"
+          },
+          "description": "Avatar before the label."
+        },
+        {
+          "name": "shortcut",
+          "type": "string",
+          "description": "Shortcut text shown at the end."
+        },
+        {
+          "name": "kbds",
+          "type": {
+            "list": "string"
+          },
+          "description": "Key labels shown at the end."
+        },
+        {
+          "name": "kind",
+          "type": {
+            "enum": ["action", "checkbox", "radio", "group", "separator"]
+          },
+          "description": "Row kind. `action` runs `onSelect` (a link when `href` is set). `checkbox` and `radio` show a state (`checked`); `radio` rows with the same `group` are mutually exclusive. `group` is a labelled heading over its `children`. `separator` is a divider. ContextMenu uses the same kinds."
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "description": "Value reported by `select` for a row. Radio rows in one group report their `value`."
+        },
+        {
+          "name": "group",
+          "type": "string",
+          "description": "Radio group name: radio rows with the same `group` are mutually exclusive."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "description": "Secondary text shown under the label."
+        },
+        {
+          "name": "open",
+          "type": "bool",
+          "description": "Open state of a submenu (a row with `children`). Controlled with `onUpdateOpen`."
+        },
+        {
+          "name": "onUpdateOpen",
+          "type": {
+            "fn": [
+              {
+                "name": "open",
+                "type": "bool"
+              }
+            ]
+          },
+          "description": "Called when a submenu opens or closes."
+        },
+        {
+          "name": "onUpdateValue",
+          "type": {
+            "fn": [
+              {
+                "name": "value",
+                "type": "string"
+              }
+            ]
+          },
+          "description": "Called with the value of a radio row when it is chosen."
+        },
+        {
+          "name": "color",
+          "type": "palette",
+          "description": "Intent colour of the item."
+        },
+        {
+          "name": "checked",
+          "type": "bool",
+          "description": "Checked state of a checkbox item."
+        },
+        {
+          "name": "disabled",
+          "type": "bool",
+          "description": "Disables the item."
+        },
+        {
+          "name": "slot",
+          "type": "string",
+          "description": "Key the item slot reads to render this item."
+        },
+        {
+          "name": "onSelect",
+          "type": {
+            "fn": [
+              {
+                "name": "e",
+                "type": "Event"
+              }
+            ]
+          },
+          "description": "Called when the item is selected."
+        },
+        {
+          "name": "onUpdateChecked",
+          "type": {
+            "fn": [
+              {
+                "name": "checked",
+                "type": "bool"
+              }
+            ]
+          },
+          "description": "Called when a checkbox item changes."
+        },
+        {
+          "name": "children",
+          "type": {
+            "union": ["[MenuItem]", "[[MenuItem]]"]
+          },
+          "description": "Child items, a single list or grouped lists."
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "description": "Link target. Renders the item as a link."
+        },
+        {
+          "name": "target",
+          "type": "string",
+          "description": "Link target attribute."
+        }
+      ]
+    }
+  ],
   "slots": [
     {
       "name": "trigger",
@@ -78,6 +233,12 @@
         "open": "bool",
         "toggle": "callback()"
       }
+    },
+    {
+      "name": "itemIcon",
+      "description": "Leading element of each row that has no `iconSlot` and no `icon`. Context: the item.",
+      "kind": "items",
+      "part": "MenuItem"
     }
   ],
   "events": [
@@ -92,7 +253,7 @@
       "description": "A row was chosen. Closes the menu unless the row is a checkbox."
     },
     {
-      "name": "checkedChange",
+      "name": "updateChecked",
       "args": [
         {
           "name": "value",
@@ -109,7 +270,7 @@
   "controlled": [
     {
       "prop": "open",
-      "event": "openChange",
+      "event": "updateOpen",
       "default": false
     }
   ],

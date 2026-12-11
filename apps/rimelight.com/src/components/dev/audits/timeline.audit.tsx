@@ -137,9 +137,9 @@ export const timelineAudit: ComponentAuditDefinition = {
     },
     {
       id: "default-value",
-      title: "defaultValue",
+      title: "value",
       description: "Initial active entry when value is not controlled.",
-      render: () => <RLTimeline items={ITEMS} defaultValue={0} />,
+      render: () => <RLTimeline items={ITEMS} value={0} />,
     },
     {
       id: "reverse",

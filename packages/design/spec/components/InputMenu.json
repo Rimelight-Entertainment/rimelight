@@ -12,17 +12,21 @@
       "name": "value",
       "type": "string",
       "default": "",
-      "description": "Selected value, or the joined selection when `multiple`. Controlled with `valueChange`. Owner decision: array value for multiple."
+      "description": "Selected value, or the joined selection when `multiple`. Controlled with `onUpdateValue`. Owner decision: array value for multiple."
     },
     {
       "name": "query",
       "type": "string",
       "default": "",
-      "description": "Text typed in the filter. Controlled with `queryChange`."
+      "description": "Text typed in the filter. Controlled with `onUpdateQuery`."
     },
     {
       "name": "items",
-      "type": "[InputMenuItem]",
+      "type": {
+        "list": {
+          "union": ["string", "InputMenuItem"]
+        }
+      },
       "default": [],
       "description": "Choices, in order."
     },
@@ -70,22 +74,14 @@
         {
           "name": "label",
           "type": "string",
-          "default": ""
+          "description": "Text shown in the list and in the trigger.",
+          "required": true
         },
         {
           "name": "value",
           "type": "string",
-          "default": ""
-        },
-        {
-          "name": "icon",
-          "type": "icon",
-          "default": ""
-        },
-        {
-          "name": "disabled",
-          "type": "bool",
-          "default": false
+          "description": "Value reported through the value event when the item is selected.",
+          "required": true
         }
       ]
     }
@@ -93,12 +89,12 @@
   "slots": [],
   "events": [
     {
-      "name": "valueChange",
+      "name": "updateValue",
       "args": ["value: string"],
       "description": "Fires when the selection changes."
     },
     {
-      "name": "queryChange",
+      "name": "updateQuery",
       "args": ["query: string"],
       "description": "Fires as the filter text changes."
     }
@@ -106,12 +102,12 @@
   "controlled": [
     {
       "prop": "value",
-      "event": "valueChange",
+      "event": "updateValue",
       "default": ""
     },
     {
       "prop": "query",
-      "event": "queryChange",
+      "event": "updateQuery",
       "default": ""
     }
   ],

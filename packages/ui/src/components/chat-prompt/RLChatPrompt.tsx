@@ -9,8 +9,7 @@ import { RLTextarea } from "../textarea/RLTextarea";
 
 const OMIT_KEYS = [
   "value",
-  "defaultValue",
-  "onValueChange",
+  "onUpdateValue",
   "onSubmit",
   "placeholder",
   "name",
@@ -21,8 +20,8 @@ const OMIT_KEYS = [
 export const RLChatPrompt: Component<RLChatPromptProps> = (props) => {
   const [text, setText] = createControllable<string>(
     () => props.value,
-    props.defaultValue ?? "",
-    (next) => props.onValueChange?.(next),
+    "",
+    (next) => props.onUpdateValue?.(next),
   );
   const { Tag, classes, rest, children, theme } = RLChatPromptTheme.setup(props, {
     as: () => "form",
@@ -50,7 +49,7 @@ export const RLChatPrompt: Component<RLChatPromptProps> = (props) => {
       <RLTextarea
         class={classes().input}
         value={text()}
-        onValueChange={setText}
+        onUpdateValue={setText}
         name={props.name}
         placeholder={props.placeholder ?? uiT("chat-prompt.placeholder")}
         disabled={props.disabled}

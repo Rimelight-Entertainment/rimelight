@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, afterEach } from "vite-plus/test";
-import { flush } from "solid-js";
+import { createSignal, flush } from "solid-js";
 import { render } from "@solidjs/web";
 import { RLStepper } from "../src/components/stepper/RLStepper";
 
@@ -45,52 +45,61 @@ afterEach(() => {
 
 describe("RLStepper", () => {
   it("moves back to an earlier step and reports it", () => {
-    const onValueChange = vi.fn();
+    const onUpdateValue = vi.fn();
     const onPrev = vi.fn();
+    const [v, setV] = createSignal<string | number>(1);
     const container = mount(() => (
-      <RLStepper items={steps} defaultValue={1} onValueChange={onValueChange} onPrev={onPrev} />
+      <RLStepper
+        items={steps}
+        value={v()}
+        onUpdateValue={(n) => {
+          onUpdateValue(n);
+          setV(n);
+        }}
+        onPrev={onPrev}
+      />
     ));
 
     click(triggersOf(container)[0]);
 
-    expect(onValueChange).toHaveBeenCalledWith(0);
+    expect(onUpdateValue).toHaveBeenCalledWith(0);
     expect(onPrev).toHaveBeenCalledWith({ index: 0, value: 0 });
     expect(statesOf(container)).toEqual(["active", "inactive", "inactive"]);
   });
 
   it("moves forward one step at a time when linear", () => {
-    const onValueChange = vi.fn();
+    const onUpdateValue = vi.fn();
     const onNext = vi.fn();
     const container = mount(() => (
-      <RLStepper items={steps} onValueChange={onValueChange} onNext={onNext} />
+      <RLStepper items={steps} onUpdateValue={onUpdateValue} onNext={onNext} />
     ));
 
     click(triggersOf(container)[2]);
-    expect(onValueChange).not.toHaveBeenCalled();
+    expect(onUpdateValue).not.toHaveBeenCalled();
 
     click(triggersOf(container)[1]);
-    expect(onValueChange).toHaveBeenCalledWith(1);
+    expect(onUpdateValue).toHaveBeenCalledWith(1);
     expect(onNext).toHaveBeenCalledWith({ index: 1, value: 1 });
   });
 
   it("allows skipping ahead when linear is false", () => {
-    const onValueChange = vi.fn();
+    const onUpdateValue = vi.fn();
     const container = mount(() => (
-      <RLStepper items={steps} linear={false} onValueChange={onValueChange} />
+      <RLStepper items={steps} linear={false} onUpdateValue={onUpdateValue} />
     ));
 
     click(triggersOf(container)[2]);
-    expect(onValueChange).toHaveBeenCalledWith(2);
+    expect(onUpdateValue).toHaveBeenCalledWith(2);
   });
 
   it("disables every trigger when disabled", () => {
-    const onValueChange = vi.fn();
+    const onUpdateValue = vi.fn();
     const container = mount(() => (
-      <RLStepper items={steps} disabled onValueChange={onValueChange} />
+      <RLStepper items={steps} disabled onUpdateValue={onUpdateValue} />
     ));
 
     expect(triggersOf(container).every((trigger) => trigger.disabled)).toBe(true);
     click(triggersOf(container)[0]);
-    expect(onValueChange).not.toHaveBeenCalled();
+    expect(onUpdateValue).not.toHaveBeenCalled();
   });
 });

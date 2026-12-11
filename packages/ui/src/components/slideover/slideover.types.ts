@@ -20,12 +20,6 @@ export type RLSlideoverProps = Omit<
    */
   open?: boolean | undefined;
   /**
-   * Initial open state when uncontrolled.
-   *
-   * @default false
-   */
-  defaultOpen?: boolean | undefined;
-  /**
    * Title of the sheet. Use `titleSlot` for JSX.
    */
   title?: string | undefined;
@@ -79,5 +73,62 @@ export type RLSlideoverProps = Omit<
   /**
    * Called whenever the open state changes.
    */
-  onOpenChange?: ((open: boolean) => void) | undefined;
+  onUpdateOpen?: ((open: boolean) => void) | undefined;
 };
+
+// BEGIN GENERATED from spec/components/Slideover.json (packages/design/generate.ts). Do not edit.
+/**
+ * Props of `Slideover`, generated from spec/components/Slideover.json.
+ * Every prop is optional. An unset prop takes its `@default`.
+ */
+export interface SlideoverProps {
+  /**
+   * Edge the panel slides in from. Width or height comes from `class`.
+   * @default "left"
+   */
+  side?: "top" | "right" | "bottom" | "left" | undefined;
+  /**
+   * Controlled open state. Bind with `onUpdateOpen`.
+   * @default false
+   */
+  open?: boolean | undefined;
+  /**
+   * Close control, Escape and scrim press close the panel.
+   * @default true
+   */
+  dismissible?: boolean | undefined;
+  /**
+   * Accessible name when no ModalHeader title is used.
+   * @default ""
+   */
+  ariaLabel?: string | undefined;
+  /**
+   * Renders into a portal.
+   * Web only: DOM portal.
+   * @default true
+   */
+  portal?: boolean | undefined;
+  /**
+   * Removes the panel from the DOM while closed.
+   * Web only: DOM detail.
+   * @default true
+   */
+  unmountOnHide?: boolean | undefined;
+  /**
+   * Element in the page that opens the panel. Typed.
+   */
+  triggerSlot?: (ctx: { open: boolean; toggle: () => void }) => import("@solidjs/web").JSX.Element;
+  /**
+   * Panel content: ModalHeader, ModalBody and ModalFooter placed by the caller.
+   */
+  children?: import("@solidjs/web").JSX.Element | undefined;
+  /**
+   * The slide-in ended.
+   */
+  onOpened?: (() => void) | undefined;
+  /**
+   * The slide-out ended.
+   */
+  onClosed?: (() => void) | undefined;
+}
+// END GENERATED from spec/components/Slideover.json

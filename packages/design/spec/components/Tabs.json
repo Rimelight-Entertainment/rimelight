@@ -18,7 +18,7 @@
       "name": "value",
       "type": "string",
       "default": "",
-      "description": "Active tab value. Controlled: bind with `valueChange`. Empty falls back to the first tab."
+      "description": "Active tab value. Controlled: bind with `onUpdateValue`. Empty falls back to the first tab."
     },
     {
       "name": "panels",
@@ -42,9 +42,11 @@
     },
     {
       "name": "variant",
-      "type": "string",
-      "default": "underline",
-      "description": "Tab style. Enum values to be taken from tabs.theme.ts (review)."
+      "type": {
+        "enum": ["solid", "link"]
+      },
+      "default": "link",
+      "description": "Tab style. `solid` is a filled segmented bar; `link` underlines the active tab."
     },
     {
       "name": "orientation",
@@ -65,12 +67,50 @@
     {
       "name": "TabItem",
       "fields": [
-        ["value", "string", "", "Identifier. Empty falls back to the index."],
-        ["label", "string", "", "Tab text."],
-        ["icon", "icon", "", "Icon before the label."],
-        ["badge", "string", "", "Text after the label."],
-        ["content", "string", "", "Panel text when panels is true."],
-        ["disabled", "bool", false, "Disables the tab."]
+        {
+          "name": "value",
+          "type": "string",
+          "description": "Value that identifies the tab. Defaults to the item's index when unset."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Visible label of the tab."
+        },
+        {
+          "name": "icon",
+          "type": "icon",
+          "description": "Icon name rendered before the label."
+        },
+        {
+          "name": "badge",
+          "type": {
+            "union": ["string", "number", "TabBadge"]
+          },
+          "description": "Badge rendered after the label. An object uses its label."
+        },
+        {
+          "name": "content",
+          "type": "string",
+          "description": "Panel content rendered when the tab is active."
+        },
+        {
+          "name": "disabled",
+          "type": "bool",
+          "description": "Disables the tab."
+        }
+      ]
+    },
+    {
+      "name": "TabBadge",
+      "fields": [
+        {
+          "name": "label",
+          "type": {
+            "union": ["string", "number"]
+          },
+          "description": "Text of the badge."
+        }
       ]
     }
   ],
@@ -88,7 +128,7 @@
   ],
   "events": [
     {
-      "name": "valueChange",
+      "name": "updateValue",
       "args": [
         {
           "name": "value",
@@ -101,7 +141,7 @@
   "controlled": [
     {
       "prop": "value",
-      "event": "valueChange",
+      "event": "updateValue",
       "default": ""
     }
   ],

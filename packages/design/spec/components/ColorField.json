@@ -84,13 +84,6 @@
       "default": null,
       "description": "Element id that describes the text input.",
       "tsType": "string | undefined"
-    },
-    {
-      "name": "onValueChange",
-      "type": "string",
-      "default": null,
-      "description": "Called with the new hex value on every change.",
-      "tsType": "(val: string) => void"
     }
   ],
   "slots": [],

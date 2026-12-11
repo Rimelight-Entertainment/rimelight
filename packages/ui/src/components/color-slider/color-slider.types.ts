@@ -35,11 +35,6 @@ export type RLColorSliderProps = InferThemeProps<typeof RLColorSliderTheme> & {
    */
   value?: string;
   /**
-   * Initial hex color when uncontrolled.
-   * @default DEFAULT_COLOR_HEX
-   */
-  defaultValue?: string;
-  /**
    * Disables pointer and keyboard interaction.
    * @default false
    */
@@ -83,10 +78,77 @@ export type RLColorSliderProps = InferThemeProps<typeof RLColorSliderTheme> & {
    * Called with the new hex color on every change.
    * @default undefined
    */
-  onValueChange?: (val: string) => void;
+  onUpdateValue?: (val: string) => void;
   /**
    * Called with the final hex color when a pointer drag or key press ends.
    * @default undefined
    */
-  onValueChangeEnd?: (val: string) => void;
+  onUpdateValueEnd?: (val: string) => void;
 };
+
+// BEGIN GENERATED from spec/components/ColorSlider.json (packages/design/generate.ts). Do not edit.
+/**
+ * Props of `ColorSlider`, generated from spec/components/ColorSlider.json.
+ * Every prop is optional. An unset prop takes its `@default`.
+ */
+export interface ColorSliderProps {
+  /**
+   * Channel the slider controls. Required.
+   * @default null
+   */
+  channel?: string | undefined;
+  /**
+   * Color space the channel is expressed in.
+   * @default "hsl"
+   */
+  colorSpace?: string | undefined;
+  /**
+   * Controlled hex color. Leave undefined for uncontrolled use.
+   * @default null
+   */
+  value?: string | undefined;
+  /**
+   * Disables pointer and keyboard interaction.
+   * @default false
+   */
+  disabled?: boolean | undefined;
+  /**
+   * Reverses the direction of the channel along the track.
+   * @default false
+   */
+  inverted?: boolean | undefined;
+  /**
+   * Form name of the hidden input holding the hex value. No input is rendered when omitted.
+   * @default null
+   */
+  name?: string | undefined;
+  /**
+   * Track orientation.
+   * @default "horizontal"
+   */
+  orientation?: "vertical" | "horizontal" | undefined;
+  /**
+   * Keyboard and pointer step size in channel units.
+   * @default 1
+   */
+  step?: number | undefined;
+  /**
+   * Accessible name of the slider thumb. Overrides the localized default.
+   * @default null
+   */
+  ariaLabel?: string | undefined;
+  /**
+   * Element id that describes the slider thumb.
+   * @default null
+   */
+  "aria-describedby"?: string | undefined;
+  /**
+   * Called with the new hex color on every change.
+   */
+  onUpdateValue?: ((val: string) => void) | undefined;
+  /**
+   * Called with the final hex color when a pointer drag or key press ends.
+   */
+  onValueChangeEnd?: ((val: string) => void) | undefined;
+}
+// END GENERATED from spec/components/ColorSlider.json

@@ -4,7 +4,7 @@ import type { ComponentAuditDefinition } from "./types";
 
 export const ChatReasoningSandbox = (): JSX.Element => (
   <div class="max-w-md w-full">
-    <RLChatReasoning defaultOpen>
+    <RLChatReasoning open>
       <p>First I compare the two release notes, then I pick out the breaking changes.</p>
     </RLChatReasoning>
   </div>
@@ -42,7 +42,7 @@ export const chatReasoningAudit: ComponentAuditDefinition = {
   ],
   checklist: [
     { criterion: "Summary toggles the body with native details behavior", status: "pending" },
-    { criterion: "defaultOpen opens the block on first render only", status: "pending" },
+    { criterion: "open opens the block on first render only", status: "pending" },
     { criterion: "Streaming flag uses presence data-streaming", status: "pending" },
   ],
 };

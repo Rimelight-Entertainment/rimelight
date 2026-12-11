@@ -12,10 +12,7 @@
     {
       "name": "orientation",
       "type": {
-        "enum": [
-          "horizontal",
-          "vertical"
-        ]
+        "enum": ["horizontal", "vertical"]
       },
       "default": "horizontal",
       "description": "Axis of marquee motion. `horizontal` scrolls along x, `vertical` along y."
@@ -57,10 +54,7 @@
   "events": [],
   "controlled": [],
   "theme": {
-    "slots": [
-      "root",
-      "track"
-    ],
+    "slots": ["root", "track"],
     "base": {
       "root": "group relative w-full overflow-hidden flex gap-[var(--marquee-gap,1rem)] mask-gradient-to-r",
       "track": "flex shrink-0 gap-4 items-center animate-marquee [animation-duration:var(--rl-marquee-speed,40s)]"

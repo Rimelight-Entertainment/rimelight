@@ -1,6 +1,6 @@
 import type { InferThemeProps } from "../../resolver";
 import type { SlotRenderer } from "../../types";
-import type { RLButtonProps } from "../button/button.types";
+import type { ButtonWebProps } from "../button/button.types";
 import type { RLBannerTheme } from "../../themes.generated";
 
 export type RLBannerProps = Omit<
@@ -21,7 +21,7 @@ export type RLBannerProps = Omit<
    * Action buttons displayed before the close button.
    * @default undefined; no actions are rendered when unset.
    */
-  actions?: RLButtonProps[] | undefined;
+  actions?: ButtonWebProps[] | undefined;
   /**
    * Whether the banner shows a close button and can be dismissed.
    * Dismissal hides the banner and persists it when `id` is set.
@@ -174,3 +174,190 @@ export type RLBannerProps = Omit<
    */
   closeSlot?: SlotRenderer;
 };
+
+// BEGIN GENERATED from spec/components/Banner.json (packages/design/generate.ts). Do not edit.
+/**
+ * Props of `Banner`, generated from spec/components/Banner.json.
+ * Every prop is optional. An unset prop takes its `@default`.
+ */
+export interface BannerProps {
+  /**
+   * Title of the banner. When empty, children are the title.
+   * @default ""
+   */
+  title?: string | undefined;
+  /**
+   * Icon before the title. Empty means none.
+   * @default ""
+   */
+  icon?: string | undefined;
+  /**
+   * Intent colour (Slint tone neutral, success, warning, danger, info map to palettes).
+   * @default "primary"
+   */
+  color?:
+    | "neutral"
+    | "primary"
+    | "secondary"
+    | "info"
+    | "success"
+    | "warning"
+    | "error"
+    | "commentary"
+    | "ideation"
+    | "source"
+    | (string & {})
+    | undefined;
+  /**
+   * Shows the close control and allows dismissal.
+   * @default false
+   */
+  dismissible?: boolean | undefined;
+  /**
+   * Icon of the close control.
+   * @default "x"
+   */
+  closeIcon?: string | undefined;
+  /**
+   * When set, the banner is a link. Slint: planned, no link role yet (a11y gap).
+   * @default ""
+   */
+  href?: string | undefined;
+  /**
+   * Link target when href is set.
+   * @default ""
+   */
+  target?: string | undefined;
+  /**
+   * Accessible name, required when the banner has no title.
+   * @default ""
+   */
+  ariaLabel?: string | undefined;
+  /**
+   * Limits the content to a max-width container.
+   * Web only: Layout of the web page; Slint fills the strip.
+   * @default true
+   */
+  contain?: boolean | undefined;
+  /**
+   * Sticks to the top of the viewport.
+   * Web only: Page placement belongs to the app shell.
+   * @default false
+   */
+  sticky?: boolean | undefined;
+  /**
+   * Fixed to the top of the viewport.
+   * Web only: Page placement belongs to the app shell.
+   * @default false
+   */
+  fixed?: boolean | undefined;
+  /**
+   * Hides on scroll down.
+   * Web only: Page placement belongs to the app shell.
+   * @default false
+   */
+  hideOnScroll?: boolean | undefined;
+  /**
+   * Position in the header stack.
+   * Web only: Page placement belongs to the app shell.
+   * @default 0
+   */
+  stackIndex?: number | undefined;
+  /**
+   * Marks the link as external.
+   * Web only: Link attributes; Slint has no link role.
+   * @default false
+   */
+  external?: boolean | undefined;
+  /**
+   * Relationship of the link.
+   * Web only: Link attributes; Slint has no link role.
+   * @default ""
+   */
+  rel?: string | undefined;
+  /**
+   * Applies active styling to the link.
+   * Web only: Link state; Slint has no link role.
+   * @default false
+   */
+  active?: boolean | undefined;
+  /**
+   * Disables the link and dismiss.
+   * @default false
+   */
+  disabled?: boolean | undefined;
+  /**
+   * Content in the left area, before the icon and title.
+   */
+  leadingSlot?: import("@solidjs/web").JSX.Element | undefined;
+  /**
+   * Content in the right area, before the actions.
+   */
+  trailingSlot?: import("@solidjs/web").JSX.Element | undefined;
+  /**
+   * Replaces the action buttons (the actions model is the default).
+   */
+  actionsSlot?: import("@solidjs/web").JSX.Element | undefined;
+  /**
+   * Replaces the close control.
+   */
+  closeSlot?: import("@solidjs/web").JSX.Element | undefined;
+  /**
+   * Body text under the title (or the title when `title` is empty).
+   */
+  children?: import("@solidjs/web").JSX.Element | undefined;
+  /**
+   * Dismissed by the close control.
+   */
+  onDismiss?: (() => void) | undefined;
+  /**
+   * An action button was pressed.
+   */
+  onAction?: ((value: string) => void) | undefined;
+}
+
+export interface ActionButton {
+  /**
+   * Button text.
+   * @default ""
+   */
+  label?: string | undefined;
+  /**
+   * Icon before the label.
+   * @default ""
+   */
+  icon?: string | undefined;
+  /**
+   * Button colour.
+   * @default "neutral"
+   */
+  color?:
+    | "neutral"
+    | "primary"
+    | "secondary"
+    | "info"
+    | "success"
+    | "warning"
+    | "error"
+    | "commentary"
+    | "ideation"
+    | "source"
+    | (string & {})
+    | undefined;
+  /**
+   * Button variant.
+   * @default "outline"
+   */
+  variant?: "solid" | "outline" | "soft" | "subtle" | "ghost" | "link" | undefined;
+  /**
+   * Renders as a link instead of firing `action`.
+   * @default ""
+   */
+  href?: string | undefined;
+  /**
+   * Passed to the `action` event.
+   * @default ""
+   */
+  value?: string | undefined;
+}
+// END GENERATED from spec/components/Banner.json

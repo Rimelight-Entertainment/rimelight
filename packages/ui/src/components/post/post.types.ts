@@ -89,3 +89,84 @@ export type RLPostProps = InferThemeProps<typeof RLPostTheme> & {
    */
   footerSlot?: SlotRenderer;
 };
+
+// BEGIN GENERATED from spec/components/Post.json (packages/design/generate.ts). Do not edit.
+/**
+ * Props of `Post`, generated from spec/components/Post.json.
+ * Every prop is optional. An unset prop takes its `@default`.
+ */
+export interface PostProps {
+  /**
+   * The title of the post.
+   * @default null
+   */
+  title?: string | undefined;
+  /**
+   * The description of the post.
+   * @default null
+   */
+  description?: string | undefined;
+  /**
+   * The date of the post.
+   * @default null
+   */
+  date?: string | undefined;
+  /**
+   * The image of the post, as a URL or an object with a `src`.
+   * @default null
+   */
+  image?: string | undefined;
+  /**
+   * The link to the post. When set, the root renders as an anchor.
+   * @default null
+   */
+  href?: string | undefined;
+  /**
+   * Localize an internal link for the current locale. Pass a locale code to target that locale, or `false` to keep the href as-is.
+   * @default true
+   */
+  localize?: string | undefined;
+  /**
+   * Badge label displayed on the post.
+   * @default null
+   */
+  badge?: string | undefined;
+  /**
+   * Badge color scheme.
+   * @default "primary"
+   */
+  badgeColor?: string | undefined;
+  /**
+   * @default "vertical"
+   */
+  orientation?: "vertical" | "horizontal" | undefined;
+  /**
+   * @default "soft"
+   */
+  variant?: "soft" | "ghost" | undefined;
+  /**
+   * Replaces the image block. Takes precedence over `image`.
+   */
+  imageSlot?: import("@solidjs/web").JSX.Element | undefined;
+  /**
+   * Replaces the title. Takes precedence over `title`.
+   */
+  titleSlot?: import("@solidjs/web").JSX.Element | undefined;
+  /**
+   * Replaces the description. Takes precedence over `description`.
+   */
+  descriptionSlot?: import("@solidjs/web").JSX.Element | undefined;
+  /**
+   * Replaces the badge. Takes precedence over `badge` and `badgeColor`.
+   */
+  badgeSlot?: import("@solidjs/web").JSX.Element | undefined;
+  /**
+   * Replaces the formatted date. Takes precedence over `date`.
+   */
+  dateSlot?: import("@solidjs/web").JSX.Element | undefined;
+  /**
+   * Content rendered in the footer below the post body.
+   */
+  footerSlot?: import("@solidjs/web").JSX.Element | undefined;
+}
+// END GENERATED from spec/components/Post.json

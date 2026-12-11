@@ -52,16 +52,80 @@ export type RLSearchProps = InferThemeProps<typeof RLSearchTheme> & {
    */
   open?: boolean | undefined;
   /**
-   * Initial open state when uncontrolled.
-   * @default false
-   */
-  defaultOpen?: boolean | undefined;
-  /**
    * Called with the next open state when the dialog opens or closes.
    */
-  onOpenChange?: (open: boolean) => void;
+  onUpdateOpen?: (open: boolean) => void;
   /**
    * Replaces the default trigger button. Falls back to `children`, then the search icon button.
    */
   triggerSlot?: SlotRenderer;
 };
+
+// BEGIN GENERATED from spec/components/Search.json (packages/design/generate.ts). Do not edit.
+/**
+ * Props of `Search`, generated from spec/components/Search.json.
+ * Every prop is optional. An unset prop takes its `@default`.
+ */
+export interface SearchProps {
+  /**
+   * Hint in the query field. Empty uses the locale string.
+   * @default ""
+   */
+  placeholder?: string | undefined;
+  /**
+   * Results for the current query. Native apps supply them; the web fills them from `endpoint`.
+   * @default []
+   */
+  results?: SearchResult[] | undefined;
+  /**
+   * URL the web fetches results from.
+   * Web only: Web fetches results over HTTP; native gets them through queryChange and results.
+   * @default "/api/search"
+   */
+  endpoint?: string | undefined;
+  /**
+   * Whether the dialog is open. Controlled with `onUpdateOpen`.
+   * @default false
+   */
+  open?: boolean | undefined;
+  /**
+   * Custom trigger content in place of the default search button.
+   */
+  triggerSlot?: import("@solidjs/web").JSX.Element | undefined;
+  /**
+   * Shown when the query has no results.
+   */
+  emptySlot?: import("@solidjs/web").JSX.Element | undefined;
+  /**
+   * Fires as the query changes.
+   */
+  onUpdateQuery?: ((query: string) => void) | undefined;
+  /**
+   * Fires when a result is chosen.
+   */
+  onSelect?: ((result: SearchResult) => void) | undefined;
+  /**
+   * Fires when the dialog opens or closes.
+   */
+  onUpdateOpen?: ((open: boolean) => void) | undefined;
+}
+
+export interface SearchResult {
+  /**
+   * @default ""
+   */
+  label?: string | undefined;
+  /**
+   * @default ""
+   */
+  description?: string | undefined;
+  /**
+   * @default ""
+   */
+  href?: string | undefined;
+  /**
+   * @default ""
+   */
+  icon?: string | undefined;
+}
+// END GENERATED from spec/components/Search.json

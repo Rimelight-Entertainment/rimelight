@@ -22,13 +22,7 @@
       "default": false,
       "description": "Disables the button."
     },
-    {
-      "name": "onStop",
-      "type": "string",
-      "default": null,
-      "description": "Called when the stop control is pressed while `status` is `streaming`.",
-      "tsType": "(() => void) | undefined"
-    },
+
     {
       "name": "ariaLabel",
       "type": "string",
@@ -47,9 +41,7 @@
   ],
   "controlled": [],
   "theme": {
-    "slots": [
-      "root"
-    ],
+    "slots": ["root"],
     "base": {
       "root": "shrink-0 rounded-full"
     },

@@ -47,7 +47,7 @@ export const fileUploadAudit: ComponentAuditDefinition = {
   category: "Form & Input",
   status: "Auditing",
   description:
-    "A click-or-drop target that opens a native file picker, accepts dropped files, reports the selection through onValueChange, shows the selected file name or count, and supports accept, multiple, disabled, title, description, icon, and iconSlot.",
+    "A click-or-drop target that opens a native file picker, accepts dropped files, reports the selection through onUpdateValue, shows the selected file name or count, and supports accept, multiple, disabled, title, description, icon, and iconSlot.",
   importPath: "@rimelight/ui/components/file-upload/RLFileUpload.tsx",
   renderSandbox: () => <FileUploadSandbox />,
   testScenarios: [

@@ -1,7 +1,7 @@
 import type {
   RLTableProps,
-  TableColumn,
-  TableRow,
+  WebTableColumn,
+  WebTableRow,
   TableGroup,
   TableApi,
   SortingState,
@@ -81,7 +81,7 @@ const OMIT_KEYS = [
   "onColumnVisibilityChange",
   "onColumnPinningChange",
   "onRowSelectionChange",
-  "onExpandedChange",
+  "onUpdateExpanded",
   "onRowPinningChange",
   "onPaginationChange",
   "enableColumnResizing",
@@ -221,7 +221,7 @@ export const RLTable = <T = unknown,>(props: RLTableProps<T>): JSX.Element => {
   };
   const updateExpanded = (next: Record<string, boolean>) => {
     setInternalExpanded(next);
-    props.onExpandedChange?.(next);
+    props.onUpdateExpanded?.(next);
   };
   const updateColumnPinning = (next: TableColumnPinningState) => {
     setInternalColumnPinning(next);
@@ -249,8 +249,8 @@ export const RLTable = <T = unknown,>(props: RLTableProps<T>): JSX.Element => {
   };
 
   // ─── Column resolution & ordering ───────────────────────────────────────────
-  const rawResolvedColumns = createMemo<TableColumn<T>[]>(() => {
-    let cols: TableColumn<T>[] = [];
+  const rawResolvedColumns = createMemo<WebTableColumn<T>[]>(() => {
+    let cols: WebTableColumn<T>[] = [];
     if (props.columns && props.columns.length > 0) {
       cols = [...props.columns];
     } else {
@@ -271,7 +271,7 @@ export const RLTable = <T = unknown,>(props: RLTableProps<T>): JSX.Element => {
       props.enableRowReordering &&
       !cols.some((c) => c.id === "reorder" || c.id === "dragHandle")
     ) {
-      const reorderCol: TableColumn<T> = {
+      const reorderCol: WebTableColumn<T> = {
         id: "reorder",
         size: 36,
         minSize: 36,
@@ -348,7 +348,7 @@ export const RLTable = <T = unknown,>(props: RLTableProps<T>): JSX.Element => {
     return cols;
   });
 
-  function getCellActions(row: TableRow<T>, col: TableColumn<T>) {
+  function getCellActions(row: WebTableRow<T>, col: WebTableColumn<T>) {
     const actionsFn =
       col.actions ?? col.items ?? (col.id === "actions" ? props.actions : undefined);
     if (actionsFn) {
@@ -380,8 +380,8 @@ export const RLTable = <T = unknown,>(props: RLTableProps<T>): JSX.Element => {
   };
 
   function renderCellContent(
-    row: TableRow<T>,
-    col: TableColumn<T>,
+    row: WebTableRow<T>,
+    col: WebTableColumn<T>,
     cellValue: () => any,
     isEditing: () => boolean,
     setEditing: (e: boolean) => void,
@@ -393,9 +393,9 @@ export const RLTable = <T = unknown,>(props: RLTableProps<T>): JSX.Element => {
     if (typeof col.cell === "function") {
       const rendered = col.cell({
         row,
-        getValue: cellValue,
+        value: cellValue(),
+        editing: isEditing(),
         renderValue: cellValue,
-        isEditing,
         setEditing,
         column: col,
         table: tableApi,
@@ -408,13 +408,13 @@ export const RLTable = <T = unknown,>(props: RLTableProps<T>): JSX.Element => {
     return cellValue() !== undefined && cellValue() !== null ? String(cellValue()) : "—";
   }
 
-  const resolvedColumns = (): TableColumn<T>[] => {
+  const resolvedColumns = (): WebTableColumn<T>[] => {
     const raw = rawResolvedColumns();
     const order = currentColumnOrder();
     if (!order || order.length === 0) return raw;
 
-    const ordered: TableColumn<T>[] = [];
-    const rawMap = new Map<string, TableColumn<T>>();
+    const ordered: WebTableColumn<T>[] = [];
+    const rawMap = new Map<string, WebTableColumn<T>>();
     for (const col of raw) {
       const id = String(col.id || col.accessorKey || "");
       rawMap.set(id, col);
@@ -492,9 +492,9 @@ export const RLTable = <T = unknown,>(props: RLTableProps<T>): JSX.Element => {
   };
 
   // ─── Row Hierarchy Building ──────────────────────────────────────────────────
-  const getAllRowDescendants = (row: TableRow<T>): TableRow<T>[] => {
+  const getAllRowDescendants = (row: WebTableRow<T>): WebTableRow<T>[] => {
     if (!row.subRows || row.subRows.length === 0) return [];
-    const res: TableRow<T>[] = [];
+    const res: WebTableRow<T>[] = [];
     for (const child of row.subRows) {
       res.push(child);
       res.push(...getAllRowDescendants(child));
@@ -502,8 +502,8 @@ export const RLTable = <T = unknown,>(props: RLTableProps<T>): JSX.Element => {
     return res;
   };
 
-  const getAllFlatRows = (rows: TableRow<T>[]): TableRow<T>[] => {
-    const flat: TableRow<T>[] = [];
+  const getAllFlatRows = (rows: WebTableRow<T>[]): WebTableRow<T>[] => {
+    const flat: WebTableRow<T>[] = [];
     for (const r of rows) {
       flat.push(r);
       if (r.subRows && r.subRows.length > 0) {
@@ -513,7 +513,7 @@ export const RLTable = <T = unknown,>(props: RLTableProps<T>): JSX.Element => {
     return flat;
   };
 
-  const buildRowTree = (rawItems: T[], parentDepth = 0): TableRow<T>[] => {
+  const buildRowTree = (rawItems: T[], parentDepth = 0): WebTableRow<T>[] => {
     return rawItems.map((item, idx) => {
       const rawId = readField(item, "id");
       const rId = props.getRowId
@@ -522,7 +522,7 @@ export const RLTable = <T = unknown,>(props: RLTableProps<T>): JSX.Element => {
           ? cellText(rawId)
           : String(idx);
 
-      let subRowsList: TableRow<T>[] | undefined = undefined;
+      let subRowsList: WebTableRow<T>[] | undefined = undefined;
       if (props.getSubRows) {
         const children = props.getSubRows(item, idx);
         if (children && children.length > 0) {
@@ -535,7 +535,7 @@ export const RLTable = <T = unknown,>(props: RLTableProps<T>): JSX.Element => {
         }
       }
 
-      const rowObj: TableRow<T> = {
+      const rowObj: WebTableRow<T> = {
         id: rId,
         original: item,
         index: idx,
@@ -699,7 +699,7 @@ export const RLTable = <T = unknown,>(props: RLTableProps<T>): JSX.Element => {
 
   // ─── Multi-level Grouping pipeline ──────────────────────────────────────────
   function groupRowsRecursively(
-    rows: TableRow<T>[],
+    rows: WebTableRow<T>[],
     groupCols: string[],
     depth = 0,
     parentPath = "",
@@ -709,7 +709,7 @@ export const RLTable = <T = unknown,>(props: RLTableProps<T>): JSX.Element => {
     }
 
     const colId = groupCols[depth] ?? "";
-    const groupMap = new Map<string, TableRow<T>[]>();
+    const groupMap = new Map<string, WebTableRow<T>[]>();
     const groupOrder: string[] = [];
 
     for (const row of rows) {
@@ -780,7 +780,10 @@ export const RLTable = <T = unknown,>(props: RLTableProps<T>): JSX.Element => {
     if (!pag) return items;
 
     const { pageIndex, pageSize } = pag;
-    const rowItems = items.filter((i) => i.type === "row") as { type: "row"; row: TableRow<T> }[];
+    const rowItems = items.filter((i) => i.type === "row") as {
+      type: "row";
+      row: WebTableRow<T>;
+    }[];
     const pageRows = rowItems.slice(pageIndex * pageSize, (pageIndex + 1) * pageSize);
     const pageRowIds = new Set(pageRows.map((i) => i.row.id));
 
@@ -788,7 +791,7 @@ export const RLTable = <T = unknown,>(props: RLTableProps<T>): JSX.Element => {
       const result: GroupedItem[] = [];
       for (const item of items) {
         if (item.type === "group") {
-          if (item.group.rows.some((r: TableRow<T>) => pageRowIds.has(r.id))) result.push(item);
+          if (item.group.rows.some((r: WebTableRow<T>) => pageRowIds.has(r.id))) result.push(item);
         } else if (pageRowIds.has(item.row.id)) {
           result.push(item);
         }
@@ -861,7 +864,7 @@ export const RLTable = <T = unknown,>(props: RLTableProps<T>): JSX.Element => {
   });
 
   // ─── Column offsets ──────────────────────────────────────────────────────────
-  const getColSizeNumber = (col: TableColumn<T>): number => {
+  const getColSizeNumber = (col: WebTableColumn<T>): number => {
     const colId = String(col.id || col.accessorKey || "");
     const sized = currentColumnSizing()[colId];
     if (typeof sized === "number") return sized;
@@ -917,7 +920,7 @@ export const RLTable = <T = unknown,>(props: RLTableProps<T>): JSX.Element => {
   const getPageRows = () => {
     return paginatedItems()
       .filter((i) => i.type === "row")
-      .map((i) => (i as { type: "row"; row: TableRow<T> }).row);
+      .map((i) => (i as { type: "row"; row: WebTableRow<T> }).row);
   };
 
   const tableApi: TableApi<T> = {
@@ -1200,7 +1203,7 @@ export const RLTable = <T = unknown,>(props: RLTableProps<T>): JSX.Element => {
           label: rawLabel.charAt(0).toUpperCase() + rawLabel.slice(1),
           type: "checkbox" as const,
           checked: currentColumnVisibility()[colId] !== false,
-          onCheckedChange: (checked: boolean) => {
+          onUpdateChecked: (checked: boolean) => {
             tableApi.setColumnVisibility(colId, checked);
           },
         };
@@ -1230,17 +1233,17 @@ export const RLTable = <T = unknown,>(props: RLTableProps<T>): JSX.Element => {
     visibleColumns().some((col) => typeof col.footer === "function" || !!col.footer),
   );
 
-  const colWidth = (col: TableColumn<T>, colId: string) => {
+  const colWidth = (col: WebTableColumn<T>, colId: string) => {
     const sizeVal = currentColumnSizing()[colId] ?? col.size;
     return typeof sizeVal === "number" ? `${sizeVal}px` : sizeVal || undefined;
   };
-  const colMinWidth = (col: TableColumn<T>) =>
+  const colMinWidth = (col: WebTableColumn<T>) =>
     col.minSize
       ? typeof col.minSize === "number"
         ? `${col.minSize}px`
         : String(col.minSize)
       : undefined;
-  const colMaxWidth = (col: TableColumn<T>) =>
+  const colMaxWidth = (col: WebTableColumn<T>) =>
     col.maxSize
       ? typeof col.maxSize === "number"
         ? `${col.maxSize}px`
@@ -1260,12 +1263,12 @@ export const RLTable = <T = unknown,>(props: RLTableProps<T>): JSX.Element => {
     "data-drop-left": pos === "left" ? "" : undefined,
     "data-drop-right": pos === "right" ? "" : undefined,
   });
-  const rowDropFor = (row: TableRow<T>) =>
+  const rowDropFor = (row: WebTableRow<T>) =>
     dropTargetRow()?.id === row.id && draggedRowIndex() !== null && draggedRowIndex() !== row.index
       ? dropTargetRow()?.position
       : undefined;
 
-  const renderBodyCells = (row: TableRow<T>) => (
+  const renderBodyCells = (row: WebTableRow<T>) => (
     <For each={visibleColumns()}>
       {(col, i) => {
         const colId = () => String(col.id || col.accessorKey || "");

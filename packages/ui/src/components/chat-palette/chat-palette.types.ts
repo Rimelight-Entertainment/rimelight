@@ -11,3 +11,17 @@ export type RLChatPaletteProps = InferThemeProps<typeof RLChatPaletteTheme> & {
    */
   "aria-label"?: string | undefined;
 };
+
+// BEGIN GENERATED from spec/components/ChatPalette.json (packages/design/generate.ts). Do not edit.
+/**
+ * Props of `ChatPalette`, generated from spec/components/ChatPalette.json.
+ * Every prop is optional. An unset prop takes its `@default`.
+ */
+export interface ChatPaletteProps {
+  /**
+   * Accessible name for the palette group.
+   * @default "Suggestions"
+   */
+  ariaLabel?: string | undefined;
+}
+// END GENERATED from spec/components/ChatPalette.json

@@ -26,24 +26,22 @@ describe("RLColorField", () => {
     });
 
     it("shows the full hex when no channel is set", () => {
-      const html = render(() => <RLColorField defaultValue="#ff0000" />);
+      const html = render(() => <RLColorField value="#ff0000" />);
       expect(attr(tagWithSlot(html, "input"), "value")).toBe("#ff0000");
     });
 
     it("shows the channel value in the default hsl color space", () => {
-      const html = render(() => <RLColorField channel="lightness" defaultValue="#ff0000" />);
+      const html = render(() => <RLColorField channel="lightness" value="#ff0000" />);
       expect(attr(tagWithSlot(html, "input"), "value")).toBe("50");
     });
 
     it("shows the channel value in rgb when colorSpace is rgb", () => {
-      const html = render(() => (
-        <RLColorField channel="red" colorSpace="rgb" defaultValue="#ff0000" />
-      ));
+      const html = render(() => <RLColorField channel="red" colorSpace="rgb" value="#ff0000" />);
       expect(attr(tagWithSlot(html, "input"), "value")).toBe("255");
     });
 
     it("reflects controlled value over defaultValue", () => {
-      const html = render(() => <RLColorField value="#00ff00" defaultValue="#ff0000" />);
+      const html = render(() => <RLColorField value="#00ff00" />);
       expect(attr(tagWithSlot(html, "root"), "data-value")).toBe("#00ff00");
     });
   });
@@ -106,7 +104,7 @@ describe("RLColorField", () => {
     });
 
     it("renders a hidden input carrying the hex value when name is set", () => {
-      const html = render(() => <RLColorField name="brand" defaultValue="#ff0000" />);
+      const html = render(() => <RLColorField name="brand" value="#ff0000" />);
       const input = html.match(/<input[^>]*type="hidden"[^>]*>/)?.[0] ?? "";
       expect(attr(input, "name")).toBe("brand");
       expect(attr(input, "value")).toBe("#ff0000");

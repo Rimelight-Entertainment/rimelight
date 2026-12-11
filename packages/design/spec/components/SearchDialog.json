@@ -13,7 +13,7 @@
       "name": "open",
       "type": "bool",
       "default": false,
-      "description": "Whether the dialog is open. Controlled with `openChange`."
+      "description": "Whether the dialog is open. Controlled with `onUpdateOpen`."
     }
   ],
   "slots": [
@@ -32,17 +32,15 @@
   ],
   "events": [
     {
-      "name": "openChange",
-      "args": [
-        "open: bool"
-      ],
+      "name": "updateOpen",
+      "args": ["open: bool"],
       "description": "Fires when the dialog opens or closes."
     }
   ],
   "controlled": [
     {
       "prop": "open",
-      "event": "openChange",
+      "event": "updateOpen",
       "default": false
     }
   ],

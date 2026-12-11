@@ -84,7 +84,7 @@
     },
     {
       "name": "repeatMode",
-      "type": "string",
+      "type": "AudioRepeatMode",
       "default": "off",
       "description": "Repeat mode: 'off' | 'all' (loop playlist/track) | 'one' (repeat single track).",
       "tsType": "AudioRepeatMode | undefined"
@@ -241,55 +241,6 @@
       "type": "size",
       "default": "md",
       "description": ""
-    },
-    {
-      "name": "onPlay",
-      "type": "string",
-      "default": null,
-      "description": "Called when playback starts.",
-      "tsType": "(() => void) | undefined"
-    },
-    {
-      "name": "onPause",
-      "type": "string",
-      "default": null,
-      "description": "Called when playback pauses.",
-      "tsType": "(() => void) | undefined"
-    },
-    {
-      "name": "onEnded",
-      "type": "string",
-      "default": null,
-      "description": "Called when the last track ends and playback stops.",
-      "tsType": "(() => void) | undefined"
-    },
-    {
-      "name": "onTrackChange",
-      "type": "string",
-      "default": null,
-      "description": "Called when the active track changes.",
-      "tsType": "((index: number, track: AudioTrackItem) => void) | undefined"
-    },
-    {
-      "name": "onTimeUpdate",
-      "type": "string",
-      "default": null,
-      "description": "Called on playback time updates.",
-      "tsType": "((currentTime: number, duration: number) => void) | undefined"
-    },
-    {
-      "name": "onVolumeChange",
-      "type": "string",
-      "default": null,
-      "description": "Called when volume or mute state changes.",
-      "tsType": "((volume: number, muted: boolean) => void) | undefined"
-    },
-    {
-      "name": "onRepeatModeChange",
-      "type": "string",
-      "default": null,
-      "description": "Called when the repeat mode is cycled.",
-      "tsType": "((mode: AudioRepeatMode) => void) | undefined"
     }
   ],
   "slots": [
@@ -367,7 +318,7 @@
         },
         {
           "name": "muted",
-          "type": "boolean"
+          "type": "bool"
         }
       ],
       "description": "Called when volume or mute state changes."
@@ -615,5 +566,129 @@
   "seed": {
     "slintProps": [],
     "notes": "Web-only audio player."
-  }
+  },
+  "types": [
+    {
+      "name": "AudioRepeatMode",
+      "enum": ["off", "all", "one"]
+    }
+  ],
+  "model": [
+    {
+      "name": "AudioSource",
+      "fields": [
+        {
+          "name": "src",
+          "type": "string",
+          "description": "Source URL.",
+          "required": true
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "description": "MIME type."
+        }
+      ]
+    },
+    {
+      "name": "AudioTextTrack",
+      "fields": [
+        {
+          "name": "src",
+          "type": "string",
+          "description": "Track file URL.",
+          "required": true
+        },
+        {
+          "name": "kind",
+          "type": {
+            "enum": ["subtitles", "captions", "descriptions", "chapters", "metadata"]
+          },
+          "description": "Kind of the track."
+        },
+        {
+          "name": "srclang",
+          "type": "string",
+          "description": "Language code."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Label shown in the track menu."
+        },
+        {
+          "name": "default",
+          "type": "bool",
+          "description": "Selected by default."
+        }
+      ]
+    },
+    {
+      "name": "AudioTrackItem",
+      "fields": [
+        {
+          "name": "src",
+          "type": {
+            "union": [
+              "string",
+              {
+                "list": "AudioSource"
+              }
+            ]
+          },
+          "description": "Source URL, or a list of sources.",
+          "required": true
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "description": "Track title."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "description": "Track description."
+        },
+        {
+          "name": "artwork",
+          "type": "string",
+          "description": "Artwork image URL."
+        },
+        {
+          "name": "duration",
+          "type": "float",
+          "description": "Duration in seconds."
+        },
+        {
+          "name": "transcript",
+          "type": "string",
+          "description": "Transcript text."
+        },
+        {
+          "name": "tracks",
+          "type": {
+            "list": "AudioTextTrack"
+          },
+          "description": "Text tracks (subtitles, captions, and so on)."
+        },
+        {
+          "name": "format",
+          "type": "string",
+          "description": "Format label shown with the track."
+        },
+        {
+          "name": "fileSize",
+          "type": {
+            "union": ["string", "number"]
+          },
+          "description": "File size, as text or bytes."
+        },
+        {
+          "name": "bitrate",
+          "type": "string",
+          "description": "Bitrate label."
+        }
+      ]
+    }
+  ]
 }

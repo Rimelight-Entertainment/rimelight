@@ -110,8 +110,8 @@ export const SplitterSandbox = (): JSX.Element => {
           intersection={intersection()}
           keyboardDelta={keyboardDelta()}
           color={color()}
-          defaultValue={["30%", "70%"]}
-          onValueChange={setSizes}
+          value={["30%", "70%"]}
+          onUpdateValue={setSizes}
           panels={[
             {
               min: "20%",
@@ -178,7 +178,7 @@ export const splitterAudit: ComponentAuditDefinition = {
       render: () => (
         <div class="h-64 w-full border border-default/60 rounded-xl overflow-hidden bg-card/30">
           <RLSplitter
-            defaultValue={["30%", "70%"]}
+            value={["30%", "70%"]}
             panels={[
               {
                 min: "20%",
@@ -211,7 +211,7 @@ export const splitterAudit: ComponentAuditDefinition = {
       render: () => (
         <div class="h-64 w-full border border-default/60 rounded-xl overflow-hidden bg-card/30">
           <RLSplitter
-            defaultValue={["32%", "68%"]}
+            value={["32%", "68%"]}
             panels={[
               {
                 min: "25%",
@@ -256,7 +256,7 @@ export const splitterAudit: ComponentAuditDefinition = {
         return (
           <div class="h-64 w-full border border-default/60 rounded-xl overflow-hidden bg-card/30">
             <RLSplitter
-              defaultValue={["220px", "780px"]}
+              value={["220px", "780px"]}
               panels={[
                 {
                   collapsible: true,
@@ -332,7 +332,7 @@ export const splitterAudit: ComponentAuditDefinition = {
       render: () => (
         <div class="h-72 w-full border border-default/60 rounded-xl overflow-hidden bg-card/30">
           <RLSplitter
-            defaultValue={["18%", "32%", "50%"]}
+            value={["18%", "32%", "50%"]}
             panels={[
               {
                 min: "15%",
@@ -393,7 +393,7 @@ export const splitterAudit: ComponentAuditDefinition = {
         <div class="h-80 w-full border border-default/60 rounded-xl overflow-hidden bg-card/30">
           <RLSplitter
             orientation="vertical"
-            defaultValue={["40%", "60%"]}
+            value={["40%", "60%"]}
             panels={[
               {
                 min: "25%",
@@ -433,7 +433,7 @@ export const splitterAudit: ComponentAuditDefinition = {
         <div class="h-72 w-full border border-default/60 rounded-xl overflow-hidden bg-card/30">
           <RLSplitter
             orientation="horizontal"
-            defaultValue={["25%", "75%"]}
+            value={["25%", "75%"]}
             intersection={true}
             panels={[
               {
@@ -452,7 +452,7 @@ export const splitterAudit: ComponentAuditDefinition = {
                 children: (
                   <RLSplitter
                     orientation="vertical"
-                    defaultValue={["65%", "35%"]}
+                    value={["65%", "35%"]}
                     intersection={true}
                     panels={[
                       {
@@ -491,7 +491,7 @@ export const splitterAudit: ComponentAuditDefinition = {
       render: () => (
         <div class="h-64 w-full border border-default/60 rounded-xl overflow-hidden bg-card/30">
           <RLSplitter
-            defaultValue={["40%", "60%"]}
+            value={["40%", "60%"]}
             panels={[{ children: "Navigator" }, { children: "Editor" }]}
             handleControlSlot={(state) => (
               <span class="text-[10px] font-mono text-muted">
@@ -511,14 +511,14 @@ export const splitterAudit: ComponentAuditDefinition = {
         <div class="flex flex-col gap-3">
           <div class="h-48 w-full border border-default/60 rounded-xl overflow-hidden bg-card/30">
             <RLSplitter
-              defaultValue={["50%", "50%"]}
+              value={["50%", "50%"]}
               handleIcon="i-lucide-ellipsis"
               panels={[{ children: "Left" }, { children: "Right" }]}
             />
           </div>
           <div class="h-48 w-full border border-default/60 rounded-xl overflow-hidden bg-card/30">
             <RLSplitter
-              defaultValue={["50%", "50%"]}
+              value={["50%", "50%"]}
               handleIcon={false}
               panels={[{ children: "Left" }, { children: "Right" }]}
             />
@@ -529,7 +529,7 @@ export const splitterAudit: ComponentAuditDefinition = {
     {
       id: "controlled-state-presets",
       title: "Controlled State & Presets",
-      description: "Coordinate layout presets externally using controlled value and onValueChange.",
+      description: "Coordinate layout presets externally using controlled value and onUpdateValue.",
       render: () => {
         const [split, setSplit] = createSignal<number[]>([280, 520]);
         return (
@@ -564,7 +564,7 @@ export const splitterAudit: ComponentAuditDefinition = {
             <div class="h-60 w-full border border-default/60 rounded-xl overflow-hidden bg-card/30">
               <RLSplitter
                 value={split()}
-                onValueChange={setSplit}
+                onUpdateValue={setSplit}
                 panels={[
                   {
                     min: 150,
@@ -596,7 +596,7 @@ export const splitterAudit: ComponentAuditDefinition = {
     { criterion: "Horizontal & vertical orientation splits", status: "pass" },
     { criterion: "Min & max constraint boundary clamping", status: "pass" },
     { criterion: "Collapsible panel to rail with action='collapse'", status: "pass" },
-    { criterion: "Controlled value & uncontrolled defaultValue", status: "pass" },
+    { criterion: "Controlled value", status: "pass" },
     { criterion: "ARIA separator attributes (role, valuenow, valuemin, valuemax)", status: "pass" },
     { criterion: "Keyboard navigation (Arrow keys, Home, End, Shift+Arrow)", status: "pass" },
     { criterion: "Multi-axis intersection targets", status: "pass" },

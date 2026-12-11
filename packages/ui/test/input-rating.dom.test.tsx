@@ -24,41 +24,41 @@ afterEach(() => {
 
 describe("RLInputRating — client interaction", () => {
   it("increments with ArrowRight and reports the next value", () => {
-    const onValueChange = vi.fn();
+    const onUpdateValue = vi.fn();
     const container = mountComponent(() => (
-      <RLInputRating defaultValue={2} onValueChange={onValueChange} />
+      <RLInputRating value={2} onUpdateValue={onUpdateValue} />
     ));
     press(container.querySelector("[role='slider']")!, "ArrowRight");
-    expect(onValueChange).toHaveBeenCalledWith(3);
+    expect(onUpdateValue).toHaveBeenCalledWith(3);
   });
 
   it("clamps the value at length", () => {
-    const onValueChange = vi.fn();
+    const onUpdateValue = vi.fn();
     const container = mountComponent(() => (
-      <RLInputRating length={4} defaultValue={4} onValueChange={onValueChange} />
+      <RLInputRating length={4} value={4} onUpdateValue={onUpdateValue} />
     ));
     press(container.querySelector("[role='slider']")!, "ArrowRight");
-    expect(onValueChange).not.toHaveBeenCalled();
+    expect(onUpdateValue).not.toHaveBeenCalled();
   });
 
   it("jumps to the bounds with Home and End", () => {
-    const onValueChange = vi.fn();
+    const onUpdateValue = vi.fn();
     const container = mountComponent(() => (
-      <RLInputRating length={5} defaultValue={2} onValueChange={onValueChange} />
+      <RLInputRating length={5} value={2} onUpdateValue={onUpdateValue} />
     ));
     const slider = container.querySelector("[role='slider']")!;
     press(slider, "End");
-    expect(onValueChange).toHaveBeenLastCalledWith(5);
+    expect(onUpdateValue).toHaveBeenLastCalledWith(5);
     press(slider, "Home");
-    expect(onValueChange).toHaveBeenLastCalledWith(0);
+    expect(onUpdateValue).toHaveBeenLastCalledWith(0);
   });
 
   it("ignores keys while readonly", () => {
-    const onValueChange = vi.fn();
+    const onUpdateValue = vi.fn();
     const container = mountComponent(() => (
-      <RLInputRating readonly defaultValue={2} onValueChange={onValueChange} />
+      <RLInputRating readonly value={2} onUpdateValue={onUpdateValue} />
     ));
     press(container.querySelector("[role='slider']")!, "ArrowRight");
-    expect(onValueChange).not.toHaveBeenCalled();
+    expect(onUpdateValue).not.toHaveBeenCalled();
   });
 });

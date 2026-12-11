@@ -7,3 +7,11 @@ import type { RLProseTheme } from "../../themes.generated";
  * @status stub
  */
 export type RLProseProps = InferThemeProps<typeof RLProseTheme>;
+
+// BEGIN GENERATED from spec/components/Prose.json (packages/design/generate.ts). Do not edit.
+/**
+ * Props of `Prose`, generated from spec/components/Prose.json.
+ * Every prop is optional. An unset prop takes its `@default`.
+ */
+export interface ProseProps {}
+// END GENERATED from spec/components/Prose.json

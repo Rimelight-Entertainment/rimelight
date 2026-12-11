@@ -32,9 +32,7 @@
     {
       "name": "collapsed",
       "type": {
-        "enum": [
-          "true"
-        ]
+        "enum": ["true"]
       },
       "default": false,
       "description": ""
@@ -49,14 +47,7 @@
   "events": [],
   "controlled": [],
   "theme": {
-    "slots": [
-      "root",
-      "icon",
-      "label",
-      "trailing",
-      "kbds",
-      "kbd"
-    ],
+    "slots": ["root", "icon", "label", "trailing", "kbds", "kbd"],
     "base": {
       "root": "group flex items-center gap-2 w-full rounded-md border border-default px-3 py-2 text-sm text-muted hover:text-default hover:bg-muted transition-colors cursor-pointer",
       "icon": "size-5 shrink-0 text-muted",

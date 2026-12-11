@@ -6,15 +6,14 @@ import { createControllable } from "../../controllable";
 export const RLSwitch: Component<RLSwitchProps> = (props) => {
   const [checked, setChecked] = createControllable<boolean>(
     () => props.checked,
-    props.defaultChecked ?? false,
-    (next) => props.onValueChange?.(next),
+    false,
+    (next) => props.onUpdateValue?.(next),
   );
 
   const { Tag, classes, rest, children, theme } = RLSwitchTheme.setup(props, {
     as: "label",
     omit: [
-      "defaultChecked",
-      "onValueChange",
+      "onUpdateValue",
       "disabled",
       "name",
       "value",

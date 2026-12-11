@@ -20,7 +20,7 @@
       "name": "value",
       "type": "date",
       "default": "",
-      "description": "Selected date (or range start). Controlled: bind with `valueChange`. Empty means none."
+      "description": "Selected date (or range start). Controlled: bind with `onUpdateValue`. Empty means none."
     },
     {
       "name": "rangeEnd",
@@ -32,7 +32,7 @@
       "name": "placeholder",
       "type": "date",
       "default": "",
-      "description": "Month shown when no value is selected. Controlled with `placeholderChange`."
+      "description": "Month shown when no value is selected. Controlled with `onUpdatePlaceholder`."
     },
     {
       "name": "range",
@@ -269,7 +269,7 @@
   ],
   "events": [
     {
-      "name": "valueChange",
+      "name": "updateValue",
       "args": [
         {
           "name": "value",
@@ -293,7 +293,7 @@
       "description": "A complete range was picked."
     },
     {
-      "name": "placeholderChange",
+      "name": "updatePlaceholder",
       "args": [
         {
           "name": "value",
@@ -306,12 +306,12 @@
   "controlled": [
     {
       "prop": "value",
-      "event": "valueChange",
+      "event": "updateValue",
       "default": ""
     },
     {
       "prop": "placeholder",
-      "event": "placeholderChange",
+      "event": "updatePlaceholder",
       "default": ""
     }
   ],

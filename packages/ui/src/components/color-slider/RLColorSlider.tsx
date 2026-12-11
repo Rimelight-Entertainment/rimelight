@@ -19,7 +19,6 @@ const OMIT_KEYS = [
   "channel",
   "colorSpace",
   "value",
-  "defaultValue",
   "disabled",
   "inverted",
   "name",
@@ -28,8 +27,8 @@ const OMIT_KEYS = [
   "aria-label",
   "aria-labelledby",
   "aria-describedby",
-  "onValueChange",
-  "onValueChangeEnd",
+  "onUpdateValue",
+  "onUpdateValueEnd",
 ] as const;
 
 export const RLColorSlider: Component<RLColorSliderProps> = (props) => {
@@ -47,8 +46,8 @@ export const RLColorSlider: Component<RLColorSliderProps> = (props) => {
 
   const [currentHex, setCurrentHex] = createControllable(
     () => props.value,
-    props.defaultValue ?? DEFAULT_COLOR_HEX,
-    (next) => props.onValueChange?.(next),
+    DEFAULT_COLOR_HEX,
+    (next) => props.onUpdateValue?.(next),
   );
 
   const channelValue = () => readChannel(currentHex(), props.channel, colorSpace());
@@ -66,7 +65,7 @@ export const RLColorSlider: Component<RLColorSliderProps> = (props) => {
 
   const updateColor = (newHex: string, isFinal: boolean) => {
     setCurrentHex(newHex);
-    if (isFinal) props.onValueChangeEnd?.(newHex);
+    if (isFinal) props.onUpdateValueEnd?.(newHex);
   };
 
   const updateFromPointer = (clientX: number, clientY: number, isFinal = false) => {

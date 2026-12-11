@@ -12,7 +12,7 @@
       "name": "open",
       "type": "bool",
       "default": false,
-      "description": "Controlled open state. Bind with `openChange`."
+      "description": "Controlled open state. Bind with `onUpdateOpen`."
     },
     {
       "name": "disabled",
@@ -47,7 +47,7 @@
   "controlled": [
     {
       "prop": "open",
-      "event": "openChange",
+      "event": "updateOpen",
       "default": false
     }
   ],

@@ -23,19 +23,19 @@ afterEach(() => {
 });
 
 describe("RLSlider — client interaction", () => {
-  it("reports the new value through onValueChange on input", () => {
-    const onValueChange = vi.fn();
+  it("reports the new value through onUpdateValue on input", () => {
+    const onUpdateValue = vi.fn();
     const container = mountComponent(() => (
-      <RLSlider defaultValue={10} onValueChange={onValueChange} aria-label="Volume" />
+      <RLSlider value={10} onUpdateValue={onUpdateValue} aria-label="Volume" />
     ));
     const input = getInput(container);
     input.value = "60";
     input.dispatchEvent(new Event("input", { bubbles: true }));
-    expect(onValueChange).toHaveBeenCalledWith(60);
+    expect(onUpdateValue).toHaveBeenCalledWith(60);
   });
 
   it("mirrors the control's hover on the thumb as data-hover (the thumb is not hit-testable)", () => {
-    const container = mountComponent(() => <RLSlider defaultValue={10} aria-label="Volume" />);
+    const container = mountComponent(() => <RLSlider value={10} aria-label="Volume" />);
     const root = container.querySelector<HTMLElement>("[data-slot='root']")!;
     const thumb = container.querySelector<HTMLElement>("[data-slot='thumb']")!;
     expect(thumb.hasAttribute("data-hover")).toBe(false);

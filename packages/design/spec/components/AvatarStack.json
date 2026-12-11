@@ -14,11 +14,7 @@
   "controlled": [],
   "theme": null,
   "seed": {
-    "slintProps": [
-      "people",
-      "max",
-      "size"
-    ],
+    "slintProps": ["people", "max", "size"],
     "notes": "Same concept, overflow count in both."
   }
 }

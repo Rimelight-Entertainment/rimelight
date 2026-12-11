@@ -14,10 +14,7 @@
   "controlled": [],
   "theme": null,
   "seed": {
-    "slintProps": [
-      "presence",
-      "accessible-name"
-    ],
+    "slintProps": ["presence", "accessible-name"],
     "notes": "Slint-only. Same presence states as Avatar."
   }
 }

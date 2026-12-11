@@ -21,3 +21,22 @@ export type RLChatProps = InferThemeProps<typeof RLChatTheme> & {
    */
   "aria-label"?: string | undefined;
 };
+
+// BEGIN GENERATED from spec/components/Chat.json (packages/design/generate.ts). Do not edit.
+/**
+ * Props of `Chat`, generated from spec/components/Chat.json.
+ * Every prop is optional. An unset prop takes its `@default`.
+ */
+export interface ChatProps {
+  /**
+   * Request state of the conversation. `submitted` and `streaming` set `aria-busy`.
+   * @default "ready"
+   */
+  status?: string | undefined;
+  /**
+   * Accessible name for the conversation region.
+   * @default "Conversation"
+   */
+  ariaLabel?: string | undefined;
+}
+// END GENERATED from spec/components/Chat.json

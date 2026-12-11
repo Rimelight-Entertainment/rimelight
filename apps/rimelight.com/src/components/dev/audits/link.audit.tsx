@@ -188,7 +188,7 @@ export const linkAudit: ComponentAuditDefinition = {
       render: () => (
         <div class="flex items-center gap-4 flex-wrap">
           <RLLink href="/dev/components" label="Active" active />
-          <RLLink href="/dev/components" label="Current step" active current="step" />
+          <RLLink href="/dev/components" label="Current step" active current currentType="step" />
           <RLLink href="/dev/components" label="Disabled" disabled />
         </div>
       ),

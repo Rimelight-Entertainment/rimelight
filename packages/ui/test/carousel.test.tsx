@@ -47,25 +47,6 @@ describe("RLCarousel", () => {
       expect(html).toContain('src="/b.jpg"');
     });
 
-    it("renders captions for object items", () => {
-      const html = render(() => (
-        <RLCarousel
-          items={[{ src: "/hero.jpg", title: "Hero", description: "Sunrise over the bay" }]}
-        />
-      ));
-      expect(html).toContain('src="/hero.jpg"');
-      expect(html).toContain("Hero");
-      expect(html).toContain("Sunrise over the bay");
-    });
-
-    it("prefers imageSrc over src", () => {
-      const html = render(() => (
-        <RLCarousel items={[{ src: "/small.jpg", imageSrc: "/large.jpg" }]} />
-      ));
-      expect(html).toContain('src="/large.jpg"');
-      expect(html).not.toContain("/small.jpg");
-    });
-
     it("renders static children as slides when no items are given", () => {
       const html = render(() => (
         <RLCarousel>
@@ -78,11 +59,12 @@ describe("RLCarousel", () => {
       expect(html).toContain("Second");
     });
 
-    it("passes each item and its index to the children function", () => {
+    it("passes each item and its index to the item slot", () => {
       const html = render(() => (
-        <RLCarousel items={["alpha", "beta"]}>
-          {(ctx) => <span data-index={ctx.index}>{String(ctx.item)}</span>}
-        </RLCarousel>
+        <RLCarousel
+          items={["alpha", "beta"]}
+          itemSlot={(ctx) => <span data-index={ctx.index}>{ctx.item}</span>}
+        />
       ));
       expect(html).toContain('data-index="0"');
       expect(html).toContain('data-index="1"');

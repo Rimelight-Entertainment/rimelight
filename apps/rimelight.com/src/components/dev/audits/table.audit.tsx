@@ -2,9 +2,9 @@ import { createSignal, createMemo, Show, For } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { RLTable } from "@rimelight/ui/components/table/RLTable.tsx";
 import type {
-  TableColumn,
+  WebTableColumn,
   TableApi,
-  TableRow,
+  WebTableRow,
   TableGroup,
 } from "@rimelight/ui/components/table/table.types.ts";
 import { RLButton } from "@rimelight/ui/components/button/RLButton.tsx";
@@ -149,7 +149,7 @@ export const TableSandbox = (): JSX.Element => {
     }
   };
 
-  const columns = createMemo<TableColumn<PaymentItem>[]>(() => [
+  const columns = createMemo<WebTableColumn<PaymentItem>[]>(() => [
     {
       id: "select",
       size: 44,
@@ -167,7 +167,7 @@ export const TableSandbox = (): JSX.Element => {
           />
         );
       },
-      cell: ({ row }: { row: TableRow<PaymentItem> }) => (
+      cell: ({ row }: { row: WebTableRow<PaymentItem> }) => (
         <RLCheckbox
           checked={row.getIsSelected()}
           indeterminate={row.getIsSomeSelected()}
@@ -181,7 +181,7 @@ export const TableSandbox = (): JSX.Element => {
       accessorKey: "id",
       header: "Payment ID",
       size: 140,
-      cell: ({ row }: { row: TableRow<PaymentItem> }) => (
+      cell: ({ row }: { row: WebTableRow<PaymentItem> }) => (
         <div class="flex items-center gap-2">
           <Show when={row.getCanExpand()}>
             <button
@@ -206,7 +206,7 @@ export const TableSandbox = (): JSX.Element => {
       accessorKey: "category",
       header: "Category",
       size: 140,
-      cell: ({ row }: { row: TableRow<PaymentItem> }) => (
+      cell: ({ row }: { row: WebTableRow<PaymentItem> }) => (
         <span class="text-xs text-toned font-medium">{row.getValue("category")}</span>
       ),
     },
@@ -214,7 +214,7 @@ export const TableSandbox = (): JSX.Element => {
       accessorKey: "date",
       header: "Date",
       size: 150,
-      cell: ({ row }: { row: TableRow<PaymentItem> }) => (
+      cell: ({ row }: { row: WebTableRow<PaymentItem> }) => (
         <span class="text-xs font-mono text-muted">{formatShowcaseDate(row.getValue("date"))}</span>
       ),
     },
@@ -222,7 +222,7 @@ export const TableSandbox = (): JSX.Element => {
       accessorKey: "status",
       header: "Status",
       size: 120,
-      cell: ({ row }: { row: TableRow<PaymentItem> }) => {
+      cell: ({ row }: { row: WebTableRow<PaymentItem> }) => {
         const val = row.getValue("status");
         const badgeColor = val === "paid" ? "success" : val === "failed" ? "error" : "warning";
         return (
@@ -236,7 +236,7 @@ export const TableSandbox = (): JSX.Element => {
       accessorKey: "email",
       header: "Customer",
       size: 200,
-      cell: ({ row }: { row: TableRow<PaymentItem> }) => (
+      cell: ({ row }: { row: WebTableRow<PaymentItem> }) => (
         <span class="text-xs text-highlighted truncate">{row.getValue("email")}</span>
       ),
     },
@@ -250,7 +250,7 @@ export const TableSandbox = (): JSX.Element => {
           td: "text-right font-mono font-semibold",
         },
       },
-      cell: ({ row }: { row: TableRow<PaymentItem> }) => (
+      cell: ({ row }: { row: WebTableRow<PaymentItem> }) => (
         <span>{formatShowcaseCurrency(row.getValue("amount"))}</span>
       ),
       footer: ({ table }: { table: TableApi<PaymentItem> }) => {
@@ -258,7 +258,8 @@ export const TableSandbox = (): JSX.Element => {
           table
             ?.getFilteredRows()
             .reduce(
-              (sum: number, r: TableRow<PaymentItem>) => sum + (Number(r.getValue("amount")) || 0),
+              (sum: number, r: WebTableRow<PaymentItem>) =>
+                sum + (Number(r.getValue("amount")) || 0),
               0,
             ) ?? 0;
         return (
@@ -280,7 +281,7 @@ export const TableSandbox = (): JSX.Element => {
           td: "text-center",
         },
       },
-      cell: ({ row }: { row: TableRow<PaymentItem> }) => {
+      cell: ({ row }: { row: WebTableRow<PaymentItem> }) => {
         const dropdownItems = [
           [
             {
@@ -465,10 +466,10 @@ export const TableSandbox = (): JSX.Element => {
         columnPinning={{ left: ["select", "id"], right: ["actions"] }}
         pagination={isVirtual() ? undefined : { pageIndex: 0, pageSize: 6 }}
         getSubRows={(row: PaymentItem) => row.children}
-        onSelect={(_e: Event, row: TableRow<PaymentItem>) => {
+        onSelect={(_e: Event, row: WebTableRow<PaymentItem>) => {
           setLastClickedRow(`${row.id} (${row.original.email})`);
         }}
-        expandedContentSlot={({ row }: { row: TableRow<PaymentItem> }) => (
+        expandedContentSlot={({ row }: { row: WebTableRow<PaymentItem> }) => (
           <div class="p-4 rounded bg-muted/40 text-xs font-mono flex flex-col gap-1 border border-default/50">
             <span class="font-bold text-highlighted uppercase tracking-wider">
               Sub-row Detail Inspector:
@@ -549,7 +550,7 @@ export const tableAudit: ComponentAuditDefinition = {
         "Multi-row checkbox selection with synchronized header master-checkbox and client-side pagination.",
       render: () => {
         const [selected, setSelected] = createSignal<Record<string, boolean>>({});
-        const columns: TableColumn<SimpleUser>[] = [
+        const columns: WebTableColumn<SimpleUser>[] = [
           {
             id: "select",
             size: 40,

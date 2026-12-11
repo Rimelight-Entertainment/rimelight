@@ -15,17 +15,11 @@ export type RLTooltipProps = Omit<InferThemeProps<typeof RLTooltipTheme>, "place
    */
   placement?: "top" | "bottom" | "left" | "right" | undefined;
   /**
-   * Controlled open state. Hover and focus on the trigger request open changes through `onOpenChange`.
+   * Controlled open state. Hover and focus on the trigger request open changes through `onUpdateOpen`.
    *
    * @default false
    */
   open?: boolean | undefined;
-  /**
-   * Initial open state when uncontrolled.
-   *
-   * @default false
-   */
-  defaultOpen?: boolean | undefined;
   /**
    * Trigger content.
    */
@@ -37,5 +31,46 @@ export type RLTooltipProps = Omit<InferThemeProps<typeof RLTooltipTheme>, "place
   /**
    * Called whenever the open state changes through hover or focus.
    */
-  onOpenChange?: ((open: boolean) => void) | undefined;
+  onUpdateOpen?: ((open: boolean) => void) | undefined;
 };
+
+// BEGIN GENERATED from spec/components/Tooltip.json (packages/design/generate.ts). Do not edit.
+/**
+ * Props of `Tooltip`, generated from spec/components/Tooltip.json.
+ * Every prop is optional. An unset prop takes its `@default`.
+ */
+export interface TooltipProps {
+  /**
+   * Tooltip text.
+   * @default ""
+   */
+  body?: string | undefined;
+  /**
+   * Keys shown after the text, one entry per key (for example ["Ctrl", "K"]).
+   * @default []
+   */
+  shortcut?: string[] | undefined;
+  /**
+   * Side of the trigger.
+   * @default "top"
+   */
+  placement?: "top" | "bottom" | "left" | "right" | undefined;
+  /**
+   * Whether the tooltip is open. Controlled with `onUpdateOpen`.
+   * @default false
+   */
+  open?: boolean | undefined;
+  /**
+   * The element the tooltip is attached to. Caller places it.
+   */
+  triggerSlot?: import("@solidjs/web").JSX.Element | undefined;
+  /**
+   * Rich content in place of `body`.
+   */
+  bodySlot?: import("@solidjs/web").JSX.Element | undefined;
+  /**
+   * Fires when the tooltip opens or closes.
+   */
+  onUpdateOpen?: ((open: boolean) => void) | undefined;
+}
+// END GENERATED from spec/components/Tooltip.json

@@ -11,11 +11,9 @@
   "props": [
     {
       "name": "items",
-      "type": {
-        "list": "T"
-      },
+      "type": "[string]",
       "default": null,
-      "description": "List of items to render in the carousel. When omitted, `children` render the slides."
+      "description": "Image URLs, one per slide."
     },
     {
       "name": "prev",
@@ -148,6 +146,14 @@
     }
   ],
   "slots": [
+    {
+      "name": "item",
+      "description": "Renders one slide. Context: the image URL and its index.",
+      "context": {
+        "item": "string",
+        "index": "int"
+      }
+    },
     {
       "name": "prev",
       "description": "Custom content rendered inside the previous arrow instead of `prevIcon`."

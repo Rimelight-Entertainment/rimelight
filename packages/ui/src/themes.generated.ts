@@ -1478,11 +1478,17 @@ export const RLChipTheme = defineTheme("chip", {
   slots: ["root", "base", "label"],
   base: {
     root: "relative inline-flex items-center justify-center shrink-0",
-    base: "rounded-full ring-2 ring-default flex items-center justify-center text-on-accent font-medium bg-tone text-[8px]",
+    base: "rounded-full ring-2 ring-default flex items-center justify-center font-medium text-[8px]",
     label: "whitespace-nowrap",
   },
   variants: {
     color: "auto",
+    variant: {
+      solid: { base: "bg-tone text-on-accent" },
+      outline: { base: "bg-transparent text-tone ring-tone" },
+      soft: { base: "bg-tone/10 text-tone" },
+      subtle: { base: "bg-tone/10 text-tone ring-tone/25" },
+    },
     size: {
       xs: { base: "h-1.5 min-w-1.5 p-0.5" },
       sm: { base: "h-[7px] min-w-[7px] p-0.5" },
@@ -1718,7 +1724,16 @@ export const RLCompareTheme = defineTheme("compare", {
 export const RLConfirmTheme = defineTheme("confirm", {
   slots: ["root", "actions", "cancelButton", "actionButton"],
   base: { root: "relative inline-block", actions: "flex items-center justify-between w-full" },
-  variants: { color: "auto" },
+  variants: {
+    color: "auto",
+    size: {
+      xs: { root: "max-w-xs" },
+      sm: { root: "max-w-sm" },
+      md: { root: "max-w-lg" },
+      lg: { root: "max-w-2xl" },
+      xl: { root: "max-w-4xl" },
+    },
+  },
   compoundVariants: [],
   defaultVariants: { color: "primary" },
 });
@@ -1784,6 +1799,15 @@ export const RLContextMenuTheme = defineTheme("context-menu", {
   },
   variants: {
     size: {
+      xs: {
+        body: "min-w-32 p-0.5",
+        groupLabel: "py-0.5 text-[10px] leading-normal",
+        item: "px-1.5 py-1 text-xs gap-1.5",
+        itemLeadingIcon: "size-3.5",
+        itemDescription: "text-[10px]",
+        itemIndicator: "size-3.5",
+        itemSubIndicator: "size-3.5",
+      },
       sm: {
         body: "min-w-36 p-1",
         groupLabel: "py-1 text-[11px] leading-normal",
@@ -1810,6 +1834,15 @@ export const RLContextMenuTheme = defineTheme("context-menu", {
         itemDescription: "text-xs",
         itemIndicator: "size-4",
         itemSubIndicator: "size-4",
+      },
+      xl: {
+        body: "min-w-60 p-2",
+        groupLabel: "px-3 py-2 text-sm",
+        item: "px-3 py-2.5 text-base gap-3",
+        itemLeadingIcon: "size-5",
+        itemDescription: "text-sm",
+        itemIndicator: "size-5",
+        itemSubIndicator: "size-5",
       },
     },
   },
@@ -2545,7 +2578,7 @@ export const RLInputTheme = defineTheme("input", {
     trailing: "absolute flex items-center justify-center text-muted",
   },
   variants: {
-    variant: { ghost: { root: "bg-transparent border-none" } },
+    variant: { solid: {}, ghost: { root: "bg-transparent border-none" } },
     size: {
       xs: {
         input: "text-xs leading-none px-2 h-control-xs",
@@ -2583,7 +2616,15 @@ export const RLInputTheme = defineTheme("input", {
 export const RLInputDateTheme = defineTheme("input-date", {
   slots: ["root", "input"],
   base: {},
-  variants: {},
+  variants: {
+    size: {
+      xs: { input: "text-xs leading-none px-2 h-control-xs" },
+      sm: { input: "text-xs leading-none px-2.5 h-control-sm" },
+      md: { input: "text-sm leading-none px-2.5 h-control-md" },
+      lg: { input: "text-sm leading-none px-3 h-control-lg" },
+      xl: { input: "text-base leading-none px-3 h-control-xl" },
+    },
+  },
   compoundVariants: [],
   defaultVariants: {},
 });
@@ -2662,7 +2703,15 @@ export const RLInputNumberTheme = defineTheme("input-number", {
     decrement:
       "flex size-6 items-center justify-center rounded-sm text-muted hover:bg-muted/60 hover:text-ink disabled:cursor-not-allowed disabled:opacity-50",
   },
-  variants: {},
+  variants: {
+    size: {
+      xs: { input: "text-xs leading-none pl-2 h-control-xs" },
+      sm: { input: "text-xs leading-none pl-2.5 h-control-sm" },
+      md: { input: "text-sm leading-none pl-2.5 h-control-md" },
+      lg: { input: "text-sm leading-none pl-3 h-control-lg" },
+      xl: { input: "text-base leading-none pl-3 h-control-xl" },
+    },
+  },
   compoundVariants: [],
   defaultVariants: {},
 });
@@ -2670,10 +2719,18 @@ export const RLInputPinTheme = defineTheme("input-pin", {
   slots: ["root", "group", "cell", "input"],
   base: {
     group: "flex items-center gap-2",
-    cell: "w-12 h-12 flex items-center justify-center rounded-md",
+    cell: "flex items-center justify-center rounded-md",
     input: "w-full text-center",
   },
-  variants: {},
+  variants: {
+    size: {
+      xs: { cell: "size-control-xs text-xs" },
+      sm: { cell: "size-control-sm text-xs" },
+      md: { cell: "size-control-md text-sm" },
+      lg: { cell: "size-control-lg text-sm" },
+      xl: { cell: "size-control-xl text-base" },
+    },
+  },
   compoundVariants: [],
   defaultVariants: {},
 });
@@ -2749,14 +2806,31 @@ export const RLInputTagsTheme = defineTheme("input-tags", {
     input: "flex-1 min-w-[6rem] bg-transparent text-sm outline-none placeholder:text-muted",
     placeholder: "text-muted",
   },
-  variants: { color: "auto" },
+  variants: {
+    color: "auto",
+    size: {
+      xs: { tag: "px-1.5 text-[10px]", input: "text-xs h-control-xs" },
+      sm: { tag: "px-1.5 text-xs", input: "text-xs h-control-sm" },
+      md: { tag: "px-2 text-xs", input: "text-sm h-control-md" },
+      lg: { tag: "px-2.5 text-sm", input: "text-sm h-control-lg" },
+      xl: { tag: "px-3 text-sm", input: "text-base h-control-xl" },
+    },
+  },
   compoundVariants: [{ color: "neutral", class: { tag: "bg-elevated text-ink ring-accented/60" } }],
   defaultVariants: { color: "primary" },
 });
 export const RLInputTimeTheme = defineTheme("input-time", {
   slots: ["root", "input"],
   base: { root: "w-full", input: "tabular-nums" },
-  variants: {},
+  variants: {
+    size: {
+      xs: { input: "text-xs leading-none px-2 h-control-xs" },
+      sm: { input: "text-xs leading-none px-2.5 h-control-sm" },
+      md: { input: "text-sm leading-none px-2.5 h-control-md" },
+      lg: { input: "text-sm leading-none px-3 h-control-lg" },
+      xl: { input: "text-base leading-none px-3 h-control-xl" },
+    },
+  },
   compoundVariants: [],
   defaultVariants: {},
 });
@@ -2940,7 +3014,20 @@ export const RLListboxTheme = defineTheme("listbox", {
 export const RLLocaleSelectorTheme = defineTheme("locale-selector", {
   slots: ["root", "wrapper", "select"],
   base: { root: "inline-flex flex-col gap-1.5", wrapper: "relative inline-block" },
-  variants: { color: "auto" },
+  variants: {
+    color: "auto",
+    size: {
+      xs: { select: "text-xs h-control-xs" },
+      sm: { select: "text-xs h-control-sm" },
+      md: { select: "text-sm h-control-md" },
+      lg: { select: "text-sm h-control-lg" },
+      xl: { select: "text-base h-control-xl" },
+    },
+    variant: {
+      solid: { select: "bg-default" },
+      ghost: { select: "bg-transparent border-transparent shadow-none" },
+    },
+  },
   compoundVariants: [],
   defaultVariants: { color: "primary" },
 });
@@ -4530,7 +4617,15 @@ export const RLTextareaTheme = defineTheme("textarea", {
 export const RLThemeSelectorTheme = defineTheme("theme-selector", {
   slots: ["root", "wrapper"],
   base: { root: "inline-flex flex-col gap-1.5", wrapper: "relative inline-block" },
-  variants: {},
+  variants: {
+    size: {
+      xs: { wrapper: "text-xs" },
+      sm: { wrapper: "text-xs" },
+      md: { wrapper: "text-sm" },
+      lg: { wrapper: "text-sm" },
+      xl: { wrapper: "text-base" },
+    },
+  },
   compoundVariants: [],
   defaultVariants: {},
 });
@@ -4562,6 +4657,13 @@ export const RLTimelineTheme = defineTheme("timeline", {
     description: "text-muted text-wrap text-sm",
   },
   variants: {
+    size: {
+      xs: { item: "gap-2", indicator: "size-control-xs", indicatorIcon: "size-3" },
+      sm: { item: "gap-2.5", indicator: "size-control-sm", indicatorIcon: "size-3.5" },
+      md: { item: "gap-3", indicator: "size-control-md", indicatorIcon: "size-4" },
+      lg: { item: "gap-3.5", indicator: "size-control-lg", indicatorIcon: "size-5" },
+      xl: { item: "gap-4", indicator: "size-control-xl", indicatorIcon: "size-6" },
+    },
     orientation: {
       horizontal: { root: "flex-row w-full", item: "flex-col", separator: "h-0.5" },
       vertical: { root: "flex-col", container: "flex-col", separator: "w-0.5" },

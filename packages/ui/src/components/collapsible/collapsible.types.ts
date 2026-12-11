@@ -13,18 +13,13 @@ export type RLCollapsibleProps = InferThemeProps<typeof RLCollapsibleTheme> & {
    */
   disabled?: boolean | undefined;
   /**
-   * The open state when initially rendered, when uncontrolled.
-   * @default false
-   */
-  defaultOpen?: boolean | undefined;
-  /**
-   * The controlled open state. Pair with `onOpenChange`.
+   * The controlled open state. Pair with `onUpdateOpen`.
    */
   open?: boolean | undefined;
   /**
    * Called with the next open state when the user toggles the collapsible.
    */
-  onOpenChange?: ((open: boolean) => void) | undefined;
+  onUpdateOpen?: ((open: boolean) => void) | undefined;
   /**
    * When `true`, the content is unmounted while closed. When `false`, it stays mounted and is hidden.
    * @default true
@@ -39,3 +34,36 @@ export type RLCollapsibleProps = InferThemeProps<typeof RLCollapsibleTheme> & {
    */
   bodySlot?: SlotRenderer<CollapsibleSlotContext>;
 };
+
+// BEGIN GENERATED from spec/components/Collapsible.json (packages/design/generate.ts). Do not edit.
+/**
+ * Props of `Collapsible`, generated from spec/components/Collapsible.json.
+ * Every prop is optional. An unset prop takes its `@default`.
+ */
+export interface CollapsibleProps {
+  /**
+   * Controlled open state. Bind with `onUpdateOpen`.
+   * @default false
+   */
+  open?: boolean | undefined;
+  /**
+   * Prevents toggling.
+   * @default false
+   */
+  disabled?: boolean | undefined;
+  /**
+   * Removes the content from the DOM while closed.
+   * Web only: DOM detail.
+   * @default true
+   */
+  unmountOnHide?: boolean | undefined;
+  /**
+   * Element that toggles the content. Typed: receives `open`.
+   */
+  triggerSlot?: ((ctx: { open: boolean }) => import("@solidjs/web").JSX.Element) | undefined;
+  /**
+   * Content shown while open.
+   */
+  children?: import("@solidjs/web").JSX.Element | undefined;
+}
+// END GENERATED from spec/components/Collapsible.json

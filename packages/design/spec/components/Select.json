@@ -12,7 +12,7 @@
       "name": "value",
       "type": "string",
       "default": "",
-      "description": "Value of the selected item. Controlled with `valueChange`."
+      "description": "Value of the selected item. Controlled with `onUpdateValue`."
     },
     {
       "name": "items",
@@ -98,17 +98,19 @@
         {
           "name": "label",
           "type": "string",
-          "default": ""
+          "description": "Visible label of the option."
         },
         {
           "name": "value",
-          "type": "string",
-          "default": ""
+          "type": {
+            "union": ["string", "number"]
+          },
+          "description": "Value reported when the option is chosen."
         },
         {
           "name": "disabled",
           "type": "bool",
-          "default": false
+          "description": "Disables this option."
         }
       ]
     }
@@ -121,12 +123,12 @@
   ],
   "events": [
     {
-      "name": "valueChange",
+      "name": "updateValue",
       "args": ["value: string"],
       "description": "Fires when the user picks an item."
     },
     {
-      "name": "openChange",
+      "name": "updateOpen",
       "args": ["open: bool"],
       "description": "Fires when the list opens or closes."
     }
@@ -134,7 +136,7 @@
   "controlled": [
     {
       "prop": "value",
-      "event": "valueChange",
+      "event": "updateValue",
       "default": ""
     }
   ],

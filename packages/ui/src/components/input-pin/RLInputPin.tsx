@@ -9,8 +9,7 @@ const OMIT_KEYS = [
   "size",
   "length",
   "value",
-  "defaultValue",
-  "onValueChange",
+  "onUpdateValue",
   "name",
   "disabled",
   "required",
@@ -39,8 +38,8 @@ export const RLInputPin: Component<RLInputPinProps> = (props) => {
 
   const [current, setCurrent] = createControllable<string>(
     () => props.value,
-    props.defaultValue ?? "",
-    (next) => props.onValueChange?.(next),
+    "",
+    (next) => props.onUpdateValue?.(next),
   );
 
   let pinRefs: Array<HTMLInputElement | undefined> = [];

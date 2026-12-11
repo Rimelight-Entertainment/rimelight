@@ -1,6 +1,6 @@
 import { createMemo, For, Show, type Component } from "solid-js";
 import type {
-  HighlightGroup,
+  KeyboardHighlightGroup,
   Key,
   KeyHighlight,
   RenderKey,
@@ -190,7 +190,7 @@ export const RLKeyboard: Component<RLKeyboardProps> = (props) => {
   const highlightColor = (): string | undefined => props.highlightColor || undefined;
   const backgroundColor = (): string => props.backgroundColor || "transparent";
   const highlightedKeys = (): string[] => props.highlightedKeys ?? [];
-  const groups = (): HighlightGroup[] => props.groups ?? [];
+  const groups = (): KeyboardHighlightGroup[] => props.groups ?? [];
 
   const getKeyLabel = (key: Key): string | undefined => {
     if (os() !== "mac") return key.label;

@@ -14,17 +14,11 @@ export type RLHoverCardProps = Omit<InferThemeProps<typeof RLHoverCardTheme>, "s
    */
   side?: "top" | "bottom" | "left" | "right" | undefined;
   /**
-   * Controlled open state. Hover and focus on the trigger request open changes through `onOpenChange`.
+   * Controlled open state. Hover and focus on the trigger request open changes through `onUpdateOpen`.
    *
    * @default false
    */
   open?: boolean | undefined;
-  /**
-   * Initial open state when uncontrolled.
-   *
-   * @default false
-   */
-  defaultOpen?: boolean | undefined;
   /**
    * Card body content.
    */
@@ -36,5 +30,37 @@ export type RLHoverCardProps = Omit<InferThemeProps<typeof RLHoverCardTheme>, "s
   /**
    * Called whenever the open state changes through hover, focus, or Escape.
    */
-  onOpenChange?: ((open: boolean) => void) | undefined;
+  onUpdateOpen?: ((open: boolean) => void) | undefined;
 };
+
+// BEGIN GENERATED from spec/components/HoverCard.json (packages/design/generate.ts). Do not edit.
+/**
+ * Props of `HoverCard`, generated from spec/components/HoverCard.json.
+ * Every prop is optional. An unset prop takes its `@default`.
+ */
+export interface HoverCardProps {
+  /**
+   * Edge of the trigger the card attaches to.
+   * @default "bottom"
+   */
+  side?: "top" | "bottom" | "left" | "right" | undefined;
+  /**
+   * Controlled open state. Hover and focus request changes through `onUpdateOpen`.
+   * @default false
+   */
+  open?: boolean | undefined;
+  /**
+   * Alignment of the card to the trigger.
+   * @default "center"
+   */
+  align?: "start" | "center" | "end" | undefined;
+  /**
+   * Element in the page that the card attaches to. Typed: receives `open`.
+   */
+  triggerSlot?: ((ctx: { open: boolean }) => import("@solidjs/web").JSX.Element) | undefined;
+  /**
+   * Card content, placed inside the popup.
+   */
+  children?: import("@solidjs/web").JSX.Element | undefined;
+}
+// END GENERATED from spec/components/HoverCard.json

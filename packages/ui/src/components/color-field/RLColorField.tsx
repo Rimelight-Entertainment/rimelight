@@ -19,7 +19,6 @@ import type { RLColorFieldProps } from "./color-field.types";
 const OMIT_KEYS = [
   "channel",
   "colorSpace",
-  "defaultValue",
   "disabled",
   "disableWheelChange",
   "value",
@@ -31,7 +30,7 @@ const OMIT_KEYS = [
   "aria-label",
   "aria-labelledby",
   "aria-describedby",
-  "onValueChange",
+  "onUpdateValue",
 ] as const;
 
 export const RLColorField: Component<RLColorFieldProps> = (props) => {
@@ -44,8 +43,8 @@ export const RLColorField: Component<RLColorFieldProps> = (props) => {
 
   const [currentHex, setCurrentHex] = createControllable(
     () => props.value,
-    props.defaultValue ?? DEFAULT_COLOR_HEX,
-    (next) => props.onValueChange?.(next),
+    DEFAULT_COLOR_HEX,
+    (next) => props.onUpdateValue?.(next),
   );
 
   /** Text typed by the user, shown until the next committed change or blur. */

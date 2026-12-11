@@ -36,3 +36,37 @@ export type RLLinkGroupProps = InferThemeProps<typeof RLLinkGroupTheme> & {
    */
   links?: RLLinkProps | RLLinkProps[] | undefined;
 };
+
+// BEGIN GENERATED from spec/components/LinkGroup.json (packages/design/generate.ts). Do not edit.
+/**
+ * Props of `LinkGroup`, generated from spec/components/LinkGroup.json.
+ * Every prop is optional. An unset prop takes its `@default`.
+ */
+export interface LinkGroupProps {
+  /**
+   * The direct text label of the group heading.
+   * @default null
+   */
+  label?: string | undefined;
+  /**
+   * Leading icon name of the group heading.
+   * @default null
+   */
+  leadingIcon?: string | undefined;
+  /**
+   * Trailing icon name of the group heading.
+   * @default null
+   */
+  trailingIcon?: string | undefined;
+  /**
+   * Hyperlink target URL for the group heading.
+   * @default null
+   */
+  href?: string | undefined;
+  /**
+   * The links in the group. Each entry takes the full `RLLink` props.
+   * @default null
+   */
+  links?: string | undefined;
+}
+// END GENERATED from spec/components/LinkGroup.json

@@ -14,11 +14,7 @@
   "controlled": [],
   "theme": null,
   "seed": {
-    "slintProps": [
-      "items",
-      "selected",
-      "badges"
-    ],
+    "slintProps": ["items", "selected", "badges"],
     "notes": "Slint-only icon rail for app sections."
   }
 }

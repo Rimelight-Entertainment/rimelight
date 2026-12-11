@@ -14,11 +14,7 @@
   "controlled": [],
   "theme": null,
   "seed": {
-    "slintProps": [
-      "categories",
-      "item-count",
-      "open-request"
-    ],
+    "slintProps": ["categories", "item-count", "open-request"],
     "notes": "Slint-only quick-action launcher for Space."
   }
 }

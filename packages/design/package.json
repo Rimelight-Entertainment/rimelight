@@ -24,7 +24,8 @@
   "type": "module",
   "exports": {
     "./tokens.css": "./generated/tokens.css",
-    "./tokens.json": "./generated/tokens.json"
+    "./tokens.json": "./generated/tokens.json",
+    "./icons.json": "./generated/icons.json"
   },
   "publishConfig": {
     "access": "public"
@@ -34,5 +35,8 @@
     "check": "node generate.ts --check",
     "lint:utilities": "node scripts/lint-utilities.ts themes",
     "lint:utilities:source": "node scripts/lint-utilities.ts source \"../../apps/rimelight.com/src/**/*.{ts,tsx}\""
+  },
+  "devDependencies": {
+    "@iconify-json/lucide": "1.2.163"
   }
 }

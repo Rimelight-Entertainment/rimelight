@@ -143,3 +143,113 @@ export type RLAvatarProps = InferThemeProps<typeof RLAvatarTheme> & {
    */
   imgProps?: JSX.ImgHTMLAttributes<HTMLImageElement> | undefined;
 };
+
+// BEGIN GENERATED from spec/components/Avatar.json (packages/design/generate.ts). Do not edit.
+/**
+ * Props of `Avatar`, generated from spec/components/Avatar.json.
+ * Every prop is optional. An unset prop takes its `@default`.
+ */
+export interface AvatarProps {
+  /**
+   * Image URL.
+   * @default ""
+   */
+  src?: string | undefined;
+  /**
+   * Alternative text for the image. Web `alt`; Slint `accessible-name`.
+   * @default ""
+   */
+  alt?: string | undefined;
+  /**
+   * Initials used when there is no image. Slint derives them from `name`.
+   * @default ""
+   */
+  text?: string | undefined;
+  /**
+   * Icon used when there is no image and no text.
+   * @default ""
+   */
+  icon?: string | undefined;
+  /**
+   * Avatar size.
+   * @default "md"
+   */
+  size?: "xs" | "sm" | "md" | "lg" | "xl" | undefined;
+  /**
+   * Palette for the fallback background.
+   * @default "primary"
+   */
+  color?:
+    | "neutral"
+    | "primary"
+    | "secondary"
+    | "info"
+    | "success"
+    | "warning"
+    | "error"
+    | "commentary"
+    | "ideation"
+    | "source"
+    | (string & {})
+    | undefined;
+  /**
+   * Primary text when the avatar is shown with its wrapper text.
+   * @default ""
+   */
+  title?: string | undefined;
+  /**
+   * Secondary text under `title`.
+   * @default ""
+   */
+  subtitle?: string | undefined;
+  /**
+   * Badge text on the corner of the avatar. Empty hides it.
+   * @default ""
+   */
+  badge?: string | undefined;
+  /**
+   * Palette for the badge.
+   * @default "primary"
+   */
+  badgeColor?:
+    | "neutral"
+    | "primary"
+    | "secondary"
+    | "info"
+    | "success"
+    | "warning"
+    | "error"
+    | "commentary"
+    | "ideation"
+    | "source"
+    | (string & {})
+    | undefined;
+  /**
+   * Short text bubble on a corner of the avatar, for example a count or a role. Empty shows none.
+   * @default ""
+   */
+  indicator?: string | undefined;
+  /**
+   * Corner the indicator sits on.
+   * @default "top-right"
+   */
+  indicatorPosition?: "top-right" | "bottom-right" | "top-left" | "bottom-left" | undefined;
+  /**
+   * Colour of the indicator.
+   * @default "primary"
+   */
+  indicatorColor?:
+    | "neutral"
+    | "primary"
+    | "secondary"
+    | "info"
+    | "success"
+    | "warning"
+    | "error"
+    | "commentary"
+    | "ideation"
+    | "source"
+    | (string & {})
+    | undefined;
+}
+// END GENERATED from spec/components/Avatar.json

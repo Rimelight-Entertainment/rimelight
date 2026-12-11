@@ -18,13 +18,13 @@
       "name": "value",
       "type": "string",
       "default": "",
-      "description": "Selected node id. Controlled: bind with `valueChange`. Empty means none."
+      "description": "Selected node id. Controlled: bind with `onUpdateValue`. Empty means none."
     },
     {
       "name": "expanded",
       "type": "[string]",
       "default": [],
-      "description": "Expanded node ids. Controlled: bind with `expandedChange`."
+      "description": "Expanded node ids. Controlled: bind with `onUpdateExpanded`."
     },
     {
       "name": "itemClass",
@@ -53,16 +53,40 @@
     {
       "name": "TreeItem",
       "fields": [
-        ["id", "string", "", "Unique id, used by value and expanded."],
-        ["label", "string", "", "Row text."],
-        ["icon", "icon", "", "Icon before the label."],
-        ["disabled", "bool", false, "Cannot be selected."],
-        [
-          "children",
-          "[TreeItem]",
-          [],
-          "Child nodes. Slint flattens (structs cannot recurse; see review)."
-        ]
+        {
+          "name": "id",
+          "type": "string",
+          "description": "Unique id, used by value and expanded.",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Row text.",
+          "required": true
+        },
+        {
+          "name": "icon",
+          "type": "icon",
+          "description": "Icon name, as for RLIcon."
+        },
+        {
+          "name": "disabled",
+          "type": "bool",
+          "description": "Cannot be selected."
+        },
+        {
+          "name": "depth",
+          "type": "int",
+          "description": "Nesting depth, 0 at the top. Set by the tree."
+        },
+        {
+          "name": "children",
+          "type": {
+            "list": "TreeItem"
+          },
+          "description": "Child nodes. Slint flattens (structs cannot recurse; see review)."
+        }
       ]
     }
   ],
@@ -71,7 +95,7 @@
       "name": "item",
       "description": "Replaces the icon and label of a row. Context: the node and its depth.",
       "kind": "items",
-      "part": "TreeItemRow"
+      "part": "TreeItem"
     },
     {
       "name": "after",
@@ -80,7 +104,7 @@
   ],
   "events": [
     {
-      "name": "valueChange",
+      "name": "updateValue",
       "args": [
         {
           "name": "id",
@@ -90,7 +114,7 @@
       "description": "A node was selected (disabled nodes do not fire it)."
     },
     {
-      "name": "expandedChange",
+      "name": "updateExpanded",
       "args": [
         {
           "name": "ids",
@@ -103,12 +127,12 @@
   "controlled": [
     {
       "prop": "value",
-      "event": "valueChange",
+      "event": "updateValue",
       "default": ""
     },
     {
       "prop": "expanded",
-      "event": "expandedChange",
+      "event": "updateExpanded",
       "default": []
     }
   ],

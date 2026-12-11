@@ -2,26 +2,6 @@ import type { InferThemeProps } from "../../resolver";
 import type { RLGamepadTheme } from "../../themes.generated";
 
 /**
- * Highlight group: buttons that share one label and color in the legend.
- */
-export interface HighlightGroup {
-  /**
-   * Legend text for the group. Omit to color the buttons without adding a legend item.
-   */
-  label?: string | undefined;
-
-  /**
-   * Button ids in the group (e.g. `"A"`, `"DPadUp"`).
-   */
-  buttons: string[];
-
-  /**
-   * Fill color for the group's buttons and its legend dot.
-   */
-  color: string;
-}
-
-/**
  * Position and shape of one controller button in the 440 x 380 layout.
  */
 export interface GamepadButton {
@@ -80,7 +60,7 @@ export type RLGamepadProps = InferThemeProps<typeof RLGamepadTheme> & {
   /**
    * Highlight groups, each with a label, button ids, and highlight color.
    */
-  groups?: HighlightGroup[] | undefined;
+  groups?: GamepadHighlightGroup[] | undefined;
 
   /**
    * Fill color for directly highlighted buttons.
@@ -94,3 +74,47 @@ export type RLGamepadProps = InferThemeProps<typeof RLGamepadTheme> & {
    */
   backgroundColor?: string | undefined;
 };
+
+// BEGIN GENERATED from spec/components/Gamepad.json (packages/design/generate.ts). Do not edit.
+/**
+ * Props of `Gamepad`, generated from spec/components/Gamepad.json.
+ * Every prop is optional. An unset prop takes its `@default`.
+ */
+export interface GamepadProps {
+  /**
+   * Buttons to highlight directly (in addition to group-based highlights).
+   * @default null
+   */
+  highlightedButtons?: string[] | undefined;
+  /**
+   * Highlight groups, each with a label, button ids, and highlight color.
+   * @default null
+   */
+  groups?: GamepadHighlightGroup[] | undefined;
+  /**
+   * Fill color for directly highlighted buttons.
+   * @default "currentColor"
+   */
+  highlightColor?: string | undefined;
+  /**
+   * Background color rendered behind the gamepad body.
+   * @default "transparent"
+   */
+  backgroundColor?: string | undefined;
+}
+
+export interface GamepadHighlightGroup {
+  /**
+   * Legend text for the group. Omit to colour the buttons without adding a legend item.
+   */
+  label?: string | undefined;
+  /**
+   * Button ids in the group (e.g. "A", "DPadUp").
+   */
+  buttons: string[];
+  /**
+   * Fill colour for the group's buttons and its legend dot.
+   */
+  color: string;
+}
+// END GENERATED from spec/components/Gamepad.json

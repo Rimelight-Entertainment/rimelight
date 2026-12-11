@@ -16,7 +16,7 @@ import { RLButton } from "../button/RLButton";
 import { RLKbd } from "../kbd/RLKbd";
 import { uiNodes, uiT } from "../../locale";
 
-const OMIT_KEYS = ["categories", "open", "defaultOpen", "onOpenChange", "portal"] as const;
+const OMIT_KEYS = ["categories", "open", "onUpdateOpen", "portal"] as const;
 
 export const RLShortcuts: Component<RLShortcutsProps> = (props) => {
   const {
@@ -32,11 +32,7 @@ export const RLShortcuts: Component<RLShortcutsProps> = (props) => {
   // Resolved once, outside a reactive getter: Portal reads `mount` during the effect phase.
   const portalMount = typeof props.portal === "object" ? props.portal : undefined;
 
-  const [openState, setOpenState] = createControllable(
-    () => props.open,
-    props.defaultOpen ?? false,
-    props.onOpenChange,
-  );
+  const [openState, setOpenState] = createControllable(() => props.open, false, props.onUpdateOpen);
 
   const isOpen = () => openState() || (props.open === undefined && shortcutsModalOpen());
 
