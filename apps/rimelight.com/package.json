@@ -53,6 +53,7 @@
     "@neondatabase/serverless": "1.2.2",
     "@rimelight/audit": "github:Rimelight-Entertainment/rimelight-native#2bfdeb3dbee9b9a3992db9264c74ae1f33f144a6&path:/packages/audit",
     "@rimelight/cms": "workspace:*",
+    "@rimelight/design": "workspace:*",
     "@rimelight/drive": "github:Rimelight-Entertainment/rimelight-native#ab05d35c8af784f2023f92d4ec76d29cb9115aec&path:/packages/drive",
     "@rimelight/i18n": "workspace:*",
     "@rimelight/mail": "github:Rimelight-Entertainment/rimelight-native#d3d6242e7ecd066e373c1e2fd97762dd596cdff0&path:/packages/mail",

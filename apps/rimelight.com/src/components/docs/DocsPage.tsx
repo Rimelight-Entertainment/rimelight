@@ -25,7 +25,7 @@ import { RLShare } from "@rimelight/ui/components/share/RLShare.tsx";
 import { RLHeader } from "@rimelight/ui/components/header/RLHeader.tsx";
 import { RLButton } from "@rimelight/ui/components/button/RLButton.tsx";
 import { t, getCurrentLocale, getLocaleUrl } from "@rimelight/i18n";
-import { DocBlocks, withDocsMeta } from "./DocBlocks";
+import { DocBlocks } from "./DocBlocks";
 
 /**
  * A docs page: version switcher + section tabs, sidebar, content and table of contents.
@@ -76,7 +76,7 @@ export const DocsPage: Component<{ path?: string | undefined }> = (props) => {
     { loadingValue: undefined },
   );
 
-  const blocks = () => withDocsMeta(entry()?.blocks ?? []);
+  const blocks = () => entry()?.blocks ?? [];
   const title = () => (entry() ? t.localize(entry()!.title) : "");
   const description = () => (entry()?.description ? t.localize(entry()!.description!) : "");
   const headings = () => extractHeadingsFromBlocks(blocks(), 2, locale());

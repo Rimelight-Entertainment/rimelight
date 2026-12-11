@@ -222,6 +222,9 @@ importers:
       '@rimelight/cms':
         specifier: workspace:*
         version: link:../../packages/cms
+      '@rimelight/design':
+        specifier: workspace:*
+        version: link:../../packages/design
       '@rimelight/drive':
         specifier: github:Rimelight-Entertainment/rimelight-native#ab05d35c8af784f2023f92d4ec76d29cb9115aec&path:/packages/drive
         version: https://codeload.github.com/Rimelight-Entertainment/rimelight-native/tar.gz/ab05d35c8af784f2023f92d4ec76d29cb9115aec#path:/packages/drive

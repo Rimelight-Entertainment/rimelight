@@ -437,34 +437,175 @@ export const builtinBlocks: BlockDefinition<any>[] = [
     inlineText: "line",
     richText: true,
   }),
+  // Component reference blocks (packages/design README 4.10). They store only a component name and options; the
+  // site renders them from packages/design's generated/docs.json.
   defineBlock({
-    type: "ApiDocumentationBlock",
-    label: { en: "API documentation", es: "API documentation", pt: "API documentation" },
+    type: "ComponentHeader",
+    label: { en: "Component header", es: "Component header", pt: "Component header" },
     description: {
-      en: "A component's props, slots, emits and theme, generated from its source.",
-      es: "A component's props, slots, emits and theme, generated from its source.",
-      pt: "A component's props, slots, emits and theme, generated from its source.",
+      en: "A component's name, description, platforms and version, from the design spec.",
+      es: "A component's name, description, platforms and version, from the design spec.",
+      pt: "A component's name, description, platforms and version, from the design spec.",
     },
-    icon: "i-lucide-book-open",
+    icon: "i-lucide-heading",
     category: "embed",
-    defaultProps: {
-      componentName: "",
-      sections: { props: true, slots: true, emits: true, theme: true, changelog: false },
-      hide: [],
-      show: [],
-    },
+    defaultProps: { component: "" },
     fields: {
-      componentName: {
+      component: {
         type: "text",
         label: { en: "Component", es: "Component", pt: "Component" },
         required: true,
       },
-      sections: { type: "json", label: { en: "Sections", es: "Sections", pt: "Sections" } },
+    },
+  }),
+  defineBlock({
+    type: "ComponentApi",
+    label: { en: "Component API", es: "Component API", pt: "Component API" },
+    description: {
+      en: "A component's props, slots, events and model tables, from the design spec.",
+      es: "A component's props, slots, events and model tables, from the design spec.",
+      pt: "A component's props, slots, events and model tables, from the design spec.",
+    },
+    icon: "i-lucide-book-open",
+    category: "embed",
+    defaultProps: { component: "", sections: [], hide: [], show: [] },
+    fields: {
+      component: {
+        type: "text",
+        label: { en: "Component", es: "Component", pt: "Component" },
+        required: true,
+      },
+      sections: {
+        type: "tags",
+        label: { en: "Sections", es: "Sections", pt: "Sections" },
+      },
       hide: { type: "tags", label: { en: "Hide props", es: "Hide props", pt: "Hide props" } },
       show: {
         type: "tags",
         label: { en: "Only show props", es: "Only show props", pt: "Only show props" },
       },
+    },
+  }),
+  defineBlock({
+    type: "ComponentExamples",
+    label: { en: "Component examples", es: "Component examples", pt: "Component examples" },
+    description: {
+      en: "A component's stories, with the generated TSX and .slint usage.",
+      es: "A component's stories, with the generated TSX and .slint usage.",
+      pt: "A component's stories, with the generated TSX and .slint usage.",
+    },
+    icon: "i-lucide-code",
+    category: "embed",
+    defaultProps: { component: "", stories: [] },
+    fields: {
+      component: {
+        type: "text",
+        label: { en: "Component", es: "Component", pt: "Component" },
+        required: true,
+      },
+      stories: {
+        type: "tags",
+        label: {
+          en: "Story ids (empty for all)",
+          es: "Story ids (empty for all)",
+          pt: "Story ids (empty for all)",
+        },
+      },
+    },
+  }),
+  defineBlock({
+    type: "ComponentAnatomy",
+    label: { en: "Component anatomy", es: "Component anatomy", pt: "Component anatomy" },
+    description: {
+      en: "A component's parts and theme slots, from the design spec.",
+      es: "A component's parts and theme slots, from the design spec.",
+      pt: "A component's parts and theme slots, from the design spec.",
+    },
+    icon: "i-lucide-layers",
+    category: "embed",
+    defaultProps: { component: "", parts: [] },
+    fields: {
+      component: {
+        type: "text",
+        label: { en: "Component", es: "Component", pt: "Component" },
+        required: true,
+      },
+      parts: {
+        type: "tags",
+        label: { en: "Only these parts", es: "Only these parts", pt: "Only these parts" },
+      },
+    },
+  }),
+  defineBlock({
+    type: "ComponentA11y",
+    label: {
+      en: "Component accessibility",
+      es: "Component accessibility",
+      pt: "Component accessibility",
+    },
+    description: {
+      en: "A component's keyboard and accessibility notes, from the design spec.",
+      es: "A component's keyboard and accessibility notes, from the design spec.",
+      pt: "A component's keyboard and accessibility notes, from the design spec.",
+    },
+    icon: "i-lucide-accessibility",
+    category: "embed",
+    defaultProps: { component: "" },
+    fields: {
+      component: {
+        type: "text",
+        label: { en: "Component", es: "Component", pt: "Component" },
+        required: true,
+      },
+    },
+  }),
+  defineBlock({
+    type: "ComponentGuidance",
+    label: { en: "Component guidance", es: "Component guidance", pt: "Component guidance" },
+    description: {
+      en: "A component's design guidance (when to use, when not, related components), from the design spec.",
+      es: "A component's design guidance (when to use, when not, related components), from the design spec.",
+      pt: "A component's design guidance (when to use, when not, related components), from the design spec.",
+    },
+    icon: "i-lucide-lightbulb",
+    category: "embed",
+    defaultProps: { component: "" },
+    fields: {
+      component: {
+        type: "text",
+        label: { en: "Component", es: "Component", pt: "Component" },
+        required: true,
+      },
+    },
+  }),
+  defineBlock({
+    type: "TokenTable",
+    label: { en: "Token table", es: "Token table", pt: "Token table" },
+    description: {
+      en: "Design tokens from the design package, filtered by name prefix.",
+      es: "Design tokens from the design package, filtered by name prefix.",
+      pt: "Design tokens from the design package, filtered by name prefix.",
+    },
+    icon: "i-lucide-palette",
+    category: "embed",
+    defaultProps: { prefix: "" },
+    fields: {
+      prefix: { type: "text", label: { en: "Prefix", es: "Prefix", pt: "Prefix" } },
+    },
+  }),
+  defineBlock({
+    type: "IconBrowser",
+    label: { en: "Icon browser", es: "Icon browser", pt: "Icon browser" },
+    description: {
+      en: "The Rimelight icon set, filtered by name.",
+      es: "The Rimelight icon set, filtered by name.",
+      pt: "The Rimelight icon set, filtered by name.",
+    },
+    icon: "i-lucide-shapes",
+    category: "embed",
+    defaultProps: { filter: "" },
+    fields: {
+      filter: { type: "text", label: { en: "Filter", es: "Filter", pt: "Filter" } },
     },
   }),
   defineBlock({

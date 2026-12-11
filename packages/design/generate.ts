@@ -2471,6 +2471,7 @@ function specSlintFiles(
   const slotBlocks: string[] = [];
   const enumImports = new Set<string>();
   const slotImports = new Set<string>();
+  const slotEnumImports = new Set<string>();
 
   for (const c of comps) {
     if (c.excluded?.platform === "slint" || c.platforms["slint"] === "excluded") continue;
@@ -2480,6 +2481,7 @@ function specSlintFiles(
     const slots: string[] = [];
     const enumRefs = new Set<string>();
     const slotRefs = new Set<string>();
+    const slotEnumRefs = new Set<string>();
     try {
       const enumDef = (enumName: string, values: string[]): string => {
         const vals = values.map(slintValue);
@@ -2489,7 +2491,7 @@ function specSlintFiles(
         return enumName;
       };
       // A Slint type name. Models are structs in the same file; enums are imported from enums.slint.
-      const slintName = (name: string, refs: Set<string>): string => {
+      const slintName = (name: string, refs: Set<string>, modelRefs?: Set<string>): string => {
         if (name === "palette") {
           refs.add("UiPalette");
           return "UiPalette";
@@ -2504,7 +2506,7 @@ function specSlintFiles(
           return name;
         }
         if (ctx.models.has(name)) {
-          refs.add(name);
+          modelRefs?.add(name);
           return name;
         }
         return specSkip(`no Slint type for ${name}`);
@@ -2555,12 +2557,12 @@ function specSlintFiles(
         if (s.kind === "items") {
           if (!s.part || !ctx.models.has(s.part))
             specSkip(`items slot ${s.name} has no model part`);
-          body = [`    property <${slintName(s.part, slotRefs)}> item;`];
+          body = [`    property <${slintName(s.part, slotEnumRefs, slotRefs)}> item;`];
         } else if (s.context) {
           body = Object.entries(s.context).map(([k, v]) =>
             v === "callback()"
               ? `    callback ${kebab(k)}();`
-              : `    property <${slintName(v, slotRefs)}> ${kebab(k)};`,
+              : `    property <${slintName(v, slotEnumRefs, slotRefs)}> ${kebab(k)};`,
           );
         } else {
           continue;
@@ -2584,6 +2586,7 @@ function specSlintFiles(
     slotBlocks.push(...slots);
     for (const r of enumRefs) enumImports.add(r);
     for (const r of slotRefs) slotImports.add(r);
+    for (const r of slotEnumRefs) slotEnumImports.add(r);
   }
 
   const importLine = (names: Set<string>, from: string): string[] =>
@@ -2611,6 +2614,7 @@ function specSlintFiles(
     "crate/ui/generated/slots.slint",
     section([
       `// ${SLINT_HEADER}`,
+      ...importLine(slotEnumImports, "enums.slint"),
       ...importLine(slotImports, "structs.slint"),
       "",
       ...slotBlocks.map((b) => `${b}\n`),
@@ -3386,6 +3390,88 @@ function iconOutput(): Map<string, string> {
 }
 
 // ---------------------------------------------------------------------------
+// Docs bundle (README 4.10). generated/docs.json: one versioned file that every docs renderer reads.
+//   components: each spec as written, plus `snippets` (TSX and .slint usage, closed-enum, palette and size props at
+//               their spec default) and `stories` (empty until 5.1 stories exist).
+//   icons:      the names of generated/icons.json.
+//   tokens:     the flat token map of generated/tokens.json.
+// ---------------------------------------------------------------------------
+
+const DOCS_PLATFORMS = ["web", "slint"] as const;
+
+// A prop the usage snippets show: a closed set (an enum, palette or size) with a spec default. Strings, numbers,
+// booleans and objects are not listed.
+function docsIsChoice(p: SpecProp): boolean {
+  return (
+    p.default !== undefined &&
+    (specEnumOf(p.type) !== undefined || p.type === "palette" || p.type === "size")
+  );
+}
+
+function docsTsxSnippet(c: SpecComponent): string {
+  const rows: string[] = [];
+  for (const p of c.props) {
+    if ((p.platforms && !p.platforms.includes("web")) || !docsIsChoice(p)) continue;
+    rows.push(`  ${p.name}=${JSON.stringify(String(p.default))}`);
+  }
+  return rows.length === 0 ? `<${c.name} />` : `<${c.name}\n${rows.join("\n")}\n/>`;
+}
+
+function docsSlintSnippet(c: SpecComponent): string {
+  const rows: string[] = [];
+  for (const p of c.props) {
+    if ((p.platforms && !p.platforms.includes("slint")) || !docsIsChoice(p)) continue;
+    const value = slintValue(String(p.default));
+    const text =
+      p.type === "palette"
+        ? `UiPalette.${value}`
+        : p.type === "size"
+          ? `Size.${value}`
+          : `${c.name}${specPascal(p.name)}.${value}`;
+    rows.push(`    ${kebab(p.name)}: ${text};`);
+  }
+  return rows.length === 0 ? `${c.name} { }` : `${c.name} {\n${rows.join("\n")}\n}`;
+}
+
+// The docs bundle text. `icons` and `tokens` are the parsed generated/icons.json and generated/tokens.json.
+export function docsOutput(
+  specDir: string,
+  icons: any,
+  tokens: Record<string, unknown>,
+  version: string,
+): string {
+  const components = readdirSync(join(specDir, "components"))
+    .filter((f) => f.endsWith(".json"))
+    .sort()
+    .map((f) => JSON.parse(readFileSync(join(specDir, "components", f), "utf8")) as SpecComponent)
+    .map((c) => ({
+      ...c,
+      snippets: {
+        tsx: docsTsxSnippet(c),
+        slint: docsSlintSnippet(c),
+      },
+      stories: [] as unknown[],
+    }));
+  const tokenIndex: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(tokens)) {
+    if (key !== "$generated") tokenIndex[key] = value;
+  }
+  const bundle = {
+    $generated: HEADER,
+    schema: 1,
+    version,
+    platforms: [...DOCS_PLATFORMS],
+    components,
+    icons: {
+      prefix: icons.prefix,
+      names: Object.keys(icons.icons).sort(),
+    },
+    tokens: tokenIndex,
+  };
+  return `${JSON.stringify(bundle, null, 2)}\n`;
+}
+
+// ---------------------------------------------------------------------------
 // CLI
 // ---------------------------------------------------------------------------
 
@@ -3438,6 +3524,17 @@ function main(): void {
   const { files, checks } = generate(text, args.source);
   // Icons (README 4.5): the collection JSON and the Slint Icons global, checked with the rest.
   for (const [rel, content] of iconOutput()) files.set(rel, content);
+  // Docs bundle (4.10): built from the tokens and icons above and spec/components.
+  const pkgVersion = JSON.parse(readFileSync(join(HERE, "package.json"), "utf8")).version as string;
+  files.set(
+    "generated/docs.json",
+    docsOutput(
+      join(HERE, "spec"),
+      JSON.parse(files.get("generated/icons.json") ?? fail("no icons")),
+      JSON.parse(files.get("generated/tokens.json") ?? fail("no tokens")),
+      pkgVersion,
+    ),
+  );
   const failing = checks.filter((c) => c.status === "FAIL");
   const summary = `contrast: ${checks.length} checks, ${checks.filter((c) => c.status === "PASS").length} PASS, ${failing.length} FAIL, ${checks.filter((c) => c.status === "EXEMPT").length} EXEMPT`;
 

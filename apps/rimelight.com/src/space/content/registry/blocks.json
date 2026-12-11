@@ -610,8 +610,32 @@
       }
     },
     {
-      "type": "ApiDocumentationBlock",
-      "label": { "en": "API documentation", "pt": "API documentation", "es": "API documentation" },
+      "type": "ComponentHeader",
+      "label": { "en": "Component header", "pt": "Component header", "es": "Component header" },
+      "icon": "i-lucide-heading",
+      "category": "embed",
+      "children": null,
+      "parents": null,
+      "nestedOnly": false,
+      "maxNesting": null,
+      "inlineText": null,
+      "richText": false,
+      "webOnly": true,
+      "defaultProps": {
+        "component": ""
+      },
+      "initialChildren": null,
+      "fields": {
+        "component": {
+          "type": "text",
+          "label": { "en": "Component", "pt": "Component", "es": "Component" },
+          "required": true
+        }
+      }
+    },
+    {
+      "type": "ComponentApi",
+      "label": { "en": "Component API", "pt": "Component API", "es": "Component API" },
       "icon": "i-lucide-book-open",
       "category": "embed",
       "children": null,
@@ -622,26 +646,20 @@
       "richText": false,
       "webOnly": true,
       "defaultProps": {
-        "componentName": "",
-        "sections": {
-          "props": true,
-          "slots": true,
-          "emits": true,
-          "theme": true,
-          "changelog": false
-        },
+        "component": "",
+        "sections": [],
         "hide": [],
         "show": []
       },
       "initialChildren": null,
       "fields": {
-        "componentName": {
+        "component": {
           "type": "text",
           "label": { "en": "Component", "pt": "Component", "es": "Component" },
           "required": true
         },
         "sections": {
-          "type": "json",
+          "type": "tags",
           "label": { "en": "Sections", "pt": "Sections", "es": "Sections" }
         },
         "hide": {
@@ -652,6 +670,168 @@
           "type": "tags",
           "label": { "en": "Only show props", "pt": "Only show props", "es": "Only show props" }
         }
+      }
+    },
+    {
+      "type": "ComponentExamples",
+      "label": {
+        "en": "Component examples",
+        "pt": "Component examples",
+        "es": "Component examples"
+      },
+      "icon": "i-lucide-code",
+      "category": "embed",
+      "children": null,
+      "parents": null,
+      "nestedOnly": false,
+      "maxNesting": null,
+      "inlineText": null,
+      "richText": false,
+      "webOnly": true,
+      "defaultProps": {
+        "component": "",
+        "stories": []
+      },
+      "initialChildren": null,
+      "fields": {
+        "component": {
+          "type": "text",
+          "label": { "en": "Component", "pt": "Component", "es": "Component" },
+          "required": true
+        },
+        "stories": {
+          "type": "tags",
+          "label": {
+            "en": "Story ids (empty for all)",
+            "pt": "Story ids (empty for all)",
+            "es": "Story ids (empty for all)"
+          }
+        }
+      }
+    },
+    {
+      "type": "ComponentAnatomy",
+      "label": { "en": "Component anatomy", "pt": "Component anatomy", "es": "Component anatomy" },
+      "icon": "i-lucide-layers",
+      "category": "embed",
+      "children": null,
+      "parents": null,
+      "nestedOnly": false,
+      "maxNesting": null,
+      "inlineText": null,
+      "richText": false,
+      "webOnly": true,
+      "defaultProps": {
+        "component": "",
+        "parts": []
+      },
+      "initialChildren": null,
+      "fields": {
+        "component": {
+          "type": "text",
+          "label": { "en": "Component", "pt": "Component", "es": "Component" },
+          "required": true
+        },
+        "parts": {
+          "type": "tags",
+          "label": { "en": "Only these parts", "pt": "Only these parts", "es": "Only these parts" }
+        }
+      }
+    },
+    {
+      "type": "ComponentA11y",
+      "label": {
+        "en": "Component accessibility",
+        "pt": "Component accessibility",
+        "es": "Component accessibility"
+      },
+      "icon": "i-lucide-accessibility",
+      "category": "embed",
+      "children": null,
+      "parents": null,
+      "nestedOnly": false,
+      "maxNesting": null,
+      "inlineText": null,
+      "richText": false,
+      "webOnly": true,
+      "defaultProps": {
+        "component": ""
+      },
+      "initialChildren": null,
+      "fields": {
+        "component": {
+          "type": "text",
+          "label": { "en": "Component", "pt": "Component", "es": "Component" },
+          "required": true
+        }
+      }
+    },
+    {
+      "type": "ComponentGuidance",
+      "label": {
+        "en": "Component guidance",
+        "pt": "Component guidance",
+        "es": "Component guidance"
+      },
+      "icon": "i-lucide-lightbulb",
+      "category": "embed",
+      "children": null,
+      "parents": null,
+      "nestedOnly": false,
+      "maxNesting": null,
+      "inlineText": null,
+      "richText": false,
+      "webOnly": true,
+      "defaultProps": {
+        "component": ""
+      },
+      "initialChildren": null,
+      "fields": {
+        "component": {
+          "type": "text",
+          "label": { "en": "Component", "pt": "Component", "es": "Component" },
+          "required": true
+        }
+      }
+    },
+    {
+      "type": "TokenTable",
+      "label": { "en": "Token table", "pt": "Token table", "es": "Token table" },
+      "icon": "i-lucide-palette",
+      "category": "embed",
+      "children": null,
+      "parents": null,
+      "nestedOnly": false,
+      "maxNesting": null,
+      "inlineText": null,
+      "richText": false,
+      "webOnly": true,
+      "defaultProps": {
+        "prefix": ""
+      },
+      "initialChildren": null,
+      "fields": {
+        "prefix": { "type": "text", "label": { "en": "Prefix", "pt": "Prefix", "es": "Prefix" } }
+      }
+    },
+    {
+      "type": "IconBrowser",
+      "label": { "en": "Icon browser", "pt": "Icon browser", "es": "Icon browser" },
+      "icon": "i-lucide-shapes",
+      "category": "embed",
+      "children": null,
+      "parents": null,
+      "nestedOnly": false,
+      "maxNesting": null,
+      "inlineText": null,
+      "richText": false,
+      "webOnly": true,
+      "defaultProps": {
+        "filter": ""
+      },
+      "initialChildren": null,
+      "fields": {
+        "filter": { "type": "text", "label": { "en": "Filter", "pt": "Filter", "es": "Filter" } }
       }
     },
     {

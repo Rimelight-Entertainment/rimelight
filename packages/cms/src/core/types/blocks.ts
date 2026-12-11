@@ -14,7 +14,6 @@ export type BlockType =
   | "CardsBlock"
   | "CardBlock"
   | "FileTreeBlock"
-  | "ApiDocumentationBlock"
   | "LivePreviewBlock"
   | "DividerBlock"
   | "QuoteBlock"
@@ -170,19 +169,6 @@ export interface FileTreeNode {
 
 export interface FileTreeBlockProps {
   tree: FileTreeNode[];
-}
-
-export interface ApiDocumentationBlockProps {
-  componentName: string;
-  sections: {
-    props?: boolean;
-    slots?: boolean;
-    emits?: boolean;
-    theme?: boolean;
-    changelog?: boolean;
-  };
-  hide?: string[];
-  show?: string[];
 }
 
 export interface LivePreviewBlockProps {

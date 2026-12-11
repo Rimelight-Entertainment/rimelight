@@ -25,7 +25,8 @@
   "exports": {
     "./tokens.css": "./generated/tokens.css",
     "./tokens.json": "./generated/tokens.json",
-    "./icons.json": "./generated/icons.json"
+    "./icons.json": "./generated/icons.json",
+    "./docs.json": "./generated/docs.json"
   },
   "publishConfig": {
     "access": "public"
