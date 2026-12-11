@@ -45,6 +45,8 @@ export const RLSlider: Component<RLSliderProps> = (props) => {
 
   // The input is the focused element; its focus-visible state is set on the thumb it drives.
   const [focusVisible, setFocusVisible] = createSignal(false);
+  // The thumb has pointer-events none, so its own :hover never fires. It mirrors the control's hover as data-hover.
+  const [hovered, setHovered] = createSignal(false);
   return (
     <Tag
       data-slot="root"
@@ -53,6 +55,8 @@ export const RLSlider: Component<RLSliderProps> = (props) => {
       data-disabled={props.disabled ? "" : undefined}
       class={classes().root}
       style={{ "--rl-slider-percent": `${percentage()}%` }}
+      onPointerEnter={() => setHovered(true)}
+      onPointerLeave={() => setHovered(false)}
       {...rest}
     >
       <div class={classes().track} data-slot="track">
@@ -82,6 +86,7 @@ export const RLSlider: Component<RLSliderProps> = (props) => {
         data-slot="thumb"
         aria-hidden="true"
         data-focus-visible={focusVisible() ? "" : undefined}
+        data-hover={hovered() ? "" : undefined}
       />
     </Tag>
   );

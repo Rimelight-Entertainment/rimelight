@@ -137,6 +137,9 @@ const SHADES = {
 
 const SHADE_ENTRIES = Object.entries(SHADES);
 
+// The control-size keys (xs, sm, md, lg, xl) of size.control.*: the spec's controlSize scale, without its prefix.
+const CONTROL_KEYS = Object.keys(tokenScale("size.control"));
+
 // Role colours (ST3.2). The design package names each colour by role. The utility key is the
 // role without its group: `surface.raised` -> `surface-raised`, `text.primary` -> `ink`
 // (the palette `primary` already owns that name), `accent.default` -> `accent`, `focus.ring` -> `focus`.
@@ -386,6 +389,27 @@ export function rimelightUiPreset({ colors, icons, fonts, presets = {} }: UIConf
       ],
     ],
     rules: [
+      // Token-backed sizes (spec controlSize and headerSize): `h-control-md`, `min-w-control-lg`, `size-control-xs`,
+      // `h-header`, `pt-header`. They read the variables tokens.css writes (--rl-size-control-*), so the CSS is the same
+      // as the old `h-[var(--rl-size-control-md)]` form. The header reads --rl-header-height, which the web measures at
+      // run time and which defaults to size.header.
+      [
+        new RegExp(`^(h|min-h|min-w|size)-control-(${CONTROL_KEYS.join("|")})$`),
+        ([, prop, key]) => {
+          const value = `var(--rl-size-control-${key})`;
+          if (prop === "size") return { width: value, height: value };
+          if (prop === "h") return { height: value };
+          return { [prop === "min-h" ? "min-height" : "min-width"]: value };
+        },
+      ],
+      [
+        /^(h|min-h|pt)-header$/,
+        ([, prop]) => {
+          const value = "var(--rl-header-height)";
+          if (prop === "pt") return { "padding-top": value };
+          return { [prop === "h" ? "height" : "min-height"]: value };
+        },
+      ],
       [
         /^rl-color-([\w-]+)$/,
         ([, c]) => {
@@ -606,7 +630,7 @@ export function rimelightUiPreset({ colors, icons, fonts, presets = {} }: UIConf
       {
         getCSS: () => `:root {
   color-scheme: light dark;
-  --rl-header-height: 4rem;
+  --rl-header-height: var(--rl-size-header);
   --rl-container: 90rem;
   ${tokenVarLines.join("\n  ")}
   ${ROLE_LINES.join("\n  ")}

@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vite-plus/test";
 import { createGenerator } from "unocss";
 import designTokens from "@rimelight/design/tokens.json";
-import { rimelightUiPreset } from "../src/preset";
+import { rimelightUiPreset, stateCondition } from "../src/preset";
 
 const SHADES = ["50", "100", "200", "300", "400", "500", "600", "700", "800", "900", "950"];
 const BUILT_IN = [
@@ -130,8 +130,8 @@ describe("control heights come from the design sizes (ST3.4)", () => {
       "utf8",
     );
     for (const z of ["xs", "sm", "md", "lg", "xl"]) {
-      expect(button).toContain(`h-[var(--rl-size-control-${z})]`);
-      expect(input).toContain(`h-[var(--rl-size-control-${z})]`);
+      expect(button).toContain(`h-control-${z}`);
+      expect(input).toContain(`h-control-${z}`);
     }
     const uno = await createGenerator({ presets: [rimelightUiPreset()] });
     const { css } = await uno.generate("h-[var(--rl-size-control-md)]", { preflights: false });
@@ -151,11 +151,44 @@ describe("sized controls take their height from the control size tokens (ST3.4)"
     for (const [name, path] of Object.entries(files)) {
       const source = readFileSync(new URL(path, import.meta.url), "utf8");
       for (const z of ["xs", "sm", "md", "lg", "xl"]) {
-        expect(source, `${name} ${z}`).toContain(`--rl-size-control-${z})]`);
+        expect(source, `${name} ${z}`).toContain(`h-control-${z}`);
       }
     }
     const uno = await createGenerator({ presets: [rimelightUiPreset()] });
     const { css } = await uno.generate("min-h-[var(--rl-size-control-md)]", { preflights: false });
     expect(css).toContain("min-height:var(--rl-size-control-md)");
+  });
+});
+
+describe("token-backed sizes are shared utilities", () => {
+  it("h-control-*, min-h/min-w-control-* and size-control-* read the control-size variables", async () => {
+    const uno = await createGenerator({ presets: [rimelightUiPreset()] });
+    const { css } = await uno.generate(
+      "h-control-md min-h-control-xs min-w-control-xl size-control-lg",
+      {
+        preflights: false,
+      },
+    );
+    expect(css).toMatch(/height:\s*var\(--rl-size-control-md\)/);
+    expect(css).toMatch(/min-height:\s*var\(--rl-size-control-xs\)/);
+    expect(css).toMatch(/min-width:\s*var\(--rl-size-control-xl\)/);
+    expect(css).toMatch(
+      /width:\s*var\(--rl-size-control-lg\)[^}]*height:\s*var\(--rl-size-control-lg\)/,
+    );
+  });
+
+  it("h-header and pt-header read the measured header height, which defaults to size.header", async () => {
+    const uno = await createGenerator({ presets: [rimelightUiPreset()] });
+    const { css } = await uno.generate("h-header pt-header", { preflights: false });
+    expect(css).toMatch(/height:\s*var\(--rl-header-height\)/);
+    expect(css).toMatch(/padding-top:\s*var\(--rl-header-height\)/);
+    const pre = await createGenerator({ presets: [rimelightUiPreset()] });
+    const { css: root } = await pre.generate("", { preflights: true });
+    expect(root).toContain("--rl-header-height: var(--rl-size-header);");
+    expect(root).toContain("--rl-size-header: 4rem;");
+  });
+
+  it("the hover state also matches data-hover, so a part the pointer cannot reach can carry it", () => {
+    expect(stateCondition("hover")).toBe(":is(:hover,[data-hover])");
   });
 });

@@ -272,10 +272,10 @@ describe("@rimelight/ui state vocabulary (spec `states`)", () => {
 
   it("chains a state with another modifier in either order", async () => {
     expect(await cssOf("hover:unselected:p-1")).toContain(
-      ".hover\\:unselected\\:p-1:not(:is([aria-selected=true],[data-selected])):hover{",
+      ".hover\\:unselected\\:p-1:not(:is([aria-selected=true],[data-selected])):is(:hover,[data-hover]){",
     );
     expect(await cssOf("unselected:hover:p-1")).toContain(
-      ".unselected\\:hover\\:p-1:hover:not(:is([aria-selected=true],[data-selected])){",
+      ".unselected\\:hover\\:p-1:is(:hover,[data-hover]):not(:is([aria-selected=true],[data-selected])){",
     );
     expect(await cssOf("focus-visible:first:p-1")).toContain(
       ".focus-visible\\:first\\:p-1:is(:first-child,[data-first]):is(:focus-visible,[data-focus-visible]){",
@@ -287,7 +287,7 @@ describe("@rimelight/ui state vocabulary (spec `states`)", () => {
       ".group:is(:disabled,[aria-disabled=true],[data-disabled]) .group-disabled\\:p-1{",
     );
     expect(await cssOf("group-disabled:hover:p-1")).toContain(
-      ".group:is(:disabled,[aria-disabled=true],[data-disabled]) .group-disabled\\:hover\\:p-1:hover{",
+      ".group:is(:disabled,[aria-disabled=true],[data-disabled]) .group-disabled\\:hover\\:p-1:is(:hover,[data-hover]){",
     );
     // A data attribute that is not a named state keeps the generic group form.
     expect(await cssOf("group-data-[x]:p-1")).not.toContain(".group:is(");

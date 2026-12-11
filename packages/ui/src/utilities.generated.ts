@@ -50,6 +50,11 @@ export const UTILITY_PATTERNS: readonly UtilityPattern[] = [
   { group: "min-width", prefix: "min-w", values: "spacing" },
   { group: "max-width", prefix: "max-w", values: "spacing" },
   { group: "min-height", prefix: "min-h", values: "spacing" },
+  { group: "min-height", prefix: "min-h", values: "controlSize" },
+  { group: "min-width", prefix: "min-w", values: "controlSize" },
+  { group: "height", prefix: "h", values: "headerSize" },
+  { group: "min-height", prefix: "min-h", values: "headerSize" },
+  { group: "padding-top", prefix: "pt", values: "headerSize" },
   { group: "max-height", prefix: "max-h", values: "spacing" },
   { group: "width", keyword: "w-full" },
   { group: "width", keyword: "w-auto" },
@@ -175,10 +180,12 @@ export const UTILITY_PATTERNS: readonly UtilityPattern[] = [
   { group: "white-space", keyword: "whitespace-pre" },
   { group: "white-space", keyword: "whitespace-normal" },
   { group: "white-space", keyword: "whitespace-pre-wrap" },
+  { group: "white-space", keyword: "text-nowrap" },
   { group: "text-wrap", keyword: "text-wrap" },
   { group: "text-wrap", keyword: "text-balance" },
   { group: "text-wrap", keyword: "text-pretty" },
   { group: "text-wrap", keyword: "break-words" },
+  { group: "text-wrap", keyword: "break-all" },
   { group: "line-clamp", prefix: "line-clamp", values: "lineClamp" },
   { group: "shadow-xs", keyword: "shadow-xs" },
   { group: "fill", keyword: "fill-none" },
@@ -348,6 +355,7 @@ export const UTILITY_SCALE_KEYS: Readonly<Record<string, readonly string[]>> = {
   ],
   container: ["3xs", "2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "4xl", "5xl", "6xl", "7xl"],
   controlSize: ["control-xs", "control-sm", "control-md", "control-lg", "control-xl"],
+  headerSize: ["header"],
   borderWidth: ["0", "1", "2", "4", "8"],
   radius: [
     "none",
@@ -642,7 +650,7 @@ export interface UiStateDef {
 }
 
 export const UI_STATES: readonly UiStateDef[] = [
-  { name: "hover", uiState: "hovered", web: [":hover"] },
+  { name: "hover", uiState: "hovered", web: [":hover"], attribute: "data-hover" },
   { name: "active", uiState: "pressed", web: [":active"] },
   { name: "focus", uiState: "focused", web: [":focus"] },
   {

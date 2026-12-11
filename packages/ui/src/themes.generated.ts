@@ -772,56 +772,16 @@ export const RLButtonTheme = defineTheme("button", {
         root: "hover:text-default active:text-default focus:outline-none focus-visible:ring-inset focus-visible:ring-2 focus-visible:ring-border-strong",
       },
     },
-    {
-      shape: ["rounded", "pill"],
-      size: "xs",
-      class: { root: "h-[var(--rl-size-control-xs)] px-2" },
-    },
-    {
-      shape: "square",
-      size: "xs",
-      class: { root: "aspect-square h-[var(--rl-size-control-xs)] p-0" },
-    },
-    {
-      shape: ["rounded", "pill"],
-      size: "sm",
-      class: { root: "h-[var(--rl-size-control-sm)] px-2.5" },
-    },
-    {
-      shape: "square",
-      size: "sm",
-      class: { root: "aspect-square h-[var(--rl-size-control-sm)] p-0" },
-    },
-    {
-      shape: ["rounded", "pill"],
-      size: "md",
-      class: { root: "h-[var(--rl-size-control-md)] px-2.5" },
-    },
-    {
-      shape: "square",
-      size: "md",
-      class: { root: "aspect-square h-[var(--rl-size-control-md)] p-0" },
-    },
-    {
-      shape: ["rounded", "pill"],
-      size: "lg",
-      class: { root: "h-[var(--rl-size-control-lg)] px-3" },
-    },
-    {
-      shape: "square",
-      size: "lg",
-      class: { root: "aspect-square h-[var(--rl-size-control-lg)] p-0" },
-    },
-    {
-      shape: ["rounded", "pill"],
-      size: "xl",
-      class: { root: "h-[var(--rl-size-control-xl)] px-3" },
-    },
-    {
-      shape: "square",
-      size: "xl",
-      class: { root: "aspect-square h-[var(--rl-size-control-xl)] p-0" },
-    },
+    { shape: ["rounded", "pill"], size: "xs", class: { root: "h-control-xs px-2" } },
+    { shape: "square", size: "xs", class: { root: "aspect-square h-control-xs p-0" } },
+    { shape: ["rounded", "pill"], size: "sm", class: { root: "h-control-sm px-2.5" } },
+    { shape: "square", size: "sm", class: { root: "aspect-square h-control-sm p-0" } },
+    { shape: ["rounded", "pill"], size: "md", class: { root: "h-control-md px-2.5" } },
+    { shape: "square", size: "md", class: { root: "aspect-square h-control-md p-0" } },
+    { shape: ["rounded", "pill"], size: "lg", class: { root: "h-control-lg px-3" } },
+    { shape: "square", size: "lg", class: { root: "aspect-square h-control-lg p-0" } },
+    { shape: ["rounded", "pill"], size: "xl", class: { root: "h-control-xl px-3" } },
+    { shape: "square", size: "xl", class: { root: "aspect-square h-control-xl p-0" } },
     { loading: true, leading: true, class: { leadingIcon: "animate-spin" } },
     { loading: true, leading: false, trailing: true, class: { trailingIcon: "animate-spin" } },
     { loading: true, trailing: true, class: { trailingIcon: "animate-spin" } },
@@ -2588,27 +2548,27 @@ export const RLInputTheme = defineTheme("input", {
     variant: { ghost: { root: "bg-transparent border-none" } },
     size: {
       xs: {
-        input: "text-xs leading-none px-2 h-[var(--rl-size-control-xs)]",
+        input: "text-xs leading-none px-2 h-control-xs",
         leading: "left-2",
         trailing: "right-2",
       },
       sm: {
-        input: "text-xs leading-none px-2.5 h-[var(--rl-size-control-sm)]",
+        input: "text-xs leading-none px-2.5 h-control-sm",
         leading: "left-2.5",
         trailing: "right-2.5",
       },
       md: {
-        input: "text-sm leading-none px-2.5 h-[var(--rl-size-control-md)]",
+        input: "text-sm leading-none px-2.5 h-control-md",
         leading: "left-2.5",
         trailing: "right-2.5",
       },
       lg: {
-        input: "text-sm leading-none px-3 h-[var(--rl-size-control-lg)]",
+        input: "text-sm leading-none px-3 h-control-lg",
         leading: "left-3",
         trailing: "right-3",
       },
       xl: {
-        input: "text-base leading-none px-3 h-[var(--rl-size-control-xl)]",
+        input: "text-base leading-none px-3 h-control-xl",
         leading: "left-3",
         trailing: "right-3",
       },
@@ -2662,28 +2622,28 @@ export const RLInputMenuTheme = defineTheme("input-menu", {
   variants: {
     size: {
       xs: {
-        trigger: "text-xs leading-none px-2 h-[var(--rl-size-control-xs)]",
-        input: "text-xs leading-none px-2 h-[var(--rl-size-control-xs)]",
+        trigger: "text-xs leading-none px-2 h-control-xs",
+        input: "text-xs leading-none px-2 h-control-xs",
         item: "py-1 px-1.5 text-xs",
       },
       sm: {
-        trigger: "text-xs leading-none px-2.5 h-[var(--rl-size-control-sm)]",
-        input: "text-xs leading-none px-2.5 h-[var(--rl-size-control-sm)]",
+        trigger: "text-xs leading-none px-2.5 h-control-sm",
+        input: "text-xs leading-none px-2.5 h-control-sm",
         item: "py-1 px-1.5 text-xs",
       },
       md: {
-        trigger: "text-sm leading-none px-2.5 h-[var(--rl-size-control-md)]",
-        input: "text-sm leading-none px-2.5 h-[var(--rl-size-control-md)]",
+        trigger: "text-sm leading-none px-2.5 h-control-md",
+        input: "text-sm leading-none px-2.5 h-control-md",
         item: "py-1.5 px-2 text-sm",
       },
       lg: {
-        trigger: "text-sm leading-none px-3 h-[var(--rl-size-control-lg)]",
-        input: "text-sm leading-none px-3 h-[var(--rl-size-control-lg)]",
+        trigger: "text-sm leading-none px-3 h-control-lg",
+        input: "text-sm leading-none px-3 h-control-lg",
         item: "py-2 px-2.5 text-sm",
       },
       xl: {
-        trigger: "text-base leading-none px-3 h-[var(--rl-size-control-xl)]",
-        input: "text-base leading-none px-3 h-[var(--rl-size-control-xl)]",
+        trigger: "text-base leading-none px-3 h-control-xl",
+        input: "text-base leading-none px-3 h-control-xl",
         item: "py-2.5 px-3 text-base",
       },
     },
@@ -2999,9 +2959,7 @@ export const RLLogoTheme = defineTheme("logo", {
 });
 export const RLMainTheme = defineTheme("main", {
   slots: ["root"],
-  base: {
-    root: "flex-1 min-h-[calc(100vh-var(--rl-header-height))] pt-[var(--rl-header-height,0px)]",
-  },
+  base: { root: "flex-1 min-h-[calc(100vh-var(--rl-header-height))] pt-header" },
   variants: {},
   compoundVariants: [],
   defaultVariants: {},
@@ -3703,56 +3661,16 @@ export const RLSelectTheme = defineTheme("select", {
           "border-default bg-default text-ink hover:bg-accented/50 hover:border-accented focus-within:ring-2 focus-within:ring-default",
       },
     },
-    {
-      layout: "default",
-      size: "xs",
-      class: { select: "h-[var(--rl-size-control-xs)] px-2 leading-none" },
-    },
-    {
-      layout: "default",
-      size: "sm",
-      class: { select: "h-[var(--rl-size-control-sm)] px-2.5 leading-none" },
-    },
-    {
-      layout: "default",
-      size: "md",
-      class: { select: "h-[var(--rl-size-control-md)] px-2.5 leading-none" },
-    },
-    {
-      layout: "default",
-      size: "lg",
-      class: { select: "h-[var(--rl-size-control-lg)] px-3 leading-none" },
-    },
-    {
-      layout: "default",
-      size: "xl",
-      class: { select: "h-[var(--rl-size-control-xl)] px-3 leading-none" },
-    },
-    {
-      layout: "icon",
-      size: "xs",
-      class: { select: "aspect-square h-[var(--rl-size-control-xs)] p-0" },
-    },
-    {
-      layout: "icon",
-      size: "sm",
-      class: { select: "aspect-square h-[var(--rl-size-control-sm)] p-0" },
-    },
-    {
-      layout: "icon",
-      size: "md",
-      class: { select: "aspect-square h-[var(--rl-size-control-md)] p-0" },
-    },
-    {
-      layout: "icon",
-      size: "lg",
-      class: { select: "aspect-square h-[var(--rl-size-control-lg)] p-0" },
-    },
-    {
-      layout: "icon",
-      size: "xl",
-      class: { select: "aspect-square h-[var(--rl-size-control-xl)] p-0" },
-    },
+    { layout: "default", size: "xs", class: { select: "h-control-xs px-2 leading-none" } },
+    { layout: "default", size: "sm", class: { select: "h-control-sm px-2.5 leading-none" } },
+    { layout: "default", size: "md", class: { select: "h-control-md px-2.5 leading-none" } },
+    { layout: "default", size: "lg", class: { select: "h-control-lg px-3 leading-none" } },
+    { layout: "default", size: "xl", class: { select: "h-control-xl px-3 leading-none" } },
+    { layout: "icon", size: "xs", class: { select: "aspect-square h-control-xs p-0" } },
+    { layout: "icon", size: "sm", class: { select: "aspect-square h-control-sm p-0" } },
+    { layout: "icon", size: "md", class: { select: "aspect-square h-control-md p-0" } },
+    { layout: "icon", size: "lg", class: { select: "aspect-square h-control-lg p-0" } },
+    { layout: "icon", size: "xl", class: { select: "aspect-square h-control-xl p-0" } },
   ],
   defaultVariants: { variant: "solid", layout: "default", color: "primary", size: "md" },
 });
@@ -4564,26 +4482,11 @@ export const RLTabsTheme = defineTheme("tabs", {
       },
     },
     size: {
-      xs: {
-        trigger: "text-xs leading-none px-2 h-[var(--rl-size-control-xs)] gap-1",
-        leadingIcon: "size-3.5",
-      },
-      sm: {
-        trigger: "text-xs leading-none px-2.5 h-[var(--rl-size-control-sm)] gap-1.5",
-        leadingIcon: "size-4",
-      },
-      md: {
-        trigger: "text-sm leading-none px-2.5 h-[var(--rl-size-control-md)] gap-1.5",
-        leadingIcon: "size-4",
-      },
-      lg: {
-        trigger: "text-sm leading-none px-3 h-[var(--rl-size-control-lg)] gap-2",
-        leadingIcon: "size-5",
-      },
-      xl: {
-        trigger: "text-base leading-none px-3 h-[var(--rl-size-control-xl)] gap-2",
-        leadingIcon: "size-5",
-      },
+      xs: { trigger: "text-xs leading-none px-2 h-control-xs gap-1", leadingIcon: "size-3.5" },
+      sm: { trigger: "text-xs leading-none px-2.5 h-control-sm gap-1.5", leadingIcon: "size-4" },
+      md: { trigger: "text-sm leading-none px-2.5 h-control-md gap-1.5", leadingIcon: "size-4" },
+      lg: { trigger: "text-sm leading-none px-3 h-control-lg gap-2", leadingIcon: "size-5" },
+      xl: { trigger: "text-base leading-none px-3 h-control-xl gap-2", leadingIcon: "size-5" },
     },
     variant: {
       solid: {
@@ -4612,11 +4515,11 @@ export const RLTextareaTheme = defineTheme("textarea", {
   },
   variants: {
     size: {
-      xs: { textarea: "text-xs px-2 py-1 min-h-[var(--rl-size-control-xs)]" },
-      sm: { textarea: "text-xs px-2.5 py-1.5 min-h-[var(--rl-size-control-sm)]" },
-      md: { textarea: "text-sm px-2.5 py-1.5 min-h-[var(--rl-size-control-md)]" },
-      lg: { textarea: "text-sm px-3 py-2 min-h-[var(--rl-size-control-lg)]" },
-      xl: { textarea: "text-base px-3 py-2 min-h-[var(--rl-size-control-xl)]" },
+      xs: { textarea: "text-xs px-2 py-1 min-h-control-xs" },
+      sm: { textarea: "text-xs px-2.5 py-1.5 min-h-control-sm" },
+      md: { textarea: "text-sm px-2.5 py-1.5 min-h-control-md" },
+      lg: { textarea: "text-sm px-3 py-2 min-h-control-lg" },
+      xl: { textarea: "text-base px-3 py-2 min-h-control-xl" },
     },
     invalid: { true: { root: "border-error" } },
     autoGrow: { true: { textarea: "[field-sizing:content] min-h-0" } },

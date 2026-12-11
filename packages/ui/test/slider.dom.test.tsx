@@ -33,4 +33,17 @@ describe("RLSlider — client interaction", () => {
     input.dispatchEvent(new Event("input", { bubbles: true }));
     expect(onValueChange).toHaveBeenCalledWith(60);
   });
+
+  it("mirrors the control's hover on the thumb as data-hover (the thumb is not hit-testable)", () => {
+    const container = mountComponent(() => <RLSlider defaultValue={10} aria-label="Volume" />);
+    const root = container.querySelector<HTMLElement>("[data-slot='root']")!;
+    const thumb = container.querySelector<HTMLElement>("[data-slot='thumb']")!;
+    expect(thumb.hasAttribute("data-hover")).toBe(false);
+    root.dispatchEvent(new PointerEvent("pointerenter", { bubbles: false }));
+    flush();
+    expect(thumb.hasAttribute("data-hover")).toBe(true);
+    root.dispatchEvent(new PointerEvent("pointerleave", { bubbles: false }));
+    flush();
+    expect(thumb.hasAttribute("data-hover")).toBe(false);
+  });
 });
