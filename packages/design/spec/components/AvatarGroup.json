@@ -7,6 +7,7 @@
   },
   "excluded": null,
   "description": "A row of overlapping avatars with an overflow count.",
+  "guidance": "Use AvatarGroup to show a set of people in a small space, such as the members of a project. Set `max` to show an overflow count (+N) for the rest; use the `more` slot for a custom overflow. Each avatar needs its own `alt`. The overflow count is read by screen readers, so do not hide it.",
   "props": [
     {
       "name": "items",
@@ -69,6 +70,12 @@
   "events": [],
   "controlled": [],
   "parts": [],
+  "a11y": {
+    "role": "none; each avatar carries its own accessible name",
+    "label": "Each item's alt names its avatar. The overflow count is text (+N) and is read in order.",
+    "state": ""
+  },
+  "keyboard": [],
   "strings": [],
   "theme": {
     "slots": ["root", "base", "more"],

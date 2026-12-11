@@ -7,6 +7,7 @@
   },
   "excluded": null,
   "description": "A determinate or indeterminate progress bar.",
+  "guidance": "Use Progress for a task with a known length, such as an upload or an import. Set `indeterminate` when the length is unknown. Use Spinner for a small inline wait. Name the bar with visible text beside it, such as \"Uploading, 40%\".",
   "props": [
     {
       "name": "value",
@@ -44,6 +45,12 @@
   "events": [],
   "controlled": [],
   "parts": [],
+  "a11y": {
+    "role": "progressbar",
+    "label": "Visible text next to the bar names the task. The bar exposes aria-valuemin, aria-valuemax and aria-valuenow; aria-valuenow is absent when indeterminate.",
+    "state": ""
+  },
+  "keyboard": [],
   "strings": [],
   "theme": {
     "slots": ["root", "indicator"],

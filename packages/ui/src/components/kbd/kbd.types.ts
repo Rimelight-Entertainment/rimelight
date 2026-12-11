@@ -40,7 +40,7 @@ export interface KbdProps {
    */
   size?: "xs" | "sm" | "md" | "lg" | "xl" | undefined;
   /**
-   * The key text. The Slint keys list is replaced by children (review).
+   * The key name, one key per Kbd element. On Slint, the keys list is the same thing as a sequence of Kbd elements.
    */
   children?: import("@solidjs/web").JSX.Element | undefined;
 }

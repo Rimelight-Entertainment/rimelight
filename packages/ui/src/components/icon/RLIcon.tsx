@@ -14,6 +14,7 @@ export const RLIcon: Component<RLIconProps> = (props) => {
     <Tag
       class={[classes().root, resolved()].filter(Boolean).join(" ")}
       data-slot="root"
+      data-part="root"
       data-theme={theme()}
       aria-hidden="true"
       {...rest}

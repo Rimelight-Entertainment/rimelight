@@ -250,13 +250,9 @@ export const avatarAudit: ComponentAuditDefinition = {
     {
       id: "badge-slot",
       title: "Badge slot",
-      description: "`badgeSlot` replaces the badge text inside the chip at `position`.",
+      description: "`badgeSlot` replaces the badge text in the bottom-right corner.",
       render: () => (
-        <RLAvatar
-          alt="Ada Lovelace"
-          position="top-left"
-          badgeSlot={<span class="text-xs font-bold">{"NEW"}</span>}
-        />
+        <RLAvatar alt="Ada Lovelace" badgeSlot={<span class="text-xs font-bold">{"NEW"}</span>} />
       ),
     },
     {

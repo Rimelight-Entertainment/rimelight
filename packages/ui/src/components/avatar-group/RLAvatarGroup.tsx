@@ -46,19 +46,19 @@ export const RLAvatarGroup: Component<RLAvatarGroupProps> = (props) => {
   };
 
   return (
-    <Tag data-slot="root" data-theme={theme()} class={classes().root} {...rest}>
+    <Tag data-slot="root" data-part="root" data-theme={theme()} class={classes().root} {...rest}>
       <Show
         when={normalizedItems().length > 0}
         fallback={
           <>
             <Show when={hiddenChildCount() > 0}>
-              <span class={classes().more} aria-hidden="true" data-slot="more">
+              <span class={classes().more} data-slot="more" data-part="more">
                 +{hiddenChildCount()}
               </span>
             </Show>
             <For each={[...visibleChildren()].reverse()}>
               {(child) => (
-                <span class={classes().base} data-slot="base">
+                <span class={classes().base} data-slot="base" data-part="base">
                   {child}
                 </span>
               )}
@@ -67,13 +67,13 @@ export const RLAvatarGroup: Component<RLAvatarGroupProps> = (props) => {
         }
       >
         <Show when={hiddenItemCount() > 0}>
-          <span class={classes().more} aria-hidden="true" data-slot="more">
+          <span class={classes().more} data-slot="more" data-part="more">
             +{hiddenItemCount()}
           </span>
         </Show>
         <For each={[...renderedItems()].reverse()}>
           {(item) => (
-            <span class={classes().base} data-slot="base">
+            <span class={classes().base} data-slot="base" data-part="base">
               <RLAvatar
                 src={item.src}
                 alt={item.alt}

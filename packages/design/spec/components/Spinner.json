@@ -7,6 +7,7 @@
   },
   "excluded": null,
   "description": "An indeterminate loading indicator.",
+  "guidance": "Use Spinner for work with no known length, next to the thing that is loading. Show a text status beside it so the wait has a name. Use Progress when the length is known. Do not use a Spinner as the only loading sign for a whole page; use Skeleton for content areas.",
   "props": [
     {
       "name": "size",
@@ -26,6 +27,12 @@
   "events": [],
   "controlled": [],
   "parts": [],
+  "a11y": {
+    "role": "none; the spinner is decorative",
+    "label": "The caller names the wait in visible text or a status region.",
+    "state": ""
+  },
+  "keyboard": [],
   "strings": [],
   "theme": {
     "slots": ["root"],

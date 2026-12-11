@@ -57,7 +57,7 @@ describe("RLAvatar", () => {
     expect(html).not.toContain("BC");
   });
 
-  it("renders the badge text inside a chip", () => {
+  it("renders the badge text in the badge corner", () => {
     const html = render(() => <RLAvatar src="/ada.png" alt="Ada" badge="3" />);
     expect(hasSlot(html, "badge")).toBe(true);
     expect(html).toContain("3");

@@ -11,6 +11,7 @@ export const RLLabel: Component<RLLabelProps> = (props) => {
   return (
     <Tag
       data-slot="root"
+      data-part="root"
       data-theme={theme()}
       data-disabled={props.disabled ? "" : undefined}
       class={classes().root}

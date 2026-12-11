@@ -43,6 +43,7 @@ export const RLBadge: Component<RLBadgeProps> = (props) => {
         size={avatarProps.size ?? "xs"}
         class={classes().leadingAvatar}
         data-slot="leading-avatar"
+        data-part="leadingAvatar"
       />
     );
   };
@@ -61,6 +62,7 @@ export const RLBadge: Component<RLBadgeProps> = (props) => {
               size={iconSize()}
               class={classes().leadingIcon}
               data-slot="leading-icon"
+              data-part="leadingIcon"
               aria-hidden="true"
             />
           )}
@@ -68,7 +70,7 @@ export const RLBadge: Component<RLBadgeProps> = (props) => {
       }
     >
       {(node) => (
-        <span class={classes().leadingSlot} data-slot="leading-slot">
+        <span class={classes().leadingSlot} data-slot="leading-slot" data-part="leadingSlot">
           {renderSlot(node())}
         </span>
       )}
@@ -86,6 +88,7 @@ export const RLBadge: Component<RLBadgeProps> = (props) => {
               size={iconSize()}
               class={classes().trailingIcon}
               data-slot="trailing-icon"
+              data-part="trailingIcon"
               aria-hidden="true"
             />
           )}
@@ -93,7 +96,7 @@ export const RLBadge: Component<RLBadgeProps> = (props) => {
       }
     >
       {(node) => (
-        <span class={classes().trailingSlot} data-slot="trailing-slot">
+        <span class={classes().trailingSlot} data-slot="trailing-slot" data-part="trailingSlot">
           {renderSlot(node())}
         </span>
       )}
@@ -101,13 +104,13 @@ export const RLBadge: Component<RLBadgeProps> = (props) => {
   );
 
   return (
-    <Tag class={classes().root} data-slot="root" data-theme={theme()} {...rest}>
+    <Tag class={classes().root} data-slot="root" data-part="root" data-theme={theme()} {...rest}>
       <Show when={hasLeading()}>{renderLeading()}</Show>
       <Show
         when={hasChildren()}
         fallback={
           <Show when={hasLabel()}>
-            <span class={classes().label} data-slot="label">
+            <span class={classes().label} data-slot="label" data-part="label">
               {props.label}
             </span>
           </Show>

@@ -36,7 +36,6 @@ const STUB_FROZEN = [
   "gallery",
   "knob",
   "listbox",
-  "meter",
   "page-aside",
   "page-body",
   "page-header",

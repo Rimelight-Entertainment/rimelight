@@ -7,6 +7,7 @@
   },
   "excluded": null,
   "description": "Text-styled navigation to a URL or a click action. Use Button with `href` for a button-shaped link.",
+  "guidance": "Use Link for navigation inside running text or a list. Use Button with `href` for a button-shaped link, and Button without `href` for an action. Write link text that names the destination; avoid \"here\" or \"more\". Set `external` for a link that leaves the app.",
   "props": [
     {
       "name": "label",
@@ -117,7 +118,15 @@
   ],
   "controlled": [],
   "parts": [],
-  "strings": [],
+  "a11y": {
+    "role": "link when href is set; button when it is a click action",
+    "label": "label, or ariaLabel when set. An external link in a new tab announces link.opens-in-new-tab.",
+    "state": "current sets aria-current to currentType. disabled sets aria-disabled and removes the link from the tab order."
+  },
+  "keyboard": [
+    { "keys": "Enter", "action": "activate", "note": "Follows the link, or fires click for an action." }
+  ],
+  "strings": ["link.opens-in-new-tab"],
   "theme": {
     "slots": ["root", "label", "leadingIcon", "trailingIcon", "externalHint"],
     "base": {

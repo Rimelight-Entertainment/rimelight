@@ -7,6 +7,7 @@
   },
   "excluded": null,
   "description": "A user picture, or initials or an icon when there is no picture. Corner overlays: `badge` marks the corner with a count or status; `indicator` shows a short text bubble on a corner (the old web Chip overlay).",
+  "guidance": "Use Avatar for a person or account. Pass `src` for a picture; without one it shows `text` initials, then `icon`, then a generic user icon. `badge` is a count or status on the bottom-right corner; `indicator` is a short text bubble on a chosen corner. Use Badge for static labels and StatusDot for presence. Give the avatar an `alt` (the person's name) so the picture has an accessible name.",
   "props": [
     {
       "name": "src",
@@ -93,15 +94,22 @@
   "events": [],
   "controlled": [],
   "parts": [],
+  "a11y": {
+    "role": "img when it has a title, an alt or a fallback name; otherwise none (decorative)",
+    "label": "title, else alt. Decorative avatars next to a visible name pass alt empty.",
+    "state": "Badge and indicator text is read as part of the avatar label."
+  },
+  "keyboard": [],
   "strings": [],
   "theme": {
-    "slots": ["root", "image", "fallback", "icon", "badge", "wrapper", "text", "title", "subtitle"],
+    "slots": ["root", "image", "fallback", "icon", "badge", "indicator", "wrapper", "text", "title", "subtitle"],
     "base": {
       "root": "inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle relative text-tone bg-elevated",
       "image": "h-full w-full rounded-[inherit] object-cover",
       "fallback": "font-medium truncate text-current",
       "icon": "shrink-0 text-current",
-      "badge": "leading-none font-medium",
+      "badge": "absolute bottom-0 right-0 translate-x-1/2 translate-y-1/2 z-10 flex items-center justify-center min-w-4 h-4 px-1 rounded-full ring-2 ring-default text-[10px] leading-none font-medium bg-tone text-on-accent",
+      "indicator": "absolute z-10 flex items-center justify-center min-w-4 h-4 px-1 rounded-full ring-2 ring-default text-[10px] leading-none font-medium bg-tone text-on-accent",
       "wrapper": "inline-flex items-center gap-3",
       "text": "flex flex-col leading-tight",
       "title": "font-medium text-sm text-default leading-tight",
@@ -109,6 +117,20 @@
     },
     "variants": {
       "color": "auto",
+      "indicatorPosition": {
+        "top-right": {
+          "indicator": "top-0 right-0 translate-x-1/2 -translate-y-1/2"
+        },
+        "bottom-right": {
+          "indicator": "bottom-0 right-0 translate-x-1/2 translate-y-1/2"
+        },
+        "top-left": {
+          "indicator": "top-0 left-0 -translate-x-1/2 -translate-y-1/2"
+        },
+        "bottom-left": {
+          "indicator": "bottom-0 left-0 -translate-x-1/2 translate-y-1/2"
+        }
+      },
       "size": {
         "xs": {
           "root": "size-6 text-xs"
@@ -132,8 +154,15 @@
         "color": "neutral",
         "class": {
           "root": "bg-elevated text-ink",
-          "fallback": "",
-          "icon": ""
+          "fallback": "text-muted",
+          "icon": "text-muted"
+        }
+      },
+      {
+        "color": "neutral",
+        "class": {
+          "badge": "bg-ink text-on-accent",
+          "indicator": "bg-ink text-on-accent"
         }
       }
     ],

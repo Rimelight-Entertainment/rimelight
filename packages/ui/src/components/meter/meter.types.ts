@@ -2,10 +2,9 @@ import type { InferThemeProps } from "../../resolver";
 import type { RLMeterTheme } from "../../themes.generated";
 
 /**
- * Displays a scalar measurement within a known range.
- * @status stub
+ * A value within a known range: a measurement such as disk use or a score, not a task in progress.
  */
-export type RLMeterProps = InferThemeProps<typeof RLMeterTheme>;
+export type RLMeterProps = InferThemeProps<typeof RLMeterTheme> & MeterProps;
 
 // BEGIN GENERATED from spec/components/Meter.json (packages/design/generate.ts). Do not edit.
 /**

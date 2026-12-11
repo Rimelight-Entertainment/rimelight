@@ -31,6 +31,11 @@ export interface LabelProps {
    */
   size?: "xs" | "sm" | "md" | "lg" | "xl" | undefined;
   /**
+   * Dims the label to match a disabled control.
+   * @default false
+   */
+  disabled?: boolean | undefined;
+  /**
    * Label text.
    */
   children?: import("@solidjs/web").JSX.Element | undefined;

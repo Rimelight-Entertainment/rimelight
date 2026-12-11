@@ -40,6 +40,9 @@
   "link": {
     "opens-in-new-tab": "(se abre en una pestaña nueva)"
   },
+  "chip": {
+    "remove": "Quitar"
+  },
   "error": {
     "status": "Estado HTTP",
     "home": "Ir al inicio",

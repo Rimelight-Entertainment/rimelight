@@ -1,35 +1,10 @@
 import type { InferThemeProps } from "../../resolver";
-import type { SlotRenderer } from "../../types";
 import type { RLChipTheme } from "../../themes.generated";
 
 /**
- * Chip indicator wrapping a component.
+ * A removable tag: a short label the user can remove, such as a selected filter or an entry in InputTags.
  */
-export type RLChipProps = InferThemeProps<typeof RLChipTheme> & {
-  /**
-   * Display some text or numeric count inside the chip.
-   * @default undefined
-   */
-  text?: string | number | undefined;
-
-  /**
-   * Places the chip inside the corner it is anchored to instead of straddling it. Used by Avatar indicators and badges.
-   * @default false
-   */
-  inset?: boolean | undefined;
-
-  /**
-   * Controls the visibility of the chip indicator.
-   * @default true
-   */
-  show?: boolean | undefined;
-
-  /**
-   * Replaces the `text` content with custom JSX.
-   * @default undefined
-   */
-  labelSlot?: SlotRenderer;
-};
+export type RLChipProps = InferThemeProps<typeof RLChipTheme> & ChipProps;
 
 // BEGIN GENERATED from spec/components/Chip.json (packages/design/generate.ts). Do not edit.
 /**
@@ -65,7 +40,7 @@ export interface ChipProps {
    */
   variant?: "solid" | "outline" | "soft" | "subtle" | undefined;
   /**
-   * Height and text size.
+   * Height, padding and text size.
    * @default "md"
    */
   size?: "xs" | "sm" | "md" | "lg" | "xl" | undefined;
@@ -75,8 +50,8 @@ export interface ChipProps {
    */
   removable?: boolean | undefined;
   /**
-   * Accessible name of the remove button.
-   * @default "Remove"
+   * Accessible name of the remove button. Unset uses the locale string chip.remove.
+   * @default ""
    */
   removeLabel?: string | undefined;
   /**

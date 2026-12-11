@@ -6,7 +6,7 @@ export const RLSpinner: Component<RLSpinnerProps> = (props) => {
   const { Tag, classes, rest, children, theme } = RLSpinnerTheme.setup(props);
 
   return (
-    <Tag class={classes().root} data-slot="root" data-theme={theme()} {...rest}>
+    <Tag class={classes().root} data-slot="root" data-part="root" data-theme={theme()} {...rest}>
       {children()}
     </Tag>
   );

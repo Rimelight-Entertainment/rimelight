@@ -7,6 +7,7 @@
   },
   "excluded": null,
   "description": "A clickable control. Renders a `<button>`, or an `<a>` when `href` is set. Icon-only button: `icon` with no `label`, which requires `tooltip` (replaces IconButton, D9). A labelled button uses `leadingIcon` or `trailingIcon`. A corner indicator is not a Button prop; it is Avatar's `indicator`.",
+  "guidance": "Use Button for an action (save, submit, open a dialog) and Link for navigation inside text. A button with `href` renders a link in button shape. Use one `solid` button per group as the primary action. An icon-only button needs `tooltip` so its purpose is visible on hover and focus. Do not put a Button inside another interactive element.",
   "props": [
     {
       "name": "variant",
@@ -303,7 +304,16 @@
   ],
   "controlled": [],
   "parts": [],
-  "strings": [],
+  "a11y": {
+    "role": "button, or link when href is set",
+    "label": "label, children, or ariaLabel. An icon-only button needs ariaLabel or tooltip.",
+    "state": "disabled and loading set aria-disabled and aria-busy. An external link announces the locale string link.opens-in-new-tab."
+  },
+  "keyboard": [
+    { "keys": "Enter Space", "action": "click", "note": "Native button. A link activates on Enter." },
+    { "keys": "Tab", "action": "focus", "note": "Disabled and loading buttons leave the tab order." }
+  ],
+  "strings": ["link.opens-in-new-tab"],
   "theme": {
     "slots": ["root", "label", "leadingIcon", "leadingAvatar", "trailingIcon", "externalHint"],
     "base": {
@@ -449,7 +459,7 @@
         "color": "neutral",
         "variant": "link",
         "class": {
-          "root": "hover:text-default active:text-default focus:outline-none focus-visible:ring-inset focus-visible:ring-2 focus-visible:ring-border-strong"
+          "root": "text-muted hover:text-default active:text-default focus:outline-none focus-visible:ring-inset focus-visible:ring-2 focus-visible:ring-border-strong"
         }
       },
       {

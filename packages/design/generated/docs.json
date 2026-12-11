@@ -1045,6 +1045,7 @@
       },
       "excluded": null,
       "description": "A user picture, or initials or an icon when there is no picture. Corner overlays: `badge` marks the corner with a count or status; `indicator` shows a short text bubble on a corner (the old web Chip overlay).",
+      "guidance": "Use Avatar for a person or account. Pass `src` for a picture; without one it shows `text` initials, then `icon`, then a generic user icon. `badge` is a count or status on the bottom-right corner; `indicator` is a short text bubble on a chosen corner. Use Badge for static labels and StatusDot for presence. Give the avatar an `alt` (the person's name) so the picture has an accessible name.",
       "props": [
         {
           "name": "src",
@@ -1131,6 +1132,12 @@
       "events": [],
       "controlled": [],
       "parts": [],
+      "a11y": {
+        "role": "img when it has a title, an alt or a fallback name; otherwise none (decorative)",
+        "label": "title, else alt. Decorative avatars next to a visible name pass alt empty.",
+        "state": "Badge and indicator text is read as part of the avatar label."
+      },
+      "keyboard": [],
       "strings": [],
       "theme": {
         "slots": [
@@ -1139,6 +1146,7 @@
           "fallback",
           "icon",
           "badge",
+          "indicator",
           "wrapper",
           "text",
           "title",
@@ -1149,7 +1157,8 @@
           "image": "h-full w-full rounded-[inherit] object-cover",
           "fallback": "font-medium truncate text-current",
           "icon": "shrink-0 text-current",
-          "badge": "leading-none font-medium",
+          "badge": "absolute bottom-0 right-0 translate-x-1/2 translate-y-1/2 z-10 flex items-center justify-center min-w-4 h-4 px-1 rounded-full ring-2 ring-default text-[10px] leading-none font-medium bg-tone text-on-accent",
+          "indicator": "absolute z-10 flex items-center justify-center min-w-4 h-4 px-1 rounded-full ring-2 ring-default text-[10px] leading-none font-medium bg-tone text-on-accent",
           "wrapper": "inline-flex items-center gap-3",
           "text": "flex flex-col leading-tight",
           "title": "font-medium text-sm text-default leading-tight",
@@ -1157,6 +1166,20 @@
         },
         "variants": {
           "color": "auto",
+          "indicatorPosition": {
+            "top-right": {
+              "indicator": "top-0 right-0 translate-x-1/2 -translate-y-1/2"
+            },
+            "bottom-right": {
+              "indicator": "bottom-0 right-0 translate-x-1/2 translate-y-1/2"
+            },
+            "top-left": {
+              "indicator": "top-0 left-0 -translate-x-1/2 -translate-y-1/2"
+            },
+            "bottom-left": {
+              "indicator": "bottom-0 left-0 -translate-x-1/2 translate-y-1/2"
+            }
+          },
           "size": {
             "xs": {
               "root": "size-6 text-xs"
@@ -1180,8 +1203,15 @@
             "color": "neutral",
             "class": {
               "root": "bg-elevated text-ink",
-              "fallback": "",
-              "icon": ""
+              "fallback": "text-muted",
+              "icon": "text-muted"
+            }
+          },
+          {
+            "color": "neutral",
+            "class": {
+              "badge": "bg-ink text-on-accent",
+              "indicator": "bg-ink text-on-accent"
             }
           }
         ],
@@ -1218,6 +1248,7 @@
       },
       "excluded": null,
       "description": "A row of overlapping avatars with an overflow count.",
+      "guidance": "Use AvatarGroup to show a set of people in a small space, such as the members of a project. Set `max` to show an overflow count (+N) for the rest; use the `more` slot for a custom overflow. Each avatar needs its own `alt`. The overflow count is read by screen readers, so do not hide it.",
       "props": [
         {
           "name": "items",
@@ -1280,6 +1311,12 @@
       "events": [],
       "controlled": [],
       "parts": [],
+      "a11y": {
+        "role": "none; each avatar carries its own accessible name",
+        "label": "Each item's alt names its avatar. The overflow count is text (+N) and is read in order.",
+        "state": ""
+      },
+      "keyboard": [],
       "strings": [],
       "theme": {
         "slots": ["root", "base", "more"],
@@ -1373,6 +1410,7 @@
       },
       "excluded": null,
       "description": "A short static label or count shown inside another element or on its own. Static only; a status dot is StatusDot.",
+      "guidance": "Use Badge for a short static label or count next to content, such as a count of unread items or a status word. Badge is not interactive. Use Chip for a value the user can remove, StatusDot for presence, and the Avatar badge for a count on a picture.",
       "props": [
         {
           "name": "label",
@@ -1441,6 +1479,12 @@
       "events": [],
       "controlled": [],
       "parts": [],
+      "a11y": {
+        "role": "none; the text is read in place",
+        "label": "A bare number needs a word nearby (for example \"3 unread\") when the number alone is not clear.",
+        "state": ""
+      },
+      "keyboard": [],
       "strings": [],
       "theme": {
         "slots": [
@@ -2523,6 +2567,7 @@
       },
       "excluded": null,
       "description": "A clickable control. Renders a `<button>`, or an `<a>` when `href` is set. Icon-only button: `icon` with no `label`, which requires `tooltip` (replaces IconButton, D9). A labelled button uses `leadingIcon` or `trailingIcon`. A corner indicator is not a Button prop; it is Avatar's `indicator`.",
+      "guidance": "Use Button for an action (save, submit, open a dialog) and Link for navigation inside text. A button with `href` renders a link in button shape. Use one `solid` button per group as the primary action. An icon-only button needs `tooltip` so its purpose is visible on hover and focus. Do not put a Button inside another interactive element.",
       "props": [
         {
           "name": "variant",
@@ -2826,7 +2871,24 @@
       ],
       "controlled": [],
       "parts": [],
-      "strings": [],
+      "a11y": {
+        "role": "button, or link when href is set",
+        "label": "label, children, or ariaLabel. An icon-only button needs ariaLabel or tooltip.",
+        "state": "disabled and loading set aria-disabled and aria-busy. An external link announces the locale string link.opens-in-new-tab."
+      },
+      "keyboard": [
+        {
+          "keys": "Enter Space",
+          "action": "click",
+          "note": "Native button. A link activates on Enter."
+        },
+        {
+          "keys": "Tab",
+          "action": "focus",
+          "note": "Disabled and loading buttons leave the tab order."
+        }
+      ],
+      "strings": ["link.opens-in-new-tab"],
       "theme": {
         "slots": ["root", "label", "leadingIcon", "leadingAvatar", "trailingIcon", "externalHint"],
         "base": {
@@ -2972,7 +3034,7 @@
             "color": "neutral",
             "variant": "link",
             "class": {
-              "root": "hover:text-default active:text-default focus:outline-none focus-visible:ring-inset focus-visible:ring-2 focus-visible:ring-border-strong"
+              "root": "text-muted hover:text-default active:text-default focus:outline-none focus-visible:ring-inset focus-visible:ring-2 focus-visible:ring-border-strong"
             }
           },
           {
@@ -5761,6 +5823,7 @@
       },
       "excluded": null,
       "description": "A removable tag: a short label the user can remove, such as a selected filter or an entry in InputTags. Slint Tag is renamed to Chip. A static label is Badge; a corner overlay on an Avatar is Avatar's `indicator`.",
+      "guidance": "Use Chip for a value the user added or can remove: a filter, a recipient, a tag. Handle `remove` by taking the item out of the list; the chip does not remove itself. Use Badge for a count or status that cannot be removed. Keep chip labels short; a long label truncates.",
       "props": [
         {
           "name": "label",
@@ -5786,7 +5849,7 @@
           "name": "size",
           "type": "size",
           "default": "md",
-          "description": "Height and text size."
+          "description": "Height, padding and text size."
         },
         {
           "name": "removable",
@@ -5797,8 +5860,8 @@
         {
           "name": "removeLabel",
           "type": "string",
-          "default": "Remove",
-          "description": "Accessible name of the remove button."
+          "default": "",
+          "description": "Accessible name of the remove button. Unset uses the locale string chip.remove."
         },
         {
           "name": "disabled",
@@ -5818,114 +5881,111 @@
       ],
       "controlled": [],
       "parts": [],
+      "a11y": {
+        "role": "none for the chip; the remove button is a button named by removeLabel",
+        "label": "label is the chip's text. The remove button needs removeLabel or the locale string.",
+        "state": "disabled sets the remove button disabled and removes it from the tab order."
+      },
+      "keyboard": [
+        {
+          "keys": "Tab",
+          "action": "focus",
+          "note": "Moves focus to the remove button when removable and enabled."
+        },
+        {
+          "keys": "Enter Space",
+          "action": "remove",
+          "note": "Activates the remove button and fires remove."
+        }
+      ],
+      "strings": ["chip.remove"],
       "theme": {
-        "slots": ["root", "base", "label"],
+        "slots": ["root", "label", "remove", "removeIcon"],
         "base": {
-          "root": "relative inline-flex items-center justify-center shrink-0",
-          "base": "rounded-full ring-2 ring-default flex items-center justify-center font-medium text-[8px]",
-          "label": "whitespace-nowrap"
+          "root": "inline-flex items-center gap-1 max-w-full align-middle select-none rounded-md font-medium leading-none",
+          "label": "truncate",
+          "remove": "inline-flex items-center justify-center shrink-0 rounded-sm cursor-pointer opacity-75 outline-none hover:opacity-100 focus-visible:ring-2 focus-visible:ring-tone disabled:cursor-not-allowed disabled:opacity-50",
+          "removeIcon": "shrink-0"
         },
         "variants": {
           "color": "auto",
           "variant": {
             "solid": {
-              "base": "bg-tone text-on-accent"
+              "root": "bg-tone text-on-accent"
             },
             "outline": {
-              "base": "bg-transparent text-tone ring-tone"
+              "root": "bg-transparent text-tone ring ring-inset ring-tone/50"
             },
             "soft": {
-              "base": "bg-tone/10 text-tone"
+              "root": "bg-tone/10 text-tone"
             },
             "subtle": {
-              "base": "bg-tone/10 text-tone ring-tone/25"
+              "root": "bg-tone/10 text-tone ring ring-inset ring-tone/25"
             }
           },
           "size": {
             "xs": {
-              "base": "h-1.5 min-w-1.5 p-0.5"
+              "root": "h-5 px-1.5 text-xs"
             },
             "sm": {
-              "base": "h-[7px] min-w-[7px] p-0.5"
+              "root": "h-6 px-2 text-xs"
             },
             "md": {
-              "base": "h-2 min-w-2 text-[8px] p-0.5"
+              "root": "h-7 px-2.5 text-sm"
             },
             "lg": {
-              "base": "h-[9px] min-w-[9px] text-[9px] p-0.5"
+              "root": "h-8 px-3 text-sm"
             },
             "xl": {
-              "base": "h-2.5 min-w-2.5 p-0.5"
+              "root": "h-9 px-3.5 text-base"
             }
           },
-          "position": {
-            "top-right": {
-              "base": "top-0 right-0"
-            },
-            "bottom-right": {
-              "base": "bottom-0 right-0"
-            },
-            "top-left": {
-              "base": "top-0 left-0"
-            },
-            "bottom-left": {
-              "base": "bottom-0 left-0"
+          "disabled": {
+            "true": {
+              "root": "opacity-50 cursor-not-allowed"
             }
-          },
-          "standalone": {
-            "false": {
-              "base": "absolute"
-            }
-          },
-          "inset": {}
+          }
         },
         "compoundVariants": [
           {
             "color": "neutral",
+            "variant": "solid",
             "class": {
-              "base": "bg-ink text-on-accent"
+              "root": "bg-ink text-on-accent"
             }
           },
           {
-            "position": "top-right",
-            "inset": false,
+            "color": "neutral",
+            "variant": "outline",
             "class": {
-              "base": "-translate-y-1/2 translate-x-1/2"
+              "root": "bg-transparent text-default ring ring-inset ring-accented"
             }
           },
           {
-            "position": "bottom-right",
-            "inset": false,
+            "color": "neutral",
+            "variant": "soft",
             "class": {
-              "base": "translate-y-1/2 translate-x-1/2"
+              "root": "bg-elevated text-default"
             }
           },
           {
-            "position": "top-left",
-            "inset": false,
+            "color": "neutral",
+            "variant": "subtle",
             "class": {
-              "base": "-translate-y-1/2 -translate-x-1/2"
-            }
-          },
-          {
-            "position": "bottom-left",
-            "inset": false,
-            "class": {
-              "base": "translate-y-1/2 -translate-x-1/2"
+              "root": "bg-elevated text-default ring ring-inset ring-accented"
             }
           }
         ],
         "defaultVariants": {
-          "size": "md",
+          "variant": "soft",
           "color": "primary",
-          "position": "top-right",
-          "inset": false,
-          "standalone": false
+          "size": "md",
+          "disabled": false
         }
       },
       "seed": {
         "slintProps": ["label", "tone", "removable", "remove-label"],
-        "notes": "Slint Tag renamed to Chip (tone becomes color). The on-sidebar flag is removed (D7). Web Chip was a corner overlay; that behaviour is Avatar's indicator now."
+        "notes": "Slint Tag renamed to Chip (tone becomes color). The on-sidebar flag is removed (D7). The corner overlay this spec used to hold is Avatar's indicator and badge (Avatar theme slots)."
       },
       "snippets": {
         "tsx": "<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLChip label={\"Solid\"} variant={\"solid\"} />\n  <RLChip label={\"Outline\"} variant={\"outline\"} />\n  <RLChip label={\"Soft\"} variant={\"soft\"} />\n  <RLChip label={\"Subtle\"} variant={\"subtle\"} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLChip label={\"Primary\"} color={\"primary\"} />\n  <RLChip label={\"Neutral\"} color={\"neutral\"} />\n  <RLChip label={\"Success\"} color={\"success\"} />\n  <RLChip label={\"Warning\"} color={\"warning\"} />\n  <RLChip label={\"Error\"} color={\"error\"} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLChip label={\"Size xs\"} size={\"xs\"} />\n  <RLChip label={\"Size sm\"} size={\"sm\"} />\n  <RLChip label={\"Size md\"} size={\"md\"} />\n  <RLChip label={\"Size lg\"} size={\"lg\"} />\n  <RLChip label={\"Size xl\"} size={\"xl\"} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLChip label={\"Design\"} color={\"primary\"} removable removeLabel={\"Remove Design\"} />\n  <RLChip label={\"Urgent\"} color={\"error\"} removable removeLabel={\"Remove Urgent\"} />\n  <RLChip label={\"Disabled\"} disabled />\n</div>",
@@ -10342,6 +10402,7 @@
       },
       "excluded": null,
       "description": "An icon from the shared collections, drawn at a token size. Decorative by default (hidden from assistive tech).",
+      "guidance": "Use Icon for a standalone icon. Inside Button, Link, Badge and Avatar, use their icon props instead. An icon is decorative: put its meaning in visible text or in the parent's accessible name.",
       "props": [
         {
           "name": "name",
@@ -10361,6 +10422,12 @@
       "events": [],
       "controlled": [],
       "parts": [],
+      "a11y": {
+        "role": "none; always aria-hidden",
+        "label": "Decorative. An icon that carries meaning alone needs a label on its parent (Button ariaLabel or tooltip).",
+        "state": ""
+      },
+      "keyboard": [],
       "strings": [],
       "theme": {
         "slots": ["root"],
@@ -12229,6 +12296,7 @@
       },
       "excluded": null,
       "description": "A keyboard key or shortcut. Content is the key text, for example \"Ctrl\" then \"K\" as separate Kbd elements.",
+      "guidance": "Use Kbd to show a keyboard key or shortcut, one Kbd per key, for example Ctrl then K. Write key names as the platform shows them (Ctrl, Cmd, Shift, Esc). Kbd is display only; it does not bind a key. Bind shortcuts in the app and show them with Kbd.",
       "props": [
         {
           "name": "variant",
@@ -12255,12 +12323,18 @@
       "slots": [
         {
           "name": "children",
-          "description": "The key text. The Slint keys list is replaced by children (review)."
+          "description": "The key name, one key per Kbd element. On Slint, the keys list is the same thing as a sequence of Kbd elements."
         }
       ],
       "events": [],
       "controlled": [],
       "parts": [],
+      "a11y": {
+        "role": "none; the kbd element is read as its key name",
+        "label": "The text is the key name.",
+        "state": ""
+      },
+      "keyboard": [],
       "strings": [],
       "theme": {
         "slots": ["root"],
@@ -12550,6 +12624,7 @@
       },
       "excluded": null,
       "description": "A text label bound to a form control by id.",
+      "guidance": "Use Label for text that names a form control. Set `for` to the control's id so the name reaches assistive tech. A field with its own label should use FormField or the control's label prop instead of a bare Label.",
       "props": [
         {
           "name": "for",
@@ -12562,6 +12637,12 @@
           "type": "size",
           "default": "md",
           "description": "Size token."
+        },
+        {
+          "name": "disabled",
+          "type": "bool",
+          "default": false,
+          "description": "Dims the label to match a disabled control."
         }
       ],
       "model": [],
@@ -12574,6 +12655,12 @@
       "events": [],
       "controlled": [],
       "parts": [],
+      "a11y": {
+        "role": "none; the native label element names its control",
+        "label": "The label text is the control's accessible name, linked by `for`.",
+        "state": "disabled sets data-disabled for styling."
+      },
+      "keyboard": [],
       "strings": [],
       "theme": {
         "slots": ["root"],
@@ -12845,6 +12932,7 @@
       },
       "excluded": null,
       "description": "Text-styled navigation to a URL or a click action. Use Button with `href` for a button-shaped link.",
+      "guidance": "Use Link for navigation inside running text or a list. Use Button with `href` for a button-shaped link, and Button without `href` for an action. Write link text that names the destination; avoid \"here\" or \"more\". Set `external` for a link that leaves the app.",
       "props": [
         {
           "name": "label",
@@ -12955,7 +13043,19 @@
       ],
       "controlled": [],
       "parts": [],
-      "strings": [],
+      "a11y": {
+        "role": "link when href is set; button when it is a click action",
+        "label": "label, or ariaLabel when set. An external link in a new tab announces link.opens-in-new-tab.",
+        "state": "current sets aria-current to currentType. disabled sets aria-disabled and removes the link from the tab order."
+      },
+      "keyboard": [
+        {
+          "keys": "Enter",
+          "action": "activate",
+          "note": "Follows the link, or fires click for an action."
+        }
+      ],
+      "strings": ["link.opens-in-new-tab"],
       "theme": {
         "slots": ["root", "label", "leadingIcon", "trailingIcon", "externalHint"],
         "base": {
@@ -13623,7 +13723,8 @@
         "slint": "planned"
       },
       "excluded": null,
-      "description": "A value within a known range (native meter semantics). The web component currently has no props; this is the canonical API both sides must implement (owner decision, see review).",
+      "description": "A value within a known range (native meter semantics): a measurement such as disk use or a score, not a task in progress.",
+      "guidance": "Use Meter for a measurement inside a known range, such as disk use out of its capacity or a score out of five. A meter shows a current state, not a task in progress; use Progress for tasks. Put a visible label with the unit next to the meter.",
       "props": [
         {
           "name": "value",
@@ -13655,13 +13756,33 @@
       "events": [],
       "controlled": [],
       "parts": [],
+      "a11y": {
+        "role": "meter",
+        "label": "A visible label names the measurement. The meter exposes value, min and max.",
+        "state": ""
+      },
+      "keyboard": [],
       "strings": [],
       "theme": {
-        "slots": ["root"],
-        "base": {},
-        "variants": {},
-        "compoundVariants": [],
-        "defaultVariants": {}
+        "slots": ["root", "indicator"],
+        "base": {
+          "root": "relative w-full overflow-hidden rounded-full bg-muted h-2",
+          "indicator": "h-full w-[var(--rl-meter)] rounded-full bg-tone transition-all duration-300 ease-in-out"
+        },
+        "variants": {
+          "color": "auto"
+        },
+        "compoundVariants": [
+          {
+            "color": "neutral",
+            "class": {
+              "indicator": "bg-ink"
+            }
+          }
+        ],
+        "defaultVariants": {
+          "color": "primary"
+        }
       },
       "seed": {
         "slintProps": [],
@@ -15376,6 +15497,7 @@
       },
       "excluded": null,
       "description": "A determinate or indeterminate progress bar.",
+      "guidance": "Use Progress for a task with a known length, such as an upload or an import. Set `indeterminate` when the length is unknown. Use Spinner for a small inline wait. Name the bar with visible text beside it, such as \"Uploading, 40%\".",
       "props": [
         {
           "name": "value",
@@ -15413,6 +15535,12 @@
       "events": [],
       "controlled": [],
       "parts": [],
+      "a11y": {
+        "role": "progressbar",
+        "label": "Visible text next to the bar names the task. The bar exposes aria-valuemin, aria-valuemax and aria-valuenow; aria-valuenow is absent when indeterminate.",
+        "state": ""
+      },
+      "keyboard": [],
       "strings": [],
       "theme": {
         "slots": ["root", "indicator"],
@@ -16713,6 +16841,7 @@
       },
       "excluded": null,
       "description": "A rule between content, optionally with a label, icon or avatar in the middle. Decorative by default.",
+      "guidance": "Use Separator to divide regions of content. It is decorative by default, so screen readers skip it; set `decorative` false only when the rule divides two regions a user must tell apart. A label or icon in the middle names the section that follows. For a menu divider inside a dropdown, use the menu's own separator row instead.",
       "props": [
         {
           "name": "orientation",
@@ -16780,6 +16909,12 @@
       "events": [],
       "controlled": [],
       "parts": [],
+      "a11y": {
+        "role": "separator when not decorative (aria-orientation set); none when decorative",
+        "label": "The label text names the rule when it is not decorative.",
+        "state": "Decorative separators are hidden from assistive tech."
+      },
+      "keyboard": [],
       "strings": [],
       "theme": {
         "slots": ["root", "border", "container", "icon", "avatar", "label"],
@@ -16815,10 +16950,10 @@
               "label": "text-sm"
             },
             "lg": {
-              "label": ""
+              "label": "text-base"
             },
             "xl": {
-              "label": ""
+              "label": "text-lg"
             }
           },
           "position": {
@@ -17630,6 +17765,7 @@
       },
       "excluded": null,
       "description": "A placeholder block shown while content loads. With children, it masks them until `loading` is false.",
+      "guidance": "Use Skeleton to hold the shape of content that is still loading, so the layout does not jump when it arrives. Match the placeholder to the final content's size and shape. With children, set `loading` to false when the content is ready. Mark the loading region with aria-busy and announce the result in text where it matters.",
       "props": [
         {
           "name": "loading",
@@ -17662,6 +17798,12 @@
       "events": [],
       "controlled": [],
       "parts": [],
+      "a11y": {
+        "role": "none; the placeholder is decorative",
+        "label": "The masked children stay in the accessibility tree only when loading is false. While loading, the region is busy: the caller sets aria-busy.",
+        "state": ""
+      },
+      "keyboard": [],
       "strings": [],
       "theme": {
         "slots": ["root", "container", "content", "overlay", "shimmer", "highlight"],
@@ -18070,6 +18212,7 @@
       },
       "excluded": null,
       "description": "An indeterminate loading indicator.",
+      "guidance": "Use Spinner for work with no known length, next to the thing that is loading. Show a text status beside it so the wait has a name. Use Progress when the length is known. Do not use a Spinner as the only loading sign for a whole page; use Skeleton for content areas.",
       "props": [
         {
           "name": "size",
@@ -18089,6 +18232,12 @@
       "events": [],
       "controlled": [],
       "parts": [],
+      "a11y": {
+        "role": "none; the spinner is decorative",
+        "label": "The caller names the wait in visible text or a status region.",
+        "state": ""
+      },
+      "keyboard": [],
       "strings": [],
       "theme": {
         "slots": ["root"],
@@ -20939,6 +21088,7 @@
       },
       "excluded": null,
       "description": "Short text shown on hover or focus of its trigger.",
+      "guidance": "Use Tooltip for a short hint about an icon or control, such as the name of an icon-only button. A tooltip is not the control's only name and is not read until the user hovers or focuses. Do not put links, forms or essential information in a tooltip; use Popover for content the user must read or act on.",
       "props": [
         {
           "name": "body",
@@ -20993,10 +21143,29 @@
         }
       ],
       "parts": [],
+      "a11y": {
+        "role": "tooltip on the content element",
+        "label": "The trigger is described by the tooltip text while it is open. The trigger must still have its own accessible name.",
+        "state": "Opens on hover and on focus of the trigger; closes on blur or pointer leave."
+      },
+      "keyboard": [
+        {
+          "keys": "Tab",
+          "action": "focus",
+          "note": "Focusing the trigger opens the tooltip."
+        },
+        {
+          "keys": "Escape",
+          "action": "close",
+          "note": "Closes an open tooltip without moving focus."
+        }
+      ],
       "strings": [],
       "theme": {
-        "slots": ["root", "trigger", "content", "body"],
+        "slots": ["root", "trigger", "content", "body", "shortcut", "shortcutKey"],
         "base": {
+          "shortcut": "inline-flex items-center gap-1 ms-2 opacity-70",
+          "shortcutKey": "inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-sm ring ring-inset ring-on-accent/25 text-[10px] font-medium uppercase leading-none",
           "root": "relative inline-block",
           "content": [
             "absolute z-50 overflow-hidden rounded-md bg-ink text-on-accent shadow-md animate-in fade-in-0 zoom-in-95",

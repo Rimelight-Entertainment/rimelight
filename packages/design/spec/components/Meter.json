@@ -6,7 +6,8 @@
     "slint": "planned"
   },
   "excluded": null,
-  "description": "A value within a known range (native meter semantics). The web component currently has no props; this is the canonical API both sides must implement (owner decision, see review).",
+  "description": "A value within a known range (native meter semantics): a measurement such as disk use or a score, not a task in progress.",
+  "guidance": "Use Meter for a measurement inside a known range, such as disk use out of its capacity or a score out of five. A meter shows a current state, not a task in progress; use Progress for tasks. Put a visible label with the unit next to the meter.",
   "props": [
     {
       "name": "value",
@@ -38,13 +39,33 @@
   "events": [],
   "controlled": [],
   "parts": [],
+  "a11y": {
+    "role": "meter",
+    "label": "A visible label names the measurement. The meter exposes value, min and max.",
+    "state": ""
+  },
+  "keyboard": [],
   "strings": [],
   "theme": {
-    "slots": ["root"],
-    "base": {},
-    "variants": {},
-    "compoundVariants": [],
-    "defaultVariants": {}
+    "slots": ["root", "indicator"],
+    "base": {
+      "root": "relative w-full overflow-hidden rounded-full bg-muted h-2",
+      "indicator": "h-full w-[var(--rl-meter)] rounded-full bg-tone transition-all duration-300 ease-in-out"
+    },
+    "variants": {
+      "color": "auto"
+    },
+    "compoundVariants": [
+      {
+        "color": "neutral",
+        "class": {
+          "indicator": "bg-ink"
+        }
+      }
+    ],
+    "defaultVariants": {
+      "color": "primary"
+    }
   },
   "seed": {
     "slintProps": [],

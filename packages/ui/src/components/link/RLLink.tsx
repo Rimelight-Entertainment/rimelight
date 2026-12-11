@@ -38,6 +38,7 @@ export const RLLink: Component<RLLinkProps> = (props) => {
     <Tag
       class={classes().root}
       data-slot="root"
+      data-part="root"
       data-theme={theme()}
       href={attrs().href}
       target={attrs().target}
@@ -51,7 +52,7 @@ export const RLLink: Component<RLLinkProps> = (props) => {
         fallback={
           <Show when={props.leadingIcon}>
             {(iconName) => (
-              <span class={classes().leadingIcon} data-slot="leading-icon">
+              <span class={classes().leadingIcon} data-slot="leading-icon" data-part="leadingIcon">
                 <RLIcon name={iconName()} size="sm" aria-hidden="true" />
               </span>
             )}
@@ -66,7 +67,7 @@ export const RLLink: Component<RLLinkProps> = (props) => {
         fallback={
           <Show when={props.label}>
             {(label) => (
-              <span class={classes().label} data-slot="label">
+              <span class={classes().label} data-slot="label" data-part="label">
                 {label()}
               </span>
             )}
@@ -81,7 +82,7 @@ export const RLLink: Component<RLLinkProps> = (props) => {
         fallback={
           <Show when={attrs().showTrailingIcon}>
             {(iconName) => (
-              <span class={classes().trailingIcon} data-slot="trailing-icon">
+              <span class={classes().trailingIcon} data-slot="trailing-icon" data-part="trailingIcon">
                 <RLIcon name={iconName()} size="sm" aria-hidden="true" />
               </span>
             )}
@@ -92,7 +93,7 @@ export const RLLink: Component<RLLinkProps> = (props) => {
       </Show>
 
       <Show when={attrs().isExternal && attrs().target === "_blank" && !props["aria-label"]}>
-        <span class={classes().externalHint} data-slot="external-hint">
+        <span class={classes().externalHint} data-slot="external-hint" data-part="externalHint">
           {uiT("link.opens-in-new-tab")}
         </span>
       </Show>

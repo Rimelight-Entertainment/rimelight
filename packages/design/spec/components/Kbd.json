@@ -7,6 +7,7 @@
   },
   "excluded": null,
   "description": "A keyboard key or shortcut. Content is the key text, for example \"Ctrl\" then \"K\" as separate Kbd elements.",
+  "guidance": "Use Kbd to show a keyboard key or shortcut, one Kbd per key, for example Ctrl then K. Write key names as the platform shows them (Ctrl, Cmd, Shift, Esc). Kbd is display only; it does not bind a key. Bind shortcuts in the app and show them with Kbd.",
   "props": [
     {
       "name": "variant",
@@ -33,12 +34,18 @@
   "slots": [
     {
       "name": "children",
-      "description": "The key text. The Slint keys list is replaced by children (review)."
+      "description": "The key name, one key per Kbd element. On Slint, the keys list is the same thing as a sequence of Kbd elements."
     }
   ],
   "events": [],
   "controlled": [],
   "parts": [],
+  "a11y": {
+    "role": "none; the kbd element is read as its key name",
+    "label": "The text is the key name.",
+    "state": ""
+  },
+  "keyboard": [],
   "strings": [],
   "theme": {
     "slots": ["root"],

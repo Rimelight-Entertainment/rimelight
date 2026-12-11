@@ -1,11 +1,8 @@
 import type { Component } from "solid-js";
-import type { JSX } from "@solidjs/web";
-import { createMemo, createSignal, Show } from "solid-js";
+import { createSignal, Show } from "solid-js";
 import type { RLAvatarProps } from "./avatar.types";
 import { RLAvatarTheme } from "../../themes.generated";
 import { RLIcon } from "../icon/RLIcon";
-import { RLChip } from "../chip/RLChip";
-import type { RLChipProps } from "../chip/chip.types";
 import { renderSlot } from "../../slot";
 
 /**
@@ -33,7 +30,6 @@ const OMIT_KEYS = [
   "indicatorColor",
   "badge",
   "badgeColor",
-  "position",
   "loading",
   "referrerpolicy",
   "crossorigin",
@@ -57,6 +53,7 @@ export const RLAvatar: Component<RLAvatarProps> = (props) => {
 
   const hasImage = () => Boolean(props.src && !imageError());
   const fallbackText = () => props.text || getInitials(props.alt);
+  const hasBadge = () => Boolean(props.badge || slots.badgeSlot());
 
   const renderIcon = () => (
     <Show
@@ -64,7 +61,13 @@ export const RLAvatar: Component<RLAvatarProps> = (props) => {
       fallback={
         <Show when={props.icon}>
           {(icon) => (
-            <RLIcon name={icon()} class={classes().icon} data-slot="icon" aria-hidden="true" />
+            <RLIcon
+              name={icon()}
+              class={classes().icon}
+              data-slot="icon"
+              data-part="icon"
+              aria-hidden="true"
+            />
           )}
         </Show>
       }
@@ -74,7 +77,7 @@ export const RLAvatar: Component<RLAvatarProps> = (props) => {
   );
 
   const renderFallback = () => (
-    <span class={classes().fallback} data-slot="fallback">
+    <span class={classes().fallback} data-slot="fallback" data-part="fallback">
       <Show
         when={slots.fallbackSlot()}
         fallback={
@@ -84,7 +87,13 @@ export const RLAvatar: Component<RLAvatarProps> = (props) => {
               <Show
                 when={fallbackText()}
                 fallback={
-                  <RLIcon name="user" class={classes().icon} data-slot="icon" aria-hidden="true" />
+                  <RLIcon
+                    name="user"
+                    class={classes().icon}
+                    data-slot="icon"
+                    data-part="icon"
+                    aria-hidden="true"
+                  />
                 }
               >
                 {fallbackText()}
@@ -101,94 +110,73 @@ export const RLAvatar: Component<RLAvatarProps> = (props) => {
   );
 
   const renderBadge = () => (
-    <span class={classes().badge} data-slot="badge">
+    <span class={classes().badge} data-slot="badge" data-part="badge">
       <Show when={slots.badgeSlot()} fallback={props.badge}>
         {renderSlot(slots.badgeSlot())}
       </Show>
     </span>
   );
 
-  const chipConfig = createMemo(() => {
-    const hasBadge = Boolean(props.badge || slots.badgeSlot());
-    if (!hasBadge && !props.indicator) return null;
-
-    const config: Partial<RLChipProps> = { inset: true };
-
-    if (hasBadge) {
-      config.position = props.position ?? "bottom-right";
-      if (props.badgeColor) config.color = props.badgeColor;
-      config.labelSlot = renderBadge;
-    } else {
-      config.position = props.indicatorPosition ?? "top-right";
-      config.color = props.indicatorColor ?? "primary";
-      config.text = props.indicator;
-    }
-
-    return config;
-  });
-
-  const Chipped = (chipProps: { children: JSX.Element }) => (
-    <Show when={chipConfig()} fallback={chipProps.children}>
-      {(cfg) => (
-        <RLChip size={props.size} {...cfg()}>
-          {chipProps.children}
-        </RLChip>
-      )}
-    </Show>
+  const renderIndicator = () => (
+    <span class={classes().indicator} data-slot="indicator" data-part="indicator">
+      {props.indicator}
+    </span>
   );
 
   const Root = (rootArgs: { theme: RLAvatarProps["theme"] }) => (
-    <Chipped>
-      <Tag
-        data-slot="root"
-        data-theme={rootArgs.theme}
-        class={classes().root}
-        aria-label={props.title || props.alt}
-        role={props.title || (!hasImage() && props.alt) ? "img" : undefined}
-        {...rest}
+    <Tag
+      data-slot="root"
+      data-part="root"
+      data-theme={rootArgs.theme}
+      class={classes().root}
+      aria-label={props.title || props.alt}
+      role={props.title || (!hasImage() && props.alt) ? "img" : undefined}
+      {...rest}
+    >
+      <Show
+        when={children()}
+        fallback={
+          <Show when={hasImage()} fallback={renderFallback()}>
+            <img
+              src={props.src}
+              alt={props.alt ?? ""}
+              class={classes().image}
+              data-slot="image"
+              data-part="image"
+              loading={props.loading}
+              referrerpolicy={props.referrerpolicy || undefined}
+              crossorigin={props.crossorigin || undefined}
+              decoding={props.decoding}
+              height={props.height}
+              width={props.width}
+              sizes={props.sizes}
+              srcset={props.srcset}
+              usemap={props.usemap}
+              onError={() => setImageError(true)}
+              {...props.imgProps}
+            />
+          </Show>
+        }
       >
-        <Show
-          when={children()}
-          fallback={
-            <Show when={hasImage()} fallback={renderFallback()}>
-              <img
-                src={props.src}
-                alt={props.alt ?? ""}
-                class={classes().image}
-                data-slot="image"
-                loading={props.loading}
-                referrerpolicy={props.referrerpolicy || undefined}
-                crossorigin={props.crossorigin || undefined}
-                decoding={props.decoding}
-                height={props.height}
-                width={props.width}
-                sizes={props.sizes}
-                srcset={props.srcset}
-                usemap={props.usemap}
-                onError={() => setImageError(true)}
-                {...props.imgProps}
-              />
-            </Show>
-          }
-        >
-          {children()}
-        </Show>
-      </Tag>
-    </Chipped>
+        {children()}
+      </Show>
+      <Show when={hasBadge()}>{renderBadge()}</Show>
+      <Show when={props.indicator}>{renderIndicator()}</Show>
+    </Tag>
   );
 
   return (
     <Show when={props.title || props.subtitle} fallback={<Root theme={theme()} />}>
-      <div class={classes().wrapper} data-slot="wrapper">
+      <div class={classes().wrapper} data-slot="wrapper" data-part="wrapper">
         <Root theme={theme()} />
-        <div class={classes().text} data-slot="text">
+        <div class={classes().text} data-slot="text" data-part="text">
           <Show when={props.title}>
-            <span class={classes().title} data-slot="title">
+            <span class={classes().title} data-slot="title" data-part="title">
               {props.title}
             </span>
           </Show>
           <Show when={props.subtitle}>
-            <span class={classes().subtitle} data-slot="subtitle">
+            <span class={classes().subtitle} data-slot="subtitle" data-part="subtitle">
               {props.subtitle}
             </span>
           </Show>

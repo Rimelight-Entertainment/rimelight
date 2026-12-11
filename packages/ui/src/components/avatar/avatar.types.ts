@@ -32,7 +32,6 @@ export type RLAvatarProps = InferThemeProps<typeof RLAvatarTheme> & {
   text?: string | undefined;
   /**
    * Short text bubble on a corner of the avatar, for example a count or a role. Empty shows none.
-   * Badge takes the corner when `badge` is set.
    * @default undefined
    */
   indicator?: string | undefined;
@@ -52,15 +51,10 @@ export type RLAvatarProps = InferThemeProps<typeof RLAvatarTheme> & {
    */
   badge?: boolean | string | number | undefined;
   /**
-   * Badge color. Forwarded to the chip.
+   * Badge color.
    * @default undefined
    */
   badgeColor?: string | undefined;
-  /**
-   * Corner of the avatar where the badge is placed.
-   * @default "bottom-right"
-   */
-  position?: "top-right" | "bottom-right" | "top-left" | "bottom-left" | undefined;
   /**
    * Image loading strategy.
    * @default undefined
@@ -133,7 +127,7 @@ export type RLAvatarProps = InferThemeProps<typeof RLAvatarTheme> & {
    */
   fallbackSlot?: SlotRenderer;
   /**
-   * Custom badge content rendered inside the chip. Replaces `badge` text.
+   * Custom badge content rendered in the badge corner. Replaces `badge` text.
    * @default undefined
    */
   badgeSlot?: SlotRenderer;

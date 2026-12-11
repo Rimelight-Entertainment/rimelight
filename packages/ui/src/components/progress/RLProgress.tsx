@@ -17,6 +17,7 @@ export const RLProgress: Component<RLProgressProps> = (props) => {
     <Tag
       class={classes().root}
       data-slot="root"
+      data-part="root"
       data-theme={theme()}
       role="progressbar"
       aria-valuemin={0}
@@ -28,6 +29,7 @@ export const RLProgress: Component<RLProgressProps> = (props) => {
         class={classes().indicator}
         style={{ "--rl-progress": `${progress().percent}%` }}
         data-slot="indicator"
+        data-part="indicator"
       />
       {children()}
     </Tag>

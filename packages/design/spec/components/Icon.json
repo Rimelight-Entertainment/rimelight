@@ -7,6 +7,7 @@
   },
   "excluded": null,
   "description": "An icon from the shared collections, drawn at a token size. Decorative by default (hidden from assistive tech).",
+  "guidance": "Use Icon for a standalone icon. Inside Button, Link, Badge and Avatar, use their icon props instead. An icon is decorative: put its meaning in visible text or in the parent's accessible name.",
   "props": [
     {
       "name": "name",
@@ -26,6 +27,12 @@
   "events": [],
   "controlled": [],
   "parts": [],
+  "a11y": {
+    "role": "none; always aria-hidden",
+    "label": "Decorative. An icon that carries meaning alone needs a label on its parent (Button ariaLabel or tooltip).",
+    "state": ""
+  },
+  "keyboard": [],
   "strings": [],
   "theme": {
     "slots": ["root"],

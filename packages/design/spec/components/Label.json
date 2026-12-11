@@ -7,6 +7,7 @@
   },
   "excluded": null,
   "description": "A text label bound to a form control by id.",
+  "guidance": "Use Label for text that names a form control. Set `for` to the control's id so the name reaches assistive tech. A field with its own label should use FormField or the control's label prop instead of a bare Label.",
   "props": [
     {
       "name": "for",
@@ -19,6 +20,12 @@
       "type": "size",
       "default": "md",
       "description": "Size token."
+    },
+    {
+      "name": "disabled",
+      "type": "bool",
+      "default": false,
+      "description": "Dims the label to match a disabled control."
     }
   ],
   "model": [],
@@ -31,6 +38,12 @@
   "events": [],
   "controlled": [],
   "parts": [],
+  "a11y": {
+    "role": "none; the native label element names its control",
+    "label": "The label text is the control's accessible name, linked by `for`.",
+    "state": "disabled sets data-disabled for styling."
+  },
+  "keyboard": [],
   "strings": [],
   "theme": {
     "slots": ["root"],

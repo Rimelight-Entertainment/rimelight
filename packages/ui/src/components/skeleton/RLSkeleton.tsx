@@ -51,6 +51,7 @@ export const RLSkeleton: Component<RLSkeletonProps> = (props) => {
     <Tag
       class={rootClass()}
       data-slot="root"
+      data-part={hasChildren() ? "container" : "root"}
       data-theme={theme()}
       data-loading={isMasking() ? "" : undefined}
       {...rest}
@@ -62,18 +63,20 @@ export const RLSkeleton: Component<RLSkeletonProps> = (props) => {
           }}
           class={classes().content}
           data-slot="content"
+          data-part="content"
           aria-hidden="true"
         >
           {/* Content marked `data-skeleton-ignore` keeps its look: the content slot hides everything else while loading. */}
           <style>{"[data-skeleton-ignore]{visibility:visible}"}</style>
           {children()}
         </div>
-        <div class={classes().overlay} data-slot="overlay">
+        <div class={classes().overlay} data-slot="overlay" data-part="overlay">
           <For each={rects()}>
             {(rect) => (
               <div
                 class={classes().shimmer}
                 data-slot="shimmer"
+                data-part="shimmer"
                 style={{
                   "--rl-skel-x": `${rect.x}px`,
                   "--rl-skel-y": `${rect.y}px`,
@@ -82,7 +85,7 @@ export const RLSkeleton: Component<RLSkeletonProps> = (props) => {
                   "--rl-skel-r": borderRadiusOf(rect),
                 }}
               >
-                <div class={classes().highlight} data-slot="highlight" />
+                <div class={classes().highlight} data-slot="highlight" data-part="highlight" />
               </div>
             )}
           </For>

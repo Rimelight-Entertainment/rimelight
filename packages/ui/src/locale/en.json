@@ -40,6 +40,9 @@
   "link": {
     "opens-in-new-tab": "(opens in a new tab)"
   },
+  "chip": {
+    "remove": "Remove"
+  },
   "error": {
     "status": "HTTP status",
     "home": "Go home",

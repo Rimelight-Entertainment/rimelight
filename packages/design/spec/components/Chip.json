@@ -8,6 +8,7 @@
   },
   "excluded": null,
   "description": "A removable tag: a short label the user can remove, such as a selected filter or an entry in InputTags. Slint Tag is renamed to Chip. A static label is Badge; a corner overlay on an Avatar is Avatar's `indicator`.",
+  "guidance": "Use Chip for a value the user added or can remove: a filter, a recipient, a tag. Handle `remove` by taking the item out of the list; the chip does not remove itself. Use Badge for a count or status that cannot be removed. Keep chip labels short; a long label truncates.",
   "props": [
     {
       "name": "label",
@@ -33,7 +34,7 @@
       "name": "size",
       "type": "size",
       "default": "md",
-      "description": "Height and text size."
+      "description": "Height, padding and text size."
     },
     {
       "name": "removable",
@@ -44,8 +45,8 @@
     {
       "name": "removeLabel",
       "type": "string",
-      "default": "Remove",
-      "description": "Accessible name of the remove button."
+      "default": "",
+      "description": "Accessible name of the remove button. Unset uses the locale string chip.remove."
     },
     {
       "name": "disabled",
@@ -65,113 +66,102 @@
   ],
   "controlled": [],
   "parts": [],
+  "a11y": {
+    "role": "none for the chip; the remove button is a button named by removeLabel",
+    "label": "label is the chip's text. The remove button needs removeLabel or the locale string.",
+    "state": "disabled sets the remove button disabled and removes it from the tab order."
+  },
+  "keyboard": [
+    { "keys": "Tab", "action": "focus", "note": "Moves focus to the remove button when removable and enabled." },
+    { "keys": "Enter Space", "action": "remove", "note": "Activates the remove button and fires remove." }
+  ],
+  "strings": ["chip.remove"],
   "theme": {
-    "slots": ["root", "base", "label"],
+    "slots": ["root", "label", "remove", "removeIcon"],
     "base": {
-      "root": "relative inline-flex items-center justify-center shrink-0",
-      "base": "rounded-full ring-2 ring-default flex items-center justify-center font-medium text-[8px]",
-      "label": "whitespace-nowrap"
+      "root": "inline-flex items-center gap-1 max-w-full align-middle select-none rounded-md font-medium leading-none",
+      "label": "truncate",
+      "remove": "inline-flex items-center justify-center shrink-0 rounded-sm cursor-pointer opacity-75 outline-none hover:opacity-100 focus-visible:ring-2 focus-visible:ring-tone disabled:cursor-not-allowed disabled:opacity-50",
+      "removeIcon": "shrink-0"
     },
     "variants": {
       "color": "auto",
       "variant": {
         "solid": {
-          "base": "bg-tone text-on-accent"
+          "root": "bg-tone text-on-accent"
         },
         "outline": {
-          "base": "bg-transparent text-tone ring-tone"
+          "root": "bg-transparent text-tone ring ring-inset ring-tone/50"
         },
         "soft": {
-          "base": "bg-tone/10 text-tone"
+          "root": "bg-tone/10 text-tone"
         },
         "subtle": {
-          "base": "bg-tone/10 text-tone ring-tone/25"
+          "root": "bg-tone/10 text-tone ring ring-inset ring-tone/25"
         }
       },
       "size": {
         "xs": {
-          "base": "h-1.5 min-w-1.5 p-0.5"
+          "root": "h-5 px-1.5 text-xs"
         },
         "sm": {
-          "base": "h-[7px] min-w-[7px] p-0.5"
+          "root": "h-6 px-2 text-xs"
         },
         "md": {
-          "base": "h-2 min-w-2 text-[8px] p-0.5"
+          "root": "h-7 px-2.5 text-sm"
         },
         "lg": {
-          "base": "h-[9px] min-w-[9px] text-[9px] p-0.5"
+          "root": "h-8 px-3 text-sm"
         },
         "xl": {
-          "base": "h-2.5 min-w-2.5 p-0.5"
+          "root": "h-9 px-3.5 text-base"
         }
       },
-      "position": {
-        "top-right": {
-          "base": "top-0 right-0"
-        },
-        "bottom-right": {
-          "base": "bottom-0 right-0"
-        },
-        "top-left": {
-          "base": "top-0 left-0"
-        },
-        "bottom-left": {
-          "base": "bottom-0 left-0"
+      "disabled": {
+        "true": {
+          "root": "opacity-50 cursor-not-allowed"
         }
-      },
-      "standalone": {
-        "false": {
-          "base": "absolute"
-        }
-      },
-      "inset": {}
+      }
     },
     "compoundVariants": [
       {
         "color": "neutral",
+        "variant": "solid",
         "class": {
-          "base": "bg-ink text-on-accent"
+          "root": "bg-ink text-on-accent"
         }
       },
       {
-        "position": "top-right",
-        "inset": false,
+        "color": "neutral",
+        "variant": "outline",
         "class": {
-          "base": "-translate-y-1/2 translate-x-1/2"
+          "root": "bg-transparent text-default ring ring-inset ring-accented"
         }
       },
       {
-        "position": "bottom-right",
-        "inset": false,
+        "color": "neutral",
+        "variant": "soft",
         "class": {
-          "base": "translate-y-1/2 translate-x-1/2"
+          "root": "bg-elevated text-default"
         }
       },
       {
-        "position": "top-left",
-        "inset": false,
+        "color": "neutral",
+        "variant": "subtle",
         "class": {
-          "base": "-translate-y-1/2 -translate-x-1/2"
-        }
-      },
-      {
-        "position": "bottom-left",
-        "inset": false,
-        "class": {
-          "base": "translate-y-1/2 -translate-x-1/2"
+          "root": "bg-elevated text-default ring ring-inset ring-accented"
         }
       }
     ],
     "defaultVariants": {
-      "size": "md",
+      "variant": "soft",
       "color": "primary",
-      "position": "top-right",
-      "inset": false,
-      "standalone": false
+      "size": "md",
+      "disabled": false
     }
   },
   "seed": {
     "slintProps": ["label", "tone", "removable", "remove-label"],
-    "notes": "Slint Tag renamed to Chip (tone becomes color). The on-sidebar flag is removed (D7). Web Chip was a corner overlay; that behaviour is Avatar's indicator now."
+    "notes": "Slint Tag renamed to Chip (tone becomes color). The on-sidebar flag is removed (D7). The corner overlay this spec used to hold is Avatar's indicator and badge (Avatar theme slots)."
   }
 }

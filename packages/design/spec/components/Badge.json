@@ -7,6 +7,7 @@
   },
   "excluded": null,
   "description": "A short static label or count shown inside another element or on its own. Static only; a status dot is StatusDot.",
+  "guidance": "Use Badge for a short static label or count next to content, such as a count of unread items or a status word. Badge is not interactive. Use Chip for a value the user can remove, StatusDot for presence, and the Avatar badge for a count on a picture.",
   "props": [
     {
       "name": "label",
@@ -75,6 +76,12 @@
   "events": [],
   "controlled": [],
   "parts": [],
+  "a11y": {
+    "role": "none; the text is read in place",
+    "label": "A bare number needs a word nearby (for example \"3 unread\") when the number alone is not clear.",
+    "state": ""
+  },
+  "keyboard": [],
   "strings": [],
   "theme": {
     "slots": [

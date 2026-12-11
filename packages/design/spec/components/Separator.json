@@ -7,6 +7,7 @@
   },
   "excluded": null,
   "description": "A rule between content, optionally with a label, icon or avatar in the middle. Decorative by default.",
+  "guidance": "Use Separator to divide regions of content. It is decorative by default, so screen readers skip it; set `decorative` false only when the rule divides two regions a user must tell apart. A label or icon in the middle names the section that follows. For a menu divider inside a dropdown, use the menu's own separator row instead.",
   "props": [
     {
       "name": "orientation",
@@ -74,6 +75,12 @@
   "events": [],
   "controlled": [],
   "parts": [],
+  "a11y": {
+    "role": "separator when not decorative (aria-orientation set); none when decorative",
+    "label": "The label text names the rule when it is not decorative.",
+    "state": "Decorative separators are hidden from assistive tech."
+  },
+  "keyboard": [],
   "strings": [],
   "theme": {
     "slots": ["root", "border", "container", "icon", "avatar", "label"],
@@ -109,10 +116,10 @@
           "label": "text-sm"
         },
         "lg": {
-          "label": ""
+          "label": "text-base"
         },
         "xl": {
-          "label": ""
+          "label": "text-lg"
         }
       },
       "position": {

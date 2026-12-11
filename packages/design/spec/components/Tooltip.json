@@ -7,6 +7,7 @@
   },
   "excluded": null,
   "description": "Short text shown on hover or focus of its trigger.",
+  "guidance": "Use Tooltip for a short hint about an icon or control, such as the name of an icon-only button. A tooltip is not the control's only name and is not read until the user hovers or focuses. Do not put links, forms or essential information in a tooltip; use Popover for content the user must read or act on.",
   "props": [
     {
       "name": "body",
@@ -61,10 +62,21 @@
     }
   ],
   "parts": [],
+  "a11y": {
+    "role": "tooltip on the content element",
+    "label": "The trigger is described by the tooltip text while it is open. The trigger must still have its own accessible name.",
+    "state": "Opens on hover and on focus of the trigger; closes on blur or pointer leave."
+  },
+  "keyboard": [
+    { "keys": "Tab", "action": "focus", "note": "Focusing the trigger opens the tooltip." },
+    { "keys": "Escape", "action": "close", "note": "Closes an open tooltip without moving focus." }
+  ],
   "strings": [],
   "theme": {
-    "slots": ["root", "trigger", "content", "body"],
+    "slots": ["root", "trigger", "content", "body", "shortcut", "shortcutKey"],
     "base": {
+      "shortcut": "inline-flex items-center gap-1 ms-2 opacity-70",
+      "shortcutKey": "inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-sm ring ring-inset ring-on-accent/25 text-[10px] font-medium uppercase leading-none",
       "root": "relative inline-block",
       "content": [
         "absolute z-50 overflow-hidden rounded-md bg-ink text-on-accent shadow-md animate-in fade-in-0 zoom-in-95",

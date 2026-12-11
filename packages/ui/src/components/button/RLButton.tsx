@@ -13,10 +13,12 @@ import {
 import { uiT } from "../../locale";
 import { RLIcon } from "../icon/RLIcon";
 import { RLAvatar } from "../avatar/RLAvatar";
+import { RLTooltip } from "../tooltip/RLTooltip";
 
 const OMIT_KEYS = [
   "label",
   "icon",
+  "tooltip",
   "avatar",
   "active",
   "leading",
@@ -229,12 +231,13 @@ export const RLButton: Component<ButtonWebProps> = (props) => {
               size={iconSize()}
               class={classes().leadingIcon}
               data-slot="leading-icon"
+              data-part="leadingIcon"
               aria-hidden="true"
             />
           )}
         </Show>
         <Show when={!leadingIconName() && props.avatar && !isLoading()}>
-          <span class={classes().leadingAvatar} data-slot="leading-avatar">
+          <span class={classes().leadingAvatar} data-slot="leading-avatar" data-part="leadingAvatar">
             <RLAvatar {...avatarProps()} class={classes().leadingAvatar} />
           </span>
         </Show>
@@ -248,7 +251,7 @@ export const RLButton: Component<ButtonWebProps> = (props) => {
           props.label !== null
         }
       >
-        <span class={classes().label} data-slot="label">
+        <span class={classes().label} data-slot="label" data-part="label">
           {props.label}
         </span>
       </Show>
@@ -264,6 +267,7 @@ export const RLButton: Component<ButtonWebProps> = (props) => {
               size={iconSize()}
               class={classes().trailingIcon}
               data-slot="trailing-icon"
+              data-part="trailingIcon"
               aria-hidden="true"
             />
           )}
@@ -274,13 +278,13 @@ export const RLButton: Component<ButtonWebProps> = (props) => {
 
   const externalHint = () => (
     <Show when={showExternalHint()}>
-      <span class={classes().externalHint} data-slot="external-hint">
+      <span class={classes().externalHint} data-slot="external-hint" data-part="externalHint">
         {uiT("link.opens-in-new-tab")}
       </span>
     </Show>
   );
 
-  return (
+  const control = () => (
     <Show
       when={isLink()}
       fallback={
@@ -291,7 +295,7 @@ export const RLButton: Component<ButtonWebProps> = (props) => {
           role={isNativeTag() ? undefined : "button"}
           tabindex={isNativeTag() ? undefined : isDisabled() ? -1 : 0}
           class={rootClass()}
-          data-slot="root"
+          data-slot="root" data-part="root"
           data-theme={theme()}
           data-loading={isLoading() ? "" : undefined}
           data-loading-auto={props.loadingAuto ? "" : undefined}
@@ -313,7 +317,7 @@ export const RLButton: Component<ButtonWebProps> = (props) => {
         aria-current={linkAttrs().ariaCurrent}
         tabindex={isDisabled() ? -1 : undefined}
         class={rootClass()}
-        data-slot="root"
+        data-slot="root" data-part="root"
         data-theme={theme()}
         data-loading={isLoading() ? "" : undefined}
         data-loading-auto={props.loadingAuto ? "" : undefined}
@@ -325,6 +329,12 @@ export const RLButton: Component<ButtonWebProps> = (props) => {
         {buttonContent()}
         {externalHint()}
       </LinkTag>
+    </Show>
+  );
+
+  return (
+    <Show when={props.tooltip} fallback={control()}>
+      <RLTooltip body={props.tooltip}>{control()}</RLTooltip>
     </Show>
   );
 };

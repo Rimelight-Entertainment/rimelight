@@ -32,38 +32,39 @@ export const RLSeparator: Component<RLSeparatorProps> = (props) => {
     <Tag
       class={classes().root}
       data-slot="root"
+      data-part="root"
       data-theme={theme()}
       role={isDecorative() ? "none" : "separator"}
       aria-orientation={isDecorative() ? undefined : (props.orientation ?? "horizontal")}
       {...rest}
     >
-      <div class={classes().border} data-slot="border" />
+      <div class={classes().border} data-slot="border" data-part="border" />
 
       <Show when={hasContent()}>
-        <div class={classes().container} data-slot="container">
+        <div class={classes().container} data-slot="container" data-part="container">
           <Show when={hasAvatarSlot()}>{renderSlot(slots.avatarSlot())}</Show>
           <Show when={avatarProps()}>
             {(avatar) => (
-              <RLAvatar size="xs" {...avatar()} class={classes().avatar} data-slot="avatar" />
+              <RLAvatar size="xs" {...avatar()} class={classes().avatar} data-slot="avatar" data-part="avatar" />
             )}
           </Show>
 
           <Show when={hasIconSlot()}>{renderSlot(slots.iconSlot())}</Show>
           <Show when={iconName()}>
             {(icon) => (
-              <span class={classes().icon} data-slot="icon">
+              <span class={classes().icon} data-slot="icon" data-part="icon">
                 <RLIcon name={icon()} />
               </span>
             )}
           </Show>
 
-          <span class={classes().label} data-slot="label">
+          <span class={classes().label} data-slot="label" data-part="label">
             {props.label}
             {children()}
           </span>
         </div>
 
-        <div class={classes().border} data-slot="border" />
+        <div class={classes().border} data-slot="border" data-part="border" />
       </Show>
     </Tag>
   );
