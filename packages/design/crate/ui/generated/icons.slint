@@ -2,6 +2,12 @@
 // The Slint Icons global (README 4.5): the icons native apps use, plus the alias table. icon-for takes
 // set:name (lucide:house, rimelight:fit) or an alias (house); any other name gets the fallback icon.
 
+// One icon an icon picker offers: its name (the key `Icons.icon-for` takes) and its image.
+export struct IconOption {
+    name: string,
+    image: image,
+}
+
 export global Icons {
     out property <image> activity: @image-url("icons/activity.svg");
     out property <image> align-left: @image-url("icons/align-left.svg");
@@ -9,6 +15,7 @@ export global Icons {
     out property <image> archive: @image-url("icons/archive.svg");
     out property <image> arrow-down: @image-url("icons/arrow-down.svg");
     out property <image> arrow-down-a-z: @image-url("icons/arrow-down-a-z.svg");
+    out property <image> arrow-down-left: @image-url("icons/arrow-down-left.svg");
     out property <image> arrow-left: @image-url("icons/arrow-left.svg");
     out property <image> arrow-left-right: @image-url("icons/arrow-left-right.svg");
     out property <image> arrow-right: @image-url("icons/arrow-right.svg");
@@ -31,6 +38,7 @@ export global Icons {
     out property <image> boxes: @image-url("icons/boxes.svg");
     out property <image> briefcase: @image-url("icons/briefcase.svg");
     out property <image> briefcase-business: @image-url("icons/briefcase-business.svg");
+    out property <image> bring-to-front: @image-url("icons/bring-to-front.svg");
     out property <image> brush: @image-url("icons/brush.svg");
     out property <image> bug: @image-url("icons/bug.svg");
     out property <image> building: @image-url("icons/building.svg");
@@ -70,12 +78,15 @@ export global Icons {
     out property <image> concierge-bell: @image-url("icons/concierge-bell.svg");
     out property <image> contact: @image-url("icons/contact.svg");
     out property <image> copy: @image-url("icons/copy.svg");
+    out property <image> copy-plus: @image-url("icons/copy-plus.svg");
     out property <image> credit-card: @image-url("icons/credit-card.svg");
     out property <image> crop: @image-url("icons/crop.svg");
     out property <image> database: @image-url("icons/database.svg");
     out property <image> diamond: @image-url("icons/diamond.svg");
+    out property <image> disc: @image-url("icons/disc.svg");
     out property <image> door-open: @image-url("icons/door-open.svg");
     out property <image> download: @image-url("icons/download.svg");
+    out property <image> dumbbell: @image-url("icons/dumbbell.svg");
     out property <image> ellipsis: @image-url("icons/ellipsis.svg");
     out property <image> ellipsis-vertical: @image-url("icons/ellipsis-vertical.svg");
     out property <image> eraser: @image-url("icons/eraser.svg");
@@ -106,9 +117,11 @@ export global Icons {
     out property <image> folder-search: @image-url("icons/folder-search.svg");
     out property <image> folders: @image-url("icons/folders.svg");
     out property <image> frame: @image-url("icons/frame.svg");
+    out property <image> fullscreen: @image-url("icons/fullscreen.svg");
     out property <image> funnel: @image-url("icons/funnel.svg");
     out property <image> gamepad-2: @image-url("icons/gamepad-2.svg");
     out property <image> gauge: @image-url("icons/gauge.svg");
+    out property <image> gift: @image-url("icons/gift.svg");
     out property <image> git-branch: @image-url("icons/git-branch.svg");
     out property <image> git-merge: @image-url("icons/git-merge.svg");
     out property <image> git-pull-request: @image-url("icons/git-pull-request.svg");
@@ -123,6 +136,7 @@ export global Icons {
     out property <image> hard-drive: @image-url("icons/hard-drive.svg");
     out property <image> hash: @image-url("icons/hash.svg");
     out property <image> headset: @image-url("icons/headset.svg");
+    out property <image> heart: @image-url("icons/heart.svg");
     out property <image> heart-handshake: @image-url("icons/heart-handshake.svg");
     out property <image> highlighter: @image-url("icons/highlighter.svg");
     out property <image> house: @image-url("icons/house.svg");
@@ -151,6 +165,7 @@ export global Icons {
     out property <image> list-tree: @image-url("icons/list-tree.svg");
     out property <image> loader-circle: @image-url("icons/loader-circle.svg");
     out property <image> lock: @image-url("icons/lock.svg");
+    out property <image> lock-open: @image-url("icons/lock-open.svg");
     out property <image> log-out: @image-url("icons/log-out.svg");
     out property <image> mail: @image-url("icons/mail.svg");
     out property <image> map: @image-url("icons/map.svg");
@@ -164,13 +179,16 @@ export global Icons {
     out property <image> message-square-reply: @image-url("icons/message-square-reply.svg");
     out property <image> messages-square: @image-url("icons/messages-square.svg");
     out property <image> mic: @image-url("icons/mic.svg");
+    out property <image> mic-off: @image-url("icons/mic-off.svg");
     out property <image> minimize-2: @image-url("icons/minimize-2.svg");
     out property <image> minus: @image-url("icons/minus.svg");
     out property <image> monitor: @image-url("icons/monitor.svg");
     out property <image> moon: @image-url("icons/moon.svg");
     out property <image> mouse-pointer-2: @image-url("icons/mouse-pointer-2.svg");
+    out property <image> move: @image-url("icons/move.svg");
     out property <image> move-up-right: @image-url("icons/move-up-right.svg");
     out property <image> music: @image-url("icons/music.svg");
+    out property <image> music-2: @image-url("icons/music-2.svg");
     out property <image> network: @image-url("icons/network.svg");
     out property <image> newspaper: @image-url("icons/newspaper.svg");
     out property <image> notebook: @image-url("icons/notebook.svg");
@@ -186,6 +204,7 @@ export global Icons {
     out property <image> pencil: @image-url("icons/pencil.svg");
     out property <image> percent: @image-url("icons/percent.svg");
     out property <image> phone-call: @image-url("icons/phone-call.svg");
+    out property <image> phone-off: @image-url("icons/phone-off.svg");
     out property <image> pie-chart: @image-url("icons/pie-chart.svg");
     out property <image> pin: @image-url("icons/pin.svg");
     out property <image> pipette: @image-url("icons/pipette.svg");
@@ -198,6 +217,7 @@ export global Icons {
     out property <image> presentation: @image-url("icons/presentation.svg");
     out property <image> printer: @image-url("icons/printer.svg");
     out property <image> quote: @image-url("icons/quote.svg");
+    out property <image> radio: @image-url("icons/radio.svg");
     out property <image> receipt: @image-url("icons/receipt.svg");
     out property <image> receipt-text: @image-url("icons/receipt-text.svg");
     out property <image> record: @image-url("icons/record.svg");
@@ -210,6 +230,7 @@ export global Icons {
     out property <image> rotate-ccw: @image-url("icons/rotate-ccw.svg");
     out property <image> rotate-ccw-clock: @image-url("icons/rotate-ccw-clock.svg");
     out property <image> rotate-cw: @image-url("icons/rotate-cw.svg");
+    out property <image> ruler: @image-url("icons/ruler.svg");
     out property <image> save: @image-url("icons/save.svg");
     out property <image> save-as: @image-url("icons/save-as.svg");
     out property <image> scale: @image-url("icons/scale.svg");
@@ -219,6 +240,7 @@ export global Icons {
     out property <image> scroll-text: @image-url("icons/scroll-text.svg");
     out property <image> search: @image-url("icons/search.svg");
     out property <image> send: @image-url("icons/send.svg");
+    out property <image> send-to-back: @image-url("icons/send-to-back.svg");
     out property <image> server-crash: @image-url("icons/server-crash.svg");
     out property <image> server-off: @image-url("icons/server-off.svg");
     out property <image> settings: @image-url("icons/settings.svg");
@@ -242,6 +264,7 @@ export global Icons {
     out property <image> star: @image-url("icons/star.svg");
     out property <image> step-back: @image-url("icons/step-back.svg");
     out property <image> step-forward: @image-url("icons/step-forward.svg");
+    out property <image> sticky-note: @image-url("icons/sticky-note.svg");
     out property <image> sun: @image-url("icons/sun.svg");
     out property <image> table-properties: @image-url("icons/table-properties.svg");
     out property <image> tag: @image-url("icons/tag.svg");
@@ -255,6 +278,7 @@ export global Icons {
     out property <image> tree-palm: @image-url("icons/tree-palm.svg");
     out property <image> triangle-alert: @image-url("icons/triangle-alert.svg");
     out property <image> truck: @image-url("icons/truck.svg");
+    out property <image> tv: @image-url("icons/tv.svg");
     out property <image> type: @image-url("icons/type.svg");
     out property <image> type-mono: @image-url("icons/type-mono.svg");
     out property <image> type-sans: @image-url("icons/type-sans.svg");
@@ -332,6 +356,7 @@ export global Icons {
         if (name == "lucide:archive") { return archive; }
         if (name == "lucide:arrow-down") { return arrow-down; }
         if (name == "lucide:arrow-down-a-z") { return arrow-down-a-z; }
+        if (name == "lucide:arrow-down-left") { return arrow-down-left; }
         if (name == "lucide:arrow-left") { return arrow-left; }
         if (name == "lucide:arrow-left-right") { return arrow-left-right; }
         if (name == "lucide:arrow-right") { return arrow-right; }
@@ -350,6 +375,7 @@ export global Icons {
         if (name == "lucide:boxes") { return boxes; }
         if (name == "lucide:briefcase") { return briefcase; }
         if (name == "lucide:briefcase-business") { return briefcase-business; }
+        if (name == "lucide:bring-to-front") { return bring-to-front; }
         if (name == "lucide:brush") { return brush; }
         if (name == "lucide:bug") { return bug; }
         if (name == "lucide:building") { return building; }
@@ -389,12 +415,15 @@ export global Icons {
         if (name == "lucide:concierge-bell") { return concierge-bell; }
         if (name == "lucide:contact") { return contact; }
         if (name == "lucide:copy") { return copy; }
+        if (name == "lucide:copy-plus") { return copy-plus; }
         if (name == "lucide:credit-card") { return credit-card; }
         if (name == "lucide:crop") { return crop; }
         if (name == "lucide:database") { return database; }
         if (name == "lucide:diamond") { return diamond; }
+        if (name == "lucide:disc") { return disc; }
         if (name == "lucide:door-open") { return door-open; }
         if (name == "lucide:download") { return download; }
+        if (name == "lucide:dumbbell") { return dumbbell; }
         if (name == "lucide:ellipsis") { return ellipsis; }
         if (name == "lucide:ellipsis-vertical") { return ellipsis-vertical; }
         if (name == "lucide:eraser") { return eraser; }
@@ -424,9 +453,11 @@ export global Icons {
         if (name == "lucide:folder-search") { return folder-search; }
         if (name == "lucide:folders") { return folders; }
         if (name == "lucide:frame") { return frame; }
+        if (name == "lucide:fullscreen") { return fullscreen; }
         if (name == "lucide:funnel") { return funnel; }
         if (name == "lucide:gamepad-2") { return gamepad-2; }
         if (name == "lucide:gauge") { return gauge; }
+        if (name == "lucide:gift") { return gift; }
         if (name == "lucide:git-branch") { return git-branch; }
         if (name == "lucide:git-merge") { return git-merge; }
         if (name == "lucide:git-pull-request") { return git-pull-request; }
@@ -441,6 +472,7 @@ export global Icons {
         if (name == "lucide:hard-drive") { return hard-drive; }
         if (name == "lucide:hash") { return hash; }
         if (name == "lucide:headset") { return headset; }
+        if (name == "lucide:heart") { return heart; }
         if (name == "lucide:heart-handshake") { return heart-handshake; }
         if (name == "lucide:highlighter") { return highlighter; }
         if (name == "lucide:house") { return house; }
@@ -468,6 +500,7 @@ export global Icons {
         if (name == "lucide:list-tree") { return list-tree; }
         if (name == "lucide:loader-circle") { return loader-circle; }
         if (name == "lucide:lock") { return lock; }
+        if (name == "lucide:lock-open") { return lock-open; }
         if (name == "lucide:log-out") { return log-out; }
         if (name == "lucide:mail") { return mail; }
         if (name == "lucide:map") { return map; }
@@ -480,13 +513,16 @@ export global Icons {
         if (name == "lucide:message-square-reply") { return message-square-reply; }
         if (name == "lucide:messages-square") { return messages-square; }
         if (name == "lucide:mic") { return mic; }
+        if (name == "lucide:mic-off") { return mic-off; }
         if (name == "lucide:minimize-2") { return minimize-2; }
         if (name == "lucide:minus") { return minus; }
         if (name == "lucide:monitor") { return monitor; }
         if (name == "lucide:moon") { return moon; }
         if (name == "lucide:mouse-pointer-2") { return mouse-pointer-2; }
+        if (name == "lucide:move") { return move; }
         if (name == "lucide:move-up-right") { return move-up-right; }
         if (name == "lucide:music") { return music; }
+        if (name == "lucide:music-2") { return music-2; }
         if (name == "lucide:network") { return network; }
         if (name == "lucide:newspaper") { return newspaper; }
         if (name == "lucide:notebook") { return notebook; }
@@ -502,6 +538,7 @@ export global Icons {
         if (name == "lucide:pencil") { return pencil; }
         if (name == "lucide:percent") { return percent; }
         if (name == "lucide:phone-call") { return phone-call; }
+        if (name == "lucide:phone-off") { return phone-off; }
         if (name == "lucide:pie-chart") { return pie-chart; }
         if (name == "lucide:pin") { return pin; }
         if (name == "lucide:pipette") { return pipette; }
@@ -514,6 +551,7 @@ export global Icons {
         if (name == "lucide:presentation") { return presentation; }
         if (name == "lucide:printer") { return printer; }
         if (name == "lucide:quote") { return quote; }
+        if (name == "lucide:radio") { return radio; }
         if (name == "lucide:receipt") { return receipt; }
         if (name == "lucide:receipt-text") { return receipt-text; }
         if (name == "lucide:redo-2") { return redo-2; }
@@ -524,6 +562,7 @@ export global Icons {
         if (name == "lucide:rotate-ccw") { return rotate-ccw; }
         if (name == "lucide:rotate-ccw-clock") { return rotate-ccw-clock; }
         if (name == "lucide:rotate-cw") { return rotate-cw; }
+        if (name == "lucide:ruler") { return ruler; }
         if (name == "lucide:save") { return save; }
         if (name == "lucide:scale") { return scale; }
         if (name == "lucide:scan") { return scan; }
@@ -532,6 +571,7 @@ export global Icons {
         if (name == "lucide:scroll-text") { return scroll-text; }
         if (name == "lucide:search") { return search; }
         if (name == "lucide:send") { return send; }
+        if (name == "lucide:send-to-back") { return send-to-back; }
         if (name == "lucide:server-crash") { return server-crash; }
         if (name == "lucide:server-off") { return server-off; }
         if (name == "lucide:settings") { return settings; }
@@ -555,6 +595,7 @@ export global Icons {
         if (name == "lucide:star") { return star; }
         if (name == "lucide:step-back") { return step-back; }
         if (name == "lucide:step-forward") { return step-forward; }
+        if (name == "lucide:sticky-note") { return sticky-note; }
         if (name == "lucide:sun") { return sun; }
         if (name == "lucide:table-properties") { return table-properties; }
         if (name == "lucide:tag") { return tag; }
@@ -567,6 +608,7 @@ export global Icons {
         if (name == "lucide:tree-palm") { return tree-palm; }
         if (name == "lucide:triangle-alert") { return triangle-alert; }
         if (name == "lucide:truck") { return truck; }
+        if (name == "lucide:tv") { return tv; }
         if (name == "lucide:type") { return type; }
         if (name == "lucide:undo-2") { return undo-2; }
         if (name == "lucide:upload") { return upload; }

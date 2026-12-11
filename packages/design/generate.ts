@@ -680,7 +680,7 @@ export function generate(sourceText: string, sourceLabel: string = "tokens.json"
   files.set("generated/tokens.css", cssOutput(leaves, ramps, shadeOrder));
   files.set("generated/tokens.json", jsonOutput(colours, others, fontList, sideToRGBA));
   files.set("crate/ui/tokens.slint", slintOutput(leaves));
-  files.set("crate/src/generated.rs", rustOutput(leaves));
+  files.set("crate/src/generated.rs", rustOutput(leaves) + iconSvgRust());
   files.set("generated/contrast.md", contrastOutput(checks));
   for (const [rel, text] of uiDataFiles(root, join(HERE, "spec"))) files.set(rel, text);
   for (const [rel, text] of specFiles(root, join(HERE, "spec"))) files.set(rel, text);
@@ -2719,8 +2719,9 @@ function specFiles(root: any, specDir: string): Map<string, string> {
 // Icons (README 4.5). Own section, hand-written builder (no @iconify/tools, no new dependency).
 //   collection: icons/svg/*.svg -> generated/icons.json (IconifyJSON, prefix rimelight). Non-logo icons obey Lucide's
 //               rules; logo-* icons are multicolour brand logos and keep their colours.
-//   slint:      crate/ui/generated/icons.slint (the Icons global: used icons, icon-for, the alias table) and
+//   slint:      crate/ui/generated/icons.slint (IconOption, the Icons global: used icons, icon-for, the alias table) and
 //               crate/ui/generated/icons/<name>.svg, read from the lucide and rimelight collections.
+//   rust:       icon_svg(name) in crate/src/generated.rs, include_str! of the same SVG files.
 // ---------------------------------------------------------------------------
 
 const ICON_LUCIDE_PIN = "1.2.163";
@@ -2785,6 +2786,7 @@ const ICON_USED: string[] = [
   "archive",
   "arrow-down",
   "arrow-down-a-z",
+  "arrow-down-left",
   "arrow-left",
   "arrow-left-right",
   "arrow-up",
@@ -2800,6 +2802,7 @@ const ICON_USED: string[] = [
   "box",
   "briefcase",
   "briefcase-business",
+  "bring-to-front",
   "brush",
   "building",
   "building-complex",
@@ -2828,11 +2831,14 @@ const ICON_USED: string[] = [
   "concierge-bell",
   "contact",
   "copy",
+  "copy-plus",
   "credit-card",
   "crop",
   "database",
+  "disc",
   "door-open",
   "download",
+  "dumbbell",
   "ellipsis",
   "eraser",
   "block-add-above",
@@ -2849,11 +2855,22 @@ const ICON_USED: string[] = [
   "eye-off",
   "folder-kanban",
   "frame",
+  "fullscreen",
+  "gift",
+  "heart",
   "image-plus",
+  "lock-open",
   "log-out",
   "messages-square",
+  "mic-off",
   "mouse-pointer-2",
+  "move",
+  "music-2",
+  "phone-off",
   "power",
+  "radio",
+  "ruler",
+  "send-to-back",
   "slash",
   "square-check",
   "square-check-big",
@@ -2987,6 +3004,7 @@ const ICON_USED: string[] = [
   "star",
   "step-back",
   "step-forward",
+  "sticky-note",
   "sun",
   "table-properties",
   "tag",
@@ -2999,6 +3017,7 @@ const ICON_USED: string[] = [
   "trash",
   "tree-palm",
   "truck",
+  "tv",
   "type",
   "type-mono",
   "type-sans",
@@ -3242,6 +3261,41 @@ function flattenSet(set: IconSet): Map<string, IconBody> {
   return out;
 }
 
+// The bare icon names that get an SVG file: the used list, the alias targets and the fallback.
+function iconBareNames(): string[] {
+  const used = new Set<string>(ICON_USED);
+  for (const target of Object.values(ICON_ALIASES)) used.add(target.split(":")[1]!);
+  used.add(ICON_FALLBACK.split(":")[1]!);
+  return [...used].sort();
+}
+
+// The Rust icon table (crate/src/generated.rs): icon_svg(name) returns the generated SVG for each name Icons.icon-for
+// resolves by bare name or alias. Unknown names return None (no fallback: callers decide).
+function iconSvgRust(): string {
+  const names = new Map<string, string>();
+  for (const b of iconBareNames()) names.set(b, b);
+  for (const [alias, target] of Object.entries(ICON_ALIASES))
+    names.set(alias, target.split(":")[1]!);
+  const arms = [...names]
+    .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
+    .map(
+      ([key, file]) =>
+        `        ${JSON.stringify(key)} => Some(include_str!("../ui/generated/icons/${file}.svg")),`,
+    );
+  return [
+    "",
+    "/// The generated SVG drawing (crate/ui/generated/icons/<name>.svg) of an icon, by the names Icons.icon-for",
+    "/// resolves: the bare icon names and the semantic aliases. None for any other name.",
+    "pub fn icon_svg(name: &str) -> Option<&'static str> {",
+    "    match name {",
+    ...arms,
+    "        _ => None,",
+    "    }",
+    "}",
+    "",
+  ].join("\n");
+}
+
 // The Slint icon output: the Icons global, and one SVG per used icon. Keys are relative to packages/design.
 function iconOutput(): Map<string, string> {
   const pkg = JSON.parse(readFileSync(join(HERE, "package.json"), "utf8")) as { version: string };
@@ -3270,15 +3324,12 @@ function iconOutput(): Map<string, string> {
     return hits[0]!;
   };
 
-  const used = new Set<string>(ICON_USED);
   for (const [alias, target] of Object.entries(ICON_ALIASES)) {
     resolve(target);
-    used.add(target.split(":")[1]!);
     if (ICON_RESERVED.has(alias)) fail(`icon alias "${alias}" is a Slint keyword`);
   }
   resolve(ICON_FALLBACK);
-  used.add(ICON_FALLBACK.split(":")[1]!);
-  const bare = [...used].sort();
+  const bare = iconBareNames();
   for (const b of bare) {
     if (!/^[a-z][a-z0-9-]*$/.test(b) || ICON_RESERVED.has(b))
       fail(`icon "${b}" cannot be a Slint property name`);
@@ -3302,6 +3353,12 @@ function iconOutput(): Map<string, string> {
       "// generated by packages/design/generate.ts from the Iconify collections and the spec icon aliases, do not edit",
       "// The Slint Icons global (README 4.5): the icons native apps use, plus the alias table. icon-for takes",
       "// set:name (lucide:house, rimelight:fit) or an alias (house); any other name gets the fallback icon.",
+      "",
+      "// One icon an icon picker offers: its name (the key `Icons.icon-for` takes) and its image.",
+      "export struct IconOption {",
+      "    name: string,",
+      "    image: image,",
+      "}",
       "",
       "export global Icons {",
       ...props,
