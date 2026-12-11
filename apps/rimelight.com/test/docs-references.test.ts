@@ -38,6 +38,7 @@ describe("docs build check", () => {
         { type: "ComponentExamples", props: { component: "Button", stories: ["no-such-story"] } },
         { type: "ComponentAnatomy", props: { component: "Button", parts: ["no-such-part"] } },
         { type: "ComponentApi", props: { component: "Button", show: ["noSuchProp"] } },
+        { type: "ComponentApi", props: { component: "Button", hide: ["noSuchHiddenProp"] } },
       ],
       bundle,
     );
@@ -46,6 +47,7 @@ describe("docs build check", () => {
       'ComponentExamples: Button has no story "no-such-story"',
       'ComponentAnatomy: Button has no part "no-such-part"',
       'ComponentApi: Button has no prop "noSuchProp"',
+      'ComponentApi: Button has no prop "noSuchHiddenProp"',
     ]);
   });
 });

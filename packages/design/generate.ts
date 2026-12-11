@@ -8,7 +8,7 @@
 
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
-import { dirname, join, resolve } from "node:path";
+import { dirname, join, relative, resolve } from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
 
@@ -2326,20 +2326,6 @@ function specHandNames(text: string, name: string): Set<string> {
   return names;
 }
 
-// The web types are TypeScript that the repo's formatter (vp fmt) rewrites, so the generated block is formatted
-// before it is written or compared: a union written on one line becomes the formatter's layout. The formatter reads
-// the text from stdin and takes the file path only to pick its config; nothing is written by it.
-function formatTs(abs: string, content: string): string {
-  const r = spawnSync(`pnpm exec vp fmt --stdin-filepath=${JSON.stringify(abs)}`, {
-    cwd: HERE,
-    shell: true,
-    encoding: "utf8",
-    input: content,
-  });
-  if (r.status !== 0) fail(`vp fmt failed for ${abs}: ${r.stderr || r.stdout}`);
-  return r.stdout;
-}
-
 function specWebFiles(
   comps: SpecComponent[],
   ctx: SpecCtx,
@@ -2363,13 +2349,7 @@ function specWebFiles(
         ...(c.types ?? []).map((t) => t.name),
       ])
         if (hand.has(n)) specSkip(`${n} is already exported by the hand-written types`);
-      files.set(
-        `../ui/src/components/${dir}/${dir}.types.ts`,
-        formatTs(
-          join(uiDir, "src", "components", dir, `${dir}.types.ts`),
-          spliceSpecBlock(text, c.name, body),
-        ),
-      );
+      files.set(`../ui/src/components/${dir}/${dir}.types.ts`, spliceSpecBlock(text, c.name, body));
     } catch (e) {
       if (!(e instanceof SpecSkip)) throw e;
       skipped.push(`web ${c.name}: ${e.message}`);
@@ -3495,9 +3475,9 @@ function parseArgs(argv: string[]): Args {
   return args;
 }
 
-// The repo's formatter (vp fmt) owns the layout of the CSS, JSON and Markdown outputs, so the committed files are what
-// the pre-commit hook would produce. Rust and Slint outputs are not formatted by it.
-const FORMATTED = /.(css|json|md)$/;
+// The repo's formatter (vp fmt) owns the layout of the CSS, JSON, Markdown and web TypeScript outputs (the spec blocks
+// in ../ui), so the committed files are what the pre-commit hook would produce. Rust and Slint outputs are not formatted.
+const FORMATTED = /\.(css|json|md|ts)$/;
 
 function writeAll(dir: string, files: Map<string, string> | Array<[string, string]>): string[] {
   const written: string[] = [];
@@ -3510,12 +3490,31 @@ function writeAll(dir: string, files: Map<string, string> | Array<[string, strin
   return written;
 }
 
-function formatFiles(paths: string[]): void {
-  const targets = paths.filter((p) => FORMATTED.test(p));
-  if (targets.length === 0) return;
-  const quoted = targets.map((p) => JSON.stringify(p)).join(" ");
-  const r = spawnSync(`pnpm exec vp fmt ${quoted}`, { cwd: HERE, shell: true, encoding: "utf8" });
-  if (r.status !== 0) fail(`vp fmt failed: ${r.stderr || r.stdout}`);
+// Formats every FORMATTED output in ONE vp fmt call. The outputs are written into a scratch folder inside the package
+// so the repo's formatter config applies; "../ui" paths land inside the scratch folder too. The formatter skips
+// gitignored and dot-folders when scanning, so the scratch folder is a plain name. The formatted text is read back
+// and everything else is returned unchanged. The scratch folder is removed afterwards.
+function formatOutputs(files: Map<string, string>): Map<string, string> {
+  const scratch = join(HERE, "fmt-scratch");
+  const root = join(scratch, "out");
+  rmSync(scratch, { recursive: true, force: true });
+  try {
+    const targets = [...files].filter(([rel]) => FORMATTED.test(rel));
+    if (targets.length === 0) return new Map(files);
+    writeAll(root, targets);
+    // One glob argument over the whole scratch folder, so the command line does not grow with the number of components.
+    const r = spawnSync(`pnpm exec vp fmt ${JSON.stringify(`${relative(HERE, scratch)}/**/*`)}`, {
+      cwd: HERE,
+      shell: true,
+      encoding: "utf8",
+    });
+    if (r.status !== 0) fail(`vp fmt failed: ${r.stderr || r.stdout}`);
+    const out = new Map(files);
+    for (const [rel] of targets) out.set(rel, readFileSync(join(root, rel), "utf8"));
+    return out;
+  } finally {
+    rmSync(scratch, { recursive: true, force: true });
+  }
 }
 
 function main(): void {
@@ -3539,27 +3538,12 @@ function main(): void {
   const summary = `contrast: ${checks.length} checks, ${checks.filter((c) => c.status === "PASS").length} PASS, ${failing.length} FAIL, ${checks.filter((c) => c.status === "EXEMPT").length} EXEMPT`;
 
   if (args.check) {
-    // Generate into a scratch folder inside the package (so the repo's formatter config applies), format, compare.
-    const scratch = join(HERE, ".check");
-    rmSync(scratch, { recursive: true, force: true });
+    const expectedAll = formatOutputs(files);
     const differ: string[] = [];
-    try {
-      // Only the formatted outputs go through the scratch folder. The others are compared in memory, so a check
-      // never writes outside the scratch folder (the web types live under ../ui).
-      formatFiles(
-        writeAll(
-          scratch,
-          [...files].filter(([rel]) => FORMATTED.test(rel)),
-        ),
-      );
-      for (const [rel, content] of files) {
-        const abs = join(args.outDir, rel);
-        const expected = FORMATTED.test(rel) ? readFileSync(join(scratch, rel), "utf8") : content;
-        if (!existsSync(abs)) differ.push(`${rel} (missing)`);
-        else if (readFileSync(abs, "utf8") !== expected) differ.push(`${rel} (differs)`);
-      }
-    } finally {
-      rmSync(scratch, { recursive: true, force: true });
+    for (const [rel, expected] of expectedAll) {
+      const abs = join(args.outDir, rel);
+      if (!existsSync(abs)) differ.push(`${rel} (missing)`);
+      else if (readFileSync(abs, "utf8") !== expected) differ.push(`${rel} (differs)`);
     }
     for (const d of differ) console.error(`out of date: ${d}`);
     for (const c of failing)
@@ -3580,8 +3564,7 @@ function main(): void {
     return;
   }
 
-  const written = writeAll(args.outDir, files);
-  formatFiles(written);
+  const written = writeAll(args.outDir, formatOutputs(files));
   for (const abs of written) console.log(`wrote ${abs}`);
   console.log(summary);
   for (const c of failing)

@@ -85,7 +85,7 @@ function checkComponentBlock(
   }
   if (block.type === "ComponentApi") {
     const propNames = new Set(component.props.map((p) => p.name));
-    for (const prop of names(props["show"])) {
+    for (const prop of [...names(props["show"]), ...names(props["hide"])]) {
       if (!propNames.has(prop)) errors.push(`${block.type}: ${name} has no prop "${prop}"`);
     }
   }
