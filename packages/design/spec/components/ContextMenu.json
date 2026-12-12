@@ -138,7 +138,7 @@
         "focused": "bool",
         "hovered": "bool",
         "pressed": "bool",
-        "focus": "callback()"
+        "restoreFocus": "callback()"
       }
     },
     {

@@ -147,7 +147,7 @@ export interface DropdownMenuProps {
     focused: boolean;
     hovered: boolean;
     pressed: boolean;
-    focus: () => void;
+    restoreFocus: () => void;
   }) => import("@solidjs/web").JSX.Element;
   /**
    * Leading element of each row that has no `iconSlot` and no `icon`. Context: the item.

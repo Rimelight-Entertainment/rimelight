@@ -36,7 +36,7 @@ export interface SettingsModalProps {
     focused: boolean;
     hovered: boolean;
     pressed: boolean;
-    focus: () => void;
+    restoreFocus: () => void;
   }) => import("@solidjs/web").JSX.Element;
   /**
    * The SettingsSection parts.

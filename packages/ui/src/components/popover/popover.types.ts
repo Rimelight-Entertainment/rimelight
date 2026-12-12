@@ -75,7 +75,7 @@ export interface PopoverProps {
     focused: boolean;
     hovered: boolean;
     pressed: boolean;
-    focus: () => void;
+    restoreFocus: () => void;
   }) => import("@solidjs/web").JSX.Element;
   /**
    * Panel content, placed inside the popup (`@children`).

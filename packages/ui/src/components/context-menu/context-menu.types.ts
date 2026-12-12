@@ -408,7 +408,7 @@ export interface ContextMenuProps {
     focused: boolean;
     hovered: boolean;
     pressed: boolean;
-    focus: () => void;
+    restoreFocus: () => void;
   }) => import("@solidjs/web").JSX.Element;
   /**
    * Content in the popup, after the rows, for content that is not a row.

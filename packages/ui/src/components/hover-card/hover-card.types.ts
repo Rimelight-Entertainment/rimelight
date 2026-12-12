@@ -61,7 +61,7 @@ export interface HoverCardProps {
     focused: boolean;
     hovered: boolean;
     pressed: boolean;
-    focus: () => void;
+    restoreFocus: () => void;
   }) => import("@solidjs/web").JSX.Element;
   /**
    * Card content, placed inside the popup.

@@ -16,7 +16,7 @@ export interface SearchDialogProps {
     focused: boolean;
     hovered: boolean;
     pressed: boolean;
-    focus: () => void;
+    restoreFocus: () => void;
   }) => import("@solidjs/web").JSX.Element;
   /**
    * Dialog content: the search field and results.

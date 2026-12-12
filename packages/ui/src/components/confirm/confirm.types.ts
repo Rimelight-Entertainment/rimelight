@@ -219,7 +219,7 @@ export interface ConfirmProps {
     focused: boolean;
     hovered: boolean;
     pressed: boolean;
-    focus: () => void;
+    restoreFocus: () => void;
   }) => import("@solidjs/web").JSX.Element;
   /**
    * Extra body content between the description and the buttons.
