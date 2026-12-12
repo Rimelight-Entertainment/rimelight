@@ -68,7 +68,13 @@ export component SkeletonStory inherits VerticalLayout {
                         alignment: start;
                         Skeleton {
                             loading: false;
-                            Text { text: "Loaded content"; }
+                            Text {
+                                text: "Loaded content";
+                                font-family: Tokens.type-body-family;
+                                font-size: Tokens.type-body-size;
+                                font-weight: Tokens.type-body-weight;
+                                color: Tokens.text-primary;
+                            }
                         }
                     }
                 }

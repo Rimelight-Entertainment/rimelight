@@ -50,7 +50,7 @@ export interface KbdProps {
    */
   ui?: import("../../types").ThemeUI | undefined;
   /**
-   * The key name, one key per Kbd element. On Slint the `keys` array carries the same keys.
+   * The key name, one key per Kbd element. On Slint the `text` prop carries it.
    */
   children?: import("@solidjs/web").JSX.Element | undefined;
 }

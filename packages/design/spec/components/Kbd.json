@@ -51,7 +51,8 @@
   "slots": [
     {
       "name": "children",
-      "description": "The key name, one key per Kbd element. On Slint the `keys` array carries the same keys."
+      "description": "The key name, one key per Kbd element. On Slint the `text` prop carries it.",
+      "slintProp": "text"
     }
   ],
   "events": [],
@@ -143,8 +144,8 @@
   },
   "seed": {
     "slintProps": [
-      "keys"
+      "text"
     ],
-    "notes": "Slint takes keys as an array because Slint cannot split strings."
+    "notes": "Slint takes the key text as the `text` prop, styled by the theme."
   }
 }

@@ -76,6 +76,8 @@ export interface StoryLayout {
   captionGap: number;
   captionType: string;
   captionColor: string;
+  textType: string;
+  textColor: string;
 }
 
 interface DocsBundle {

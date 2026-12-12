@@ -219,6 +219,11 @@ body {
   flex-direction: column;
   align-items: flex-start;
   gap: var(--story-section-gap);
+  color: var(--story-text-color);
+  font-family: var(--story-text-family);
+  font-size: var(--story-text-size);
+  line-height: var(--story-text-line-height);
+  font-weight: var(--story-text-weight);
 }
 
 .gallery-block {

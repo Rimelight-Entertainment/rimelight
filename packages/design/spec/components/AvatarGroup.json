@@ -3,7 +3,7 @@
   "category": null,
   "platforms": {
     "web": "done",
-    "slint": "planned"
+    "slint": "in-progress"
   },
   "excluded": null,
   "description": "A row of overlapping avatars with an overflow count.",

@@ -2024,6 +2024,8 @@ interface SpecComponent {
     kind?: string;
     part?: string;
     context?: Record<string, string>;
+    // Slint only: the string prop that carries the text of this slot (Slint text is styled by the theme, not a child Text).
+    slintProp?: string;
   }>;
   events?: Array<{
     name: string;
@@ -3518,7 +3520,7 @@ const STORY_LAYOUTS = ["row", "column"];
 // The story layout table (SCHEMA.md "Stories", layout constants). One source for both renderers: the Slint story markup
 // is written from it and the web gallery reads it from generated/stories.json and docs.json. Lengths are px.
 // `pagePadding` is the inset of the story card in the stage (applied by the gallery hosts, not by the story markup).
-// A caption is set in the `caption` type style in the `text.muted` colour.
+// A caption is set in the `caption` type style in the `text.muted` colour; stage text in the `body` style in `text.primary`.
 export const STORY_LAYOUT = {
   pagePadding: 24,
   sectionGap: 24,
@@ -3527,6 +3529,10 @@ export const STORY_LAYOUT = {
   captionGap: 6,
   captionType: "caption",
   captionColor: "text.muted",
+  // The text of the stage: child text and slot text that a component does not style. Both renderers set it explicitly
+  // (the web page would inherit 16px, Slint text its own default), so both draw the library's default text size.
+  textType: "body",
+  textColor: "text.primary",
 } as const;
 const STORY_ID = /^[a-z][a-z0-9-]*$/;
 
@@ -3622,6 +3628,7 @@ function storyValue(env: StoryEnv, t: SpecType, v: unknown, where: string): unkn
     if (env.models.has(t)) return storyModel(env, t, v, where);
     const scalar: Record<string, (x: unknown) => boolean> = {
       string: (x) => typeof x === "string",
+      class: (x) => typeof x === "string",
       image: (x) => typeof x === "string",
       icon: (x) => typeof x === "string",
       date: (x) => typeof x === "string",
@@ -3929,7 +3936,7 @@ function storySlintTyped(
       if (v !== "") return fail(`${where}: a non-empty image cannot be written in Slint story markup`);
       return `@image-url("")`;
     }
-    if (t === "string" || t === "icon" || t === "date" || t === "time") return slString(String(v));
+    if (t === "string" || t === "class" || t === "icon" || t === "date" || t === "time") return slString(String(v));
     if (t === "bool" || t === "int" || t === "float") return String(v);
     if (t === "length") return `${v}px`;
     if (t.startsWith("[")) {
@@ -3957,9 +3964,28 @@ function storySlintTyped(
   return fail(`${where}: type ${JSON.stringify(t)} has no Slint form in stories`);
 }
 
+// A plain text child of a story node: in story files it carries the stage text style (STORY_LAYOUT.textType).
+function storySlintText(ctx: StoryCtx, text: string, ind: string): string[] {
+  if (!ctx.placed) return [`${ind}Text { text: ${slString(text)}; }`];
+  ctx.tokens = true;
+  const t = STORY_LAYOUT.textType;
+  return [
+    `${ind}Text {`,
+    `${ind}    text: ${slString(text)};`,
+    `${ind}    font-family: Tokens.type-${t}-family;`,
+    `${ind}    font-size: Tokens.type-${t}-size;`,
+    `${ind}    font-weight: Tokens.type-${t}-weight;`,
+    `${ind}    color: Tokens.${STORY_LAYOUT.textColor.replace(".", "-")};`,
+    `${ind}}`,
+  ];
+}
+
 function storySlintSlot(ctx: StoryCtx, slot: string, val: StoryNode[] | string, pad: string): string[] {
   const name = kebab(slot);
-  if (typeof val === "string") return [`${pad}${name} << Text { text: ${slString(val)}; }`];
+  if (typeof val === "string") {
+    const [first, ...rest] = storySlintText(ctx, val, pad);
+    return [`${pad}${name} << ${(first ?? "").trimStart()}`, ...rest];
+  }
   if (val.length === 1) {
     const [first, ...rest] = storySlintNode(ctx, val[0] as StoryNode, pad);
     return [`${pad}${name} << ${(first ?? "").trimStart()}`, ...rest];
@@ -4032,7 +4058,10 @@ function storySlintNode(ctx: StoryCtx, n: StoryNode, ind: string): string[] {
     lines.push(`${pad}${kebab(k)}: ${value};`);
   }
   for (const [slot, val] of Object.entries(n.slots)) lines.push(...storySlintSlot(ctx, slot, val, pad));
-  if (typeof n.children === "string") lines.push(`${pad}Text { text: ${slString(n.children)}; }`);
+  const textProp = (c.slots ?? []).find((s) => s.name === "children")?.slintProp;
+  if (typeof n.children === "string" && textProp !== undefined)
+    lines.push(`${pad}${kebab(textProp)}: ${slString(n.children)};`);
+  else if (typeof n.children === "string") lines.push(...storySlintText(ctx, n.children, pad));
   else lines.push(...storySlintNodes(ctx, n.children, pad));
   lines.push(`${ind}}`);
   return lines;

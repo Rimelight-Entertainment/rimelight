@@ -263,6 +263,11 @@ export function Stage(props: StageProps) {
         "--story-caption-size": `var(--rl-type-${STORY_LAYOUT.captionType}-font-size)`,
         "--story-caption-line-height": `var(--rl-type-${STORY_LAYOUT.captionType}-line-height)`,
         "--story-caption-weight": `var(--rl-type-${STORY_LAYOUT.captionType}-font-weight)`,
+        "--story-text-family": `var(--rl-type-${STORY_LAYOUT.textType}-font-family)`,
+        "--story-text-size": `calc(var(--rl-type-${STORY_LAYOUT.textType}-font-size) * ${props.options().scale / 100})`,
+        "--story-text-line-height": `var(--rl-type-${STORY_LAYOUT.textType}-line-height)`,
+        "--story-text-weight": `var(--rl-type-${STORY_LAYOUT.textType}-font-weight)`,
+        "--story-text-color": `var(--rl-color-${STORY_LAYOUT.textColor.replace(".", "-")})`,
         "--story-caption-color": `var(--rl-color-${STORY_LAYOUT.captionColor.replace(".", "-")})`,
       }}
     >

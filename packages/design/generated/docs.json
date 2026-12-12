@@ -1371,7 +1371,7 @@
       "category": null,
       "platforms": {
         "web": "done",
-        "slint": "planned"
+        "slint": "in-progress"
       },
       "excluded": null,
       "description": "A row of overlapping avatars with an overflow count.",
@@ -5952,7 +5952,7 @@
       "tier": 1,
       "platforms": {
         "web": "planned",
-        "slint": "planned"
+        "slint": "in-progress"
       },
       "excluded": null,
       "description": "A removable tag: a short label the user can remove, such as a selected filter or an entry in InputTags. Slint Tag is renamed to Chip. A static label is Badge; a corner overlay on an Avatar is Avatar's `indicator`.",
@@ -12534,7 +12534,8 @@
       "slots": [
         {
           "name": "children",
-          "description": "The key name, one key per Kbd element. On Slint the `keys` array carries the same keys."
+          "description": "The key name, one key per Kbd element. On Slint the `text` prop carries it.",
+          "slintProp": "text"
         }
       ],
       "events": [],
@@ -12623,12 +12624,12 @@
         }
       },
       "seed": {
-        "slintProps": ["keys"],
-        "notes": "Slint takes keys as an array because Slint cannot split strings."
+        "slintProps": ["text"],
+        "notes": "Slint takes the key text as the `text` prop, styled by the theme."
       },
       "snippets": {
         "tsx": "<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLKbd>Esc</RLKbd>\n  <RLKbd>Enter</RLKbd>\n  <RLKbd>K</RLKbd>\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLKbd>Ctrl + K</RLKbd>\n  <RLKbd>Ctrl + Shift + P</RLKbd>\n  <RLKbd>Alt + Tab</RLKbd>\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLKbd variant={\"solid\"}>solid</RLKbd>\n  <RLKbd variant={\"outline\"}>outline</RLKbd>\n  <RLKbd variant={\"soft\"}>soft</RLKbd>\n  <RLKbd variant={\"subtle\"}>subtle</RLKbd>\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLKbd size={\"xs\"}>xs</RLKbd>\n  <RLKbd size={\"sm\"}>sm</RLKbd>\n  <RLKbd size={\"md\"}>md</RLKbd>\n  <RLKbd size={\"lg\"}>lg</RLKbd>\n  <RLKbd size={\"xl\"}>xl</RLKbd>\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLKbd color={\"primary\"}>primary</RLKbd>\n  <RLKbd color={\"neutral\"}>neutral</RLKbd>\n  <RLKbd color={\"success\"}>success</RLKbd>\n  <RLKbd color={\"error\"}>error</RLKbd>\n</div>",
-        "slint": "VerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"single keys\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Kbd {\n            Text { text: \"Esc\"; }\n        }\n        Kbd {\n            Text { text: \"Enter\"; }\n        }\n        Kbd {\n            Text { text: \"K\"; }\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"combos\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Kbd {\n            Text { text: \"Ctrl + K\"; }\n        }\n        Kbd {\n            Text { text: \"Ctrl + Shift + P\"; }\n        }\n        Kbd {\n            Text { text: \"Alt + Tab\"; }\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"variants\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Kbd {\n            variant: KbdVariant.solid;\n            Text { text: \"solid\"; }\n        }\n        Kbd {\n            variant: KbdVariant.outline;\n            Text { text: \"outline\"; }\n        }\n        Kbd {\n            variant: KbdVariant.soft;\n            Text { text: \"soft\"; }\n        }\n        Kbd {\n            variant: KbdVariant.subtle;\n            Text { text: \"subtle\"; }\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"sizes\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Kbd {\n            size: Size.xs;\n            Text { text: \"xs\"; }\n        }\n        Kbd {\n            size: Size.sm;\n            Text { text: \"sm\"; }\n        }\n        Kbd {\n            size: Size.md;\n            Text { text: \"md\"; }\n        }\n        Kbd {\n            size: Size.lg;\n            Text { text: \"lg\"; }\n        }\n        Kbd {\n            size: Size.xl;\n            Text { text: \"xl\"; }\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"colors\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Kbd {\n            color: UiPalette.primary;\n            Text { text: \"primary\"; }\n        }\n        Kbd {\n            color: UiPalette.neutral;\n            Text { text: \"neutral\"; }\n        }\n        Kbd {\n            color: UiPalette.success;\n            Text { text: \"success\"; }\n        }\n        Kbd {\n            color: UiPalette.error;\n            Text { text: \"error\"; }\n        }\n    }\n}"
+        "slint": "VerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"single keys\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Kbd {\n            text: \"Esc\";\n        }\n        Kbd {\n            text: \"Enter\";\n        }\n        Kbd {\n            text: \"K\";\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"combos\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Kbd {\n            text: \"Ctrl + K\";\n        }\n        Kbd {\n            text: \"Ctrl + Shift + P\";\n        }\n        Kbd {\n            text: \"Alt + Tab\";\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"variants\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Kbd {\n            variant: KbdVariant.solid;\n            text: \"solid\";\n        }\n        Kbd {\n            variant: KbdVariant.outline;\n            text: \"outline\";\n        }\n        Kbd {\n            variant: KbdVariant.soft;\n            text: \"soft\";\n        }\n        Kbd {\n            variant: KbdVariant.subtle;\n            text: \"subtle\";\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"sizes\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Kbd {\n            size: Size.xs;\n            text: \"xs\";\n        }\n        Kbd {\n            size: Size.sm;\n            text: \"sm\";\n        }\n        Kbd {\n            size: Size.md;\n            text: \"md\";\n        }\n        Kbd {\n            size: Size.lg;\n            text: \"lg\";\n        }\n        Kbd {\n            size: Size.xl;\n            text: \"xl\";\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"colors\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Kbd {\n            color: UiPalette.primary;\n            text: \"primary\";\n        }\n        Kbd {\n            color: UiPalette.neutral;\n            text: \"neutral\";\n        }\n        Kbd {\n            color: UiPalette.success;\n            text: \"success\";\n        }\n        Kbd {\n            color: UiPalette.error;\n            text: \"error\";\n        }\n    }\n}"
       },
       "stories": ["components/kbd"],
       "examples": [
@@ -12637,7 +12638,7 @@
           "variant": "default",
           "title": "Kbd: Default",
           "tsx": "<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLKbd>Esc</RLKbd>\n  <RLKbd>Enter</RLKbd>\n  <RLKbd>K</RLKbd>\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLKbd>Ctrl + K</RLKbd>\n  <RLKbd>Ctrl + Shift + P</RLKbd>\n  <RLKbd>Alt + Tab</RLKbd>\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLKbd variant={\"solid\"}>solid</RLKbd>\n  <RLKbd variant={\"outline\"}>outline</RLKbd>\n  <RLKbd variant={\"soft\"}>soft</RLKbd>\n  <RLKbd variant={\"subtle\"}>subtle</RLKbd>\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLKbd size={\"xs\"}>xs</RLKbd>\n  <RLKbd size={\"sm\"}>sm</RLKbd>\n  <RLKbd size={\"md\"}>md</RLKbd>\n  <RLKbd size={\"lg\"}>lg</RLKbd>\n  <RLKbd size={\"xl\"}>xl</RLKbd>\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLKbd color={\"primary\"}>primary</RLKbd>\n  <RLKbd color={\"neutral\"}>neutral</RLKbd>\n  <RLKbd color={\"success\"}>success</RLKbd>\n  <RLKbd color={\"error\"}>error</RLKbd>\n</div>",
-          "slint": "VerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"single keys\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Kbd {\n            Text { text: \"Esc\"; }\n        }\n        Kbd {\n            Text { text: \"Enter\"; }\n        }\n        Kbd {\n            Text { text: \"K\"; }\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"combos\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Kbd {\n            Text { text: \"Ctrl + K\"; }\n        }\n        Kbd {\n            Text { text: \"Ctrl + Shift + P\"; }\n        }\n        Kbd {\n            Text { text: \"Alt + Tab\"; }\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"variants\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Kbd {\n            variant: KbdVariant.solid;\n            Text { text: \"solid\"; }\n        }\n        Kbd {\n            variant: KbdVariant.outline;\n            Text { text: \"outline\"; }\n        }\n        Kbd {\n            variant: KbdVariant.soft;\n            Text { text: \"soft\"; }\n        }\n        Kbd {\n            variant: KbdVariant.subtle;\n            Text { text: \"subtle\"; }\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"sizes\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Kbd {\n            size: Size.xs;\n            Text { text: \"xs\"; }\n        }\n        Kbd {\n            size: Size.sm;\n            Text { text: \"sm\"; }\n        }\n        Kbd {\n            size: Size.md;\n            Text { text: \"md\"; }\n        }\n        Kbd {\n            size: Size.lg;\n            Text { text: \"lg\"; }\n        }\n        Kbd {\n            size: Size.xl;\n            Text { text: \"xl\"; }\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"colors\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Kbd {\n            color: UiPalette.primary;\n            Text { text: \"primary\"; }\n        }\n        Kbd {\n            color: UiPalette.neutral;\n            Text { text: \"neutral\"; }\n        }\n        Kbd {\n            color: UiPalette.success;\n            Text { text: \"success\"; }\n        }\n        Kbd {\n            color: UiPalette.error;\n            Text { text: \"error\"; }\n        }\n    }\n}"
+          "slint": "VerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"single keys\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Kbd {\n            text: \"Esc\";\n        }\n        Kbd {\n            text: \"Enter\";\n        }\n        Kbd {\n            text: \"K\";\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"combos\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Kbd {\n            text: \"Ctrl + K\";\n        }\n        Kbd {\n            text: \"Ctrl + Shift + P\";\n        }\n        Kbd {\n            text: \"Alt + Tab\";\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"variants\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Kbd {\n            variant: KbdVariant.solid;\n            text: \"solid\";\n        }\n        Kbd {\n            variant: KbdVariant.outline;\n            text: \"outline\";\n        }\n        Kbd {\n            variant: KbdVariant.soft;\n            text: \"soft\";\n        }\n        Kbd {\n            variant: KbdVariant.subtle;\n            text: \"subtle\";\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"sizes\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Kbd {\n            size: Size.xs;\n            text: \"xs\";\n        }\n        Kbd {\n            size: Size.sm;\n            text: \"sm\";\n        }\n        Kbd {\n            size: Size.md;\n            text: \"md\";\n        }\n        Kbd {\n            size: Size.lg;\n            text: \"lg\";\n        }\n        Kbd {\n            size: Size.xl;\n            text: \"xl\";\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"colors\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Kbd {\n            color: UiPalette.primary;\n            text: \"primary\";\n        }\n        Kbd {\n            color: UiPalette.neutral;\n            text: \"neutral\";\n        }\n        Kbd {\n            color: UiPalette.success;\n            text: \"success\";\n        }\n        Kbd {\n            color: UiPalette.error;\n            text: \"error\";\n        }\n    }\n}"
         }
       ]
     },
@@ -12875,7 +12876,8 @@
       "slots": [
         {
           "name": "children",
-          "description": "Label text."
+          "description": "Label text. On Slint the `text` prop carries it.",
+          "slintProp": "text"
         }
       ],
       "events": [],
@@ -12923,7 +12925,7 @@
       },
       "snippets": {
         "tsx": "<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLLabel>Display name</RLLabel>\n  <RLLabel>Username</RLLabel>\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLLabel size={\"xs\"}>Label xs</RLLabel>\n  <RLLabel size={\"sm\"}>Label sm</RLLabel>\n  <RLLabel size={\"md\"}>Label md</RLLabel>\n  <RLLabel size={\"lg\"}>Label lg</RLLabel>\n  <RLLabel size={\"xl\"}>Label xl</RLLabel>\n</div>",
-        "slint": "VerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"content\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Label {\n            Text { text: \"Display name\"; }\n        }\n        Label {\n            Text { text: \"Username\"; }\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"sizes\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Label {\n            size: Size.xs;\n            Text { text: \"Label xs\"; }\n        }\n        Label {\n            size: Size.sm;\n            Text { text: \"Label sm\"; }\n        }\n        Label {\n            size: Size.md;\n            Text { text: \"Label md\"; }\n        }\n        Label {\n            size: Size.lg;\n            Text { text: \"Label lg\"; }\n        }\n        Label {\n            size: Size.xl;\n            Text { text: \"Label xl\"; }\n        }\n    }\n}"
+        "slint": "VerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"content\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Label {\n            text: \"Display name\";\n        }\n        Label {\n            text: \"Username\";\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"sizes\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Label {\n            size: Size.xs;\n            text: \"Label xs\";\n        }\n        Label {\n            size: Size.sm;\n            text: \"Label sm\";\n        }\n        Label {\n            size: Size.md;\n            text: \"Label md\";\n        }\n        Label {\n            size: Size.lg;\n            text: \"Label lg\";\n        }\n        Label {\n            size: Size.xl;\n            text: \"Label xl\";\n        }\n    }\n}"
       },
       "stories": ["components/label"],
       "examples": [
@@ -12932,7 +12934,7 @@
           "variant": "default",
           "title": "Label: Default",
           "tsx": "<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLLabel>Display name</RLLabel>\n  <RLLabel>Username</RLLabel>\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLLabel size={\"xs\"}>Label xs</RLLabel>\n  <RLLabel size={\"sm\"}>Label sm</RLLabel>\n  <RLLabel size={\"md\"}>Label md</RLLabel>\n  <RLLabel size={\"lg\"}>Label lg</RLLabel>\n  <RLLabel size={\"xl\"}>Label xl</RLLabel>\n</div>",
-          "slint": "VerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"content\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Label {\n            Text { text: \"Display name\"; }\n        }\n        Label {\n            Text { text: \"Username\"; }\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"sizes\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Label {\n            size: Size.xs;\n            Text { text: \"Label xs\"; }\n        }\n        Label {\n            size: Size.sm;\n            Text { text: \"Label sm\"; }\n        }\n        Label {\n            size: Size.md;\n            Text { text: \"Label md\"; }\n        }\n        Label {\n            size: Size.lg;\n            Text { text: \"Label lg\"; }\n        }\n        Label {\n            size: Size.xl;\n            Text { text: \"Label xl\"; }\n        }\n    }\n}"
+          "slint": "VerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"content\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Label {\n            text: \"Display name\";\n        }\n        Label {\n            text: \"Username\";\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"sizes\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Label {\n            size: Size.xs;\n            text: \"Label xs\";\n        }\n        Label {\n            size: Size.sm;\n            text: \"Label sm\";\n        }\n        Label {\n            size: Size.md;\n            text: \"Label md\";\n        }\n        Label {\n            size: Size.lg;\n            text: \"Label lg\";\n        }\n        Label {\n            size: Size.xl;\n            text: \"Label xl\";\n        }\n    }\n}"
         }
       ]
     },
@@ -14047,8 +14049,8 @@
         "notes": "Web-only gauge. Slint has no gauge."
       },
       "snippets": {
-        "tsx": "<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLMeter ariaLabel={\"Meter\"} value={0.25} />\n  <RLMeter ariaLabel={\"Meter\"} value={0.5} color={\"success\"} />\n  <RLMeter ariaLabel={\"Meter\"} value={0.9} color={\"error\"} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLMeter ariaLabel={\"Meter\"} value={30} min={10} max={50} />\n</div>",
-        "slint": "VerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"values\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Meter {\n            aria-label: \"Meter\";\n            value: 0.25;\n        }\n        Meter {\n            aria-label: \"Meter\";\n            value: 0.5;\n            color: UiPalette.success;\n        }\n        Meter {\n            aria-label: \"Meter\";\n            value: 0.9;\n            color: UiPalette.error;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"range\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Meter {\n            aria-label: \"Meter\";\n            value: 30;\n            min: 10;\n            max: 50;\n        }\n    }\n}"
+        "tsx": "<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLMeter ariaLabel={\"Meter\"} value={0.25} class={\"w-40\"} />\n  <RLMeter ariaLabel={\"Meter\"} value={0.5} color={\"success\"} class={\"w-40\"} />\n  <RLMeter ariaLabel={\"Meter\"} value={0.9} color={\"error\"} class={\"w-40\"} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLMeter ariaLabel={\"Meter\"} value={30} min={10} max={50} class={\"w-40\"} />\n</div>",
+        "slint": "VerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"values\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Meter {\n            aria-label: \"Meter\";\n            value: 0.25;\n            class: \"w-40\";\n        }\n        Meter {\n            aria-label: \"Meter\";\n            value: 0.5;\n            color: UiPalette.success;\n            class: \"w-40\";\n        }\n        Meter {\n            aria-label: \"Meter\";\n            value: 0.9;\n            color: UiPalette.error;\n            class: \"w-40\";\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"range\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Meter {\n            aria-label: \"Meter\";\n            value: 30;\n            min: 10;\n            max: 50;\n            class: \"w-40\";\n        }\n    }\n}"
       },
       "stories": ["components/meter"],
       "examples": [
@@ -14056,8 +14058,8 @@
           "story": "components/meter",
           "variant": "default",
           "title": "Meter: Default",
-          "tsx": "<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLMeter ariaLabel={\"Meter\"} value={0.25} />\n  <RLMeter ariaLabel={\"Meter\"} value={0.5} color={\"success\"} />\n  <RLMeter ariaLabel={\"Meter\"} value={0.9} color={\"error\"} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLMeter ariaLabel={\"Meter\"} value={30} min={10} max={50} />\n</div>",
-          "slint": "VerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"values\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Meter {\n            aria-label: \"Meter\";\n            value: 0.25;\n        }\n        Meter {\n            aria-label: \"Meter\";\n            value: 0.5;\n            color: UiPalette.success;\n        }\n        Meter {\n            aria-label: \"Meter\";\n            value: 0.9;\n            color: UiPalette.error;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"range\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Meter {\n            aria-label: \"Meter\";\n            value: 30;\n            min: 10;\n            max: 50;\n        }\n    }\n}"
+          "tsx": "<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLMeter ariaLabel={\"Meter\"} value={0.25} class={\"w-40\"} />\n  <RLMeter ariaLabel={\"Meter\"} value={0.5} color={\"success\"} class={\"w-40\"} />\n  <RLMeter ariaLabel={\"Meter\"} value={0.9} color={\"error\"} class={\"w-40\"} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLMeter ariaLabel={\"Meter\"} value={30} min={10} max={50} class={\"w-40\"} />\n</div>",
+          "slint": "VerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"values\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Meter {\n            aria-label: \"Meter\";\n            value: 0.25;\n            class: \"w-40\";\n        }\n        Meter {\n            aria-label: \"Meter\";\n            value: 0.5;\n            color: UiPalette.success;\n            class: \"w-40\";\n        }\n        Meter {\n            aria-label: \"Meter\";\n            value: 0.9;\n            color: UiPalette.error;\n            class: \"w-40\";\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"range\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Meter {\n            aria-label: \"Meter\";\n            value: 30;\n            min: 10;\n            max: 50;\n            class: \"w-40\";\n        }\n    }\n}"
         }
       ]
     },
@@ -15861,8 +15863,8 @@
         "notes": "Same concept."
       },
       "snippets": {
-        "tsx": "<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLProgress ariaLabel={\"Progress\"} value={0} />\n  <RLProgress ariaLabel={\"Progress\"} value={25} max={50} />\n  <RLProgress ariaLabel={\"Progress\"} value={60} />\n  <RLProgress ariaLabel={\"Progress\"} value={100} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLProgress ariaLabel={\"Progress\"} value={60} size={\"xs\"} />\n  <RLProgress ariaLabel={\"Progress\"} value={60} size={\"sm\"} />\n  <RLProgress ariaLabel={\"Progress\"} value={60} size={\"md\"} />\n  <RLProgress ariaLabel={\"Progress\"} value={60} size={\"lg\"} />\n  <RLProgress ariaLabel={\"Progress\"} value={60} size={\"xl\"} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLProgress ariaLabel={\"Progress\"} value={60} color={\"primary\"} />\n  <RLProgress ariaLabel={\"Progress\"} value={60} color={\"success\"} />\n  <RLProgress ariaLabel={\"Progress\"} value={60} color={\"warning\"} />\n  <RLProgress ariaLabel={\"Progress\"} value={60} color={\"error\"} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLProgress ariaLabel={\"Progress\"} indeterminate />\n</div>",
-        "slint": "VerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"values\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Progress {\n            aria-label: \"Progress\";\n            value: 0;\n        }\n        Progress {\n            aria-label: \"Progress\";\n            value: 25;\n            max: 50;\n        }\n        Progress {\n            aria-label: \"Progress\";\n            value: 60;\n        }\n        Progress {\n            aria-label: \"Progress\";\n            value: 100;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"sizes\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Progress {\n            aria-label: \"Progress\";\n            value: 60;\n            size: Size.xs;\n        }\n        Progress {\n            aria-label: \"Progress\";\n            value: 60;\n            size: Size.sm;\n        }\n        Progress {\n            aria-label: \"Progress\";\n            value: 60;\n            size: Size.md;\n        }\n        Progress {\n            aria-label: \"Progress\";\n            value: 60;\n            size: Size.lg;\n        }\n        Progress {\n            aria-label: \"Progress\";\n            value: 60;\n            size: Size.xl;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"colors\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Progress {\n            aria-label: \"Progress\";\n            value: 60;\n            color: UiPalette.primary;\n        }\n        Progress {\n            aria-label: \"Progress\";\n            value: 60;\n            color: UiPalette.success;\n        }\n        Progress {\n            aria-label: \"Progress\";\n            value: 60;\n            color: UiPalette.warning;\n        }\n        Progress {\n            aria-label: \"Progress\";\n            value: 60;\n            color: UiPalette.error;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"indeterminate\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Progress {\n            aria-label: \"Progress\";\n            indeterminate: true;\n        }\n    }\n}"
+        "tsx": "<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLProgress ariaLabel={\"Progress\"} value={0} class={\"w-40\"} />\n  <RLProgress ariaLabel={\"Progress\"} value={25} max={50} class={\"w-40\"} />\n  <RLProgress ariaLabel={\"Progress\"} value={60} class={\"w-40\"} />\n  <RLProgress ariaLabel={\"Progress\"} value={100} class={\"w-40\"} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLProgress ariaLabel={\"Progress\"} value={60} size={\"xs\"} class={\"w-40\"} />\n  <RLProgress ariaLabel={\"Progress\"} value={60} size={\"sm\"} class={\"w-40\"} />\n  <RLProgress ariaLabel={\"Progress\"} value={60} size={\"md\"} class={\"w-40\"} />\n  <RLProgress ariaLabel={\"Progress\"} value={60} size={\"lg\"} class={\"w-40\"} />\n  <RLProgress ariaLabel={\"Progress\"} value={60} size={\"xl\"} class={\"w-40\"} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLProgress ariaLabel={\"Progress\"} value={60} color={\"primary\"} class={\"w-40\"} />\n  <RLProgress ariaLabel={\"Progress\"} value={60} color={\"success\"} class={\"w-40\"} />\n  <RLProgress ariaLabel={\"Progress\"} value={60} color={\"warning\"} class={\"w-40\"} />\n  <RLProgress ariaLabel={\"Progress\"} value={60} color={\"error\"} class={\"w-40\"} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLProgress ariaLabel={\"Progress\"} indeterminate class={\"w-40\"} />\n</div>",
+        "slint": "VerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"values\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Progress {\n            aria-label: \"Progress\";\n            value: 0;\n            class: \"w-40\";\n        }\n        Progress {\n            aria-label: \"Progress\";\n            value: 25;\n            max: 50;\n            class: \"w-40\";\n        }\n        Progress {\n            aria-label: \"Progress\";\n            value: 60;\n            class: \"w-40\";\n        }\n        Progress {\n            aria-label: \"Progress\";\n            value: 100;\n            class: \"w-40\";\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"sizes\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Progress {\n            aria-label: \"Progress\";\n            value: 60;\n            size: Size.xs;\n            class: \"w-40\";\n        }\n        Progress {\n            aria-label: \"Progress\";\n            value: 60;\n            size: Size.sm;\n            class: \"w-40\";\n        }\n        Progress {\n            aria-label: \"Progress\";\n            value: 60;\n            size: Size.md;\n            class: \"w-40\";\n        }\n        Progress {\n            aria-label: \"Progress\";\n            value: 60;\n            size: Size.lg;\n            class: \"w-40\";\n        }\n        Progress {\n            aria-label: \"Progress\";\n            value: 60;\n            size: Size.xl;\n            class: \"w-40\";\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"colors\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Progress {\n            aria-label: \"Progress\";\n            value: 60;\n            color: UiPalette.primary;\n            class: \"w-40\";\n        }\n        Progress {\n            aria-label: \"Progress\";\n            value: 60;\n            color: UiPalette.success;\n            class: \"w-40\";\n        }\n        Progress {\n            aria-label: \"Progress\";\n            value: 60;\n            color: UiPalette.warning;\n            class: \"w-40\";\n        }\n        Progress {\n            aria-label: \"Progress\";\n            value: 60;\n            color: UiPalette.error;\n            class: \"w-40\";\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"indeterminate\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Progress {\n            aria-label: \"Progress\";\n            indeterminate: true;\n            class: \"w-40\";\n        }\n    }\n}"
       },
       "stories": ["components/progress"],
       "examples": [
@@ -15870,8 +15872,8 @@
           "story": "components/progress",
           "variant": "default",
           "title": "Progress: Default",
-          "tsx": "<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLProgress ariaLabel={\"Progress\"} value={0} />\n  <RLProgress ariaLabel={\"Progress\"} value={25} max={50} />\n  <RLProgress ariaLabel={\"Progress\"} value={60} />\n  <RLProgress ariaLabel={\"Progress\"} value={100} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLProgress ariaLabel={\"Progress\"} value={60} size={\"xs\"} />\n  <RLProgress ariaLabel={\"Progress\"} value={60} size={\"sm\"} />\n  <RLProgress ariaLabel={\"Progress\"} value={60} size={\"md\"} />\n  <RLProgress ariaLabel={\"Progress\"} value={60} size={\"lg\"} />\n  <RLProgress ariaLabel={\"Progress\"} value={60} size={\"xl\"} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLProgress ariaLabel={\"Progress\"} value={60} color={\"primary\"} />\n  <RLProgress ariaLabel={\"Progress\"} value={60} color={\"success\"} />\n  <RLProgress ariaLabel={\"Progress\"} value={60} color={\"warning\"} />\n  <RLProgress ariaLabel={\"Progress\"} value={60} color={\"error\"} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLProgress ariaLabel={\"Progress\"} indeterminate />\n</div>",
-          "slint": "VerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"values\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Progress {\n            aria-label: \"Progress\";\n            value: 0;\n        }\n        Progress {\n            aria-label: \"Progress\";\n            value: 25;\n            max: 50;\n        }\n        Progress {\n            aria-label: \"Progress\";\n            value: 60;\n        }\n        Progress {\n            aria-label: \"Progress\";\n            value: 100;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"sizes\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Progress {\n            aria-label: \"Progress\";\n            value: 60;\n            size: Size.xs;\n        }\n        Progress {\n            aria-label: \"Progress\";\n            value: 60;\n            size: Size.sm;\n        }\n        Progress {\n            aria-label: \"Progress\";\n            value: 60;\n            size: Size.md;\n        }\n        Progress {\n            aria-label: \"Progress\";\n            value: 60;\n            size: Size.lg;\n        }\n        Progress {\n            aria-label: \"Progress\";\n            value: 60;\n            size: Size.xl;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"colors\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Progress {\n            aria-label: \"Progress\";\n            value: 60;\n            color: UiPalette.primary;\n        }\n        Progress {\n            aria-label: \"Progress\";\n            value: 60;\n            color: UiPalette.success;\n        }\n        Progress {\n            aria-label: \"Progress\";\n            value: 60;\n            color: UiPalette.warning;\n        }\n        Progress {\n            aria-label: \"Progress\";\n            value: 60;\n            color: UiPalette.error;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"indeterminate\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Progress {\n            aria-label: \"Progress\";\n            indeterminate: true;\n        }\n    }\n}"
+          "tsx": "<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLProgress ariaLabel={\"Progress\"} value={0} class={\"w-40\"} />\n  <RLProgress ariaLabel={\"Progress\"} value={25} max={50} class={\"w-40\"} />\n  <RLProgress ariaLabel={\"Progress\"} value={60} class={\"w-40\"} />\n  <RLProgress ariaLabel={\"Progress\"} value={100} class={\"w-40\"} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLProgress ariaLabel={\"Progress\"} value={60} size={\"xs\"} class={\"w-40\"} />\n  <RLProgress ariaLabel={\"Progress\"} value={60} size={\"sm\"} class={\"w-40\"} />\n  <RLProgress ariaLabel={\"Progress\"} value={60} size={\"md\"} class={\"w-40\"} />\n  <RLProgress ariaLabel={\"Progress\"} value={60} size={\"lg\"} class={\"w-40\"} />\n  <RLProgress ariaLabel={\"Progress\"} value={60} size={\"xl\"} class={\"w-40\"} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLProgress ariaLabel={\"Progress\"} value={60} color={\"primary\"} class={\"w-40\"} />\n  <RLProgress ariaLabel={\"Progress\"} value={60} color={\"success\"} class={\"w-40\"} />\n  <RLProgress ariaLabel={\"Progress\"} value={60} color={\"warning\"} class={\"w-40\"} />\n  <RLProgress ariaLabel={\"Progress\"} value={60} color={\"error\"} class={\"w-40\"} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLProgress ariaLabel={\"Progress\"} indeterminate class={\"w-40\"} />\n</div>",
+          "slint": "VerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"values\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Progress {\n            aria-label: \"Progress\";\n            value: 0;\n            class: \"w-40\";\n        }\n        Progress {\n            aria-label: \"Progress\";\n            value: 25;\n            max: 50;\n            class: \"w-40\";\n        }\n        Progress {\n            aria-label: \"Progress\";\n            value: 60;\n            class: \"w-40\";\n        }\n        Progress {\n            aria-label: \"Progress\";\n            value: 100;\n            class: \"w-40\";\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"sizes\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Progress {\n            aria-label: \"Progress\";\n            value: 60;\n            size: Size.xs;\n            class: \"w-40\";\n        }\n        Progress {\n            aria-label: \"Progress\";\n            value: 60;\n            size: Size.sm;\n            class: \"w-40\";\n        }\n        Progress {\n            aria-label: \"Progress\";\n            value: 60;\n            size: Size.md;\n            class: \"w-40\";\n        }\n        Progress {\n            aria-label: \"Progress\";\n            value: 60;\n            size: Size.lg;\n            class: \"w-40\";\n        }\n        Progress {\n            aria-label: \"Progress\";\n            value: 60;\n            size: Size.xl;\n            class: \"w-40\";\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"colors\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Progress {\n            aria-label: \"Progress\";\n            value: 60;\n            color: UiPalette.primary;\n            class: \"w-40\";\n        }\n        Progress {\n            aria-label: \"Progress\";\n            value: 60;\n            color: UiPalette.success;\n            class: \"w-40\";\n        }\n        Progress {\n            aria-label: \"Progress\";\n            value: 60;\n            color: UiPalette.warning;\n            class: \"w-40\";\n        }\n        Progress {\n            aria-label: \"Progress\";\n            value: 60;\n            color: UiPalette.error;\n            class: \"w-40\";\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"indeterminate\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Progress {\n            aria-label: \"Progress\";\n            indeterminate: true;\n            class: \"w-40\";\n        }\n    }\n}"
         }
       ]
     },
@@ -22042,7 +22044,9 @@
     "columnGap": 12,
     "captionGap": 6,
     "captionType": "caption",
-    "captionColor": "text.muted"
+    "captionColor": "text.muted",
+    "textType": "body",
+    "textColor": "text.primary"
   },
   "stories": [
     {
@@ -24250,7 +24254,8 @@
                   "component": "Meter",
                   "props": {
                     "ariaLabel": "Meter",
-                    "value": 0.25
+                    "value": 0.25,
+                    "class": "w-40"
                   },
                   "forced": [],
                   "slots": {},
@@ -24262,7 +24267,8 @@
                   "props": {
                     "ariaLabel": "Meter",
                     "value": 0.5,
-                    "color": "success"
+                    "color": "success",
+                    "class": "w-40"
                   },
                   "forced": [],
                   "slots": {},
@@ -24274,7 +24280,8 @@
                   "props": {
                     "ariaLabel": "Meter",
                     "value": 0.9,
-                    "color": "error"
+                    "color": "error",
+                    "class": "w-40"
                   },
                   "forced": [],
                   "slots": {},
@@ -24294,7 +24301,8 @@
                     "ariaLabel": "Meter",
                     "value": 30,
                     "min": 10,
-                    "max": 50
+                    "max": 50,
+                    "class": "w-40"
                   },
                   "forced": [],
                   "slots": {},
@@ -24327,7 +24335,8 @@
                   "component": "Progress",
                   "props": {
                     "ariaLabel": "Progress",
-                    "value": 0
+                    "value": 0,
+                    "class": "w-40"
                   },
                   "forced": [],
                   "slots": {},
@@ -24339,7 +24348,8 @@
                   "props": {
                     "ariaLabel": "Progress",
                     "value": 25,
-                    "max": 50
+                    "max": 50,
+                    "class": "w-40"
                   },
                   "forced": [],
                   "slots": {},
@@ -24350,7 +24360,8 @@
                   "component": "Progress",
                   "props": {
                     "ariaLabel": "Progress",
-                    "value": 60
+                    "value": 60,
+                    "class": "w-40"
                   },
                   "forced": [],
                   "slots": {},
@@ -24361,7 +24372,8 @@
                   "component": "Progress",
                   "props": {
                     "ariaLabel": "Progress",
-                    "value": 100
+                    "value": 100,
+                    "class": "w-40"
                   },
                   "forced": [],
                   "slots": {},
@@ -24380,7 +24392,8 @@
                   "props": {
                     "ariaLabel": "Progress",
                     "value": 60,
-                    "size": "xs"
+                    "size": "xs",
+                    "class": "w-40"
                   },
                   "forced": [],
                   "slots": {},
@@ -24392,7 +24405,8 @@
                   "props": {
                     "ariaLabel": "Progress",
                     "value": 60,
-                    "size": "sm"
+                    "size": "sm",
+                    "class": "w-40"
                   },
                   "forced": [],
                   "slots": {},
@@ -24404,7 +24418,8 @@
                   "props": {
                     "ariaLabel": "Progress",
                     "value": 60,
-                    "size": "md"
+                    "size": "md",
+                    "class": "w-40"
                   },
                   "forced": [],
                   "slots": {},
@@ -24416,7 +24431,8 @@
                   "props": {
                     "ariaLabel": "Progress",
                     "value": 60,
-                    "size": "lg"
+                    "size": "lg",
+                    "class": "w-40"
                   },
                   "forced": [],
                   "slots": {},
@@ -24428,7 +24444,8 @@
                   "props": {
                     "ariaLabel": "Progress",
                     "value": 60,
-                    "size": "xl"
+                    "size": "xl",
+                    "class": "w-40"
                   },
                   "forced": [],
                   "slots": {},
@@ -24447,7 +24464,8 @@
                   "props": {
                     "ariaLabel": "Progress",
                     "value": 60,
-                    "color": "primary"
+                    "color": "primary",
+                    "class": "w-40"
                   },
                   "forced": [],
                   "slots": {},
@@ -24459,7 +24477,8 @@
                   "props": {
                     "ariaLabel": "Progress",
                     "value": 60,
-                    "color": "success"
+                    "color": "success",
+                    "class": "w-40"
                   },
                   "forced": [],
                   "slots": {},
@@ -24471,7 +24490,8 @@
                   "props": {
                     "ariaLabel": "Progress",
                     "value": 60,
-                    "color": "warning"
+                    "color": "warning",
+                    "class": "w-40"
                   },
                   "forced": [],
                   "slots": {},
@@ -24483,7 +24503,8 @@
                   "props": {
                     "ariaLabel": "Progress",
                     "value": 60,
-                    "color": "error"
+                    "color": "error",
+                    "class": "w-40"
                   },
                   "forced": [],
                   "slots": {},
@@ -24501,7 +24522,8 @@
                   "component": "Progress",
                   "props": {
                     "ariaLabel": "Progress",
-                    "indeterminate": true
+                    "indeterminate": true,
+                    "class": "w-40"
                   },
                   "forced": [],
                   "slots": {},

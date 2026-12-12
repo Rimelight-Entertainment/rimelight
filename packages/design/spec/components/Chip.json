@@ -4,7 +4,7 @@
   "tier": 1,
   "platforms": {
     "web": "planned",
-    "slint": "planned"
+    "slint": "in-progress"
   },
   "excluded": null,
   "description": "A removable tag: a short label the user can remove, such as a selected filter or an entry in InputTags. Slint Tag is renamed to Chip. A static label is Badge; a corner overlay on an Avatar is Avatar's `indicator`.",

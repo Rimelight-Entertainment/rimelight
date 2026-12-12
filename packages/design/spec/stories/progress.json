@@ -9,26 +9,26 @@
       "afterRender": "none",
       "tree": [
         { "layout": "row", "caption": "values", "children": [
-          { "component": "Progress", "props": { "ariaLabel": "Progress", "value": 0 } },
-          { "component": "Progress", "props": { "ariaLabel": "Progress", "value": 25, "max": 50 } },
-          { "component": "Progress", "props": { "ariaLabel": "Progress", "value": 60 } },
-          { "component": "Progress", "props": { "ariaLabel": "Progress", "value": 100 } }
+          { "component": "Progress", "props": { "ariaLabel": "Progress", "value": 0, "class": "w-40" } },
+          { "component": "Progress", "props": { "ariaLabel": "Progress", "value": 25, "max": 50, "class": "w-40" } },
+          { "component": "Progress", "props": { "ariaLabel": "Progress", "value": 60, "class": "w-40" } },
+          { "component": "Progress", "props": { "ariaLabel": "Progress", "value": 100, "class": "w-40" } }
         ] },
         { "layout": "row", "caption": "sizes", "children": [
-          { "component": "Progress", "props": { "ariaLabel": "Progress", "value": 60, "size": "xs" } },
-          { "component": "Progress", "props": { "ariaLabel": "Progress", "value": 60, "size": "sm" } },
-          { "component": "Progress", "props": { "ariaLabel": "Progress", "value": 60, "size": "md" } },
-          { "component": "Progress", "props": { "ariaLabel": "Progress", "value": 60, "size": "lg" } },
-          { "component": "Progress", "props": { "ariaLabel": "Progress", "value": 60, "size": "xl" } }
+          { "component": "Progress", "props": { "ariaLabel": "Progress", "value": 60, "size": "xs", "class": "w-40" } },
+          { "component": "Progress", "props": { "ariaLabel": "Progress", "value": 60, "size": "sm", "class": "w-40" } },
+          { "component": "Progress", "props": { "ariaLabel": "Progress", "value": 60, "size": "md", "class": "w-40" } },
+          { "component": "Progress", "props": { "ariaLabel": "Progress", "value": 60, "size": "lg", "class": "w-40" } },
+          { "component": "Progress", "props": { "ariaLabel": "Progress", "value": 60, "size": "xl", "class": "w-40" } }
         ] },
         { "layout": "row", "caption": "colors", "children": [
-          { "component": "Progress", "props": { "ariaLabel": "Progress", "value": 60, "color": "primary" } },
-          { "component": "Progress", "props": { "ariaLabel": "Progress", "value": 60, "color": "success" } },
-          { "component": "Progress", "props": { "ariaLabel": "Progress", "value": 60, "color": "warning" } },
-          { "component": "Progress", "props": { "ariaLabel": "Progress", "value": 60, "color": "error" } }
+          { "component": "Progress", "props": { "ariaLabel": "Progress", "value": 60, "color": "primary", "class": "w-40" } },
+          { "component": "Progress", "props": { "ariaLabel": "Progress", "value": 60, "color": "success", "class": "w-40" } },
+          { "component": "Progress", "props": { "ariaLabel": "Progress", "value": 60, "color": "warning", "class": "w-40" } },
+          { "component": "Progress", "props": { "ariaLabel": "Progress", "value": 60, "color": "error", "class": "w-40" } }
         ] },
         { "layout": "row", "caption": "indeterminate", "children": [
-          { "component": "Progress", "props": { "ariaLabel": "Progress", "indeterminate": true } }
+          { "component": "Progress", "props": { "ariaLabel": "Progress", "indeterminate": true, "class": "w-40" } }
         ] }
       ]
     }

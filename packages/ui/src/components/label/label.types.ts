@@ -48,7 +48,7 @@ export interface LabelProps {
    */
   ui?: import("../../types").ThemeUI | undefined;
   /**
-   * Label text.
+   * Label text. On Slint the `text` prop carries it.
    */
   children?: import("@solidjs/web").JSX.Element | undefined;
 }

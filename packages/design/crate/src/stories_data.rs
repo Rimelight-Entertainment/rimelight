@@ -33,6 +33,15 @@ pub struct Story {
 
 pub const STORIES: &[Story] = &[
     Story {
+        id: "components/avatar-group",
+        title: "Avatar group",
+        component: "AvatarGroup",
+        slint_component: "AvatarGroupStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
         id: "components/avatar",
         title: "Avatar",
         component: "Avatar",
@@ -55,6 +64,15 @@ pub const STORIES: &[Story] = &[
         title: "Button",
         component: "Button",
         slint_component: "ButtonStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/chip",
+        title: "Chip",
+        component: "Chip",
+        slint_component: "ChipStory",
         variants: &[
             Variant { id: "default", title: "Default", after_render: AfterRender::None },
         ],

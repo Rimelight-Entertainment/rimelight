@@ -26,13 +26,13 @@
       "image": 0.011
     },
     "components/meter": {
-      "image": 0.021
+      "image": 0.001
     },
     "components/progress": {
-      "image": 0.121
+      "image": 0.012
     },
     "components/separator": {
-      "image": 0.019
+      "image": 0.006
     },
     "components/skeleton": {
       "image": 0.002
