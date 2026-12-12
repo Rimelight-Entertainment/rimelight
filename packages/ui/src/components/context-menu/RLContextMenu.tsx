@@ -272,6 +272,9 @@ const MenuLayer: Component<ContextMenuLayerProps> = (props) => {
     }
   };
 
+  // The mark dot takes its palette from the rl-color class.
+  const markClass = (mark: string) => `${props.menuClasses().itemMark} rl-color-${mark}`;
+
   const renderItem = (item: MenuItem, flatIdx: number) => {
     if (item.kind === "separator") {
       return <div role="separator" data-slot="separator" class={props.menuClasses().separator} />;
@@ -405,7 +408,7 @@ const MenuLayer: Component<ContextMenuLayerProps> = (props) => {
               <Show when={item.mark}>
                 {(mark) => (
                   <span
-                    class={`${props.menuClasses().itemMark} rl-color-${mark()}`}
+                    class={markClass(mark())}
                     data-slot="item-mark"
                     data-color={mark()}
                     aria-hidden="true"

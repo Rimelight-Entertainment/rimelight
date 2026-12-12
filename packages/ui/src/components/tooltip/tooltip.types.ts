@@ -29,6 +29,11 @@ export type RLTooltipProps = Omit<InferThemeProps<typeof RLTooltipTheme>, "place
    */
   bodySlot?: SlotRenderer;
   /**
+   * Key labels shown after the body, for example `["Ctrl", "K"]`.
+   * @default undefined
+   */
+  shortcut?: string[] | undefined;
+  /**
    * Called whenever the open state changes through hover or focus.
    */
   onUpdateOpen?: ((open: boolean) => void) | undefined;

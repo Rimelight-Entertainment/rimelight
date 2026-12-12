@@ -82,7 +82,11 @@ export const RLLink: Component<RLLinkProps> = (props) => {
         fallback={
           <Show when={attrs().showTrailingIcon}>
             {(iconName) => (
-              <span class={classes().trailingIcon} data-slot="trailing-icon" data-part="trailingIcon">
+              <span
+                class={classes().trailingIcon}
+                data-slot="trailing-icon"
+                data-part="trailingIcon"
+              >
                 <RLIcon name={iconName()} size="sm" aria-hidden="true" />
               </span>
             )}

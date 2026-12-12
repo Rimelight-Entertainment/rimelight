@@ -31,7 +31,11 @@ describe("RLChip", () => {
     });
 
     it("renders a named remove button when removable", () => {
-      const html = renderSolid(RLChip, { label: "Design", removable: true, removeLabel: "Remove Design" });
+      const html = renderSolid(RLChip, {
+        label: "Design",
+        removable: true,
+        removeLabel: "Remove Design",
+      });
       expect(html).toContain('data-part="remove"');
       expect(html).toContain('aria-label="Remove Design"');
     });

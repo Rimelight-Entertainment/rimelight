@@ -46,7 +46,7 @@ export const RLAvatar: Component<RLAvatarProps> = (props) => {
   const { Tag, classes, rest, slots, children, theme } = RLAvatarTheme.setup(props, {
     as: "span",
     omit: OMIT_KEYS,
-    slots: ["iconSlot", "fallbackSlot", "badgeSlot"] as const,
+    slots: ["iconSlot", "fallbackSlot", "badgeSlot", "indicatorSlot"] as const,
   });
 
   const [imageError, setImageError] = createSignal(false);
@@ -119,7 +119,9 @@ export const RLAvatar: Component<RLAvatarProps> = (props) => {
 
   const renderIndicator = () => (
     <span class={classes().indicator} data-slot="indicator" data-part="indicator">
-      {props.indicator}
+      <Show when={slots.indicatorSlot()} fallback={props.indicator}>
+        {renderSlot(slots.indicatorSlot())}
+      </Show>
     </span>
   );
 
@@ -161,7 +163,7 @@ export const RLAvatar: Component<RLAvatarProps> = (props) => {
         {children()}
       </Show>
       <Show when={hasBadge()}>{renderBadge()}</Show>
-      <Show when={props.indicator}>{renderIndicator()}</Show>
+      <Show when={props.indicator || slots.indicatorSlot()}>{renderIndicator()}</Show>
     </Tag>
   );
 

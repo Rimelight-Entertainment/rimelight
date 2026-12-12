@@ -95,6 +95,8 @@ export const RLDropdownMenu: Component<RLDropdownMenuProps> = (props) => {
   const itemClass = (item: MenuItem) =>
     item.color ? `${classes().item} ${classes().itemTone} rl-color-${item.color}` : classes().item;
 
+  const markClass = (mark: string) => `${classes().itemMark} rl-color-${mark}`;
+
   return (
     <Tag
       ref={(el: HTMLDivElement) => {
@@ -224,7 +226,7 @@ export const RLDropdownMenu: Component<RLDropdownMenuProps> = (props) => {
                               <Show when={item.mark}>
                                 {(mark) => (
                                   <span
-                                    class={`${classes().itemMark} rl-color-${mark()}`}
+                                    class={markClass(mark())}
                                     data-slot="item-mark"
                                     data-color={mark()}
                                     aria-hidden="true"

@@ -1,6 +1,7 @@
 import type { ButtonSlotPresence, ButtonWebProps } from "./button.types";
 import type { AvatarProps } from "../avatar/avatar.types";
 import { RLButtonTheme } from "../../themes.generated";
+import type { JSX } from "@solidjs/web";
 import { createMemo, createSignal, Show, type Component } from "solid-js";
 
 import { resolveLinkAttrs } from "../link/link.helpers";
@@ -237,7 +238,11 @@ export const RLButton: Component<ButtonWebProps> = (props) => {
           )}
         </Show>
         <Show when={!leadingIconName() && props.avatar && !isLoading()}>
-          <span class={classes().leadingAvatar} data-slot="leading-avatar" data-part="leadingAvatar">
+          <span
+            class={classes().leadingAvatar}
+            data-slot="leading-avatar"
+            data-part="leadingAvatar"
+          >
             <RLAvatar {...avatarProps()} class={classes().leadingAvatar} />
           </span>
         </Show>
@@ -284,57 +289,62 @@ export const RLButton: Component<ButtonWebProps> = (props) => {
     </Show>
   );
 
-  const control = () => (
-    <Show
-      when={isLink()}
-      fallback={
-        <Tag
-          type={isNativeTag() ? props.type || "button" : undefined}
-          disabled={isDisabled()}
+  // The tooltip wraps the control only when `tooltip` is set.
+  const Tooltipped: Component<{ children?: JSX.Element }> = (wrapProps) => (
+    <Show when={props.tooltip} fallback={wrapProps.children}>
+      <RLTooltip body={props.tooltip}>{wrapProps.children}</RLTooltip>
+    </Show>
+  );
+
+  return (
+    <Tooltipped>
+      <Show
+        when={isLink()}
+        fallback={
+          <Tag
+            type={isNativeTag() ? props.type || "button" : undefined}
+            disabled={isDisabled()}
+            aria-disabled={isDisabled() ? "true" : undefined}
+            role={isNativeTag() ? undefined : "button"}
+            tabindex={isNativeTag() ? undefined : isDisabled() ? -1 : 0}
+            class={rootClass()}
+            data-slot="root"
+            data-part="root"
+            data-theme={theme()}
+            data-loading={isLoading() ? "" : undefined}
+            data-loading-auto={props.loadingAuto ? "" : undefined}
+            aria-busy={isLoading() ? "true" : undefined}
+            onClick={handleClick}
+            onKeyDown={handleKeyDown}
+            ref={props.ref}
+            {...rest}
+          >
+            {buttonContent()}
+          </Tag>
+        }
+      >
+        <LinkTag
+          href={linkAttrs().href}
+          target={linkAttrs().target}
+          rel={linkAttrs().rel}
           aria-disabled={isDisabled() ? "true" : undefined}
-          role={isNativeTag() ? undefined : "button"}
-          tabindex={isNativeTag() ? undefined : isDisabled() ? -1 : 0}
+          aria-current={linkAttrs().ariaCurrent}
+          tabindex={isDisabled() ? -1 : undefined}
           class={rootClass()}
-          data-slot="root" data-part="root"
+          data-slot="root"
+          data-part="root"
           data-theme={theme()}
           data-loading={isLoading() ? "" : undefined}
           data-loading-auto={props.loadingAuto ? "" : undefined}
           aria-busy={isLoading() ? "true" : undefined}
           onClick={handleClick}
-          onKeyDown={handleKeyDown}
           ref={props.ref}
           {...rest}
         >
           {buttonContent()}
-        </Tag>
-      }
-    >
-      <LinkTag
-        href={linkAttrs().href}
-        target={linkAttrs().target}
-        rel={linkAttrs().rel}
-        aria-disabled={isDisabled() ? "true" : undefined}
-        aria-current={linkAttrs().ariaCurrent}
-        tabindex={isDisabled() ? -1 : undefined}
-        class={rootClass()}
-        data-slot="root" data-part="root"
-        data-theme={theme()}
-        data-loading={isLoading() ? "" : undefined}
-        data-loading-auto={props.loadingAuto ? "" : undefined}
-        aria-busy={isLoading() ? "true" : undefined}
-        onClick={handleClick}
-        ref={props.ref}
-        {...rest}
-      >
-        {buttonContent()}
-        {externalHint()}
-      </LinkTag>
-    </Show>
-  );
-
-  return (
-    <Show when={props.tooltip} fallback={control()}>
-      <RLTooltip body={props.tooltip}>{control()}</RLTooltip>
-    </Show>
+          {externalHint()}
+        </LinkTag>
+      </Show>
+    </Tooltipped>
   );
 };

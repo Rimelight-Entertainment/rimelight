@@ -1,4 +1,5 @@
 import type { InferThemeProps } from "../../resolver";
+import type { SlotRenderer } from "../../types";
 import type { RLAvatarProps } from "../avatar/avatar.types";
 import type { RLAvatarGroupTheme } from "../../themes.generated";
 
@@ -28,6 +29,11 @@ export type RLAvatarGroupProps = InferThemeProps<typeof RLAvatarGroupTheme> & {
    * When omitted, every avatar is displayed.
    */
   max?: number | undefined;
+  /**
+   * Custom overflow element in place of the `+X` count.
+   * @default undefined
+   */
+  moreSlot?: SlotRenderer;
 };
 
 // BEGIN GENERATED from spec/components/AvatarGroup.json (packages/design/generate.ts). Do not edit.

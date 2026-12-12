@@ -730,7 +730,7 @@ export const componentMeta: ComponentMetaMap = {
         type: "string | undefined",
         required: false,
         description:
-          "Short text bubble on a corner of the avatar, for example a count or a role. Empty shows none. Badge takes the corner when `badge` is set.",
+          "Short text bubble on a corner of the avatar, for example a count or a role. Empty shows none.",
         default: "undefined",
       },
       {
@@ -759,15 +759,8 @@ export const componentMeta: ComponentMetaMap = {
         name: "badgeColor",
         type: "string | undefined",
         required: false,
-        description: "Badge color. Forwarded to the chip.",
+        description: "Badge color.",
         default: "undefined",
-      },
-      {
-        name: "position",
-        type: '"top-right" | "bottom-right" | "top-left" | "bottom-left" | undefined',
-        required: false,
-        description: "Corner of the avatar where the badge is placed.",
-        default: '"bottom-right"',
       },
       {
         name: "loading",
@@ -869,24 +862,57 @@ export const componentMeta: ComponentMetaMap = {
       {
         name: "badge",
         bindings: {},
-        description: "Custom badge content rendered inside the chip. Replaces `badge` text.",
+        description: "Custom badge content rendered in the badge corner. Replaces `badge` text.",
+      },
+      {
+        name: "indicator",
+        bindings: {},
+        description: "Custom indicator content. Replaces `indicator` text.",
       },
     ],
     emits: [],
     theme: {
-      slots: ["root", "image", "fallback", "icon", "badge", "wrapper", "text", "title", "subtitle"],
+      slots: [
+        "root",
+        "image",
+        "fallback",
+        "icon",
+        "badge",
+        "indicator",
+        "wrapper",
+        "text",
+        "title",
+        "subtitle",
+      ],
       base: {
         root: "inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle relative text-tone bg-elevated",
         image: "h-full w-full rounded-[inherit] object-cover",
         fallback: "font-medium truncate text-current",
         icon: "shrink-0 text-current",
-        badge: "leading-none font-medium",
+        badge:
+          "absolute bottom-0 right-0 translate-x-1/2 translate-y-1/2 z-10 flex items-center justify-center min-w-4 h-4 px-1 rounded-full ring-2 ring-default text-[10px] leading-none font-medium bg-tone text-on-accent",
+        indicator:
+          "absolute z-10 flex items-center justify-center min-w-4 h-4 px-1 rounded-full ring-2 ring-default text-[10px] leading-none font-medium bg-tone text-on-accent",
         wrapper: "inline-flex items-center gap-3",
         text: "flex flex-col leading-tight",
         title: "font-medium text-sm text-default leading-tight",
         subtitle: "text-xs text-muted leading-tight",
       },
       variants: {
+        indicatorPosition: {
+          "top-right": {
+            indicator: "top-0 right-0 translate-x-1/2 -translate-y-1/2",
+          },
+          "bottom-right": {
+            indicator: "bottom-0 right-0 translate-x-1/2 translate-y-1/2",
+          },
+          "top-left": {
+            indicator: "top-0 left-0 -translate-x-1/2 -translate-y-1/2",
+          },
+          "bottom-left": {
+            indicator: "bottom-0 left-0 -translate-x-1/2 translate-y-1/2",
+          },
+        },
         size: {
           xs: {
             root: "size-6 text-xs",
@@ -910,8 +936,15 @@ export const componentMeta: ComponentMetaMap = {
           color: "neutral",
           class: {
             root: "bg-elevated text-ink",
-            fallback: "",
-            icon: "",
+            fallback: "text-muted",
+            icon: "text-muted",
+          },
+        },
+        {
+          color: "neutral",
+          class: {
+            badge: "bg-ink text-on-accent",
+            indicator: "bg-ink text-on-accent",
           },
         },
       ],
@@ -941,7 +974,13 @@ export const componentMeta: ComponentMetaMap = {
           "Maximum number of avatars to display. The remainder is shown as a `+X` counter. When omitted, every avatar is displayed.",
       },
     ],
-    slots: [],
+    slots: [
+      {
+        name: "more",
+        bindings: {},
+        description: "Custom overflow element in place of the `+X` count.",
+      },
+    ],
     emits: [],
     theme: {
       slots: ["root", "base", "more"],
@@ -2156,7 +2195,7 @@ export const componentMeta: ComponentMetaMap = {
         name: "currentType",
         type: '"page" | "step" | "location" | "date" | "time" | undefined',
         required: false,
-        description: "Value of `aria-current` when `current` is true.",
+        description: "Value of `aria-current` when `current` is true. Not on Slint yet (planned).",
         default: '"page"',
       },
       {
@@ -2234,7 +2273,7 @@ export const componentMeta: ComponentMetaMap = {
         name: "class",
         type: 'import("../../types").ClassValue | undefined',
         required: false,
-        description: "Extra classes on the root element. Web only: CSS class; DOM only.",
+        description: "Extra classes on the root element.",
         default: '""',
       },
       {
@@ -2242,7 +2281,7 @@ export const componentMeta: ComponentMetaMap = {
         type: 'import("../../types").ThemeUI | undefined',
         required: false,
         description:
-          "Per-slot class overrides, merged over the theme. Web only: Object of class strings per slot; DOM only.",
+          "Per-slot class overrides, merged over the theme. On Slint, the `ButtonUi` struct of strings, one per theme slot.",
         default: '""',
       },
       {
@@ -2421,7 +2460,7 @@ export const componentMeta: ComponentMetaMap = {
           color: "neutral",
           variant: "link",
           class: {
-            root: "hover:text-default active:text-default focus:outline-none focus-visible:ring-inset focus-visible:ring-2 focus-visible:ring-border-strong",
+            root: "text-muted hover:text-default active:text-default focus:outline-none focus-visible:ring-inset focus-visible:ring-2 focus-visible:ring-border-strong",
           },
         },
         {
@@ -4923,137 +4962,162 @@ export const componentMeta: ComponentMetaMap = {
     frameworks: ["solid"],
     props: [
       {
-        name: "text",
-        type: "string | number | undefined",
+        name: "label",
+        type: "string | undefined",
         required: false,
-        description: "Display some text or numeric count inside the chip.",
-        default: "undefined",
+        description: "Text of the chip.",
+        default: '""',
       },
       {
-        name: "inset",
+        name: "color",
+        type: '"neutral" | "primary" | "secondary" | "info" | "success" | "warning" | "error" | "commentary" | "ideation" | "source" | (string & {}) | undefined',
+        required: false,
+        description: "Colour of the chip (Slint tone).",
+        default: '"primary"',
+      },
+      {
+        name: "variant",
+        type: '"solid" | "outline" | "soft" | "subtle" | undefined',
+        required: false,
+        description: "Visual style.",
+        default: '"soft"',
+      },
+      {
+        name: "size",
+        type: '"xs" | "sm" | "md" | "lg" | "xl" | undefined',
+        required: false,
+        description: "Height, padding and text size.",
+        default: '"md"',
+      },
+      {
+        name: "removable",
         type: "boolean | undefined",
         required: false,
         description:
-          "Places the chip inside the corner it is anchored to instead of straddling it. Used by Avatar indicators and badges.",
+          "Shows a remove button. Activating it fires `remove`; the caller removes the chip.",
         default: "false",
       },
       {
-        name: "show",
+        name: "removeLabel",
+        type: "string | undefined",
+        required: false,
+        description:
+          "Accessible name of the remove button. Unset uses the locale string chip.remove. On Slint the empty value resolves to the built-in text from UiStrings `chip-remove` (the chip.remove string of the app's locale), not a Slint default.",
+        default: '""',
+      },
+      {
+        name: "disabled",
         type: "boolean | undefined",
         required: false,
-        description: "Controls the visibility of the chip indicator.",
-        default: "true",
+        description: "Not removable and not focusable.",
+        default: "false",
       },
-    ],
-    slots: [
       {
-        name: "label",
-        bindings: {},
-        description: "Replaces the `text` content with custom JSX.",
+        name: "ui",
+        type: 'import("../../types").ThemeUI | undefined',
+        required: false,
+        description:
+          "Per-slot class overrides, merged over the theme. On Slint, the `ChipUi` struct of strings, one per theme slot.",
+        default: '""',
+      },
+      {
+        name: "class",
+        type: 'import("../../types").ClassValue | undefined',
+        required: false,
+        description: "Extra classes on the root element.",
+        default: '""',
+      },
+      {
+        name: "onRemove",
+        type: "(() => void) | undefined",
+        required: false,
+        description: "Fires when the remove button is activated.",
       },
     ],
+    slots: [],
     emits: [],
     theme: {
-      slots: ["root", "base", "label"],
+      slots: ["root", "label", "remove", "removeIcon"],
       base: {
-        root: "relative inline-flex items-center justify-center shrink-0",
-        base: "rounded-full ring-2 ring-default flex items-center justify-center font-medium text-[8px]",
-        label: "whitespace-nowrap",
+        root: "inline-flex items-center gap-1 max-w-full align-middle select-none rounded-md font-medium leading-none",
+        label: "truncate",
+        remove:
+          "inline-flex items-center justify-center shrink-0 rounded-sm cursor-pointer opacity-75 outline-none hover:opacity-100 focus-visible:ring-2 focus-visible:ring-tone disabled:cursor-not-allowed disabled:opacity-50",
+        removeIcon: "shrink-0",
       },
       variants: {
         variant: {
           solid: {
-            base: "bg-tone text-on-accent",
+            root: "bg-tone text-on-accent",
           },
           outline: {
-            base: "bg-transparent text-tone ring-tone",
+            root: "bg-transparent text-tone ring ring-inset ring-tone/50",
           },
           soft: {
-            base: "bg-tone/10 text-tone",
+            root: "bg-tone/10 text-tone",
           },
           subtle: {
-            base: "bg-tone/10 text-tone ring-tone/25",
+            root: "bg-tone/10 text-tone ring ring-inset ring-tone/25",
           },
         },
         size: {
           xs: {
-            base: "h-1.5 min-w-1.5 p-0.5",
+            root: "h-5 px-1.5 text-xs",
           },
           sm: {
-            base: "h-[7px] min-w-[7px] p-0.5",
+            root: "h-6 px-2 text-xs",
           },
           md: {
-            base: "h-2 min-w-2 text-[8px] p-0.5",
+            root: "h-7 px-2.5 text-sm",
           },
           lg: {
-            base: "h-[9px] min-w-[9px] text-[9px] p-0.5",
+            root: "h-8 px-3 text-sm",
           },
           xl: {
-            base: "h-2.5 min-w-2.5 p-0.5",
+            root: "h-9 px-3.5 text-base",
           },
         },
-        position: {
-          "top-right": {
-            base: "top-0 right-0",
-          },
-          "bottom-right": {
-            base: "bottom-0 right-0",
-          },
-          "top-left": {
-            base: "top-0 left-0",
-          },
-          "bottom-left": {
-            base: "bottom-0 left-0",
-          },
-        },
-        standalone: {
-          false: {
-            base: "absolute",
+        disabled: {
+          true: {
+            root: "opacity-50 cursor-not-allowed",
           },
         },
       },
       compoundVariants: [
         {
           color: "neutral",
+          variant: "solid",
           class: {
-            base: "bg-ink text-on-accent",
+            root: "bg-ink text-on-accent",
           },
         },
         {
-          position: "top-right",
-          inset: false,
+          color: "neutral",
+          variant: "outline",
           class: {
-            base: "-translate-y-1/2 translate-x-1/2",
+            root: "bg-transparent text-default ring ring-inset ring-accented",
           },
         },
         {
-          position: "bottom-right",
-          inset: false,
+          color: "neutral",
+          variant: "soft",
           class: {
-            base: "translate-y-1/2 translate-x-1/2",
+            root: "bg-elevated text-default",
           },
         },
         {
-          position: "top-left",
-          inset: false,
+          color: "neutral",
+          variant: "subtle",
           class: {
-            base: "-translate-y-1/2 -translate-x-1/2",
-          },
-        },
-        {
-          position: "bottom-left",
-          inset: false,
-          class: {
-            base: "translate-y-1/2 -translate-x-1/2",
+            root: "bg-elevated text-default ring ring-inset ring-accented",
           },
         },
       ],
       defaultVariants: {
-        size: "md",
+        variant: "soft",
         color: "primary",
-        position: "top-right",
-        inset: false,
-        standalone: false,
+        size: "md",
+        disabled: false,
       },
     },
   },
@@ -7898,7 +7962,23 @@ export const componentMeta: ComponentMetaMap = {
     name: "FloatingAction",
     solidComponent: "RLFloatingAction.tsx",
     frameworks: ["solid"],
-    props: [],
+    props: [
+      {
+        name: "ui",
+        type: 'import("../../types").ThemeUI | undefined',
+        required: false,
+        description:
+          "Per-slot class overrides, merged over the theme. Web only: Object of class strings per slot; DOM only.",
+        default: '""',
+      },
+      {
+        name: "class",
+        type: 'import("../../types").ClassValue | undefined',
+        required: false,
+        description: "Extra classes on the root element. Web only: CSS class; DOM only.",
+        default: '""',
+      },
+    ],
     slots: [],
     emits: [],
     theme: {
@@ -10126,12 +10206,28 @@ export const componentMeta: ComponentMetaMap = {
         description: "Size token.",
         default: '"md"',
       },
+      {
+        name: "class",
+        type: 'import("../../types").ClassValue | undefined',
+        required: false,
+        description: "Extra classes on the root element.",
+        default: '""',
+      },
+      {
+        name: "ui",
+        type: 'import("../../types").ThemeUI | undefined',
+        required: false,
+        description:
+          "Per-slot class overrides, merged over the theme. On Slint, the `KbdUi` struct of strings, one per theme slot.",
+        default: '""',
+      },
     ],
     slots: [
       {
         name: "default",
         bindings: {},
-        description: "The key text. The Slint keys list is replaced by children (review).",
+        description:
+          "The key name, one key per Kbd element. On Slint the `keys` array carries the same keys.",
       },
     ],
     emits: [],
@@ -11257,15 +11353,43 @@ export const componentMeta: ComponentMetaMap = {
         description: "Palette for the fill.",
         default: '"primary"',
       },
+      {
+        name: "class",
+        type: 'import("../../types").ClassValue | undefined',
+        required: false,
+        description: "Extra classes on the root element.",
+        default: '""',
+      },
+      {
+        name: "ui",
+        type: 'import("../../types").ThemeUI | undefined',
+        required: false,
+        description:
+          "Per-slot class overrides, merged over the theme. On Slint, the `MeterUi` struct of strings, one per theme slot.",
+        default: '""',
+      },
     ],
     slots: [],
     emits: [],
     theme: {
-      slots: ["root"],
-      base: {},
+      slots: ["root", "indicator"],
+      base: {
+        root: "relative w-full overflow-hidden rounded-full bg-muted h-2",
+        indicator:
+          "h-full w-[var(--rl-meter)] rounded-full bg-tone transition-all duration-300 ease-in-out",
+      },
       variants: {},
-      compoundVariants: [],
-      defaultVariants: {},
+      compoundVariants: [
+        {
+          color: "neutral",
+          class: {
+            indicator: "bg-ink",
+          },
+        },
+      ],
+      defaultVariants: {
+        color: "primary",
+      },
     },
   },
   modal: {
@@ -13403,10 +13527,10 @@ export const componentMeta: ComponentMetaMap = {
             label: "text-sm",
           },
           lg: {
-            label: "",
+            label: "text-base",
           },
           xl: {
-            label: "",
+            label: "text-lg",
           },
         },
         position: {
@@ -14114,7 +14238,23 @@ export const componentMeta: ComponentMetaMap = {
     name: "SpeedDial",
     solidComponent: "RLSpeedDial.tsx",
     frameworks: ["solid"],
-    props: [],
+    props: [
+      {
+        name: "ui",
+        type: 'import("../../types").ThemeUI | undefined',
+        required: false,
+        description:
+          "Per-slot class overrides, merged over the theme. Web only: Object of class strings per slot; DOM only.",
+        default: '""',
+      },
+      {
+        name: "class",
+        type: 'import("../../types").ClassValue | undefined',
+        required: false,
+        description: "Extra classes on the root element. Web only: CSS class; DOM only.",
+        default: '""',
+      },
+    ],
     slots: [],
     emits: [],
     theme: {
@@ -14143,6 +14283,21 @@ export const componentMeta: ComponentMetaMap = {
         required: false,
         description: "Palette for the spinner.",
         default: '"primary"',
+      },
+      {
+        name: "class",
+        type: 'import("../../types").ClassValue | undefined',
+        required: false,
+        description: "Extra classes on the root element.",
+        default: '""',
+      },
+      {
+        name: "ui",
+        type: 'import("../../types").ThemeUI | undefined',
+        required: false,
+        description:
+          "Per-slot class overrides, merged over the theme. On Slint, the `SpinnerUi` struct of strings, one per theme slot.",
+        default: '""',
       },
     ],
     slots: [],
@@ -16222,6 +16377,13 @@ export const componentMeta: ComponentMetaMap = {
         default: "false",
       },
       {
+        name: "shortcut",
+        type: "string[] | undefined",
+        required: false,
+        description: 'Key labels shown after the body, for example `["Ctrl", "K"]`.',
+        default: "undefined",
+      },
+      {
         name: "onUpdateOpen",
         type: "((open: boolean) => void) | undefined",
         required: false,
@@ -16242,8 +16404,11 @@ export const componentMeta: ComponentMetaMap = {
     ],
     emits: [],
     theme: {
-      slots: ["root", "trigger", "content", "body"],
+      slots: ["root", "trigger", "content", "body", "shortcut", "shortcutKey"],
       base: {
+        shortcut: "inline-flex items-center gap-1 ms-2 opacity-70",
+        shortcutKey:
+          "inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-sm ring ring-inset ring-on-accent/25 text-[10px] font-medium uppercase leading-none",
         root: "relative inline-block",
         content: [
           "absolute z-50 overflow-hidden rounded-md bg-ink text-on-accent shadow-md animate-in fade-in-0 zoom-in-95",

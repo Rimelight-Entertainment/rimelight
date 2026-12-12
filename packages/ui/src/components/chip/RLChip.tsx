@@ -1,7 +1,7 @@
 import { Show, type Component } from "solid-js";
 import type { RLChipProps } from "./chip.types";
 import { RLChipTheme } from "../../themes.generated";
-import { RLIcon } from "../icon/RLIcon";
+import { RLButton } from "../button/RLButton";
 import { uiT } from "../../locale";
 
 const OMIT_KEYS = ["label", "removable", "removeLabel", "disabled", "onRemove"] as const;
@@ -27,17 +27,18 @@ export const RLChip: Component<RLChipProps> = (props) => {
         {children()}
       </span>
       <Show when={props.removable}>
-        <button
-          type="button"
+        <RLButton
+          variant="ghost"
+          color="neutral"
+          size="xs"
+          icon="x"
           class={classes().remove}
           data-slot="remove"
           data-part="remove"
           aria-label={removeName()}
           disabled={props.disabled}
           onClick={() => props.onRemove?.()}
-        >
-          <RLIcon name="x" class={classes().removeIcon} data-slot="remove-icon" data-part="removeIcon" />
-        </button>
+        />
       </Show>
     </Tag>
   );

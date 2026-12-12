@@ -262,13 +262,27 @@ export const RLAudioTheme = defineTheme("audio", {
   defaultVariants: { variant: "outline", orientation: "horizontal", color: "primary", size: "md" },
 });
 export const RLAvatarTheme = defineTheme("avatar", {
-  slots: ["root", "image", "fallback", "icon", "badge", "wrapper", "text", "title", "subtitle"],
+  slots: [
+    "root",
+    "image",
+    "fallback",
+    "icon",
+    "badge",
+    "indicator",
+    "wrapper",
+    "text",
+    "title",
+    "subtitle",
+  ],
   base: {
     root: "inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle relative text-tone bg-elevated",
     image: "h-full w-full rounded-[inherit] object-cover",
     fallback: "font-medium truncate text-current",
     icon: "shrink-0 text-current",
-    badge: "leading-none font-medium",
+    badge:
+      "absolute bottom-0 right-0 translate-x-1/2 translate-y-1/2 z-10 flex items-center justify-center min-w-4 h-4 px-1 rounded-full ring-2 ring-default text-[10px] leading-none font-medium bg-tone text-on-accent",
+    indicator:
+      "absolute z-10 flex items-center justify-center min-w-4 h-4 px-1 rounded-full ring-2 ring-default text-[10px] leading-none font-medium bg-tone text-on-accent",
     wrapper: "inline-flex items-center gap-3",
     text: "flex flex-col leading-tight",
     title: "font-medium text-sm text-default leading-tight",
@@ -276,6 +290,12 @@ export const RLAvatarTheme = defineTheme("avatar", {
   },
   variants: {
     color: "auto",
+    indicatorPosition: {
+      "top-right": { indicator: "top-0 right-0 translate-x-1/2 -translate-y-1/2" },
+      "bottom-right": { indicator: "bottom-0 right-0 translate-x-1/2 translate-y-1/2" },
+      "top-left": { indicator: "top-0 left-0 -translate-x-1/2 -translate-y-1/2" },
+      "bottom-left": { indicator: "bottom-0 left-0 -translate-x-1/2 translate-y-1/2" },
+    },
     size: {
       xs: { root: "size-6 text-xs" },
       sm: { root: "size-7 text-sm" },
@@ -285,7 +305,14 @@ export const RLAvatarTheme = defineTheme("avatar", {
     },
   },
   compoundVariants: [
-    { color: "neutral", class: { root: "bg-elevated text-ink", fallback: "", icon: "" } },
+    {
+      color: "neutral",
+      class: { root: "bg-elevated text-ink", fallback: "text-muted", icon: "text-muted" },
+    },
+    {
+      color: "neutral",
+      class: { badge: "bg-ink text-on-accent", indicator: "bg-ink text-on-accent" },
+    },
   ],
   defaultVariants: { size: "md", color: "primary" },
 });
@@ -769,7 +796,7 @@ export const RLButtonTheme = defineTheme("button", {
       color: "neutral",
       variant: "link",
       class: {
-        root: "hover:text-default active:text-default focus:outline-none focus-visible:ring-inset focus-visible:ring-2 focus-visible:ring-border-strong",
+        root: "text-muted hover:text-default active:text-default focus:outline-none focus-visible:ring-inset focus-visible:ring-2 focus-visible:ring-border-strong",
       },
     },
     { shape: ["rounded", "pill"], size: "xs", class: { root: "h-control-xs px-2" } },
@@ -1475,50 +1502,46 @@ export const RLCheckboxGroupTheme = defineTheme("checkbox-group", {
   },
 });
 export const RLChipTheme = defineTheme("chip", {
-  slots: ["root", "base", "label"],
+  slots: ["root", "label", "remove", "removeIcon"],
   base: {
-    root: "relative inline-flex items-center justify-center shrink-0",
-    base: "rounded-full ring-2 ring-default flex items-center justify-center font-medium text-[8px]",
-    label: "whitespace-nowrap",
+    root: "inline-flex items-center gap-1 max-w-full align-middle select-none rounded-md font-medium leading-none",
+    label: "truncate",
+    remove:
+      "inline-flex items-center justify-center shrink-0 rounded-sm cursor-pointer opacity-75 outline-none hover:opacity-100 focus-visible:ring-2 focus-visible:ring-tone disabled:cursor-not-allowed disabled:opacity-50",
+    removeIcon: "shrink-0",
   },
   variants: {
     color: "auto",
     variant: {
-      solid: { base: "bg-tone text-on-accent" },
-      outline: { base: "bg-transparent text-tone ring-tone" },
-      soft: { base: "bg-tone/10 text-tone" },
-      subtle: { base: "bg-tone/10 text-tone ring-tone/25" },
+      solid: { root: "bg-tone text-on-accent" },
+      outline: { root: "bg-transparent text-tone ring ring-inset ring-tone/50" },
+      soft: { root: "bg-tone/10 text-tone" },
+      subtle: { root: "bg-tone/10 text-tone ring ring-inset ring-tone/25" },
     },
     size: {
-      xs: { base: "h-1.5 min-w-1.5 p-0.5" },
-      sm: { base: "h-[7px] min-w-[7px] p-0.5" },
-      md: { base: "h-2 min-w-2 text-[8px] p-0.5" },
-      lg: { base: "h-[9px] min-w-[9px] text-[9px] p-0.5" },
-      xl: { base: "h-2.5 min-w-2.5 p-0.5" },
+      xs: { root: "h-5 px-1.5 text-xs" },
+      sm: { root: "h-6 px-2 text-xs" },
+      md: { root: "h-7 px-2.5 text-sm" },
+      lg: { root: "h-8 px-3 text-sm" },
+      xl: { root: "h-9 px-3.5 text-base" },
     },
-    position: {
-      "top-right": { base: "top-0 right-0" },
-      "bottom-right": { base: "bottom-0 right-0" },
-      "top-left": { base: "top-0 left-0" },
-      "bottom-left": { base: "bottom-0 left-0" },
-    },
-    standalone: { false: { base: "absolute" } },
-    inset: {},
+    disabled: { true: { root: "opacity-50 cursor-not-allowed" } },
   },
   compoundVariants: [
-    { color: "neutral", class: { base: "bg-ink text-on-accent" } },
-    { position: "top-right", inset: false, class: { base: "-translate-y-1/2 translate-x-1/2" } },
-    { position: "bottom-right", inset: false, class: { base: "translate-y-1/2 translate-x-1/2" } },
-    { position: "top-left", inset: false, class: { base: "-translate-y-1/2 -translate-x-1/2" } },
-    { position: "bottom-left", inset: false, class: { base: "translate-y-1/2 -translate-x-1/2" } },
+    { color: "neutral", variant: "solid", class: { root: "bg-ink text-on-accent" } },
+    {
+      color: "neutral",
+      variant: "outline",
+      class: { root: "bg-transparent text-default ring ring-inset ring-accented" },
+    },
+    { color: "neutral", variant: "soft", class: { root: "bg-elevated text-default" } },
+    {
+      color: "neutral",
+      variant: "subtle",
+      class: { root: "bg-elevated text-default ring ring-inset ring-accented" },
+    },
   ],
-  defaultVariants: {
-    size: "md",
-    color: "primary",
-    position: "top-right",
-    inset: false,
-    standalone: false,
-  },
+  defaultVariants: { variant: "soft", color: "primary", size: "md", disabled: false },
 });
 export const RLCollapsibleTheme = defineTheme("collapsible", {
   slots: ["root", "trigger", "body"],
@@ -3078,11 +3101,15 @@ export const RLMarqueeTheme = defineTheme("marquee", {
   defaultVariants: { orientation: "horizontal", reverse: false, pauseOnHover: true },
 });
 export const RLMeterTheme = defineTheme("meter", {
-  slots: ["root"],
-  base: {},
-  variants: {},
-  compoundVariants: [],
-  defaultVariants: {},
+  slots: ["root", "indicator"],
+  base: {
+    root: "relative w-full overflow-hidden rounded-full bg-muted h-2",
+    indicator:
+      "h-full w-[var(--rl-meter)] rounded-full bg-tone transition-all duration-300 ease-in-out",
+  },
+  variants: { color: "auto" },
+  compoundVariants: [{ color: "neutral", class: { indicator: "bg-ink" } }],
+  defaultVariants: { color: "primary" },
 });
 export const RLModalTheme = defineTheme("modal", {
   slots: [
@@ -3785,8 +3812,8 @@ export const RLSeparatorTheme = defineTheme("separator", {
       xs: { label: "text-xs" },
       sm: { label: "text-xs" },
       md: { label: "text-sm" },
-      lg: { label: "" },
-      xl: { label: "" },
+      lg: { label: "text-base" },
+      xl: { label: "text-lg" },
     },
     position: {
       start: { container: "order-first" },
@@ -4731,8 +4758,11 @@ export const RLToasterTheme = defineTheme("toaster", {
   defaultVariants: {},
 });
 export const RLTooltipTheme = defineTheme("tooltip", {
-  slots: ["root", "trigger", "content", "body"],
+  slots: ["root", "trigger", "content", "body", "shortcut", "shortcutKey"],
   base: {
+    shortcut: "inline-flex items-center gap-1 ms-2 opacity-70",
+    shortcutKey:
+      "inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-sm ring ring-inset ring-on-accent/25 text-[10px] font-medium uppercase leading-none",
     root: "relative inline-block",
     content: [
       "absolute z-50 overflow-hidden rounded-md bg-ink text-on-accent shadow-md animate-in fade-in-0 zoom-in-95",

@@ -45,7 +45,13 @@ export const RLSeparator: Component<RLSeparatorProps> = (props) => {
           <Show when={hasAvatarSlot()}>{renderSlot(slots.avatarSlot())}</Show>
           <Show when={avatarProps()}>
             {(avatar) => (
-              <RLAvatar size="xs" {...avatar()} class={classes().avatar} data-slot="avatar" data-part="avatar" />
+              <RLAvatar
+                size="xs"
+                {...avatar()}
+                class={classes().avatar}
+                data-slot="avatar"
+                data-part="avatar"
+              />
             )}
           </Show>
 

@@ -5,7 +5,7 @@ import { RLMeterTheme } from "../../themes.generated";
 const OMIT_KEYS = ["value", "min", "max"] as const;
 
 export const RLMeter: Component<RLMeterProps> = (props) => {
-  const { Tag, classes, rest, theme } = RLMeterTheme.setup(props, { omit: OMIT_KEYS });
+  const { Tag, classes, rest, children, theme } = RLMeterTheme.setup(props, { omit: OMIT_KEYS });
 
   const min = () => props.min ?? 0;
   const max = () => props.max ?? 1;
@@ -36,6 +36,7 @@ export const RLMeter: Component<RLMeterProps> = (props) => {
         data-slot="indicator"
         data-part="indicator"
       />
+      {children()}
     </Tag>
   );
 };

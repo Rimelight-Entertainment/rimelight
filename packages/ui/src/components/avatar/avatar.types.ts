@@ -132,6 +132,11 @@ export type RLAvatarProps = InferThemeProps<typeof RLAvatarTheme> & {
    */
   badgeSlot?: SlotRenderer;
   /**
+   * Custom indicator content. Replaces `indicator` text.
+   * @default undefined
+   */
+  indicatorSlot?: SlotRenderer;
+  /**
    * Extra attributes forwarded to the `<img>` element.
    * @default undefined
    */

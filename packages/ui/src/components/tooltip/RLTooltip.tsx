@@ -55,7 +55,11 @@ export const RLTooltip: Component<RLTooltipProps> = (props) => {
             <span class={classes().shortcut} data-slot="shortcut" data-part="shortcut">
               <For each={props.shortcut}>
                 {(key) => (
-                  <kbd class={classes().shortcutKey} data-slot="shortcut-key" data-part="shortcutKey">
+                  <kbd
+                    class={classes().shortcutKey}
+                    data-slot="shortcut-key"
+                    data-part="shortcutKey"
+                  >
                     {key}
                   </kbd>
                 )}
