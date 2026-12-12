@@ -306,12 +306,21 @@ interface Shadow {
   offsetY: string;
   blur: string;
   spread?: string;
+  inset?: boolean;
   color: unknown;
+}
+
+/** shadow.* tokens are a list of layers, but a single-layer token (shadow.overlay) is one object. */
+function shadowLayers(value: Shadow | Shadow[]): Shadow[] {
+  return Array.isArray(value) ? value : [value];
 }
 
 function shadowCss(layers: Shadow[], mode: keyof ModeValue): string {
   return layers
-    .map((s) => `${s.offsetX} ${s.offsetY} ${s.blur} ${s.spread ?? "0px"} ${modeValue(s.color)[mode]}`)
+    .map(
+      (s) =>
+        `${s.inset ? "inset " : ""}${s.offsetX} ${s.offsetY} ${s.blur} ${s.spread ?? "0px"} ${modeValue(s.color)[mode]}`,
+    )
     .join(", ");
 }
 
@@ -321,7 +330,7 @@ function Shadows() {
       <div class="gallery-shadow-row">
         <For each={tokensWith("shadow.")}>
           {([key, token]) => {
-            const layers = token.$value as Shadow[];
+            const layers = shadowLayers(token.$value as Shadow | Shadow[]);
             return (
               <div class="gallery-shadow">
                 <div class="gallery-shadow-box is-light" style={{ "box-shadow": shadowCss(layers, "light") }} />
