@@ -111,7 +111,19 @@
     },
     {
       "name": "referrerpolicy",
-      "type": "string",
+      "type": {
+        "enum": [
+          "",
+          "no-referrer",
+          "no-referrer-when-downgrade",
+          "origin",
+          "origin-when-cross-origin",
+          "same-origin",
+          "strict-origin",
+          "strict-origin-when-cross-origin",
+          "unsafe-url"
+        ]
+      },
       "default": "",
       "description": "Referrer policy used when fetching the image. Empty uses the browser default.",
       "platforms": [
@@ -121,7 +133,13 @@
     },
     {
       "name": "crossorigin",
-      "type": "string",
+      "type": {
+        "enum": [
+          "",
+          "anonymous",
+          "use-credentials"
+        ]
+      },
       "default": "",
       "description": "CORS setting used when fetching the image. Empty uses the browser default.",
       "platforms": [
@@ -131,7 +149,14 @@
     },
     {
       "name": "decoding",
-      "type": "string",
+      "type": {
+        "enum": [
+          "",
+          "async",
+          "auto",
+          "sync"
+        ]
+      },
       "default": "",
       "description": "Image decoding hint (`sync`, `async`, `auto`). Empty uses the browser default.",
       "platforms": [

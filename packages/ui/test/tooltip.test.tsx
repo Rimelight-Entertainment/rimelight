@@ -44,8 +44,8 @@ describe("RLTooltip", () => {
     expect(html).toMatch(/data-placement="left"/);
   });
 
-  it("replaces the body string with bodySlot", () => {
-    const html = renderSolid(RLTooltip, { body: "Hint", bodySlot: "Rich body" }, "Hover me");
+  it("replaces the body string with contentSlot", () => {
+    const html = renderSolid(RLTooltip, { body: "Hint", contentSlot: "Rich body" }, "Hover me");
     expect(contentOf(html)).toContain("Rich body");
     expect(contentOf(html)).not.toContain("Hint");
   });

@@ -785,7 +785,7 @@ export const componentMeta: ComponentMetaMap = {
       },
       {
         name: "decoding",
-        type: '"async" | "auto" | "sync" | undefined',
+        type: '"" | "async" | "auto" | "sync" | undefined',
         required: false,
         description: "Decoding hint for the image.",
         default: "undefined",
@@ -16359,7 +16359,7 @@ export const componentMeta: ComponentMetaMap = {
         name: "body",
         type: "string | undefined",
         required: false,
-        description: "Plain text shown inside the tooltip. Used when `bodySlot` is not set.",
+        description: "Plain text shown inside the tooltip. Used when `contentSlot` is not set.",
       },
       {
         name: "placement",
@@ -16397,9 +16397,16 @@ export const componentMeta: ComponentMetaMap = {
         description: "Trigger content.",
       },
       {
-        name: "body",
+        name: "content",
         bindings: {},
-        description: "Tooltip body JSX. Takes precedence over the `body` string.",
+        description:
+          "Rich content in place of the `body` text. Takes precedence over the `body` string.",
+      },
+      {
+        name: "trigger",
+        bindings: {},
+        description:
+          "The element the tooltip is attached to. Receives the trigger state; when set it renders in place of `children`.",
       },
     ],
     emits: [],

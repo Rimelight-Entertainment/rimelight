@@ -1,5 +1,5 @@
 import type { Component } from "solid-js";
-import { For, Show } from "solid-js";
+import { createSignal, For, Show } from "solid-js";
 import type { RLTooltipProps } from "./tooltip.types";
 import { RLTooltipTheme } from "../../themes.generated";
 import { createControllable } from "../../controllable";
@@ -10,10 +10,15 @@ const OMIT_KEYS = ["body", "shortcut", "placement", "open", "onUpdateOpen"] as c
 export const RLTooltip: Component<RLTooltipProps> = (props) => {
   const { Tag, classes, rest, slots, children, theme } = RLTooltipTheme.setup(props, {
     omit: OMIT_KEYS,
-    slots: ["bodySlot"] as const,
+    slots: ["triggerSlot", "contentSlot"] as const,
   });
 
   const [isOpen, setOpen] = createControllable(() => props.open, false, props.onUpdateOpen);
+
+  const [focused, setFocused] = createSignal(false);
+  const [hovered, setHovered] = createSignal(false);
+  const [pressed, setPressed] = createSignal(false);
+  let triggerEl: HTMLDivElement | undefined;
 
   return (
     <Tag
@@ -28,16 +33,41 @@ export const RLTooltip: Component<RLTooltipProps> = (props) => {
         class={classes().trigger}
         data-slot="trigger"
         data-part="trigger"
+        ref={(el) => {
+          triggerEl = el;
+        }}
         tabindex={0}
-        onMouseEnter={() => setOpen(true)}
-        onMouseLeave={() => setOpen(false)}
-        onFocus={() => setOpen(true)}
-        onBlur={() => setOpen(false)}
+        onMouseEnter={() => {
+          setHovered(true);
+          setOpen(true);
+        }}
+        onMouseLeave={() => {
+          setHovered(false);
+          setPressed(false);
+          setOpen(false);
+        }}
+        onFocus={() => {
+          setFocused(true);
+          setOpen(true);
+        }}
+        onBlur={() => {
+          setFocused(false);
+          setOpen(false);
+        }}
+        onPointerDown={() => setPressed(true)}
+        onPointerUp={() => setPressed(false)}
         onKeyDown={(e) => {
           if (e.key === "Escape") setOpen(false);
         }}
       >
-        {children()}
+        <Show when={slots.triggerSlot() !== undefined} fallback={children()}>
+          {renderSlot(slots.triggerSlot(), {
+            focused: focused(),
+            hovered: hovered(),
+            pressed: pressed(),
+            restoreFocus: () => triggerEl?.focus(),
+          })}
+        </Show>
       </div>
 
       <div
@@ -48,8 +78,8 @@ export const RLTooltip: Component<RLTooltipProps> = (props) => {
         role="tooltip"
       >
         <div class={classes().body} data-slot="body" data-part="body">
-          <Show when={slots.bodySlot() !== undefined} fallback={props.body}>
-            {renderSlot(slots.bodySlot())}
+          <Show when={slots.contentSlot() !== undefined} fallback={props.body}>
+            {renderSlot(slots.contentSlot())}
           </Show>
           <Show when={props.shortcut?.length}>
             <span class={classes().shortcut} data-slot="shortcut" data-part="shortcut">

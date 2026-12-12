@@ -94,13 +94,13 @@ export const tooltipAudit: ComponentAuditDefinition = {
       ),
     },
     {
-      id: "body-slot",
-      title: "bodySlot (takes precedence over content)",
-      description: "bodySlot renders instead of the content string.",
+      id: "content-slot",
+      title: "contentSlot (takes precedence over body)",
+      description: "contentSlot renders instead of the body string.",
       render: () => (
         <RLTooltip
-          body="Ignored when bodySlot is set"
-          bodySlot={() => <span class="font-semibold">Rich body slot</span>}
+          body="Ignored when contentSlot is set"
+          contentSlot={() => <span class="font-semibold">Rich body slot</span>}
         >
           <RLButton variant="outline">Trigger</RLButton>
         </RLTooltip>

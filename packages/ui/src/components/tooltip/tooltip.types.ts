@@ -5,7 +5,7 @@ import type { RLTooltipTheme } from "../../themes.generated";
 
 export type RLTooltipProps = Omit<InferThemeProps<typeof RLTooltipTheme>, "placement"> & {
   /**
-   * Plain text shown inside the tooltip. Used when `bodySlot` is not set.
+   * Plain text shown inside the tooltip. Used when `contentSlot` is not set.
    */
   body?: string | undefined;
   /**
@@ -25,9 +25,13 @@ export type RLTooltipProps = Omit<InferThemeProps<typeof RLTooltipTheme>, "place
    */
   children?: JSX.Element | undefined;
   /**
-   * Tooltip body JSX. Takes precedence over the `body` string.
+   * Rich content in place of the `body` text. Takes precedence over the `body` string.
    */
-  bodySlot?: SlotRenderer;
+  contentSlot?: SlotRenderer;
+  /**
+   * The element the tooltip is attached to. Receives the trigger state; when set it renders in place of `children`.
+   */
+  triggerSlot?: TooltipProps["triggerSlot"];
   /**
    * Key labels shown after the body, for example `["Ctrl", "K"]`.
    * @default undefined

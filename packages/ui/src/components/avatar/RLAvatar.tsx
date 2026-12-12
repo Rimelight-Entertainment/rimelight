@@ -148,7 +148,7 @@ export const RLAvatar: Component<RLAvatarProps> = (props) => {
               loading={props.loading}
               referrerpolicy={props.referrerpolicy || undefined}
               crossorigin={props.crossorigin || undefined}
-              decoding={props.decoding}
+              decoding={props.decoding || undefined}
               height={props.height}
               width={props.width}
               sizes={props.sizes}

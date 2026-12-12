@@ -31,7 +31,8 @@ describe("generated spec modules (run `vp run generate:spec`)", () => {
   // An option with no classes (`list: {}`) is still a variant option: it keeps the prop type the old theme had.
   it("the spec theme keeps empty variant options through the generator", () => {
     const checkbox = readSpecThemes().find((t) => t.name === "Checkbox");
-    const layout = (checkbox?.theme as { variants: { layout: Record<string, unknown> } }).variants
+    expect(checkbox).toBeDefined();
+    const layout = (checkbox!.theme as { variants: { layout: Record<string, unknown> } }).variants
       .layout;
     expect(Object.keys(layout)).toEqual(["list", "card"]);
     expect(layout["list"]).toEqual({});

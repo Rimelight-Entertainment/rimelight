@@ -84,7 +84,7 @@ export type RLAvatarProps = InferThemeProps<typeof RLAvatarTheme> & {
    * Decoding hint for the image.
    * @default undefined
    */
-  decoding?: "async" | "auto" | "sync" | undefined;
+  decoding?: "" | "async" | "auto" | "sync" | undefined;
   /**
    * Intrinsic height of the image.
    * @default undefined
@@ -261,19 +261,29 @@ export interface AvatarProps {
    * Web only: Image element attribute; no Slint equivalent.
    * @default ""
    */
-  referrerpolicy?: string | undefined;
+  referrerpolicy?:
+    | ""
+    | "no-referrer"
+    | "no-referrer-when-downgrade"
+    | "origin"
+    | "origin-when-cross-origin"
+    | "same-origin"
+    | "strict-origin"
+    | "strict-origin-when-cross-origin"
+    | "unsafe-url"
+    | undefined;
   /**
    * CORS setting used when fetching the image. Empty uses the browser default.
    * Web only: Image element attribute; no Slint equivalent.
    * @default ""
    */
-  crossorigin?: string | undefined;
+  crossorigin?: "" | "anonymous" | "use-credentials" | undefined;
   /**
    * Image decoding hint (`sync`, `async`, `auto`). Empty uses the browser default.
    * Web only: Image element attribute; no Slint equivalent.
    * @default ""
    */
-  decoding?: string | undefined;
+  decoding?: "" | "async" | "auto" | "sync" | undefined;
   /**
    * Image height attribute. Empty uses the size token.
    * Web only: Image element attribute; the size token sets the Slint size.
