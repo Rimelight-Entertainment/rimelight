@@ -77,6 +77,7 @@ export interface TooltipProps {
     focused: boolean;
     hovered: boolean;
     pressed: boolean;
+    focus: () => void;
   }) => import("@solidjs/web").JSX.Element;
   /**
    * Rich content in place of the `body` text. Renamed from `body`, which is the prop name.

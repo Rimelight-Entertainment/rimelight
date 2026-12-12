@@ -61,7 +61,8 @@
       "context": {
         "focused": "bool",
         "hovered": "bool",
-        "pressed": "bool"
+        "pressed": "bool",
+        "focus": "callback()"
       }
     },
     {

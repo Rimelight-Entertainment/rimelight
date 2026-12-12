@@ -121,6 +121,7 @@ export interface SlideoverProps {
     focused: boolean;
     hovered: boolean;
     pressed: boolean;
+    focus: () => void;
   }) => import("@solidjs/web").JSX.Element;
   /**
    * Panel content: ModalHeader, ModalBody and ModalFooter placed by the caller.

@@ -223,6 +223,7 @@ export interface ModalProps {
     focused: boolean;
     hovered: boolean;
     pressed: boolean;
+    focus: () => void;
   }) => import("@solidjs/web").JSX.Element;
   /**
    * Dialog content: ModalHeader, ModalBody and ModalFooter placed by the caller. The close control is drawn by Modal when dismissible.
