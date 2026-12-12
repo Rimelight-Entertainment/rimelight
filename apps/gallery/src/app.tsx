@@ -49,11 +49,20 @@ export default function App(props: AppProps) {
   };
 
   const entry = createMemo<Entry>(() => findEntry(state().story) ?? FALLBACK_ENTRY!);
-  const variant = createMemo(() => entry().variants.find((v) => v.id === state().variant) ?? entry().variants[0]!);
+  const variant = createMemo(
+    () => entry().variants.find((v) => v.id === state().variant) ?? entry().variants[0]!,
+  );
   const stageKey = createMemo(() => `${entry().id}|${variant().id}`);
   const options = createMemo<StageOptions>(() => {
     const s = state();
-    return { theme: s.theme, locale: s.locale, viewport: s.viewport, scale: s.scale, motion: s.motion, chrome: s.chrome };
+    return {
+      theme: s.theme,
+      locale: s.locale,
+      viewport: s.viewport,
+      scale: s.scale,
+      motion: s.motion,
+      chrome: s.chrome,
+    };
   });
 
   const selectEntry = (id: string) => {
@@ -79,7 +88,9 @@ export default function App(props: AppProps) {
           <select
             class="gallery-select"
             value={state().theme}
-            onChange={(event: Event) => update({ theme: (event.currentTarget as HTMLSelectElement).value as Theme })}
+            onChange={(event: Event) =>
+              update({ theme: (event.currentTarget as HTMLSelectElement).value as Theme })
+            }
           >
             <For each={[...THEMES]}>{(theme) => <option value={theme}>{theme}</option>}</For>
           </select>
@@ -89,7 +100,9 @@ export default function App(props: AppProps) {
           <select
             class="gallery-select"
             value={state().locale}
-            onChange={(event: Event) => update({ locale: (event.currentTarget as HTMLSelectElement).value as Locale })}
+            onChange={(event: Event) =>
+              update({ locale: (event.currentTarget as HTMLSelectElement).value as Locale })
+            }
           >
             <For each={[...LOCALES]}>{(locale) => <option value={locale}>{locale}</option>}</For>
           </select>
@@ -103,7 +116,9 @@ export default function App(props: AppProps) {
               update({ viewport: (event.currentTarget as HTMLSelectElement).value as Viewport })
             }
           >
-            <For each={[...VIEWPORTS]}>{(viewport) => <option value={viewport}>{viewport}</option>}</For>
+            <For each={[...VIEWPORTS]}>
+              {(viewport) => <option value={viewport}>{viewport}</option>}
+            </For>
           </select>
         </label>
         <label class="gallery-field">
@@ -114,7 +129,9 @@ export default function App(props: AppProps) {
             max="200"
             step="5"
             value={state().scale}
-            onInput={(event: Event) => update({ scale: Number((event.currentTarget as HTMLInputElement).value) })}
+            onInput={(event: Event) =>
+              update({ scale: Number((event.currentTarget as HTMLInputElement).value) })
+            }
           />
           <span class="gallery-muted">{state().scale}%</span>
         </label>
@@ -123,7 +140,9 @@ export default function App(props: AppProps) {
             type="checkbox"
             checked={state().motion === "reduced"}
             onChange={(event: Event) =>
-              update({ motion: (event.currentTarget as HTMLInputElement).checked ? "reduced" : "full" })
+              update({
+                motion: (event.currentTarget as HTMLInputElement).checked ? "reduced" : "full",
+              })
             }
           />
           Reduced motion
@@ -132,7 +151,9 @@ export default function App(props: AppProps) {
           <input
             type="checkbox"
             checked={state().chrome}
-            onChange={(event: Event) => update({ chrome: (event.currentTarget as HTMLInputElement).checked })}
+            onChange={(event: Event) =>
+              update({ chrome: (event.currentTarget as HTMLInputElement).checked })
+            }
           />
           Chrome
         </label>
@@ -144,16 +165,7 @@ export default function App(props: AppProps) {
         </a>
       </header>
 
-      <Show
-        when={!isParity()}
-        fallback={
-          <Parity
-            entry={entry}
-            variant={variant}
-            state={state}
-          />
-        }
-      >
+      <Show when={!isParity()} fallback={<Parity entry={entry} variant={variant} state={state} />}>
         <div class="gallery-body">
           <Show when={state().chrome}>
             <nav class="gallery-sidebar" data-sidebar aria-label="Stories">
@@ -197,7 +209,7 @@ export default function App(props: AppProps) {
                             <button
                               type="button"
                               class="gallery-tab"
-                              aria-pressed={item.id === variant().id}
+                              aria-pressed={item.id === variant().id ? "true" : "false"}
                               onClick={() => selectVariant(item.id)}
                             >
                               {item.title}
@@ -211,7 +223,7 @@ export default function App(props: AppProps) {
                   <div class="gallery-stage-row">
                     <div class="gallery-stage-frame">
                       <Show when={stageKey()} keyed>
-                        {() => (
+                        {(_key) => (
                           <Stage
                             story={() => entry()}
                             variant={() => variant()}
@@ -226,7 +238,9 @@ export default function App(props: AppProps) {
                         component={() => entry().component}
                         variant={variant}
                         overrides={overrides}
-                        onOverride={(name, value) => setOverrides((current) => ({ ...current, [name]: value }))}
+                        onOverride={(name, value) =>
+                          setOverrides((current) => ({ ...current, [name]: value }))
+                        }
                         onReset={(name) => setOverrides((current) => omitKey(current, name))}
                         onResetAll={() => setOverrides({})}
                       />

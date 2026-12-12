@@ -96,10 +96,7 @@ export function PropsPanel(props: PropsPanelProps) {
           </button>
         </Show>
       </header>
-      <Show
-        when={spec()}
-        fallback={<p class="gallery-muted">This page has no component spec.</p>}
-      >
+      <Show when={spec()} fallback={<p class="gallery-muted">This page has no component spec.</p>}>
         <For each={rows()}>
           {(prop) => (
             <PropRow
@@ -137,12 +134,28 @@ function PropRow(props: PropRowProps) {
           </button>
         </Show>
       </div>
-      <PropControl prop={props.prop} value={props.value} overridden={props.overridden} onChange={props.onChange} />
+      <PropControl
+        prop={props.prop}
+        value={props.value}
+        overridden={props.overridden}
+        onChange={props.onChange}
+      />
     </div>
   );
 }
 
-function PropControl(props: PropRowProps) {
+type PropControlProps = Pick<PropRowProps, "prop" | "value" | "overridden" | "onChange">;
+
+/** A value as the text of a text input or select. Objects are JSON, never "[object Object]". */
+function displayText(value: unknown): string {
+  if (value === undefined || value === null) return "";
+  if (typeof value === "string") return value;
+  if (typeof value === "number" || typeof value === "boolean" || typeof value === "bigint")
+    return String(value);
+  return JSON.stringify(value);
+}
+
+function PropControl(props: PropControlProps) {
   const kind = () => controlKind(props.prop);
   const options = (): string[] => {
     const type = props.prop.type;
@@ -153,17 +166,22 @@ function PropControl(props: PropRowProps) {
   };
 
   return (
-    <Show when={kind() === "bool"} fallback={<OtherControl {...props} kind={kind()} options={options()} />}>
+    <Show
+      when={kind() === "bool"}
+      fallback={<OtherControl {...props} kind={kind()} options={options()} />}
+    >
       <input
         type="checkbox"
         checked={Boolean(props.value())}
-        onChange={(event: Event) => props.onChange((event.currentTarget as HTMLInputElement).checked)}
+        onChange={(event: Event) =>
+          props.onChange((event.currentTarget as HTMLInputElement).checked)
+        }
       />
     </Show>
   );
 }
 
-function OtherControl(props: PropRowProps & { kind: ControlKind; options: string[] }) {
+function OtherControl(props: PropControlProps & { kind: ControlKind; options: string[] }) {
   return (
     <Show when={props.kind !== "json"} fallback={<JsonControl {...props} />}>
       <Show
@@ -171,8 +189,10 @@ function OtherControl(props: PropRowProps & { kind: ControlKind; options: string
         fallback={
           <select
             class="gallery-select"
-            value={String(props.value() ?? "")}
-            onChange={(event: Event) => props.onChange((event.currentTarget as HTMLSelectElement).value)}
+            value={displayText(props.value())}
+            onChange={(event: Event) =>
+              props.onChange((event.currentTarget as HTMLSelectElement).value)
+            }
           >
             <For each={props.options}>{(option) => <option value={option}>{option}</option>}</For>
           </select>
@@ -181,7 +201,7 @@ function OtherControl(props: PropRowProps & { kind: ControlKind; options: string
         <input
           class="gallery-input"
           type={props.kind === "number" ? "number" : "text"}
-          value={String(props.value() ?? "")}
+          value={displayText(props.value())}
           onInput={(event: Event) => {
             const raw = (event.currentTarget as HTMLInputElement).value;
             if (props.kind === "text") props.onChange(raw);
@@ -194,10 +214,11 @@ function OtherControl(props: PropRowProps & { kind: ControlKind; options: string
 }
 
 /** Lists, models and unions: edited as JSON. Invalid JSON is shown and not applied. */
-function JsonControl(props: PropRowProps) {
+function JsonControl(props: PropControlProps) {
   const [text, setText] = createSignal(() => JSON.stringify(props.value(), null, 2));
   const [error, setError] = createSignal<string | undefined>(undefined);
-  const shown = () => (props.overridden() || error() ? text() : JSON.stringify(props.value(), null, 2));
+  const shown = () =>
+    props.overridden() || error() ? text() : JSON.stringify(props.value(), null, 2);
 
   return (
     <div class="gallery-json">

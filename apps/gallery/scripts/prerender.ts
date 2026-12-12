@@ -8,7 +8,9 @@ import { fillShell } from "./shell.ts";
 const root = fileURLToPath(new URL("..", import.meta.url));
 const dist = join(root, "dist");
 
-const server = (await import(pathToFileURL(join(root, "node_modules/.gallery-ssr/entry-server.js")).href)) as {
+const server = (await import(
+  pathToFileURL(join(root, "node_modules/.gallery-ssr/entry-server.js")).href
+)) as {
   render: (url: string) => { head: string; html: string };
   pageUrls: () => string[];
 };

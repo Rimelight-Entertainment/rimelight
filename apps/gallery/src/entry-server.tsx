@@ -19,6 +19,8 @@ export function pageUrls(): string[] {
   return [
     "/",
     "/parity",
-    ...ENTRIES.flatMap((entry) => entry.variants.map((variant) => `/stories/${entry.id}/${variant.id}/`)),
+    ...ENTRIES.flatMap((entry) =>
+      entry.variants.map((variant) => `/stories/${entry.id}/${variant.id}/`),
+    ),
   ];
 }

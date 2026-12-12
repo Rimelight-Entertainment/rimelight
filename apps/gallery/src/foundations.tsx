@@ -37,8 +37,18 @@ function modeValue(value: unknown): ModeValue {
 function hexToRgb(value: string): [number, number, number] | undefined {
   const hex = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(value.trim())?.[1];
   if (!hex) return undefined;
-  const full = hex.length === 3 ? [...hex].map((c) => c + c).join("") : hex;
-  return [0, 2, 4].map((i) => Number.parseInt(full.slice(i, i + 2), 16)) as [number, number, number];
+  const full =
+    hex.length === 3
+      ? hex
+          .split("")
+          .map((c) => c + c)
+          .join("")
+      : hex;
+  return [0, 2, 4].map((i) => Number.parseInt(full.slice(i, i + 2), 16)) as [
+    number,
+    number,
+    number,
+  ];
 }
 
 function luminance([r, g, b]: [number, number, number]): number {
@@ -63,9 +73,10 @@ const CONTRAST_PAIRS: [string, string][] = [
   ["color.text.faint", "color.surface.base"],
   ["color.text.primary", "color.surface.raised"],
   ["color.text.on-accent", "color.accent.fill"],
-  ...["danger", "info", "neutral", "success", "warning"].map(
-    (status): [string, string] => [`color.status.${status}-text`, `color.status.${status}-surface`],
-  ),
+  ...["danger", "info", "neutral", "success", "warning"].map((status): [string, string] => [
+    `color.status.${status}-text`,
+    `color.status.${status}-surface`,
+  ]),
 ];
 
 // ---------- pages ----------
@@ -99,7 +110,10 @@ function Ramps() {
   }));
 
   return (
-    <Page title="Ramps" note="Each palette's shades, light and dark. Read from ramp.* in tokens.json.">
+    <Page
+      title="Ramps"
+      note="Each palette's shades, light and dark. Read from ramp.* in tokens.json."
+    >
       <For each={rows}>
         {(row) => (
           <div class="gallery-ramp">
@@ -127,7 +141,10 @@ function Roles() {
     ([key]) => !key.startsWith("color.palette."),
   );
   return (
-    <Page title="Roles" note="Semantic colour roles, light and dark. Read from color.* and extension.* in tokens.json.">
+    <Page
+      title="Roles"
+      note="Semantic colour roles, light and dark. Read from color.* and extension.* in tokens.json."
+    >
       <table class="gallery-table">
         <thead>
           <tr>
@@ -146,10 +163,12 @@ function Roles() {
                     <code>{key}</code>
                   </td>
                   <td>
-                    <span class="gallery-swatch-chip" style={{ background: value.light }} /> <code>{value.light}</code>
+                    <span class="gallery-swatch-chip" style={{ background: value.light }} />{" "}
+                    <code>{value.light}</code>
                   </td>
                   <td>
-                    <span class="gallery-swatch-chip" style={{ background: value.dark }} /> <code>{value.dark}</code>
+                    <span class="gallery-swatch-chip" style={{ background: value.dark }} />{" "}
+                    <code>{value.dark}</code>
                   </td>
                 </tr>
               );
@@ -165,12 +184,20 @@ function Contrast() {
   const rows = CONTRAST_PAIRS.map(([fg, bg]) => {
     const fgValue = TOKENS[fg]?.$value;
     const bgValue = TOKENS[bg]?.$value;
-    const light = fgValue && bgValue ? contrastRatio(modeValue(fgValue).light, modeValue(bgValue).light) : undefined;
-    const dark = fgValue && bgValue ? contrastRatio(modeValue(fgValue).dark, modeValue(bgValue).dark) : undefined;
+    const light =
+      fgValue && bgValue
+        ? contrastRatio(modeValue(fgValue).light, modeValue(bgValue).light)
+        : undefined;
+    const dark =
+      fgValue && bgValue
+        ? contrastRatio(modeValue(fgValue).dark, modeValue(bgValue).dark)
+        : undefined;
     return { fg, bg, light, dark };
   });
-  const format = (ratio: number | undefined) => (ratio === undefined ? "n/a" : `${ratio.toFixed(2)}:1`);
-  const verdict = (ratio: number | undefined) => (ratio === undefined ? "n/a" : ratio >= 4.5 ? "AA" : "fails AA");
+  const format = (ratio: number | undefined) =>
+    ratio === undefined ? "n/a" : `${ratio.toFixed(2)}:1`;
+  const verdict = (ratio: number | undefined) =>
+    ratio === undefined ? "n/a" : ratio >= 4.5 ? "AA" : "fails AA";
 
   return (
     <Page
@@ -326,15 +353,24 @@ function shadowCss(layers: Shadow[], mode: keyof ModeValue): string {
 
 function Shadows() {
   return (
-    <Page title="Shadows" note="Elevation from shadow.* in tokens.json, on a light and a dark surface.">
+    <Page
+      title="Shadows"
+      note="Elevation from shadow.* in tokens.json, on a light and a dark surface."
+    >
       <div class="gallery-shadow-row">
         <For each={tokensWith("shadow.")}>
           {([key, token]) => {
             const layers = shadowLayers(token.$value as Shadow | Shadow[]);
             return (
               <div class="gallery-shadow">
-                <div class="gallery-shadow-box is-light" style={{ "box-shadow": shadowCss(layers, "light") }} />
-                <div class="gallery-shadow-box is-dark" style={{ "box-shadow": shadowCss(layers, "dark") }} />
+                <div
+                  class="gallery-shadow-box is-light"
+                  style={{ "box-shadow": shadowCss(layers, "light") }}
+                />
+                <div
+                  class="gallery-shadow-box is-dark"
+                  style={{ "box-shadow": shadowCss(layers, "dark") }}
+                />
                 <code>{key}</code>
               </div>
             );
@@ -349,10 +385,17 @@ function Icons() {
   const set = icons as unknown as { icons: Record<string, { body: string }> };
   const sizes = tokensWith("icon.").map(([key, token]) => ({ key, px: String(token.$value) }));
   return (
-    <Page title="Icons" note="The icon set (icons.json) and the icon sizes from icon.* in tokens.json.">
+    <Page
+      title="Icons"
+      note="The icon set (icons.json) and the icon sizes from icon.* in tokens.json."
+    >
       <div class="gallery-icon-sizes">
         <For each={sizes}>
-          {(size) => <span class="gallery-muted">{size.key} {size.px}</span>}
+          {(size) => (
+            <span class="gallery-muted">
+              {size.key} {size.px}
+            </span>
+          )}
         </For>
       </div>
       <div class="gallery-icon-grid">

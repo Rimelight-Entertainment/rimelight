@@ -80,7 +80,7 @@ function toLab([r, g, b]: Rgb): [number, number, number] {
   const x = (R * 0.4124564 + G * 0.3575761 + B * 0.1804375) / 0.95047;
   const y = R * 0.2126729 + G * 0.7151522 + B * 0.072175;
   const z = (R * 0.0193339 + G * 0.119192 + B * 0.9503041) / 1.08883;
-  const f = (t: number) => (t > 216 / 24389 ? Math.cbrt(t) : (24389 / 27 * t + 16) / 116);
+  const f = (t: number) => (t > 216 / 24389 ? Math.cbrt(t) : ((24389 / 27) * t + 16) / 116);
   const fx = f(x);
   const fy = f(y);
   const fz = f(z);
@@ -101,7 +101,11 @@ function pixel(image: Decoded, x: number, y: number): Rgb {
 }
 
 /** Points sampled for a part: its centre and four points 1 px inside its edges. Boxes under 3 px are skipped. */
-function samplePoints(box: Box, width: number, height: number): { name: string; x: number; y: number }[] {
+function samplePoints(
+  box: Box,
+  width: number,
+  height: number,
+): { name: string; x: number; y: number }[] {
   if (box.w < 3 || box.h < 3) return [];
   const clamp = (value: number, max: number) => Math.min(max - 1, Math.max(0, Math.round(value)));
   const left = box.x + 1;
@@ -140,7 +144,14 @@ function compareGeometry(web: Record<string, Box>, native: Record<string, Box>) 
     const dw = w.w - n.w;
     const dh = w.h - n.h;
     if ([dx, dy, dw, dh].some((d) => Math.abs(d) > GEOMETRY_TOLERANCE_PX)) {
-      failures.push({ part, reason: `box differs by more than ${GEOMETRY_TOLERANCE_PX} px`, dx, dy, dw, dh });
+      failures.push({
+        part,
+        reason: `box differs by more than ${GEOMETRY_TOLERANCE_PX} px`,
+        dx,
+        dy,
+        dw,
+        dh,
+      });
     }
   }
   return { ok: failures.length === 0, parts: names.size, failures };
@@ -164,7 +175,8 @@ function decode(path: string): Decoded {
 function loadThresholds(): Thresholds {
   if (!existsSync(THRESHOLDS)) return { schema: 1, stories: {} };
   const parsed = JSON.parse(readFileSync(THRESHOLDS, "utf8")) as Thresholds;
-  if (parsed.schema !== 1 || typeof parsed.stories !== "object") throw new Error(`${THRESHOLDS} has an unknown shape`);
+  if (parsed.schema !== 1 || typeof parsed.stories !== "object")
+    throw new Error(`${THRESHOLDS} has an unknown shape`);
   return parsed;
 }
 
@@ -184,7 +196,12 @@ interface Pending {
   hasWebPng: boolean;
 }
 
-async function comparePending(story: StoryJson, variant: string, theme: string, viewport: string): Promise<Pending> {
+async function comparePending(
+  story: StoryJson,
+  variant: string,
+  theme: string,
+  viewport: string,
+): Promise<Pending> {
   const c = { story: story.id, variant, theme, viewport };
   const web = await readJson<WebCapture>(casePath(WEB_OUT, c, "json"));
   const webPngPath = casePath(WEB_OUT, c, "png");
@@ -234,14 +251,25 @@ async function comparePending(story: StoryJson, variant: string, theme: string, 
       }
     }
   }
-  pending.colour = { ok: pending.colour.failures.length === 0, maxDeltaE: round(maxDeltaE), failures: pending.colour.failures };
+  pending.colour = {
+    ok: pending.colour.failures.length === 0,
+    maxDeltaE: round(maxDeltaE),
+    failures: pending.colour.failures,
+  };
 
   // Image: perceptual diff, anti-aliasing ignored. The heatmap is the pixelmatch output.
   const heatmap = new PNG({ width: webImage.width, height: webImage.height });
-  const differing = pixelmatch(webImage.data, nativeImage.data, heatmap.data, webImage.width, webImage.height, {
-    threshold: PIXEL_THRESHOLD,
-    includeAA: false,
-  });
+  const differing = pixelmatch(
+    webImage.data,
+    nativeImage.data,
+    heatmap.data,
+    webImage.width,
+    webImage.height,
+    {
+      threshold: PIXEL_THRESHOLD,
+      includeAA: false,
+    },
+  );
   pending.score = differing / (webImage.width * webImage.height);
   const diffPath = casePath(DIFF_OUT, c, "png");
   await mkdir(join(diffPath, ".."), { recursive: true });
@@ -256,17 +284,17 @@ function round(value: number): number {
 
 /** Path relative to parity-out/, with forward slashes, as the report and the Report tab use it. */
 function relative(path: string): string {
-  return path.slice(OUT.length + 1).split("\\").join("/");
+  return path
+    .slice(OUT.length + 1)
+    .split("\\")
+    .join("/");
 }
 
 function finishCase(p: Pending, threshold: number | null, storyId: string): ParityCase {
   const c = { story: storyId, variant: p.variant, theme: p.theme, viewport: p.viewport };
   const imageOk = p.score === null || threshold === null ? null : p.score <= threshold;
   const failed =
-    !p.web.checks.ok ||
-    p.geometry?.ok === false ||
-    p.colour.ok === false ||
-    imageOk === false;
+    !p.web.checks.ok || p.geometry?.ok === false || p.colour.ok === false || imageOk === false;
   const status: ParityStatus = failed ? "fail" : p.hasNative ? "pass" : "missing-native";
   return {
     variant: p.variant,
@@ -320,17 +348,27 @@ async function main(): Promise<void> {
       thresholdsChanged = true;
     }
 
-    const parityCases = pending.map((p) => finishCase(p, threshold === null ? null : round(threshold), story.id));
+    const parityCases = pending.map((p) =>
+      finishCase(p, threshold === null ? null : round(threshold), story.id),
+    );
     const status: ParityStatus = parityCases.some((c) => c.status === "fail")
       ? "fail"
       : parityCases.some((c) => c.status === "missing-native")
         ? "missing-native"
         : "pass";
-    rows.push({ story: story.id, title: story.title, status, threshold: threshold === null ? null : round(threshold), cases: parityCases });
+    rows.push({
+      story: story.id,
+      title: story.title,
+      status,
+      threshold: threshold === null ? null : round(threshold),
+      cases: parityCases,
+    });
   }
 
   if (thresholdsChanged) {
-    const sorted = Object.fromEntries(Object.entries(thresholds.stories).sort(([a], [b]) => a.localeCompare(b)));
+    const sorted = Object.fromEntries(
+      Object.entries(thresholds.stories).sort(([a], [b]) => a.localeCompare(b)),
+    );
     await writeFile(THRESHOLDS, `${JSON.stringify({ schema: 1, stories: sorted }, null, 2)}\n`);
   }
 
@@ -355,8 +393,12 @@ async function main(): Promise<void> {
   // The hosted build serves the report to the Report tab (README 5.6): copy it next to the static site.
   if (existsSync(DIST)) {
     await mkdir(join(DIST, "parity-out"), { recursive: true });
-    await writeFile(join(DIST, "parity-out", "report.json"), `${JSON.stringify(report, null, 2)}\n`);
-    if (existsSync(DIFF_OUT)) await cp(DIFF_OUT, join(DIST, "parity-out", "diff"), { recursive: true });
+    await writeFile(
+      join(DIST, "parity-out", "report.json"),
+      `${JSON.stringify(report, null, 2)}\n`,
+    );
+    if (existsSync(DIFF_OUT))
+      await cp(DIFF_OUT, join(DIST, "parity-out", "diff"), { recursive: true });
   }
 
   const s = report.summary;
@@ -376,9 +418,13 @@ function webSummary(checks: ParityCase["web"]): string {
   const parts: string[] = [];
   if (!checks.hydrated) parts.push("not hydrated");
   for (const issue of checks.issues) parts.push(`${issue.kind}: ${issue.message}`);
-  if (checks.serverDiff.compared && checks.serverDiff.same === false) parts.push(`server/hydrated: ${checks.serverDiff.detail}`);
-  for (const step of checks.steps) if (!step.found) parts.push(`step ${step.do} target missing (${step.path.join(".")})`);
-  for (const v of checks.axe as AxeViolation[]) if (v.impact === "serious" || v.impact === "critical") parts.push(`axe ${v.impact}: ${v.id} (${v.nodes})`);
+  if (checks.serverDiff.compared && checks.serverDiff.same === false)
+    parts.push(`server/hydrated: ${checks.serverDiff.detail}`);
+  for (const step of checks.steps)
+    if (!step.found) parts.push(`step ${step.do} target missing (${step.path.join(".")})`);
+  for (const v of checks.axe as AxeViolation[])
+    if (v.impact === "serious" || v.impact === "critical")
+      parts.push(`axe ${v.impact}: ${v.id} (${v.nodes})`);
   if (checks.captureError) parts.push(`capture error: ${checks.captureError}`);
   return parts.length ? parts.map(esc).join("<br>") : "ok";
 }
@@ -397,13 +443,32 @@ function renderHtml(report: ParityReport): string {
     .map((row) => {
       const cases = row.cases
         .map((c) => {
-          const geometry = c.geometry.ok === null ? "n/a" : c.geometry.ok ? "ok" : c.geometry.failures.map((f) => `${esc(f.part)}: ${esc(f.reason)}`).join("<br>");
-          const colour = c.colour.ok === null ? "n/a" : c.colour.ok ? `ok (max ΔE ${c.colour.maxDeltaE})` : c.colour.failures.map((f) => `${esc(f.part)} ${esc(f.point)} ΔE ${f.deltaE}`).join("<br>");
-          const image = c.image.score === null ? "n/a" : `${(c.image.score * 100).toFixed(3)}% (threshold ${((c.image.threshold ?? 0) * 100).toFixed(3)}%)${c.image.sizeMismatch ? `<br>${esc(c.image.sizeMismatch)}` : ""}`;
+          const geometry =
+            c.geometry.ok === null
+              ? "n/a"
+              : c.geometry.ok
+                ? "ok"
+                : c.geometry.failures.map((f) => `${esc(f.part)}: ${esc(f.reason)}`).join("<br>");
+          const colour =
+            c.colour.ok === null
+              ? "n/a"
+              : c.colour.ok
+                ? `ok (max ΔE ${c.colour.maxDeltaE})`
+                : c.colour.failures
+                    .map((f) => `${esc(f.part)} ${esc(f.point)} ΔE ${f.deltaE}`)
+                    .join("<br>");
+          const image =
+            c.image.score === null
+              ? "n/a"
+              : `${(c.image.score * 100).toFixed(3)}% (threshold ${((c.image.threshold ?? 0) * 100).toFixed(3)}%)${c.image.sizeMismatch ? `<br>${esc(c.image.sizeMismatch)}` : ""}`;
           const images = [
             `<figure><img src="${esc(c.image.web)}" alt="web"><figcaption>web</figcaption></figure>`,
-            c.image.slint ? `<figure><img src="${esc(c.image.slint)}" alt="native"><figcaption>native</figcaption></figure>` : "",
-            c.image.diff ? `<figure><img src="${esc(c.image.diff)}" alt="diff"><figcaption>diff</figcaption></figure>` : "",
+            c.image.slint
+              ? `<figure><img src="${esc(c.image.slint)}" alt="native"><figcaption>native</figcaption></figure>`
+              : "",
+            c.image.diff
+              ? `<figure><img src="${esc(c.image.diff)}" alt="diff"><figcaption>diff</figcaption></figure>`
+              : "",
           ].join("");
           return (
             `<tr><td>${esc(c.variant)}<br>${esc(c.theme)} / ${esc(c.viewport)}</td><td>${badge(c.status)}</td>` +
@@ -447,6 +512,7 @@ ${sections}
 }
 
 main().catch((error: unknown) => {
-  console.error(`parity compare: harness error: ${(error as Error).stack ?? error}`);
+  const detail = error instanceof Error ? (error.stack ?? error.message) : String(error);
+  console.error(`parity compare: harness error: ${detail}`);
   process.exit(1);
 });

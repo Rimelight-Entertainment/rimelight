@@ -178,10 +178,16 @@ export interface GalleryState {
   chrome: boolean;
 }
 
-export type StageOptions = Pick<GalleryState, "theme" | "locale" | "viewport" | "scale" | "motion" | "chrome">;
+export type StageOptions = Pick<
+  GalleryState,
+  "theme" | "locale" | "viewport" | "scale" | "motion" | "chrome"
+>;
 
-const pick = <T extends string>(value: string | null | undefined, allowed: readonly T[], fallback: T): T =>
-  allowed.find((candidate) => candidate === value) ?? fallback;
+const pick = <T extends string>(
+  value: string | null | undefined,
+  allowed: readonly T[],
+  fallback: T,
+): T => allowed.find((candidate) => candidate === value) ?? fallback;
 
 /**
  * State from a URL. Query parameters win. A prerendered story page carries its

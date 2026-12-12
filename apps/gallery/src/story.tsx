@@ -70,9 +70,7 @@ interface NodeProps {
 /** A slot's nodes as JSX, wrapped under the slot's own path so steps can address them. */
 function nodesOf(nodes: NodeSpec[], at: string, ctx: TreeContext): JSX.Element {
   return (
-    <For each={nodes}>
-      {(node, i) => <NodeView node={node} at={`${at}.${i()}`} ctx={ctx} />}
-    </For>
+    <For each={nodes}>{(node, i) => <NodeView node={node} at={`${at}.${i()}`} ctx={ctx} />}</For>
   );
 }
 
@@ -86,7 +84,12 @@ function ComponentNode(props: NodeProps) {
     for (const [name, slot] of Object.entries(spec.slots)) {
       // A slot is a list of nodes, one node, or text (SCHEMA: `slots`).
       if (typeof slot === "string") values[`${name}Slot`] = slot;
-      else values[`${name}Slot`] = nodesOf(Array.isArray(slot) ? slot : [slot], `${props.at}/${name}`, props.ctx);
+      else
+        values[`${name}Slot`] = nodesOf(
+          Array.isArray(slot) ? slot : [slot],
+          `${props.at}/${name}`,
+          props.ctx,
+        );
     }
     if (props.at === props.ctx.rootAt()) Object.assign(values, props.ctx.overrides());
     return values;
@@ -96,11 +99,10 @@ function ComponentNode(props: NodeProps) {
 
   return (
     <div data-node={props.at} data-forced={node().forced[0]} style={{ display: "contents" }}>
-      <Dynamic
-        component={Comp()}
-        {...merged()}
-      >
-        {typeof node().children === "string" ? (node().children as string) : nodesOf(node().children as NodeSpec[], props.at, props.ctx)}
+      <Dynamic component={Comp()} {...merged()}>
+        {typeof node().children === "string"
+          ? (node().children as string)
+          : nodesOf(node().children as NodeSpec[], props.at, props.ctx)}
       </Dynamic>
     </div>
   );
@@ -125,7 +127,10 @@ function LayoutNode(props: NodeProps) {
 
 function NodeView(props: NodeProps) {
   return (
-    <Show when={props.node.kind === "layout"} fallback={<ComponentNode node={props.node} at={props.at} ctx={props.ctx} />}>
+    <Show
+      when={props.node.kind === "layout"}
+      fallback={<ComponentNode node={props.node} at={props.at} ctx={props.ctx} />}
+    >
       <LayoutNode node={props.node} at={props.at} ctx={props.ctx} />
     </Show>
   );
@@ -147,7 +152,8 @@ function runSteps(root: HTMLElement, steps: StepSpec[]) {
   for (const step of steps) {
     const wrapper = root.querySelector<HTMLElement>(`[data-node="${step.path.join(".")}"]`);
     if (!wrapper) continue;
-    const target = firstFocusable(wrapper) ?? (wrapper.firstElementChild as HTMLElement | null) ?? wrapper;
+    const target =
+      firstFocusable(wrapper) ?? (wrapper.firstElementChild as HTMLElement | null) ?? wrapper;
     switch (step.do) {
       case "focus":
         target.focus();
@@ -157,14 +163,17 @@ function runSteps(root: HTMLElement, steps: StepSpec[]) {
         dispatch(target, "mouseover");
         break;
       case "press":
-        for (const type of ["pointerdown", "mousedown", "pointerup", "mouseup", "click"]) dispatch(target, type);
+        for (const type of ["pointerdown", "mousedown", "pointerup", "mouseup", "click"])
+          dispatch(target, type);
         break;
       case "open":
         target.click();
         break;
     }
     if (step.key) {
-      target.dispatchEvent(new KeyboardEvent("keydown", { key: step.key, bubbles: true, cancelable: true }));
+      target.dispatchEvent(
+        new KeyboardEvent("keydown", { key: step.key, bubbles: true, cancelable: true }),
+      );
     }
   }
 }
@@ -214,7 +223,10 @@ export function Stage(props: StageProps) {
     // data-part with the spec's theme slot names in camel case, the same names as the Slint element ids.
     for (const slot of root.querySelectorAll<HTMLElement>("[data-slot]")) {
       const name = slot.getAttribute("data-slot") ?? "";
-      slot.setAttribute("data-part", name.replace(/-([a-z0-9])/g, (_, c: string) => c.toUpperCase()));
+      slot.setAttribute(
+        "data-part",
+        name.replace(/-([a-z0-9])/g, (_, c: string) => c.toUpperCase()),
+      );
     }
     // Forced states (story data, not a component prop): the wrapper's first element is the component under test.
     // focus moves focus; hover sets data-hover, which the themes read as `hover:`. A pressed state (`active`) has no
@@ -222,8 +234,8 @@ export function Stage(props: StageProps) {
     for (const forced of root.querySelectorAll<HTMLElement>("[data-forced]")) {
       const target = forced.firstElementChild as HTMLElement | null;
       if (!target) continue;
-      if (forced.dataset.forced === "focus") firstFocusable(forced)?.focus();
-      if (forced.dataset.forced === "hover") target.setAttribute("data-hover", "");
+      if (forced.dataset["forced"] === "focus") firstFocusable(forced)?.focus();
+      if (forced.dataset["forced"] === "hover") target.setAttribute("data-hover", "");
     }
     runAfterRender(root, props.variant().afterRender);
     runSteps(root, props.variant().steps);

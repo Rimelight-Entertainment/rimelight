@@ -1,6 +1,12 @@
 import { For, Show, createSignal, onSettled } from "solid-js";
 import { isServer } from "@solidjs/web";
-import { VIEWPORT_WIDTH, queryFor, type Entry, type GalleryState, type VariantSpec } from "./model.ts";
+import {
+  VIEWPORT_WIDTH,
+  queryFor,
+  type Entry,
+  type GalleryState,
+  type VariantSpec,
+} from "./model.ts";
 import type { ParityCase, ParityReport, ParityRow } from "./parity-report.ts";
 import { Stage } from "./story.tsx";
 
@@ -16,7 +22,10 @@ const REPORT_URL = "/parity-out/report.json";
 
 type SlintStatus = "checking" | "present" | "absent";
 type ParityView = "split" | "overlay" | "report";
-type ReportState = { status: "idle" } | { status: "missing"; reason: string } | { status: "ready"; report: ParityReport };
+type ReportState =
+  | { status: "idle" }
+  | { status: "missing"; reason: string }
+  | { status: "ready"; report: ParityReport };
 
 const VIEWS: { id: ParityView; label: string }[] = [
   { id: "split", label: "Split" },
@@ -29,7 +38,10 @@ async function loadReport(): Promise<ReportState> {
   // The dev server answers unknown paths with the HTML shell, so a report must be JSON.
   const type = response.headers.get("content-type") ?? "";
   if (!response.ok || !type.includes("json")) {
-    return { status: "missing", reason: `No report at ${REPORT_URL}. Run pnpm parity in apps/gallery first.` };
+    return {
+      status: "missing",
+      reason: `No report at ${REPORT_URL}. Run pnpm parity in apps/gallery first.`,
+    };
   }
   return { status: "ready", report: (await response.json()) as ParityReport };
 }
@@ -104,7 +116,7 @@ export function Parity(props: ParityProps) {
               <button
                 type="button"
                 class="gallery-tab"
-                aria-selected={view() === item.id}
+                aria-selected={view() === item.id ? "true" : "false"}
                 onClick={() => chooseView(item.id)}
               >
                 {item.label}
@@ -140,7 +152,10 @@ export function Parity(props: ParityProps) {
               overrides={() => ({})}
             />
           </div>
-          <div class="gallery-overlay-slint" style={{ opacity: opacity() / 100, "mix-blend-mode": "difference" }}>
+          <div
+            class="gallery-overlay-slint"
+            style={{ opacity: opacity() / 100, "mix-blend-mode": "difference" }}
+          >
             <SlintSlot />
           </div>
           <label class="gallery-overlay-control">
@@ -150,7 +165,9 @@ export function Parity(props: ParityProps) {
               min="0"
               max="100"
               value={opacity()}
-              onInput={(event: Event) => setOpacity(Number((event.currentTarget as HTMLInputElement).value))}
+              onInput={(event: Event) =>
+                setOpacity(Number((event.currentTarget as HTMLInputElement).value))
+              }
             />
           </label>
         </div>
@@ -172,7 +189,9 @@ function geometrySummary(c: ParityCase): string {
 
 function colourSummary(c: ParityCase): string {
   if (c.colour.ok === null) return "n/a";
-  return c.colour.ok ? `ok, max ΔE ${c.colour.maxDeltaE}` : `${c.colour.failures.length} sample(s) over the ΔE limit`;
+  return c.colour.ok
+    ? `ok, max ΔE ${c.colour.maxDeltaE}`
+    : `${c.colour.failures.length} sample(s) over the ΔE limit`;
 }
 
 function imageSummary(c: ParityCase): string {
@@ -192,7 +211,9 @@ function ReportView(props: { state: ReportState }) {
   const loaded = () => (props.state.status === "ready" ? props.state.report : undefined);
   const notice = () => {
     if (props.state.status === "missing") return props.state.reason;
-    return props.state.status === "idle" ? "Open this tab to load the report." : "Loading the report.";
+    return props.state.status === "idle"
+      ? "Open this tab to load the report."
+      : "Loading the report.";
   };
   return (
     <div class="gallery-report">
@@ -200,10 +221,10 @@ function ReportView(props: { state: ReportState }) {
         {(report) => (
           <>
             <p>
-              Generated {report().generatedAt}. {report().summary.stories} stories ({report().summary.cases} cases):{" "}
-              {report().summary.pass} pass, {report().summary.fail} fail,{" "}
-              {report().summary.missingNative} missing a native capture. Mode: {report().mode}; differences never fail
-              the run.
+              Generated {report().generatedAt}. {report().summary.stories} stories (
+              {report().summary.cases} cases): {report().summary.pass} pass, {report().summary.fail}{" "}
+              fail, {report().summary.missingNative} missing a native capture. Mode: {report().mode}
+              ; differences never fail the run.
             </p>
             <table class="gallery-report-table">
               <thead>
@@ -241,7 +262,8 @@ function ReportRow(props: { row: ParityRow }) {
   return (
     <section class="gallery-report-row" id={props.row.story}>
       <h3>
-        {props.row.title} <span class={`gallery-status is-${props.row.status}`}>{props.row.status}</span>
+        {props.row.title}{" "}
+        <span class={`gallery-status is-${props.row.status}`}>{props.row.status}</span>
       </h3>
       <For each={props.row.cases}>{(c) => <ReportCase c={c} />}</For>
     </section>

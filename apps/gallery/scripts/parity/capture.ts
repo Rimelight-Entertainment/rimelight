@@ -12,10 +12,31 @@ import { createReadStream } from "node:fs";
 import { mkdir, stat, writeFile } from "node:fs/promises";
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 import { dirname, extname, join, resolve, sep } from "node:path";
-import { chromium, type Browser, type BrowserContext, type ConsoleMessage, type Page } from "playwright";
+import {
+  chromium,
+  type Browser,
+  type BrowserContext,
+  type ConsoleMessage,
+  type Page,
+} from "playwright";
 import AxeBuilder from "@axe-core/playwright";
-import type { AxeViolation, Box, StepCheck, WebCapture, WebChecks, WebIssue } from "../../src/parity-report.ts";
-import { DIST, VIEWPORTS, WEB_OUT, casePath, loadCases, type CaseRef, type StepJson } from "./shared.ts";
+import type {
+  AxeViolation,
+  Box,
+  StepCheck,
+  WebCapture,
+  WebChecks,
+  WebIssue,
+} from "../../src/parity-report.ts";
+import {
+  DIST,
+  VIEWPORTS,
+  WEB_OUT,
+  casePath,
+  loadCases,
+  type CaseRef,
+  type StepJson,
+} from "./shared.ts";
 
 const CANVAS = ".gallery-canvas";
 const HYDRATE_TIMEOUT_MS = 15_000;
@@ -23,7 +44,8 @@ const HYDRATION_MESSAGE = /hydrat|mismatch/i;
 const AXE_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"];
 const BLOCKING_IMPACTS = ["serious", "critical"];
 /** Web only: freezes motion so screenshots are stable. The native capture handles its own motion. */
-const FREEZE_MOTION = `*,*::before,*::after{animation-duration:0s!important;animation-delay:0s!important;` +
+const FREEZE_MOTION =
+  `*,*::before,*::after{animation-duration:0s!important;animation-delay:0s!important;` +
   `animation-iteration-count:1!important;transition-duration:0s!important;transition-delay:0s!important;` +
   `caret-color:transparent!important}`;
 
@@ -85,7 +107,10 @@ function appInner(html: string): string | null {
 function normaliseMarkup(html: string): string {
   return html
     .replace(/<!--[\s\S]*?-->/g, "")
-    .replace(/\s(?:id|for|data-hk|data-hydrated|data-part|aria-(?:controls|labelledby|describedby|owns|activedescendant))(?:="[^"]*")?(?=[\s>/])/g, "")
+    .replace(
+      /\s(?:id|for|data-hk|data-hydrated|data-part|aria-(?:controls|labelledby|describedby|owns|activedescendant))(?:="[^"]*")?(?=[\s>/])/g,
+      "",
+    )
     .replace(/>\s+</g, "><")
     .trim();
 }
@@ -110,7 +135,12 @@ function dumpParts(canvasSelector: string) {
     let key = name;
     for (let n = 2; key in parts; n++) key = `${name}#${n}`;
     const box = element.getBoundingClientRect();
-    parts[key] = { x: round(box.left - origin.left), y: round(box.top - origin.top), w: round(box.width), h: round(box.height) };
+    parts[key] = {
+      x: round(box.left - origin.left),
+      y: round(box.top - origin.top),
+      w: round(box.width),
+      h: round(box.height),
+    };
   }
   return { size: { width: round(origin.width), height: round(origin.height) }, parts };
 }
@@ -131,7 +161,9 @@ function attachListeners(page: Page, issues: WebIssue[]) {
     if (HYDRATION_MESSAGE.test(text)) issues.push({ kind: "hydration", message: text });
     else if (message.type() === "error") issues.push({ kind: "console-error", message: text });
   });
-  page.on("pageerror", (error: Error) => issues.push({ kind: "exception", message: error.message }));
+  page.on("pageerror", (error: Error) =>
+    issues.push({ kind: "exception", message: error.message }),
+  );
 }
 
 async function runAxe(page: Page): Promise<AxeViolation[]> {
@@ -157,10 +189,13 @@ async function compareServerMarkup(
   const page = await context.newPage();
   attachListeners(page, issues);
   try {
-    const response = await page.goto(`${origin}/stories/${c.story}/${c.variant}/`, { waitUntil: "load" });
+    const response = await page.goto(`${origin}/stories/${c.story}/${c.variant}/`, {
+      waitUntil: "load",
+    });
     const serverHtml = response ? await response.text() : "";
     const expected = appInner(serverHtml);
-    if (expected === null) return { compared: true, same: false, detail: "no #app in the prerendered HTML" };
+    if (expected === null)
+      return { compared: true, same: false, detail: "no #app in the prerendered HTML" };
     await page.waitForSelector("[data-hydrated]", { timeout: HYDRATE_TIMEOUT_MS });
     const actual = await page.evaluate(() => document.getElementById("app")?.innerHTML ?? "");
     const a = normaliseMarkup(expected);
@@ -169,7 +204,11 @@ async function compareServerMarkup(
       ? { compared: true, same: true, detail: null }
       : { compared: true, same: false, detail: firstDifference(a, b) };
   } catch (error) {
-    return { compared: true, same: false, detail: `comparison failed: ${(error as Error).message}` };
+    return {
+      compared: true,
+      same: false,
+      detail: `comparison failed: ${(error as Error).message}`,
+    };
   } finally {
     await page.close();
   }
@@ -180,7 +219,8 @@ async function captureCase(context: BrowserContext, origin: string, c: CaseRef):
   const page = await context.newPage();
   attachListeners(page, issues);
 
-  const url = `${origin}/stories/${c.story}/${c.variant}/?chrome=off&theme=${c.theme}&viewport=${c.viewport}` +
+  const url =
+    `${origin}/stories/${c.story}/${c.variant}/?chrome=off&theme=${c.theme}&viewport=${c.viewport}` +
     "&locale=en&scale=100&motion=full";
   let hydrated = false;
   let captureError: string | null = null;
@@ -192,17 +232,23 @@ async function captureCase(context: BrowserContext, origin: string, c: CaseRef):
   try {
     const response = await page.goto(url, { waitUntil: "load" });
     if (!response || !response.ok()) {
-      issues.push({ kind: "http", message: `HTTP ${response?.status() ?? "none"} for the prerendered page` });
+      issues.push({
+        kind: "http",
+        message: `HTTP ${response?.status() ?? "none"} for the prerendered page`,
+      });
     }
-    hydrated = await page
-      .waitForSelector("[data-hydrated]", { timeout: HYDRATE_TIMEOUT_MS })
-      .then(() => true, () => false);
+    hydrated = await page.waitForSelector("[data-hydrated]", { timeout: HYDRATE_TIMEOUT_MS }).then(
+      () => true,
+      () => false,
+    );
     if (!hydrated) issues.push({ kind: "capture", message: "data-hydrated never appeared" });
 
     await page.addStyleTag({ content: FREEZE_MOTION });
     await page.evaluate(async () => {
       await document.fonts.ready;
-      await new Promise<void>((done) => requestAnimationFrame(() => requestAnimationFrame(() => done())));
+      await new Promise<void>((done) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => done())),
+      );
     });
 
     steps = await page.evaluate(checkSteps, c.steps);
@@ -211,11 +257,14 @@ async function captureCase(context: BrowserContext, origin: string, c: CaseRef):
       size = dump.size;
       parts = dump.parts;
       await mkdir(dirname(casePath(WEB_OUT, c, "png")), { recursive: true });
-      await page.locator(CANVAS).first().screenshot({
-        path: casePath(WEB_OUT, c, "png"),
-        animations: "disabled",
-        caret: "hide",
-      });
+      await page
+        .locator(CANVAS)
+        .first()
+        .screenshot({
+          path: casePath(WEB_OUT, c, "png"),
+          animations: "disabled",
+          caret: "hide",
+        });
     } else {
       issues.push({ kind: "capture", message: "no .gallery-canvas on the page" });
     }
@@ -286,6 +335,7 @@ async function main(): Promise<void> {
 }
 
 main().catch((error: unknown) => {
-  console.error(`parity capture: harness error: ${(error as Error).stack ?? error}`);
+  const detail = error instanceof Error ? (error.stack ?? error.message) : String(error);
+  console.error(`parity capture: harness error: ${detail}`);
   process.exit(1);
 });

@@ -50,8 +50,12 @@ export interface CaseRef {
 
 /** Every story x variant x theme x viewport, in stable order. */
 export function loadCases(): { stories: StoryJson[]; cases: CaseRef[] } {
-  const file = JSON.parse(readFileSync(STORIES_JSON, "utf8")) as { schema: number; stories: StoryJson[] };
-  if (file.schema !== 1) throw new Error(`stories.json schema ${file.schema} is not supported by the parity pipeline`);
+  const file = JSON.parse(readFileSync(STORIES_JSON, "utf8")) as {
+    schema: number;
+    stories: StoryJson[];
+  };
+  if (file.schema !== 1)
+    throw new Error(`stories.json schema ${file.schema} is not supported by the parity pipeline`);
   const cases: CaseRef[] = [];
   for (const story of file.stories) {
     for (const variant of story.variants) {
@@ -73,6 +77,10 @@ export function loadCases(): { stories: StoryJson[]; cases: CaseRef[] } {
 }
 
 /** `<root>/<story id>/<variant>.<theme>.<viewport>.<ext>`; story ids keep their slashes as folders. */
-export function casePath(root: string, c: { story: string; variant: string; theme: string; viewport: string }, ext: string): string {
+export function casePath(
+  root: string,
+  c: { story: string; variant: string; theme: string; viewport: string },
+  ext: string,
+): string {
   return join(root, c.story, `${c.variant}.${c.theme}.${c.viewport}.${ext}`);
 }
