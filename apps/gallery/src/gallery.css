@@ -241,9 +241,48 @@ body {
   font-size: 12px;
 }
 
-.gallery[data-chrome="off"] .gallery-canvas {
+/*
+ * Chrome off is the parity capture frame (shared with the native gallery). The page is the stage: exactly the viewport
+ * (desktop 1280x800, tablet 834x1112, phone 390x844), background surface-base, nothing but the canvas. The canvas has
+ * 24px padding (space-6) on every side; its .gallery-content is the story card, so the story root starts at (24, 24)
+ * and the card is the stage less 48px wide. Geometry in the capture JSON is relative to the card.
+ */
+.gallery[data-chrome="off"] {
+  min-height: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.gallery[data-chrome="off"] .gallery-toolbar {
+  display: none;
+}
+
+.gallery[data-chrome="off"] .gallery-body {
+  display: block;
+}
+
+.gallery[data-chrome="off"] .gallery-main {
   padding: 0;
-  background: transparent;
+}
+
+.gallery[data-chrome="off"] .gallery-workspace,
+.gallery[data-chrome="off"] .gallery-stage-row,
+.gallery[data-chrome="off"] .gallery-stage-frame {
+  display: block;
+  gap: 0;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+  background: none;
+}
+
+.gallery[data-chrome="off"] .gallery-canvas {
+  max-width: none;
+  height: 100vh;
+  margin: 0;
+  padding: 24px;
+  overflow: hidden;
+  background: var(--rl-color-surface-base, #fff);
 }
 
 /* Reduced motion: transitions and animations are cut to zero inside the canvas. */

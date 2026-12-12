@@ -17,6 +17,7 @@ import { RLAvatar } from "../avatar/RLAvatar";
 import { RLTooltip } from "../tooltip/RLTooltip";
 
 const OMIT_KEYS = [
+  "ariaLabel",
   "label",
   "icon",
   "tooltip",
@@ -95,7 +96,7 @@ export const RLButton: Component<ButtonWebProps> = (props) => {
   };
 
   const showExternalHint = () =>
-    isLink() && linkAttrs().target === "_blank" && !props["aria-label"];
+    isLink() && linkAttrs().target === "_blank" && !props.ariaLabel && !props["aria-label"];
 
   const isIconOnly = (): boolean => !props.label && children() === undefined;
 
@@ -314,6 +315,7 @@ export const RLButton: Component<ButtonWebProps> = (props) => {
             data-loading={isLoading() ? "" : undefined}
             data-loading-auto={props.loadingAuto ? "" : undefined}
             aria-busy={isLoading() ? "true" : undefined}
+            aria-label={props.ariaLabel}
             onClick={handleClick}
             onKeyDown={handleKeyDown}
             ref={props.ref}
@@ -337,6 +339,7 @@ export const RLButton: Component<ButtonWebProps> = (props) => {
           data-loading={isLoading() ? "" : undefined}
           data-loading-auto={props.loadingAuto ? "" : undefined}
           aria-busy={isLoading() ? "true" : undefined}
+          aria-label={props.ariaLabel}
           onClick={handleClick}
           ref={props.ref}
           {...rest}

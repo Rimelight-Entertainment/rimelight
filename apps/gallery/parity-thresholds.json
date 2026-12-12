@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "stories": {
+    "components/avatar": {
+      "image": 0.993
+    },
+    "components/avatar-group": {
+      "image": 0.989
+    },
+    "components/badge": {
+      "image": 0.988
+    },
+    "components/button": {
+      "image": 0.984
+    },
+    "components/chip": {
+      "image": 0.993
+    },
+    "components/kbd": {
+      "image": 0.995
+    },
+    "components/link": {
+      "image": 0.994
+    },
+    "components/progress": {
+      "image": 0.992
+    },
+    "components/separator": {
+      "image": 0.997
+    },
+    "components/skeleton": {
+      "image": 0.999
+    },
+    "components/spinner": {
+      "image": 0.998
+    },
+    "components/tooltip": {
+      "image": 0.999
+    }
+  }
+}

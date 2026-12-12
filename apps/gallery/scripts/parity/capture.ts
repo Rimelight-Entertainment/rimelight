@@ -2,7 +2,7 @@
 //
 // Serves the prerendered static gallery (`pnpm build` writes dist/) on a local port and, for every
 // story x variant x theme x viewport, writes parity-out/web/<story>/<variant>.<theme>.<viewport>.{png,json}.
-// The JSON holds the element boxes of every [data-part] (relative to the canvas) and the web-only checks.
+// The JSON holds the element boxes of every [data-part] (relative to the story card, the 24px-inset content box of the canvas; the PNG is the whole viewport-sized canvas) and the web-only checks.
 //
 // Report mode: a story that fails a check is recorded in its JSON and reported by compare.ts. This script exits 1
 // only on harness errors (no build, the server or browser cannot start, a file cannot be written).
@@ -38,7 +38,10 @@ import {
   type StepJson,
 } from "./shared.ts";
 
+/** The stage: the page-sized canvas, what the screenshot shows. */
 const CANVAS = ".gallery-canvas";
+/** The story card inside the stage (24px inset): the origin of every geometry coordinate and the size in the JSON. */
+const CARD = ".gallery-content";
 const HYDRATE_TIMEOUT_MS = 15_000;
 const HYDRATION_MESSAGE = /hydrat|mismatch/i;
 const AXE_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"];
@@ -94,25 +97,31 @@ function serveStatic(root: string): Promise<{ server: Server; origin: string }> 
   });
 }
 
-/** The gallery's `#app` inner HTML in a prerendered page, or null when the shell is missing. */
+/** The gallery's `#app` inner HTML in a prerendered page (its div closes right before `</body>`), or null when the shell is missing. */
 function appInner(html: string): string | null {
-  const match = /<div id="app">([\s\S]*)<\/div>\s*<script type="module"/.exec(html);
+  const match = /<div id="app">([\s\S]*)<\/div>\s*<\/body>/.exec(html);
   return match?.[1] ?? null;
 }
 
 /**
  * Makes server and client markup comparable: drops comments, generated ids and the attributes that only the client
- * adds (data-hydrated, data-part, Solid's hydration keys), and whitespace between tags.
+ * adds (data-hydrated, data-part, data-hover (a forced hover state), Solid's hydration keys `_hk`, which the server writes unquoted; `selected` and `checked`, which the client sets as properties), and whitespace between tags.
  */
 function normaliseMarkup(html: string): string {
-  return html
-    .replace(/<!--[\s\S]*?-->/g, "")
-    .replace(
-      /\s(?:id|for|data-hk|data-hydrated|data-part|aria-(?:controls|labelledby|describedby|owns|activedescendant))(?:="[^"]*")?(?=[\s>/])/g,
-      "",
-    )
-    .replace(/>\s+</g, "><")
-    .trim();
+  return (
+    html
+      .replace(/<!--[\s\S]*?-->/g, "")
+      .replace(
+        /\s(?:id|for|_hk|data-hk|data-hydrated|data-part|data-hover|selected|checked|aria-(?:controls|labelledby|describedby|owns|activedescendant))(?:=(?:"[^"]*"|[^\s">]+))?(?=[\s>/])/g,
+        "",
+      )
+      // The DOM writes a bare attribute (`data-sidebar`) as `data-sidebar=""`.
+      .replace(/=""/g, "")
+      // The DOM escapes `>` in an attribute value, the server does not.
+      .replace(/&gt;/g, ">")
+      .replace(/>\s+</g, "><")
+      .trim()
+  );
 }
 
 function firstDifference(a: string, b: string): string {
@@ -121,11 +130,12 @@ function firstDifference(a: string, b: string): string {
   return `differs at character ${i}: server "${a.slice(Math.max(0, i - 40), i + 60)}" vs hydrated "${b.slice(Math.max(0, i - 40), i + 60)}"`;
 }
 
-/** Run on the page: the box of every [data-part] inside the canvas, relative to the canvas origin. */
-function dumpParts(canvasSelector: string) {
-  const canvas = document.querySelector<HTMLElement>(canvasSelector);
-  if (!canvas) return null;
-  const origin = canvas.getBoundingClientRect();
+/** Run on the page: the box of every [data-part] inside the canvas, relative to the story card origin. */
+function dumpParts(selectors: { canvas: string; card: string }) {
+  const canvas = document.querySelector<HTMLElement>(selectors.canvas);
+  const card = document.querySelector<HTMLElement>(selectors.card);
+  if (!canvas || !card) return null;
+  const origin = card.getBoundingClientRect();
   const round = (value: number) => Math.round(value * 100) / 100;
   const parts: Record<string, { x: number; y: number; w: number; h: number }> = {};
   for (const element of canvas.querySelectorAll<HTMLElement>("[data-part]")) {
@@ -219,9 +229,11 @@ async function captureCase(context: BrowserContext, origin: string, c: CaseRef):
   const page = await context.newPage();
   attachListeners(page, issues);
 
+  // ssr=off: the prerendered markup is the default state (light, desktop, chrome on) and hydration keeps server attributes, so a
+  // capture of any other state must render on the client. The hydration check is compareServerMarkup, on the default state.
   const url =
     `${origin}/stories/${c.story}/${c.variant}/?chrome=off&theme=${c.theme}&viewport=${c.viewport}` +
-    "&locale=en&scale=100&motion=full";
+    "&locale=en&scale=100&motion=full&ssr=off";
   let hydrated = false;
   let captureError: string | null = null;
   let size: WebCapture["size"] = null;
@@ -252,7 +264,7 @@ async function captureCase(context: BrowserContext, origin: string, c: CaseRef):
     });
 
     steps = await page.evaluate(checkSteps, c.steps);
-    const dump = await page.evaluate(dumpParts, CANVAS);
+    const dump = await page.evaluate(dumpParts, { canvas: CANVAS, card: CARD });
     if (dump) {
       size = dump.size;
       parts = dump.parts;
@@ -266,7 +278,10 @@ async function captureCase(context: BrowserContext, origin: string, c: CaseRef):
           caret: "hide",
         });
     } else {
-      issues.push({ kind: "capture", message: "no .gallery-canvas on the page" });
+      issues.push({
+        kind: "capture",
+        message: "no .gallery-canvas with a .gallery-content on the page",
+      });
     }
     if (hydrated && dump) axe = await runAxe(page);
   } catch (error) {

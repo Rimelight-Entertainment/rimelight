@@ -91,6 +91,12 @@ function ComponentNode(props: NodeProps) {
           props.ctx,
         );
     }
+    // Children are text or a node list. An empty list is no children at all: an empty fragment would hide the label.
+    if (typeof spec.children === "string") {
+      if (spec.children !== "") values["children"] = spec.children;
+    } else if (spec.children.length > 0) {
+      values["children"] = nodesOf(spec.children, props.at, props.ctx);
+    }
     if (props.at === props.ctx.rootAt()) Object.assign(values, props.ctx.overrides());
     return values;
   });
@@ -99,11 +105,7 @@ function ComponentNode(props: NodeProps) {
 
   return (
     <div data-node={props.at} data-forced={node().forced[0]} style={{ display: "contents" }}>
-      <Dynamic component={Comp()} {...merged()}>
-        {typeof node().children === "string"
-          ? (node().children as string)
-          : nodesOf(node().children as NodeSpec[], props.at, props.ctx)}
-      </Dynamic>
+      <Dynamic component={Comp()} {...merged()} />
     </div>
   );
 }
@@ -251,7 +253,8 @@ export function Stage(props: StageProps) {
       data-motion={props.options().motion}
       data-viewport={props.options().viewport}
       style={{
-        width: VIEWPORT_WIDTH[props.options().viewport],
+        // Chrome off is the capture stage: the page is already the viewport, so the canvas fills it.
+        width: props.options().chrome ? VIEWPORT_WIDTH[props.options().viewport] : "100%",
         "font-size": `${props.options().scale}%`,
       }}
     >
