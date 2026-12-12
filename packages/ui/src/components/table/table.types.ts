@@ -444,15 +444,15 @@ export type RLTableProps<T = unknown> = Omit<InferThemeProps<typeof RLTableTheme
   /**
    * Detail content rendered beneath an expanded row.
    */
-  expandedContentSlot?: SlotRenderer<{ row: WebTableRow<T>; table: TableApi<T> }>;
+  expandedSlot?: SlotRenderer<{ row: WebTableRow<T>; table: TableApi<T> }>;
   /**
    * Replaces the default loading indicator.
    */
-  loadingContentSlot?: SlotRenderer<{ table: TableApi<T> }>;
+  loadingSlot?: SlotRenderer<{ table: TableApi<T> }>;
   /**
    * Replaces the default empty state.
    */
-  emptyContentSlot?: SlotRenderer<{ table: TableApi<T> }>;
+  emptySlot?: SlotRenderer<{ table: TableApi<T> }>;
   /**
    * Rendered before the first body row.
    */
@@ -461,6 +461,15 @@ export type RLTableProps<T = unknown> = Omit<InferThemeProps<typeof RLTableTheme
    * Rendered after the last body row.
    */
   bodyBottomSlot?: SlotRenderer<{ table: TableApi<T> }>;
+  /**
+   * Renders one cell of a column that has no `cell` renderer of its own. Receives the row, the column and the cell value.
+   */
+  cellSlot?: (ctx: {
+    row: WebTableRow<T>;
+    column: WebTableColumn<T>;
+    value: unknown;
+    table: TableApi<T>;
+  }) => import("@solidjs/web").JSX.Element;
 };
 
 // BEGIN GENERATED from spec/components/Table.json (packages/design/generate.ts). Do not edit.

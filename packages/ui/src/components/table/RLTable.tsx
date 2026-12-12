@@ -112,11 +112,12 @@ const OMIT_KEYS = [
   "toolbarSlot",
   "captionSlot",
   "groupHeaderSlot",
-  "expandedContentSlot",
-  "loadingContentSlot",
-  "emptyContentSlot",
+  "expandedSlot",
+  "loadingSlot",
+  "emptySlot",
   "bodyTopSlot",
   "bodyBottomSlot",
+  "cellSlot",
 ] as const;
 
 export const RLTable = <T = unknown,>(props: RLTableProps<T>): JSX.Element => {
@@ -405,6 +406,10 @@ export const RLTable = <T = unknown,>(props: RLTableProps<T>): JSX.Element => {
         return renderActionsTrigger();
       }
       return rendered;
+    }
+    const cellSlot = slots.cellSlot();
+    if (typeof cellSlot === "function") {
+      return cellSlot({ row, column: col, value: cellValue(), table: tableApi });
     }
     return cellValue() !== undefined && cellValue() !== null ? String(cellValue()) : "—";
   }
@@ -1180,11 +1185,12 @@ export const RLTable = <T = unknown,>(props: RLTableProps<T>): JSX.Element => {
       "toolbarSlot",
       "captionSlot",
       "groupHeaderSlot",
-      "expandedContentSlot",
-      "loadingContentSlot",
-      "emptyContentSlot",
+      "expandedSlot",
+      "loadingSlot",
+      "emptySlot",
       "bodyTopSlot",
       "bodyBottomSlot",
+      "cellSlot",
     ] as const,
     variants: () => ({ externalScroll: false, pinned: false, loadingBar: props.loading }),
   });
@@ -1639,7 +1645,7 @@ export const RLTable = <T = unknown,>(props: RLTableProps<T>): JSX.Element => {
                     data-slot="loading"
                   >
                     <Show
-                      when={slots.loadingContentSlot()}
+                      when={slots.loadingSlot()}
                       fallback={
                         <div class={classes().loadingContent}>
                           <RLIcon name="loader-circle" class={classes().loadingIcon} />
@@ -1647,7 +1653,7 @@ export const RLTable = <T = unknown,>(props: RLTableProps<T>): JSX.Element => {
                         </div>
                       }
                     >
-                      {renderSlot(slots.loadingContentSlot(), { table: tableApi })}
+                      {renderSlot(slots.loadingSlot(), { table: tableApi })}
                     </Show>
                   </td>
                 </tr>
@@ -1663,7 +1669,7 @@ export const RLTable = <T = unknown,>(props: RLTableProps<T>): JSX.Element => {
                       data-slot="empty"
                     >
                       <Show
-                        when={slots.emptyContentSlot()}
+                        when={slots.emptySlot()}
                         fallback={
                           <div class={classes().emptyContent}>
                             <RLIcon name="inbox" class={classes().emptyIcon} />
@@ -1671,7 +1677,7 @@ export const RLTable = <T = unknown,>(props: RLTableProps<T>): JSX.Element => {
                           </div>
                         }
                       >
-                        {renderSlot(slots.emptyContentSlot(), { table: tableApi })}
+                        {renderSlot(slots.emptySlot(), { table: tableApi })}
                       </Show>
                     </td>
                   </tr>
@@ -1816,9 +1822,7 @@ export const RLTable = <T = unknown,>(props: RLTableProps<T>): JSX.Element => {
 
                         {/* Expanded sub-row content */}
                         <Show
-                          when={
-                            row.getCanExpand() && row.getIsExpanded() && slots.expandedContentSlot()
-                          }
+                          when={row.getCanExpand() && row.getIsExpanded() && slots.expandedSlot()}
                         >
                           <tr class={classes().trExpanded} data-slot="tr-expanded">
                             <td
@@ -1826,7 +1830,7 @@ export const RLTable = <T = unknown,>(props: RLTableProps<T>): JSX.Element => {
                               class={classes().tdExpanded}
                               data-slot="td-expanded"
                             >
-                              {renderSlot(slots.expandedContentSlot(), { row, table: tableApi })}
+                              {renderSlot(slots.expandedSlot(), { row, table: tableApi })}
                             </td>
                           </tr>
                         </Show>

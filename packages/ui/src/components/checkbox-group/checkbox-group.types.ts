@@ -149,6 +149,11 @@ export type RLCheckboxGroupProps<T extends CheckboxGroupItem = CheckboxGroupItem
    * Replaces each item description. Receives the normalized item.
    */
   descriptionSlot?: SlotRenderer<{ item: CheckboxGroupItemObject }>;
+
+  /**
+   * Replaces the checkbox of each item row. Receives the normalized item.
+   */
+  itemSlot?: SlotRenderer<{ item: CheckboxGroupItemObject }>;
 };
 
 // BEGIN GENERATED from spec/components/CheckboxGroup.json (packages/design/generate.ts). Do not edit.

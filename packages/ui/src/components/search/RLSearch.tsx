@@ -29,7 +29,7 @@ export const RLSearch: Component<RLSearchProps> = (props) => {
     theme,
   } = RLSearchTheme.setup(props, {
     omit: ["id", "endpoint", "placeholder", "messages", "open", "onUpdateOpen"] as const,
-    slots: ["triggerSlot"] as const,
+    slots: ["triggerSlot", "emptySlot"] as const,
   });
 
   const endpoint = () => props.endpoint ?? "/api/search";
@@ -248,7 +248,9 @@ export const RLSearch: Component<RLSearchProps> = (props) => {
 
               <Show when={hasSearched() && results().length === 0 && !loading()}>
                 <div class={classes().empty} data-slot="empty">
-                  {noResultsLabel()}
+                  <Show when={slots.emptySlot()} fallback={noResultsLabel()}>
+                    {renderSlot(slots.emptySlot())}
+                  </Show>
                 </div>
               </Show>
 

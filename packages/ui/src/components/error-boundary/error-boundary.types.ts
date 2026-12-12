@@ -102,7 +102,7 @@ export interface ErrorBoundaryProps {
   /**
    * Fully custom fallback. Receives `{ error, reset }`, where `reset` re-runs the children. When omitted, `RLError` is rendered.
    */
-  onFallbackSlot?: (() => void) | undefined;
+  fallbackSlot?: (ctx: { error: string; reset: () => void }) => import("@solidjs/web").JSX.Element;
   /**
    * Called once per caught error, e.g. to report it. When no handler is set, the web component logs the error to the console.
    */

@@ -205,6 +205,11 @@ export type RLSplitterProps = InferThemeProps<typeof RLSplitterTheme> & {
   handleControlSlot?: SlotRenderer<SplitterHandleState>;
 
   /**
+   * Content of a panel that has no `children` of its own. Receives `{ size, percentage, collapsed, resizing, index }`.
+   */
+  panelSlot?: (state: SplitterPanelState) => JSX.Element;
+
+  /**
    * Icon name rendered inside the default handle control, or `false` to hide the default icon.
    * @default "grip-vertical" (horizontal) or "grip-horizontal" (vertical)
    */

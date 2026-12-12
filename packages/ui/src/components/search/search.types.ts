@@ -59,6 +59,10 @@ export type RLSearchProps = InferThemeProps<typeof RLSearchTheme> & {
    * Replaces the default trigger button. Falls back to `children`, then the search icon button.
    */
   triggerSlot?: SlotRenderer;
+  /**
+   * Replaces the no-results text.
+   */
+  emptySlot?: SlotRenderer;
 };
 
 // BEGIN GENERATED from spec/components/Search.json (packages/design/generate.ts). Do not edit.

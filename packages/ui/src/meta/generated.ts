@@ -2200,10 +2200,10 @@ export const componentMeta: ComponentMetaMap = {
       },
       {
         name: "localize",
-        type: "boolean | undefined",
+        type: "boolean | string | undefined",
         required: false,
         description:
-          "Prefixes internal hrefs with the current locale. Web only: Web routing only; the native app routes its own locale.",
+          "Prefixes internal hrefs with the current locale. Pass a locale code to link to that locale instead, or false to leave the href as-is. Web only: Web routing only; the native app routes its own locale. A union maps to string on Slint.",
         default: "true",
       },
       {
@@ -3541,9 +3541,41 @@ export const componentMeta: ComponentMetaMap = {
     props: [
       {
         name: "items",
-        type: "string[] | undefined",
+        type: "T[] | undefined",
         required: false,
-        description: "Image URLs, one slide each. When omitted, `children` render the slides.",
+        description:
+          "Items, one per slide. A string item is an image URL; the item slot draws any item.",
+        default: "null",
+      },
+      {
+        name: "prev",
+        type: "string | undefined",
+        required: false,
+        description:
+          "Button configuration for the previous arrow. Setting `prev` or `next` also shows the arrows.",
+        default: "null",
+      },
+      {
+        name: "prevIcon",
+        type: "string | undefined",
+        required: false,
+        description: "Icon name displayed in the previous arrow.",
+        default: '"chevron-left"',
+      },
+      {
+        name: "next",
+        type: "string | undefined",
+        required: false,
+        description:
+          "Button configuration for the next arrow. Setting `prev` or `next` also shows the arrows.",
+        default: "null",
+      },
+      {
+        name: "nextIcon",
+        type: "string | undefined",
+        required: false,
+        description: "Icon name displayed in the next arrow.",
+        default: '"chevron-right"',
       },
       {
         name: "controls",
@@ -3551,36 +3583,6 @@ export const componentMeta: ComponentMetaMap = {
         required: false,
         description: "Places the arrows and dots inside the slides or outside them.",
         default: '"outside"',
-      },
-      {
-        name: "prev",
-        type: 'Omit<ButtonWebProps, "href" | "to"> | undefined',
-        required: false,
-        description:
-          "Button configuration for the previous arrow. Setting `prev` or `next` also shows the arrows.",
-        default: "{ variant: 'link', color: 'neutral', size: 'md' }",
-      },
-      {
-        name: "prevIcon",
-        type: "string | undefined",
-        required: false,
-        description: "Icon name displayed in the previous arrow.",
-        default: "'chevron-left'",
-      },
-      {
-        name: "next",
-        type: 'Omit<ButtonWebProps, "href" | "to"> | undefined',
-        required: false,
-        description:
-          "Button configuration for the next arrow. Setting `prev` or `next` also shows the arrows.",
-        default: "{ variant: 'link', color: 'neutral', size: 'md' }",
-      },
-      {
-        name: "nextIcon",
-        type: "string | undefined",
-        required: false,
-        description: "Icon name displayed in the next arrow.",
-        default: "'chevron-right'",
       },
       {
         name: "arrows",
@@ -3598,21 +3600,21 @@ export const componentMeta: ComponentMetaMap = {
       },
       {
         name: "autoplay",
-        type: "boolean | CarouselAutoplayOptions | undefined",
+        type: "string | undefined",
         required: false,
         description: "Enable autoplay, or pass an options object.",
         default: "false",
       },
       {
         name: "autoScroll",
-        type: "boolean | CarouselAutoScrollOptions | undefined",
+        type: "string | undefined",
         required: false,
         description: "Enable continuous auto scroll, or pass an options object.",
         default: "false",
       },
       {
         name: "stateClasses",
-        type: "boolean | CarouselStateClassesOptions | undefined",
+        type: "string | undefined",
         required: false,
         description:
           "Add state classes to slides: `snapped` on the active slide and `inView` on visible slides. Pass an object to rename the classes.",
@@ -3682,19 +3684,25 @@ export const componentMeta: ComponentMetaMap = {
         default: "true",
       },
       {
+        name: "orientation",
+        type: '"vertical" | "horizontal" | undefined',
+        required: false,
+        description: "",
+        default: '"horizontal"',
+      },
+      {
         name: "onSelect",
         type: "((selectedIndex: number) => void) | undefined",
         required: false,
         description: "Called with the selected index whenever the selected slide changes.",
       },
-      {
-        name: "ref",
-        type: "((handle: CarouselHandle) => void) | undefined",
-        required: false,
-        description: "Receives a handle for programmatic navigation.",
-      },
     ],
     slots: [
+      {
+        name: "item",
+        bindings: {},
+        description: "Renders one slide from its item. Context: the item and its index.",
+      },
       {
         name: "prev",
         bindings: {},
@@ -3708,12 +3716,8 @@ export const componentMeta: ComponentMetaMap = {
       {
         name: "default",
         bindings: {},
-        description: "Static slide content.",
-      },
-      {
-        name: "item",
-        bindings: {},
-        description: "Renders each item (an image URL). Receives the URL and its index.",
+        description:
+          "Slide content. Pass JSX for static slides, or a function that receives each item and its index.",
       },
     ],
     emits: [],
@@ -5617,68 +5621,20 @@ export const componentMeta: ComponentMetaMap = {
         name: "open",
         type: "boolean | undefined",
         required: false,
-        description: "Controlled open state. Bind with `onUpdateOpen`.",
-        default: "false",
+        description: "Controlled open state, passed to `triggerSlot`.",
       },
       {
-        name: "query",
-        type: "string | undefined",
+        name: "onUpdateOpen",
+        type: "((open: boolean) => void) | undefined",
         required: false,
-        description: "Search text. Controlled: bind with `onUpdateQuery`.",
-        default: '""',
-      },
-      {
-        name: "items",
-        type: "CommandItem[] | undefined",
-        required: false,
-        description: "Rows of the list, from the CommandItem model.",
-        default: "[]",
-      },
-      {
-        name: "placeholder",
-        type: "string | undefined",
-        required: false,
-        description: "Placeholder of the search field.",
-        default: '"Type a command or search"',
-      },
-      {
-        name: "emptyText",
-        type: "string | undefined",
-        required: false,
-        description: "Shown when no item matches.",
-        default: '"No results."',
-      },
-      {
-        name: "dismissible",
-        type: "boolean | undefined",
-        required: false,
-        description: "Escape and scrim press close the palette.",
-        default: "true",
-      },
-      {
-        name: "ariaLabel",
-        type: "string | undefined",
-        required: false,
-        description: "Accessible name of the dialog.",
-        default: '"Command palette"',
-      },
-      {
-        name: "onSelect",
-        type: "((value: string) => void) | undefined",
-        required: false,
-        description: "A command was chosen. Closes the palette.",
+        description: "Called with the next open state when `triggerSlot` toggles the palette.",
       },
     ],
     slots: [
       {
         name: "trigger",
         bindings: {},
-        description: "Element that opens the palette. Typed: receives `open` and `toggle()`.",
-      },
-      {
-        name: "default",
-        bindings: {},
-        description: "Content below the list, such as a footer hint.",
+        description: "Element that opens the palette. Receives `open` and `toggle()`.",
       },
     ],
     emits: [],
@@ -10973,47 +10929,19 @@ export const componentMeta: ComponentMetaMap = {
         type: "ListItem[] | undefined",
         required: false,
         description: "Rows, in order.",
-        default: "[]",
       },
       {
         name: "value",
         type: "string[] | undefined",
         required: false,
-        description: "Selected values. Controlled: bind with `onUpdateValue`.",
-        default: "[]",
-      },
-      {
-        name: "multiple",
-        type: "boolean | undefined",
-        required: false,
-        description: "Allows several selected rows. Slint: shift and ctrl clicks.",
-        default: "false",
-      },
-      {
-        name: "ariaLabel",
-        type: "string | undefined",
-        required: false,
-        description: "Accessible name of the list.",
-        default: '""',
-      },
-      {
-        name: "onUpdateValue",
-        type: "((value: string[]) => void) | undefined",
-        required: false,
-        description: "Selection changed.",
-      },
-      {
-        name: "onActivate",
-        type: "((value: string) => void) | undefined",
-        required: false,
-        description: "Enter or double click on a row.",
+        description: "Selected values.",
       },
     ],
     slots: [
       {
         name: "item",
         bindings: {},
-        description: "Renders one row. Context: the row, its index and whether it is selected.",
+        description: "Renders one row. Receives the row, its index and whether it is selected.",
       },
     ],
     emits: [],
@@ -13100,6 +13028,11 @@ export const componentMeta: ComponentMetaMap = {
         description:
           "Replaces the default trigger button. Falls back to `children`, then the search icon button.",
       },
+      {
+        name: "empty",
+        bindings: {},
+        description: "Replaces the no-results text.",
+      },
     ],
     emits: [],
     theme: {
@@ -14426,6 +14359,12 @@ export const componentMeta: ComponentMetaMap = {
         bindings: {},
         description:
           "Custom handle grip content, or a render function receiving `{ collapsed, dragging, active, index, orientation }`.",
+      },
+      {
+        name: "panel",
+        bindings: {},
+        description:
+          "Content of a panel that has no `children` of its own. Receives `{ size, percentage, collapsed, resizing, index }`.",
       },
     ],
     emits: [],
@@ -16534,7 +16473,7 @@ export const componentMeta: ComponentMetaMap = {
           "Replaces the default row content (icon and label). Receives the node; its `depth` is set.",
       },
       {
-        name: "default",
+        name: "after",
         bindings: {},
         description: "Content rendered after the items.",
       },

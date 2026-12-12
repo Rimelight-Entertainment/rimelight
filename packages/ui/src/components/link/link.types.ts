@@ -186,11 +186,11 @@ export interface LinkProps {
    */
   disabled?: boolean | undefined;
   /**
-   * Prefixes internal hrefs with the current locale.
-   * Web only: Web routing only.
+   * Prefixes internal hrefs with the current locale. Pass a locale code to link to that locale instead, or false to leave the href as-is.
+   * Web only: Web routing only. Slint has no field; a union maps to string there, so a locale code would be the string value.
    * @default true
    */
-  localize?: boolean | undefined;
+  localize?: boolean | string | undefined;
   /**
    * Accessible name. Web `ariaLabel`; Slint `accessible-name`.
    * @default ""

@@ -7,6 +7,12 @@ export type RLTabsProps<T extends TabItem = TabItem> = InferThemeProps<typeof RL
    */
   items?: T[] | undefined;
   /**
+   * Replaces the default content of each tab trigger. Receives the item, its index and whether it is active.
+   */
+  triggerSlot?:
+    | ((ctx: { item: T; index: number; active: boolean }) => import("@solidjs/web").JSX.Element)
+    | undefined;
+  /**
    * Active tab value. Setting it makes the component controlled.
    */
   value?: string | undefined;

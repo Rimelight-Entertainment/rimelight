@@ -49,14 +49,17 @@
     {
       "name": "children",
       "description": "Content to protect. Any error thrown while rendering it (including rejected async reads) is caught here."
+    },
+    {
+      "name": "fallback",
+      "description": "Fully custom fallback. Receives `{ error, reset }`, where `reset` re-runs the children. When omitted, `RLError` is rendered.",
+      "context": {
+        "error": "string",
+        "reset": "callback()"
+      }
     }
   ],
   "events": [
-    {
-      "name": "fallbackSlot",
-      "args": [],
-      "description": "Fully custom fallback. Receives `{ error, reset }`, where `reset` re-runs the children. When omitted, `RLError` is rendered."
-    },
     {
       "name": "error",
       "args": [

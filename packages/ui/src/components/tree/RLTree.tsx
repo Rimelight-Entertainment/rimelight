@@ -24,9 +24,9 @@ const withDepth = (node: { item: TreeItem; depth: number }): TreeItem => ({
 });
 
 export const RLTree: Component<RLTreeProps> = (props) => {
-  const { Tag, classes, rest, slots, children, theme } = RLTreeTheme.setup(props, {
+  const { Tag, classes, rest, slots, theme } = RLTreeTheme.setup(props, {
     omit: OMIT_KEYS,
-    slots: ["itemSlot"] as const,
+    slots: ["itemSlot", "afterSlot"] as const,
   });
   const [expanded, setExpanded] = createControllable<string[]>(
     () => props.expanded,
@@ -114,7 +114,7 @@ export const RLTree: Component<RLTreeProps> = (props) => {
   return (
     <Tag data-slot="root" data-theme={theme()} class={classes().root} role="tree" {...rest}>
       <For each={props.items ?? []}>{(item) => <Node item={item} depth={0} />}</For>
-      {children()}
+      {renderSlot(slots.afterSlot())}
     </Tag>
   );
 };

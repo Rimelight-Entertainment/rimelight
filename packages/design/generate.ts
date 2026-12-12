@@ -2008,6 +2008,9 @@ interface SpecComponent {
   excluded: null | { platform: string; reason: string };
   description?: string;
   props: SpecProp[];
+  // Type parameters of the web props type (`CarouselProps<T = string>`). `default` is a spec type: it is the web default of
+  // the parameter and the Slint type the name stands for (Slint has no generics).
+  generics?: Array<{ name: string; default: string; description?: string }>;
   model?: Array<{ name: string; fields: unknown[] }>;
   // Named enums, usable as types by this component and, when they are its own, by others (Slint: enums.slint).
   types?: Array<{ name: string; enum: string[]; description?: string }>;
@@ -2041,6 +2044,8 @@ interface SpecCtx {
   enums: Set<string>;
   owners: Map<string, string>;
   self?: string;
+  // The type parameters of the component being generated.
+  generics?: ReadonlySet<string>;
   ramps: string[];
   sizes: string[];
 }
@@ -2085,6 +2090,7 @@ function specTsName(name: string, ctx: SpecCtx): string {
   // Web: the token palettes, plus app-registered colours (ThemeColor), which the web accepts. Slint has the closed enum.
   if (name === "palette") return `${ctx.ramps.map(specQ).join(" | ")} | (string & {})`;
   if (name === "size") return ctx.sizes.map(specQ).join(" | ");
+  if (ctx.generics?.has(name)) return name;
   if (SPEC_TS[name] !== undefined) return SPEC_TS[name] ?? "";
   if (ctx.models.has(name) || ctx.enums.has(name)) {
     const owner = ctx.owners.get(name);
@@ -2210,7 +2216,12 @@ function specFieldDoc(f: SpecField): string[] {
 }
 
 // The web block of one component, without its markers.
-function specWebBody(c: SpecComponent, ctx: SpecCtx): string[] {
+function specWebBody(c: SpecComponent, base: SpecCtx): string[] {
+  const ctx: SpecCtx = { ...base, generics: new Set((c.generics ?? []).map((g) => g.name)) };
+  const typeParams =
+    c.generics && c.generics.length > 0
+      ? `<${c.generics.map((g) => `${g.name} = ${specTs(g.default, ctx)}`).join(", ")}>`
+      : "";
   const out: string[] = [];
   const seen = new Set<string>();
   const once = (n: string): void => {
@@ -2231,7 +2242,7 @@ function specWebBody(c: SpecComponent, ctx: SpecCtx): string[] {
     out.push(`export type ${t.name} = ${t.enum.map(specQ).join(" | ")};`, "");
   }
   const propsAt = out.length;
-  out.push(`export interface ${c.name}Props {`);
+  out.push(`export interface ${c.name}Props${typeParams} {`);
   for (const p of c.props) {
     if (!("default" in p)) specSkip(`prop ${p.name} has no default`);
     if (p.open && (p.type !== "string" || !p.reason))
@@ -2475,6 +2486,9 @@ function specSlintFiles(
       };
       // A Slint type name. Models are structs in the same file; enums are imported from enums.slint.
       const slintName = (name: string, refs: Set<string>, modelRefs?: Set<string>): string => {
+        // A type parameter stands for its default type on Slint.
+        const generic = c.generics?.find((g) => g.name === name);
+        if (generic) return slintName(generic.default, refs, modelRefs);
         if (name === "palette") {
           refs.add("UiPalette");
           return "UiPalette";

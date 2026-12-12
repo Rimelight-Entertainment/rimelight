@@ -154,7 +154,7 @@ export const RLSplitter: Component<RLSplitterProps> = (props) => {
 
   const { Tag, classes, rest, id, slots, children, theme, ui } = RLSplitterTheme.setup(props, {
     omit: OMIT_KEYS,
-    slots: ["handleControlSlot"] as const,
+    slots: ["handleControlSlot", "panelSlot"] as const,
     variants: () => ({
       orientation: effectiveOrientation(),
       disabled: isDisabled(),
@@ -878,7 +878,8 @@ export const RLSplitter: Component<RLSplitterProps> = (props) => {
   };
 
   const renderPanelContent = (panel: SplitterPanelItem, idx: number) => {
-    if (typeof panel.children !== "function") return panel.children;
+    const content = panel.children ?? slots.panelSlot();
+    if (typeof content !== "function") return content;
     const state: SplitterPanelState = {
       size: Math.round(currentSizesPx()[idx] ?? 0),
       percentage: currentPercentages()[idx] ?? 0,
@@ -886,7 +887,7 @@ export const RLSplitter: Component<RLSplitterProps> = (props) => {
       resizing: isResizing(),
       index: idx,
     };
-    return renderSlot(panel.children, state);
+    return renderSlot(content, state);
   };
 
   const renderHandleInner = (i: number, state: SplitterHandleState) => {

@@ -31,7 +31,7 @@ export const RLCheckboxGroup = <T extends CheckboxGroupItem = CheckboxGroupItem>
   props: RLCheckboxGroupProps<T>,
 ) => {
   const { Tag, classes, rest, id, slots, children, theme, ui } = RLCheckboxGroupTheme.setup(props, {
-    slots: ["legendSlot", "labelSlot", "descriptionSlot"] as const,
+    slots: ["legendSlot", "labelSlot", "descriptionSlot", "itemSlot"] as const,
     omit: OMIT_KEYS,
   });
 
@@ -151,35 +151,44 @@ export const RLCheckboxGroup = <T extends CheckboxGroupItem = CheckboxGroupItem>
                   onFocusOut={() => setFocusVisible(false)}
                   aria-disabled={itemDisabled() ? "true" : undefined}
                 >
-                  <RLCheckbox
-                    id={item.id}
-                    name={props.name}
-                    value={item.value}
-                    label={item.label}
-                    description={item.description}
-                    icon={item.icon ?? props.icon}
-                    size={size()}
-                    color={color()}
-                    layout={childLayout()}
-                    side={props.side}
-                    hasIndicator={props.hasIndicator}
-                    highlight={highlight()}
-                    checked={itemSelected()}
-                    disabled={itemDisabled()}
-                    ui={childUi()}
-                    class={item.class}
-                    onUpdateChecked={(checked) => {
-                      if (item.value !== undefined) toggleValue(item.value, checked);
-                    }}
-                    labelSlot={
-                      slots.labelSlot() ? () => renderSlot(slots.labelSlot(), { item }) : undefined
+                  <Show
+                    when={slots.itemSlot()}
+                    fallback={
+                      <RLCheckbox
+                        id={item.id}
+                        name={props.name}
+                        value={item.value}
+                        label={item.label}
+                        description={item.description}
+                        icon={item.icon ?? props.icon}
+                        size={size()}
+                        color={color()}
+                        layout={childLayout()}
+                        side={props.side}
+                        hasIndicator={props.hasIndicator}
+                        highlight={highlight()}
+                        checked={itemSelected()}
+                        disabled={itemDisabled()}
+                        ui={childUi()}
+                        class={item.class}
+                        onUpdateChecked={(checked) => {
+                          if (item.value !== undefined) toggleValue(item.value, checked);
+                        }}
+                        labelSlot={
+                          slots.labelSlot()
+                            ? () => renderSlot(slots.labelSlot(), { item })
+                            : undefined
+                        }
+                        descriptionSlot={
+                          slots.descriptionSlot()
+                            ? () => renderSlot(slots.descriptionSlot(), { item })
+                            : undefined
+                        }
+                      />
                     }
-                    descriptionSlot={
-                      slots.descriptionSlot()
-                        ? () => renderSlot(slots.descriptionSlot(), { item })
-                        : undefined
-                    }
-                  />
+                  >
+                    {renderSlot(slots.itemSlot(), { item })}
+                  </Show>
                 </div>
               );
             }}

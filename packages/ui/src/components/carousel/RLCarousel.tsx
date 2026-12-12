@@ -52,7 +52,7 @@ function parseBasisPercent(customClass?: string): number {
   return 100;
 }
 
-export const RLCarousel = (props: RLCarouselProps) => {
+export const RLCarousel = <T = string,>(props: RLCarouselProps<T>) => {
   const [index, setIndex] = createSignal(props.startIndex ?? 0);
   const [isHovered, setIsHovered] = createSignal(false);
 
@@ -62,7 +62,7 @@ export const RLCarousel = (props: RLCarouselProps) => {
   const isLoop = () => Boolean(props.loop);
   const isFade = () => Boolean(props.fade);
   const duration = () => props.duration ?? 500;
-  const resolvedItems = (): string[] => props.items ?? [];
+  const resolvedItems = (): T[] => props.items ?? [];
 
   const {
     Tag,
@@ -84,7 +84,7 @@ export const RLCarousel = (props: RLCarouselProps) => {
   const prevUi = () => ({ ...props.prev?.ui, root: classes().prev });
   const nextUi = () => ({ ...props.next?.ui, root: classes().next });
 
-  const slideChildren = () => childNodes() as RLCarouselProps["children"];
+  const slideChildren = () => childNodes() as RLCarouselProps<T>["children"];
 
   const resolvedChildren = children(() => {
     const nodes = slideChildren();
@@ -343,15 +343,16 @@ export const RLCarousel = (props: RLCarouselProps) => {
     }
   };
 
-  const itemContent = (item: string, i: number): JSX.Element => {
+  const itemContent = (item: T, i: number): JSX.Element => {
     const custom = slots.itemSlot();
     if (custom) return renderSlot(custom, { item, index: i });
+    if (typeof item !== "string") return undefined;
     return <RLImage src={item} alt="" lightbox={false} ui={triggerImageUi()} />;
   };
 
   const slideContent = (i: number): JSX.Element => {
     const items = resolvedItems();
-    if (items.length > 0) return itemContent(items[i] ?? "", i);
+    if (items.length > 0) return i < items.length ? itemContent(items[i] as T, i) : undefined;
     return resolvedChildren.toArray()[i];
   };
 

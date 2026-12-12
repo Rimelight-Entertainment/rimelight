@@ -85,11 +85,11 @@
     },
     {
       "name": "localize",
-      "type": "bool",
+      "type": { "union": ["bool", "string"] },
       "default": true,
-      "description": "Prefixes internal hrefs with the current locale.",
+      "description": "Prefixes internal hrefs with the current locale. Pass a locale code to link to that locale instead, or false to leave the href as-is.",
       "platforms": ["web"],
-      "reason": "Web routing only."
+      "reason": "Web routing only. Slint has no field; a union maps to string there, so a locale code would be the string value."
     },
     {
       "name": "ariaLabel",

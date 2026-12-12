@@ -8,12 +8,19 @@
   },
   "excluded": null,
   "description": "Web-only slide carousel.",
+  "generics": [
+    {
+      "name": "T",
+      "default": "string",
+      "description": "Type of one item. A string is an image URL; any other item is drawn by the item slot. Slint has no generics: T is string there."
+    }
+  ],
   "props": [
     {
       "name": "items",
-      "type": "[string]",
+      "type": { "list": "T" },
       "default": null,
-      "description": "Image URLs, one per slide."
+      "description": "Items, one per slide. A string item is an image URL; the item slot draws any item."
     },
     {
       "name": "prev",
@@ -148,9 +155,9 @@
   "slots": [
     {
       "name": "item",
-      "description": "Renders one slide. Context: the image URL and its index.",
+      "description": "Renders one slide from its item. Context: the item and its index.",
       "context": {
-        "item": "string",
+        "item": "T",
         "index": "int"
       }
     },

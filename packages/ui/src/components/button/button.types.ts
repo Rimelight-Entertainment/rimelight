@@ -217,11 +217,11 @@ export interface ButtonProps {
    */
   currentType?: "page" | "step" | "location" | "date" | "time" | undefined;
   /**
-   * Prefixes internal hrefs with the current locale.
-   * Web only: Web routing only; the native app routes its own locale.
+   * Prefixes internal hrefs with the current locale. Pass a locale code to link to that locale instead, or false to leave the href as-is.
+   * Web only: Web routing only; the native app routes its own locale. A union maps to string on Slint.
    * @default true
    */
-  localize?: boolean | undefined;
+  localize?: boolean | string | undefined;
   /**
    * Accessible name. Web `ariaLabel`; Slint `accessible-name`.
    * @default ""

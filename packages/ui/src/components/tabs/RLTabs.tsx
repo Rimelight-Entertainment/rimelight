@@ -14,8 +14,9 @@ const itemValue = (item: TabItem, index: number) => item.value ?? String(index);
 const HIDDEN_INDICATOR = { hidden: true, x: "0px", y: "0px", w: "0px", h: "0px" } as const;
 
 export const RLTabs: Component<RLTabsProps> = (props) => {
-  const { Tag, classes, rest, children, theme } = RLTabsTheme.setup(props, {
+  const { Tag, classes, rest, slots, children, theme } = RLTabsTheme.setup(props, {
     omit: OMIT_KEYS,
+    slots: ["triggerSlot"] as const,
   });
 
   const items = () => props.items ?? [];
@@ -128,28 +129,37 @@ export const RLTabs: Component<RLTabsProps> = (props) => {
                 disabled={item.disabled}
                 onClick={() => setCurrentValue(itemVal())}
               >
-                <Show when={item.icon}>
-                  <RLIcon
-                    name={item.icon ?? ""}
-                    class={classes().leadingIcon}
-                    data-slot="leading-icon"
-                  />
-                </Show>
-                <Show when={item.label}>
-                  <span class={classes().label} data-slot="label">
-                    {item.label}
-                  </span>
-                </Show>
-                <Show when={item.badge !== undefined && item.badge !== null}>
-                  <RLBadge
-                    size="sm"
-                    variant="soft"
-                    color="neutral"
-                    class={classes().trailingBadge}
-                    data-slot="trailing-badge"
-                  >
-                    {typeof item.badge === "object" ? item.badge.label : item.badge}
-                  </RLBadge>
+                <Show
+                  when={slots.triggerSlot()}
+                  fallback={
+                    <>
+                      <Show when={item.icon}>
+                        <RLIcon
+                          name={item.icon ?? ""}
+                          class={classes().leadingIcon}
+                          data-slot="leading-icon"
+                        />
+                      </Show>
+                      <Show when={item.label}>
+                        <span class={classes().label} data-slot="label">
+                          {item.label}
+                        </span>
+                      </Show>
+                      <Show when={item.badge !== undefined && item.badge !== null}>
+                        <RLBadge
+                          size="sm"
+                          variant="soft"
+                          color="neutral"
+                          class={classes().trailingBadge}
+                          data-slot="trailing-badge"
+                        >
+                          {typeof item.badge === "object" ? item.badge.label : item.badge}
+                        </RLBadge>
+                      </Show>
+                    </>
+                  }
+                >
+                  {(render) => render()({ item, index: index(), active: active() })}
                 </Show>
               </RLButton>
             );

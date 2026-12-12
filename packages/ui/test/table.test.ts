@@ -106,21 +106,21 @@ describe("RLTable Theme & Logic Suite", () => {
       expect(withSlot).not.toContain("Ignored");
     });
 
-    it("renders emptyContentSlot when there are no rows", () => {
+    it("renders emptySlot when there are no rows", () => {
       const html = renderSolid(RLTable, {
         data: [],
         columns,
-        emptyContentSlot: "NOTHING TO SEE",
+        emptySlot: "NOTHING TO SEE",
       });
       expect(html).toContain("NOTHING TO SEE");
     });
 
-    it("renders loadingContentSlot while loading", () => {
+    it("renders loadingSlot while loading", () => {
       const html = renderSolid(RLTable, {
         data: sampleData,
         columns,
         loading: true,
-        loadingContentSlot: "FETCHING ROWS",
+        loadingSlot: "FETCHING ROWS",
       });
       expect(html).toContain("FETCHING ROWS");
       expect(html).not.toContain("Alice");

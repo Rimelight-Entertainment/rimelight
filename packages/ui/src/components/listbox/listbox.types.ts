@@ -5,7 +5,24 @@ import type { RLListboxTheme } from "../../themes.generated";
  * Listbox container.
  * @status stub
  */
-export type RLListboxProps = InferThemeProps<typeof RLListboxTheme>;
+export type RLListboxProps = InferThemeProps<typeof RLListboxTheme> & {
+  /**
+   * Rows, in order.
+   */
+  items?: ListItem[] | undefined;
+  /**
+   * Selected values.
+   */
+  value?: string[] | undefined;
+  /**
+   * Renders one row. Receives the row, its index and whether it is selected.
+   */
+  itemSlot?: (ctx: {
+    item: ListItem;
+    index: number;
+    selected: boolean;
+  }) => import("@solidjs/web").JSX.Element;
+};
 
 // BEGIN GENERATED from spec/components/Listbox.json (packages/design/generate.ts). Do not edit.
 /**

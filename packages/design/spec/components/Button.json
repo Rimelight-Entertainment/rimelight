@@ -188,11 +188,11 @@
     },
     {
       "name": "localize",
-      "type": "bool",
+      "type": { "union": ["bool", "string"] },
       "default": true,
-      "description": "Prefixes internal hrefs with the current locale.",
+      "description": "Prefixes internal hrefs with the current locale. Pass a locale code to link to that locale instead, or false to leave the href as-is.",
       "platforms": ["web"],
-      "reason": "Web routing only; the native app routes its own locale."
+      "reason": "Web routing only; the native app routes its own locale. A union maps to string on Slint."
     },
     {
       "name": "ariaLabel",

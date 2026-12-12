@@ -469,7 +469,7 @@ export const TableSandbox = (): JSX.Element => {
         onSelect={(_e: Event, row: WebTableRow<PaymentItem>) => {
           setLastClickedRow(`${row.id} (${row.original.email})`);
         }}
-        expandedContentSlot={({ row }: { row: WebTableRow<PaymentItem> }) => (
+        expandedSlot={({ row }: { row: WebTableRow<PaymentItem> }) => (
           <div class="p-4 rounded bg-muted/40 text-xs font-mono flex flex-col gap-1 border border-default/50">
             <span class="font-bold text-highlighted uppercase tracking-wider">
               Sub-row Detail Inspector:
@@ -742,7 +742,7 @@ export const tableAudit: ComponentAuditDefinition = {
         <RLTable
           data={[]}
           columns={[{ accessorKey: "email", header: "Email" }]}
-          emptyContentSlot={({ table }: { table: TableApi<PaymentItem> }) => (
+          emptySlot={({ table }: { table: TableApi<PaymentItem> }) => (
             <div class="p-6 text-center text-sm text-muted">
               No payments match the current filters ({table.getFilteredRows().length}).
             </div>
@@ -759,7 +759,7 @@ export const tableAudit: ComponentAuditDefinition = {
           data={[]}
           loading
           columns={[{ accessorKey: "email", header: "Email" }]}
-          loadingContentSlot={({ table }: { table: TableApi<PaymentItem> }) => (
+          loadingSlot={({ table }: { table: TableApi<PaymentItem> }) => (
             <div class="p-6 text-center text-sm text-muted">
               Loading payments for {table.getFilteredRows().length} rows…
             </div>

@@ -841,10 +841,11 @@ export default function DevSeoPage() {
             "Live Open Graph images generated via the SVG layout renderer with live site identity tokens.",
           content: (
             <div class="flex flex-col gap-md w-full">
-              <RLCarousel items={ogPreviewCards} hasDots arrows>
-                {({ index }: { index: number }) => {
-                  const page = ogPreviewCards[index];
-                  if (!page) return null;
+              <RLCarousel
+                items={ogPreviewCards}
+                hasDots
+                arrows
+                itemSlot={({ item: page }) => {
                   const url = resolveOgUrl(page);
                   const isCopied = () => copiedOg() === url;
                   return (
@@ -895,7 +896,7 @@ export default function DevSeoPage() {
                     </article>
                   );
                 }}
-              </RLCarousel>
+              />
             </div>
           ),
         },

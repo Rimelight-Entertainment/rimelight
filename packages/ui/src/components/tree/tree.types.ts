@@ -72,7 +72,7 @@ export type RLTreeProps = InferThemeProps<typeof RLTreeTheme> & {
    * Content rendered after the items.
    * @default undefined
    */
-  children?: JSX.Element;
+  afterSlot?: JSX.Element;
 };
 
 // BEGIN GENERATED from spec/components/Tree.json (packages/design/generate.ts). Do not edit.

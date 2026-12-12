@@ -180,6 +180,33 @@ function generatedMatchesTheme(
   return matches("variant") && matches("size");
 }
 
+interface SpecApi {
+  /** Prop names the spec declares for the web. */
+  props: Set<string>;
+  /** Web slot prop names (`<slot>Slot`) the spec declares; `children` and Slint-only slots are left out. */
+  slots: Set<string>;
+}
+
+/** The props and slots a component's spec declares (packages/design/spec/components/<Pascal>.json). */
+function specApi(pascal: string): SpecApi {
+  const file = path.join(UI_ROOT, "..", "design", "spec", "components", `${pascal}.json`);
+  if (!existsSync(file)) return { props: new Set(), slots: new Set() };
+  const spec = JSON.parse(readFileSync(file, "utf8")) as {
+    props?: Array<{ name: string; platforms?: string[] }>;
+    slots?: Array<{ name: string; platforms?: string[] }>;
+  };
+  const onWeb = (e: { platforms?: string[] }) =>
+    e.platforms === undefined || e.platforms.includes("web");
+  return {
+    props: new Set((spec.props ?? []).filter(onWeb).map((p) => p.name)),
+    slots: new Set(
+      (spec.slots ?? [])
+        .filter((x) => x.name !== "children" && onWeb(x))
+        .map((x) => `${x.name}Slot`),
+    ),
+  };
+}
+
 type ComponentFn = ts.ArrowFunction | ts.FunctionExpression | ts.FunctionDeclaration;
 
 function exportedComponent(sf: ts.SourceFile, name: string): ComponentFn | undefined {
@@ -1119,10 +1146,14 @@ describe.each(components)("component $folder", (c: ComponentFolder) => {
 
   it("rule 8: no banned prop names, aria-camel props, or JSX-typed icon props in types", () => {
     const offenders: string[] = [];
+    const api = specApi(c.pascal);
     walk(typesSource(), (n) => {
       if (!ts.isPropertySignatureDeclaration(n)) return;
       const name = nameText(n.name);
-      if (BANNED_PROP_NAMES.includes(name) || /^aria[A-Z]/.test(name)) offenders.push(name);
+      // The spec is the source of truth: a banned-looking name the spec declares is allowed.
+      const inSpec = api.props.has(name) || api.slots.has(name);
+      if ((BANNED_PROP_NAMES.includes(name) || /^aria[A-Z]/.test(name)) && !inSpec)
+        offenders.push(name);
       if (ICON_PROP_NAMES.includes(name) && isJsxElementType(n.type))
         offenders.push(`${name}: JSX.Element`);
     });
@@ -1153,12 +1184,18 @@ describe.each(components)("component $folder", (c: ComponentFolder) => {
     expect(offenders).toEqual([]);
   });
 
-  itRl("rule 11: every declared *Slot prop is listed in setup({ slots })", () => {
-    const declared = propsDecls(typesSource())
-      .flatMap(memberNames)
-      .filter((name) => name.endsWith("Slot"));
+  itRl("rule 11: every slot the spec declares is a *Slot prop listed in setup({ slots })", () => {
+    const api = specApi(c.pascal);
+    const declared = new Set(
+      propsDecls(typesSource())
+        .flatMap(memberNames)
+        .filter((name) => name.endsWith("Slot")),
+    );
     const listed = slotsListedInSetup(rlSource());
-    const missing = [...new Set(declared)].filter((name) => !listed.has(name));
-    expect(missing).toEqual([]);
+    // Every slot the spec declares must be a declared *Slot prop, and every spec slot and declared *Slot prop must be
+    // registered in setup({ slots }).
+    const undeclared = [...api.slots].filter((name) => !declared.has(name));
+    const unlisted = [...new Set([...api.slots, ...declared])].filter((name) => !listed.has(name));
+    expect({ undeclared, unlisted }).toEqual({ undeclared: [], unlisted: [] });
   });
 });

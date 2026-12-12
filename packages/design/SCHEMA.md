@@ -276,6 +276,7 @@ Rules that go with these types:
 
 - **Named enums.** A component may declare `"types": [{ "name": "ThemePreference", "enum": ["light", "dark", "system"] }]`. The
   name is a type anywhere in the spec. It is owned by the component that declares it (one owner per name, like models).
+- **Generics.** A component may declare `"generics": [{ "name": "T", "default": "string", "description" }]`. The web props type takes the parameter (`CarouselProps<T = string>`) and a prop or slot context may use `T` (`{ "list": "T" }`, `"item": "T"`). Slint has no generics: `T` is its `default` type there.
 - **Models are owned once.** A model (`"model"`) is defined by one component. Another component uses it by name: on the web
   the generator writes an inline `import("../<owner>/<owner>.types").<Name>`, so no import line is needed. Slint has one
   `structs.slint` for all models.

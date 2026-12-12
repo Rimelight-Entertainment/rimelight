@@ -4,9 +4,9 @@ import type { SlotRenderer } from "../../types";
 import type { ButtonWebProps } from "../button/button.types";
 import type { RLCarouselTheme } from "../../themes.generated";
 
-export interface CarouselItemContext {
-  /** The image URL being rendered. */
-  item: string;
+export interface CarouselItemContext<T = string> {
+  /** The item being rendered (an image URL for a string item). */
+  item: T;
   /** Zero-based index of the item. */
   index: number;
 }
@@ -32,14 +32,14 @@ export interface CarouselStateClassesOptions {
   inView?: string | undefined;
 }
 
-export type RLCarouselProps = Omit<
+export type RLCarouselProps<T = string> = Omit<
   InferThemeProps<typeof RLCarouselTheme>,
   "children" | "fade" | "onSelect" | "ref"
 > & {
   /**
-   * Image URLs, one slide each. When omitted, `children` render the slides.
+   * Items, one slide each. A string item is an image URL; `itemSlot` draws any item. When omitted, `children` render the slides.
    */
-  items?: string[] | undefined;
+  items?: T[] | undefined;
 
   /**
    * Places the arrows and dots inside the slides or outside them.
@@ -174,7 +174,7 @@ export type RLCarouselProps = Omit<
   /**
    * Renders each item (an image URL). Receives the URL and its index.
    */
-  itemSlot?: SlotRenderer<CarouselItemContext> | undefined;
+  itemSlot?: SlotRenderer<CarouselItemContext<T>> | undefined;
 
   /**
    * Called with the selected index whenever the selected slide changes.
@@ -202,12 +202,12 @@ export interface CarouselHandle {
  * Props of `Carousel`, generated from spec/components/Carousel.json.
  * Every prop is optional. An unset prop takes its `@default`.
  */
-export interface CarouselProps {
+export interface CarouselProps<T = string> {
   /**
-   * Image URLs, one per slide.
+   * Items, one per slide. A string item is an image URL; the item slot draws any item.
    * @default null
    */
-  items?: string[] | undefined;
+  items?: T[] | undefined;
   /**
    * Button configuration for the previous arrow. Setting `prev` or `next` also shows the arrows.
    * @default null
@@ -308,9 +308,9 @@ export interface CarouselProps {
    */
   orientation?: "vertical" | "horizontal" | undefined;
   /**
-   * Renders one slide. Context: the image URL and its index.
+   * Renders one slide from its item. Context: the item and its index.
    */
-  itemSlot?: (ctx: { item: string; index: number }) => import("@solidjs/web").JSX.Element;
+  itemSlot?: ((ctx: { item: T; index: number }) => import("@solidjs/web").JSX.Element) | undefined;
   /**
    * Custom content rendered inside the previous arrow instead of `prevIcon`.
    */

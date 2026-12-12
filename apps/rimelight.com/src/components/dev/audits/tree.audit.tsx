@@ -153,13 +153,17 @@ export const treeAudit: ComponentAuditDefinition = {
       ),
     },
     {
-      id: "children",
-      title: "Default slot (children)",
-      description: "Children render after the item list inside the tree root.",
+      id: "after",
+      title: "After slot",
+      description: "afterSlot renders after the item list inside the tree root.",
       render: () => (
-        <RLTree items={SAMPLE} expanded={["docs"]}>
-          <p class="px-2 pt-2 text-xs text-muted">Footer content rendered after the items.</p>
-        </RLTree>
+        <RLTree
+          items={SAMPLE}
+          expanded={["docs"]}
+          afterSlot={
+            <p class="px-2 pt-2 text-xs text-muted">Footer content rendered after the items.</p>
+          }
+        />
       ),
     },
     {

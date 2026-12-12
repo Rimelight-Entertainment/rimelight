@@ -6,7 +6,20 @@ import type { RLCommandPaletteTheme } from "../../themes.generated";
  *
  * @status stub
  */
-export type RLCommandPaletteProps = InferThemeProps<typeof RLCommandPaletteTheme>;
+export type RLCommandPaletteProps = InferThemeProps<typeof RLCommandPaletteTheme> & {
+  /**
+   * Controlled open state, passed to `triggerSlot`.
+   */
+  open?: boolean | undefined;
+  /**
+   * Called with the next open state when `triggerSlot` toggles the palette.
+   */
+  onUpdateOpen?: ((open: boolean) => void) | undefined;
+  /**
+   * Element that opens the palette. Receives `open` and `toggle()`.
+   */
+  triggerSlot?: (ctx: { open: boolean; toggle: () => void }) => import("@solidjs/web").JSX.Element;
+};
 
 // BEGIN GENERATED from spec/components/CommandPalette.json (packages/design/generate.ts). Do not edit.
 /**
