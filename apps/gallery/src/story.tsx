@@ -26,6 +26,7 @@ import {
   type StageOptions,
   type StepSpec,
   type VariantSpec,
+  STORY_LAYOUT,
   VIEWPORT_WIDTH,
 } from "./model.ts";
 
@@ -55,7 +56,6 @@ const COMPONENTS: Record<string, Component<any>> = {
 const Unmapped = () => <span class="gallery-unmapped">Component not mapped in the gallery</span>;
 
 interface TreeContext {
-  chrome: () => boolean;
   overrides: () => PropValues;
   rootAt: () => string | undefined;
 }
@@ -112,17 +112,15 @@ function ComponentNode(props: NodeProps) {
 
 function LayoutNode(props: NodeProps) {
   const node = () => props.node as LayoutNodeSpec;
+  // The caption sits above the layout in a block of its own (Slint: a VerticalLayout around caption and layout).
   return (
-    <div
-      data-node={props.at}
-      class={["gallery-layout", { "is-column": node().layout === "column" }]}
-    >
-      <Show when={props.ctx.chrome() && node().caption}>
-        {(caption) => <p class="gallery-caption">{caption()}</p>}
-      </Show>
-      <For each={node().children}>
-        {(child, i) => <NodeView node={child} at={`${props.at}.${i()}`} ctx={props.ctx} />}
-      </For>
+    <div data-node={props.at} class="gallery-block">
+      <Show when={node().caption}>{(caption) => <p class="gallery-caption">{caption()}</p>}</Show>
+      <div class={["gallery-layout", { "is-column": node().layout === "column" }]}>
+        <For each={node().children}>
+          {(child, i) => <NodeView node={child} at={`${props.at}.${i()}`} ctx={props.ctx} />}
+        </For>
+      </div>
     </div>
   );
 }
@@ -212,7 +210,6 @@ export function Stage(props: StageProps) {
   let canvas: HTMLElement | undefined;
   const rootAt = createMemo(() => findRootPath(props.variant().tree));
   const ctx: TreeContext = {
-    chrome: () => props.options().chrome,
     overrides: () => props.overrides(),
     rootAt,
   };
@@ -256,6 +253,17 @@ export function Stage(props: StageProps) {
         // Chrome off is the capture stage: the page is already the viewport, so the canvas fills it.
         width: props.options().chrome ? VIEWPORT_WIDTH[props.options().viewport] : "100%",
         "font-size": `${props.options().scale}%`,
+        // The story layout table from the bundle (SCHEMA.md Stories), read by gallery.css.
+        "--story-page-padding": `${STORY_LAYOUT.pagePadding}px`,
+        "--story-section-gap": `${STORY_LAYOUT.sectionGap}px`,
+        "--story-row-gap": `${STORY_LAYOUT.rowGap}px`,
+        "--story-column-gap": `${STORY_LAYOUT.columnGap}px`,
+        "--story-caption-gap": `${STORY_LAYOUT.captionGap}px`,
+        "--story-caption-family": `var(--rl-type-${STORY_LAYOUT.captionType}-font-family)`,
+        "--story-caption-size": `var(--rl-type-${STORY_LAYOUT.captionType}-font-size)`,
+        "--story-caption-line-height": `var(--rl-type-${STORY_LAYOUT.captionType}-line-height)`,
+        "--story-caption-weight": `var(--rl-type-${STORY_LAYOUT.captionType}-font-weight)`,
+        "--story-caption-color": `var(--rl-color-${STORY_LAYOUT.captionColor.replace(".", "-")})`,
       }}
     >
       <Show when={props.options().locale} keyed>

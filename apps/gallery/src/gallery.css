@@ -203,7 +203,7 @@ body {
   max-width: 100%;
   margin: 0 auto;
   min-height: 100%;
-  padding: 24px;
+  padding: var(--story-page-padding, 24px);
   background: var(--rl-color-surface-base, #fff);
   color: var(--rl-color-text-primary, #101014);
   color-scheme: light;
@@ -213,27 +213,40 @@ body {
   color-scheme: dark;
 }
 
+/* The story layout (SCHEMA.md Stories): the --story-* values come from the generated bundle (apps/gallery/src/story.tsx). */
 .gallery-canvas .gallery-content {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  align-items: flex-start;
+  gap: var(--story-section-gap);
+}
+
+.gallery-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--story-caption-gap);
 }
 
 .gallery-layout {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
+  align-items: flex-start;
+  gap: var(--story-row-gap);
 }
 
 .gallery-layout.is-column {
   flex-direction: column;
-  align-items: flex-start;
+  gap: var(--story-column-gap);
 }
 
-.gallery-layout > .gallery-caption {
-  flex-basis: 100%;
+.gallery-block > .gallery-caption {
   margin: 0;
+  color: var(--story-caption-color);
+  font-family: var(--story-caption-family);
+  font-size: var(--story-caption-size);
+  line-height: var(--story-caption-line-height);
+  font-weight: var(--story-caption-weight);
 }
 
 .gallery-unmapped {

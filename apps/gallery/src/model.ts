@@ -67,12 +67,26 @@ export interface ComponentSpec {
   props: SpecProp[];
 }
 
+/** The story layout table (generate.ts STORY_LAYOUT): lengths in px, the caption's type style and colour token. */
+export interface StoryLayout {
+  pagePadding: number;
+  sectionGap: number;
+  rowGap: number;
+  columnGap: number;
+  captionGap: number;
+  captionType: string;
+  captionColor: string;
+}
+
 interface DocsBundle {
+  layout: StoryLayout;
   components: ComponentSpec[];
   stories: StorySpec[];
 }
 
 const DOCS = docs as unknown as DocsBundle;
+
+export const STORY_LAYOUT = DOCS.layout;
 
 export const SPECS = new Map(DOCS.components.map((component) => [component.name, component]));
 

@@ -3484,6 +3484,7 @@ export function docsOutput(
     version,
     platforms: [...DOCS_PLATFORMS],
     components,
+    layout: STORY_LAYOUT,
     stories,
     icons: {
       prefix: icons.prefix,
@@ -3513,6 +3514,20 @@ const STORY_FORCED = ["hover", "active", "focus"];
 // The interaction steps a variant may script. The web gallery runs them; the Slint markup does not carry them.
 const STORY_STEPS = ["focus", "hover", "press", "open"];
 const STORY_LAYOUTS = ["row", "column"];
+
+// The story layout table (SCHEMA.md "Stories", layout constants). One source for both renderers: the Slint story markup
+// is written from it and the web gallery reads it from generated/stories.json and docs.json. Lengths are px.
+// `pagePadding` is the inset of the story card in the stage (applied by the gallery hosts, not by the story markup).
+// A caption is set in the `caption` type style in the `text.muted` colour.
+export const STORY_LAYOUT = {
+  pagePadding: 24,
+  sectionGap: 24,
+  rowGap: 12,
+  columnGap: 12,
+  captionGap: 6,
+  captionType: "caption",
+  captionColor: "text.muted",
+} as const;
 const STORY_ID = /^[a-z][a-z0-9-]*$/;
 
 export interface StoryCode {
@@ -3887,6 +3902,10 @@ interface StoryCtx {
   strict: boolean;
   components: Set<string>;
   enums: Set<string>;
+  // Story files (true) wrap placed nodes so they keep their own size; docs snippets (false) stay plain markup.
+  placed: boolean;
+  // The story file uses the Tokens global (set while the markup is written).
+  tokens?: boolean;
 }
 
 function storySlintEnum(ctx: StoryCtx, name: string, value: string): string {
@@ -3952,20 +3971,53 @@ function storySlintNodes(ctx: StoryCtx, nodes: StoryNode[], ind: string): string
   return nodes.flatMap((n) => storySlintNode(ctx, n, ind));
 }
 
+// Nodes placed in a layout or on the page. A Slint layout stretches its children across its cross axis (a row makes
+// every child as tall as the tallest one); the web gallery aligns them to the start. In story files each placed node is
+// wrapped in a layout of the other axis with `alignment: start`, so it keeps its own size and sits at the start.
+function storySlintPlaced(ctx: StoryCtx, nodes: StoryNode[], ind: string, row: boolean): string[] {
+  if (!ctx.placed) return storySlintNodes(ctx, nodes, ind);
+  const wrap = row ? "VerticalLayout" : "HorizontalLayout";
+  return nodes.flatMap((n) => [
+    `${ind}${wrap} {`,
+    `${ind}    alignment: start;`,
+    ...storySlintNode(ctx, n, `${ind}    `),
+    `${ind}}`,
+  ]);
+}
+
+// The caption Text: the caption type style and the muted text colour, the same tokens as the web caption.
+function storySlintCaption(ctx: StoryCtx, caption: string, ind: string): string[] {
+  const t = STORY_LAYOUT.captionType;
+  if (!ctx.placed) return [`${ind}Text { text: ${slString(caption)}; }`];
+  ctx.tokens = true;
+  return [
+    `${ind}Text {`,
+    `${ind}    text: ${slString(caption)};`,
+    `${ind}    font-family: Tokens.type-${t}-family;`,
+    `${ind}    font-size: Tokens.type-${t}-size;`,
+    `${ind}    font-weight: Tokens.type-${t}-weight;`,
+    `${ind}    color: Tokens.${STORY_LAYOUT.captionColor.replace(".", "-")};`,
+    `${ind}}`,
+  ];
+}
+
 function storySlintNode(ctx: StoryCtx, n: StoryNode, ind: string): string[] {
   if (n.kind === "layout") {
-    const kind = n.layout === "row" ? "HorizontalLayout" : "VerticalLayout";
+    const row = n.layout === "row";
+    const kind = row ? "HorizontalLayout" : "VerticalLayout";
     const body = [
       `${ind}${kind} {`,
-      `${ind}    spacing: 12px;`,
-      ...storySlintNodes(ctx, n.children, `${ind}    `),
+      `${ind}    spacing: ${row ? STORY_LAYOUT.rowGap : STORY_LAYOUT.columnGap}px;`,
+      `${ind}    alignment: start;`,
+      ...storySlintPlaced(ctx, n.children, `${ind}    `, row),
       `${ind}}`,
     ];
     if (n.caption === undefined) return body;
     return [
       `${ind}VerticalLayout {`,
-      `${ind}    spacing: 6px;`,
-      `${ind}    Text { text: ${slString(n.caption)}; font-size: 12px; opacity: 0.7; }`,
+      `${ind}    spacing: ${STORY_LAYOUT.captionGap}px;`,
+      `${ind}    alignment: start;`,
+      ...storySlintCaption(ctx, n.caption, `${ind}    `),
       ...body.map((l) => `    ${l}`),
       `${ind}}`,
     ];
@@ -3990,8 +4042,9 @@ function storySlintNode(ctx: StoryCtx, n: StoryNode, ind: string): string[] {
 function storySlintStory(ctx: StoryCtx, story: ResolvedStory): string {
   const blocks = story.variants.flatMap((v, i) => [
     `    if root.variant == ${i} : VerticalLayout {`,
-    "        spacing: 12px;",
-    ...storySlintNodes(ctx, v.tree, "        "),
+    `        spacing: ${STORY_LAYOUT.sectionGap}px;`,
+    "        alignment: start;",
+    ...storySlintPlaced(ctx, v.tree, "        ", false),
     "    }",
   ]);
   const imports = [...ctx.components]
@@ -4000,6 +4053,7 @@ function storySlintStory(ctx: StoryCtx, story: ResolvedStory): string {
   if (ctx.enums.size > 0) {
     imports.push(`import { ${[...ctx.enums].sort().join(", ")} } from "../enums.slint";`);
   }
+  if (ctx.tokens) imports.push('import { Tokens } from "@rimelight_design/tokens.slint";');
   return [
     "// generated by packages/design/generate.ts from spec/stories and spec/components, do not edit",
     ...imports,
@@ -4007,7 +4061,7 @@ function storySlintStory(ctx: StoryCtx, story: ResolvedStory): string {
     `export component ${story.component}Story inherits VerticalLayout {`,
     "    // The variant index. 0 is the default; the order is the spec file's (crate/src/stories_data.rs).",
     "    in property <int> variant: 0;",
-    "    spacing: 24px;",
+    `    spacing: ${STORY_LAYOUT.sectionGap}px;`,
     "    alignment: start;",
     "",
     ...blocks,
@@ -4020,7 +4074,7 @@ function storyCode(
   base: Pick<StoryCtx, "comps" | "models" | "enumNames">,
   v: StoryVariant,
 ): StoryCode {
-  const ctx: StoryCtx = { ...base, strict: false, components: new Set(), enums: new Set() };
+  const ctx: StoryCtx = { ...base, strict: false, components: new Set(), enums: new Set(), placed: false };
   return {
     tsx: storyTsxNodes(v.tree, "").join("\n"),
     slint: storySlintNodes(ctx, v.tree, "").join("\n"),
@@ -4151,6 +4205,7 @@ export function storiesOutput(specDir: string, root: any, enumsText: string): St
       strict: true,
       components: new Set(),
       enums: new Set(),
+      placed: true,
     };
     files.set(
       `crate/ui/generated/stories/${kebab(s.component)}.slint`,
@@ -4161,7 +4216,7 @@ export function storiesOutput(specDir: string, root: any, enumsText: string): St
   files.set("crate/src/stories_data.rs", storiesRust(slintStories));
   files.set(
     "generated/stories.json",
-    `${JSON.stringify({ $generated: STORY_HEADER, schema: 1, stories }, null, 2)}\n`,
+    `${JSON.stringify({ $generated: STORY_HEADER, schema: 1, layout: STORY_LAYOUT, stories }, null, 2)}\n`,
   );
   return { files, stories, code };
 }
