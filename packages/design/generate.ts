@@ -4045,10 +4045,9 @@ function storySlintCaption(ctx: StoryCtx, caption: string, ind: string): string[
   return [
     `${ind}Text {`,
     `${ind}    text: ${slString(caption)};`,
-    // The web caption box is exactly one line-height tall; the Slint Text gets the same fixed height.
-    // The minimum is set too: a layout reads the Text's derived minimum (its natural line height, 1px taller), which
-    // pushed every row below a caption down by 1px.
-    `${ind}    height: Tokens.type-${t}-line-height;`,
+    // The web caption box is exactly one line-height tall. Slint rejects `height` together with `min-height`, so the box is
+    // pinned with the minimum and maximum: a layout reads the Text's derived minimum (its natural line height, 1px taller).
+    `${ind}    max-height: Tokens.type-${t}-line-height;`,
     `${ind}    min-height: Tokens.type-${t}-line-height;`,
     `${ind}    font-family: Tokens.type-${t}-family;`,
     `${ind}    font-size: Tokens.type-${t}-size;`,
