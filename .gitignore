@@ -19,6 +19,9 @@ node_modules/
 
 # Outputs
 dist/
+# Web gallery: wasm bundle (cargo xtask gallery-wasm in rimelight-native) and parity captures
+apps/gallery/public/slint/
+apps/gallery/parity-out/
 
 # Testing
 reports/
