@@ -2024,6 +2024,7 @@ interface SpecComponent {
     description?: string;
   }>;
   strings?: string[];
+  theme?: { slots: string[] };
 }
 
 // Thrown when a component cannot be generated cleanly. The component is left out and reported.
@@ -2533,6 +2534,14 @@ function specSlintFiles(
           rows.push(`    ${kebab(f.name)}: ${type}`);
         }
         structs.push(`export struct ${m.name} {\n${rows.join(",\n")}\n}`);
+      }
+      // The `ui` prop on Slint: one `<Name>Ui` struct with a string per theme slot, named after the slot (SkeletonUi).
+      const uiProp = c.props.find((p) => p.name === "ui");
+      if (uiProp && (!uiProp.platforms || uiProp.platforms.includes("slint"))) {
+        if (!c.theme) specSkip("ui is on Slint but the spec has no theme");
+        names.push(`${c.name}Ui`);
+        const rows = (c.theme?.slots ?? []).map((s) => `    ${kebab(s)}: string`);
+        structs.push(`export struct ${c.name}Ui {\n${rows.join(",\n")}\n}`);
       }
       for (const s of c.slots ?? []) {
         let body: string[];

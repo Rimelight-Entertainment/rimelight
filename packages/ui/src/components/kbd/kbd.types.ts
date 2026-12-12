@@ -40,6 +40,16 @@ export interface KbdProps {
    */
   size?: "xs" | "sm" | "md" | "lg" | "xl" | undefined;
   /**
+   * Extra classes on the root element.
+   * @default ""
+   */
+  class?: import("../../types").ClassValue | undefined;
+  /**
+   * Per-slot class overrides, merged over the theme. On Slint, the `KbdUi` struct of strings, one per theme slot.
+   * @default ""
+   */
+  ui?: import("../../types").ThemeUI | undefined;
+  /**
    * The key name, one key per Kbd element. On Slint the `keys` array carries the same keys.
    */
   children?: import("@solidjs/web").JSX.Element | undefined;

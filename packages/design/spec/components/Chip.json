@@ -51,7 +51,7 @@
       "name": "removeLabel",
       "type": "string",
       "default": "",
-      "description": "Accessible name of the remove button. Unset uses the locale string chip.remove."
+      "description": "Accessible name of the remove button. Unset uses the locale string chip.remove. On Slint the empty value resolves to the built-in text from UiStrings `chip-remove` (the chip.remove string of the app's locale), not a Slint default."
     },
     {
       "name": "disabled",
@@ -63,21 +63,13 @@
       "name": "ui",
       "type": "ui",
       "default": "",
-      "description": "Per-slot class overrides, merged over the theme.",
-      "platforms": [
-        "web"
-      ],
-      "reason": "Object of class strings per slot; DOM only."
+      "description": "Per-slot class overrides, merged over the theme. On Slint, the `ChipUi` struct of strings, one per theme slot."
     },
     {
       "name": "class",
       "type": "class",
       "default": "",
-      "description": "Extra classes on the root element.",
-      "platforms": [
-        "web"
-      ],
-      "reason": "CSS class; DOM only."
+      "description": "Extra classes on the root element."
     }
   ],
   "model": [],

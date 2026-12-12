@@ -60,6 +60,16 @@ export interface SkeletonProps {
    */
   fallbackBorderRadius?: number | undefined;
   /**
+   * Extra classes on the root element.
+   * @default ""
+   */
+  class?: import("../../types").ClassValue | undefined;
+  /**
+   * Per-slot class overrides, merged over the theme. On Slint, the `SkeletonUi` struct of strings, one per theme slot.
+   * @default ""
+   */
+  ui?: import("../../types").ThemeUI | undefined;
+  /**
    * The content being loaded; masked while `loading`.
    */
   children?: import("@solidjs/web").JSX.Element | undefined;

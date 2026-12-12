@@ -212,6 +212,7 @@ export interface ButtonProps {
   current?: boolean | undefined;
   /**
    * Value of `aria-current` when `current` is true.
+   * Not on Slint yet (planned).
    * @default "page"
    */
   currentType?: "page" | "step" | "location" | "date" | "time" | undefined;
@@ -270,13 +271,11 @@ export interface ButtonProps {
   fieldGroup?: string | undefined;
   /**
    * Extra classes on the root element.
-   * Web only: CSS class; DOM only.
    * @default ""
    */
   class?: import("../../types").ClassValue | undefined;
   /**
-   * Per-slot class overrides, merged over the theme.
-   * Web only: Object of class strings per slot; DOM only.
+   * Per-slot class overrides, merged over the theme. On Slint, the `ButtonUi` struct of strings, one per theme slot.
    * @default ""
    */
   ui?: import("../../types").ThemeUI | undefined;

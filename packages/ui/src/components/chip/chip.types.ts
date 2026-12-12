@@ -50,7 +50,7 @@ export interface ChipProps {
    */
   removable?: boolean | undefined;
   /**
-   * Accessible name of the remove button. Unset uses the locale string chip.remove.
+   * Accessible name of the remove button. Unset uses the locale string chip.remove. On Slint the empty value resolves to the built-in text from UiStrings `chip-remove` (the chip.remove string of the app's locale), not a Slint default.
    * @default ""
    */
   removeLabel?: string | undefined;
@@ -60,14 +60,12 @@ export interface ChipProps {
    */
   disabled?: boolean | undefined;
   /**
-   * Per-slot class overrides, merged over the theme.
-   * Web only: Object of class strings per slot; DOM only.
+   * Per-slot class overrides, merged over the theme. On Slint, the `ChipUi` struct of strings, one per theme slot.
    * @default ""
    */
   ui?: import("../../types").ThemeUI | undefined;
   /**
    * Extra classes on the root element.
-   * Web only: CSS class; DOM only.
    * @default ""
    */
   class?: import("../../types").ClassValue | undefined;

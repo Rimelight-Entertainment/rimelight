@@ -183,7 +183,8 @@
         "enum": ["page", "step", "location", "date", "time"]
       },
       "default": "page",
-      "description": "Value of `aria-current` when `current` is true."
+      "description": "Value of `aria-current` when `current` is true.",
+      "slint": "planned"
     },
     {
       "name": "localize",
@@ -259,17 +260,13 @@
       "name": "class",
       "type": "class",
       "default": "",
-      "description": "Extra classes on the root element.",
-      "platforms": ["web"],
-      "reason": "CSS class; DOM only."
+      "description": "Extra classes on the root element."
     },
     {
       "name": "ui",
       "type": "ui",
       "default": "",
-      "description": "Per-slot class overrides, merged over the theme.",
-      "platforms": ["web"],
-      "reason": "Object of class strings per slot; DOM only."
+      "description": "Per-slot class overrides, merged over the theme. On Slint, the `ButtonUi` struct of strings, one per theme slot."
     },
     {
       "name": "as",

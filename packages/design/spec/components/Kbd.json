@@ -33,6 +33,18 @@
       "type": "size",
       "default": "md",
       "description": "Size token."
+    },
+    {
+      "name": "class",
+      "type": "class",
+      "default": "",
+      "description": "Extra classes on the root element."
+    },
+    {
+      "name": "ui",
+      "type": "ui",
+      "default": "",
+      "description": "Per-slot class overrides, merged over the theme. On Slint, the `KbdUi` struct of strings, one per theme slot."
     }
   ],
   "model": [],

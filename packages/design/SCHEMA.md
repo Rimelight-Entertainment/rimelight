@@ -262,7 +262,7 @@ unset web palette is `undefined`. Slint has no struct defaults, so a Slint row t
 
 | Spec type                        | TypeScript (web)                                 | Slint                                                                     |
 | -------------------------------- | ------------------------------------------------ | ------------------------------------------------------------------------- |
-| `"ui"`                           | `import("../../types").ThemeUI` (slot overrides) | no field: a `ui` object is web-only (the Slint side takes class strings)  |
+| `"ui"`                           | `import("../../types").ThemeUI` (slot overrides) | `<Name>Ui` struct in `structs.slint`, one `string` per theme slot (see "Slint `ui` shape") |
 | `"class"`                        | `import("../../types").ClassValue`               | `string` (one utility class string)                                       |
 | `"null"`                         | `null`                                           | `string` when it appears in a union                                       |
 | `"Event"`                        | `Event`                                          | no field (callbacks are web-only)                                         |
@@ -289,7 +289,7 @@ Rules that go with these types:
   `onUpdateOpen` (2026-12-10). `defaultX` props do not exist on the web; the controlled prop's `default` is the initial value.
 - **Avatar objects.** An avatar is the Avatar component's props type: `{ "union": ["string", { "props": "Avatar" }] }`.
 - **Images.** `image` is the type of a picture URL (Avatar `src`, AvatarItem `src`, Badge `avatar`). On the web it is a URL string. On Slint it is an `image` value that the app loads (Slint cannot take a runtime URL as markup), so the story generator writes `@image-url("")` only for the empty value and fails on a non-empty image in markup.
-- **Slint `ui` shape.** A component with a theme and Slint support takes `ui` as one `<Name>Ui` struct of strings, one per theme slot (`SkeletonUi` in `skeleton.slint`), and `class` as a `string`. Until the generator writes that struct, `ui` stays web-only, as in Button and the Tier 1 specs.
+- **Slint `ui` shape.** A component whose spec has a `theme` and a `ui` prop on Slint (no `platforms` on the prop, or Slint listed) gets a `<Name>Ui` struct in `structs.slint`: one `string` field per theme slot, named after the slot in kebab case (`SkeletonUi` has `root`, `container`, `content`, `overlay`, `shimmer`, `highlight`; `ButtonUi` has `leading-icon`). The generator fails on a `ui` prop on Slint with no theme. `class` is a `string` on Slint. Both are on every Tier 1 component's spec, on both platforms.
 - **Web-only slots.** A slot takes `platforms` and `reason` like a prop. A plain slot is never written to Slint, so the field records that it is web-only. A slot with a `context` is a Slint context struct (for example `TooltipTriggerContext`, with `focused` and `hovered`).
 
 ### Defaults

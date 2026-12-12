@@ -1200,6 +1200,18 @@
           "description": "Image usemap attribute.",
           "platforms": ["web"],
           "reason": "Image element attribute; no Slint equivalent."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `AvatarUi` struct of strings, one per theme slot."
         }
       ],
       "slots": [
@@ -1207,25 +1219,25 @@
           "name": "icon",
           "description": "Web only. Custom fallback content in place of `icon`.",
           "platforms": ["web"],
-          "reason": "Custom DOM content; the Slint fallback is the icon prop."
+          "reason": "Custom DOM content; Slint draws the icon from the `icon` prop, with no slot."
         },
         {
           "name": "fallback",
           "description": "Web only. Custom fallback content (for example initials) in place of the text.",
           "platforms": ["web"],
-          "reason": "Custom DOM content; the Slint fallback is the text prop."
+          "reason": "Custom DOM content; Slint draws the initials from the `text` prop, with no slot."
         },
         {
           "name": "badge",
           "description": "Web only. Custom content in place of the `badge` text.",
           "platforms": ["web"],
-          "reason": "Custom DOM content; Slint takes the badge text."
+          "reason": "Visual part: Slint draws the badge from the `badge` prop, with no slot."
         },
         {
           "name": "indicator",
           "description": "Web only. Custom content in place of the `indicator` text.",
           "platforms": ["web"],
-          "reason": "Custom DOM content; Slint takes the indicator text."
+          "reason": "Visual part: Slint draws the indicator from the `indicator` prop, with no slot."
         }
       ],
       "events": [],
@@ -1372,6 +1384,18 @@
           "type": "palette",
           "default": "primary",
           "description": "Default palette for avatars without their own color."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `AvatarGroupUi` struct of strings, one per theme slot."
         }
       ],
       "model": [
@@ -1536,6 +1560,18 @@
           "type": "image",
           "default": "",
           "description": "Image shown before the label. Platform note: a URL string on web, an `image` on Slint."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `BadgeUi` struct of strings, one per theme slot."
         }
       ],
       "model": [],
@@ -2823,7 +2859,8 @@
             "enum": ["page", "step", "location", "date", "time"]
           },
           "default": "page",
-          "description": "Value of `aria-current` when `current` is true."
+          "description": "Value of `aria-current` when `current` is true.",
+          "slint": "planned"
         },
         {
           "name": "localize",
@@ -2899,17 +2936,13 @@
           "name": "class",
           "type": "class",
           "default": "",
-          "description": "Extra classes on the root element.",
-          "platforms": ["web"],
-          "reason": "CSS class; DOM only."
+          "description": "Extra classes on the root element."
         },
         {
           "name": "ui",
           "type": "ui",
           "default": "",
-          "description": "Per-slot class overrides, merged over the theme.",
-          "platforms": ["web"],
-          "reason": "Object of class strings per slot; DOM only."
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `ButtonUi` struct of strings, one per theme slot."
         },
         {
           "name": "as",
@@ -5934,7 +5967,7 @@
           "name": "removeLabel",
           "type": "string",
           "default": "",
-          "description": "Accessible name of the remove button. Unset uses the locale string chip.remove."
+          "description": "Accessible name of the remove button. Unset uses the locale string chip.remove. On Slint the empty value resolves to the built-in text from UiStrings `chip-remove` (the chip.remove string of the app's locale), not a Slint default."
         },
         {
           "name": "disabled",
@@ -5946,17 +5979,13 @@
           "name": "ui",
           "type": "ui",
           "default": "",
-          "description": "Per-slot class overrides, merged over the theme.",
-          "platforms": ["web"],
-          "reason": "Object of class strings per slot; DOM only."
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `ChipUi` struct of strings, one per theme slot."
         },
         {
           "name": "class",
           "type": "class",
           "default": "",
-          "description": "Extra classes on the root element.",
-          "platforms": ["web"],
-          "reason": "CSS class; DOM only."
+          "description": "Extra classes on the root element."
         }
       ],
       "model": [],
@@ -12451,6 +12480,18 @@
           "type": "size",
           "default": "md",
           "description": "Size token."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `KbdUi` struct of strings, one per theme slot."
         }
       ],
       "model": [],
@@ -12778,7 +12819,20 @@
           "name": "disabled",
           "type": "bool",
           "default": false,
-          "description": "Dims the label to match a disabled control."
+          "description": "Dims the label to match a disabled control.",
+          "slint": "planned"
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `LabelUi` struct of strings, one per theme slot."
         }
       ],
       "model": [],
@@ -13157,6 +13211,18 @@
           "type": "string",
           "default": "",
           "description": "Accessible name. Web `ariaLabel`; Slint `accessible-name`."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `LinkUi` struct of strings, one per theme slot."
         }
       ],
       "model": [],
@@ -13885,6 +13951,18 @@
           "type": "palette",
           "default": "primary",
           "description": "Palette for the fill."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `MeterUi` struct of strings, one per theme slot."
         }
       ],
       "model": [],
@@ -15666,6 +15744,18 @@
           "type": "size",
           "default": "md",
           "description": "Bar thickness token."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `ProgressUi` struct of strings, one per theme slot."
         }
       ],
       "model": [],
@@ -17074,6 +17164,18 @@
           },
           "default": "center",
           "description": "Where the middle item sits."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `SeparatorUi` struct of strings, one per theme slot."
         }
       ],
       "model": [],
@@ -17975,6 +18077,18 @@
           "type": "length",
           "default": 0,
           "description": "Corner radius in px when the measured radius is not available. 0 uses the measured radius."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `SkeletonUi` struct of strings, one per theme slot."
         }
       ],
       "model": [],
@@ -18432,6 +18546,18 @@
           "type": "palette",
           "default": "primary",
           "description": "Palette for the spinner."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `SpinnerUi` struct of strings, one per theme slot."
         }
       ],
       "model": [],
@@ -21322,6 +21448,18 @@
           "type": "bool",
           "default": false,
           "description": "Whether the tooltip is open. Controlled with `onUpdateOpen`."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `TooltipUi` struct of strings, one per theme slot."
         }
       ],
       "model": [],

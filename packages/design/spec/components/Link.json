@@ -96,6 +96,18 @@
       "type": "string",
       "default": "",
       "description": "Accessible name. Web `ariaLabel`; Slint `accessible-name`."
+    },
+    {
+      "name": "class",
+      "type": "class",
+      "default": "",
+      "description": "Extra classes on the root element."
+    },
+    {
+      "name": "ui",
+      "type": "ui",
+      "default": "",
+      "description": "Per-slot class overrides, merged over the theme. On Slint, the `LinkUi` struct of strings, one per theme slot."
     }
   ],
   "model": [],

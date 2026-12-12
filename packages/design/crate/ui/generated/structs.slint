@@ -37,11 +37,40 @@ export struct AudioTrackItem {
     bitrate: string
 }
 
+export struct AvatarUi {
+    root: string,
+    image: string,
+    fallback: string,
+    icon: string,
+    badge: string,
+    indicator: string,
+    wrapper: string,
+    text: string,
+    title: string,
+    subtitle: string
+}
+
 export struct AvatarItem {
     src: image,
     alt: string,
     text: string,
     color: UiPalette
+}
+
+export struct AvatarGroupUi {
+    root: string,
+    base: string,
+    more: string
+}
+
+export struct BadgeUi {
+    root: string,
+    label: string,
+    leading-slot: string,
+    leading-icon: string,
+    leading-avatar: string,
+    trailing-slot: string,
+    trailing-icon: string
 }
 
 export struct ActionButton {
@@ -62,6 +91,15 @@ export struct BreadcrumbItem {
     active: bool,
     disabled: bool,
     aria-label: string
+}
+
+export struct ButtonUi {
+    root: string,
+    label: string,
+    leading-icon: string,
+    leading-avatar: string,
+    trailing-icon: string,
+    external-hint: string
 }
 
 export struct CalendarDay {
@@ -85,6 +123,13 @@ export struct CheckboxItem {
     description: string,
     icon: string,
     disabled: bool
+}
+
+export struct ChipUi {
+    root: string,
+    label: string,
+    remove: string,
+    remove-icon: string
 }
 
 export struct CommandItem {
@@ -139,10 +184,26 @@ export struct TagItem {
     value: string
 }
 
+export struct KbdUi {
+    root: string
+}
+
 export struct KeyboardHighlightGroup {
     keys: [string],
     color: string,
     label: string
+}
+
+export struct LabelUi {
+    root: string
+}
+
+export struct LinkUi {
+    root: string,
+    label: string,
+    leading-icon: string,
+    trailing-icon: string,
+    external-hint: string
 }
 
 export struct ListItem {
@@ -159,6 +220,11 @@ export struct LocaleItem {
     href: string
 }
 
+export struct MeterUi {
+    root: string,
+    indicator: string
+}
+
 export struct NavigationMenuItem {
     label: string,
     description: string,
@@ -167,6 +233,11 @@ export struct NavigationMenuItem {
     localize: string,
     active: bool,
     panel: string
+}
+
+export struct ProgressUi {
+    root: string,
+    indicator: string
 }
 
 export struct RadioItem {
@@ -189,6 +260,15 @@ export struct SelectItem {
     disabled: bool
 }
 
+export struct SeparatorUi {
+    root: string,
+    border: string,
+    container: string,
+    icon: string,
+    avatar: string,
+    label: string
+}
+
 export struct SidebarBadge {
     label: string,
     color: UiPalette,
@@ -201,6 +281,19 @@ export struct SidebarItem {
     icon: string,
     badge: string,
     active: bool
+}
+
+export struct SkeletonUi {
+    root: string,
+    container: string,
+    content: string,
+    overlay: string,
+    shimmer: string,
+    highlight: string
+}
+
+export struct SpinnerUi {
+    root: string
 }
 
 export struct SplitterPanel {
@@ -276,6 +369,15 @@ export struct ToastItem {
     color: UiPalette,
     duration: int,
     dismissible: bool
+}
+
+export struct TooltipUi {
+    root: string,
+    trigger: string,
+    content: string,
+    body: string,
+    shortcut: string,
+    shortcut-key: string
 }
 
 export struct TreeItem {

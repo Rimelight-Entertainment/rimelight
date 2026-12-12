@@ -188,6 +188,18 @@
         "web"
       ],
       "reason": "Image element attribute; no Slint equivalent."
+    },
+    {
+      "name": "class",
+      "type": "class",
+      "default": "",
+      "description": "Extra classes on the root element."
+    },
+    {
+      "name": "ui",
+      "type": "ui",
+      "default": "",
+      "description": "Per-slot class overrides, merged over the theme. On Slint, the `AvatarUi` struct of strings, one per theme slot."
     }
   ],
   "slots": [
@@ -197,7 +209,7 @@
       "platforms": [
         "web"
       ],
-      "reason": "Custom DOM content; the Slint fallback is the icon prop."
+      "reason": "Custom DOM content; Slint draws the icon from the `icon` prop, with no slot."
     },
     {
       "name": "fallback",
@@ -205,7 +217,7 @@
       "platforms": [
         "web"
       ],
-      "reason": "Custom DOM content; the Slint fallback is the text prop."
+      "reason": "Custom DOM content; Slint draws the initials from the `text` prop, with no slot."
     },
     {
       "name": "badge",
@@ -213,7 +225,7 @@
       "platforms": [
         "web"
       ],
-      "reason": "Custom DOM content; Slint takes the badge text."
+      "reason": "Visual part: Slint draws the badge from the `badge` prop, with no slot."
     },
     {
       "name": "indicator",
@@ -221,7 +233,7 @@
       "platforms": [
         "web"
       ],
-      "reason": "Custom DOM content; Slint takes the indicator text."
+      "reason": "Visual part: Slint draws the indicator from the `indicator` prop, with no slot."
     }
   ],
   "events": [],

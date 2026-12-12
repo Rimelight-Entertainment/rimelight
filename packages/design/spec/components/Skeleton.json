@@ -32,6 +32,18 @@
       "type": "length",
       "default": 0,
       "description": "Corner radius in px when the measured radius is not available. 0 uses the measured radius."
+    },
+    {
+      "name": "class",
+      "type": "class",
+      "default": "",
+      "description": "Extra classes on the root element."
+    },
+    {
+      "name": "ui",
+      "type": "ui",
+      "default": "",
+      "description": "Per-slot class overrides, merged over the theme. On Slint, the `SkeletonUi` struct of strings, one per theme slot."
     }
   ],
   "model": [],

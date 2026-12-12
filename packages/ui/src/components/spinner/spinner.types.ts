@@ -34,5 +34,15 @@ export interface SpinnerProps {
     | "source"
     | (string & {})
     | undefined;
+  /**
+   * Extra classes on the root element.
+   * @default ""
+   */
+  class?: import("../../types").ClassValue | undefined;
+  /**
+   * Per-slot class overrides, merged over the theme. On Slint, the `SpinnerUi` struct of strings, one per theme slot.
+   * @default ""
+   */
+  ui?: import("../../types").ThemeUI | undefined;
 }
 // END GENERATED from spec/components/Spinner.json
