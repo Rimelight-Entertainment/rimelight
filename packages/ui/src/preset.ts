@@ -452,6 +452,15 @@ export function rimelightUiPreset({ colors, icons, fonts, presets = {} }: UIConf
     preflights: [
       {
         getCSS: () => `
+@keyframes rl-progress-sweep {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(100% / 3 * 7)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-part="indicator"][data-indeterminate] {
+    animation: rl-progress-sweep var(--rl-motion-loop, 1.5s) ease-in-out infinite alternate;
+  }
+}
 @keyframes marquee-left {
   from { transform: translateX(0); }
   to { transform: translateX(calc(-100% - var(--marquee-gap, 1rem))); }
@@ -792,18 +801,6 @@ select.rl-select option::checkmark {
 :focus-visible {
   outline: 2px solid var(--rl-primary-500);
   outline-offset: 2px;
-}
-
-/* Ensure minimum touch target sizes (WCAG 2.2 - 24x24 minimum, 44x44 enhanced) */
-button:not(:disabled),
-[role="button"]:not(:disabled),
-a[href],
-input:not([type="hidden"]),
-select,
-textarea,
-summary {
-  min-width: 24px;
-  min-height: 24px;
 }
 
 /* Enhanced touch targets for primary interactive elements */

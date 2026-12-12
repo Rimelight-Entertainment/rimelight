@@ -52,9 +52,14 @@ export const RLLink: Component<RLLinkProps> = (props) => {
         fallback={
           <Show when={props.leadingIcon}>
             {(iconName) => (
-              <span class={classes().leadingIcon} data-slot="leading-icon" data-part="leadingIcon">
-                <RLIcon name={iconName()} size="sm" aria-hidden="true" />
-              </span>
+              <RLIcon
+                name={iconName()}
+                size="sm"
+                class={classes().leadingIcon}
+                data-slot="leading-icon"
+                data-part="leadingIcon"
+                aria-hidden="true"
+              />
             )}
           </Show>
         }
@@ -82,13 +87,14 @@ export const RLLink: Component<RLLinkProps> = (props) => {
         fallback={
           <Show when={attrs().showTrailingIcon}>
             {(iconName) => (
-              <span
+              <RLIcon
+                name={iconName()}
+                size="sm"
                 class={classes().trailingIcon}
                 data-slot="trailing-icon"
                 data-part="trailingIcon"
-              >
-                <RLIcon name={iconName()} size="sm" aria-hidden="true" />
-              </span>
+                aria-hidden="true"
+              />
             )}
           </Show>
         }

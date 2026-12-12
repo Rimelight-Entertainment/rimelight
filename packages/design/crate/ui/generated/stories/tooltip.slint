@@ -2,6 +2,7 @@
 import { Button } from "@rimelight_ui/components/button.slint";
 import { Tooltip } from "@rimelight_ui/components/tooltip.slint";
 import { ButtonVariant, TooltipPlacement } from "../enums.slint";
+import { UiText } from "@rimelight_ui/ui.slint";
 import { Tokens } from "@rimelight_design/tokens.slint";
 
 export component TooltipStory inherits VerticalLayout {
@@ -20,8 +21,11 @@ export component TooltipStory inherits VerticalLayout {
                 alignment: start;
                 Text {
                     text: "placements";
+                    height: Tokens.type-caption-line-height;
+                    min-height: Tokens.type-caption-line-height;
                     font-family: Tokens.type-caption-family;
                     font-size: Tokens.type-caption-size;
+                    line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
                     font-weight: Tokens.type-caption-weight;
                     color: Tokens.text-muted;
                 }
@@ -86,8 +90,11 @@ export component TooltipStory inherits VerticalLayout {
                 alignment: start;
                 Text {
                     text: "shortcut";
+                    height: Tokens.type-caption-line-height;
+                    min-height: Tokens.type-caption-line-height;
                     font-family: Tokens.type-caption-family;
                     font-size: Tokens.type-caption-size;
+                    line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
                     font-weight: Tokens.type-caption-weight;
                     color: Tokens.text-muted;
                 }
@@ -119,8 +126,11 @@ export component TooltipStory inherits VerticalLayout {
                 alignment: start;
                 Text {
                     text: "trigger focused";
+                    height: Tokens.type-caption-line-height;
+                    min-height: Tokens.type-caption-line-height;
                     font-family: Tokens.type-caption-family;
                     font-size: Tokens.type-caption-size;
+                    line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
                     font-weight: Tokens.type-caption-weight;
                     color: Tokens.text-muted;
                 }
@@ -151,8 +161,11 @@ export component TooltipStory inherits VerticalLayout {
                 alignment: start;
                 Text {
                     text: "open at the bottom";
+                    height: Tokens.type-caption-line-height;
+                    min-height: Tokens.type-caption-line-height;
                     font-family: Tokens.type-caption-family;
                     font-size: Tokens.type-caption-size;
+                    line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
                     font-weight: Tokens.type-caption-weight;
                     color: Tokens.text-muted;
                 }

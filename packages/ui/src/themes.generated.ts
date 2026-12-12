@@ -314,7 +314,7 @@ export const RLAvatarTheme = defineTheme("avatar", {
       class: { badge: "bg-ink text-on-accent", indicator: "bg-ink text-on-accent" },
     },
   ],
-  defaultVariants: { size: "md", color: "primary" },
+  defaultVariants: { size: "md", color: "primary", indicatorPosition: "top-right" },
 });
 export const RLAvatarGroupTheme = defineTheme("avatar-group", {
   slots: ["root", "base", "more"],

@@ -50,7 +50,8 @@ function devSsr(): Plugin {
 export default defineConfig({
   plugins: [
     solid({ ssr: true }),
-    ui(),
+    // The stories are data (docs.json), not source: UnoCSS scans it so a story's `class` (w-40) gets its CSS.
+    ui({ unocss: { content: { pipeline: { include: [/[\\/]docs\.json($|\?)/] } } } }),
     i18n({
       locales: LOCALES,
       defaultLocale: "en",

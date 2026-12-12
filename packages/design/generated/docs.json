@@ -1344,7 +1344,8 @@
         ],
         "defaultVariants": {
           "size": "md",
-          "color": "primary"
+          "color": "primary",
+          "indicatorPosition": "top-right"
         }
       },
       "seed": {
