@@ -67,6 +67,7 @@ export interface ConfirmTriggerContext {
     out property <bool> focused;
     out property <bool> hovered;
     out property <bool> pressed;
+    callback activated();
     callback restore-focus();
 }
 
@@ -85,6 +86,7 @@ export interface DropdownMenuTriggerContext {
     out property <bool> focused;
     out property <bool> hovered;
     out property <bool> pressed;
+    callback activated();
     callback restore-focus();
 }
 
@@ -107,6 +109,7 @@ export interface ModalTriggerContext {
     out property <bool> focused;
     out property <bool> hovered;
     out property <bool> pressed;
+    callback activated();
     callback restore-focus();
 }
 
@@ -122,6 +125,7 @@ export interface PopoverTriggerContext {
     out property <bool> focused;
     out property <bool> hovered;
     out property <bool> pressed;
+    callback activated();
     callback restore-focus();
 }
 
@@ -129,6 +133,7 @@ export interface SearchDialogTriggerContext {
     out property <bool> focused;
     out property <bool> hovered;
     out property <bool> pressed;
+    callback activated();
     callback restore-focus();
 }
 
@@ -136,6 +141,7 @@ export interface SettingsModalTriggerContext {
     out property <bool> focused;
     out property <bool> hovered;
     out property <bool> pressed;
+    callback activated();
     callback restore-focus();
 }
 
@@ -143,6 +149,7 @@ export interface SlideoverTriggerContext {
     out property <bool> focused;
     out property <bool> hovered;
     out property <bool> pressed;
+    callback activated();
     callback restore-focus();
 }
 

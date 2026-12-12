@@ -116,6 +116,7 @@
         "focused": "bool",
         "hovered": "bool",
         "pressed": "bool",
+        "activated": "callback()",
         "restoreFocus": "callback()"
       }
     },

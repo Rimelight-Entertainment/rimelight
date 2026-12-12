@@ -147,6 +147,7 @@ export interface DropdownMenuProps {
     focused: boolean;
     hovered: boolean;
     pressed: boolean;
+    activated: () => void;
     restoreFocus: () => void;
   }) => import("@solidjs/web").JSX.Element;
   /**
