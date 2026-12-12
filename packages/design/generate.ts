@@ -757,8 +757,12 @@ function cssOutput(leaves: Leaf[], ramps: string[], shadeOrder: string[]): strin
     for (const s of shadeOrder) lines.push(`  --rl-${p}-${s}: var(--rl-ramp-${p}-${s});`);
   }
   lines.push("}");
-  lines.push('[data-theme="light"] { color-scheme: light; }');
-  lines.push('[data-theme="dark"] { color-scheme: dark; }');
+  // light-dark() is resolved where a variable is declared once it is lowered for older browsers, so a subtree
+  // with its own data-theme has to declare the colour variables again to resolve them for its own scheme.
+  const schemeLines = lines.filter((x) => x.includes("light-dark(") || x.includes("var(--rl-ramp-"));
+  for (const scheme of ["light", "dark"]) {
+    lines.push(`[data-theme="${scheme}"] {`, `  color-scheme: ${scheme};`, ...schemeLines, "}");
+  }
   if (motion.length > 0) {
     lines.push("@media (prefers-reduced-motion: reduce) {");
     lines.push("  :root {");

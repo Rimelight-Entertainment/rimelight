@@ -23,4 +23,10 @@ describe("RLMeter", () => {
     const html = render(() => <RLMeter id="meter-1">72%</RLMeter>);
     expect(html).toContain('id="meter-1"');
   });
+
+  it("puts ariaLabel on the meter as aria-label", () => {
+    const html = render(() => <RLMeter ariaLabel="Disk use" />);
+    expect(html).toContain('aria-label="Disk use"');
+    expect(html).not.toContain("ariaLabel");
+  });
 });

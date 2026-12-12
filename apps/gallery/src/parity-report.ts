@@ -1,7 +1,7 @@
 // The parity data shapes (README 5.5). scripts/parity/capture.ts writes WebCapture files, compare.ts writes
 // ParityReport to parity-out/report.json, and the Report tab in parity.tsx reads it. Paths are relative to parity-out/.
 
-export type ParityStatus = "pass" | "fail" | "missing-native";
+export type ParityStatus = "pass" | "fail" | "missing-native" | "web-only";
 
 export interface Box {
   x: number;
@@ -109,6 +109,13 @@ export interface ParityReport {
   schema: 1;
   generatedAt: string;
   mode: "report";
-  summary: { stories: number; cases: number; pass: number; fail: number; missingNative: number };
+  summary: {
+    stories: number;
+    cases: number;
+    pass: number;
+    fail: number;
+    missingNative: number;
+    webOnly: number;
+  };
   rows: ParityRow[];
 }

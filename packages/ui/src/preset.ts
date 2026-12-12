@@ -116,6 +116,10 @@ for (const [path, token] of Object.entries(DESIGN)) {
   }
 }
 
+// light-dark() is resolved where a variable is declared once it is lowered for older browsers, so a subtree with
+// its own data-theme must declare the colour variables again to resolve them for its own scheme.
+const schemeLines = (lines: string[]) => lines.filter((line) => line.includes("light-dark("));
+
 const REDUCED_MOTION_CSS =
   MOTION_VARS.length > 0
     ? `@media (prefers-reduced-motion: reduce) {\n  :root {\n${MOTION_VARS.map((n) => `    ${n}: 0ms;`).join("\n")}\n  }\n}`
@@ -356,8 +360,13 @@ export function rimelightUiPreset({ colors, icons, fonts, presets = {} }: UIConf
       presets.typography !== false && presetTypography(),
       presets.icons !== false &&
         presetIcons({
-          // The Rimelight collection (README 4.5); lucide loads from @iconify-json/lucide by default.
+          // The Rimelight collection (README 4.5). Lucide is imported from this package's own dependency: the default
+          // loader resolves @iconify-json/lucide from the host app, which then needs it installed to get any icon.
           collections: {
+            lucide: () =>
+              import("@iconify-json/lucide/icons.json", { with: { type: "json" } }).then(
+                (m) => m.default,
+              ),
             rimelight: () =>
               import("@rimelight/design/icons.json", { with: { type: "json" } }).then(
                 (m) => m.default,
@@ -637,7 +646,14 @@ export function rimelightUiPreset({ colors, icons, fonts, presets = {} }: UIConf
 `,
       },
       {
-        getCSS: () => `:root {
+        getCSS: () => {
+          const lines = schemeLines([...tokenVarLines, ...ROLE_LINES]).join("\n  ");
+          const SCHEME_CSS = ["dark", "light"]
+            .map(
+              (scheme) => `[data-theme="${scheme}"] {\n  color-scheme: ${scheme};\n  ${lines}\n}`,
+            )
+            .join("\n");
+          return `:root {
   color-scheme: light dark;
   --rl-header-height: var(--rl-size-header);
   --rl-container: 90rem;
@@ -645,8 +661,7 @@ export function rimelightUiPreset({ colors, icons, fonts, presets = {} }: UIConf
   ${ROLE_LINES.join("\n  ")}
 }
 ${REDUCED_MOTION_CSS}
-[data-theme="dark"] { color-scheme: dark; }
-[data-theme="light"] { color-scheme: light; }
+${SCHEME_CSS}
 body { background-color: var(--rl-neutral-50); color: var(--rl-neutral-950); }
 
 /* Sticky surfaces: the container is the sticky element itself (see sticky-surface theme). */
@@ -831,7 +846,8 @@ summary {
   0% { transform: scaleX(0.1) translateX(-100%); }
   50% { transform: scaleX(0.7) translateX(100%); }
   100% { transform: scaleX(0.1) translateX(350%); }
-}`,
+}`;
+        },
       },
     ],
   };

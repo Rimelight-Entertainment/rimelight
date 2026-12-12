@@ -3,7 +3,7 @@
   "category": "feedback",
   "platforms": {
     "web": "done",
-    "slint": "planned"
+    "slint": "done"
   },
   "excluded": null,
   "description": "A value within a known range (native meter semantics): a measurement such as disk use or a score, not a task in progress.",
@@ -32,6 +32,12 @@
       "type": "palette",
       "default": "primary",
       "description": "Palette for the fill."
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "default": "",
+      "description": "Accessible name. Web `ariaLabel`; Slint `accessible-name`."
     },
     {
       "name": "class",

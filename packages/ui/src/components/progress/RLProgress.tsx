@@ -4,7 +4,7 @@ import type { RLProgressProps } from "./progress.types";
 import { RLProgressTheme } from "../../themes.generated";
 import { resolveProgress } from "./progress.helpers";
 
-const OMIT_KEYS = ["value", "max"] as const;
+const OMIT_KEYS = ["value", "max", "ariaLabel"] as const;
 
 export const RLProgress: Component<RLProgressProps> = (props) => {
   const { Tag, classes, rest, children, theme } = RLProgressTheme.setup(props, {
@@ -20,6 +20,7 @@ export const RLProgress: Component<RLProgressProps> = (props) => {
       data-part="root"
       data-theme={theme()}
       role="progressbar"
+      aria-label={props.ariaLabel}
       aria-valuemin={0}
       aria-valuemax={progress().max}
       aria-valuenow={progress().value}

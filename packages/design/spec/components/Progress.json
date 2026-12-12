@@ -40,6 +40,12 @@
       "description": "Bar thickness token."
     },
     {
+      "name": "ariaLabel",
+      "type": "string",
+      "default": "",
+      "description": "Accessible name. Web `ariaLabel`; Slint `accessible-name`."
+    },
+    {
       "name": "class",
       "type": "class",
       "default": "",

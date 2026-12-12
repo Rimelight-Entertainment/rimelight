@@ -45,6 +45,11 @@ export interface MeterProps {
     | (string & {})
     | undefined;
   /**
+   * Accessible name. Web `ariaLabel`; Slint `accessible-name`.
+   * @default ""
+   */
+  ariaLabel?: string | undefined;
+  /**
    * Extra classes on the root element.
    * @default ""
    */

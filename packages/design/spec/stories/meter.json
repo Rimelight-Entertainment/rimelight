@@ -9,12 +9,12 @@
       "afterRender": "none",
       "tree": [
         { "layout": "row", "caption": "values", "children": [
-          { "component": "Meter", "props": { "value": 0.25 } },
-          { "component": "Meter", "props": { "value": 0.5, "color": "success" } },
-          { "component": "Meter", "props": { "value": 0.9, "color": "error" } }
+          { "component": "Meter", "props": { "ariaLabel": "Meter", "value": 0.25 } },
+          { "component": "Meter", "props": { "ariaLabel": "Meter", "value": 0.5, "color": "success" } },
+          { "component": "Meter", "props": { "ariaLabel": "Meter", "value": 0.9, "color": "error" } }
         ] },
         { "layout": "row", "caption": "range", "children": [
-          { "component": "Meter", "props": { "value": 30, "min": 10, "max": 50 } }
+          { "component": "Meter", "props": { "ariaLabel": "Meter", "value": 30, "min": 10, "max": 50 } }
         ] }
       ]
     }

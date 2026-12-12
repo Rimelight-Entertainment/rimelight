@@ -12831,7 +12831,7 @@
       "category": "input",
       "platforms": {
         "web": "done",
-        "slint": "planned"
+        "slint": "done"
       },
       "excluded": null,
       "description": "A text label bound to a form control by id.",
@@ -13960,7 +13960,7 @@
       "category": "feedback",
       "platforms": {
         "web": "done",
-        "slint": "planned"
+        "slint": "done"
       },
       "excluded": null,
       "description": "A value within a known range (native meter semantics): a measurement such as disk use or a score, not a task in progress.",
@@ -13989,6 +13989,12 @@
           "type": "palette",
           "default": "primary",
           "description": "Palette for the fill."
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "default": "",
+          "description": "Accessible name. Web `ariaLabel`; Slint `accessible-name`."
         },
         {
           "name": "class",
@@ -14041,8 +14047,8 @@
         "notes": "Web-only gauge. Slint has no gauge."
       },
       "snippets": {
-        "tsx": "<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLMeter value={0.25} />\n  <RLMeter value={0.5} color={\"success\"} />\n  <RLMeter value={0.9} color={\"error\"} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLMeter value={30} min={10} max={50} />\n</div>",
-        "slint": "VerticalLayout {\n    spacing: 6px;\n    Text { text: \"values\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Meter {\n            value: 0.25;\n        }\n        Meter {\n            value: 0.5;\n            color: UiPalette.success;\n        }\n        Meter {\n            value: 0.9;\n            color: UiPalette.error;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    Text { text: \"range\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Meter {\n            value: 30;\n            min: 10;\n            max: 50;\n        }\n    }\n}"
+        "tsx": "<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLMeter ariaLabel={\"Meter\"} value={0.25} />\n  <RLMeter ariaLabel={\"Meter\"} value={0.5} color={\"success\"} />\n  <RLMeter ariaLabel={\"Meter\"} value={0.9} color={\"error\"} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLMeter ariaLabel={\"Meter\"} value={30} min={10} max={50} />\n</div>",
+        "slint": "VerticalLayout {\n    spacing: 6px;\n    Text { text: \"values\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Meter {\n            aria-label: \"Meter\";\n            value: 0.25;\n        }\n        Meter {\n            aria-label: \"Meter\";\n            value: 0.5;\n            color: UiPalette.success;\n        }\n        Meter {\n            aria-label: \"Meter\";\n            value: 0.9;\n            color: UiPalette.error;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    Text { text: \"range\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Meter {\n            aria-label: \"Meter\";\n            value: 30;\n            min: 10;\n            max: 50;\n        }\n    }\n}"
       },
       "stories": ["components/meter"],
       "examples": [
@@ -14050,8 +14056,8 @@
           "story": "components/meter",
           "variant": "default",
           "title": "Meter: Default",
-          "tsx": "<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLMeter value={0.25} />\n  <RLMeter value={0.5} color={\"success\"} />\n  <RLMeter value={0.9} color={\"error\"} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLMeter value={30} min={10} max={50} />\n</div>",
-          "slint": "VerticalLayout {\n    spacing: 6px;\n    Text { text: \"values\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Meter {\n            value: 0.25;\n        }\n        Meter {\n            value: 0.5;\n            color: UiPalette.success;\n        }\n        Meter {\n            value: 0.9;\n            color: UiPalette.error;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    Text { text: \"range\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Meter {\n            value: 30;\n            min: 10;\n            max: 50;\n        }\n    }\n}"
+          "tsx": "<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLMeter ariaLabel={\"Meter\"} value={0.25} />\n  <RLMeter ariaLabel={\"Meter\"} value={0.5} color={\"success\"} />\n  <RLMeter ariaLabel={\"Meter\"} value={0.9} color={\"error\"} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLMeter ariaLabel={\"Meter\"} value={30} min={10} max={50} />\n</div>",
+          "slint": "VerticalLayout {\n    spacing: 6px;\n    Text { text: \"values\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Meter {\n            aria-label: \"Meter\";\n            value: 0.25;\n        }\n        Meter {\n            aria-label: \"Meter\";\n            value: 0.5;\n            color: UiPalette.success;\n        }\n        Meter {\n            aria-label: \"Meter\";\n            value: 0.9;\n            color: UiPalette.error;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    Text { text: \"range\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Meter {\n            aria-label: \"Meter\";\n            value: 30;\n            min: 10;\n            max: 50;\n        }\n    }\n}"
         }
       ]
     },
@@ -15788,6 +15794,12 @@
           "description": "Bar thickness token."
         },
         {
+          "name": "ariaLabel",
+          "type": "string",
+          "default": "",
+          "description": "Accessible name. Web `ariaLabel`; Slint `accessible-name`."
+        },
+        {
           "name": "class",
           "type": "class",
           "default": "",
@@ -15849,8 +15861,8 @@
         "notes": "Same concept."
       },
       "snippets": {
-        "tsx": "<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLProgress value={0} />\n  <RLProgress value={25} max={50} />\n  <RLProgress value={60} />\n  <RLProgress value={100} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLProgress value={60} size={\"xs\"} />\n  <RLProgress value={60} size={\"sm\"} />\n  <RLProgress value={60} size={\"md\"} />\n  <RLProgress value={60} size={\"lg\"} />\n  <RLProgress value={60} size={\"xl\"} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLProgress value={60} color={\"primary\"} />\n  <RLProgress value={60} color={\"success\"} />\n  <RLProgress value={60} color={\"warning\"} />\n  <RLProgress value={60} color={\"error\"} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLProgress indeterminate />\n</div>",
-        "slint": "VerticalLayout {\n    spacing: 6px;\n    Text { text: \"values\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Progress {\n            value: 0;\n        }\n        Progress {\n            value: 25;\n            max: 50;\n        }\n        Progress {\n            value: 60;\n        }\n        Progress {\n            value: 100;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    Text { text: \"sizes\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Progress {\n            value: 60;\n            size: Size.xs;\n        }\n        Progress {\n            value: 60;\n            size: Size.sm;\n        }\n        Progress {\n            value: 60;\n            size: Size.md;\n        }\n        Progress {\n            value: 60;\n            size: Size.lg;\n        }\n        Progress {\n            value: 60;\n            size: Size.xl;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    Text { text: \"colors\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Progress {\n            value: 60;\n            color: UiPalette.primary;\n        }\n        Progress {\n            value: 60;\n            color: UiPalette.success;\n        }\n        Progress {\n            value: 60;\n            color: UiPalette.warning;\n        }\n        Progress {\n            value: 60;\n            color: UiPalette.error;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    Text { text: \"indeterminate\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Progress {\n            indeterminate: true;\n        }\n    }\n}"
+        "tsx": "<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLProgress ariaLabel={\"Progress\"} value={0} />\n  <RLProgress ariaLabel={\"Progress\"} value={25} max={50} />\n  <RLProgress ariaLabel={\"Progress\"} value={60} />\n  <RLProgress ariaLabel={\"Progress\"} value={100} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLProgress ariaLabel={\"Progress\"} value={60} size={\"xs\"} />\n  <RLProgress ariaLabel={\"Progress\"} value={60} size={\"sm\"} />\n  <RLProgress ariaLabel={\"Progress\"} value={60} size={\"md\"} />\n  <RLProgress ariaLabel={\"Progress\"} value={60} size={\"lg\"} />\n  <RLProgress ariaLabel={\"Progress\"} value={60} size={\"xl\"} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLProgress ariaLabel={\"Progress\"} value={60} color={\"primary\"} />\n  <RLProgress ariaLabel={\"Progress\"} value={60} color={\"success\"} />\n  <RLProgress ariaLabel={\"Progress\"} value={60} color={\"warning\"} />\n  <RLProgress ariaLabel={\"Progress\"} value={60} color={\"error\"} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLProgress ariaLabel={\"Progress\"} indeterminate />\n</div>",
+        "slint": "VerticalLayout {\n    spacing: 6px;\n    Text { text: \"values\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Progress {\n            aria-label: \"Progress\";\n            value: 0;\n        }\n        Progress {\n            aria-label: \"Progress\";\n            value: 25;\n            max: 50;\n        }\n        Progress {\n            aria-label: \"Progress\";\n            value: 60;\n        }\n        Progress {\n            aria-label: \"Progress\";\n            value: 100;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    Text { text: \"sizes\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Progress {\n            aria-label: \"Progress\";\n            value: 60;\n            size: Size.xs;\n        }\n        Progress {\n            aria-label: \"Progress\";\n            value: 60;\n            size: Size.sm;\n        }\n        Progress {\n            aria-label: \"Progress\";\n            value: 60;\n            size: Size.md;\n        }\n        Progress {\n            aria-label: \"Progress\";\n            value: 60;\n            size: Size.lg;\n        }\n        Progress {\n            aria-label: \"Progress\";\n            value: 60;\n            size: Size.xl;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    Text { text: \"colors\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Progress {\n            aria-label: \"Progress\";\n            value: 60;\n            color: UiPalette.primary;\n        }\n        Progress {\n            aria-label: \"Progress\";\n            value: 60;\n            color: UiPalette.success;\n        }\n        Progress {\n            aria-label: \"Progress\";\n            value: 60;\n            color: UiPalette.warning;\n        }\n        Progress {\n            aria-label: \"Progress\";\n            value: 60;\n            color: UiPalette.error;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    Text { text: \"indeterminate\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Progress {\n            aria-label: \"Progress\";\n            indeterminate: true;\n        }\n    }\n}"
       },
       "stories": ["components/progress"],
       "examples": [
@@ -15858,8 +15870,8 @@
           "story": "components/progress",
           "variant": "default",
           "title": "Progress: Default",
-          "tsx": "<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLProgress value={0} />\n  <RLProgress value={25} max={50} />\n  <RLProgress value={60} />\n  <RLProgress value={100} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLProgress value={60} size={\"xs\"} />\n  <RLProgress value={60} size={\"sm\"} />\n  <RLProgress value={60} size={\"md\"} />\n  <RLProgress value={60} size={\"lg\"} />\n  <RLProgress value={60} size={\"xl\"} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLProgress value={60} color={\"primary\"} />\n  <RLProgress value={60} color={\"success\"} />\n  <RLProgress value={60} color={\"warning\"} />\n  <RLProgress value={60} color={\"error\"} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLProgress indeterminate />\n</div>",
-          "slint": "VerticalLayout {\n    spacing: 6px;\n    Text { text: \"values\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Progress {\n            value: 0;\n        }\n        Progress {\n            value: 25;\n            max: 50;\n        }\n        Progress {\n            value: 60;\n        }\n        Progress {\n            value: 100;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    Text { text: \"sizes\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Progress {\n            value: 60;\n            size: Size.xs;\n        }\n        Progress {\n            value: 60;\n            size: Size.sm;\n        }\n        Progress {\n            value: 60;\n            size: Size.md;\n        }\n        Progress {\n            value: 60;\n            size: Size.lg;\n        }\n        Progress {\n            value: 60;\n            size: Size.xl;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    Text { text: \"colors\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Progress {\n            value: 60;\n            color: UiPalette.primary;\n        }\n        Progress {\n            value: 60;\n            color: UiPalette.success;\n        }\n        Progress {\n            value: 60;\n            color: UiPalette.warning;\n        }\n        Progress {\n            value: 60;\n            color: UiPalette.error;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    Text { text: \"indeterminate\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Progress {\n            indeterminate: true;\n        }\n    }\n}"
+          "tsx": "<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLProgress ariaLabel={\"Progress\"} value={0} />\n  <RLProgress ariaLabel={\"Progress\"} value={25} max={50} />\n  <RLProgress ariaLabel={\"Progress\"} value={60} />\n  <RLProgress ariaLabel={\"Progress\"} value={100} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLProgress ariaLabel={\"Progress\"} value={60} size={\"xs\"} />\n  <RLProgress ariaLabel={\"Progress\"} value={60} size={\"sm\"} />\n  <RLProgress ariaLabel={\"Progress\"} value={60} size={\"md\"} />\n  <RLProgress ariaLabel={\"Progress\"} value={60} size={\"lg\"} />\n  <RLProgress ariaLabel={\"Progress\"} value={60} size={\"xl\"} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLProgress ariaLabel={\"Progress\"} value={60} color={\"primary\"} />\n  <RLProgress ariaLabel={\"Progress\"} value={60} color={\"success\"} />\n  <RLProgress ariaLabel={\"Progress\"} value={60} color={\"warning\"} />\n  <RLProgress ariaLabel={\"Progress\"} value={60} color={\"error\"} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLProgress ariaLabel={\"Progress\"} indeterminate />\n</div>",
+          "slint": "VerticalLayout {\n    spacing: 6px;\n    Text { text: \"values\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Progress {\n            aria-label: \"Progress\";\n            value: 0;\n        }\n        Progress {\n            aria-label: \"Progress\";\n            value: 25;\n            max: 50;\n        }\n        Progress {\n            aria-label: \"Progress\";\n            value: 60;\n        }\n        Progress {\n            aria-label: \"Progress\";\n            value: 100;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    Text { text: \"sizes\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Progress {\n            aria-label: \"Progress\";\n            value: 60;\n            size: Size.xs;\n        }\n        Progress {\n            aria-label: \"Progress\";\n            value: 60;\n            size: Size.sm;\n        }\n        Progress {\n            aria-label: \"Progress\";\n            value: 60;\n            size: Size.md;\n        }\n        Progress {\n            aria-label: \"Progress\";\n            value: 60;\n            size: Size.lg;\n        }\n        Progress {\n            aria-label: \"Progress\";\n            value: 60;\n            size: Size.xl;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    Text { text: \"colors\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Progress {\n            aria-label: \"Progress\";\n            value: 60;\n            color: UiPalette.primary;\n        }\n        Progress {\n            aria-label: \"Progress\";\n            value: 60;\n            color: UiPalette.success;\n        }\n        Progress {\n            aria-label: \"Progress\";\n            value: 60;\n            color: UiPalette.warning;\n        }\n        Progress {\n            aria-label: \"Progress\";\n            value: 60;\n            color: UiPalette.error;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    Text { text: \"indeterminate\"; font-size: 12px; opacity: 0.7; }\n    HorizontalLayout {\n        spacing: 12px;\n        Progress {\n            aria-label: \"Progress\";\n            indeterminate: true;\n        }\n    }\n}"
         }
       ]
     },
@@ -24228,6 +24240,7 @@
                   "kind": "component",
                   "component": "Meter",
                   "props": {
+                    "ariaLabel": "Meter",
                     "value": 0.25
                   },
                   "forced": [],
@@ -24238,6 +24251,7 @@
                   "kind": "component",
                   "component": "Meter",
                   "props": {
+                    "ariaLabel": "Meter",
                     "value": 0.5,
                     "color": "success"
                   },
@@ -24249,6 +24263,7 @@
                   "kind": "component",
                   "component": "Meter",
                   "props": {
+                    "ariaLabel": "Meter",
                     "value": 0.9,
                     "color": "error"
                   },
@@ -24267,6 +24282,7 @@
                   "kind": "component",
                   "component": "Meter",
                   "props": {
+                    "ariaLabel": "Meter",
                     "value": 30,
                     "min": 10,
                     "max": 50
@@ -24301,6 +24317,7 @@
                   "kind": "component",
                   "component": "Progress",
                   "props": {
+                    "ariaLabel": "Progress",
                     "value": 0
                   },
                   "forced": [],
@@ -24311,6 +24328,7 @@
                   "kind": "component",
                   "component": "Progress",
                   "props": {
+                    "ariaLabel": "Progress",
                     "value": 25,
                     "max": 50
                   },
@@ -24322,6 +24340,7 @@
                   "kind": "component",
                   "component": "Progress",
                   "props": {
+                    "ariaLabel": "Progress",
                     "value": 60
                   },
                   "forced": [],
@@ -24332,6 +24351,7 @@
                   "kind": "component",
                   "component": "Progress",
                   "props": {
+                    "ariaLabel": "Progress",
                     "value": 100
                   },
                   "forced": [],
@@ -24349,6 +24369,7 @@
                   "kind": "component",
                   "component": "Progress",
                   "props": {
+                    "ariaLabel": "Progress",
                     "value": 60,
                     "size": "xs"
                   },
@@ -24360,6 +24381,7 @@
                   "kind": "component",
                   "component": "Progress",
                   "props": {
+                    "ariaLabel": "Progress",
                     "value": 60,
                     "size": "sm"
                   },
@@ -24371,6 +24393,7 @@
                   "kind": "component",
                   "component": "Progress",
                   "props": {
+                    "ariaLabel": "Progress",
                     "value": 60,
                     "size": "md"
                   },
@@ -24382,6 +24405,7 @@
                   "kind": "component",
                   "component": "Progress",
                   "props": {
+                    "ariaLabel": "Progress",
                     "value": 60,
                     "size": "lg"
                   },
@@ -24393,6 +24417,7 @@
                   "kind": "component",
                   "component": "Progress",
                   "props": {
+                    "ariaLabel": "Progress",
                     "value": 60,
                     "size": "xl"
                   },
@@ -24411,6 +24436,7 @@
                   "kind": "component",
                   "component": "Progress",
                   "props": {
+                    "ariaLabel": "Progress",
                     "value": 60,
                     "color": "primary"
                   },
@@ -24422,6 +24448,7 @@
                   "kind": "component",
                   "component": "Progress",
                   "props": {
+                    "ariaLabel": "Progress",
                     "value": 60,
                     "color": "success"
                   },
@@ -24433,6 +24460,7 @@
                   "kind": "component",
                   "component": "Progress",
                   "props": {
+                    "ariaLabel": "Progress",
                     "value": 60,
                     "color": "warning"
                   },
@@ -24444,6 +24472,7 @@
                   "kind": "component",
                   "component": "Progress",
                   "props": {
+                    "ariaLabel": "Progress",
                     "value": 60,
                     "color": "error"
                   },
@@ -24462,6 +24491,7 @@
                   "kind": "component",
                   "component": "Progress",
                   "props": {
+                    "ariaLabel": "Progress",
                     "indeterminate": true
                   },
                   "forced": [],

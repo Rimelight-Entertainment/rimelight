@@ -2,7 +2,7 @@ import type { Component } from "solid-js";
 import type { RLMeterProps } from "./meter.types";
 import { RLMeterTheme } from "../../themes.generated";
 
-const OMIT_KEYS = ["value", "min", "max"] as const;
+const OMIT_KEYS = ["value", "min", "max", "ariaLabel"] as const;
 
 export const RLMeter: Component<RLMeterProps> = (props) => {
   const { Tag, classes, rest, children, theme } = RLMeterTheme.setup(props, { omit: OMIT_KEYS });
@@ -25,6 +25,7 @@ export const RLMeter: Component<RLMeterProps> = (props) => {
       data-part="root"
       data-theme={theme()}
       role="meter"
+      aria-label={props.ariaLabel}
       aria-valuemin={min()}
       aria-valuemax={max()}
       aria-valuenow={value()}

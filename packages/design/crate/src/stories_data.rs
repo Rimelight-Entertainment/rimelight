@@ -69,10 +69,28 @@ pub const STORIES: &[Story] = &[
         ],
     },
     Story {
+        id: "components/label",
+        title: "Label",
+        component: "Label",
+        slint_component: "LabelStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
         id: "components/link",
         title: "Link",
         component: "Link",
         slint_component: "LinkStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/meter",
+        title: "Meter",
+        component: "Meter",
+        slint_component: "MeterStory",
         variants: &[
             Variant { id: "default", title: "Default", after_render: AfterRender::None },
         ],

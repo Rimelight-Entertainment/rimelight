@@ -7,7 +7,7 @@
 //   - parity-thresholds.json, the per-story image threshold, lowered when a score improves and never raised
 //
 // Report mode: differences are reported and never fail the run. Exit 1 only on harness errors (a missing web
-// capture, unreadable JSON, a broken thresholds file). A missing native capture is reported as missing-native.
+// capture, unreadable JSON, a broken thresholds file). A missing native capture is reported as missing-native, except for a component excluded on Slint, which is web-only.
 //
 // Run: node scripts/parity/compare.ts
 import { existsSync, readFileSync } from "node:fs";
@@ -39,6 +39,7 @@ import {
   THRESHOLDS,
   WEB_OUT,
   casePath,
+  isExcludedOnSlint,
   loadCases,
   type StoryJson,
 } from "./shared.ts";
@@ -290,12 +291,23 @@ function relative(path: string): string {
     .join("/");
 }
 
-function finishCase(p: Pending, threshold: number | null, storyId: string): ParityCase {
+function finishCase(
+  p: Pending,
+  threshold: number | null,
+  storyId: string,
+  webOnly: boolean,
+): ParityCase {
   const c = { story: storyId, variant: p.variant, theme: p.theme, viewport: p.viewport };
   const imageOk = p.score === null || threshold === null ? null : p.score <= threshold;
   const failed =
     !p.web.checks.ok || p.geometry?.ok === false || p.colour.ok === false || imageOk === false;
-  const status: ParityStatus = failed ? "fail" : p.hasNative ? "pass" : "missing-native";
+  const status: ParityStatus = failed
+    ? "fail"
+    : p.hasNative
+      ? "pass"
+      : webOnly
+        ? "web-only"
+        : "missing-native";
   return {
     variant: p.variant,
     theme: p.theme,
@@ -348,14 +360,18 @@ async function main(): Promise<void> {
       thresholdsChanged = true;
     }
 
+    // A component excluded on Slint (such as Icon, a function there) has no native story to compare against.
+    const webOnly = isExcludedOnSlint(story.component);
     const parityCases = pending.map((p) =>
-      finishCase(p, threshold === null ? null : round(threshold), story.id),
+      finishCase(p, threshold === null ? null : round(threshold), story.id, webOnly),
     );
     const status: ParityStatus = parityCases.some((c) => c.status === "fail")
       ? "fail"
       : parityCases.some((c) => c.status === "missing-native")
         ? "missing-native"
-        : "pass";
+        : parityCases.every((c) => c.status === "web-only")
+          ? "web-only"
+          : "pass";
     rows.push({
       story: story.id,
       title: story.title,
@@ -383,6 +399,7 @@ async function main(): Promise<void> {
       pass: rows.filter((row) => row.status === "pass").length,
       fail: rows.filter((row) => row.status === "fail").length,
       missingNative: rows.filter((row) => row.status === "missing-native").length,
+      webOnly: rows.filter((row) => row.status === "web-only").length,
     },
     rows,
   };
@@ -404,7 +421,7 @@ async function main(): Promise<void> {
   const s = report.summary;
   console.log(
     `parity report: ${s.stories} stories, ${allCases.length} cases; ${s.pass} pass, ${s.fail} fail, ` +
-      `${s.missingNative} missing native capture (${REPORT_JSON})`,
+      `${s.missingNative} missing native capture, ${s.webOnly} web only (${REPORT_JSON})`,
   );
 }
 
@@ -494,7 +511,7 @@ th,td{border:1px solid #d8d6cf;padding:6px 8px;vertical-align:top;text-align:lef
 th{background:#f0eee8}
 code{font-size:12px}
 .s{padding:1px 6px;border-radius:4px;font-size:12px}
-.s-pass{background:#d9f2df}.s-fail{background:#f8d7d3}.s-missing-native{background:#eee3b8}
+.s-pass{background:#d9f2df}.s-fail{background:#f8d7d3}.s-missing-native{background:#eee3b8}.s-web-only{background:#e2e6f0}
 tr.imgs td{background:#fff}
 figure{display:inline-block;margin:4px;vertical-align:top}
 figure img{max-width:360px;image-rendering:pixelated;border:1px solid #ccc;background:repeating-conic-gradient(#eee 0 25%,#fff 0 50%) 0 0/16px 16px}
@@ -502,7 +519,7 @@ figcaption{font-size:12px;color:#555}
 </style></head><body>
 <h1>Parity report</h1>
 <p>Generated ${esc(report.generatedAt)}. Mode: ${esc(report.mode)} (differences never fail the run).
-${s.stories} stories: ${s.pass} pass, ${s.fail} fail, ${s.missingNative} missing a native capture. ${s.cases} cases.</p>
+${s.stories} stories: ${s.pass} pass, ${s.fail} fail, ${s.missingNative} missing a native capture, ${s.webOnly} web only. ${s.cases} cases.</p>
 <table><thead><tr><th>story</th><th>status</th><th>cases</th><th>image threshold</th></tr></thead><tbody>
 ${summaryRows}
 </tbody></table>

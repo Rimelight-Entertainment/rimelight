@@ -1,6 +1,6 @@
 // Paths, viewports and the story list shared by capture.ts and compare.ts (README 5.5).
 // Plain Node type stripping: no enums, no parameter properties, `.ts` import suffixes.
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -25,6 +25,16 @@ export const VIEWPORTS: Record<string, { width: number; height: number }> = {
   tablet: { width: 834, height: 1112 },
   phone: { width: 390, height: 844 },
 };
+
+/** Component specs: a component excluded on Slint (platforms.slint "excluded") has a web-only story. */
+const COMPONENT_SPECS = join(GALLERY_ROOT, "../../packages/design/spec/components");
+
+export function isExcludedOnSlint(component: string): boolean {
+  const path = join(COMPONENT_SPECS, `${component}.json`);
+  if (!existsSync(path)) return false;
+  const spec = JSON.parse(readFileSync(path, "utf8")) as { platforms?: { slint?: string } };
+  return spec.platforms?.slint === "excluded";
+}
 
 export interface StepJson {
   do: string;

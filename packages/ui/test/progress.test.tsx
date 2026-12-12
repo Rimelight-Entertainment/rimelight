@@ -166,4 +166,10 @@ describe("RLProgress", () => {
       );
     });
   });
+
+  it("puts ariaLabel on the progressbar as aria-label", () => {
+    const html = render(() => <RLProgress value={1} ariaLabel="Upload" />);
+    expect(attr(slotTag(html, "root"), "aria-label")).toBe("Upload");
+    expect(html).not.toContain("ariaLabel");
+  });
 });

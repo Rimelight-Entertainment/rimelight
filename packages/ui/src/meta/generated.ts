@@ -11282,6 +11282,13 @@ export const componentMeta: ComponentMetaMap = {
         default: '"primary"',
       },
       {
+        name: "ariaLabel",
+        type: "string | undefined",
+        required: false,
+        description: "Accessible name. Web `ariaLabel`; Slint `accessible-name`.",
+        default: '""',
+      },
+      {
         name: "class",
         type: 'import("../../types").ClassValue | undefined',
         required: false,

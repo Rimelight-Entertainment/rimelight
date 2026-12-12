@@ -223,8 +223,9 @@ function ReportView(props: { state: ReportState }) {
             <p>
               Generated {report().generatedAt}. {report().summary.stories} stories (
               {report().summary.cases} cases): {report().summary.pass} pass, {report().summary.fail}{" "}
-              fail, {report().summary.missingNative} missing a native capture. Mode: {report().mode}
-              ; differences never fail the run.
+              fail, {report().summary.missingNative} missing a native capture,{" "}
+              {report().summary.webOnly} web only. Mode: {report().mode}; differences never fail the
+              run.
             </p>
             <table class="gallery-report-table">
               <thead>
