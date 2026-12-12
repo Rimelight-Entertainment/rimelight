@@ -2,40 +2,46 @@
   "schema": 1,
   "stories": {
     "components/avatar": {
-      "image": 0.993
+      "image": 0.01
     },
     "components/avatar-group": {
-      "image": 0.989
+      "image": 0.02
     },
     "components/badge": {
-      "image": 0.988
+      "image": 0.13
     },
     "components/button": {
-      "image": 0.984
+      "image": 0.196
     },
     "components/chip": {
-      "image": 0.993
+      "image": 0.078
     },
     "components/kbd": {
-      "image": 0.995
+      "image": 0.016
+    },
+    "components/label": {
+      "image": 0.006
     },
     "components/link": {
-      "image": 0.994
+      "image": 0.011
+    },
+    "components/meter": {
+      "image": 0.021
     },
     "components/progress": {
-      "image": 0.992
+      "image": 0.121
     },
     "components/separator": {
-      "image": 0.997
+      "image": 0.019
     },
     "components/skeleton": {
-      "image": 0.999
+      "image": 0.002
     },
     "components/spinner": {
-      "image": 0.998
+      "image": 0.002
     },
     "components/tooltip": {
-      "image": 0.999
+      "image": 0.042
     }
   }
 }
