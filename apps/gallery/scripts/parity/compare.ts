@@ -142,10 +142,12 @@ const TEXT_PARTS = new Set([
   // The tooltip bubble (`content`, `body`): a box of text on a ground.
   "content",
   "body",
+  // The separator's middle (an icon and a label).
+  "container",
 ]);
 
 /** Components whose `root` is the text itself (there is no separate label part). */
-const TEXT_ROOT_COMPONENTS = new Set(["Label", "Kbd"]);
+const TEXT_ROOT_COMPONENTS = new Set(["Label", "Kbd", "Skeleton"]);
 
 function isTextPart(name: string, component: string): boolean {
   const base = name.replace(/#\d+$/, "");
