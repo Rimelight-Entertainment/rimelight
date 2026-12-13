@@ -188,6 +188,22 @@ function averageColour(image: Decoded, origin: { x: number; y: number }, box: Bo
   return count === 0 ? [255, 255, 255] : [sum[0] / count, sum[1] / count, sum[2] / count];
 }
 
+/** A neighbour this much (ΔE) away from a sample point makes it an edge: its value is partly coverage, not colour. */
+const EDGE_DELTA_E = 12;
+
+/** Whether the pixel at (x, y), relative to the card origin, has a neighbour in `image` that is a very different colour. */
+function onEdge(image: Decoded, origin: { x: number; y: number }, x: number, y: number): boolean {
+  const px = Math.round(origin.x + x);
+  const py = Math.round(origin.y + y);
+  if (px < 1 || py < 1 || px >= image.width - 1 || py >= image.height - 1) return false;
+  const centre = pixel(image, px, py);
+  for (let dy = -1; dy <= 1; dy++)
+    for (let dx = -1; dx <= 1; dx++)
+      if ((dx !== 0 || dy !== 0) && deltaE76(centre, pixel(image, px + dx, py + dy)) > EDGE_DELTA_E)
+        return true;
+  return false;
+}
+
 /**
  * The colour difference at a point, allowing for a half-pixel placement difference: the web has fractional edges and Slint
  * whole pixels, so a point 1 px inside a border can land on the border in one image and on the fill in the other. The
@@ -386,6 +402,9 @@ async function comparePending(
       );
     for (const point of samplePoints(box, webImage.width, webImage.height)) {
       if (textOver(point.x, point.y)) continue;
+      // A point on an anti-aliased edge (a circle's curve, a glyph's stroke) is partly coverage: the two engines differ there.
+      if (onEdge(webImage, webOrigin, point.x, point.y) || onEdge(nativeImage, nativeOrigin, point.x, point.y))
+        continue;
       const delta = bestMatchDeltaE(webImage, nativeImage, webOrigin, nativeOrigin, point.x, point.y);
       maxDeltaE = Math.max(maxDeltaE, delta);
       if (delta > COLOUR_DELTA_E) {
@@ -455,7 +474,8 @@ function finishCase(
   webOnly: boolean,
 ): ParityCase {
   const c = { story: storyId, variant: p.variant, theme: p.theme, viewport: p.viewport };
-  const imageOk = p.score === null || threshold === null ? null : p.score <= threshold;
+  // Compared at the precision the report stores (3 decimals), so an equal score is not failed by a rounding digit.
+  const imageOk = p.score === null || threshold === null ? null : round(p.score) <= threshold;
   const failed =
     !webFunctionalOk(p.web.checks) || p.geometry?.ok === false || p.colour.ok === false || imageOk === false;
   const status: ParityStatus = failed
