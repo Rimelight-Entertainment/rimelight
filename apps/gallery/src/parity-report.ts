@@ -8,6 +8,8 @@ export interface Box {
   y: number;
   w: number;
   h: number;
+  /** Web only: the part is not painted (`visibility: hidden` or `opacity: 0`, itself or an ancestor), so it is not compared. */
+  hidden?: true;
 }
 
 export interface WebIssue {

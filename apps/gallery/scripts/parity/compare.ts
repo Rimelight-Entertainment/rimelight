@@ -139,6 +139,9 @@ const TEXT_PARTS = new Set([
   "hint",
   "shortcutKey",
   "externalHint",
+  // The tooltip bubble (`content`, `body`): a box of text on a ground.
+  "content",
+  "body",
 ]);
 
 /** Components whose `root` is the text itself (there is no separate label part). */
@@ -227,6 +230,8 @@ function compareGeometry(web: Record<string, Box>, native: Record<string, Box>) 
   for (const part of [...names].sort(byCaptureOrder(web, native))) {
     const w = web[part];
     const n = native[part];
+    // A part the web does not paint has nothing to compare, whatever the native capture holds.
+    if (w?.hidden) continue;
     if (!w) {
       failures.push({ part, reason: "missing in web" });
       continue;
@@ -350,7 +355,7 @@ async function comparePending(
   let maxDeltaE = 0;
   const textBoxes = Object.entries(web.parts).filter(([name]) => isTextPart(name, story.component));
   for (const [part, box] of Object.entries(web.parts)) {
-    if (!native.parts[part]) continue;
+    if (!native.parts[part] || box.hidden) continue;
     if (isTextPart(part, story.component)) {
       const delta = deltaE76(
         averageColour(webImage, webOrigin, box),

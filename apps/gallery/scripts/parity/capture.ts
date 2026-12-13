@@ -137,7 +137,16 @@ function dumpParts(selectors: { canvas: string; card: string }) {
   if (!canvas || !card) return null;
   const origin = card.getBoundingClientRect();
   const round = (value: number) => Math.round(value * 100) / 100;
-  const parts: Record<string, { x: number; y: number; w: number; h: number }> = {};
+  const parts: Record<string, { x: number; y: number; w: number; h: number; hidden?: true }> = {};
+  // A part is hidden when it, or an ancestor, is not painted: `visibility: hidden` or `opacity: 0` (the closed tooltip). Such a
+  // part has no look to compare, and its box carries the closed state's transform.
+  const isHidden = (element: HTMLElement): boolean => {
+    for (let e: HTMLElement | null = element; e && e !== canvas.parentElement; e = e.parentElement) {
+      const style = getComputedStyle(e);
+      if (style.visibility === "hidden" || style.opacity === "0") return true;
+    }
+    return false;
+  };
   for (const element of canvas.querySelectorAll<HTMLElement>("[data-part]")) {
     const name = element.getAttribute("data-part") ?? "";
     if (!name) continue;
@@ -150,6 +159,7 @@ function dumpParts(selectors: { canvas: string; card: string }) {
       y: round(box.top - origin.top),
       w: round(box.width),
       h: round(box.height),
+      ...(isHidden(element) ? { hidden: true as const } : {}),
     };
   }
   const stage = canvas.getBoundingClientRect();
