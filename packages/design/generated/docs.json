@@ -26012,7 +26012,7 @@
     },
     "component.empty-state.top-section": {
       "$type": "dimension",
-      "$value": "300px"
+      "$value": "250px"
     },
     "component.input.bg": {
       "$type": "color",

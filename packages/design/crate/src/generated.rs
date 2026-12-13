@@ -578,7 +578,7 @@ pub mod tokens {
         pub const ACTION_ROW_HEIGHT: f32 = 44.0;
         pub const STATUS_BAR_HEIGHT: f32 = 36.0;
         pub const RECENT_LIST_ROW_HEIGHT: f32 = 48.0;
-        pub const EMPTY_STATE_TOP_SECTION: f32 = 300.0;
+        pub const EMPTY_STATE_TOP_SECTION: f32 = 250.0;
     }
 
     pub mod extension {
