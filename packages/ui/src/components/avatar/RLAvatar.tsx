@@ -42,6 +42,18 @@ const OMIT_KEYS = [
   "imgProps",
 ] as const;
 
+/** The tone variables of a palette (the `rl-color-*` utility), for a part that has a colour of its own. */
+function toneStyle(color: string | undefined) {
+  if (!color) return undefined;
+  return {
+    "--rl-bg": `var(--rl-${color}-500)`,
+    "--rl-ring": `var(--rl-${color}-500)`,
+    "--rl-border": `var(--rl-${color}-500)`,
+    "--rl-bg-hover": `var(--rl-${color}-600)`,
+    "--rl-text": `var(--rl-${color}-600)`,
+  };
+}
+
 export const RLAvatar: Component<RLAvatarProps> = (props) => {
   const { Tag, classes, rest, slots, children, theme } = RLAvatarTheme.setup(props, {
     as: "span",
@@ -110,7 +122,12 @@ export const RLAvatar: Component<RLAvatarProps> = (props) => {
   );
 
   const renderBadge = () => (
-    <span class={classes().badge} data-slot="badge" data-part="badge">
+    <span
+      class={classes().badge}
+      style={toneStyle(props.badgeColor)}
+      data-slot="badge"
+      data-part="badge"
+    >
       <Show when={slots.badgeSlot()} fallback={props.badge}>
         {renderSlot(slots.badgeSlot())}
       </Show>
@@ -118,7 +135,12 @@ export const RLAvatar: Component<RLAvatarProps> = (props) => {
   );
 
   const renderIndicator = () => (
-    <span class={classes().indicator} data-slot="indicator" data-part="indicator">
+    <span
+      class={classes().indicator}
+      style={toneStyle(props.indicatorColor)}
+      data-slot="indicator"
+      data-part="indicator"
+    >
       <Show when={slots.indicatorSlot()} fallback={props.indicator}>
         {renderSlot(slots.indicatorSlot())}
       </Show>
