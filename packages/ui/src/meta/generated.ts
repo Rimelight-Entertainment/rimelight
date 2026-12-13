@@ -951,6 +951,7 @@ export const componentMeta: ComponentMetaMap = {
       defaultVariants: {
         size: "md",
         color: "primary",
+        indicatorPosition: "top-right",
       },
     },
   },
@@ -10182,8 +10183,7 @@ export const componentMeta: ComponentMetaMap = {
       {
         name: "default",
         bindings: {},
-        description:
-          "The key name, one key per Kbd element. On Slint the `keys` array carries the same keys.",
+        description: "The key name, one key per Kbd element. On Slint the `text` prop carries it.",
       },
     ],
     emits: [],
@@ -12595,16 +12595,58 @@ export const componentMeta: ComponentMetaMap = {
         name: "value",
         type: "number | undefined",
         required: false,
-        description: "Current value, clamped into `[0, max]`.",
+        description: "Current value between 0 and `max`.",
         default: "0",
       },
       {
         name: "max",
         type: "number | undefined",
         required: false,
-        description:
-          "Upper bound of the progress range. Non-finite or non-positive values fall back to 100.",
+        description: "Value that means complete.",
         default: "100",
+      },
+      {
+        name: "indeterminate",
+        type: "boolean | undefined",
+        required: false,
+        description: "Shows an indeterminate animation; `value` is ignored.",
+        default: "false",
+      },
+      {
+        name: "color",
+        type: '"neutral" | "primary" | "secondary" | "info" | "success" | "warning" | "error" | "commentary" | "ideation" | "source" | (string & {}) | undefined',
+        required: false,
+        description: "Palette for the fill.",
+        default: '"primary"',
+      },
+      {
+        name: "size",
+        type: '"xs" | "sm" | "md" | "lg" | "xl" | undefined',
+        required: false,
+        description: "Bar thickness token.",
+        default: '"md"',
+      },
+      {
+        name: "ariaLabel",
+        type: "string | undefined",
+        required: false,
+        description: "Accessible name. Web `ariaLabel`; Slint `accessible-name`.",
+        default: '""',
+      },
+      {
+        name: "class",
+        type: 'import("../../types").ClassValue | undefined',
+        required: false,
+        description: "Extra classes on the root element.",
+        default: '""',
+      },
+      {
+        name: "ui",
+        type: 'import("../../types").ThemeUI | undefined',
+        required: false,
+        description:
+          "Per-slot class overrides, merged over the theme. On Slint, the `ProgressUi` struct of strings, one per theme slot.",
+        default: '""',
       },
     ],
     slots: [],
@@ -16364,7 +16406,7 @@ export const componentMeta: ComponentMetaMap = {
           "inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-sm ring ring-inset ring-on-accent/25 text-[10px] font-medium uppercase leading-none",
         root: "relative inline-block",
         content: [
-          "absolute z-50 overflow-hidden rounded-md bg-ink text-on-accent shadow-md animate-in fade-in-0 zoom-in-95",
+          "absolute z-50 w-max overflow-hidden rounded-md bg-ink text-on-accent shadow-md animate-in fade-in-0 zoom-in-95",
           "transition-all duration-150 invisible opacity-0 scale-95 origin-center pointer-events-none",
           "open:visible open:opacity-100 open:scale-100",
         ],
