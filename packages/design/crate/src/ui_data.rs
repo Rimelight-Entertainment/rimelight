@@ -1146,7 +1146,7 @@ pub const THEMES: &[Theme] = &[
     Theme {
         name: "tooltip",
         slots: &["root", "trigger", "content", "body", "shortcut", "shortcutKey"],
-        base: &[("root", "relative inline-block"), ("content", "absolute z-50 overflow-hidden rounded-md bg-ink text-on-accent shadow-md animate-in fade-in-0 zoom-in-95 transition-all duration-150 invisible opacity-0 scale-95 origin-center pointer-events-none open:visible open:opacity-100 open:scale-100"), ("body", "px-3 py-1.5 text-xs text-on-accent"), ("shortcut", "inline-flex items-center gap-1 ms-2 opacity-70"), ("shortcutKey", "inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-sm ring ring-inset ring-on-accent/25 text-[10px] font-medium uppercase leading-none")],
+        base: &[("root", "relative inline-block"), ("content", "absolute z-50 w-max overflow-hidden rounded-md bg-ink text-on-accent shadow-md animate-in fade-in-0 zoom-in-95 transition-all duration-150 invisible opacity-0 scale-95 origin-center pointer-events-none open:visible open:opacity-100 open:scale-100"), ("body", "px-3 py-1.5 text-xs text-on-accent"), ("shortcut", "inline-flex items-center gap-1 ms-2 opacity-70"), ("shortcutKey", "inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-sm ring ring-inset ring-on-accent/25 text-[10px] font-medium uppercase leading-none")],
         variants: &[("placement", &[("top", &[("content", "bottom-full left-1/2 -translate-x-1/2 mb-1.5")]), ("bottom", &[("content", "top-full left-1/2 -translate-x-1/2 mt-1.5")]), ("left", &[("content", "right-full top-1/2 -translate-y-1/2 mr-1.5")]), ("right", &[("content", "left-full top-1/2 -translate-y-1/2 ml-1.5")])])],
         compound: &[],
         defaults: &[("placement", "top")],
