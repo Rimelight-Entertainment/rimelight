@@ -111,7 +111,7 @@
       "removeIcon"
     ],
     "base": {
-      "root": "inline-flex items-center gap-1 max-w-full align-middle select-none rounded-md font-medium leading-none",
+      "root": "inline-flex items-center gap-1 max-w-full align-middle select-none rounded-md font-medium leading-none disabled:opacity-75 disabled:cursor-not-allowed",
       "label": "truncate",
       "remove": "inline-flex items-center justify-center shrink-0 rounded-sm cursor-pointer opacity-75 outline-none hover:opacity-100 focus-visible:ring-2 focus-visible:ring-tone disabled:cursor-not-allowed disabled:opacity-50",
       "removeIcon": "shrink-0"

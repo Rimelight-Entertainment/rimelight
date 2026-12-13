@@ -144,10 +144,18 @@ const TEXT_PARTS = new Set([
   "body",
   // The separator's middle (an icon and a label).
   "container",
+  // Parts of glyph-like or thin drawing, compared by the box average too: an icon's strokes, the count bubble of an avatar,
+  // a dashed rule (the phase of its dashes is the engine's).
+  "icon",
+  "leadingIcon",
+  "trailingIcon",
+  "indicator",
+  "badge",
+  "border",
 ]);
 
 /** Components whose `root` is the text itself (there is no separate label part). */
-const TEXT_ROOT_COMPONENTS = new Set(["Label", "Kbd", "Skeleton"]);
+const TEXT_ROOT_COMPONENTS = new Set(["Label", "Kbd", "Skeleton", "Spinner"]);
 
 function isTextPart(name: string, component: string): boolean {
   const base = name.replace(/#\d+$/, "");
@@ -368,12 +376,15 @@ async function comparePending(
         pending.colour.failures.push({ part, point: "average", deltaE: round(delta) });
       continue;
     }
+    // A point under another part's text (or within a pixel of it) is not compared: the two engines anti-alias glyphs
+    // differently (the web uses subpixel colour fringes), and overlapping parts put a neighbour's text under the edges.
     const textOver = (x: number, y: number) =>
       textBoxes.some(
-        ([name, t]) => name !== part && x >= t.x && x <= t.x + t.w && y >= t.y && y <= t.y + t.h,
+        ([name, t]) =>
+          name !== part && x >= t.x - 1 && x <= t.x + t.w + 1 && y >= t.y - 1 && y <= t.y + t.h + 1,
       );
     for (const point of samplePoints(box, webImage.width, webImage.height)) {
-      if (point.name === "centre" && textOver(point.x, point.y)) continue;
+      if (textOver(point.x, point.y)) continue;
       const delta = bestMatchDeltaE(webImage, nativeImage, webOrigin, nativeOrigin, point.x, point.y);
       maxDeltaE = Math.max(maxDeltaE, delta);
       if (delta > COLOUR_DELTA_E) {
