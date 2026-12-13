@@ -5,16 +5,16 @@
       "image": 0.006
     },
     "components/avatar-group": {
-      "image": 0.016
+      "image": 0.009
     },
     "components/badge": {
-      "image": 0.063
+      "image": 0.01
     },
     "components/button": {
-      "image": 0.104
+      "image": 0.018
     },
     "components/chip": {
-      "image": 0.016
+      "image": 0.012
     },
     "components/kbd": {
       "image": 0.007
@@ -29,7 +29,7 @@
       "image": 0.001
     },
     "components/progress": {
-      "image": 0.012
+      "image": 0.002
     },
     "components/separator": {
       "image": 0.003
@@ -41,7 +41,7 @@
       "image": 0.002
     },
     "components/tooltip": {
-      "image": 0.009
+      "image": 0.008
     }
   }
 }

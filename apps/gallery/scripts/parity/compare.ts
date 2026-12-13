@@ -48,7 +48,7 @@ const { PNG } = pngjs;
 
 /** Geometry: every part's box within this many CSS pixels of the native box (README 5.5, the main signal). */
 const GEOMETRY_TOLERANCE_PX = 1;
-/** Colour: CIE76 ΔE at part centres and 1 px inside each border. About 2.3 is one just-noticeable difference. */
+/** Colour: CIE76 ΔE at part centres and 1 px inside each border, best match within 1 px. About 2.3 is one just-noticeable difference. */
 const COLOUR_DELTA_E = 3;
 /** pixelmatch colour distance threshold (0 to 1). Anti-aliasing is ignored by includeAA: false. */
 const PIXEL_THRESHOLD = 0.1;
@@ -122,6 +122,31 @@ function samplePoints(
     { name: "top", x: midX, y: top },
     { name: "bottom", x: midX, y: bottom },
   ].map((p) => ({ name: p.name, x: clamp(p.x, width), y: clamp(p.y, height) }));
+}
+
+/**
+ * The colour difference at a point, allowing for a half-pixel placement difference: the web has fractional edges and Slint
+ * whole pixels, so a point 1 px inside a border can land on the border in one image and on the fill in the other. The
+ * smaller of the best match of the web pixel among the native pixels within 1 px, and of the native pixel among the web ones.
+ */
+function bestMatchDeltaE(web: Decoded, native: Decoded, x: number, y: number): number {
+  let best = Infinity;
+  const at = (image: Decoded, dx: number, dy: number): Rgb | null => {
+    const px = x + dx;
+    const py = y + dy;
+    return px < 0 || py < 0 || px >= image.width || py >= image.height ? null : pixel(image, px, py);
+  };
+  const w = at(web, 0, 0)!;
+  const n = at(native, 0, 0)!;
+  for (let dy = -1; dy <= 1; dy++) {
+    for (let dx = -1; dx <= 1; dx++) {
+      const nearNative = at(native, dx, dy);
+      if (nearNative) best = Math.min(best, deltaE76(w, nearNative));
+      const nearWeb = at(web, dx, dy);
+      if (nearWeb) best = Math.min(best, deltaE76(nearWeb, n));
+    }
+  }
+  return best;
 }
 
 // ---------- geometry ----------
@@ -263,9 +288,7 @@ async function comparePending(
   for (const [part, box] of Object.entries(web.parts)) {
     if (!native.parts[part]) continue;
     for (const point of samplePoints(box, webImage.width, webImage.height)) {
-      const a = pixel(webImage, point.x, point.y);
-      const b = pixel(nativeImage, point.x, point.y);
-      const delta = deltaE76(a, b);
+      const delta = bestMatchDeltaE(webImage, nativeImage, point.x, point.y);
       maxDeltaE = Math.max(maxDeltaE, delta);
       if (delta > COLOUR_DELTA_E) {
         pending.colour.failures.push({ part, point: point.name, deltaE: round(delta) });
