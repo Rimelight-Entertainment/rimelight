@@ -1041,7 +1041,7 @@
       "category": "data",
       "platforms": {
         "web": "done",
-        "slint": "in-progress"
+        "slint": "done"
       },
       "excluded": null,
       "description": "A user picture, or initials or an icon when there is no picture. Corner overlays: `badge` marks the corner with a count or status; `indicator` shows a short text bubble on a corner (the old web Chip overlay).",
@@ -1372,7 +1372,7 @@
       "category": null,
       "platforms": {
         "web": "done",
-        "slint": "in-progress"
+        "slint": "done"
       },
       "excluded": null,
       "description": "A row of overlapping avatars with an overflow count.",
@@ -5952,8 +5952,8 @@
       "category": "action",
       "tier": 1,
       "platforms": {
-        "web": "planned",
-        "slint": "in-progress"
+        "web": "done",
+        "slint": "done"
       },
       "excluded": null,
       "description": "A removable tag: a short label the user can remove, such as a selected filter or an entry in InputTags. Slint Tag is renamed to Chip. A static label is Badge; a corner overlay on an Avatar is Avatar's `indicator`.",
@@ -9423,7 +9423,7 @@
       "category": "input",
       "platforms": {
         "web": "done",
-        "slint": "planned"
+        "slint": "done"
       },
       "excluded": null,
       "description": "A row or column of attached controls with shared borders (folds ButtonGroup and SegmentedControl, D9). Buttons inside show the selection with `active`.",
