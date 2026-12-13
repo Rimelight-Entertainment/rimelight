@@ -183,28 +183,41 @@ export function Parity(props: ParityProps) {
 const percent = (value: number) => `${(value * 100).toFixed(3)}%`;
 
 function geometrySummary(c: ParityCase): string {
-  if (c.geometry.ok === null) return "no native capture";
-  return c.geometry.ok ? "ok" : `${c.geometry.failures.length} part(s) differ`;
+  if (c.status !== "both") return "no native capture";
+  if (c.geometry.parts.length === 0) return "no parts compared";
+  return c.geometry.parts
+    .map((p) =>
+      p.missing
+        ? `${p.part}: missing in ${p.missing}`
+        : `${p.part} dx ${p.dx} dy ${p.dy} dw ${p.dw} dh ${p.dh}`,
+    )
+    .join("; ");
 }
 
 function colourSummary(c: ParityCase): string {
-  if (c.colour.ok === null) return "n/a";
-  return c.colour.ok
-    ? `ok, max ΔE ${c.colour.maxDeltaE}`
-    : `${c.colour.failures.length} sample(s) over the ΔE limit`;
+  if (c.colour.maxDeltaE === null) return "n/a";
+  const parts = c.colour.parts.map((p) => `${p.part} (${p.point}) ${p.deltaE}`).join(", ");
+  return `max ΔE ${c.colour.maxDeltaE}${parts ? `; ${parts}` : ""}`;
 }
 
 function imageSummary(c: ParityCase): string {
-  const { score, threshold, sizeMismatch } = c.image;
-  if (score === null) return "n/a";
-  const limit = threshold === null ? "" : ` (threshold ${percent(threshold)})`;
-  return `${percent(score)} differ${limit}${sizeMismatch ? `, sizes ${sizeMismatch}` : ""}`;
+  const { score, sizeMismatch } = c.image;
+  if (score === null) return sizeMismatch ? `not compared, sizes ${sizeMismatch}` : "n/a";
+  return `${percent(score)} of pixels differ`;
 }
 
 function webSummary(c: ParityCase): string {
-  if (c.web.ok) return "ok";
-  const issues = c.web.issues.length + c.web.steps.filter((step) => !step.found).length;
-  return `${issues || "some"} issue(s), see the report`;
+  const checks = c.web;
+  const missingSteps = checks.steps.filter((step) => !step.found).length;
+  const serious = checks.axe.filter(
+    (v) => v.impact === "serious" || v.impact === "critical",
+  ).length;
+  return [
+    `hydrated ${checks.hydrated ? "yes" : "no"}`,
+    `console and exception issues ${checks.issues.length}`,
+    `steps not found ${missingSteps}`,
+    `axe findings ${checks.axe.length} (${serious} serious or critical)`,
+  ].join(", ");
 }
 
 function ReportView(props: { state: ReportState }) {
@@ -222,10 +235,10 @@ function ReportView(props: { state: ReportState }) {
           <>
             <p>
               Generated {report().generatedAt}. {report().summary.stories} stories (
-              {report().summary.cases} cases): {report().summary.pass} pass, {report().summary.fail}{" "}
-              fail, {report().summary.missingNative} missing a native capture,{" "}
-              {report().summary.webOnly} web only. Mode: {report().mode}; differences never fail the
-              run.
+              {report().summary.cases} cases): {report().summary.both} with both captures,{" "}
+              {report().summary.missingNative} missing a native capture, {report().summary.webOnly}{" "}
+              web only. {report().summary.contrast} cases with serious or critical axe findings. Raw
+              numbers only: nothing here passes or fails.
             </p>
             <table class="gallery-report-table">
               <thead>
@@ -233,7 +246,6 @@ function ReportView(props: { state: ReportState }) {
                   <th>Story</th>
                   <th>Status</th>
                   <th>Cases</th>
-                  <th>Image threshold</th>
                 </tr>
               </thead>
               <tbody>
@@ -245,7 +257,6 @@ function ReportView(props: { state: ReportState }) {
                       </td>
                       <td>{row.status}</td>
                       <td>{row.cases.length}</td>
-                      <td>{row.threshold === null ? "" : percent(row.threshold)}</td>
                     </tr>
                   )}
                 </For>
@@ -279,8 +290,8 @@ function ReportCase(props: { c: ParityCase }) {
         <span class={`gallery-status is-${props.c.status}`}>{props.c.status}</span>
       </p>
       <ul>
-        <li>Geometry (1 px): {geometrySummary(props.c)}</li>
-        <li>Colour: {colourSummary(props.c)}</li>
+        <li>Geometry (px): {geometrySummary(props.c)}</li>
+        <li>Colour (ΔE): {colourSummary(props.c)}</li>
         <li>Image: {imageSummary(props.c)}</li>
         <li>Web checks: {webSummary(props.c)}</li>
       </ul>

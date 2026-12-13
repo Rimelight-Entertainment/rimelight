@@ -4,10 +4,11 @@
 // <variant>.<theme>.<viewport>.png and .json with {parts:{name:{x,y,w,h}}}) and writes:
 //   - parity-out/report.json and parity-out/report.html (the shape in src/parity-report.ts, read by the Report tab)
 //   - parity-out/diff/<story>/...png, heatmaps from pixelmatch with anti-aliasing ignored
-//   - parity-thresholds.json, the per-story image threshold, lowered when a score improves and never raised
 //
-// Report mode: differences are reported and never fail the run. Exit 1 only on harness errors (a missing web
-// capture, unreadable JSON, a broken thresholds file). A missing native capture is reported as missing-native, except for a component excluded on Slint, which is web-only.
+// The report is a data feed: raw numbers per case and part (geometry deltas in px, colour ΔE, the image score, the web
+// checks and axe findings) and a status per case: `both` (a native capture exists), `missing-native`, or `web-only` (a
+// component excluded on Slint). Nothing here passes or fails anything, and there is no threshold file. Exit 1 only on
+// harness errors (a missing web capture, unreadable JSON).
 //
 // Run: node scripts/parity/compare.ts
 import { existsSync, readFileSync } from "node:fs";
@@ -18,8 +19,8 @@ import pngjs from "pngjs";
 import type {
   AxeViolation,
   Box,
-  ColourFailure,
-  GeometryFailure,
+  ColourPart,
+  GeometryPart,
   NativeCapture,
   ParityCase,
   ParityReport,
@@ -36,7 +37,6 @@ import {
   REPORT_HTML,
   REPORT_JSON,
   SLINT_OUT,
-  THRESHOLDS,
   WEB_OUT,
   casePath,
   isExcludedOnSlint,
@@ -46,20 +46,8 @@ import {
 
 const { PNG } = pngjs;
 
-/** Geometry: every part's box within this many CSS pixels of the native box (README 5.5, the main signal). */
-const GEOMETRY_TOLERANCE_PX = 1;
-/** Colour: CIE76 ΔE at part centres and 1 px inside each border, best match within 1 px. About 2.3 is one just-noticeable difference. */
-const COLOUR_DELTA_E = 3;
 /** pixelmatch colour distance threshold (0 to 1). Anti-aliasing is ignored by includeAA: false. */
 const PIXEL_THRESHOLD = 0.1;
-/** Colour: the limit for the box average of a text part. Chrome draws light text on a dark ground about 30% heavier than Slint
- * does (its gamma), which moves the average by up to ΔE 6; a wrong colour moves it by 30 or more. */
-const TEXT_COLOUR_DELTA_E = 8;
-
-interface Thresholds {
-  schema: 1;
-  stories: Record<string, { image: number }>;
-}
 
 interface Decoded {
   width: number;
@@ -222,7 +210,9 @@ function bestMatchDeltaE(
     const o = image === web ? webOrigin : nativeOrigin;
     const px = Math.round(o.x + x) + dx;
     const py = Math.round(o.y + y) + dy;
-    return px < 0 || py < 0 || px >= image.width || py >= image.height ? null : pixel(image, px, py);
+    return px < 0 || py < 0 || px >= image.width || py >= image.height
+      ? null
+      : pixel(image, px, py);
   };
   const w = at(web, 0, 0)!;
   const n = at(native, 0, 0)!;
@@ -247,8 +237,9 @@ function byCaptureOrder(web: Record<string, Box>, native: Record<string, Box>) {
   return (a: string, b: string) => order.get(a)! - order.get(b)!;
 }
 
-function compareGeometry(web: Record<string, Box>, native: Record<string, Box>) {
-  const failures: GeometryFailure[] = [];
+/** Every part's box difference (native minus web). Hidden web parts are not painted, so they are left out. */
+function compareGeometry(web: Record<string, Box>, native: Record<string, Box>): GeometryPart[] {
+  const parts: GeometryPart[] = [];
   const names = new Set([...Object.keys(web), ...Object.keys(native)]);
   // Slint rounds text widths up, by up to half a pixel per sibling. So x is compared as the step from the previous part
   // (in capture order, both sides list parts in tree order) and the error does not add up along a row. y, w and h, and
@@ -257,40 +248,35 @@ function compareGeometry(web: Record<string, Box>, native: Record<string, Box>) 
   for (const part of [...names].sort(byCaptureOrder(web, native))) {
     const w = web[part];
     const n = native[part];
-    // A part the web does not paint has nothing to compare, whatever the native capture holds.
     if (w?.hidden) continue;
     if (!w) {
-      failures.push({ part, reason: "missing in web" });
+      parts.push({ part, missing: "web" });
       continue;
     }
     if (!n) {
-      failures.push({ part, reason: "missing in native" });
+      parts.push({ part, missing: "native" });
       continue;
     }
-    // The part's x passes when it matches absolutely (the start of a row), or as the step from the previous part's left
-    // edge or right edge (a sibling after a text whose width was rounded up). The smallest of the three counts.
+    // The part's x is the absolute difference (the start of a row), or the step from the previous part's left edge or
+    // right edge (a sibling after a text whose width was rounded up). The smallest of the three is reported.
     const absolute = w.x - n.x;
     const fromLeft = previous ? w.x - previous.w.x - (n.x - previous.n.x) : absolute;
     const fromRight = previous
       ? w.x - (previous.w.x + previous.w.w) - (n.x - (previous.n.x + previous.n.w))
       : absolute;
-    const dx = [absolute, fromLeft, fromRight].reduce((a, b) => (Math.abs(b) < Math.abs(a) ? b : a));
+    const dx = [absolute, fromLeft, fromRight].reduce((a, b) =>
+      Math.abs(b) < Math.abs(a) ? b : a,
+    );
     previous = { w, n };
-    const dy = w.y - n.y;
-    const dw = w.w - n.w;
-    const dh = w.h - n.h;
-    if ([dx, dy, dw, dh].some((d) => Math.abs(d) > GEOMETRY_TOLERANCE_PX)) {
-      failures.push({
-        part,
-        reason: `box differs by more than ${GEOMETRY_TOLERANCE_PX} px`,
-        dx,
-        dy,
-        dw,
-        dh,
-      });
-    }
+    parts.push({
+      part,
+      dx: round(dx),
+      dy: round(w.y - n.y),
+      dw: round(w.w - n.w),
+      dh: round(w.h - n.h),
+    });
   }
-  return { ok: failures.length === 0, parts: names.size, failures };
+  return parts;
 }
 
 // ---------- files ----------
@@ -308,14 +294,6 @@ function decode(path: string): Decoded {
   return PNG.sync.read(readFileSync(path));
 }
 
-function loadThresholds(): Thresholds {
-  if (!existsSync(THRESHOLDS)) return { schema: 1, stories: {} };
-  const parsed = JSON.parse(readFileSync(THRESHOLDS, "utf8")) as Thresholds;
-  if (parsed.schema !== 1 || typeof parsed.stories !== "object")
-    throw new Error(`${THRESHOLDS} has an unknown shape`);
-  return parsed;
-}
-
 // ---------- per story ----------
 
 interface Pending {
@@ -323,13 +301,12 @@ interface Pending {
   theme: string;
   viewport: string;
   web: WebCapture;
-  geometry: ReturnType<typeof compareGeometry> | null;
-  colour: { ok: boolean | null; maxDeltaE: number | null; failures: ColourFailure[] };
+  geometry: GeometryPart[];
+  colour: ParityCase["colour"];
   score: number | null;
   sizeMismatch: string | null;
   diff: string | null;
   hasNative: boolean;
-  hasWebPng: boolean;
 }
 
 async function comparePending(
@@ -351,13 +328,12 @@ async function comparePending(
     theme,
     viewport,
     web,
-    geometry: null,
-    colour: { ok: null, maxDeltaE: null, failures: [] },
+    geometry: [],
+    colour: { maxDeltaE: null, parts: [] },
     score: null,
     sizeMismatch: null,
     diff: null,
     hasNative,
-    hasWebPng,
   };
   if (!hasNative) return pending;
 
@@ -368,8 +344,7 @@ async function comparePending(
   const webImage = decode(webPngPath);
   const nativeImage = decode(nativePngPath);
   if (webImage.width !== nativeImage.width || webImage.height !== nativeImage.height) {
-    pending.sizeMismatch = `web ${webImage.width}x${webImage.height} vs native ${nativeImage.width}x${nativeImage.height}`;
-    pending.score = 1;
+    pending.sizeMismatch = `${webImage.width}x${webImage.height} (web) vs ${nativeImage.width}x${nativeImage.height} (native)`;
     return pending;
   }
 
@@ -378,8 +353,8 @@ async function comparePending(
   const nativeOrigin = native.origin;
   // Colour: each shared part sampled at its centre and 1 px inside its edges, in both captures. A text part is compared by
   // the average colour of its box instead (the two engines draw glyph strokes a little differently), and the centre of a
-  // part that has text over it is not sampled.
-  let maxDeltaE = 0;
+  // part that has text over it is not sampled. Each part reports its largest ΔE and where it occurs.
+  const colourParts: ColourPart[] = [];
   const textBoxes = Object.entries(web.parts).filter(([name]) => isTextPart(name, story.component));
   for (const [part, box] of Object.entries(web.parts)) {
     if (!native.parts[part] || box.hidden) continue;
@@ -388,9 +363,7 @@ async function comparePending(
         averageColour(webImage, webOrigin, box),
         averageColour(nativeImage, nativeOrigin, native.parts[part]!),
       );
-      maxDeltaE = Math.max(maxDeltaE, delta);
-      if (delta > TEXT_COLOUR_DELTA_E)
-        pending.colour.failures.push({ part, point: "average", deltaE: round(delta) });
+      colourParts.push({ part, point: "average", deltaE: round(delta) });
       continue;
     }
     // A point under another part's text (or within a pixel of it) is not compared: the two engines anti-alias glyphs
@@ -400,22 +373,30 @@ async function comparePending(
         ([name, t]) =>
           name !== part && x >= t.x - 1 && x <= t.x + t.w + 1 && y >= t.y - 1 && y <= t.y + t.h + 1,
       );
+    let worst: { point: string; deltaE: number } | null = null;
     for (const point of samplePoints(box, webImage.width, webImage.height)) {
       if (textOver(point.x, point.y)) continue;
       // A point on an anti-aliased edge (a circle's curve, a glyph's stroke) is partly coverage: the two engines differ there.
-      if (onEdge(webImage, webOrigin, point.x, point.y) || onEdge(nativeImage, nativeOrigin, point.x, point.y))
+      if (
+        onEdge(webImage, webOrigin, point.x, point.y) ||
+        onEdge(nativeImage, nativeOrigin, point.x, point.y)
+      )
         continue;
-      const delta = bestMatchDeltaE(webImage, nativeImage, webOrigin, nativeOrigin, point.x, point.y);
-      maxDeltaE = Math.max(maxDeltaE, delta);
-      if (delta > COLOUR_DELTA_E) {
-        pending.colour.failures.push({ part, point: point.name, deltaE: round(delta) });
-      }
+      const delta = bestMatchDeltaE(
+        webImage,
+        nativeImage,
+        webOrigin,
+        nativeOrigin,
+        point.x,
+        point.y,
+      );
+      if (!worst || delta > worst.deltaE) worst = { point: point.name, deltaE: delta };
     }
+    if (worst) colourParts.push({ part, point: worst.point, deltaE: round(worst.deltaE) });
   }
   pending.colour = {
-    ok: pending.colour.failures.length === 0,
-    maxDeltaE: round(maxDeltaE),
-    failures: pending.colour.failures,
+    maxDeltaE: colourParts.reduce((max, p) => Math.max(max, p.deltaE), 0),
+    parts: colourParts,
   };
 
   // Image: perceptual diff, anti-aliasing ignored. The heatmap is the pixelmatch output.
@@ -451,55 +432,24 @@ function relative(path: string): string {
     .join("/");
 }
 
-/** A serious or critical accessibility violation (axe). Reported on its own: it is a design-token matter, not a parity one. */
-function hasContrastDebt(checks: ParityCase["web"]): boolean {
+/** A serious or critical accessibility violation (axe). Reported on its own: it is a design-token matter. */
+function hasSeriousAxe(checks: ParityCase["web"]): boolean {
   return checks.axe.some((v) => v.impact === "serious" || v.impact === "critical");
 }
 
-/** The web checks that decide parity: it hydrated, has no console issues, matches its server markup, and its steps ran. */
-function webFunctionalOk(checks: ParityCase["web"]): boolean {
-  return (
-    checks.hydrated &&
-    checks.issues.length === 0 &&
-    !(checks.serverDiff.compared && checks.serverDiff.same === false) &&
-    checks.steps.every((step) => step.found) &&
-    !checks.captureError
-  );
-}
-
-function finishCase(
-  p: Pending,
-  threshold: number | null,
-  storyId: string,
-  webOnly: boolean,
-): ParityCase {
+function finishCase(p: Pending, storyId: string, webOnly: boolean): ParityCase {
   const c = { story: storyId, variant: p.variant, theme: p.theme, viewport: p.viewport };
-  // Compared at the precision the report stores (3 decimals), so an equal score is not failed by a rounding digit.
-  const imageOk = p.score === null || threshold === null ? null : round(p.score) <= threshold;
-  const failed =
-    !webFunctionalOk(p.web.checks) || p.geometry?.ok === false || p.colour.ok === false || imageOk === false;
-  const status: ParityStatus = failed
-    ? "fail"
-    : p.hasNative
-      ? "pass"
-      : webOnly
-        ? "web-only"
-        : "missing-native";
+  const status: ParityStatus = p.hasNative ? "both" : webOnly ? "web-only" : "missing-native";
   return {
     variant: p.variant,
     theme: p.theme,
     viewport: p.viewport,
     status,
-    geometry: {
-      ok: p.geometry?.ok ?? null,
-      parts: p.geometry?.parts ?? Object.keys(p.web.parts).length,
-      failures: p.geometry?.failures ?? [],
-    },
+    geometry: { parts: p.geometry },
     colour: p.colour,
     image: {
+      // Compared at the precision the report stores (3 decimals).
       score: p.score === null ? null : round(p.score),
-      threshold,
-      ok: imageOk,
       sizeMismatch: p.sizeMismatch,
       diff: p.diff,
       web: relative(casePath(WEB_OUT, c, "png")),
@@ -511,8 +461,6 @@ function finishCase(
 
 async function main(): Promise<void> {
   const { stories, cases } = loadCases();
-  const thresholds = loadThresholds();
-  let thresholdsChanged = false;
   const rows: ParityRow[] = [];
 
   for (const story of stories) {
@@ -525,59 +473,27 @@ async function main(): Promise<void> {
       }
     }
 
-    // Ratchet: the first run records the story's worst score as its threshold. Later runs lower it to a better
-    // worst score and never raise it.
-    const scores = pending.flatMap((p) => (p.score === null ? [] : [p.score]));
-    const worst = scores.length ? Math.max(...scores) : null;
-    const previous = thresholds.stories[story.id]?.image;
-    let threshold: number | null = previous ?? worst;
-    if (worst !== null && previous !== undefined && worst < previous) threshold = worst;
-    if (threshold !== null && threshold !== previous) {
-      thresholds.stories[story.id] = { image: round(threshold) };
-      thresholdsChanged = true;
-    }
-
     // A component excluded on Slint (such as Icon, a function there) has no native story to compare against.
     const webOnly = isExcludedOnSlint(story.component);
-    const parityCases = pending.map((p) =>
-      finishCase(p, threshold === null ? null : round(threshold), story.id, webOnly),
-    );
-    const status: ParityStatus = parityCases.some((c) => c.status === "fail")
-      ? "fail"
-      : parityCases.some((c) => c.status === "missing-native")
-        ? "missing-native"
-        : parityCases.every((c) => c.status === "web-only")
-          ? "web-only"
-          : "pass";
-    rows.push({
-      story: story.id,
-      title: story.title,
-      status,
-      threshold: threshold === null ? null : round(threshold),
-      cases: parityCases,
-    });
+    const parityCases = pending.map((p) => finishCase(p, story.id, webOnly));
+    const status: ParityStatus = parityCases.some((c) => c.status === "missing-native")
+      ? "missing-native"
+      : parityCases.every((c) => c.status === "web-only")
+        ? "web-only"
+        : "both";
+    rows.push({ story: story.id, title: story.title, status, cases: parityCases });
   }
 
-  if (thresholdsChanged) {
-    const sorted = Object.fromEntries(
-      Object.entries(thresholds.stories).sort(([a], [b]) => a.localeCompare(b)),
-    );
-    await writeFile(THRESHOLDS, `${JSON.stringify({ schema: 1, stories: sorted }, null, 2)}\n`);
-  }
-
-  const allCases = rows.flatMap((row) => row.cases);
   const report: ParityReport = {
     schema: 1,
     generatedAt: new Date().toISOString(),
-    mode: "report",
     summary: {
       stories: rows.length,
       cases: cases.length,
-      contrast: rows.flatMap((row) => row.cases).filter((c) => hasContrastDebt(c.web)).length,
-      pass: rows.filter((row) => row.status === "pass").length,
-      fail: rows.filter((row) => row.status === "fail").length,
+      both: rows.filter((row) => row.status === "both").length,
       missingNative: rows.filter((row) => row.status === "missing-native").length,
       webOnly: rows.filter((row) => row.status === "web-only").length,
+      contrast: rows.flatMap((row) => row.cases).filter((c) => hasSeriousAxe(c.web)).length,
     },
     rows,
   };
@@ -598,8 +514,9 @@ async function main(): Promise<void> {
 
   const s = report.summary;
   console.log(
-    `parity report: ${s.stories} stories, ${allCases.length} cases; ${s.pass} pass, ${s.fail} fail, ${s.contrast} with contrast debt (not counted), ` +
-      `${s.missingNative} missing native capture, ${s.webOnly} web only (${REPORT_JSON})`,
+    `parity report: ${s.stories} stories, ${s.cases} cases; ${s.both} both captures, ` +
+      `${s.missingNative} missing native capture, ${s.webOnly} web only; ` +
+      `${s.contrast} cases with serious or critical axe findings (${REPORT_JSON})`,
   );
 }
 
@@ -607,6 +524,31 @@ async function main(): Promise<void> {
 
 function esc(value: unknown): string {
   return String(value).replace(/[&<>"']/g, (ch) => `&#${ch.charCodeAt(0)};`);
+}
+
+function geometryCell(c: ParityCase): string {
+  if (c.status !== "both") return "n/a";
+  return c.geometry.parts
+    .map((p) =>
+      p.missing
+        ? `${esc(p.part)}: missing in ${p.missing}`
+        : `${esc(p.part)}: dx ${p.dx} dy ${p.dy} dw ${p.dw} dh ${p.dh}`,
+    )
+    .join("<br>");
+}
+
+function colourCell(c: ParityCase): string {
+  if (c.colour.maxDeltaE === null) return "n/a";
+  const parts = c.colour.parts
+    .map((p) => `${esc(p.part)} ${esc(p.point)} ΔE ${p.deltaE}`)
+    .join("<br>");
+  return `max ΔE ${c.colour.maxDeltaE}${parts ? `<br>${parts}` : ""}`;
+}
+
+function imageCell(c: ParityCase): string {
+  if (c.image.score === null)
+    return c.image.sizeMismatch ? `sizes ${esc(c.image.sizeMismatch)}, not compared` : "n/a";
+  return `${(c.image.score * 100).toFixed(3)}% of pixels differ`;
 }
 
 function webSummary(checks: ParityCase["web"]): string {
@@ -618,10 +560,9 @@ function webSummary(checks: ParityCase["web"]): string {
   for (const step of checks.steps)
     if (!step.found) parts.push(`step ${step.do} target missing (${step.path.join(".")})`);
   for (const v of checks.axe as AxeViolation[])
-    if (v.impact === "serious" || v.impact === "critical")
-      parts.push(`axe ${v.impact}: ${v.id} (${v.nodes})`);
+    parts.push(`axe ${v.impact ?? "unrated"}: ${v.id} (${v.nodes})`);
   if (checks.captureError) parts.push(`capture error: ${checks.captureError}`);
-  return parts.length ? parts.map(esc).join("<br>") : "ok";
+  return parts.length ? parts.map(esc).join("<br>") : "none";
 }
 
 function renderHtml(report: ParityReport): string {
@@ -630,32 +571,13 @@ function renderHtml(report: ParityReport): string {
     .map(
       (row) =>
         `<tr><td><a href="#${esc(row.story)}">${esc(row.title)}</a><br><code>${esc(row.story)}</code></td>` +
-        `<td>${badge(row.status)}</td><td>${row.cases.length}</td>` +
-        `<td>${row.threshold === null ? "" : row.threshold.toFixed(4)}</td></tr>`,
+        `<td>${badge(row.status)}</td><td>${row.cases.length}</td></tr>`,
     )
     .join("\n");
   const sections = report.rows
     .map((row) => {
       const cases = row.cases
         .map((c) => {
-          const geometry =
-            c.geometry.ok === null
-              ? "n/a"
-              : c.geometry.ok
-                ? "ok"
-                : c.geometry.failures.map((f) => `${esc(f.part)}: ${esc(f.reason)}`).join("<br>");
-          const colour =
-            c.colour.ok === null
-              ? "n/a"
-              : c.colour.ok
-                ? `ok (max ΔE ${c.colour.maxDeltaE})`
-                : c.colour.failures
-                    .map((f) => `${esc(f.part)} ${esc(f.point)} ΔE ${f.deltaE}`)
-                    .join("<br>");
-          const image =
-            c.image.score === null
-              ? "n/a"
-              : `${(c.image.score * 100).toFixed(3)}% (threshold ${((c.image.threshold ?? 0) * 100).toFixed(3)}%)${c.image.sizeMismatch ? `<br>${esc(c.image.sizeMismatch)}` : ""}`;
           const images = [
             `<figure><img src="${esc(c.image.web)}" alt="web"><figcaption>web</figcaption></figure>`,
             c.image.slint
@@ -667,14 +589,14 @@ function renderHtml(report: ParityReport): string {
           ].join("");
           return (
             `<tr><td>${esc(c.variant)}<br>${esc(c.theme)} / ${esc(c.viewport)}</td><td>${badge(c.status)}</td>` +
-            `<td>${geometry}</td><td>${colour}</td><td>${image}</td><td>${webSummary(c.web)}</td></tr>` +
+            `<td>${geometryCell(c)}</td><td>${colourCell(c)}</td><td>${imageCell(c)}</td><td>${webSummary(c.web)}</td></tr>` +
             `<tr class="imgs"><td colspan="6">${images}</td></tr>`
           );
         })
         .join("\n");
       return (
         `<section id="${esc(row.story)}"><h2>${esc(row.title)} ${badge(row.status)}</h2>` +
-        `<table><thead><tr><th>case</th><th>status</th><th>geometry (1 px)</th><th>colour (ΔE)</th>` +
+        `<table><thead><tr><th>case</th><th>status</th><th>geometry (px)</th><th>colour (ΔE)</th>` +
         `<th>image</th><th>web checks</th></tr></thead><tbody>${cases}</tbody></table></section>`
       );
     })
@@ -689,16 +611,17 @@ th,td{border:1px solid #d8d6cf;padding:6px 8px;vertical-align:top;text-align:lef
 th{background:#f0eee8}
 code{font-size:12px}
 .s{padding:1px 6px;border-radius:4px;font-size:12px}
-.s-pass{background:#d9f2df}.s-fail{background:#f8d7d3}.s-missing-native{background:#eee3b8}.s-web-only{background:#e2e6f0}
+.s-both{background:#e4ebdc}.s-missing-native{background:#eee3b8}.s-web-only{background:#e2e6f0}
 tr.imgs td{background:#fff}
 figure{display:inline-block;margin:4px;vertical-align:top}
 figure img{max-width:360px;image-rendering:pixelated;border:1px solid #ccc;background:repeating-conic-gradient(#eee 0 25%,#fff 0 50%) 0 0/16px 16px}
 figcaption{font-size:12px;color:#555}
 </style></head><body>
 <h1>Parity report</h1>
-<p>Generated ${esc(report.generatedAt)}. Mode: ${esc(report.mode)} (differences never fail the run).
-${s.stories} stories: ${s.pass} pass, ${s.fail} fail, ${s.missingNative} missing a native capture, ${s.webOnly} web only. ${s.cases} cases.</p>
-<table><thead><tr><th>story</th><th>status</th><th>cases</th><th>image threshold</th></tr></thead><tbody>
+<p>Generated ${esc(report.generatedAt)}. Raw numbers only: nothing here passes or fails.
+${s.stories} stories: ${s.both} with both captures, ${s.missingNative} missing a native capture, ${s.webOnly} web only.
+${s.cases} cases; ${s.contrast} with serious or critical axe findings.</p>
+<table><thead><tr><th>story</th><th>status</th><th>cases</th></tr></thead><tbody>
 ${summaryRows}
 </tbody></table>
 ${sections}

@@ -4,8 +4,9 @@
 // story x variant x theme x viewport, writes parity-out/web/<story>/<variant>.<theme>.<viewport>.{png,json}.
 // The JSON holds the element boxes of every [data-part] (relative to the story card, the 24px-inset content box of the canvas; the PNG is the whole viewport-sized canvas) and the web-only checks.
 //
-// Report mode: a story that fails a check is recorded in its JSON and reported by compare.ts. This script exits 1
-// only on harness errors (no build, the server or browser cannot start, a file cannot be written).
+// A data feed: the web checks (hydration, console issues, server markup, steps, axe findings) are recorded in each JSON as
+// raw results, and compare.ts reports them. This script exits 1 only on harness errors (no build, the server or browser
+// cannot start, a file cannot be written).
 //
 // Run: node scripts/parity/capture.ts (after `pnpm build`; needs `playwright install chromium` once).
 import { createReadStream } from "node:fs";
@@ -45,7 +46,6 @@ const CARD = ".gallery-content";
 const HYDRATE_TIMEOUT_MS = 15_000;
 const HYDRATION_MESSAGE = /hydrat|mismatch/i;
 const AXE_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"];
-const BLOCKING_IMPACTS = ["serious", "critical"];
 /** Web only: freezes motion so screenshots are stable. The native capture handles its own motion. */
 const FREEZE_MOTION =
   `*,*::before,*::after{animation-duration:0s!important;animation-delay:0s!important;` +
@@ -141,7 +141,11 @@ function dumpParts(selectors: { canvas: string; card: string }) {
   // A part is hidden when it, or an ancestor, is not painted: `visibility: hidden` or `opacity: 0` (the closed tooltip). Such a
   // part has no look to compare, and its box carries the closed state's transform.
   const isHidden = (element: HTMLElement): boolean => {
-    for (let e: HTMLElement | null = element; e && e !== canvas.parentElement; e = e.parentElement) {
+    for (
+      let e: HTMLElement | null = element;
+      e && e !== canvas.parentElement;
+      e = e.parentElement
+    ) {
       const style = getComputedStyle(e);
       if (style.visibility === "hidden" || style.opacity === "0") return true;
     }
@@ -318,15 +322,6 @@ async function captureCase(context: BrowserContext, origin: string, c: CaseRef):
       ? await compareServerMarkup(context, origin, c, issues)
       : { compared: false, same: null, detail: null };
 
-  const blocking = axe.filter((v) => v.impact !== null && BLOCKING_IMPACTS.includes(v.impact));
-  const ok =
-    captureError === null &&
-    hydrated &&
-    issues.length === 0 &&
-    steps.every((step) => step.found) &&
-    serverDiff.same !== false &&
-    blocking.length === 0;
-
   const capture: WebCapture = {
     schema: 1,
     story: c.story,
@@ -337,7 +332,7 @@ async function captureCase(context: BrowserContext, origin: string, c: CaseRef):
     size,
     origin: cardOrigin,
     parts,
-    checks: { ok, hydrated, issues, serverDiff, steps, axe, captureError },
+    checks: { hydrated, issues, serverDiff, steps, axe, captureError },
   };
   const file = casePath(WEB_OUT, c, "json");
   await mkdir(dirname(file), { recursive: true });

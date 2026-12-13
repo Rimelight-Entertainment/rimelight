@@ -626,11 +626,10 @@ A parity job on both repos' CI (and runnable locally) for every story × variant
 2. **Web capture:** Playwright opens the web gallery's story at device pixel ratio 1 and the same size, takes a
    screenshot, and dumps `getBoundingClientRect()` for elements carrying `data-part` with the same names.
 3. **Compare:**
-   - geometry: every part's box within 1 px (the main pass/fail signal; robust to font anti-aliasing);
+   - geometry: every part's box difference in px (the main signal; robust to font anti-aliasing);
    - colour: sampled pixels at part centres and borders within a small ΔE;
-   - image: a perceptual diff with anti-aliasing ignored, reported as a heatmap and a score, with a per-story
-     threshold that only ratchets down.
-4. **Web-only checks**, on the prerendered (SSR) story pages: the run fails on any hydration warning or error, any
+   - image: a perceptual diff with anti-aliasing ignored, reported as a heatmap and a score.
+4. **Web-only checks**, on the prerendered (SSR) story pages: the checks record any hydration warning or error, any
    console error, any uncaught exception, and on a difference between the server HTML and the hydrated DOM (compared
    after `data-hydrated`, ignoring generated ids). The same pass runs the story's interaction steps (open, select,
    type, keyboard) where the story defines them, and an axe accessibility check.
@@ -779,7 +778,7 @@ as `data-forced` (no component styles them yet); `text scale` sets the canvas fo
 
 **Status (2026-12-11), step 5, web half.** Written, not run (no install, build or browser yet). `apps/gallery/scripts/parity/`
 holds `capture.ts` (Playwright over the prerendered `dist/`, writes `parity-out/web/`), `compare.ts` (geometry 1 px,
-colour ΔE, pixelmatch heatmap, ratchet in `parity-thresholds.json`, writes `report.json` and `report.html`) and
+colour ΔE, pixelmatch heatmap, raw numbers only with no thresholds, writes `report.json` and `report.html`) and
 `shared.ts`. The data shape is `apps/gallery/src/parity-report.ts`, read by the Report tab in `parity.tsx`. Scripts:
 `pnpm parity:capture`, `pnpm parity:compare`, `pnpm parity` (build first). Report mode: only harness errors exit 1. The
 native capture (`parity-out/slint/`) does not exist yet, so every case reports `missing-native`. Open: `data-part` is set

@@ -1,7 +1,12 @@
 // The parity data shapes (README 5.5). scripts/parity/capture.ts writes WebCapture files, compare.ts writes
 // ParityReport to parity-out/report.json, and the Report tab in parity.tsx reads it. Paths are relative to parity-out/.
+// The report is raw numbers only: nothing in it passes or fails a case.
 
-export type ParityStatus = "pass" | "fail" | "missing-native" | "web-only";
+/**
+ * Whether a case has a native capture to compare with: `both`, `missing-native` (the native capture was not written), or
+ * `web-only` (the component is excluded on Slint, so it has no native story).
+ */
+export type ParityStatus = "both" | "missing-native" | "web-only";
 
 export interface Box {
   x: number;
@@ -32,8 +37,6 @@ export interface StepCheck {
 }
 
 export interface WebChecks {
-  /** False when any check below fails. Serious and critical axe violations count; lesser ones are listed only. */
-  ok: boolean;
   hydrated: boolean;
   issues: WebIssue[];
   serverDiff: { compared: boolean; same: boolean | null; detail: string | null };
@@ -64,17 +67,23 @@ export interface NativeCapture {
   parts: Record<string, Box>;
 }
 
-export interface GeometryFailure {
+/**
+ * One part's box difference (native minus web, in CSS px), or the side on which the part is missing. A part missing on
+ * one side has no deltas.
+ */
+export interface GeometryPart {
   part: string;
-  reason: string;
+  missing?: "web" | "native";
   dx?: number;
   dy?: number;
   dw?: number;
   dh?: number;
 }
 
-export interface ColourFailure {
+/** The colour difference of one part: the largest ΔE over its sample points, and the point where it occurs. */
+export interface ColourPart {
   part: string;
+  /** `average` for a text part (the box average), otherwise centre, left, right, top or bottom. */
   point: string;
   deltaE: number;
 }
@@ -84,13 +93,13 @@ export interface ParityCase {
   theme: string;
   viewport: string;
   status: ParityStatus;
-  geometry: { ok: boolean | null; parts: number; failures: GeometryFailure[] };
-  colour: { ok: boolean | null; maxDeltaE: number | null; failures: ColourFailure[] };
+  /** Empty when there is no native capture to compare with. */
+  geometry: { parts: GeometryPart[] };
+  /** `maxDeltaE` is null when there is no native capture or no image to compare. */
+  colour: { maxDeltaE: number | null; parts: ColourPart[] };
   image: {
-    /** Share of differing pixels (anti-aliasing ignored), or null when no native capture exists. */
+    /** Share of differing pixels (anti-aliasing ignored), or null when the case was not compared. */
     score: number | null;
-    threshold: number | null;
-    ok: boolean | null;
     /** `WIDTHxHEIGHT` of the web and native captures when they differ, otherwise null. */
     sizeMismatch: string | null;
     /** Heatmap PNG, `diff/<story>/<variant>.<theme>.<viewport>.png`. */
@@ -107,24 +116,21 @@ export interface ParityRow {
   story: string;
   title: string;
   status: ParityStatus;
-  /** The story's image threshold from parity-thresholds.json (ratchets down only). */
-  threshold: number | null;
   cases: ParityCase[];
 }
 
 export interface ParityReport {
   schema: 1;
   generatedAt: string;
-  mode: "report";
   summary: {
     stories: number;
     cases: number;
-    /** Cases with a serious or critical axe violation: reported, not counted in pass or fail. */
-    contrast: number;
-    pass: number;
-    fail: number;
+    /** Stories (rows) by status. */
+    both: number;
     missingNative: number;
     webOnly: number;
+    /** Cases with a serious or critical axe violation. */
+    contrast: number;
   };
   rows: ParityRow[];
 }

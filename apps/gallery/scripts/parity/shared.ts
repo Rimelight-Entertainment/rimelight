@@ -13,7 +13,6 @@ export const SLINT_OUT = join(OUT, "slint");
 export const DIFF_OUT = join(OUT, "diff");
 export const REPORT_JSON = join(OUT, "report.json");
 export const REPORT_HTML = join(OUT, "report.html");
-export const THRESHOLDS = join(GALLERY_ROOT, "parity-thresholds.json");
 /** Generated from spec/stories by packages/design/generate.ts. */
 export const STORIES_JSON = join(GALLERY_ROOT, "../../packages/design/generated/stories.json");
 
