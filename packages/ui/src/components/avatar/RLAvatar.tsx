@@ -42,16 +42,9 @@ const OMIT_KEYS = [
   "imgProps",
 ] as const;
 
-/** The tone variables of a palette (the `rl-color-*` utility), for a part that has a colour of its own. */
-function toneStyle(color: string | undefined) {
-  if (!color) return undefined;
-  return {
-    "--rl-bg": `var(--rl-${color}-500)`,
-    "--rl-ring": `var(--rl-${color}-500)`,
-    "--rl-border": `var(--rl-${color}-500)`,
-    "--rl-bg-hover": `var(--rl-${color}-600)`,
-    "--rl-text": `var(--rl-${color}-600)`,
-  };
+/** The classes of a part that has a palette of its own: the `rl-color-*` utility sets the tone variables. */
+function withTone(classes: string, color: string | undefined) {
+  return color ? `${classes} rl-color-${color}` : classes;
 }
 
 export const RLAvatar: Component<RLAvatarProps> = (props) => {
@@ -123,8 +116,7 @@ export const RLAvatar: Component<RLAvatarProps> = (props) => {
 
   const renderBadge = () => (
     <span
-      class={classes().badge}
-      style={toneStyle(props.badgeColor)}
+      class={withTone(classes().badge, props.badgeColor)}
       data-slot="badge"
       data-part="badge"
     >
@@ -136,8 +128,7 @@ export const RLAvatar: Component<RLAvatarProps> = (props) => {
 
   const renderIndicator = () => (
     <span
-      class={classes().indicator}
-      style={toneStyle(props.indicatorColor)}
+      class={withTone(classes().indicator, props.indicatorColor)}
       data-slot="indicator"
       data-part="indicator"
     >

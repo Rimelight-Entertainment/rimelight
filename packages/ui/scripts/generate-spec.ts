@@ -112,10 +112,12 @@ export function generateUtilitiesSource(spec: UtilitiesSpec): string {
   for (const name of Object.keys(scaleKeys))
     if (ARBITRARY_KIND[name]) arbitrary[name] = ARBITRARY_KIND[name]!;
 
-  // Colour names a `kind: colour` pattern accepts: role names, palette names and keywords.
+  // Colour names a `kind: colour` pattern accepts: role names, intent names (`text-default`, `ring-accented`), palette names
+  // and keywords.
   const colour = spec.scales["colour"]!;
   const colourNames = [
     ...Object.keys(colour.roles ?? {}),
+    ...Object.keys((colour as { intents?: Record<string, unknown> }).intents ?? {}),
     ...Object.keys((colour.palettes as Record<string, unknown>) ?? {}),
     ...((colour as { keywords?: string[] }).keywords ?? []),
   ];

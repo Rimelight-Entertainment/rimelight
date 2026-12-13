@@ -60,6 +60,12 @@ function accepts(pattern: UtilityPattern, rest: string): boolean {
 
 /** The merge group of one utility (no modifiers, no `!`), or `undefined` when the table does not know it. */
 export function utilityGroup(base: string): string | undefined {
+  const group = lookupGroup(base);
+  // An opacity suffix (`bg-tone/10`, `ring-tone/50`) does not change the group of a named utility.
+  return group ?? (/\/\d+$/.test(base) ? lookupGroup(base.replace(/\/\d+$/, "")) : undefined);
+}
+
+function lookupGroup(base: string): string | undefined {
   const exact = EXACT.get(base);
   if (exact) return exact.group;
   for (const { re, pattern } of MATCHERS) if (re.test(base)) return pattern.group;

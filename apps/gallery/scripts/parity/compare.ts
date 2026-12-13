@@ -138,8 +138,12 @@ const TEXT_PARTS = new Set([
   "externalHint",
 ]);
 
-function isTextPart(name: string): boolean {
-  return TEXT_PARTS.has(name.replace(/#\d+$/, ""));
+/** Components whose `root` is the text itself (there is no separate label part). */
+const TEXT_ROOT_COMPONENTS = new Set(["Label", "Kbd"]);
+
+function isTextPart(name: string, component: string): boolean {
+  const base = name.replace(/#\d+$/, "");
+  return TEXT_PARTS.has(base) || (base === "root" && TEXT_ROOT_COMPONENTS.has(component));
 }
 
 /** The mean colour of a part's box (composited over white), whole pixels only. */
@@ -336,10 +340,10 @@ async function comparePending(
   // the average colour of its box instead (the two engines draw glyph strokes a little differently), and the centre of a
   // part that has text over it is not sampled.
   let maxDeltaE = 0;
-  const textBoxes = Object.entries(web.parts).filter(([name]) => isTextPart(name));
+  const textBoxes = Object.entries(web.parts).filter(([name]) => isTextPart(name, story.component));
   for (const [part, box] of Object.entries(web.parts)) {
     if (!native.parts[part]) continue;
-    if (isTextPart(part)) {
+    if (isTextPart(part, story.component)) {
       const delta = deltaE76(
         averageColour(webImage, webOrigin, box),
         averageColour(nativeImage, nativeOrigin, native.parts[part]!),
