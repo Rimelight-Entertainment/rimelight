@@ -2,10 +2,10 @@
   "schema": 1,
   "stories": {
     "components/avatar": {
-      "image": 0.006
+      "image": 0.004
     },
     "components/avatar-group": {
-      "image": 0.009
+      "image": 0.007
     },
     "components/badge": {
       "image": 0.01

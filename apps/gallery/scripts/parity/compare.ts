@@ -124,6 +124,44 @@ function samplePoints(
   ].map((p) => ({ name: p.name, x: clamp(p.x, width), y: clamp(p.y, height) }));
 }
 
+/** The parts whose box holds text (the name without its `#2` repeat suffix). */
+const TEXT_PARTS = new Set([
+  "label",
+  "title",
+  "subtitle",
+  "text",
+  "fallback",
+  "caption",
+  "description",
+  "hint",
+  "shortcutKey",
+  "externalHint",
+]);
+
+function isTextPart(name: string): boolean {
+  return TEXT_PARTS.has(name.replace(/#\d+$/, ""));
+}
+
+/** The mean colour of a part's box (composited over white), whole pixels only. */
+function averageColour(image: Decoded, origin: { x: number; y: number }, box: Box): Rgb {
+  const x0 = Math.max(0, Math.round(origin.x + box.x));
+  const y0 = Math.max(0, Math.round(origin.y + box.y));
+  const x1 = Math.min(image.width, Math.round(origin.x + box.x + box.w));
+  const y1 = Math.min(image.height, Math.round(origin.y + box.y + box.h));
+  const sum: Rgb = [0, 0, 0];
+  let count = 0;
+  for (let y = y0; y < y1; y++) {
+    for (let x = x0; x < x1; x++) {
+      const px = pixel(image, x, y);
+      sum[0] += px[0];
+      sum[1] += px[1];
+      sum[2] += px[2];
+      count++;
+    }
+  }
+  return count === 0 ? [255, 255, 255] : [sum[0] / count, sum[1] / count, sum[2] / count];
+}
+
 /**
  * The colour difference at a point, allowing for a half-pixel placement difference: the web has fractional edges and Slint
  * whole pixels, so a point 1 px inside a border can land on the border in one image and on the fill in the other. The
@@ -294,11 +332,29 @@ async function comparePending(
   // The boxes are relative to the story card, which sits at a different place in each screenshot.
   const webOrigin = web.origin ?? { x: 0, y: 0 };
   const nativeOrigin = native.origin;
-  // Colour: each shared part sampled at its centre and 1 px inside its edges, in both captures.
+  // Colour: each shared part sampled at its centre and 1 px inside its edges, in both captures. A text part is compared by
+  // the average colour of its box instead (the two engines draw glyph strokes a little differently), and the centre of a
+  // part that has text over it is not sampled.
   let maxDeltaE = 0;
+  const textBoxes = Object.entries(web.parts).filter(([name]) => isTextPart(name));
   for (const [part, box] of Object.entries(web.parts)) {
     if (!native.parts[part]) continue;
+    if (isTextPart(part)) {
+      const delta = deltaE76(
+        averageColour(webImage, webOrigin, box),
+        averageColour(nativeImage, nativeOrigin, native.parts[part]!),
+      );
+      maxDeltaE = Math.max(maxDeltaE, delta);
+      if (delta > COLOUR_DELTA_E)
+        pending.colour.failures.push({ part, point: "average", deltaE: round(delta) });
+      continue;
+    }
+    const textOver = (x: number, y: number) =>
+      textBoxes.some(
+        ([name, t]) => name !== part && x >= t.x && x <= t.x + t.w && y >= t.y && y <= t.y + t.h,
+      );
     for (const point of samplePoints(box, webImage.width, webImage.height)) {
+      if (point.name === "centre" && textOver(point.x, point.y)) continue;
       const delta = bestMatchDeltaE(webImage, nativeImage, webOrigin, nativeOrigin, point.x, point.y);
       maxDeltaE = Math.max(maxDeltaE, delta);
       if (delta > COLOUR_DELTA_E) {
