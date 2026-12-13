@@ -242,7 +242,7 @@ async function captureCase(context: BrowserContext, origin: string, c: CaseRef):
   let hydrated = false;
   let captureError: string | null = null;
   let size: WebCapture["size"] = null;
-  let origin: WebCapture["origin"] = null;
+  let cardOrigin: WebCapture["origin"] = null;
   let parts: Record<string, Box> = {};
   let steps: StepCheck[] = [];
   let axe: AxeViolation[] = [];
@@ -273,7 +273,7 @@ async function captureCase(context: BrowserContext, origin: string, c: CaseRef):
     const dump = await page.evaluate(dumpParts, { canvas: CANVAS, card: CARD });
     if (dump) {
       size = dump.size;
-      origin = dump.origin;
+      cardOrigin = dump.origin;
       parts = dump.parts;
       await mkdir(dirname(casePath(WEB_OUT, c, "png")), { recursive: true });
       await page
@@ -320,7 +320,7 @@ async function captureCase(context: BrowserContext, origin: string, c: CaseRef):
     viewport: c.viewport,
     url,
     size,
-    origin,
+    origin: cardOrigin,
     parts,
     checks: { ok, hydrated, issues, serverDiff, steps, axe, captureError },
   };
