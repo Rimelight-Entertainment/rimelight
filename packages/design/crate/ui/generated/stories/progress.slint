@@ -27,9 +27,9 @@ export component ProgressStory inherits VerticalLayout {
                 color: Tokens.text-muted;
             }
             Rectangle {
-                property <bool> wraps-1: wrap-row-1-c0.x + wrap-row-1-c0.width + 12px + wrap-row-1-c1.width > self.width;
-                property <bool> wraps-2: wrap-row-1-c1.x + wrap-row-1-c1.width + 12px + wrap-row-1-c2.width > self.width;
-                property <bool> wraps-3: wrap-row-1-c2.x + wrap-row-1-c2.width + 12px + wrap-row-1-c3.width > self.width;
+                property <bool> wraps-1: wrap-row-1-c0.x + wrap-row-1-c0.width + 12px + wrap-row-1-c1.width > self.width + 3px;
+                property <bool> wraps-2: wrap-row-1-c1.x + wrap-row-1-c1.width + 12px + wrap-row-1-c2.width > self.width + 3px;
+                property <bool> wraps-3: wrap-row-1-c2.x + wrap-row-1-c2.width + 12px + wrap-row-1-c3.width > self.width + 3px;
                 property <length> bottom-0: wrap-row-1-c0.height;
                 property <length> bottom-1: wraps-1 ? wrap-row-1-c1.y + wrap-row-1-c1.height : max(bottom-0, wrap-row-1-c1.y + wrap-row-1-c1.height);
                 property <length> bottom-2: wraps-2 ? wrap-row-1-c2.y + wrap-row-1-c2.height : max(bottom-1, wrap-row-1-c2.y + wrap-row-1-c2.height);
@@ -100,10 +100,10 @@ export component ProgressStory inherits VerticalLayout {
                 color: Tokens.text-muted;
             }
             Rectangle {
-                property <bool> wraps-1: wrap-row-2-c0.x + wrap-row-2-c0.width + 12px + wrap-row-2-c1.width > self.width;
-                property <bool> wraps-2: wrap-row-2-c1.x + wrap-row-2-c1.width + 12px + wrap-row-2-c2.width > self.width;
-                property <bool> wraps-3: wrap-row-2-c2.x + wrap-row-2-c2.width + 12px + wrap-row-2-c3.width > self.width;
-                property <bool> wraps-4: wrap-row-2-c3.x + wrap-row-2-c3.width + 12px + wrap-row-2-c4.width > self.width;
+                property <bool> wraps-1: wrap-row-2-c0.x + wrap-row-2-c0.width + 12px + wrap-row-2-c1.width > self.width + 3px;
+                property <bool> wraps-2: wrap-row-2-c1.x + wrap-row-2-c1.width + 12px + wrap-row-2-c2.width > self.width + 3px;
+                property <bool> wraps-3: wrap-row-2-c2.x + wrap-row-2-c2.width + 12px + wrap-row-2-c3.width > self.width + 3px;
+                property <bool> wraps-4: wrap-row-2-c3.x + wrap-row-2-c3.width + 12px + wrap-row-2-c4.width > self.width + 3px;
                 property <length> bottom-0: wrap-row-2-c0.height;
                 property <length> bottom-1: wraps-1 ? wrap-row-2-c1.y + wrap-row-2-c1.height : max(bottom-0, wrap-row-2-c1.y + wrap-row-2-c1.height);
                 property <length> bottom-2: wraps-2 ? wrap-row-2-c2.y + wrap-row-2-c2.height : max(bottom-1, wrap-row-2-c2.y + wrap-row-2-c2.height);
@@ -191,9 +191,9 @@ export component ProgressStory inherits VerticalLayout {
                 color: Tokens.text-muted;
             }
             Rectangle {
-                property <bool> wraps-1: wrap-row-3-c0.x + wrap-row-3-c0.width + 12px + wrap-row-3-c1.width > self.width;
-                property <bool> wraps-2: wrap-row-3-c1.x + wrap-row-3-c1.width + 12px + wrap-row-3-c2.width > self.width;
-                property <bool> wraps-3: wrap-row-3-c2.x + wrap-row-3-c2.width + 12px + wrap-row-3-c3.width > self.width;
+                property <bool> wraps-1: wrap-row-3-c0.x + wrap-row-3-c0.width + 12px + wrap-row-3-c1.width > self.width + 3px;
+                property <bool> wraps-2: wrap-row-3-c1.x + wrap-row-3-c1.width + 12px + wrap-row-3-c2.width > self.width + 3px;
+                property <bool> wraps-3: wrap-row-3-c2.x + wrap-row-3-c2.width + 12px + wrap-row-3-c3.width > self.width + 3px;
                 property <length> bottom-0: wrap-row-3-c0.height;
                 property <length> bottom-1: wraps-1 ? wrap-row-3-c1.y + wrap-row-3-c1.height : max(bottom-0, wrap-row-3-c1.y + wrap-row-3-c1.height);
                 property <length> bottom-2: wraps-2 ? wrap-row-3-c2.y + wrap-row-3-c2.height : max(bottom-1, wrap-row-3-c2.y + wrap-row-3-c2.height);

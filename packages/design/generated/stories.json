@@ -5,6 +5,7 @@
     "pagePadding": 24,
     "sectionGap": 24,
     "rowGap": 12,
+    "wrapSlack": 3,
     "columnGap": 12,
     "captionGap": 6,
     "captionType": "caption",

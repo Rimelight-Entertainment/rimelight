@@ -3525,6 +3525,9 @@ export const STORY_LAYOUT = {
   pagePadding: 24,
   sectionGap: 24,
   rowGap: 12,
+  // Slint rounds a text width up (up to half a pixel per sibling), so a row of text boxes is a little wider than on the web: a
+  // node wraps only when it is this many pixels past the edge.
+  wrapSlack: 3,
   columnGap: 12,
   captionGap: 6,
   captionType: "caption",
@@ -4075,7 +4078,7 @@ function storySlintWrapRow(ctx: StoryCtx, nodes: StoryNode[], ind: string): stri
   const lines = [`${ind}Rectangle {`];
   for (let i = 1; i < nodes.length; i++)
     lines.push(
-      `${ind}    property <bool> wraps-${i}: ${c(i - 1)}.x + ${c(i - 1)}.width + ${gap} + ${c(i)}.width > self.width;`,
+      `${ind}    property <bool> wraps-${i}: ${c(i - 1)}.x + ${c(i - 1)}.width + ${gap} + ${c(i)}.width > self.width + ${STORY_LAYOUT.wrapSlack}px;`,
     );
   lines.push(`${ind}    property <length> bottom-0: ${c(0)}.height;`);
   for (let i = 1; i < nodes.length; i++)

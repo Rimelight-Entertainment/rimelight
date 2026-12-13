@@ -245,6 +245,16 @@ body {
   gap: var(--story-column-gap);
 }
 
+/* A layout or block placed in the story, or in a column, is as wide as its container (the Slint story stretches it the same
+   way); the nodes inside it keep their own width unless they are `w-full`. */
+.gallery-content > .gallery-block,
+.gallery-content > .gallery-layout,
+.gallery-block > .gallery-layout,
+.gallery-layout.is-column > .gallery-block,
+.gallery-layout.is-column > .gallery-layout {
+  align-self: stretch;
+}
+
 .gallery-block > .gallery-caption {
   margin: 0;
   color: var(--story-caption-color);
