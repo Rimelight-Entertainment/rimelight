@@ -126,10 +126,22 @@ function samplePoints(
 
 // ---------- geometry ----------
 
+/** Sort key for part names: the web capture order, then the native order for parts only the native capture has. */
+function byCaptureOrder(web: Record<string, Box>, native: Record<string, Box>) {
+  const order = new Map<string, number>();
+  for (const key of [...Object.keys(web), ...Object.keys(native)])
+    if (!order.has(key)) order.set(key, order.size);
+  return (a: string, b: string) => order.get(a)! - order.get(b)!;
+}
+
 function compareGeometry(web: Record<string, Box>, native: Record<string, Box>) {
   const failures: GeometryFailure[] = [];
   const names = new Set([...Object.keys(web), ...Object.keys(native)]);
-  for (const part of [...names].sort()) {
+  // Slint rounds text widths up, by up to half a pixel per sibling. So x is compared as the step from the previous part
+  // (in capture order, both sides list parts in tree order) and the error does not add up along a row. y, w and h, and
+  // the x of the first part, stay absolute.
+  let previous: { w: Box; n: Box } | null = null;
+  for (const part of [...names].sort(byCaptureOrder(web, native))) {
     const w = web[part];
     const n = native[part];
     if (!w) {
@@ -140,7 +152,8 @@ function compareGeometry(web: Record<string, Box>, native: Record<string, Box>) 
       failures.push({ part, reason: "missing in native" });
       continue;
     }
-    const dx = w.x - n.x;
+    const dx = previous ? w.x - previous.w.x - (n.x - previous.n.x) : w.x - n.x;
+    previous = { w, n };
     const dy = w.y - n.y;
     const dw = w.w - n.w;
     const dh = w.h - n.h;

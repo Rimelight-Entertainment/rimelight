@@ -20,7 +20,7 @@
     "check": "vp check --fix",
     "parity:capture": "vpx scripts/parity/capture.ts",
     "parity:compare": "vpx scripts/parity/compare.ts",
-    "parity": "pnpm run build && pnpm run parity:capture && pnpm run parity:compare"
+    "parity": "pnpm --filter @rimelight/ui exec vp pack && pnpm run build && pnpm run parity:capture && pnpm run parity:compare"
   },
   "dependencies": {
     "@rimelight/design": "workspace:*",
