@@ -51,7 +51,7 @@ import {
   type PublicEntry,
   type MentionTarget,
   type CollectionInfo,
-  parseJson,
+  objectOf,
   cacheControl,
   cacheControlFor,
   readerRolesFor,
@@ -121,7 +121,7 @@ async function termsFor(sql: Sql, ids: string[]): Promise<Map<string, PublicTerm
     list.push({
       taxonomy: String(r["taxonomy"]),
       slug: String(r["slug"]),
-      label: parseJson(r["label"]) as Localized | string,
+      label: r["label"] as Localized | string,
     });
     out.set(String(r["page_id"]), list);
   }
@@ -149,7 +149,7 @@ async function fillEntryMentions<T extends PublicEntry>(
         collection: String(r["type"]),
         pageCollection: String(r["collection"]),
         slug: String(r["slug"]),
-        title: parseJson(r["title"]),
+        title: r["title"],
         public:
           r["is_trashed"] !== true &&
           r["is_archived"] !== true &&
@@ -163,7 +163,7 @@ async function fillEntryMentions<T extends PublicEntry>(
       pageTypeKey(String(r["collection"]), String(r["slug"])),
       {
         color: (r["color"] as string | null) ?? null,
-        features: (parseJson(r["features"]) as Record<string, unknown> | null) ?? {},
+        features: objectOf(r["features"]),
       },
     ]),
   );

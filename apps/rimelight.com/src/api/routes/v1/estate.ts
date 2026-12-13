@@ -8,7 +8,7 @@ import {
 } from "#db/schema/title-estate";
 import { titleLedgerBatches } from "#db/schema/title-ledger";
 import { titleCurrencies } from "#db/schema/title-currencies";
-import { z } from "zod";
+import { type, type ArkErrors } from "arktype";
 import { t } from "@rimelight/i18n";
 import { currencyCapsFor } from "#api/title-currencies";
 import {
@@ -46,66 +46,69 @@ class EstateRefusal extends Error {
   }
 }
 
-const uuid = z.string().uuid();
-
 /**
  * The gate conditions the game server evaluated for a step. A `hasTag` names a tag and no subject; every other kind names a
  * subject uuid and no tag. A `level` or a `hasTag` is sent but refused, since the web API cannot check it.
  */
-const gateConditionSchema = z.union([
-  z.object({
-    kind: z.enum(["facilityTier", "hasCompletedResearch", "balance", "level"]),
-    subject: uuid,
-    tag: z.null(),
-    value: z.number().int().min(0),
-  }),
-  z.object({
-    kind: z.literal("hasTag"),
-    subject: z.null(),
-    tag: z.string().min(1),
-    value: z.number().int().min(0),
-  }),
-]);
-const gateConditionsSchema = z.array(gateConditionSchema).default([]);
+const gateConditionSchema = type({
+  "+": "delete",
+  kind: "'facilityTier' | 'hasCompletedResearch' | 'balance' | 'level'",
+  subject: "string.uuid",
+  tag: "null",
+  value: "number.integer & number.safe >= 0",
+}).or({
+  "+": "delete",
+  kind: "'hasTag'",
+  subject: "null",
+  tag: "string >= 1",
+  value: "number.integer & number.safe >= 0",
+});
+const gateConditionsSchema = type([gateConditionSchema, "[]"])
+  .or("undefined")
+  .pipe((v) => v ?? []);
 
-const upgradeSchema = z.object({
+const upgradeSchema = type({
+  "+": "delete",
   player: serverPlayerSchema,
-  requestId: uuid,
-  facility: uuid,
-  tier: z.number().int(),
-  cost: z.number().int().min(0),
-  goldCurrency: uuid,
-  blueprintCost: z.number().int().min(0),
-  blueprintCurrency: uuid,
-  conditions: gateConditionsSchema,
+  requestId: "string.uuid",
+  facility: "string.uuid",
+  tier: "number.integer & number.safe",
+  cost: "number.integer & number.safe >= 0",
+  goldCurrency: "string.uuid",
+  blueprintCost: "number.integer & number.safe >= 0",
+  blueprintCurrency: "string.uuid",
+  conditions: gateConditionsSchema.default(undefined),
 });
-const dispatchSchema = z.object({
+const dispatchSchema = type({
+  "+": "delete",
   player: serverPlayerSchema,
-  requestId: uuid,
-  kind: z.enum(["expedition", "research"]),
-  expedition: uuid,
+  requestId: "string.uuid",
+  kind: "'expedition' | 'research'",
+  expedition: "string.uuid",
   /** The facility an expedition unlocks from. Researches are not tied to a facility. */
-  facility: uuid.optional(),
-  tier: z.number().int(),
-  cost: z.number().int().min(0),
-  reward: z.number().int().min(0),
-  goldCurrency: uuid,
-  startedAt: z.number().int(),
-  endsAt: z.number().int(),
-  conditions: gateConditionsSchema,
+  "facility?": "string.uuid | undefined",
+  tier: "number.integer & number.safe",
+  cost: "number.integer & number.safe >= 0",
+  reward: "number.integer & number.safe >= 0",
+  goldCurrency: "string.uuid",
+  startedAt: "number.integer & number.safe",
+  endsAt: "number.integer & number.safe",
+  conditions: gateConditionsSchema.default(undefined),
 });
-const cancelSchema = z.object({
+const cancelSchema = type({
+  "+": "delete",
   player: serverPlayerSchema,
-  requestId: uuid,
-  expedition: uuid,
-  refund: z.number().int().min(0),
-  goldCurrency: uuid,
+  requestId: "string.uuid",
+  expedition: "string.uuid",
+  refund: "number.integer & number.safe >= 0",
+  goldCurrency: "string.uuid",
 });
-const claimSchema = z.object({
+const claimSchema = type({
+  "+": "delete",
   player: serverPlayerSchema,
-  requestId: uuid,
-  expedition: uuid,
-  rewardCurrency: uuid,
+  requestId: "string.uuid",
+  expedition: "string.uuid",
+  rewardCurrency: "string.uuid",
 });
 
 function unixSeconds(date: Date): number {
@@ -232,21 +235,21 @@ function runKey(userId: string, title: string, expedition: string) {
 }
 
 /** Parses a JSON body against a schema. Returns the parsed data, or the response to send back. */
-async function readBody<T extends z.ZodType>(
+async function readBody<T>(
   request: { json: () => Promise<unknown> },
-  schema: T,
-): Promise<{ ok: true; data: z.infer<T> } | { ok: false; error: string; message: string }> {
+  schema: (data: unknown) => T | ArkErrors,
+): Promise<{ ok: true; data: T } | { ok: false; error: string; message: string }> {
   let body: unknown;
   try {
     body = await request.json();
   } catch {
     return { ok: false, error: "Bad Request", message: t("api.message.body-must-be-json") };
   }
-  const parsed = schema.safeParse(body);
-  if (!parsed.success) {
+  const parsed = schema(body);
+  if (parsed instanceof type.errors) {
     return { ok: false, error: "Bad Request", message: t("api.message.estate-invalid") };
   }
-  return { ok: true, data: parsed.data };
+  return { ok: true, data: parsed };
 }
 
 /**
@@ -356,7 +359,7 @@ estateRoutes.get("/titles/:title/estate", async (c) => {
   return c.json(await estateState(getDb(), c.var.user.id, title));
 });
 
-const stateSchema = z.object({ player: serverPlayerSchema });
+const stateSchema = type({ player: serverPlayerSchema });
 
 /** The estate of a player, read by the game server before it prices a change. The player is named in the body. */
 estateServerRoutes.post("/titles/:title/estate/server/state", requireGameServer, async (c) => {

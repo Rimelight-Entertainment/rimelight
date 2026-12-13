@@ -54,14 +54,13 @@ export async function stageDraft(draft: DraftRow): Promise<Staged> {
   return { main, room, bytes };
 }
 
-/** A page's approval rules: the template's, or none. jsonb may arrive as text or as an object. */
+/** A page's approval rules: the template's, or none. approval_rules is jsonb, so the driver has parsed it. */
 export async function minApprovalsOf(sql: Sql, pageId: string): Promise<number> {
   const rows = await sql`SELECT t.approval_rules FROM pages p
      LEFT JOIN page_templates t ON t.id = p.template_id
      WHERE p.id = ${pageId}::text::uuid`;
-  const raw = rows[0]?.["approval_rules"] as unknown;
-  const rules = typeof raw === "string" ? (JSON.parse(raw) as Record<string, unknown>) : raw;
-  const min = (rules as { minApprovals?: unknown } | null | undefined)?.minApprovals;
+  const rules = rows[0]?.["approval_rules"] as { minApprovals?: unknown } | null | undefined;
+  const min = rules?.minApprovals;
   return typeof min === "number" && min > 0 ? Math.floor(min) : 0;
 }
 
@@ -87,8 +86,8 @@ export async function insertVersion(
        description, tags, author_ids, bylines, content, created_by, change_summary, approved_at)
      SELECT p.id,
        (SELECT COALESCE(MAX(v.version_number), 0) + 1 FROM page_versions v WHERE v.page_id = p.id),
-       ${status}::text, p.slug, p.type, COALESCE(${titleJson}::jsonb, p.title), p.description,
-       p.tags, p.author_ids, p.bylines, ${contentJson}::jsonb, ${createdBy}::text, ${summary}::text,
+       ${status}::text, p.slug, p.type, COALESCE(${titleJson}::text::jsonb, p.title), p.description,
+       p.tags, p.author_ids, p.bylines, ${contentJson}::text::jsonb, ${createdBy}::text, ${summary}::text,
        ${status === "published" ? new Date() : null}::timestamptz
      FROM pages p WHERE p.id = ${pageId}::text::uuid
      RETURNING id::text AS id`;
@@ -140,8 +139,8 @@ export async function publishStaged(
   let versionId: string;
   if (opts.existingVersionId) {
     const rows =
-      await sql`UPDATE page_versions SET status = 'published', content = ${contentJson}::jsonb,
-         title = COALESCE(${titleJson}::jsonb, title), approved_at = now()
+      await sql`UPDATE page_versions SET status = 'published', content = ${contentJson}::text::jsonb,
+         title = COALESCE(${titleJson}::text::jsonb, title), approved_at = now()
        WHERE id = ${opts.existingVersionId}::text::uuid
        RETURNING id::text AS id`;
     versionId = rows[0]?.["id"] as string;
@@ -160,8 +159,8 @@ export async function publishStaged(
   const previous = await sql<
     { content: unknown }[]
   >`SELECT content FROM pages WHERE id = ${draft.pageId}::text::uuid`;
-  await sql`UPDATE pages SET content = ${contentJson}::jsonb,
-       title = COALESCE(${titleJson}::jsonb, title),
+  await sql`UPDATE pages SET content = ${contentJson}::text::jsonb,
+       title = COALESCE(${titleJson}::text::jsonb, title),
        published_version_id = ${versionId}::text::uuid,
        status = 'published', updated_at = now()
      WHERE id = ${draft.pageId}::text::uuid`;

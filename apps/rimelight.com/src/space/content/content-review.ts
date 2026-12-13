@@ -38,9 +38,8 @@ async function rulesOf(sql: Sql, pageId: string): Promise<ApprovalRules> {
   const rows = await sql`SELECT t.approval_rules FROM pages p
      LEFT JOIN page_templates t ON t.id = p.template_id
      WHERE p.id = ${pageId}::text::uuid`;
-  const raw = rows[0]?.["approval_rules"] as unknown;
-  const parsed = typeof raw === "string" ? (JSON.parse(raw) as unknown) : raw;
-  const rules = (parsed ?? {}) as Record<string, unknown>;
+  // approval_rules is jsonb: the driver has parsed it already.
+  const rules = (rows[0]?.["approval_rules"] ?? {}) as Record<string, unknown>;
   const min = typeof rules["minApprovals"] === "number" ? Math.floor(rules["minApprovals"]) : 1;
   const required = Array.isArray(rules["requiredRolesForApproval"])
     ? (rules["requiredRolesForApproval"] as unknown[]).filter(
@@ -129,7 +128,7 @@ review.post("/content/versions/:id/approve", async (c) => {
     const approvers = await sql`SELECT DISTINCT user_id FROM page_version_approvals
        WHERE version_id = ${version.id}::text::uuid ORDER BY user_id`;
     const ids = approvers.map((r) => r["user_id"] as string);
-    await sql`UPDATE page_versions SET approved_by = ${JSON.stringify(ids)}::jsonb
+    await sql`UPDATE page_versions SET approved_by = ${JSON.stringify(ids)}::text::jsonb
        WHERE id = ${version.id}::text::uuid`;
 
     if (ids.length < rules.minApprovals) {

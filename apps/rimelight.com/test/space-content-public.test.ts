@@ -11,8 +11,9 @@ import {
   entryHref,
   fillMentions,
   isoOrNull,
+  arrayOf,
   mentionIds,
-  parseJson,
+  objectOf,
   readerRolesFor,
   resolveLabel,
   termView,
@@ -50,11 +51,18 @@ function row(content: unknown, overrides: Record<string, unknown> = {}) {
   };
 }
 
-describe("parseJson and isoOrNull", () => {
-  it("parses text jsonb and passes parsed values through", () => {
-    expect(parseJson('{"en":"Hi"}')).toEqual({ en: "Hi" });
-    expect(parseJson({ en: "Hi" })).toEqual({ en: "Hi" });
-    expect(parseJson("not json")).toBe("not json");
+describe("objectOf, arrayOf and isoOrNull", () => {
+  it("passes parsed jsonb objects and arrays through", () => {
+    expect(objectOf({ en: "Hi" })).toEqual({ en: "Hi" });
+    expect(arrayOf(["a"])).toEqual(["a"]);
+  });
+
+  it("does not parse text: a string is not a valid jsonb object or array", () => {
+    expect(objectOf('{"en":"Hi"}')).toEqual({});
+    expect(objectOf(["a"])).toEqual({});
+    expect(objectOf(null)).toEqual({});
+    expect(arrayOf('["a"]')).toEqual([]);
+    expect(arrayOf({ en: "Hi" })).toEqual([]);
   });
 
   it("gives ISO strings for timestamps and null for missing or invalid ones", () => {
@@ -252,7 +260,7 @@ describe("termView and bylineView", () => {
       id: "eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee",
       taxonomy: "category",
       slug: "news",
-      label: '{"en":"News"}',
+      label: { en: "News" },
       description: null,
       parent_id: null,
       display_order: 2,

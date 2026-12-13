@@ -115,11 +115,7 @@ export const RLAvatar: Component<RLAvatarProps> = (props) => {
   );
 
   const renderBadge = () => (
-    <span
-      class={withTone(classes().badge, props.badgeColor)}
-      data-slot="badge"
-      data-part="badge"
-    >
+    <span class={withTone(classes().badge, props.badgeColor)} data-slot="badge" data-part="badge">
       <Show when={slots.badgeSlot()} fallback={props.badge}>
         {renderSlot(slots.badgeSlot())}
       </Show>

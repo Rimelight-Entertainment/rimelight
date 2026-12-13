@@ -40,18 +40,8 @@ const DEFAULT_SETTINGS = {
   schedules: [],
 } as unknown as AuditSettings;
 
-/** The detail column as an object: jsonb comes back parsed, but tolerate the text form. */
+/** The detail column as an object. The column is jsonb, so the driver returns it parsed. */
 function detailObject(v: unknown): Record<string, unknown> {
-  if (typeof v === "string") {
-    try {
-      const parsed: unknown = JSON.parse(v);
-      return typeof parsed === "object" && parsed !== null
-        ? (parsed as Record<string, unknown>)
-        : {};
-    } catch {
-      return {};
-    }
-  }
   return typeof v === "object" && v !== null ? (v as Record<string, unknown>) : {};
 }
 
@@ -132,7 +122,7 @@ const store: AuditStore = {
                                   ip, user_agent, request_id, seq, prev_hash, hash)
         VALUES (${e.at.toISOString()}::timestamptz, ${e.actorId ?? null}::text::uuid, ${e.area}::text,
                 ${e.action}::text, ${e.targetKind}::text, ${e.targetId}::text, ${e.scope ?? null}::text,
-                ${JSON.stringify(e.detail ?? {})}::jsonb, ${e.ip ?? null}::text, ${e.userAgent ?? null}::text,
+                ${JSON.stringify(e.detail ?? {})}::text::jsonb, ${e.ip ?? null}::text, ${e.userAgent ?? null}::text,
                 ${e.requestId ?? null}::text, ${link.seq}::bigint, ${link.prevHash}::text, ${link.hash}::text)
         RETURNING id::text AS id`;
       let actorName: string | null = null;
@@ -231,7 +221,7 @@ const store: AuditStore = {
     const sql = getSql();
     await sql`
       INSERT INTO audit_settings (id, value, updated_at)
-      VALUES (1, ${JSON.stringify(s)}::jsonb, now())
+      VALUES (1, ${JSON.stringify(s)}::text::jsonb, now())
       ON CONFLICT (id) DO UPDATE SET value = EXCLUDED.value, updated_at = now()`;
   },
 

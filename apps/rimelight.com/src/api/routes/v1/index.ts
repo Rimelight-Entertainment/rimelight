@@ -5,7 +5,7 @@ import { titleSettings } from "#db/schema/title-settings";
 import { titlePresets } from "#db/schema/title-presets";
 import { titleCurrencies } from "#db/schema/title-currencies";
 import { titleItems } from "#db/schema/title-items";
-import { z } from "zod";
+import { type } from "arktype";
 import { canAdjustCurrency, currencyCapsFor } from "#api/title-currencies";
 import { itemCapsFor } from "#api/title-items";
 import { proficiencyIdsFor } from "#api/title-proficiencies";
@@ -87,8 +87,8 @@ v1.put("/titles/:title/settings", async (c) => {
     return c.json({ error: "Bad Request", message: t("api.message.body-must-be-json") }, 400);
   }
 
-  const parsed = titleSettingsPatchSchema.safeParse(body);
-  if (!parsed.success) {
+  const parsed = titleSettingsPatchSchema(body);
+  if (parsed instanceof type.errors) {
     return c.json({ error: "Bad Request", message: t("api.message.settings-invalid") }, 400);
   }
 
@@ -102,7 +102,7 @@ v1.put("/titles/:title/settings", async (c) => {
       await tx.insert(titleSettings).values({ userId, title }).onConflictDoNothing();
       const [row] = await tx.select().from(titleSettings).where(key).for("update");
 
-      const merged = mergeTitleSettings(row!.settings, parsed.data);
+      const merged = mergeTitleSettings(row!.settings, parsed);
       if (byteLength(merged) > MAX_STORED_BYTES) throw new PayloadTooLargeError();
 
       const [result] = await tx
@@ -161,11 +161,11 @@ v1.put("/titles/:title/presets/:slot", async (c) => {
     return c.json({ error: "Bad Request", message: t("api.message.body-must-be-json") }, 400);
   }
 
-  const parsed = presetBodySchema.safeParse(body);
-  if (!parsed.success) {
+  const parsed = presetBodySchema(body);
+  if (parsed instanceof type.errors) {
     return c.json({ error: "Bad Request", message: t("api.message.preset-invalid") }, 400);
   }
-  const { name, settings } = parsed.data;
+  const { name, settings } = parsed;
 
   const db = getDb();
   const [row] = await db
@@ -296,9 +296,9 @@ v1.get("/titles/:title/heroes", async (c) => {
   });
 });
 
-const proficiencySetSchema = z.object({
-  proficiency: z.string().uuid(),
-  experience: z.number().int().min(0).max(1_000_000_000),
+const proficiencySetSchema = type({
+  proficiency: "string.uuid",
+  experience: "0 <= number.integer <= 1000000000",
 });
 
 /** Stores an experience total for one proficiency, creating its row on first use. The total is never below zero. */
@@ -345,12 +345,12 @@ v1.post("/titles/:title/proficiencies/set", async (c) => {
   } catch {
     return c.json({ error: "Bad Request", message: t("api.message.body-must-be-json") }, 400);
   }
-  const parsed = proficiencySetSchema.safeParse(body);
-  if (!parsed.success) {
+  const parsed = proficiencySetSchema(body);
+  if (parsed instanceof type.errors) {
     return c.json({ error: "Bad Request", message: t("api.message.proficiency-invalid") }, 400);
   }
 
-  const { proficiency, experience } = parsed.data;
+  const { proficiency, experience } = parsed;
   if (!proficiencyIdsFor(title).includes(proficiency)) {
     return c.json({ error: "Bad Request", message: t("api.message.proficiency-unknown") }, 400);
   }

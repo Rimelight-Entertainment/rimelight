@@ -103,11 +103,11 @@ content.post("/content/templates", async (c) => {
       const rows =
         await sql`INSERT INTO page_templates (slug, title, description, collection, page_type, allowed_roles,
            required_permission, default_properties, initial_blocks)
-         VALUES (${v.slug as string}::text, ${JSON.stringify(v.title)}::jsonb,
-           ${v.description === undefined || v.description === null ? null : JSON.stringify(v.description)}::jsonb,
-           ${v.collection as string}::text, ${v.pageType as string}::text, ${JSON.stringify(v.allowedRoles ?? [])}::jsonb,
-           ${v.requiredPermission ?? null}::text, ${JSON.stringify(v.defaultProperties ?? {})}::jsonb,
-           ${JSON.stringify(v.initialBlocks ?? [])}::jsonb)
+         VALUES (${v.slug as string}::text, ${JSON.stringify(v.title)}::text::jsonb,
+           ${v.description === undefined || v.description === null ? null : JSON.stringify(v.description)}::text::jsonb,
+           ${v.collection as string}::text, ${v.pageType as string}::text, ${JSON.stringify(v.allowedRoles ?? [])}::text::jsonb,
+           ${v.requiredPermission ?? null}::text, ${JSON.stringify(v.defaultProperties ?? {})}::text::jsonb,
+           ${JSON.stringify(v.initialBlocks ?? [])}::text::jsonb)
          RETURNING id::text AS id, slug, title, description, collection, page_type, initial_blocks, allowed_roles,
            required_permission, default_properties`;
       return json({ template: templateView(rows[0] as Row) }, 201);
@@ -165,14 +165,14 @@ content.patch("/content/templates/:id", async (c) => {
     }
 
     const rows = await sql`UPDATE page_templates SET
-         title = ${JSON.stringify(title)}::jsonb,
-         description = ${description === null ? null : JSON.stringify(description)}::jsonb,
+         title = ${JSON.stringify(title)}::text::jsonb,
+         description = ${description === null ? null : JSON.stringify(description)}::text::jsonb,
          collection = ${collection}::text,
          page_type = ${pageType}::text,
-         initial_blocks = ${JSON.stringify(initialBlocks)}::jsonb,
-         allowed_roles = ${JSON.stringify(allowedRoles)}::jsonb,
+         initial_blocks = ${JSON.stringify(initialBlocks)}::text::jsonb,
+         allowed_roles = ${JSON.stringify(allowedRoles)}::text::jsonb,
          required_permission = ${requiredPermission}::text,
-         default_properties = ${JSON.stringify(defaultProperties)}::jsonb,
+         default_properties = ${JSON.stringify(defaultProperties)}::text::jsonb,
          updated_at = now()
        WHERE id = ${id}::text::uuid
        RETURNING id::text AS id, slug, title, description, collection, page_type, initial_blocks, allowed_roles,

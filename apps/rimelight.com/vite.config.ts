@@ -7,11 +7,14 @@ import { security } from "@rimelight/security/plugin";
 import { i18n } from "@rimelight/i18n/plugin";
 import { ui } from "@rimelight/ui/plugin";
 import { cms } from "@rimelight/cms/plugin";
+import { precompile } from "@ark/aot/unplugin";
 
 export default defineConfig({
   plugins: [
     // Tests run in Node: the Cloudflare worker runtime would only leave servers hanging.
     ...(process.env["VITEST"] ? [] : [cloudflare()]),
+
+    precompile.vite(),
 
     solid({
       start: true,
