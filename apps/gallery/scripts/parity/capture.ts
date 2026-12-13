@@ -152,7 +152,12 @@ function dumpParts(selectors: { canvas: string; card: string }) {
       h: round(box.height),
     };
   }
-  return { size: { width: round(origin.width), height: round(origin.height) }, parts };
+  const stage = canvas.getBoundingClientRect();
+  return {
+    size: { width: round(origin.width), height: round(origin.height) },
+    origin: { x: round(origin.left - stage.left), y: round(origin.top - stage.top) },
+    parts,
+  };
 }
 
 function checkSteps(steps: StepJson[]) {
@@ -237,6 +242,7 @@ async function captureCase(context: BrowserContext, origin: string, c: CaseRef):
   let hydrated = false;
   let captureError: string | null = null;
   let size: WebCapture["size"] = null;
+  let origin: WebCapture["origin"] = null;
   let parts: Record<string, Box> = {};
   let steps: StepCheck[] = [];
   let axe: AxeViolation[] = [];
@@ -267,6 +273,7 @@ async function captureCase(context: BrowserContext, origin: string, c: CaseRef):
     const dump = await page.evaluate(dumpParts, { canvas: CANVAS, card: CARD });
     if (dump) {
       size = dump.size;
+      origin = dump.origin;
       parts = dump.parts;
       await mkdir(dirname(casePath(WEB_OUT, c, "png")), { recursive: true });
       await page
@@ -313,6 +320,7 @@ async function captureCase(context: BrowserContext, origin: string, c: CaseRef):
     viewport: c.viewport,
     url,
     size,
+    origin,
     parts,
     checks: { ok, hydrated, issues, serverDiff, steps, axe, captureError },
   };

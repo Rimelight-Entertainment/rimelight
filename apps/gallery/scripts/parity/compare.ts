@@ -129,11 +129,19 @@ function samplePoints(
  * whole pixels, so a point 1 px inside a border can land on the border in one image and on the fill in the other. The
  * smaller of the best match of the web pixel among the native pixels within 1 px, and of the native pixel among the web ones.
  */
-function bestMatchDeltaE(web: Decoded, native: Decoded, x: number, y: number): number {
+function bestMatchDeltaE(
+  web: Decoded,
+  native: Decoded,
+  webOrigin: { x: number; y: number },
+  nativeOrigin: { x: number; y: number },
+  x: number,
+  y: number,
+): number {
   let best = Infinity;
   const at = (image: Decoded, dx: number, dy: number): Rgb | null => {
-    const px = x + dx;
-    const py = y + dy;
+    const o = image === web ? webOrigin : nativeOrigin;
+    const px = Math.round(o.x + x) + dx;
+    const py = Math.round(o.y + y) + dy;
     return px < 0 || py < 0 || px >= image.width || py >= image.height ? null : pixel(image, px, py);
   };
   const w = at(web, 0, 0)!;
@@ -283,12 +291,15 @@ async function comparePending(
     return pending;
   }
 
+  // The boxes are relative to the story card, which sits at a different place in each screenshot.
+  const webOrigin = web.origin ?? { x: 0, y: 0 };
+  const nativeOrigin = native.origin;
   // Colour: each shared part sampled at its centre and 1 px inside its edges, in both captures.
   let maxDeltaE = 0;
   for (const [part, box] of Object.entries(web.parts)) {
     if (!native.parts[part]) continue;
     for (const point of samplePoints(box, webImage.width, webImage.height)) {
-      const delta = bestMatchDeltaE(webImage, nativeImage, point.x, point.y);
+      const delta = bestMatchDeltaE(webImage, nativeImage, webOrigin, nativeOrigin, point.x, point.y);
       maxDeltaE = Math.max(maxDeltaE, delta);
       if (delta > COLOUR_DELTA_E) {
         pending.colour.failures.push({ part, point: point.name, deltaE: round(delta) });

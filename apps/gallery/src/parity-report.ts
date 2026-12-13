@@ -48,12 +48,16 @@ export interface WebCapture {
   viewport: string;
   url: string;
   size: { width: number; height: number } | null;
+  /** The story card's top left corner in the screenshot: the part boxes are relative to it. */
+  origin: { x: number; y: number } | null;
   parts: Record<string, Box>;
   checks: WebChecks;
 }
 
 /** parity-out/slint/<story>/<variant>.<theme>.<viewport>.json, written by the native capture. */
 export interface NativeCapture {
+  /** The story card's top left corner in the screenshot: the part boxes are relative to it. */
+  origin: { x: number; y: number };
   parts: Record<string, Box>;
 }
 
