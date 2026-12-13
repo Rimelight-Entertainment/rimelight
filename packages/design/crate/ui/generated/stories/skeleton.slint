@@ -13,76 +13,86 @@ export component SkeletonStory inherits VerticalLayout {
     if root.variant == 0 : VerticalLayout {
         spacing: 24px;
         alignment: start;
-        HorizontalLayout {
+        VerticalLayout {
+            spacing: 6px;
             alignment: start;
-            VerticalLayout {
-                spacing: 6px;
-                alignment: start;
-                Text {
-                    text: "shapes";
-                    max-height: Tokens.type-caption-line-height;
-                    min-height: Tokens.type-caption-line-height;
-                    font-family: Tokens.type-caption-family;
-                    font-size: Tokens.type-caption-size;
-                    line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
-                    font-weight: Tokens.type-caption-weight;
-                    color: Tokens.text-muted;
-                }
-                HorizontalLayout {
-                    spacing: 12px;
+            Text {
+                text: "shapes";
+                max-height: Tokens.type-caption-line-height;
+                min-height: Tokens.type-caption-line-height;
+                font-family: Tokens.type-caption-family;
+                font-size: Tokens.type-caption-size;
+                line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
+                font-weight: Tokens.type-caption-weight;
+                color: Tokens.text-muted;
+            }
+            Rectangle {
+                property <bool> wraps-1: wrap-row-1-c0.x + wrap-row-1-c0.width + 12px + wrap-row-1-c1.width > self.width;
+                property <bool> wraps-2: wrap-row-1-c1.x + wrap-row-1-c1.width + 12px + wrap-row-1-c2.width > self.width;
+                property <length> bottom-0: wrap-row-1-c0.height;
+                property <length> bottom-1: wraps-1 ? wrap-row-1-c1.y + wrap-row-1-c1.height : max(bottom-0, wrap-row-1-c1.y + wrap-row-1-c1.height);
+                property <length> bottom-2: wraps-2 ? wrap-row-1-c2.y + wrap-row-1-c2.height : max(bottom-1, wrap-row-1-c2.y + wrap-row-1-c2.height);
+                preferred-height: bottom-2;
+                wrap-row-1-c0 := VerticalLayout {
                     alignment: start;
-                    VerticalLayout {
-                        alignment: start;
-                        Skeleton {
-                            shape: SkeletonShape.circle;
-                        }
+                    x: 0px;
+                    y: 0px;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Skeleton {
+                        shape: SkeletonShape.circle;
                     }
-                    VerticalLayout {
-                        alignment: start;
-                        Skeleton {
-                            shape: SkeletonShape.rectangle;
-                        }
+                }
+                wrap-row-1-c1 := VerticalLayout {
+                    alignment: start;
+                    x: wraps-1 ? 0px : wrap-row-1-c0.x + wrap-row-1-c0.width + 12px;
+                    y: wraps-1 ? bottom-0 + 12px : wrap-row-1-c0.y;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Skeleton {
+                        shape: SkeletonShape.rectangle;
                     }
-                    VerticalLayout {
-                        alignment: start;
-                        Skeleton {
-                            shape: SkeletonShape.rounded;
-                            fallback-border-radius: 12px;
-                        }
+                }
+                wrap-row-1-c2 := VerticalLayout {
+                    alignment: start;
+                    x: wraps-2 ? 0px : wrap-row-1-c1.x + wrap-row-1-c1.width + 12px;
+                    y: wraps-2 ? bottom-1 + 12px : wrap-row-1-c1.y;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Skeleton {
+                        shape: SkeletonShape.rounded;
+                        fallback-border-radius: 12px;
                     }
                 }
             }
         }
-        HorizontalLayout {
+        VerticalLayout {
+            spacing: 6px;
             alignment: start;
-            VerticalLayout {
-                spacing: 6px;
+            Text {
+                text: "loaded";
+                max-height: Tokens.type-caption-line-height;
+                min-height: Tokens.type-caption-line-height;
+                font-family: Tokens.type-caption-family;
+                font-size: Tokens.type-caption-size;
+                line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
+                font-weight: Tokens.type-caption-weight;
+                color: Tokens.text-muted;
+            }
+            HorizontalLayout {
+                spacing: 12px;
                 alignment: start;
-                Text {
-                    text: "loaded";
-                    max-height: Tokens.type-caption-line-height;
-                    min-height: Tokens.type-caption-line-height;
-                    font-family: Tokens.type-caption-family;
-                    font-size: Tokens.type-caption-size;
-                    line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
-                    font-weight: Tokens.type-caption-weight;
-                    color: Tokens.text-muted;
-                }
-                HorizontalLayout {
-                    spacing: 12px;
+                VerticalLayout {
                     alignment: start;
-                    VerticalLayout {
-                        alignment: start;
-                        Skeleton {
-                            loading: false;
-                            Text {
-                                text: "Loaded content";
-                                font-family: Tokens.type-body-family;
-                                font-size: Tokens.type-body-size;
-                                line-height-factor: UiText.line-height-factor(Tokens.type-body-line-height, Tokens.type-body-size);
-                                font-weight: Tokens.type-body-weight;
-                                color: Tokens.text-primary;
-                            }
+                    Skeleton {
+                        loading: false;
+                        Text {
+                            text: "Loaded content";
+                            font-family: Tokens.type-body-family;
+                            font-size: Tokens.type-body-size;
+                            line-height-factor: UiText.line-height-factor(Tokens.type-body-line-height, Tokens.type-body-size);
+                            font-weight: Tokens.type-body-weight;
+                            color: Tokens.text-primary;
                         }
                     }
                 }

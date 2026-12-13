@@ -14,102 +14,118 @@ export component TooltipStory inherits VerticalLayout {
     if root.variant == 0 : VerticalLayout {
         spacing: 24px;
         alignment: start;
-        HorizontalLayout {
+        VerticalLayout {
+            spacing: 6px;
             alignment: start;
-            VerticalLayout {
-                spacing: 6px;
-                alignment: start;
-                Text {
-                    text: "placements";
-                    max-height: Tokens.type-caption-line-height;
-                    min-height: Tokens.type-caption-line-height;
-                    font-family: Tokens.type-caption-family;
-                    font-size: Tokens.type-caption-size;
-                    line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
-                    font-weight: Tokens.type-caption-weight;
-                    color: Tokens.text-muted;
-                }
-                HorizontalLayout {
-                    spacing: 12px;
+            Text {
+                text: "placements";
+                max-height: Tokens.type-caption-line-height;
+                min-height: Tokens.type-caption-line-height;
+                font-family: Tokens.type-caption-family;
+                font-size: Tokens.type-caption-size;
+                line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
+                font-weight: Tokens.type-caption-weight;
+                color: Tokens.text-muted;
+            }
+            Rectangle {
+                property <bool> wraps-1: wrap-row-1-c0.x + wrap-row-1-c0.width + 12px + wrap-row-1-c1.width > self.width;
+                property <bool> wraps-2: wrap-row-1-c1.x + wrap-row-1-c1.width + 12px + wrap-row-1-c2.width > self.width;
+                property <bool> wraps-3: wrap-row-1-c2.x + wrap-row-1-c2.width + 12px + wrap-row-1-c3.width > self.width;
+                property <length> bottom-0: wrap-row-1-c0.height;
+                property <length> bottom-1: wraps-1 ? wrap-row-1-c1.y + wrap-row-1-c1.height : max(bottom-0, wrap-row-1-c1.y + wrap-row-1-c1.height);
+                property <length> bottom-2: wraps-2 ? wrap-row-1-c2.y + wrap-row-1-c2.height : max(bottom-1, wrap-row-1-c2.y + wrap-row-1-c2.height);
+                property <length> bottom-3: wraps-3 ? wrap-row-1-c3.y + wrap-row-1-c3.height : max(bottom-2, wrap-row-1-c3.y + wrap-row-1-c3.height);
+                preferred-height: bottom-3;
+                wrap-row-1-c0 := VerticalLayout {
                     alignment: start;
-                    VerticalLayout {
-                        alignment: start;
-                        Tooltip {
-                            body: "Placement top";
-                            placement: TooltipPlacement.top;
-                            open: true;
-                            trigger << Button {
-                                label: "Top";
-                                variant: ButtonVariant.outline;
-                            }
+                    x: 0px;
+                    y: 0px;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Tooltip {
+                        body: "Placement top";
+                        placement: TooltipPlacement.top;
+                        open: true;
+                        trigger << Button {
+                            label: "Top";
+                            variant: ButtonVariant.outline;
                         }
                     }
-                    VerticalLayout {
-                        alignment: start;
-                        Tooltip {
-                            body: "Placement bottom";
-                            placement: TooltipPlacement.bottom;
-                            open: true;
-                            trigger << Button {
-                                label: "Bottom";
-                                variant: ButtonVariant.outline;
-                            }
+                }
+                wrap-row-1-c1 := VerticalLayout {
+                    alignment: start;
+                    x: wraps-1 ? 0px : wrap-row-1-c0.x + wrap-row-1-c0.width + 12px;
+                    y: wraps-1 ? bottom-0 + 12px : wrap-row-1-c0.y;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Tooltip {
+                        body: "Placement bottom";
+                        placement: TooltipPlacement.bottom;
+                        open: true;
+                        trigger << Button {
+                            label: "Bottom";
+                            variant: ButtonVariant.outline;
                         }
                     }
-                    VerticalLayout {
-                        alignment: start;
-                        Tooltip {
-                            body: "Placement left";
-                            placement: TooltipPlacement.left;
-                            open: true;
-                            trigger << Button {
-                                label: "Left";
-                                variant: ButtonVariant.outline;
-                            }
+                }
+                wrap-row-1-c2 := VerticalLayout {
+                    alignment: start;
+                    x: wraps-2 ? 0px : wrap-row-1-c1.x + wrap-row-1-c1.width + 12px;
+                    y: wraps-2 ? bottom-1 + 12px : wrap-row-1-c1.y;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Tooltip {
+                        body: "Placement left";
+                        placement: TooltipPlacement.left;
+                        open: true;
+                        trigger << Button {
+                            label: "Left";
+                            variant: ButtonVariant.outline;
                         }
                     }
-                    VerticalLayout {
-                        alignment: start;
-                        Tooltip {
-                            body: "Placement right";
-                            placement: TooltipPlacement.right;
-                            open: true;
-                            trigger << Button {
-                                label: "Right";
-                                variant: ButtonVariant.outline;
-                            }
+                }
+                wrap-row-1-c3 := VerticalLayout {
+                    alignment: start;
+                    x: wraps-3 ? 0px : wrap-row-1-c2.x + wrap-row-1-c2.width + 12px;
+                    y: wraps-3 ? bottom-2 + 12px : wrap-row-1-c2.y;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Tooltip {
+                        body: "Placement right";
+                        placement: TooltipPlacement.right;
+                        open: true;
+                        trigger << Button {
+                            label: "Right";
+                            variant: ButtonVariant.outline;
                         }
                     }
                 }
             }
         }
-        HorizontalLayout {
+        VerticalLayout {
+            spacing: 6px;
             alignment: start;
-            VerticalLayout {
-                spacing: 6px;
+            Text {
+                text: "shortcut";
+                max-height: Tokens.type-caption-line-height;
+                min-height: Tokens.type-caption-line-height;
+                font-family: Tokens.type-caption-family;
+                font-size: Tokens.type-caption-size;
+                line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
+                font-weight: Tokens.type-caption-weight;
+                color: Tokens.text-muted;
+            }
+            HorizontalLayout {
+                spacing: 12px;
                 alignment: start;
-                Text {
-                    text: "shortcut";
-                    max-height: Tokens.type-caption-line-height;
-                    min-height: Tokens.type-caption-line-height;
-                    font-family: Tokens.type-caption-family;
-                    font-size: Tokens.type-caption-size;
-                    line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
-                    font-weight: Tokens.type-caption-weight;
-                    color: Tokens.text-muted;
-                }
-                HorizontalLayout {
-                    spacing: 12px;
+                VerticalLayout {
                     alignment: start;
-                    VerticalLayout {
-                        alignment: start;
-                        Tooltip {
-                            body: "Save";
-                            shortcut: ["Ctrl", "S"];
-                            trigger << Button {
-                                label: "Save";
-                                variant: ButtonVariant.outline;
-                            }
+                    Tooltip {
+                        body: "Save";
+                        shortcut: ["Ctrl", "S"];
+                        trigger << Button {
+                            label: "Save";
+                            variant: ButtonVariant.outline;
                         }
                     }
                 }
@@ -119,32 +135,29 @@ export component TooltipStory inherits VerticalLayout {
     if root.variant == 1 : VerticalLayout {
         spacing: 24px;
         alignment: start;
-        HorizontalLayout {
+        VerticalLayout {
+            spacing: 6px;
             alignment: start;
-            VerticalLayout {
-                spacing: 6px;
+            Text {
+                text: "trigger focused";
+                max-height: Tokens.type-caption-line-height;
+                min-height: Tokens.type-caption-line-height;
+                font-family: Tokens.type-caption-family;
+                font-size: Tokens.type-caption-size;
+                line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
+                font-weight: Tokens.type-caption-weight;
+                color: Tokens.text-muted;
+            }
+            HorizontalLayout {
+                spacing: 12px;
                 alignment: start;
-                Text {
-                    text: "trigger focused";
-                    max-height: Tokens.type-caption-line-height;
-                    min-height: Tokens.type-caption-line-height;
-                    font-family: Tokens.type-caption-family;
-                    font-size: Tokens.type-caption-size;
-                    line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
-                    font-weight: Tokens.type-caption-weight;
-                    color: Tokens.text-muted;
-                }
-                HorizontalLayout {
-                    spacing: 12px;
+                VerticalLayout {
                     alignment: start;
-                    VerticalLayout {
-                        alignment: start;
-                        Tooltip {
-                            body: "Tooltip content";
-                            trigger << Button {
-                                label: "Trigger";
-                                variant: ButtonVariant.outline;
-                            }
+                    Tooltip {
+                        body: "Tooltip content";
+                        trigger << Button {
+                            label: "Trigger";
+                            variant: ButtonVariant.outline;
                         }
                     }
                 }
@@ -154,34 +167,31 @@ export component TooltipStory inherits VerticalLayout {
     if root.variant == 2 : VerticalLayout {
         spacing: 24px;
         alignment: start;
-        HorizontalLayout {
+        VerticalLayout {
+            spacing: 6px;
             alignment: start;
-            VerticalLayout {
-                spacing: 6px;
+            Text {
+                text: "open at the bottom";
+                max-height: Tokens.type-caption-line-height;
+                min-height: Tokens.type-caption-line-height;
+                font-family: Tokens.type-caption-family;
+                font-size: Tokens.type-caption-size;
+                line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
+                font-weight: Tokens.type-caption-weight;
+                color: Tokens.text-muted;
+            }
+            HorizontalLayout {
+                spacing: 12px;
                 alignment: start;
-                Text {
-                    text: "open at the bottom";
-                    max-height: Tokens.type-caption-line-height;
-                    min-height: Tokens.type-caption-line-height;
-                    font-family: Tokens.type-caption-family;
-                    font-size: Tokens.type-caption-size;
-                    line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
-                    font-weight: Tokens.type-caption-weight;
-                    color: Tokens.text-muted;
-                }
-                HorizontalLayout {
-                    spacing: 12px;
+                VerticalLayout {
                     alignment: start;
-                    VerticalLayout {
-                        alignment: start;
-                        Tooltip {
-                            body: "Placement bottom";
-                            placement: TooltipPlacement.bottom;
-                            open: true;
-                            trigger << Button {
-                                label: "Trigger";
-                                variant: ButtonVariant.outline;
-                            }
+                    Tooltip {
+                        body: "Placement bottom";
+                        placement: TooltipPlacement.bottom;
+                        open: true;
+                        trigger << Button {
+                            label: "Trigger";
+                            variant: ButtonVariant.outline;
                         }
                     }
                 }

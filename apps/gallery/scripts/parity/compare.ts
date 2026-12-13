@@ -152,7 +152,14 @@ function compareGeometry(web: Record<string, Box>, native: Record<string, Box>) 
       failures.push({ part, reason: "missing in native" });
       continue;
     }
-    const dx = previous ? w.x - previous.w.x - (n.x - previous.n.x) : w.x - n.x;
+    // The part's x passes when it matches absolutely (the start of a row), or as the step from the previous part's left
+    // edge or right edge (a sibling after a text whose width was rounded up). The smallest of the three counts.
+    const absolute = w.x - n.x;
+    const fromLeft = previous ? w.x - previous.w.x - (n.x - previous.n.x) : absolute;
+    const fromRight = previous
+      ? w.x - (previous.w.x + previous.w.w) - (n.x - (previous.n.x + previous.n.w))
+      : absolute;
+    const dx = [absolute, fromLeft, fromRight].reduce((a, b) => (Math.abs(b) < Math.abs(a) ? b : a));
     previous = { w, n };
     const dy = w.y - n.y;
     const dw = w.w - n.w;

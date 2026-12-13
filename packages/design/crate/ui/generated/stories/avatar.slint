@@ -13,255 +13,313 @@ export component AvatarStory inherits VerticalLayout {
     if root.variant == 0 : VerticalLayout {
         spacing: 24px;
         alignment: start;
-        HorizontalLayout {
+        VerticalLayout {
+            spacing: 6px;
             alignment: start;
-            VerticalLayout {
-                spacing: 6px;
-                alignment: start;
-                Text {
-                    text: "sizes";
-                    max-height: Tokens.type-caption-line-height;
-                    min-height: Tokens.type-caption-line-height;
-                    font-family: Tokens.type-caption-family;
-                    font-size: Tokens.type-caption-size;
-                    line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
-                    font-weight: Tokens.type-caption-weight;
-                    color: Tokens.text-muted;
-                }
-                HorizontalLayout {
-                    spacing: 12px;
+            Text {
+                text: "sizes";
+                max-height: Tokens.type-caption-line-height;
+                min-height: Tokens.type-caption-line-height;
+                font-family: Tokens.type-caption-family;
+                font-size: Tokens.type-caption-size;
+                line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
+                font-weight: Tokens.type-caption-weight;
+                color: Tokens.text-muted;
+            }
+            Rectangle {
+                property <bool> wraps-1: wrap-row-1-c0.x + wrap-row-1-c0.width + 12px + wrap-row-1-c1.width > self.width;
+                property <bool> wraps-2: wrap-row-1-c1.x + wrap-row-1-c1.width + 12px + wrap-row-1-c2.width > self.width;
+                property <bool> wraps-3: wrap-row-1-c2.x + wrap-row-1-c2.width + 12px + wrap-row-1-c3.width > self.width;
+                property <bool> wraps-4: wrap-row-1-c3.x + wrap-row-1-c3.width + 12px + wrap-row-1-c4.width > self.width;
+                property <length> bottom-0: wrap-row-1-c0.height;
+                property <length> bottom-1: wraps-1 ? wrap-row-1-c1.y + wrap-row-1-c1.height : max(bottom-0, wrap-row-1-c1.y + wrap-row-1-c1.height);
+                property <length> bottom-2: wraps-2 ? wrap-row-1-c2.y + wrap-row-1-c2.height : max(bottom-1, wrap-row-1-c2.y + wrap-row-1-c2.height);
+                property <length> bottom-3: wraps-3 ? wrap-row-1-c3.y + wrap-row-1-c3.height : max(bottom-2, wrap-row-1-c3.y + wrap-row-1-c3.height);
+                property <length> bottom-4: wraps-4 ? wrap-row-1-c4.y + wrap-row-1-c4.height : max(bottom-3, wrap-row-1-c4.y + wrap-row-1-c4.height);
+                preferred-height: bottom-4;
+                wrap-row-1-c0 := VerticalLayout {
                     alignment: start;
-                    VerticalLayout {
-                        alignment: start;
-                        Avatar {
-                            text: "AS";
-                            alt: "Ana Souza";
-                            size: Size.xs;
-                        }
+                    x: 0px;
+                    y: 0px;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Avatar {
+                        text: "AS";
+                        alt: "Ana Souza";
+                        size: Size.xs;
                     }
-                    VerticalLayout {
-                        alignment: start;
-                        Avatar {
-                            text: "AS";
-                            alt: "Ana Souza";
-                            size: Size.sm;
-                        }
+                }
+                wrap-row-1-c1 := VerticalLayout {
+                    alignment: start;
+                    x: wraps-1 ? 0px : wrap-row-1-c0.x + wrap-row-1-c0.width + 12px;
+                    y: wraps-1 ? bottom-0 + 12px : wrap-row-1-c0.y;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Avatar {
+                        text: "AS";
+                        alt: "Ana Souza";
+                        size: Size.sm;
                     }
-                    VerticalLayout {
-                        alignment: start;
-                        Avatar {
-                            text: "AS";
-                            alt: "Ana Souza";
-                            size: Size.md;
-                        }
+                }
+                wrap-row-1-c2 := VerticalLayout {
+                    alignment: start;
+                    x: wraps-2 ? 0px : wrap-row-1-c1.x + wrap-row-1-c1.width + 12px;
+                    y: wraps-2 ? bottom-1 + 12px : wrap-row-1-c1.y;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Avatar {
+                        text: "AS";
+                        alt: "Ana Souza";
+                        size: Size.md;
                     }
-                    VerticalLayout {
-                        alignment: start;
-                        Avatar {
-                            text: "AS";
-                            alt: "Ana Souza";
-                            size: Size.lg;
-                        }
+                }
+                wrap-row-1-c3 := VerticalLayout {
+                    alignment: start;
+                    x: wraps-3 ? 0px : wrap-row-1-c2.x + wrap-row-1-c2.width + 12px;
+                    y: wraps-3 ? bottom-2 + 12px : wrap-row-1-c2.y;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Avatar {
+                        text: "AS";
+                        alt: "Ana Souza";
+                        size: Size.lg;
                     }
-                    VerticalLayout {
-                        alignment: start;
-                        Avatar {
-                            text: "AS";
-                            alt: "Ana Souza";
-                            size: Size.xl;
-                        }
+                }
+                wrap-row-1-c4 := VerticalLayout {
+                    alignment: start;
+                    x: wraps-4 ? 0px : wrap-row-1-c3.x + wrap-row-1-c3.width + 12px;
+                    y: wraps-4 ? bottom-3 + 12px : wrap-row-1-c3.y;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Avatar {
+                        text: "AS";
+                        alt: "Ana Souza";
+                        size: Size.xl;
                     }
                 }
             }
         }
-        HorizontalLayout {
+        VerticalLayout {
+            spacing: 6px;
             alignment: start;
-            VerticalLayout {
-                spacing: 6px;
-                alignment: start;
-                Text {
-                    text: "colors";
-                    max-height: Tokens.type-caption-line-height;
-                    min-height: Tokens.type-caption-line-height;
-                    font-family: Tokens.type-caption-family;
-                    font-size: Tokens.type-caption-size;
-                    line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
-                    font-weight: Tokens.type-caption-weight;
-                    color: Tokens.text-muted;
-                }
-                HorizontalLayout {
-                    spacing: 12px;
+            Text {
+                text: "colors";
+                max-height: Tokens.type-caption-line-height;
+                min-height: Tokens.type-caption-line-height;
+                font-family: Tokens.type-caption-family;
+                font-size: Tokens.type-caption-size;
+                line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
+                font-weight: Tokens.type-caption-weight;
+                color: Tokens.text-muted;
+            }
+            Rectangle {
+                property <bool> wraps-1: wrap-row-2-c0.x + wrap-row-2-c0.width + 12px + wrap-row-2-c1.width > self.width;
+                property <bool> wraps-2: wrap-row-2-c1.x + wrap-row-2-c1.width + 12px + wrap-row-2-c2.width > self.width;
+                property <bool> wraps-3: wrap-row-2-c2.x + wrap-row-2-c2.width + 12px + wrap-row-2-c3.width > self.width;
+                property <length> bottom-0: wrap-row-2-c0.height;
+                property <length> bottom-1: wraps-1 ? wrap-row-2-c1.y + wrap-row-2-c1.height : max(bottom-0, wrap-row-2-c1.y + wrap-row-2-c1.height);
+                property <length> bottom-2: wraps-2 ? wrap-row-2-c2.y + wrap-row-2-c2.height : max(bottom-1, wrap-row-2-c2.y + wrap-row-2-c2.height);
+                property <length> bottom-3: wraps-3 ? wrap-row-2-c3.y + wrap-row-2-c3.height : max(bottom-2, wrap-row-2-c3.y + wrap-row-2-c3.height);
+                preferred-height: bottom-3;
+                wrap-row-2-c0 := VerticalLayout {
                     alignment: start;
-                    VerticalLayout {
-                        alignment: start;
-                        Avatar {
-                            text: "BL";
-                            alt: "Bruno Lima";
-                            color: UiPalette.primary;
-                        }
+                    x: 0px;
+                    y: 0px;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Avatar {
+                        text: "BL";
+                        alt: "Bruno Lima";
+                        color: UiPalette.primary;
                     }
-                    VerticalLayout {
-                        alignment: start;
-                        Avatar {
-                            text: "BL";
-                            alt: "Bruno Lima";
-                            color: UiPalette.neutral;
-                        }
+                }
+                wrap-row-2-c1 := VerticalLayout {
+                    alignment: start;
+                    x: wraps-1 ? 0px : wrap-row-2-c0.x + wrap-row-2-c0.width + 12px;
+                    y: wraps-1 ? bottom-0 + 12px : wrap-row-2-c0.y;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Avatar {
+                        text: "BL";
+                        alt: "Bruno Lima";
+                        color: UiPalette.neutral;
                     }
-                    VerticalLayout {
-                        alignment: start;
-                        Avatar {
-                            text: "BL";
-                            alt: "Bruno Lima";
-                            color: UiPalette.success;
-                        }
+                }
+                wrap-row-2-c2 := VerticalLayout {
+                    alignment: start;
+                    x: wraps-2 ? 0px : wrap-row-2-c1.x + wrap-row-2-c1.width + 12px;
+                    y: wraps-2 ? bottom-1 + 12px : wrap-row-2-c1.y;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Avatar {
+                        text: "BL";
+                        alt: "Bruno Lima";
+                        color: UiPalette.success;
                     }
-                    VerticalLayout {
-                        alignment: start;
-                        Avatar {
-                            text: "BL";
-                            alt: "Bruno Lima";
-                            color: UiPalette.error;
-                        }
+                }
+                wrap-row-2-c3 := VerticalLayout {
+                    alignment: start;
+                    x: wraps-3 ? 0px : wrap-row-2-c2.x + wrap-row-2-c2.width + 12px;
+                    y: wraps-3 ? bottom-2 + 12px : wrap-row-2-c2.y;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Avatar {
+                        text: "BL";
+                        alt: "Bruno Lima";
+                        color: UiPalette.error;
                     }
                 }
             }
         }
-        HorizontalLayout {
+        VerticalLayout {
+            spacing: 6px;
             alignment: start;
-            VerticalLayout {
-                spacing: 6px;
-                alignment: start;
-                Text {
-                    text: "fallback";
-                    max-height: Tokens.type-caption-line-height;
-                    min-height: Tokens.type-caption-line-height;
-                    font-family: Tokens.type-caption-family;
-                    font-size: Tokens.type-caption-size;
-                    line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
-                    font-weight: Tokens.type-caption-weight;
-                    color: Tokens.text-muted;
-                }
-                HorizontalLayout {
-                    spacing: 12px;
+            Text {
+                text: "fallback";
+                max-height: Tokens.type-caption-line-height;
+                min-height: Tokens.type-caption-line-height;
+                font-family: Tokens.type-caption-family;
+                font-size: Tokens.type-caption-size;
+                line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
+                font-weight: Tokens.type-caption-weight;
+                color: Tokens.text-muted;
+            }
+            Rectangle {
+                property <bool> wraps-1: wrap-row-3-c0.x + wrap-row-3-c0.width + 12px + wrap-row-3-c1.width > self.width;
+                property <bool> wraps-2: wrap-row-3-c1.x + wrap-row-3-c1.width + 12px + wrap-row-3-c2.width > self.width;
+                property <length> bottom-0: wrap-row-3-c0.height;
+                property <length> bottom-1: wraps-1 ? wrap-row-3-c1.y + wrap-row-3-c1.height : max(bottom-0, wrap-row-3-c1.y + wrap-row-3-c1.height);
+                property <length> bottom-2: wraps-2 ? wrap-row-3-c2.y + wrap-row-3-c2.height : max(bottom-1, wrap-row-3-c2.y + wrap-row-3-c2.height);
+                preferred-height: bottom-2;
+                wrap-row-3-c0 := VerticalLayout {
                     alignment: start;
-                    VerticalLayout {
-                        alignment: start;
-                        Avatar {
-                            text: "E";
-                            alt: "Eva";
-                        }
+                    x: 0px;
+                    y: 0px;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Avatar {
+                        text: "E";
+                        alt: "Eva";
                     }
-                    VerticalLayout {
-                        alignment: start;
-                        Avatar {
-                            icon: "star";
-                        }
+                }
+                wrap-row-3-c1 := VerticalLayout {
+                    alignment: start;
+                    x: wraps-1 ? 0px : wrap-row-3-c0.x + wrap-row-3-c0.width + 12px;
+                    y: wraps-1 ? bottom-0 + 12px : wrap-row-3-c0.y;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Avatar {
+                        icon: "star";
                     }
-                    VerticalLayout {
-                        alignment: start;
-                        Avatar {
-                        }
+                }
+                wrap-row-3-c2 := VerticalLayout {
+                    alignment: start;
+                    x: wraps-2 ? 0px : wrap-row-3-c1.x + wrap-row-3-c1.width + 12px;
+                    y: wraps-2 ? bottom-1 + 12px : wrap-row-3-c1.y;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Avatar {
                     }
                 }
             }
         }
-        HorizontalLayout {
+        VerticalLayout {
+            spacing: 6px;
             alignment: start;
-            VerticalLayout {
-                spacing: 6px;
-                alignment: start;
-                Text {
-                    text: "indicator";
-                    max-height: Tokens.type-caption-line-height;
-                    min-height: Tokens.type-caption-line-height;
-                    font-family: Tokens.type-caption-family;
-                    font-size: Tokens.type-caption-size;
-                    line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
-                    font-weight: Tokens.type-caption-weight;
-                    color: Tokens.text-muted;
-                }
-                HorizontalLayout {
-                    spacing: 12px;
+            Text {
+                text: "indicator";
+                max-height: Tokens.type-caption-line-height;
+                min-height: Tokens.type-caption-line-height;
+                font-family: Tokens.type-caption-family;
+                font-size: Tokens.type-caption-size;
+                line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
+                font-weight: Tokens.type-caption-weight;
+                color: Tokens.text-muted;
+            }
+            Rectangle {
+                property <bool> wraps-1: wrap-row-4-c0.x + wrap-row-4-c0.width + 12px + wrap-row-4-c1.width > self.width;
+                property <length> bottom-0: wrap-row-4-c0.height;
+                property <length> bottom-1: wraps-1 ? wrap-row-4-c1.y + wrap-row-4-c1.height : max(bottom-0, wrap-row-4-c1.y + wrap-row-4-c1.height);
+                preferred-height: bottom-1;
+                wrap-row-4-c0 := VerticalLayout {
                     alignment: start;
-                    VerticalLayout {
-                        alignment: start;
-                        Avatar {
-                            text: "AL";
-                            alt: "Alex";
-                            indicator: "1";
-                            indicator-color: UiPalette.warning;
-                        }
+                    x: 0px;
+                    y: 0px;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Avatar {
+                        text: "AL";
+                        alt: "Alex";
+                        indicator: "1";
+                        indicator-color: UiPalette.warning;
                     }
-                    VerticalLayout {
-                        alignment: start;
-                        Avatar {
-                            text: "JD";
-                            alt: "John Doe";
-                            indicator: "1";
-                            indicator-color: UiPalette.error;
-                            indicator-position: AvatarIndicatorPosition.bottom-left;
-                        }
+                }
+                wrap-row-4-c1 := VerticalLayout {
+                    alignment: start;
+                    x: wraps-1 ? 0px : wrap-row-4-c0.x + wrap-row-4-c0.width + 12px;
+                    y: wraps-1 ? bottom-0 + 12px : wrap-row-4-c0.y;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Avatar {
+                        text: "JD";
+                        alt: "John Doe";
+                        indicator: "1";
+                        indicator-color: UiPalette.error;
+                        indicator-position: AvatarIndicatorPosition.bottom-left;
                     }
                 }
             }
         }
-        HorizontalLayout {
+        VerticalLayout {
+            spacing: 6px;
             alignment: start;
-            VerticalLayout {
-                spacing: 6px;
+            Text {
+                text: "badge";
+                max-height: Tokens.type-caption-line-height;
+                min-height: Tokens.type-caption-line-height;
+                font-family: Tokens.type-caption-family;
+                font-size: Tokens.type-caption-size;
+                line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
+                font-weight: Tokens.type-caption-weight;
+                color: Tokens.text-muted;
+            }
+            HorizontalLayout {
+                spacing: 12px;
                 alignment: start;
-                Text {
-                    text: "badge";
-                    max-height: Tokens.type-caption-line-height;
-                    min-height: Tokens.type-caption-line-height;
-                    font-family: Tokens.type-caption-family;
-                    font-size: Tokens.type-caption-size;
-                    line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
-                    font-weight: Tokens.type-caption-weight;
-                    color: Tokens.text-muted;
-                }
-                HorizontalLayout {
-                    spacing: 12px;
+                VerticalLayout {
                     alignment: start;
-                    VerticalLayout {
-                        alignment: start;
-                        Avatar {
-                            text: "TA";
-                            alt: "Taylor";
-                            badge: "3";
-                            badge-color: UiPalette.primary;
-                        }
+                    Avatar {
+                        text: "TA";
+                        alt: "Taylor";
+                        badge: "3";
+                        badge-color: UiPalette.primary;
                     }
                 }
             }
         }
-        HorizontalLayout {
+        VerticalLayout {
+            spacing: 6px;
             alignment: start;
-            VerticalLayout {
-                spacing: 6px;
+            Text {
+                text: "title and subtitle";
+                max-height: Tokens.type-caption-line-height;
+                min-height: Tokens.type-caption-line-height;
+                font-family: Tokens.type-caption-family;
+                font-size: Tokens.type-caption-size;
+                line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
+                font-weight: Tokens.type-caption-weight;
+                color: Tokens.text-muted;
+            }
+            HorizontalLayout {
+                spacing: 12px;
                 alignment: start;
-                Text {
-                    text: "title and subtitle";
-                    max-height: Tokens.type-caption-line-height;
-                    min-height: Tokens.type-caption-line-height;
-                    font-family: Tokens.type-caption-family;
-                    font-size: Tokens.type-caption-size;
-                    line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
-                    font-weight: Tokens.type-caption-weight;
-                    color: Tokens.text-muted;
-                }
-                HorizontalLayout {
-                    spacing: 12px;
+                VerticalLayout {
                     alignment: start;
-                    VerticalLayout {
-                        alignment: start;
-                        Avatar {
-                            text: "AS";
-                            alt: "Ana Souza";
-                            title: "Ana Souza";
-                            subtitle: "Designer";
-                        }
+                    Avatar {
+                        text: "AS";
+                        alt: "Ana Souza";
+                        title: "Ana Souza";
+                        subtitle: "Designer";
                     }
                 }
             }

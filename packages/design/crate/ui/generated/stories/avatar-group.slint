@@ -13,148 +13,164 @@ export component AvatarGroupStory inherits VerticalLayout {
     if root.variant == 0 : VerticalLayout {
         spacing: 24px;
         alignment: start;
-        HorizontalLayout {
+        VerticalLayout {
+            spacing: 6px;
             alignment: start;
-            VerticalLayout {
-                spacing: 6px;
+            Text {
+                text: "fits (4 of 6, max 4)";
+                max-height: Tokens.type-caption-line-height;
+                min-height: Tokens.type-caption-line-height;
+                font-family: Tokens.type-caption-family;
+                font-size: Tokens.type-caption-size;
+                line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
+                font-weight: Tokens.type-caption-weight;
+                color: Tokens.text-muted;
+            }
+            HorizontalLayout {
+                spacing: 12px;
                 alignment: start;
-                Text {
-                    text: "fits (4 of 6, max 4)";
-                    max-height: Tokens.type-caption-line-height;
-                    min-height: Tokens.type-caption-line-height;
-                    font-family: Tokens.type-caption-family;
-                    font-size: Tokens.type-caption-size;
-                    line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
-                    font-weight: Tokens.type-caption-weight;
-                    color: Tokens.text-muted;
-                }
-                HorizontalLayout {
-                    spacing: 12px;
+                VerticalLayout {
                     alignment: start;
-                    VerticalLayout {
-                        alignment: start;
-                        AvatarGroup {
-                            items: [{ src: @image-url(""), alt: "Ana Souza", text: "AS", color: UiPalette.primary }, { src: @image-url(""), alt: "Bruno Lima", text: "BL", color: UiPalette.success }, { src: @image-url(""), alt: "Carla Mendes", text: "CM", color: UiPalette.info }, { src: @image-url(""), alt: "Dani Reis", text: "DR", color: UiPalette.warning }, { src: @image-url(""), alt: "Eva Costa", text: "EC", color: UiPalette.error }, { src: @image-url(""), alt: "Felipe Dias", text: "FD", color: UiPalette.neutral }];
-                            max: 4;
-                        }
+                    AvatarGroup {
+                        items: [{ src: @image-url(""), alt: "Ana Souza", text: "AS", color: UiPalette.primary }, { src: @image-url(""), alt: "Bruno Lima", text: "BL", color: UiPalette.success }, { src: @image-url(""), alt: "Carla Mendes", text: "CM", color: UiPalette.info }, { src: @image-url(""), alt: "Dani Reis", text: "DR", color: UiPalette.warning }, { src: @image-url(""), alt: "Eva Costa", text: "EC", color: UiPalette.error }, { src: @image-url(""), alt: "Felipe Dias", text: "FD", color: UiPalette.neutral }];
+                        max: 4;
                     }
                 }
             }
         }
-        HorizontalLayout {
+        VerticalLayout {
+            spacing: 6px;
             alignment: start;
-            VerticalLayout {
-                spacing: 6px;
+            Text {
+                text: "overflow (6, max 2)";
+                max-height: Tokens.type-caption-line-height;
+                min-height: Tokens.type-caption-line-height;
+                font-family: Tokens.type-caption-family;
+                font-size: Tokens.type-caption-size;
+                line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
+                font-weight: Tokens.type-caption-weight;
+                color: Tokens.text-muted;
+            }
+            HorizontalLayout {
+                spacing: 12px;
                 alignment: start;
-                Text {
-                    text: "overflow (6, max 2)";
-                    max-height: Tokens.type-caption-line-height;
-                    min-height: Tokens.type-caption-line-height;
-                    font-family: Tokens.type-caption-family;
-                    font-size: Tokens.type-caption-size;
-                    line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
-                    font-weight: Tokens.type-caption-weight;
-                    color: Tokens.text-muted;
-                }
-                HorizontalLayout {
-                    spacing: 12px;
+                VerticalLayout {
                     alignment: start;
-                    VerticalLayout {
-                        alignment: start;
-                        AvatarGroup {
-                            items: [{ src: @image-url(""), alt: "Ana Souza", text: "AS", color: UiPalette.primary }, { src: @image-url(""), alt: "Bruno Lima", text: "BL", color: UiPalette.success }, { src: @image-url(""), alt: "Carla Mendes", text: "CM", color: UiPalette.info }, { src: @image-url(""), alt: "Dani Reis", text: "DR", color: UiPalette.warning }, { src: @image-url(""), alt: "Eva Costa", text: "EC", color: UiPalette.error }, { src: @image-url(""), alt: "Felipe Dias", text: "FD", color: UiPalette.neutral }];
-                            max: 2;
-                        }
+                    AvatarGroup {
+                        items: [{ src: @image-url(""), alt: "Ana Souza", text: "AS", color: UiPalette.primary }, { src: @image-url(""), alt: "Bruno Lima", text: "BL", color: UiPalette.success }, { src: @image-url(""), alt: "Carla Mendes", text: "CM", color: UiPalette.info }, { src: @image-url(""), alt: "Dani Reis", text: "DR", color: UiPalette.warning }, { src: @image-url(""), alt: "Eva Costa", text: "EC", color: UiPalette.error }, { src: @image-url(""), alt: "Felipe Dias", text: "FD", color: UiPalette.neutral }];
+                        max: 2;
                     }
                 }
             }
         }
-        HorizontalLayout {
+        VerticalLayout {
+            spacing: 6px;
             alignment: start;
-            VerticalLayout {
-                spacing: 6px;
-                alignment: start;
-                Text {
-                    text: "sizes (max 3)";
-                    max-height: Tokens.type-caption-line-height;
-                    min-height: Tokens.type-caption-line-height;
-                    font-family: Tokens.type-caption-family;
-                    font-size: Tokens.type-caption-size;
-                    line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
-                    font-weight: Tokens.type-caption-weight;
-                    color: Tokens.text-muted;
-                }
-                HorizontalLayout {
-                    spacing: 12px;
+            Text {
+                text: "sizes (max 3)";
+                max-height: Tokens.type-caption-line-height;
+                min-height: Tokens.type-caption-line-height;
+                font-family: Tokens.type-caption-family;
+                font-size: Tokens.type-caption-size;
+                line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
+                font-weight: Tokens.type-caption-weight;
+                color: Tokens.text-muted;
+            }
+            Rectangle {
+                property <bool> wraps-1: wrap-row-1-c0.x + wrap-row-1-c0.width + 12px + wrap-row-1-c1.width > self.width;
+                property <bool> wraps-2: wrap-row-1-c1.x + wrap-row-1-c1.width + 12px + wrap-row-1-c2.width > self.width;
+                property <bool> wraps-3: wrap-row-1-c2.x + wrap-row-1-c2.width + 12px + wrap-row-1-c3.width > self.width;
+                property <bool> wraps-4: wrap-row-1-c3.x + wrap-row-1-c3.width + 12px + wrap-row-1-c4.width > self.width;
+                property <length> bottom-0: wrap-row-1-c0.height;
+                property <length> bottom-1: wraps-1 ? wrap-row-1-c1.y + wrap-row-1-c1.height : max(bottom-0, wrap-row-1-c1.y + wrap-row-1-c1.height);
+                property <length> bottom-2: wraps-2 ? wrap-row-1-c2.y + wrap-row-1-c2.height : max(bottom-1, wrap-row-1-c2.y + wrap-row-1-c2.height);
+                property <length> bottom-3: wraps-3 ? wrap-row-1-c3.y + wrap-row-1-c3.height : max(bottom-2, wrap-row-1-c3.y + wrap-row-1-c3.height);
+                property <length> bottom-4: wraps-4 ? wrap-row-1-c4.y + wrap-row-1-c4.height : max(bottom-3, wrap-row-1-c4.y + wrap-row-1-c4.height);
+                preferred-height: bottom-4;
+                wrap-row-1-c0 := VerticalLayout {
                     alignment: start;
-                    VerticalLayout {
-                        alignment: start;
-                        AvatarGroup {
-                            items: [{ src: @image-url(""), alt: "Ana Souza", text: "AS", color: UiPalette.primary }, { src: @image-url(""), alt: "Bruno Lima", text: "BL", color: UiPalette.success }, { src: @image-url(""), alt: "Carla Mendes", text: "CM", color: UiPalette.info }, { src: @image-url(""), alt: "Dani Reis", text: "DR", color: UiPalette.warning }, { src: @image-url(""), alt: "Eva Costa", text: "EC", color: UiPalette.error }, { src: @image-url(""), alt: "Felipe Dias", text: "FD", color: UiPalette.neutral }];
-                            max: 3;
-                            size: Size.xs;
-                        }
+                    x: 0px;
+                    y: 0px;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    AvatarGroup {
+                        items: [{ src: @image-url(""), alt: "Ana Souza", text: "AS", color: UiPalette.primary }, { src: @image-url(""), alt: "Bruno Lima", text: "BL", color: UiPalette.success }, { src: @image-url(""), alt: "Carla Mendes", text: "CM", color: UiPalette.info }, { src: @image-url(""), alt: "Dani Reis", text: "DR", color: UiPalette.warning }, { src: @image-url(""), alt: "Eva Costa", text: "EC", color: UiPalette.error }, { src: @image-url(""), alt: "Felipe Dias", text: "FD", color: UiPalette.neutral }];
+                        max: 3;
+                        size: Size.xs;
                     }
-                    VerticalLayout {
-                        alignment: start;
-                        AvatarGroup {
-                            items: [{ src: @image-url(""), alt: "Ana Souza", text: "AS", color: UiPalette.primary }, { src: @image-url(""), alt: "Bruno Lima", text: "BL", color: UiPalette.success }, { src: @image-url(""), alt: "Carla Mendes", text: "CM", color: UiPalette.info }, { src: @image-url(""), alt: "Dani Reis", text: "DR", color: UiPalette.warning }, { src: @image-url(""), alt: "Eva Costa", text: "EC", color: UiPalette.error }, { src: @image-url(""), alt: "Felipe Dias", text: "FD", color: UiPalette.neutral }];
-                            max: 3;
-                            size: Size.sm;
-                        }
+                }
+                wrap-row-1-c1 := VerticalLayout {
+                    alignment: start;
+                    x: wraps-1 ? 0px : wrap-row-1-c0.x + wrap-row-1-c0.width + 12px;
+                    y: wraps-1 ? bottom-0 + 12px : wrap-row-1-c0.y;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    AvatarGroup {
+                        items: [{ src: @image-url(""), alt: "Ana Souza", text: "AS", color: UiPalette.primary }, { src: @image-url(""), alt: "Bruno Lima", text: "BL", color: UiPalette.success }, { src: @image-url(""), alt: "Carla Mendes", text: "CM", color: UiPalette.info }, { src: @image-url(""), alt: "Dani Reis", text: "DR", color: UiPalette.warning }, { src: @image-url(""), alt: "Eva Costa", text: "EC", color: UiPalette.error }, { src: @image-url(""), alt: "Felipe Dias", text: "FD", color: UiPalette.neutral }];
+                        max: 3;
+                        size: Size.sm;
                     }
-                    VerticalLayout {
-                        alignment: start;
-                        AvatarGroup {
-                            items: [{ src: @image-url(""), alt: "Ana Souza", text: "AS", color: UiPalette.primary }, { src: @image-url(""), alt: "Bruno Lima", text: "BL", color: UiPalette.success }, { src: @image-url(""), alt: "Carla Mendes", text: "CM", color: UiPalette.info }, { src: @image-url(""), alt: "Dani Reis", text: "DR", color: UiPalette.warning }, { src: @image-url(""), alt: "Eva Costa", text: "EC", color: UiPalette.error }, { src: @image-url(""), alt: "Felipe Dias", text: "FD", color: UiPalette.neutral }];
-                            max: 3;
-                            size: Size.md;
-                        }
+                }
+                wrap-row-1-c2 := VerticalLayout {
+                    alignment: start;
+                    x: wraps-2 ? 0px : wrap-row-1-c1.x + wrap-row-1-c1.width + 12px;
+                    y: wraps-2 ? bottom-1 + 12px : wrap-row-1-c1.y;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    AvatarGroup {
+                        items: [{ src: @image-url(""), alt: "Ana Souza", text: "AS", color: UiPalette.primary }, { src: @image-url(""), alt: "Bruno Lima", text: "BL", color: UiPalette.success }, { src: @image-url(""), alt: "Carla Mendes", text: "CM", color: UiPalette.info }, { src: @image-url(""), alt: "Dani Reis", text: "DR", color: UiPalette.warning }, { src: @image-url(""), alt: "Eva Costa", text: "EC", color: UiPalette.error }, { src: @image-url(""), alt: "Felipe Dias", text: "FD", color: UiPalette.neutral }];
+                        max: 3;
+                        size: Size.md;
                     }
-                    VerticalLayout {
-                        alignment: start;
-                        AvatarGroup {
-                            items: [{ src: @image-url(""), alt: "Ana Souza", text: "AS", color: UiPalette.primary }, { src: @image-url(""), alt: "Bruno Lima", text: "BL", color: UiPalette.success }, { src: @image-url(""), alt: "Carla Mendes", text: "CM", color: UiPalette.info }, { src: @image-url(""), alt: "Dani Reis", text: "DR", color: UiPalette.warning }, { src: @image-url(""), alt: "Eva Costa", text: "EC", color: UiPalette.error }, { src: @image-url(""), alt: "Felipe Dias", text: "FD", color: UiPalette.neutral }];
-                            max: 3;
-                            size: Size.lg;
-                        }
+                }
+                wrap-row-1-c3 := VerticalLayout {
+                    alignment: start;
+                    x: wraps-3 ? 0px : wrap-row-1-c2.x + wrap-row-1-c2.width + 12px;
+                    y: wraps-3 ? bottom-2 + 12px : wrap-row-1-c2.y;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    AvatarGroup {
+                        items: [{ src: @image-url(""), alt: "Ana Souza", text: "AS", color: UiPalette.primary }, { src: @image-url(""), alt: "Bruno Lima", text: "BL", color: UiPalette.success }, { src: @image-url(""), alt: "Carla Mendes", text: "CM", color: UiPalette.info }, { src: @image-url(""), alt: "Dani Reis", text: "DR", color: UiPalette.warning }, { src: @image-url(""), alt: "Eva Costa", text: "EC", color: UiPalette.error }, { src: @image-url(""), alt: "Felipe Dias", text: "FD", color: UiPalette.neutral }];
+                        max: 3;
+                        size: Size.lg;
                     }
-                    VerticalLayout {
-                        alignment: start;
-                        AvatarGroup {
-                            items: [{ src: @image-url(""), alt: "Ana Souza", text: "AS", color: UiPalette.primary }, { src: @image-url(""), alt: "Bruno Lima", text: "BL", color: UiPalette.success }, { src: @image-url(""), alt: "Carla Mendes", text: "CM", color: UiPalette.info }, { src: @image-url(""), alt: "Dani Reis", text: "DR", color: UiPalette.warning }, { src: @image-url(""), alt: "Eva Costa", text: "EC", color: UiPalette.error }, { src: @image-url(""), alt: "Felipe Dias", text: "FD", color: UiPalette.neutral }];
-                            max: 3;
-                            size: Size.xl;
-                        }
+                }
+                wrap-row-1-c4 := VerticalLayout {
+                    alignment: start;
+                    x: wraps-4 ? 0px : wrap-row-1-c3.x + wrap-row-1-c3.width + 12px;
+                    y: wraps-4 ? bottom-3 + 12px : wrap-row-1-c3.y;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    AvatarGroup {
+                        items: [{ src: @image-url(""), alt: "Ana Souza", text: "AS", color: UiPalette.primary }, { src: @image-url(""), alt: "Bruno Lima", text: "BL", color: UiPalette.success }, { src: @image-url(""), alt: "Carla Mendes", text: "CM", color: UiPalette.info }, { src: @image-url(""), alt: "Dani Reis", text: "DR", color: UiPalette.warning }, { src: @image-url(""), alt: "Eva Costa", text: "EC", color: UiPalette.error }, { src: @image-url(""), alt: "Felipe Dias", text: "FD", color: UiPalette.neutral }];
+                        max: 3;
+                        size: Size.xl;
                     }
                 }
             }
         }
-        HorizontalLayout {
+        VerticalLayout {
+            spacing: 6px;
             alignment: start;
-            VerticalLayout {
-                spacing: 6px;
+            Text {
+                text: "color";
+                max-height: Tokens.type-caption-line-height;
+                min-height: Tokens.type-caption-line-height;
+                font-family: Tokens.type-caption-family;
+                font-size: Tokens.type-caption-size;
+                line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
+                font-weight: Tokens.type-caption-weight;
+                color: Tokens.text-muted;
+            }
+            HorizontalLayout {
+                spacing: 12px;
                 alignment: start;
-                Text {
-                    text: "color";
-                    max-height: Tokens.type-caption-line-height;
-                    min-height: Tokens.type-caption-line-height;
-                    font-family: Tokens.type-caption-family;
-                    font-size: Tokens.type-caption-size;
-                    line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
-                    font-weight: Tokens.type-caption-weight;
-                    color: Tokens.text-muted;
-                }
-                HorizontalLayout {
-                    spacing: 12px;
+                VerticalLayout {
                     alignment: start;
-                    VerticalLayout {
-                        alignment: start;
-                        AvatarGroup {
-                            items: [{ src: @image-url(""), alt: "Ana Souza", text: "AS", color: UiPalette.primary }, { src: @image-url(""), alt: "Bruno Lima", text: "BL", color: UiPalette.success }, { src: @image-url(""), alt: "Carla Mendes", text: "CM", color: UiPalette.info }, { src: @image-url(""), alt: "Dani Reis", text: "DR", color: UiPalette.warning }, { src: @image-url(""), alt: "Eva Costa", text: "EC", color: UiPalette.error }, { src: @image-url(""), alt: "Felipe Dias", text: "FD", color: UiPalette.neutral }];
-                            max: 4;
-                            color: UiPalette.success;
-                        }
+                    AvatarGroup {
+                        items: [{ src: @image-url(""), alt: "Ana Souza", text: "AS", color: UiPalette.primary }, { src: @image-url(""), alt: "Bruno Lima", text: "BL", color: UiPalette.success }, { src: @image-url(""), alt: "Carla Mendes", text: "CM", color: UiPalette.info }, { src: @image-url(""), alt: "Dani Reis", text: "DR", color: UiPalette.warning }, { src: @image-url(""), alt: "Eva Costa", text: "EC", color: UiPalette.error }, { src: @image-url(""), alt: "Felipe Dias", text: "FD", color: UiPalette.neutral }];
+                        max: 4;
+                        color: UiPalette.success;
                     }
                 }
             }

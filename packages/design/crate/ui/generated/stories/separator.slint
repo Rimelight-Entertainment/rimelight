@@ -13,113 +13,101 @@ export component SeparatorStory inherits VerticalLayout {
     if root.variant == 0 : VerticalLayout {
         spacing: 24px;
         alignment: start;
-        HorizontalLayout {
+        VerticalLayout {
+            spacing: 6px;
             alignment: start;
+            Text {
+                text: "horizontal";
+                max-height: Tokens.type-caption-line-height;
+                min-height: Tokens.type-caption-line-height;
+                font-family: Tokens.type-caption-family;
+                font-size: Tokens.type-caption-size;
+                line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
+                font-weight: Tokens.type-caption-weight;
+                color: Tokens.text-muted;
+            }
             VerticalLayout {
-                spacing: 6px;
+                spacing: 12px;
                 alignment: start;
-                Text {
-                    text: "horizontal";
-                    max-height: Tokens.type-caption-line-height;
-                    min-height: Tokens.type-caption-line-height;
-                    font-family: Tokens.type-caption-family;
-                    font-size: Tokens.type-caption-size;
-                    line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
-                    font-weight: Tokens.type-caption-weight;
-                    color: Tokens.text-muted;
-                }
-                VerticalLayout {
-                    spacing: 12px;
-                    alignment: start;
-                    Separator {
-                    }
+                Separator {
                 }
             }
         }
-        HorizontalLayout {
+        VerticalLayout {
+            spacing: 6px;
             alignment: start;
+            Text {
+                text: "with label";
+                max-height: Tokens.type-caption-line-height;
+                min-height: Tokens.type-caption-line-height;
+                font-family: Tokens.type-caption-family;
+                font-size: Tokens.type-caption-size;
+                line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
+                font-weight: Tokens.type-caption-weight;
+                color: Tokens.text-muted;
+            }
             VerticalLayout {
-                spacing: 6px;
+                spacing: 12px;
                 alignment: start;
-                Text {
-                    text: "with label";
-                    max-height: Tokens.type-caption-line-height;
-                    min-height: Tokens.type-caption-line-height;
-                    font-family: Tokens.type-caption-family;
-                    font-size: Tokens.type-caption-size;
-                    line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
-                    font-weight: Tokens.type-caption-weight;
-                    color: Tokens.text-muted;
+                Separator {
+                    label: "or";
                 }
-                VerticalLayout {
-                    spacing: 12px;
-                    alignment: start;
-                    Separator {
-                        label: "or";
-                    }
-                    Separator {
-                        label: "Featured";
-                        icon: "star";
-                    }
-                    Separator {
-                        label: "Section";
-                        position: SeparatorPosition.start;
-                    }
+                Separator {
+                    label: "Featured";
+                    icon: "star";
+                }
+                Separator {
+                    label: "Section";
+                    position: SeparatorPosition.start;
                 }
             }
         }
-        HorizontalLayout {
+        VerticalLayout {
+            spacing: 6px;
             alignment: start;
+            Text {
+                text: "types";
+                max-height: Tokens.type-caption-line-height;
+                min-height: Tokens.type-caption-line-height;
+                font-family: Tokens.type-caption-family;
+                font-size: Tokens.type-caption-size;
+                line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
+                font-weight: Tokens.type-caption-weight;
+                color: Tokens.text-muted;
+            }
             VerticalLayout {
-                spacing: 6px;
+                spacing: 12px;
                 alignment: start;
-                Text {
-                    text: "types";
-                    max-height: Tokens.type-caption-line-height;
-                    min-height: Tokens.type-caption-line-height;
-                    font-family: Tokens.type-caption-family;
-                    font-size: Tokens.type-caption-size;
-                    line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
-                    font-weight: Tokens.type-caption-weight;
-                    color: Tokens.text-muted;
+                Separator {
+                    type: SeparatorType.dashed;
+                    label: "dashed";
                 }
-                VerticalLayout {
-                    spacing: 12px;
-                    alignment: start;
-                    Separator {
-                        type: SeparatorType.dashed;
-                        label: "dashed";
-                    }
-                    Separator {
-                        type: SeparatorType.dotted;
-                        label: "dotted";
-                    }
+                Separator {
+                    type: SeparatorType.dotted;
+                    label: "dotted";
                 }
             }
         }
-        HorizontalLayout {
+        VerticalLayout {
+            spacing: 6px;
             alignment: start;
+            Text {
+                text: "vertical";
+                max-height: Tokens.type-caption-line-height;
+                min-height: Tokens.type-caption-line-height;
+                font-family: Tokens.type-caption-family;
+                font-size: Tokens.type-caption-size;
+                line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
+                font-weight: Tokens.type-caption-weight;
+                color: Tokens.text-muted;
+            }
             VerticalLayout {
-                spacing: 6px;
+                spacing: 12px;
                 alignment: start;
-                Text {
-                    text: "vertical";
-                    max-height: Tokens.type-caption-line-height;
-                    min-height: Tokens.type-caption-line-height;
-                    font-family: Tokens.type-caption-family;
-                    font-size: Tokens.type-caption-size;
-                    line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
-                    font-weight: Tokens.type-caption-weight;
-                    color: Tokens.text-muted;
-                }
-                VerticalLayout {
-                    spacing: 12px;
+                HorizontalLayout {
                     alignment: start;
-                    HorizontalLayout {
-                        alignment: start;
-                        Separator {
-                            orientation: SeparatorOrientation.vertical;
-                        }
+                    Separator {
+                        orientation: SeparatorOrientation.vertical;
                     }
                 }
             }

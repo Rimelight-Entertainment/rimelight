@@ -13,234 +13,323 @@ export component KbdStory inherits VerticalLayout {
     if root.variant == 0 : VerticalLayout {
         spacing: 24px;
         alignment: start;
-        HorizontalLayout {
+        VerticalLayout {
+            spacing: 6px;
             alignment: start;
-            VerticalLayout {
-                spacing: 6px;
-                alignment: start;
-                Text {
-                    text: "single keys";
-                    max-height: Tokens.type-caption-line-height;
-                    min-height: Tokens.type-caption-line-height;
-                    font-family: Tokens.type-caption-family;
-                    font-size: Tokens.type-caption-size;
-                    line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
-                    font-weight: Tokens.type-caption-weight;
-                    color: Tokens.text-muted;
-                }
-                HorizontalLayout {
-                    spacing: 12px;
+            Text {
+                text: "single keys";
+                max-height: Tokens.type-caption-line-height;
+                min-height: Tokens.type-caption-line-height;
+                font-family: Tokens.type-caption-family;
+                font-size: Tokens.type-caption-size;
+                line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
+                font-weight: Tokens.type-caption-weight;
+                color: Tokens.text-muted;
+            }
+            Rectangle {
+                property <bool> wraps-1: wrap-row-1-c0.x + wrap-row-1-c0.width + 12px + wrap-row-1-c1.width > self.width;
+                property <bool> wraps-2: wrap-row-1-c1.x + wrap-row-1-c1.width + 12px + wrap-row-1-c2.width > self.width;
+                property <length> bottom-0: wrap-row-1-c0.height;
+                property <length> bottom-1: wraps-1 ? wrap-row-1-c1.y + wrap-row-1-c1.height : max(bottom-0, wrap-row-1-c1.y + wrap-row-1-c1.height);
+                property <length> bottom-2: wraps-2 ? wrap-row-1-c2.y + wrap-row-1-c2.height : max(bottom-1, wrap-row-1-c2.y + wrap-row-1-c2.height);
+                preferred-height: bottom-2;
+                wrap-row-1-c0 := VerticalLayout {
                     alignment: start;
-                    VerticalLayout {
-                        alignment: start;
-                        Kbd {
-                            text: "Esc";
-                        }
+                    x: 0px;
+                    y: 0px;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Kbd {
+                        text: "Esc";
                     }
-                    VerticalLayout {
-                        alignment: start;
-                        Kbd {
-                            text: "Enter";
-                        }
+                }
+                wrap-row-1-c1 := VerticalLayout {
+                    alignment: start;
+                    x: wraps-1 ? 0px : wrap-row-1-c0.x + wrap-row-1-c0.width + 12px;
+                    y: wraps-1 ? bottom-0 + 12px : wrap-row-1-c0.y;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Kbd {
+                        text: "Enter";
                     }
-                    VerticalLayout {
-                        alignment: start;
-                        Kbd {
-                            text: "K";
-                        }
+                }
+                wrap-row-1-c2 := VerticalLayout {
+                    alignment: start;
+                    x: wraps-2 ? 0px : wrap-row-1-c1.x + wrap-row-1-c1.width + 12px;
+                    y: wraps-2 ? bottom-1 + 12px : wrap-row-1-c1.y;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Kbd {
+                        text: "K";
                     }
                 }
             }
         }
-        HorizontalLayout {
+        VerticalLayout {
+            spacing: 6px;
             alignment: start;
-            VerticalLayout {
-                spacing: 6px;
-                alignment: start;
-                Text {
-                    text: "combos";
-                    max-height: Tokens.type-caption-line-height;
-                    min-height: Tokens.type-caption-line-height;
-                    font-family: Tokens.type-caption-family;
-                    font-size: Tokens.type-caption-size;
-                    line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
-                    font-weight: Tokens.type-caption-weight;
-                    color: Tokens.text-muted;
-                }
-                HorizontalLayout {
-                    spacing: 12px;
+            Text {
+                text: "combos";
+                max-height: Tokens.type-caption-line-height;
+                min-height: Tokens.type-caption-line-height;
+                font-family: Tokens.type-caption-family;
+                font-size: Tokens.type-caption-size;
+                line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
+                font-weight: Tokens.type-caption-weight;
+                color: Tokens.text-muted;
+            }
+            Rectangle {
+                property <bool> wraps-1: wrap-row-2-c0.x + wrap-row-2-c0.width + 12px + wrap-row-2-c1.width > self.width;
+                property <bool> wraps-2: wrap-row-2-c1.x + wrap-row-2-c1.width + 12px + wrap-row-2-c2.width > self.width;
+                property <length> bottom-0: wrap-row-2-c0.height;
+                property <length> bottom-1: wraps-1 ? wrap-row-2-c1.y + wrap-row-2-c1.height : max(bottom-0, wrap-row-2-c1.y + wrap-row-2-c1.height);
+                property <length> bottom-2: wraps-2 ? wrap-row-2-c2.y + wrap-row-2-c2.height : max(bottom-1, wrap-row-2-c2.y + wrap-row-2-c2.height);
+                preferred-height: bottom-2;
+                wrap-row-2-c0 := VerticalLayout {
                     alignment: start;
-                    VerticalLayout {
-                        alignment: start;
-                        Kbd {
-                            text: "Ctrl + K";
-                        }
+                    x: 0px;
+                    y: 0px;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Kbd {
+                        text: "Ctrl + K";
                     }
-                    VerticalLayout {
-                        alignment: start;
-                        Kbd {
-                            text: "Ctrl + Shift + P";
-                        }
+                }
+                wrap-row-2-c1 := VerticalLayout {
+                    alignment: start;
+                    x: wraps-1 ? 0px : wrap-row-2-c0.x + wrap-row-2-c0.width + 12px;
+                    y: wraps-1 ? bottom-0 + 12px : wrap-row-2-c0.y;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Kbd {
+                        text: "Ctrl + Shift + P";
                     }
-                    VerticalLayout {
-                        alignment: start;
-                        Kbd {
-                            text: "Alt + Tab";
-                        }
+                }
+                wrap-row-2-c2 := VerticalLayout {
+                    alignment: start;
+                    x: wraps-2 ? 0px : wrap-row-2-c1.x + wrap-row-2-c1.width + 12px;
+                    y: wraps-2 ? bottom-1 + 12px : wrap-row-2-c1.y;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Kbd {
+                        text: "Alt + Tab";
                     }
                 }
             }
         }
-        HorizontalLayout {
+        VerticalLayout {
+            spacing: 6px;
             alignment: start;
-            VerticalLayout {
-                spacing: 6px;
-                alignment: start;
-                Text {
-                    text: "variants";
-                    max-height: Tokens.type-caption-line-height;
-                    min-height: Tokens.type-caption-line-height;
-                    font-family: Tokens.type-caption-family;
-                    font-size: Tokens.type-caption-size;
-                    line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
-                    font-weight: Tokens.type-caption-weight;
-                    color: Tokens.text-muted;
-                }
-                HorizontalLayout {
-                    spacing: 12px;
+            Text {
+                text: "variants";
+                max-height: Tokens.type-caption-line-height;
+                min-height: Tokens.type-caption-line-height;
+                font-family: Tokens.type-caption-family;
+                font-size: Tokens.type-caption-size;
+                line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
+                font-weight: Tokens.type-caption-weight;
+                color: Tokens.text-muted;
+            }
+            Rectangle {
+                property <bool> wraps-1: wrap-row-3-c0.x + wrap-row-3-c0.width + 12px + wrap-row-3-c1.width > self.width;
+                property <bool> wraps-2: wrap-row-3-c1.x + wrap-row-3-c1.width + 12px + wrap-row-3-c2.width > self.width;
+                property <bool> wraps-3: wrap-row-3-c2.x + wrap-row-3-c2.width + 12px + wrap-row-3-c3.width > self.width;
+                property <length> bottom-0: wrap-row-3-c0.height;
+                property <length> bottom-1: wraps-1 ? wrap-row-3-c1.y + wrap-row-3-c1.height : max(bottom-0, wrap-row-3-c1.y + wrap-row-3-c1.height);
+                property <length> bottom-2: wraps-2 ? wrap-row-3-c2.y + wrap-row-3-c2.height : max(bottom-1, wrap-row-3-c2.y + wrap-row-3-c2.height);
+                property <length> bottom-3: wraps-3 ? wrap-row-3-c3.y + wrap-row-3-c3.height : max(bottom-2, wrap-row-3-c3.y + wrap-row-3-c3.height);
+                preferred-height: bottom-3;
+                wrap-row-3-c0 := VerticalLayout {
                     alignment: start;
-                    VerticalLayout {
-                        alignment: start;
-                        Kbd {
-                            variant: KbdVariant.solid;
-                            text: "solid";
-                        }
+                    x: 0px;
+                    y: 0px;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Kbd {
+                        variant: KbdVariant.solid;
+                        text: "solid";
                     }
-                    VerticalLayout {
-                        alignment: start;
-                        Kbd {
-                            variant: KbdVariant.outline;
-                            text: "outline";
-                        }
+                }
+                wrap-row-3-c1 := VerticalLayout {
+                    alignment: start;
+                    x: wraps-1 ? 0px : wrap-row-3-c0.x + wrap-row-3-c0.width + 12px;
+                    y: wraps-1 ? bottom-0 + 12px : wrap-row-3-c0.y;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Kbd {
+                        variant: KbdVariant.outline;
+                        text: "outline";
                     }
-                    VerticalLayout {
-                        alignment: start;
-                        Kbd {
-                            variant: KbdVariant.soft;
-                            text: "soft";
-                        }
+                }
+                wrap-row-3-c2 := VerticalLayout {
+                    alignment: start;
+                    x: wraps-2 ? 0px : wrap-row-3-c1.x + wrap-row-3-c1.width + 12px;
+                    y: wraps-2 ? bottom-1 + 12px : wrap-row-3-c1.y;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Kbd {
+                        variant: KbdVariant.soft;
+                        text: "soft";
                     }
-                    VerticalLayout {
-                        alignment: start;
-                        Kbd {
-                            variant: KbdVariant.subtle;
-                            text: "subtle";
-                        }
+                }
+                wrap-row-3-c3 := VerticalLayout {
+                    alignment: start;
+                    x: wraps-3 ? 0px : wrap-row-3-c2.x + wrap-row-3-c2.width + 12px;
+                    y: wraps-3 ? bottom-2 + 12px : wrap-row-3-c2.y;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Kbd {
+                        variant: KbdVariant.subtle;
+                        text: "subtle";
                     }
                 }
             }
         }
-        HorizontalLayout {
+        VerticalLayout {
+            spacing: 6px;
             alignment: start;
-            VerticalLayout {
-                spacing: 6px;
-                alignment: start;
-                Text {
-                    text: "sizes";
-                    max-height: Tokens.type-caption-line-height;
-                    min-height: Tokens.type-caption-line-height;
-                    font-family: Tokens.type-caption-family;
-                    font-size: Tokens.type-caption-size;
-                    line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
-                    font-weight: Tokens.type-caption-weight;
-                    color: Tokens.text-muted;
-                }
-                HorizontalLayout {
-                    spacing: 12px;
+            Text {
+                text: "sizes";
+                max-height: Tokens.type-caption-line-height;
+                min-height: Tokens.type-caption-line-height;
+                font-family: Tokens.type-caption-family;
+                font-size: Tokens.type-caption-size;
+                line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
+                font-weight: Tokens.type-caption-weight;
+                color: Tokens.text-muted;
+            }
+            Rectangle {
+                property <bool> wraps-1: wrap-row-4-c0.x + wrap-row-4-c0.width + 12px + wrap-row-4-c1.width > self.width;
+                property <bool> wraps-2: wrap-row-4-c1.x + wrap-row-4-c1.width + 12px + wrap-row-4-c2.width > self.width;
+                property <bool> wraps-3: wrap-row-4-c2.x + wrap-row-4-c2.width + 12px + wrap-row-4-c3.width > self.width;
+                property <bool> wraps-4: wrap-row-4-c3.x + wrap-row-4-c3.width + 12px + wrap-row-4-c4.width > self.width;
+                property <length> bottom-0: wrap-row-4-c0.height;
+                property <length> bottom-1: wraps-1 ? wrap-row-4-c1.y + wrap-row-4-c1.height : max(bottom-0, wrap-row-4-c1.y + wrap-row-4-c1.height);
+                property <length> bottom-2: wraps-2 ? wrap-row-4-c2.y + wrap-row-4-c2.height : max(bottom-1, wrap-row-4-c2.y + wrap-row-4-c2.height);
+                property <length> bottom-3: wraps-3 ? wrap-row-4-c3.y + wrap-row-4-c3.height : max(bottom-2, wrap-row-4-c3.y + wrap-row-4-c3.height);
+                property <length> bottom-4: wraps-4 ? wrap-row-4-c4.y + wrap-row-4-c4.height : max(bottom-3, wrap-row-4-c4.y + wrap-row-4-c4.height);
+                preferred-height: bottom-4;
+                wrap-row-4-c0 := VerticalLayout {
                     alignment: start;
-                    VerticalLayout {
-                        alignment: start;
-                        Kbd {
-                            size: Size.xs;
-                            text: "xs";
-                        }
+                    x: 0px;
+                    y: 0px;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Kbd {
+                        size: Size.xs;
+                        text: "xs";
                     }
-                    VerticalLayout {
-                        alignment: start;
-                        Kbd {
-                            size: Size.sm;
-                            text: "sm";
-                        }
+                }
+                wrap-row-4-c1 := VerticalLayout {
+                    alignment: start;
+                    x: wraps-1 ? 0px : wrap-row-4-c0.x + wrap-row-4-c0.width + 12px;
+                    y: wraps-1 ? bottom-0 + 12px : wrap-row-4-c0.y;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Kbd {
+                        size: Size.sm;
+                        text: "sm";
                     }
-                    VerticalLayout {
-                        alignment: start;
-                        Kbd {
-                            size: Size.md;
-                            text: "md";
-                        }
+                }
+                wrap-row-4-c2 := VerticalLayout {
+                    alignment: start;
+                    x: wraps-2 ? 0px : wrap-row-4-c1.x + wrap-row-4-c1.width + 12px;
+                    y: wraps-2 ? bottom-1 + 12px : wrap-row-4-c1.y;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Kbd {
+                        size: Size.md;
+                        text: "md";
                     }
-                    VerticalLayout {
-                        alignment: start;
-                        Kbd {
-                            size: Size.lg;
-                            text: "lg";
-                        }
+                }
+                wrap-row-4-c3 := VerticalLayout {
+                    alignment: start;
+                    x: wraps-3 ? 0px : wrap-row-4-c2.x + wrap-row-4-c2.width + 12px;
+                    y: wraps-3 ? bottom-2 + 12px : wrap-row-4-c2.y;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Kbd {
+                        size: Size.lg;
+                        text: "lg";
                     }
-                    VerticalLayout {
-                        alignment: start;
-                        Kbd {
-                            size: Size.xl;
-                            text: "xl";
-                        }
+                }
+                wrap-row-4-c4 := VerticalLayout {
+                    alignment: start;
+                    x: wraps-4 ? 0px : wrap-row-4-c3.x + wrap-row-4-c3.width + 12px;
+                    y: wraps-4 ? bottom-3 + 12px : wrap-row-4-c3.y;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Kbd {
+                        size: Size.xl;
+                        text: "xl";
                     }
                 }
             }
         }
-        HorizontalLayout {
+        VerticalLayout {
+            spacing: 6px;
             alignment: start;
-            VerticalLayout {
-                spacing: 6px;
-                alignment: start;
-                Text {
-                    text: "colors";
-                    max-height: Tokens.type-caption-line-height;
-                    min-height: Tokens.type-caption-line-height;
-                    font-family: Tokens.type-caption-family;
-                    font-size: Tokens.type-caption-size;
-                    line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
-                    font-weight: Tokens.type-caption-weight;
-                    color: Tokens.text-muted;
-                }
-                HorizontalLayout {
-                    spacing: 12px;
+            Text {
+                text: "colors";
+                max-height: Tokens.type-caption-line-height;
+                min-height: Tokens.type-caption-line-height;
+                font-family: Tokens.type-caption-family;
+                font-size: Tokens.type-caption-size;
+                line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
+                font-weight: Tokens.type-caption-weight;
+                color: Tokens.text-muted;
+            }
+            Rectangle {
+                property <bool> wraps-1: wrap-row-5-c0.x + wrap-row-5-c0.width + 12px + wrap-row-5-c1.width > self.width;
+                property <bool> wraps-2: wrap-row-5-c1.x + wrap-row-5-c1.width + 12px + wrap-row-5-c2.width > self.width;
+                property <bool> wraps-3: wrap-row-5-c2.x + wrap-row-5-c2.width + 12px + wrap-row-5-c3.width > self.width;
+                property <length> bottom-0: wrap-row-5-c0.height;
+                property <length> bottom-1: wraps-1 ? wrap-row-5-c1.y + wrap-row-5-c1.height : max(bottom-0, wrap-row-5-c1.y + wrap-row-5-c1.height);
+                property <length> bottom-2: wraps-2 ? wrap-row-5-c2.y + wrap-row-5-c2.height : max(bottom-1, wrap-row-5-c2.y + wrap-row-5-c2.height);
+                property <length> bottom-3: wraps-3 ? wrap-row-5-c3.y + wrap-row-5-c3.height : max(bottom-2, wrap-row-5-c3.y + wrap-row-5-c3.height);
+                preferred-height: bottom-3;
+                wrap-row-5-c0 := VerticalLayout {
                     alignment: start;
-                    VerticalLayout {
-                        alignment: start;
-                        Kbd {
-                            color: UiPalette.primary;
-                            text: "primary";
-                        }
+                    x: 0px;
+                    y: 0px;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Kbd {
+                        color: UiPalette.primary;
+                        text: "primary";
                     }
-                    VerticalLayout {
-                        alignment: start;
-                        Kbd {
-                            color: UiPalette.neutral;
-                            text: "neutral";
-                        }
+                }
+                wrap-row-5-c1 := VerticalLayout {
+                    alignment: start;
+                    x: wraps-1 ? 0px : wrap-row-5-c0.x + wrap-row-5-c0.width + 12px;
+                    y: wraps-1 ? bottom-0 + 12px : wrap-row-5-c0.y;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Kbd {
+                        color: UiPalette.neutral;
+                        text: "neutral";
                     }
-                    VerticalLayout {
-                        alignment: start;
-                        Kbd {
-                            color: UiPalette.success;
-                            text: "success";
-                        }
+                }
+                wrap-row-5-c2 := VerticalLayout {
+                    alignment: start;
+                    x: wraps-2 ? 0px : wrap-row-5-c1.x + wrap-row-5-c1.width + 12px;
+                    y: wraps-2 ? bottom-1 + 12px : wrap-row-5-c1.y;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Kbd {
+                        color: UiPalette.success;
+                        text: "success";
                     }
-                    VerticalLayout {
-                        alignment: start;
-                        Kbd {
-                            color: UiPalette.error;
-                            text: "error";
-                        }
+                }
+                wrap-row-5-c3 := VerticalLayout {
+                    alignment: start;
+                    x: wraps-3 ? 0px : wrap-row-5-c2.x + wrap-row-5-c2.width + 12px;
+                    y: wraps-3 ? bottom-2 + 12px : wrap-row-5-c2.y;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Kbd {
+                        color: UiPalette.error;
+                        text: "error";
                     }
                 }
             }

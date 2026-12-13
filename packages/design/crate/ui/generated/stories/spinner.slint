@@ -13,104 +13,154 @@ export component SpinnerStory inherits VerticalLayout {
     if root.variant == 0 : VerticalLayout {
         spacing: 24px;
         alignment: start;
-        HorizontalLayout {
+        VerticalLayout {
+            spacing: 6px;
             alignment: start;
-            VerticalLayout {
-                spacing: 6px;
-                alignment: start;
-                Text {
-                    text: "sizes";
-                    max-height: Tokens.type-caption-line-height;
-                    min-height: Tokens.type-caption-line-height;
-                    font-family: Tokens.type-caption-family;
-                    font-size: Tokens.type-caption-size;
-                    line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
-                    font-weight: Tokens.type-caption-weight;
-                    color: Tokens.text-muted;
-                }
-                HorizontalLayout {
-                    spacing: 12px;
+            Text {
+                text: "sizes";
+                max-height: Tokens.type-caption-line-height;
+                min-height: Tokens.type-caption-line-height;
+                font-family: Tokens.type-caption-family;
+                font-size: Tokens.type-caption-size;
+                line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
+                font-weight: Tokens.type-caption-weight;
+                color: Tokens.text-muted;
+            }
+            Rectangle {
+                property <bool> wraps-1: wrap-row-1-c0.x + wrap-row-1-c0.width + 12px + wrap-row-1-c1.width > self.width;
+                property <bool> wraps-2: wrap-row-1-c1.x + wrap-row-1-c1.width + 12px + wrap-row-1-c2.width > self.width;
+                property <bool> wraps-3: wrap-row-1-c2.x + wrap-row-1-c2.width + 12px + wrap-row-1-c3.width > self.width;
+                property <bool> wraps-4: wrap-row-1-c3.x + wrap-row-1-c3.width + 12px + wrap-row-1-c4.width > self.width;
+                property <length> bottom-0: wrap-row-1-c0.height;
+                property <length> bottom-1: wraps-1 ? wrap-row-1-c1.y + wrap-row-1-c1.height : max(bottom-0, wrap-row-1-c1.y + wrap-row-1-c1.height);
+                property <length> bottom-2: wraps-2 ? wrap-row-1-c2.y + wrap-row-1-c2.height : max(bottom-1, wrap-row-1-c2.y + wrap-row-1-c2.height);
+                property <length> bottom-3: wraps-3 ? wrap-row-1-c3.y + wrap-row-1-c3.height : max(bottom-2, wrap-row-1-c3.y + wrap-row-1-c3.height);
+                property <length> bottom-4: wraps-4 ? wrap-row-1-c4.y + wrap-row-1-c4.height : max(bottom-3, wrap-row-1-c4.y + wrap-row-1-c4.height);
+                preferred-height: bottom-4;
+                wrap-row-1-c0 := VerticalLayout {
                     alignment: start;
-                    VerticalLayout {
-                        alignment: start;
-                        Spinner {
-                            size: Size.xs;
-                        }
+                    x: 0px;
+                    y: 0px;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Spinner {
+                        size: Size.xs;
                     }
-                    VerticalLayout {
-                        alignment: start;
-                        Spinner {
-                            size: Size.sm;
-                        }
+                }
+                wrap-row-1-c1 := VerticalLayout {
+                    alignment: start;
+                    x: wraps-1 ? 0px : wrap-row-1-c0.x + wrap-row-1-c0.width + 12px;
+                    y: wraps-1 ? bottom-0 + 12px : wrap-row-1-c0.y;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Spinner {
+                        size: Size.sm;
                     }
-                    VerticalLayout {
-                        alignment: start;
-                        Spinner {
-                            size: Size.md;
-                        }
+                }
+                wrap-row-1-c2 := VerticalLayout {
+                    alignment: start;
+                    x: wraps-2 ? 0px : wrap-row-1-c1.x + wrap-row-1-c1.width + 12px;
+                    y: wraps-2 ? bottom-1 + 12px : wrap-row-1-c1.y;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Spinner {
+                        size: Size.md;
                     }
-                    VerticalLayout {
-                        alignment: start;
-                        Spinner {
-                            size: Size.lg;
-                        }
+                }
+                wrap-row-1-c3 := VerticalLayout {
+                    alignment: start;
+                    x: wraps-3 ? 0px : wrap-row-1-c2.x + wrap-row-1-c2.width + 12px;
+                    y: wraps-3 ? bottom-2 + 12px : wrap-row-1-c2.y;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Spinner {
+                        size: Size.lg;
                     }
-                    VerticalLayout {
-                        alignment: start;
-                        Spinner {
-                            size: Size.xl;
-                        }
+                }
+                wrap-row-1-c4 := VerticalLayout {
+                    alignment: start;
+                    x: wraps-4 ? 0px : wrap-row-1-c3.x + wrap-row-1-c3.width + 12px;
+                    y: wraps-4 ? bottom-3 + 12px : wrap-row-1-c3.y;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Spinner {
+                        size: Size.xl;
                     }
                 }
             }
         }
-        HorizontalLayout {
+        VerticalLayout {
+            spacing: 6px;
             alignment: start;
-            VerticalLayout {
-                spacing: 6px;
-                alignment: start;
-                Text {
-                    text: "colors";
-                    max-height: Tokens.type-caption-line-height;
-                    min-height: Tokens.type-caption-line-height;
-                    font-family: Tokens.type-caption-family;
-                    font-size: Tokens.type-caption-size;
-                    line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
-                    font-weight: Tokens.type-caption-weight;
-                    color: Tokens.text-muted;
-                }
-                HorizontalLayout {
-                    spacing: 12px;
+            Text {
+                text: "colors";
+                max-height: Tokens.type-caption-line-height;
+                min-height: Tokens.type-caption-line-height;
+                font-family: Tokens.type-caption-family;
+                font-size: Tokens.type-caption-size;
+                line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
+                font-weight: Tokens.type-caption-weight;
+                color: Tokens.text-muted;
+            }
+            Rectangle {
+                property <bool> wraps-1: wrap-row-2-c0.x + wrap-row-2-c0.width + 12px + wrap-row-2-c1.width > self.width;
+                property <bool> wraps-2: wrap-row-2-c1.x + wrap-row-2-c1.width + 12px + wrap-row-2-c2.width > self.width;
+                property <bool> wraps-3: wrap-row-2-c2.x + wrap-row-2-c2.width + 12px + wrap-row-2-c3.width > self.width;
+                property <bool> wraps-4: wrap-row-2-c3.x + wrap-row-2-c3.width + 12px + wrap-row-2-c4.width > self.width;
+                property <length> bottom-0: wrap-row-2-c0.height;
+                property <length> bottom-1: wraps-1 ? wrap-row-2-c1.y + wrap-row-2-c1.height : max(bottom-0, wrap-row-2-c1.y + wrap-row-2-c1.height);
+                property <length> bottom-2: wraps-2 ? wrap-row-2-c2.y + wrap-row-2-c2.height : max(bottom-1, wrap-row-2-c2.y + wrap-row-2-c2.height);
+                property <length> bottom-3: wraps-3 ? wrap-row-2-c3.y + wrap-row-2-c3.height : max(bottom-2, wrap-row-2-c3.y + wrap-row-2-c3.height);
+                property <length> bottom-4: wraps-4 ? wrap-row-2-c4.y + wrap-row-2-c4.height : max(bottom-3, wrap-row-2-c4.y + wrap-row-2-c4.height);
+                preferred-height: bottom-4;
+                wrap-row-2-c0 := VerticalLayout {
                     alignment: start;
-                    VerticalLayout {
-                        alignment: start;
-                        Spinner {
-                            color: UiPalette.primary;
-                        }
+                    x: 0px;
+                    y: 0px;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Spinner {
+                        color: UiPalette.primary;
                     }
-                    VerticalLayout {
-                        alignment: start;
-                        Spinner {
-                            color: UiPalette.neutral;
-                        }
+                }
+                wrap-row-2-c1 := VerticalLayout {
+                    alignment: start;
+                    x: wraps-1 ? 0px : wrap-row-2-c0.x + wrap-row-2-c0.width + 12px;
+                    y: wraps-1 ? bottom-0 + 12px : wrap-row-2-c0.y;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Spinner {
+                        color: UiPalette.neutral;
                     }
-                    VerticalLayout {
-                        alignment: start;
-                        Spinner {
-                            color: UiPalette.success;
-                        }
+                }
+                wrap-row-2-c2 := VerticalLayout {
+                    alignment: start;
+                    x: wraps-2 ? 0px : wrap-row-2-c1.x + wrap-row-2-c1.width + 12px;
+                    y: wraps-2 ? bottom-1 + 12px : wrap-row-2-c1.y;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Spinner {
+                        color: UiPalette.success;
                     }
-                    VerticalLayout {
-                        alignment: start;
-                        Spinner {
-                            color: UiPalette.warning;
-                        }
+                }
+                wrap-row-2-c3 := VerticalLayout {
+                    alignment: start;
+                    x: wraps-3 ? 0px : wrap-row-2-c2.x + wrap-row-2-c2.width + 12px;
+                    y: wraps-3 ? bottom-2 + 12px : wrap-row-2-c2.y;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Spinner {
+                        color: UiPalette.warning;
                     }
-                    VerticalLayout {
-                        alignment: start;
-                        Spinner {
-                            color: UiPalette.error;
-                        }
+                }
+                wrap-row-2-c4 := VerticalLayout {
+                    alignment: start;
+                    x: wraps-4 ? 0px : wrap-row-2-c3.x + wrap-row-2-c3.width + 12px;
+                    y: wraps-4 ? bottom-3 + 12px : wrap-row-2-c3.y;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Spinner {
+                        color: UiPalette.error;
                     }
                 }
             }

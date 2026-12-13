@@ -3913,6 +3913,10 @@ interface StoryCtx {
   placed: boolean;
   // The story file uses the Tokens global (set while the markup is written).
   tokens?: boolean;
+  // The number of wrapping rows written so far, for their element ids.
+  rows?: number;
+  // True while the children of a row are written: a row inside a row is a plain HorizontalLayout.
+  inRow?: boolean;
 }
 
 function storySlintEnum(ctx: StoryCtx, name: string, value: string): string {
@@ -4028,6 +4032,8 @@ function storySlintPlaced(ctx: StoryCtx, nodes: StoryNode[], ind: string, row: b
   const wrap = row ? "VerticalLayout" : "HorizontalLayout";
   return nodes.flatMap((n) => {
     if (!row && n.kind === "component" && storyFillsWidth(ctx, n)) return storySlintNode(ctx, n, ind);
+    // A layout in a column stretches across it, as the web block does: a row then wraps at the card width.
+    if (!row && n.kind === "layout") return storySlintNode(ctx, n, ind);
     return [
       `${ind}${wrap} {`,
       `${ind}    alignment: start;`,
@@ -4058,9 +4064,64 @@ function storySlintCaption(ctx: StoryCtx, caption: string, ind: string): string[
   ];
 }
 
+// A row of two or more nodes. The web row is `flex-wrap: wrap`; Slint has no wrapping layout, so the nodes are placed
+// by bindings: a node starts a new line when it does not fit after the one before it, and the row is as tall as its last
+// line. The nodes keep their preferred size.
+function storySlintWrapRow(ctx: StoryCtx, nodes: StoryNode[], ind: string): string[] {
+  ctx.rows = (ctx.rows ?? 0) + 1;
+  const id = `wrap-row-${ctx.rows}`;
+  const gap = `${STORY_LAYOUT.rowGap}px`;
+  const c = (i: number) => `${id}-c${i}`;
+  const lines = [`${ind}Rectangle {`];
+  for (let i = 1; i < nodes.length; i++)
+    lines.push(
+      `${ind}    property <bool> wraps-${i}: ${c(i - 1)}.x + ${c(i - 1)}.width + ${gap} + ${c(i)}.width > self.width;`,
+    );
+  lines.push(`${ind}    property <length> bottom-0: ${c(0)}.height;`);
+  for (let i = 1; i < nodes.length; i++)
+    lines.push(
+      `${ind}    property <length> bottom-${i}: wraps-${i} ? ${c(i)}.y + ${c(i)}.height : max(bottom-${i - 1}, ${c(i)}.y + ${c(i)}.height);`,
+    );
+  lines.push(`${ind}    preferred-height: bottom-${nodes.length - 1};`);
+  const saved = ctx.inRow;
+  ctx.inRow = true;
+  nodes.forEach((n, i) => {
+    lines.push(
+      `${ind}    ${c(i)} := VerticalLayout {`,
+      `${ind}        alignment: start;`,
+      i === 0
+        ? `${ind}        x: 0px;`
+        : `${ind}        x: wraps-${i} ? 0px : ${c(i - 1)}.x + ${c(i - 1)}.width + ${gap};`,
+      i === 0
+        ? `${ind}        y: 0px;`
+        : `${ind}        y: wraps-${i} ? bottom-${i - 1} + ${gap} : ${c(i - 1)}.y;`,
+      `${ind}        width: self.preferred-width;`,
+      `${ind}        height: self.preferred-height;`,
+      ...storySlintNode(ctx, n, `${ind}        `),
+      `${ind}    }`,
+    );
+  });
+  ctx.inRow = saved;
+  lines.push(`${ind}}`);
+  return lines;
+}
+
 function storySlintNode(ctx: StoryCtx, n: StoryNode, ind: string): string[] {
   if (n.kind === "layout") {
     const row = n.layout === "row";
+    if (row && ctx.placed && !ctx.inRow && n.children.length > 1) {
+      const wrapped = storySlintWrapRow(ctx, n.children, n.caption === undefined ? ind : `${ind}    `);
+      return n.caption === undefined
+        ? wrapped
+        : [
+            `${ind}VerticalLayout {`,
+            `${ind}    spacing: ${STORY_LAYOUT.captionGap}px;`,
+            `${ind}    alignment: start;`,
+            ...storySlintCaption(ctx, n.caption, `${ind}    `),
+            ...wrapped,
+            `${ind}}`,
+          ];
+    }
     const kind = row ? "HorizontalLayout" : "VerticalLayout";
     const body = [
       `${ind}${kind} {`,

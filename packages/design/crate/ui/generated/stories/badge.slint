@@ -13,262 +13,369 @@ export component BadgeStory inherits VerticalLayout {
     if root.variant == 0 : VerticalLayout {
         spacing: 24px;
         alignment: start;
-        HorizontalLayout {
+        VerticalLayout {
+            spacing: 6px;
             alignment: start;
-            VerticalLayout {
-                spacing: 6px;
-                alignment: start;
-                Text {
-                    text: "variants";
-                    max-height: Tokens.type-caption-line-height;
-                    min-height: Tokens.type-caption-line-height;
-                    font-family: Tokens.type-caption-family;
-                    font-size: Tokens.type-caption-size;
-                    line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
-                    font-weight: Tokens.type-caption-weight;
-                    color: Tokens.text-muted;
-                }
-                HorizontalLayout {
-                    spacing: 12px;
+            Text {
+                text: "variants";
+                max-height: Tokens.type-caption-line-height;
+                min-height: Tokens.type-caption-line-height;
+                font-family: Tokens.type-caption-family;
+                font-size: Tokens.type-caption-size;
+                line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
+                font-weight: Tokens.type-caption-weight;
+                color: Tokens.text-muted;
+            }
+            Rectangle {
+                property <bool> wraps-1: wrap-row-1-c0.x + wrap-row-1-c0.width + 12px + wrap-row-1-c1.width > self.width;
+                property <bool> wraps-2: wrap-row-1-c1.x + wrap-row-1-c1.width + 12px + wrap-row-1-c2.width > self.width;
+                property <bool> wraps-3: wrap-row-1-c2.x + wrap-row-1-c2.width + 12px + wrap-row-1-c3.width > self.width;
+                property <bool> wraps-4: wrap-row-1-c3.x + wrap-row-1-c3.width + 12px + wrap-row-1-c4.width > self.width;
+                property <length> bottom-0: wrap-row-1-c0.height;
+                property <length> bottom-1: wraps-1 ? wrap-row-1-c1.y + wrap-row-1-c1.height : max(bottom-0, wrap-row-1-c1.y + wrap-row-1-c1.height);
+                property <length> bottom-2: wraps-2 ? wrap-row-1-c2.y + wrap-row-1-c2.height : max(bottom-1, wrap-row-1-c2.y + wrap-row-1-c2.height);
+                property <length> bottom-3: wraps-3 ? wrap-row-1-c3.y + wrap-row-1-c3.height : max(bottom-2, wrap-row-1-c3.y + wrap-row-1-c3.height);
+                property <length> bottom-4: wraps-4 ? wrap-row-1-c4.y + wrap-row-1-c4.height : max(bottom-3, wrap-row-1-c4.y + wrap-row-1-c4.height);
+                preferred-height: bottom-4;
+                wrap-row-1-c0 := VerticalLayout {
                     alignment: start;
-                    VerticalLayout {
-                        alignment: start;
-                        Badge {
-                            label: "Solid";
-                            variant: BadgeVariant.solid;
-                        }
+                    x: 0px;
+                    y: 0px;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Badge {
+                        label: "Solid";
+                        variant: BadgeVariant.solid;
                     }
-                    VerticalLayout {
-                        alignment: start;
-                        Badge {
-                            label: "Outline";
-                            variant: BadgeVariant.outline;
-                        }
+                }
+                wrap-row-1-c1 := VerticalLayout {
+                    alignment: start;
+                    x: wraps-1 ? 0px : wrap-row-1-c0.x + wrap-row-1-c0.width + 12px;
+                    y: wraps-1 ? bottom-0 + 12px : wrap-row-1-c0.y;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Badge {
+                        label: "Outline";
+                        variant: BadgeVariant.outline;
                     }
-                    VerticalLayout {
-                        alignment: start;
-                        Badge {
-                            label: "Soft";
-                            variant: BadgeVariant.soft;
-                        }
+                }
+                wrap-row-1-c2 := VerticalLayout {
+                    alignment: start;
+                    x: wraps-2 ? 0px : wrap-row-1-c1.x + wrap-row-1-c1.width + 12px;
+                    y: wraps-2 ? bottom-1 + 12px : wrap-row-1-c1.y;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Badge {
+                        label: "Soft";
+                        variant: BadgeVariant.soft;
                     }
-                    VerticalLayout {
-                        alignment: start;
-                        Badge {
-                            label: "Subtle";
-                            variant: BadgeVariant.subtle;
-                        }
+                }
+                wrap-row-1-c3 := VerticalLayout {
+                    alignment: start;
+                    x: wraps-3 ? 0px : wrap-row-1-c2.x + wrap-row-1-c2.width + 12px;
+                    y: wraps-3 ? bottom-2 + 12px : wrap-row-1-c2.y;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Badge {
+                        label: "Subtle";
+                        variant: BadgeVariant.subtle;
                     }
-                    VerticalLayout {
-                        alignment: start;
-                        Badge {
-                            label: "Ghost";
-                            variant: BadgeVariant.ghost;
-                        }
+                }
+                wrap-row-1-c4 := VerticalLayout {
+                    alignment: start;
+                    x: wraps-4 ? 0px : wrap-row-1-c3.x + wrap-row-1-c3.width + 12px;
+                    y: wraps-4 ? bottom-3 + 12px : wrap-row-1-c3.y;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Badge {
+                        label: "Ghost";
+                        variant: BadgeVariant.ghost;
                     }
                 }
             }
         }
-        HorizontalLayout {
+        VerticalLayout {
+            spacing: 6px;
             alignment: start;
-            VerticalLayout {
-                spacing: 6px;
-                alignment: start;
-                Text {
-                    text: "colors";
-                    max-height: Tokens.type-caption-line-height;
-                    min-height: Tokens.type-caption-line-height;
-                    font-family: Tokens.type-caption-family;
-                    font-size: Tokens.type-caption-size;
-                    line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
-                    font-weight: Tokens.type-caption-weight;
-                    color: Tokens.text-muted;
-                }
-                HorizontalLayout {
-                    spacing: 12px;
+            Text {
+                text: "colors";
+                max-height: Tokens.type-caption-line-height;
+                min-height: Tokens.type-caption-line-height;
+                font-family: Tokens.type-caption-family;
+                font-size: Tokens.type-caption-size;
+                line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
+                font-weight: Tokens.type-caption-weight;
+                color: Tokens.text-muted;
+            }
+            Rectangle {
+                property <bool> wraps-1: wrap-row-2-c0.x + wrap-row-2-c0.width + 12px + wrap-row-2-c1.width > self.width;
+                property <bool> wraps-2: wrap-row-2-c1.x + wrap-row-2-c1.width + 12px + wrap-row-2-c2.width > self.width;
+                property <bool> wraps-3: wrap-row-2-c2.x + wrap-row-2-c2.width + 12px + wrap-row-2-c3.width > self.width;
+                property <bool> wraps-4: wrap-row-2-c3.x + wrap-row-2-c3.width + 12px + wrap-row-2-c4.width > self.width;
+                property <bool> wraps-5: wrap-row-2-c4.x + wrap-row-2-c4.width + 12px + wrap-row-2-c5.width > self.width;
+                property <length> bottom-0: wrap-row-2-c0.height;
+                property <length> bottom-1: wraps-1 ? wrap-row-2-c1.y + wrap-row-2-c1.height : max(bottom-0, wrap-row-2-c1.y + wrap-row-2-c1.height);
+                property <length> bottom-2: wraps-2 ? wrap-row-2-c2.y + wrap-row-2-c2.height : max(bottom-1, wrap-row-2-c2.y + wrap-row-2-c2.height);
+                property <length> bottom-3: wraps-3 ? wrap-row-2-c3.y + wrap-row-2-c3.height : max(bottom-2, wrap-row-2-c3.y + wrap-row-2-c3.height);
+                property <length> bottom-4: wraps-4 ? wrap-row-2-c4.y + wrap-row-2-c4.height : max(bottom-3, wrap-row-2-c4.y + wrap-row-2-c4.height);
+                property <length> bottom-5: wraps-5 ? wrap-row-2-c5.y + wrap-row-2-c5.height : max(bottom-4, wrap-row-2-c5.y + wrap-row-2-c5.height);
+                preferred-height: bottom-5;
+                wrap-row-2-c0 := VerticalLayout {
                     alignment: start;
-                    VerticalLayout {
-                        alignment: start;
-                        Badge {
-                            label: "Primary";
-                            color: UiPalette.primary;
-                        }
+                    x: 0px;
+                    y: 0px;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Badge {
+                        label: "Primary";
+                        color: UiPalette.primary;
                     }
-                    VerticalLayout {
-                        alignment: start;
-                        Badge {
-                            label: "Neutral";
-                            color: UiPalette.neutral;
-                        }
+                }
+                wrap-row-2-c1 := VerticalLayout {
+                    alignment: start;
+                    x: wraps-1 ? 0px : wrap-row-2-c0.x + wrap-row-2-c0.width + 12px;
+                    y: wraps-1 ? bottom-0 + 12px : wrap-row-2-c0.y;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Badge {
+                        label: "Neutral";
+                        color: UiPalette.neutral;
                     }
-                    VerticalLayout {
-                        alignment: start;
-                        Badge {
-                            label: "Info";
-                            color: UiPalette.info;
-                        }
+                }
+                wrap-row-2-c2 := VerticalLayout {
+                    alignment: start;
+                    x: wraps-2 ? 0px : wrap-row-2-c1.x + wrap-row-2-c1.width + 12px;
+                    y: wraps-2 ? bottom-1 + 12px : wrap-row-2-c1.y;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Badge {
+                        label: "Info";
+                        color: UiPalette.info;
                     }
-                    VerticalLayout {
-                        alignment: start;
-                        Badge {
-                            label: "Success";
-                            color: UiPalette.success;
-                        }
+                }
+                wrap-row-2-c3 := VerticalLayout {
+                    alignment: start;
+                    x: wraps-3 ? 0px : wrap-row-2-c2.x + wrap-row-2-c2.width + 12px;
+                    y: wraps-3 ? bottom-2 + 12px : wrap-row-2-c2.y;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Badge {
+                        label: "Success";
+                        color: UiPalette.success;
                     }
-                    VerticalLayout {
-                        alignment: start;
-                        Badge {
-                            label: "Warning";
-                            color: UiPalette.warning;
-                        }
+                }
+                wrap-row-2-c4 := VerticalLayout {
+                    alignment: start;
+                    x: wraps-4 ? 0px : wrap-row-2-c3.x + wrap-row-2-c3.width + 12px;
+                    y: wraps-4 ? bottom-3 + 12px : wrap-row-2-c3.y;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Badge {
+                        label: "Warning";
+                        color: UiPalette.warning;
                     }
-                    VerticalLayout {
-                        alignment: start;
-                        Badge {
-                            label: "Error";
-                            color: UiPalette.error;
-                        }
+                }
+                wrap-row-2-c5 := VerticalLayout {
+                    alignment: start;
+                    x: wraps-5 ? 0px : wrap-row-2-c4.x + wrap-row-2-c4.width + 12px;
+                    y: wraps-5 ? bottom-4 + 12px : wrap-row-2-c4.y;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Badge {
+                        label: "Error";
+                        color: UiPalette.error;
                     }
                 }
             }
         }
-        HorizontalLayout {
+        VerticalLayout {
+            spacing: 6px;
             alignment: start;
-            VerticalLayout {
-                spacing: 6px;
-                alignment: start;
-                Text {
-                    text: "sizes";
-                    max-height: Tokens.type-caption-line-height;
-                    min-height: Tokens.type-caption-line-height;
-                    font-family: Tokens.type-caption-family;
-                    font-size: Tokens.type-caption-size;
-                    line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
-                    font-weight: Tokens.type-caption-weight;
-                    color: Tokens.text-muted;
-                }
-                HorizontalLayout {
-                    spacing: 12px;
+            Text {
+                text: "sizes";
+                max-height: Tokens.type-caption-line-height;
+                min-height: Tokens.type-caption-line-height;
+                font-family: Tokens.type-caption-family;
+                font-size: Tokens.type-caption-size;
+                line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
+                font-weight: Tokens.type-caption-weight;
+                color: Tokens.text-muted;
+            }
+            Rectangle {
+                property <bool> wraps-1: wrap-row-3-c0.x + wrap-row-3-c0.width + 12px + wrap-row-3-c1.width > self.width;
+                property <bool> wraps-2: wrap-row-3-c1.x + wrap-row-3-c1.width + 12px + wrap-row-3-c2.width > self.width;
+                property <bool> wraps-3: wrap-row-3-c2.x + wrap-row-3-c2.width + 12px + wrap-row-3-c3.width > self.width;
+                property <bool> wraps-4: wrap-row-3-c3.x + wrap-row-3-c3.width + 12px + wrap-row-3-c4.width > self.width;
+                property <length> bottom-0: wrap-row-3-c0.height;
+                property <length> bottom-1: wraps-1 ? wrap-row-3-c1.y + wrap-row-3-c1.height : max(bottom-0, wrap-row-3-c1.y + wrap-row-3-c1.height);
+                property <length> bottom-2: wraps-2 ? wrap-row-3-c2.y + wrap-row-3-c2.height : max(bottom-1, wrap-row-3-c2.y + wrap-row-3-c2.height);
+                property <length> bottom-3: wraps-3 ? wrap-row-3-c3.y + wrap-row-3-c3.height : max(bottom-2, wrap-row-3-c3.y + wrap-row-3-c3.height);
+                property <length> bottom-4: wraps-4 ? wrap-row-3-c4.y + wrap-row-3-c4.height : max(bottom-3, wrap-row-3-c4.y + wrap-row-3-c4.height);
+                preferred-height: bottom-4;
+                wrap-row-3-c0 := VerticalLayout {
                     alignment: start;
-                    VerticalLayout {
-                        alignment: start;
-                        Badge {
-                            label: "Size xs";
-                            size: Size.xs;
-                        }
+                    x: 0px;
+                    y: 0px;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Badge {
+                        label: "Size xs";
+                        size: Size.xs;
                     }
-                    VerticalLayout {
-                        alignment: start;
-                        Badge {
-                            label: "Size sm";
-                            size: Size.sm;
-                        }
+                }
+                wrap-row-3-c1 := VerticalLayout {
+                    alignment: start;
+                    x: wraps-1 ? 0px : wrap-row-3-c0.x + wrap-row-3-c0.width + 12px;
+                    y: wraps-1 ? bottom-0 + 12px : wrap-row-3-c0.y;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Badge {
+                        label: "Size sm";
+                        size: Size.sm;
                     }
-                    VerticalLayout {
-                        alignment: start;
-                        Badge {
-                            label: "Size md";
-                            size: Size.md;
-                        }
+                }
+                wrap-row-3-c2 := VerticalLayout {
+                    alignment: start;
+                    x: wraps-2 ? 0px : wrap-row-3-c1.x + wrap-row-3-c1.width + 12px;
+                    y: wraps-2 ? bottom-1 + 12px : wrap-row-3-c1.y;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Badge {
+                        label: "Size md";
+                        size: Size.md;
                     }
-                    VerticalLayout {
-                        alignment: start;
-                        Badge {
-                            label: "Size lg";
-                            size: Size.lg;
-                        }
+                }
+                wrap-row-3-c3 := VerticalLayout {
+                    alignment: start;
+                    x: wraps-3 ? 0px : wrap-row-3-c2.x + wrap-row-3-c2.width + 12px;
+                    y: wraps-3 ? bottom-2 + 12px : wrap-row-3-c2.y;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Badge {
+                        label: "Size lg";
+                        size: Size.lg;
                     }
-                    VerticalLayout {
-                        alignment: start;
-                        Badge {
-                            label: "Size xl";
-                            size: Size.xl;
-                        }
+                }
+                wrap-row-3-c4 := VerticalLayout {
+                    alignment: start;
+                    x: wraps-4 ? 0px : wrap-row-3-c3.x + wrap-row-3-c3.width + 12px;
+                    y: wraps-4 ? bottom-3 + 12px : wrap-row-3-c3.y;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Badge {
+                        label: "Size xl";
+                        size: Size.xl;
                     }
                 }
             }
         }
-        HorizontalLayout {
+        VerticalLayout {
+            spacing: 6px;
             alignment: start;
-            VerticalLayout {
-                spacing: 6px;
-                alignment: start;
-                Text {
-                    text: "shapes";
-                    max-height: Tokens.type-caption-line-height;
-                    min-height: Tokens.type-caption-line-height;
-                    font-family: Tokens.type-caption-family;
-                    font-size: Tokens.type-caption-size;
-                    line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
-                    font-weight: Tokens.type-caption-weight;
-                    color: Tokens.text-muted;
-                }
-                HorizontalLayout {
-                    spacing: 12px;
+            Text {
+                text: "shapes";
+                max-height: Tokens.type-caption-line-height;
+                min-height: Tokens.type-caption-line-height;
+                font-family: Tokens.type-caption-family;
+                font-size: Tokens.type-caption-size;
+                line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
+                font-weight: Tokens.type-caption-weight;
+                color: Tokens.text-muted;
+            }
+            Rectangle {
+                property <bool> wraps-1: wrap-row-4-c0.x + wrap-row-4-c0.width + 12px + wrap-row-4-c1.width > self.width;
+                property <bool> wraps-2: wrap-row-4-c1.x + wrap-row-4-c1.width + 12px + wrap-row-4-c2.width > self.width;
+                property <length> bottom-0: wrap-row-4-c0.height;
+                property <length> bottom-1: wraps-1 ? wrap-row-4-c1.y + wrap-row-4-c1.height : max(bottom-0, wrap-row-4-c1.y + wrap-row-4-c1.height);
+                property <length> bottom-2: wraps-2 ? wrap-row-4-c2.y + wrap-row-4-c2.height : max(bottom-1, wrap-row-4-c2.y + wrap-row-4-c2.height);
+                preferred-height: bottom-2;
+                wrap-row-4-c0 := VerticalLayout {
                     alignment: start;
-                    VerticalLayout {
-                        alignment: start;
-                        Badge {
-                            label: "Rounded";
-                            shape: BadgeShape.rounded;
-                        }
+                    x: 0px;
+                    y: 0px;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Badge {
+                        label: "Rounded";
+                        shape: BadgeShape.rounded;
                     }
-                    VerticalLayout {
-                        alignment: start;
-                        Badge {
-                            label: "Pill";
-                            shape: BadgeShape.pill;
-                        }
+                }
+                wrap-row-4-c1 := VerticalLayout {
+                    alignment: start;
+                    x: wraps-1 ? 0px : wrap-row-4-c0.x + wrap-row-4-c0.width + 12px;
+                    y: wraps-1 ? bottom-0 + 12px : wrap-row-4-c0.y;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Badge {
+                        label: "Pill";
+                        shape: BadgeShape.pill;
                     }
-                    VerticalLayout {
-                        alignment: start;
-                        Badge {
-                            label: "Square";
-                            shape: BadgeShape.square;
-                        }
+                }
+                wrap-row-4-c2 := VerticalLayout {
+                    alignment: start;
+                    x: wraps-2 ? 0px : wrap-row-4-c1.x + wrap-row-4-c1.width + 12px;
+                    y: wraps-2 ? bottom-1 + 12px : wrap-row-4-c1.y;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Badge {
+                        label: "Square";
+                        shape: BadgeShape.square;
                     }
                 }
             }
         }
-        HorizontalLayout {
+        VerticalLayout {
+            spacing: 6px;
             alignment: start;
-            VerticalLayout {
-                spacing: 6px;
-                alignment: start;
-                Text {
-                    text: "icons";
-                    max-height: Tokens.type-caption-line-height;
-                    min-height: Tokens.type-caption-line-height;
-                    font-family: Tokens.type-caption-family;
-                    font-size: Tokens.type-caption-size;
-                    line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
-                    font-weight: Tokens.type-caption-weight;
-                    color: Tokens.text-muted;
-                }
-                HorizontalLayout {
-                    spacing: 12px;
+            Text {
+                text: "icons";
+                max-height: Tokens.type-caption-line-height;
+                min-height: Tokens.type-caption-line-height;
+                font-family: Tokens.type-caption-family;
+                font-size: Tokens.type-caption-size;
+                line-height-factor: UiText.line-height-factor(Tokens.type-caption-line-height, Tokens.type-caption-size);
+                font-weight: Tokens.type-caption-weight;
+                color: Tokens.text-muted;
+            }
+            Rectangle {
+                property <bool> wraps-1: wrap-row-5-c0.x + wrap-row-5-c0.width + 12px + wrap-row-5-c1.width > self.width;
+                property <bool> wraps-2: wrap-row-5-c1.x + wrap-row-5-c1.width + 12px + wrap-row-5-c2.width > self.width;
+                property <length> bottom-0: wrap-row-5-c0.height;
+                property <length> bottom-1: wraps-1 ? wrap-row-5-c1.y + wrap-row-5-c1.height : max(bottom-0, wrap-row-5-c1.y + wrap-row-5-c1.height);
+                property <length> bottom-2: wraps-2 ? wrap-row-5-c2.y + wrap-row-5-c2.height : max(bottom-1, wrap-row-5-c2.y + wrap-row-5-c2.height);
+                preferred-height: bottom-2;
+                wrap-row-5-c0 := VerticalLayout {
                     alignment: start;
-                    VerticalLayout {
-                        alignment: start;
-                        Badge {
-                            label: "Leading icon";
-                            leading-icon: "rocket";
-                        }
+                    x: 0px;
+                    y: 0px;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Badge {
+                        label: "Leading icon";
+                        leading-icon: "rocket";
                     }
-                    VerticalLayout {
-                        alignment: start;
-                        Badge {
-                            label: "Trailing icon";
-                            trailing-icon: "arrow-right";
-                        }
+                }
+                wrap-row-5-c1 := VerticalLayout {
+                    alignment: start;
+                    x: wraps-1 ? 0px : wrap-row-5-c0.x + wrap-row-5-c0.width + 12px;
+                    y: wraps-1 ? bottom-0 + 12px : wrap-row-5-c0.y;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Badge {
+                        label: "Trailing icon";
+                        trailing-icon: "arrow-right";
                     }
-                    VerticalLayout {
-                        alignment: start;
-                        Badge {
-                            label: "Both icons";
-                            leading-icon: "star";
-                            trailing-icon: "check";
-                        }
+                }
+                wrap-row-5-c2 := VerticalLayout {
+                    alignment: start;
+                    x: wraps-2 ? 0px : wrap-row-5-c1.x + wrap-row-5-c1.width + 12px;
+                    y: wraps-2 ? bottom-1 + 12px : wrap-row-5-c1.y;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
+                    Badge {
+                        label: "Both icons";
+                        leading-icon: "star";
+                        trailing-icon: "check";
                     }
                 }
             }
