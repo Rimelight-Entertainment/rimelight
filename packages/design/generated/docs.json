@@ -26312,11 +26312,32 @@
         "dark": "#121316E6"
       }
     },
+    "extension.media.stage-control-active": {
+      "$type": "color",
+      "$value": {
+        "light": "#FFFFFF33",
+        "dark": "#FFFFFF33"
+      }
+    },
     "extension.media.stage-control-hover": {
       "$type": "color",
       "$value": {
         "light": "#FFFFFF22",
         "dark": "#FFFFFF22"
+      }
+    },
+    "extension.media.stage-control-pressed": {
+      "$type": "color",
+      "$value": {
+        "light": "#FFFFFF2A",
+        "dark": "#FFFFFF2A"
+      }
+    },
+    "extension.media.stage-scrim": {
+      "$type": "color",
+      "$value": {
+        "light": "#00000060",
+        "dark": "#00000060"
       }
     },
     "extension.media.text-on-stage": {

@@ -239,6 +239,9 @@
   --rl-extension-media-stage: light-dark(#1b1e24, #0a0c10);
   --rl-extension-media-stage-bar: light-dark(#121316e6, #121316e6);
   --rl-extension-media-stage-control-hover: light-dark(#ffffff22, #ffffff22);
+  --rl-extension-media-stage-control-pressed: light-dark(#ffffff2a, #ffffff2a);
+  --rl-extension-media-stage-control-active: light-dark(#ffffff33, #ffffff33);
+  --rl-extension-media-stage-scrim: light-dark(#00000060, #00000060);
   --rl-extension-media-text-on-stage: light-dark(#f2f1ee, #f2f1ee);
   --rl-extension-media-record: light-dark(#e5484d, #e5484d);
   --rl-extension-file-kind-picture: light-dark(#7dd3fc, #7dd3fc);
@@ -928,6 +931,9 @@
   --rl-extension-media-stage: light-dark(#1b1e24, #0a0c10);
   --rl-extension-media-stage-bar: light-dark(#121316e6, #121316e6);
   --rl-extension-media-stage-control-hover: light-dark(#ffffff22, #ffffff22);
+  --rl-extension-media-stage-control-pressed: light-dark(#ffffff2a, #ffffff2a);
+  --rl-extension-media-stage-control-active: light-dark(#ffffff33, #ffffff33);
+  --rl-extension-media-stage-scrim: light-dark(#00000060, #00000060);
   --rl-extension-media-text-on-stage: light-dark(#f2f1ee, #f2f1ee);
   --rl-extension-media-record: light-dark(#e5484d, #e5484d);
   --rl-extension-file-kind-picture: light-dark(#7dd3fc, #7dd3fc);
@@ -1373,6 +1379,9 @@
   --rl-extension-media-stage: light-dark(#1b1e24, #0a0c10);
   --rl-extension-media-stage-bar: light-dark(#121316e6, #121316e6);
   --rl-extension-media-stage-control-hover: light-dark(#ffffff22, #ffffff22);
+  --rl-extension-media-stage-control-pressed: light-dark(#ffffff2a, #ffffff2a);
+  --rl-extension-media-stage-control-active: light-dark(#ffffff33, #ffffff33);
+  --rl-extension-media-stage-scrim: light-dark(#00000060, #00000060);
   --rl-extension-media-text-on-stage: light-dark(#f2f1ee, #f2f1ee);
   --rl-extension-media-record: light-dark(#e5484d, #e5484d);
   --rl-extension-file-kind-picture: light-dark(#7dd3fc, #7dd3fc);

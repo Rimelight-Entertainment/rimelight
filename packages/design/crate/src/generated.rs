@@ -603,6 +603,9 @@ pub mod tokens {
             pub const MEDIA_STAGE: Rgba = Rgba { r: 27, g: 30, b: 36, a: 255 };
             pub const MEDIA_STAGE_BAR: Rgba = Rgba { r: 18, g: 19, b: 22, a: 230 };
             pub const MEDIA_STAGE_CONTROL_HOVER: Rgba = Rgba { r: 255, g: 255, b: 255, a: 34 };
+            pub const MEDIA_STAGE_CONTROL_PRESSED: Rgba = Rgba { r: 255, g: 255, b: 255, a: 42 };
+            pub const MEDIA_STAGE_CONTROL_ACTIVE: Rgba = Rgba { r: 255, g: 255, b: 255, a: 51 };
+            pub const MEDIA_STAGE_SCRIM: Rgba = Rgba { r: 0, g: 0, b: 0, a: 96 };
             pub const MEDIA_TEXT_ON_STAGE: Rgba = Rgba { r: 242, g: 241, b: 238, a: 255 };
             pub const MEDIA_RECORD: Rgba = Rgba { r: 229, g: 72, b: 77, a: 255 };
             pub const FILE_KIND_PICTURE: Rgba = Rgba { r: 125, g: 211, b: 252, a: 255 };
@@ -631,6 +634,9 @@ pub mod tokens {
             pub const MEDIA_STAGE: Rgba = Rgba { r: 10, g: 12, b: 16, a: 255 };
             pub const MEDIA_STAGE_BAR: Rgba = Rgba { r: 18, g: 19, b: 22, a: 230 };
             pub const MEDIA_STAGE_CONTROL_HOVER: Rgba = Rgba { r: 255, g: 255, b: 255, a: 34 };
+            pub const MEDIA_STAGE_CONTROL_PRESSED: Rgba = Rgba { r: 255, g: 255, b: 255, a: 42 };
+            pub const MEDIA_STAGE_CONTROL_ACTIVE: Rgba = Rgba { r: 255, g: 255, b: 255, a: 51 };
+            pub const MEDIA_STAGE_SCRIM: Rgba = Rgba { r: 0, g: 0, b: 0, a: 96 };
             pub const MEDIA_TEXT_ON_STAGE: Rgba = Rgba { r: 242, g: 241, b: 238, a: 255 };
             pub const MEDIA_RECORD: Rgba = Rgba { r: 229, g: 72, b: 77, a: 255 };
             pub const FILE_KIND_PICTURE: Rgba = Rgba { r: 125, g: 211, b: 252, a: 255 };

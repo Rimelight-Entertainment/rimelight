@@ -639,6 +639,11 @@
         "disabled-border": "color.disabled.border",
         "disabled-fill": "color.disabled.fill",
         "disabled-text": "color.disabled.text",
+        "stage-ink": "extension.media.text-on-stage",
+        "stage-hover": "extension.media.stage-control-hover",
+        "stage-pressed": "extension.media.stage-control-pressed",
+        "stage-active": "extension.media.stage-control-active",
+        "stage-scrim": "extension.media.stage-scrim",
         "selection": "color.selection",
         "scrim": "color.scrim",
         "on-scrim": "color.on-scrim"
