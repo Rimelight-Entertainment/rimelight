@@ -52,6 +52,9 @@ const GEOMETRY_TOLERANCE_PX = 1;
 const COLOUR_DELTA_E = 3;
 /** pixelmatch colour distance threshold (0 to 1). Anti-aliasing is ignored by includeAA: false. */
 const PIXEL_THRESHOLD = 0.1;
+/** Colour: the limit for the box average of a text part. Chrome draws light text on a dark ground about 30% heavier than Slint
+ * does (its gamma), which moves the average by up to ΔE 6; a wrong colour moves it by 30 or more. */
+const TEXT_COLOUR_DELTA_E = 8;
 
 interface Thresholds {
   schema: 1;
@@ -146,12 +149,17 @@ function isTextPart(name: string, component: string): boolean {
   return TEXT_PARTS.has(base) || (base === "root" && TEXT_ROOT_COMPONENTS.has(component));
 }
 
-/** The mean colour of a part's box (composited over white), whole pixels only. */
+/**
+ * The mean colour of a part's box grown by 2 px on every side (composited over white), whole pixels only. The box is
+ * grown so that a glyph row that sits half a pixel in or out of it (the web has fractional boxes, Slint whole ones) counts
+ * in both captures.
+ */
 function averageColour(image: Decoded, origin: { x: number; y: number }, box: Box): Rgb {
-  const x0 = Math.max(0, Math.round(origin.x + box.x));
-  const y0 = Math.max(0, Math.round(origin.y + box.y));
-  const x1 = Math.min(image.width, Math.round(origin.x + box.x + box.w));
-  const y1 = Math.min(image.height, Math.round(origin.y + box.y + box.h));
+  const grow = 2;
+  const x0 = Math.max(0, Math.round(origin.x + box.x) - grow);
+  const y0 = Math.max(0, Math.round(origin.y + box.y) - grow);
+  const x1 = Math.min(image.width, Math.round(origin.x + box.x + box.w) + grow);
+  const y1 = Math.min(image.height, Math.round(origin.y + box.y + box.h) + grow);
   const sum: Rgb = [0, 0, 0];
   let count = 0;
   for (let y = y0; y < y1; y++) {
@@ -349,7 +357,7 @@ async function comparePending(
         averageColour(nativeImage, nativeOrigin, native.parts[part]!),
       );
       maxDeltaE = Math.max(maxDeltaE, delta);
-      if (delta > COLOUR_DELTA_E)
+      if (delta > TEXT_COLOUR_DELTA_E)
         pending.colour.failures.push({ part, point: "average", deltaE: round(delta) });
       continue;
     }

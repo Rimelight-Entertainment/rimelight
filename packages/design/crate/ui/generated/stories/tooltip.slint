@@ -155,7 +155,7 @@ export component TooltipStory inherits VerticalLayout {
                     alignment: start;
                     Tooltip {
                         body: "Tooltip content";
-                        trigger << Button {
+                        trigger << forced-focus-1 := Button {
                             label: "Trigger";
                             variant: ButtonVariant.outline;
                         }
