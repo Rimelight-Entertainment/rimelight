@@ -48,7 +48,6 @@ export function getErrorStatus(error: unknown): number {
  * True in Vite dev builds. Error details (message + stack) are only shown when this is true.
  */
 export function isDevEnvironment(): boolean {
-  // Vite injects `import.meta.env` at build time; its type is not declared in this package.
-  const env: { DEV?: boolean } | undefined = (import.meta as { env?: { DEV?: boolean } }).env;
-  return env?.DEV === true;
+  // Read as `import.meta.env`, never by passing `import.meta` around, so the build can replace it.
+  return import.meta.env.DEV === true;
 }

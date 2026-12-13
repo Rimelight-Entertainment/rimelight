@@ -26,7 +26,7 @@ import {
 import { defineShortcuts } from "../../shortcuts";
 import { uiT } from "../../locale";
 
-const isDev = (import.meta as ImportMeta & { env?: { DEV?: boolean } }).env?.DEV === true;
+const isDev = import.meta.env.DEV === true;
 
 const OMIT_KEYS = [
   "cols",
