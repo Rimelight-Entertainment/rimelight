@@ -36,7 +36,7 @@ export const security = (): MiddlewareHandler => async (c, next) => {
   const isDev =
     typeof process !== "undefined" && process.env?.["NODE_ENV"]
       ? process.env["NODE_ENV"] === "development"
-      : typeof import.meta !== "undefined" && Boolean((import.meta as any).env?.DEV);
+      : Boolean(import.meta.env?.DEV);
   const { path } = c.req;
 
   interface RewriterEl {

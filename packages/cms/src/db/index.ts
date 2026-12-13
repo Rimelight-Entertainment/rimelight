@@ -91,9 +91,8 @@ export function getCmsDb(options: ResolveDbOptions = {}, c?: any): CmsDbInstance
       (typeof process !== "undefined"
         ? process.env?.["HYPERDRIVE_URL"] || process.env?.["DATABASE_URL"]
         : undefined) ||
-      (typeof import.meta !== "undefined"
-        ? (import.meta as any).env?.["HYPERDRIVE_URL"] || (import.meta as any).env?.["DATABASE_URL"]
-        : undefined);
+      import.meta.env?.["HYPERDRIVE_URL"] ||
+      import.meta.env?.["DATABASE_URL"];
 
     if (typeof envUrl === "string" && envUrl.trim().length > 0) {
       // Per request: postgres-js holds socket state. Hyperdrive pools the connections.

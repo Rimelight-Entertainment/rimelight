@@ -2,9 +2,7 @@ import { type Component } from "solid-js";
 
 export const Turnstile: Component = () => {
   const siteKey =
-    (import.meta as any).env?.["VITE_TURNSTILE_SITE_KEY"] ||
-    (import.meta as any).env?.["TURNSTILE_SITE_KEY"] ||
-    "";
+    import.meta.env["VITE_TURNSTILE_SITE_KEY"] || import.meta.env["TURNSTILE_SITE_KEY"] || "";
 
   if (!siteKey) return null;
 

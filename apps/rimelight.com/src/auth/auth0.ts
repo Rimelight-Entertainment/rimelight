@@ -41,7 +41,7 @@ export interface UserSession {
  * are available at module load time.
  */
 export function ambientEnv(): Record<string, string | undefined> {
-  const fromVite = ((import.meta as any).env ?? {}) as Record<string, string | undefined>;
+  const fromVite: Record<string, string | undefined> = import.meta.env ?? {};
   const fromProcess =
     typeof process !== "undefined" ? (process.env as Record<string, string | undefined>) : {};
   const merged: Record<string, string | undefined> = { ...fromVite };
