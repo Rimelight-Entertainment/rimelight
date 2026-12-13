@@ -2,10 +2,10 @@
   "schema": 1,
   "stories": {
     "components/avatar": {
-      "image": 0.01
+      "image": 0.006
     },
     "components/avatar-group": {
-      "image": 0.02
+      "image": 0.016
     },
     "components/badge": {
       "image": 0.13
@@ -14,16 +14,16 @@
       "image": 0.196
     },
     "components/chip": {
-      "image": 0.019
+      "image": 0.016
     },
     "components/kbd": {
-      "image": 0.016
+      "image": 0.007
     },
     "components/label": {
       "image": 0.006
     },
     "components/link": {
-      "image": 0.011
+      "image": 0.006
     },
     "components/meter": {
       "image": 0.001
@@ -32,10 +32,10 @@
       "image": 0.012
     },
     "components/separator": {
-      "image": 0.006
+      "image": 0.003
     },
     "components/skeleton": {
-      "image": 0.002
+      "image": 0.001
     },
     "components/spinner": {
       "image": 0.002
