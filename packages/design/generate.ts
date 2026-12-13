@@ -3358,6 +3358,9 @@ function iconOutput(): Map<string, string> {
   const arms: Array<[string, string]> = bare.map((b) => [qualify(b), b]);
   for (const [alias, target] of Object.entries(ICON_ALIASES))
     arms.push([alias, target.split(":")[1]!]);
+  // A bare name that is not an alias is a Lucide name, as on the web (`book-open` is `lucide:book-open`).
+  for (const b of bare)
+    if (qualify(b).startsWith("lucide:") && !(b in ICON_ALIASES)) arms.push([b, b]);
   arms.sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
   const branches = arms.map(
     ([key, prop]) => `        if (name == ${JSON.stringify(key)}) { return ${prop}; }`,

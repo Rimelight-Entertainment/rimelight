@@ -308,48 +308,160 @@ export global Icons {
     out property <image> zoom-out: @image-url("icons/zoom-out.svg");
 
     public pure function icon-for(name: string) -> image {
+        if (name == "activity") { return activity; }
         if (name == "align-left") { return align-left; }
+        if (name == "app-window") { return app-window; }
+        if (name == "archive") { return archive; }
         if (name == "arrow-down") { return arrow-down; }
+        if (name == "arrow-down-a-z") { return arrow-down-a-z; }
+        if (name == "arrow-down-left") { return arrow-down-left; }
         if (name == "arrow-left") { return arrow-left; }
+        if (name == "arrow-left-right") { return arrow-left-right; }
         if (name == "arrow-right") { return arrow-right; }
         if (name == "arrow-up") { return arrow-up; }
+        if (name == "at-sign") { return at-sign; }
+        if (name == "audio-lines") { return audio-lines; }
+        if (name == "ban") { return ban; }
+        if (name == "banknote") { return banknote; }
         if (name == "bell") { return bell; }
+        if (name == "book-marked") { return book-marked; }
+        if (name == "book-open") { return book-open; }
+        if (name == "book-user") { return book-user; }
+        if (name == "bookmark") { return bookmark; }
+        if (name == "bot") { return bot; }
+        if (name == "box") { return box; }
+        if (name == "boxes") { return boxes; }
+        if (name == "briefcase") { return briefcase; }
+        if (name == "briefcase-business") { return briefcase-business; }
+        if (name == "bring-to-front") { return bring-to-front; }
+        if (name == "brush") { return brush; }
+        if (name == "bug") { return bug; }
+        if (name == "building") { return building; }
+        if (name == "building-complex") { return building-complex; }
+        if (name == "calendar") { return calendar; }
+        if (name == "calendar-check") { return calendar-check; }
+        if (name == "calendar-days") { return calendar-days; }
+        if (name == "calendar-plus") { return calendar-plus; }
+        if (name == "calendar-range") { return calendar-range; }
+        if (name == "camera") { return camera; }
+        if (name == "captions") { return captions; }
+        if (name == "cast") { return cast; }
+        if (name == "chart-column") { return chart-column; }
+        if (name == "chart-no-axes-gantt") { return chart-no-axes-gantt; }
+        if (name == "chart-pie") { return chart-pie; }
         if (name == "check") { return check; }
         if (name == "chevron-down") { return chevron-down; }
         if (name == "chevron-left") { return chevron-left; }
         if (name == "chevron-right") { return chevron-right; }
+        if (name == "chevron-up") { return chevron-up; }
         if (name == "chevrons-left") { return chevrons-left; }
         if (name == "chevrons-right") { return chevrons-right; }
         if (name == "chevrons-up-down") { return chevrons-up-down; }
+        if (name == "circle") { return circle; }
         if (name == "circle-alert") { return circle-alert; }
         if (name == "circle-check") { return circle-check; }
+        if (name == "circle-dot") { return circle-dot; }
+        if (name == "circle-question-mark") { return circle-question-mark; }
+        if (name == "circle-x") { return circle-x; }
+        if (name == "clipboard-check") { return clipboard-check; }
+        if (name == "clipboard-list") { return clipboard-list; }
         if (name == "clock") { return clock; }
+        if (name == "cloud") { return cloud; }
         if (name == "cloud-upload") { return cloud-upload; }
         if (name == "columns") { return columns-2; }
+        if (name == "columns-2") { return columns-2; }
+        if (name == "compass") { return compass; }
+        if (name == "concierge-bell") { return concierge-bell; }
+        if (name == "contact") { return contact; }
         if (name == "copy") { return copy; }
+        if (name == "copy-plus") { return copy-plus; }
+        if (name == "credit-card") { return credit-card; }
+        if (name == "crop") { return crop; }
+        if (name == "database") { return database; }
+        if (name == "diamond") { return diamond; }
+        if (name == "disc") { return disc; }
+        if (name == "door-open") { return door-open; }
         if (name == "download") { return download; }
+        if (name == "dumbbell") { return dumbbell; }
+        if (name == "ellipsis") { return ellipsis; }
         if (name == "ellipsis-vertical") { return ellipsis-vertical; }
+        if (name == "eraser") { return eraser; }
         if (name == "external-link") { return external-link; }
+        if (name == "eye") { return eye; }
+        if (name == "eye-off") { return eye-off; }
         if (name == "fast-forward") { return fast-forward; }
+        if (name == "file-chart-column") { return file-chart-column; }
+        if (name == "file-chart-line") { return file-chart-line; }
+        if (name == "file-check") { return file-check; }
+        if (name == "file-code") { return file-code; }
         if (name == "file-json") { return file-json; }
+        if (name == "file-pen") { return file-pen; }
+        if (name == "file-pen-line") { return file-pen-line; }
+        if (name == "file-plus") { return file-plus; }
         if (name == "file-question") { return file-question-mark; }
         if (name == "file-question-mark") { return file-question-mark; }
         if (name == "file-spreadsheet") { return file-spreadsheet; }
+        if (name == "file-text") { return file-text; }
+        if (name == "film") { return film; }
+        if (name == "flag") { return flag; }
+        if (name == "flip-horizontal-2") { return flip-horizontal-2; }
+        if (name == "flip-vertical-2") { return flip-vertical-2; }
+        if (name == "folder") { return folder; }
+        if (name == "folder-kanban") { return folder-kanban; }
+        if (name == "folder-open") { return folder-open; }
+        if (name == "folder-plus") { return folder-plus; }
+        if (name == "folder-search") { return folder-search; }
+        if (name == "folders") { return folders; }
+        if (name == "frame") { return frame; }
+        if (name == "fullscreen") { return fullscreen; }
+        if (name == "funnel") { return funnel; }
+        if (name == "gamepad-2") { return gamepad-2; }
         if (name == "gauge") { return gauge; }
+        if (name == "gift") { return gift; }
+        if (name == "git-branch") { return git-branch; }
+        if (name == "git-merge") { return git-merge; }
+        if (name == "git-pull-request") { return git-pull-request; }
         if (name == "globe") { return globe; }
+        if (name == "graduation-cap") { return graduation-cap; }
+        if (name == "grid-3x3") { return grid-3x3; }
         if (name == "grip-horizontal") { return grip-horizontal; }
         if (name == "grip-vertical") { return grip-vertical; }
+        if (name == "hand") { return hand; }
+        if (name == "hand-coins") { return hand-coins; }
+        if (name == "handshake") { return handshake; }
         if (name == "hard-drive") { return hard-drive; }
+        if (name == "hash") { return hash; }
+        if (name == "headset") { return headset; }
+        if (name == "heart") { return heart; }
+        if (name == "heart-handshake") { return heart-handshake; }
+        if (name == "highlighter") { return highlighter; }
         if (name == "house") { return house; }
+        if (name == "id-card") { return id-card; }
         if (name == "image") { return image; }
+        if (name == "image-plus") { return image-plus; }
         if (name == "image-upscale") { return image-upscale; }
         if (name == "inbox") { return inbox; }
+        if (name == "indent-increase") { return indent-increase; }
         if (name == "info") { return info; }
+        if (name == "kanban") { return kanban; }
+        if (name == "key-round") { return key-round; }
+        if (name == "keyboard") { return keyboard; }
+        if (name == "landmark") { return landmark; }
+        if (name == "languages") { return languages; }
         if (name == "laptop") { return laptop; }
+        if (name == "lasso") { return lasso; }
         if (name == "layers") { return layers; }
+        if (name == "layout-dashboard") { return layout-dashboard; }
+        if (name == "layout-panel-top") { return layout-panel-top; }
+        if (name == "link") { return link; }
         if (name == "list") { return list; }
+        if (name == "list-checks") { return list-checks; }
+        if (name == "list-todo") { return list-todo; }
+        if (name == "list-tree") { return list-tree; }
         if (name == "loader-circle") { return loader-circle; }
         if (name == "lock") { return lock; }
+        if (name == "lock-open") { return lock-open; }
+        if (name == "log-out") { return log-out; }
         if (name == "lucide:activity") { return activity; }
         if (name == "lucide:align-left") { return align-left; }
         if (name == "lucide:app-window") { return app-window; }
@@ -633,14 +745,59 @@ export global Icons {
         if (name == "lucide:zap") { return zap; }
         if (name == "lucide:zoom-in") { return zoom-in; }
         if (name == "lucide:zoom-out") { return zoom-out; }
+        if (name == "mail") { return mail; }
+        if (name == "map") { return map; }
+        if (name == "map-pin") { return map-pin; }
+        if (name == "maximize") { return maximize; }
+        if (name == "megaphone") { return megaphone; }
         if (name == "menu") { return menu; }
+        if (name == "message-circle") { return message-circle; }
+        if (name == "message-square") { return message-square; }
+        if (name == "message-square-reply") { return message-square-reply; }
+        if (name == "messages-square") { return messages-square; }
+        if (name == "mic") { return mic; }
+        if (name == "mic-off") { return mic-off; }
+        if (name == "minimize-2") { return minimize-2; }
         if (name == "minus") { return minus; }
+        if (name == "monitor") { return monitor; }
         if (name == "moon") { return moon; }
+        if (name == "mouse-pointer-2") { return mouse-pointer-2; }
+        if (name == "move") { return move; }
+        if (name == "move-up-right") { return move-up-right; }
+        if (name == "music") { return music; }
+        if (name == "music-2") { return music-2; }
+        if (name == "network") { return network; }
+        if (name == "newspaper") { return newspaper; }
+        if (name == "notebook") { return notebook; }
+        if (name == "notebook-pen") { return notebook-pen; }
+        if (name == "package") { return package; }
+        if (name == "package-check") { return package-check; }
+        if (name == "paint-bucket") { return paint-bucket; }
         if (name == "panel-left") { return panel-left; }
         if (name == "panel-right") { return panel-right; }
+        if (name == "paperclip") { return paperclip; }
         if (name == "pause") { return pause; }
+        if (name == "pen-tool") { return pen-tool; }
+        if (name == "pencil") { return pencil; }
+        if (name == "percent") { return percent; }
+        if (name == "phone-call") { return phone-call; }
+        if (name == "phone-off") { return phone-off; }
+        if (name == "pie-chart") { return pie-chart; }
+        if (name == "pin") { return pin; }
+        if (name == "pipette") { return pipette; }
+        if (name == "plane") { return plane; }
         if (name == "play") { return play; }
+        if (name == "plug") { return plug; }
+        if (name == "plug-zap") { return plug-zap; }
+        if (name == "plus") { return plus; }
+        if (name == "power") { return power; }
+        if (name == "presentation") { return presentation; }
+        if (name == "printer") { return printer; }
         if (name == "quote") { return quote; }
+        if (name == "radio") { return radio; }
+        if (name == "receipt") { return receipt; }
+        if (name == "receipt-text") { return receipt-text; }
+        if (name == "redo-2") { return redo-2; }
         if (name == "repeat") { return repeat; }
         if (name == "repeat-1") { return repeat-1; }
         if (name == "rewind") { return rewind; }
@@ -658,26 +815,81 @@ export global Icons {
         if (name == "rimelight:type-mono") { return type-mono; }
         if (name == "rimelight:type-sans") { return type-sans; }
         if (name == "rimelight:type-serif") { return type-serif; }
+        if (name == "rocket") { return rocket; }
         if (name == "rotate-ccw") { return rotate-ccw; }
+        if (name == "rotate-ccw-clock") { return rotate-ccw-clock; }
         if (name == "rotate-cw") { return rotate-cw; }
+        if (name == "ruler") { return ruler; }
+        if (name == "save") { return save; }
+        if (name == "scale") { return scale; }
+        if (name == "scan") { return scan; }
+        if (name == "school") { return school; }
+        if (name == "scissors") { return scissors; }
+        if (name == "scroll-text") { return scroll-text; }
         if (name == "search") { return search; }
         if (name == "send") { return send; }
+        if (name == "send-to-back") { return send-to-back; }
         if (name == "server-crash") { return server-crash; }
         if (name == "server-off") { return server-off; }
+        if (name == "settings") { return settings; }
         if (name == "share") { return share; }
+        if (name == "share-2") { return share-2; }
+        if (name == "shield") { return shield; }
         if (name == "shield-alert") { return shield-alert; }
+        if (name == "shield-check") { return shield-check; }
+        if (name == "shopping-cart") { return shopping-cart; }
         if (name == "skip-back") { return skip-back; }
         if (name == "skip-forward") { return skip-forward; }
+        if (name == "slash") { return slash; }
+        if (name == "smartphone") { return smartphone; }
         if (name == "sparkles") { return sparkles; }
         if (name == "square") { return square; }
+        if (name == "square-check") { return square-check; }
+        if (name == "square-check-big") { return square-check-big; }
+        if (name == "square-dashed") { return square-dashed; }
+        if (name == "square-stop") { return square-stop; }
+        if (name == "stamp") { return stamp; }
         if (name == "star") { return star; }
+        if (name == "step-back") { return step-back; }
+        if (name == "step-forward") { return step-forward; }
+        if (name == "sticky-note") { return sticky-note; }
         if (name == "sun") { return sun; }
+        if (name == "table-properties") { return table-properties; }
+        if (name == "tag") { return tag; }
+        if (name == "target") { return target; }
+        if (name == "text-wrap") { return text-wrap; }
+        if (name == "thumbs-up") { return thumbs-up; }
+        if (name == "ticket") { return ticket; }
+        if (name == "timer") { return timer; }
+        if (name == "trash") { return trash; }
+        if (name == "tree-palm") { return tree-palm; }
         if (name == "triangle-alert") { return triangle-alert; }
+        if (name == "truck") { return truck; }
+        if (name == "tv") { return tv; }
+        if (name == "type") { return type; }
+        if (name == "undo-2") { return undo-2; }
+        if (name == "upload") { return upload; }
         if (name == "user") { return user; }
+        if (name == "user-check") { return user-check; }
+        if (name == "user-cog") { return user-cog; }
+        if (name == "user-minus") { return user-minus; }
+        if (name == "user-plus") { return user-plus; }
+        if (name == "user-round") { return user-round; }
+        if (name == "user-search") { return user-search; }
+        if (name == "users") { return users; }
+        if (name == "users-round") { return users-round; }
+        if (name == "video") { return video; }
         if (name == "volume-1") { return volume-1; }
         if (name == "volume-2") { return volume-2; }
         if (name == "volume-x") { return volume-x; }
+        if (name == "wallet") { return wallet; }
+        if (name == "warehouse") { return warehouse; }
+        if (name == "webhook") { return webhook; }
+        if (name == "workflow") { return workflow; }
         if (name == "x") { return x; }
+        if (name == "zap") { return zap; }
+        if (name == "zoom-in") { return zoom-in; }
+        if (name == "zoom-out") { return zoom-out; }
         return layout-dashboard;
     }
 }

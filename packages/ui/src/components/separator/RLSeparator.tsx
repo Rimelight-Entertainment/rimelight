@@ -38,7 +38,11 @@ export const RLSeparator: Component<RLSeparatorProps> = (props) => {
       aria-orientation={isDecorative() ? undefined : (props.orientation ?? "horizontal")}
       {...rest}
     >
-      <div class={classes().border} data-slot="border" data-part="border" />
+      {/* The rule halves: the one before the content is absent when the content is at the start, the one after it when the
+          content is at the end (the content is moved there by `order`). */}
+      <Show when={!hasContent() || props.position !== "start"}>
+        <div class={classes().border} data-slot="border" data-part="border" />
+      </Show>
 
       <Show when={hasContent()}>
         <div class={classes().container} data-slot="container" data-part="container">
@@ -70,7 +74,9 @@ export const RLSeparator: Component<RLSeparatorProps> = (props) => {
           </span>
         </div>
 
-        <div class={classes().border} data-slot="border" data-part="border" />
+        <Show when={props.position !== "end"}>
+          <div class={classes().border} data-slot="border" data-part="border" />
+        </Show>
       </Show>
     </Tag>
   );
