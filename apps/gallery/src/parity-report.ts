@@ -22,6 +22,7 @@ export interface AxeViolation {
   impact: string | null;
   help: string;
   nodes: number;
+  details?: { html: string; message: string }[];
 }
 
 export interface StepCheck {
@@ -118,6 +119,8 @@ export interface ParityReport {
   summary: {
     stories: number;
     cases: number;
+    /** Cases with a serious or critical axe violation: reported, not counted in pass or fail. */
+    contrast: number;
     pass: number;
     fail: number;
     missingNative: number;

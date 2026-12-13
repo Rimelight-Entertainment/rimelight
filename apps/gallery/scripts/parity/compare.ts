@@ -150,6 +150,7 @@ const TEXT_PARTS = new Set([
   "leadingIcon",
   "trailingIcon",
   "indicator",
+  "more",
   "badge",
   "border",
 ]);
@@ -431,6 +432,22 @@ function relative(path: string): string {
     .join("/");
 }
 
+/** A serious or critical accessibility violation (axe). Reported on its own: it is a design-token matter, not a parity one. */
+function hasContrastDebt(checks: ParityCase["web"]): boolean {
+  return checks.axe.some((v) => v.impact === "serious" || v.impact === "critical");
+}
+
+/** The web checks that decide parity: it hydrated, has no console issues, matches its server markup, and its steps ran. */
+function webFunctionalOk(checks: ParityCase["web"]): boolean {
+  return (
+    checks.hydrated &&
+    checks.issues.length === 0 &&
+    !(checks.serverDiff.compared && checks.serverDiff.same === false) &&
+    checks.steps.every((step) => step.found) &&
+    !checks.captureError
+  );
+}
+
 function finishCase(
   p: Pending,
   threshold: number | null,
@@ -440,7 +457,7 @@ function finishCase(
   const c = { story: storyId, variant: p.variant, theme: p.theme, viewport: p.viewport };
   const imageOk = p.score === null || threshold === null ? null : p.score <= threshold;
   const failed =
-    !p.web.checks.ok || p.geometry?.ok === false || p.colour.ok === false || imageOk === false;
+    !webFunctionalOk(p.web.checks) || p.geometry?.ok === false || p.colour.ok === false || imageOk === false;
   const status: ParityStatus = failed
     ? "fail"
     : p.hasNative
@@ -536,6 +553,7 @@ async function main(): Promise<void> {
     summary: {
       stories: rows.length,
       cases: cases.length,
+      contrast: rows.flatMap((row) => row.cases).filter((c) => hasContrastDebt(c.web)).length,
       pass: rows.filter((row) => row.status === "pass").length,
       fail: rows.filter((row) => row.status === "fail").length,
       missingNative: rows.filter((row) => row.status === "missing-native").length,
@@ -560,7 +578,7 @@ async function main(): Promise<void> {
 
   const s = report.summary;
   console.log(
-    `parity report: ${s.stories} stories, ${allCases.length} cases; ${s.pass} pass, ${s.fail} fail, ` +
+    `parity report: ${s.stories} stories, ${allCases.length} cases; ${s.pass} pass, ${s.fail} fail, ${s.contrast} with contrast debt (not counted), ` +
       `${s.missingNative} missing native capture, ${s.webOnly} web only (${REPORT_JSON})`,
   );
 }

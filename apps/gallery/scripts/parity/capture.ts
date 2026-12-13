@@ -198,6 +198,11 @@ async function runAxe(page: Page): Promise<AxeViolation[]> {
     impact: violation.impact ?? null,
     help: violation.help,
     nodes: violation.nodes.length,
+    // The first few offending nodes, with axe's own message (the contrast ratio and the colours it read).
+    details: violation.nodes.slice(0, 6).map((node) => ({
+      html: node.html.slice(0, 160),
+      message: (node.any[0]?.message ?? node.failureSummary ?? "").slice(0, 240),
+    })),
   }));
 }
 
