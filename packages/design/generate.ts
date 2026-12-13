@@ -4016,13 +4016,18 @@ interface StoryTheme {
 function storyFillsWidth(ctx: StoryCtx, n: Extract<StoryNode, { kind: "component" }>): boolean {
   const theme = (ctx.comps.get(n.component) as { theme?: StoryTheme } | undefined)?.theme;
   if (theme === undefined) return false;
-  const classes = [theme.base?.root ?? ""];
+  // A width utility in the node's own `class` replaces the theme's `w-full`.
+  const own = typeof n.props["class"] === "string" ? n.props["class"].split(/s+/) : [];
+  if (own.some((c) => /^w-/.test(c))) return own.includes("w-full");
+  // The root, or the container the root draws around its content (the Skeleton with children), fills the width.
+  const classes = [theme.base?.root ?? "", theme.base?.container ?? ""];
   for (const [axis, values] of Object.entries(theme.variants ?? {})) {
     if (typeof values !== "object" || values === null) continue;
     const chosen = n.props[axis] ?? theme.defaultVariants?.[axis];
     classes.push((values as Record<string, Record<string, string> | undefined>)[String(chosen)]?.root ?? "");
   }
-  return classes.some((c) => c.split(/\s+/).includes("w-full"));
+  // A theme value is a string or a list of strings.
+  return classes.some((c) => [c].flat().join(" ").split(/\s+/).includes("w-full"));
 }
 
 // Nodes placed in a layout or on the page. A Slint layout stretches its children across its cross axis (a row makes
@@ -4111,7 +4116,11 @@ function storySlintWrapRow(ctx: StoryCtx, nodes: StoryNode[], ind: string): stri
 
 function storySlintNode(ctx: StoryCtx, n: StoryNode, ind: string): string[] {
   if (n.kind === "layout") {
-    const row = n.layout === "row";
+    // A row whose only node is `w-full` is as wide as the row on the web (the row stretches across its container), so on
+    // Slint it is a column: the column's layout stretches the node across.
+    const only = n.children.length === 1 ? n.children[0] : undefined;
+    const fillsRow = ctx.placed && only?.kind === "component" && storyFillsWidth(ctx, only);
+    const row = n.layout === "row" && !fillsRow;
     if (row && ctx.placed && !ctx.inRow && n.children.length > 1) {
       const wrapped = storySlintWrapRow(ctx, n.children, n.caption === undefined ? ind : `${ind}    `);
       return n.caption === undefined

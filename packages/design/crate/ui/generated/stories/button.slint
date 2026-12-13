@@ -490,16 +490,13 @@ export component ButtonStory inherits VerticalLayout {
                 font-weight: Tokens.type-caption-weight;
                 color: Tokens.text-muted;
             }
-            HorizontalLayout {
+            VerticalLayout {
                 spacing: 12px;
                 alignment: start;
-                VerticalLayout {
-                    alignment: start;
-                    Button {
-                        label: "Save";
-                        variant: ButtonVariant.solid;
-                        block: true;
-                    }
+                Button {
+                    label: "Save";
+                    variant: ButtonVariant.solid;
+                    block: true;
                 }
             }
         }
