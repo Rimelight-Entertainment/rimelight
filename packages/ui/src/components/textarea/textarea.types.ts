@@ -135,10 +135,30 @@ export interface TextareaProps {
    */
   required?: boolean | undefined;
   /**
-   * Accessible name.
+   * Accessible name. Slint `aria-label`.
    * @default ""
    */
   ariaLabel?: string | undefined;
+  /**
+   * Extra classes on the root element.
+   * @default ""
+   */
+  class?: import("../../types").ClassValue | undefined;
+  /**
+   * Per-slot class overrides, merged over the theme. On Slint, the `TextareaUi` struct of strings, one per theme slot.
+   * @default ""
+   */
+  ui?: import("../../types").ThemeUI | undefined;
+  /**
+   * UTF-8 byte offset of the caret. Read-only on Slint, for composer toolbars.
+   * @default 0
+   */
+  cursorOffset?: number | undefined;
+  /**
+   * UTF-8 byte offset of the selection anchor. Read-only on Slint; equal to cursorOffset when nothing is selected.
+   * @default 0
+   */
+  anchorOffset?: number | undefined;
   /**
    * Fires on each edit.
    */

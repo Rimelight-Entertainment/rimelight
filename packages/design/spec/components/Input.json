@@ -108,7 +108,19 @@
       "name": "ariaLabel",
       "type": "string",
       "default": "",
-      "description": "Accessible name. Web `ariaLabel`; Slint `accessible-name`."
+      "description": "Accessible name. Web `ariaLabel`; Slint `aria-label`."
+    },
+    {
+      "name": "class",
+      "type": "class",
+      "default": "",
+      "description": "Extra classes on the root element."
+    },
+    {
+      "name": "ui",
+      "type": "ui",
+      "default": "",
+      "description": "Per-slot class overrides, merged over the theme. On Slint, the `InputUi` struct of strings, one per theme slot."
     }
   ],
   "model": [],
@@ -223,20 +235,24 @@
   },
   "seed": {
     "slintProps": [
-      "label",
-      "text",
+      "value",
       "placeholder",
-      "icon",
-      "leading-icon",
-      "password",
-      "revealed",
-      "clearable",
-      "invalid",
-      "read-only",
+      "name",
       "size",
-      "trailing-addon",
-      "enabled"
+      "variant",
+      "type",
+      "leading-icon",
+      "trailing-icon",
+      "clearable",
+      "revealable",
+      "disabled",
+      "readonly",
+      "required",
+      "invalid",
+      "aria-label",
+      "class",
+      "ui"
     ],
-    "notes": "Web password folder is merged here as type=password. Slint password is a flag with reveal and hide labels."
+    "notes": "Web password folder is merged here as type=password. Slint masks the text when type is password; the reveal toggle shows it. The trailing addon of the old Slint Input is the trailing slot. Slint's events are update-value, submit, focused and blurred (focus and blur are the builtin focus() on a forward-focus element)."
   }
 }

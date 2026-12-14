@@ -24,7 +24,7 @@
       "name": "color",
       "type": "palette",
       "default": "primary",
-      "description": "Intent colour (Slint tone neutral, success, warning, danger, info map to palettes)."
+      "description": "Intent colour. The palette picks the surface, border and text from the theme."
     },
     {
       "name": "dismissible",
@@ -42,13 +42,17 @@
       "name": "href",
       "type": "string",
       "default": "",
-      "description": "When set, the banner is a link. Slint: planned, no link role yet (a11y gap)."
+      "description": "When set, the banner is a link.",
+      "platforms": ["web"],
+      "reason": "Slint has no link role, so the Slint banner is never a link."
     },
     {
       "name": "target",
       "type": "string",
       "default": "",
-      "description": "Link target when href is set."
+      "description": "Link target when href is set.",
+      "platforms": ["web"],
+      "reason": "Slint has no link role, so the Slint banner is never a link."
     },
     {
       "name": "ariaLabel",
@@ -125,6 +129,24 @@
       "type": "bool",
       "default": false,
       "description": "Disables the link and dismiss."
+    },
+    {
+      "name": "actions",
+      "type": "[ActionButton]",
+      "default": [],
+      "description": "Action buttons before the close control. Each is a button; pressing one fires `action` with its `value`. The `actions` slot replaces them."
+    },
+    {
+      "name": "class",
+      "type": "class",
+      "default": "",
+      "description": "Extra classes on the root element."
+    },
+    {
+      "name": "ui",
+      "type": "ui",
+      "default": "",
+      "description": "Per-slot class overrides, merged over the theme. On Slint, the `BannerUi` struct of strings, one per theme slot."
     }
   ],
   "model": [
@@ -188,6 +210,7 @@
   ],
   "controlled": [],
   "parts": [],
+  "strings": ["banner.close"],
   "theme": {
     "slots": [
       "root",
@@ -270,7 +293,17 @@
     }
   },
   "seed": {
-    "slintProps": ["title", "description", "tone", "action-label", "dismiss-label", "compact"],
-    "notes": "Web callout folder is merged here. Slint Banner never hides itself; caller removes it. Web banner is a sticky page strip."
+    "slintProps": [
+      "title",
+      "icon",
+      "color",
+      "dismissible",
+      "close-icon",
+      "aria-label",
+      "disabled",
+      "class",
+      "ui"
+    ],
+    "notes": "Web callout folder is merged here. Slint Banner never hides itself; caller removes it. Web banner is a sticky page strip. Slint close control name comes from UiStrings banner-close."
   }
 }

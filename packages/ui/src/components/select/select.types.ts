@@ -183,6 +183,21 @@ export interface SelectProps {
    */
   ariaLabel?: string | undefined;
   /**
+   * Adds a clear control to the trigger and lets Backspace and Delete clear the value.
+   * @default false
+   */
+  clearable?: boolean | undefined;
+  /**
+   * Largest number of rows the menu shows before it scrolls.
+   * @default 8
+   */
+  maxVisible?: number | undefined;
+  /**
+   * Window y the menu must stay above. 0 disables the flip.
+   * @default 0
+   */
+  bottomLimit?: number | undefined;
+  /**
    * Custom content before the label. Replaces `leadingIcon`.
    */
   leadingSlot?: import("@solidjs/web").JSX.Element | undefined;

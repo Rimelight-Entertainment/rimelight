@@ -83,7 +83,7 @@ export interface SearchProps {
   results?: SearchResult[] | undefined;
   /**
    * URL the web fetches results from.
-   * Web only: Web fetches results over HTTP; native gets them through queryChange and results.
+   * Web only: Web fetches results over HTTP; native gets them through updateQuery and results.
    * @default "/api/search"
    */
   endpoint?: string | undefined;
@@ -92,6 +92,21 @@ export interface SearchProps {
    * @default false
    */
   open?: boolean | undefined;
+  /**
+   * Extra classes on the root element.
+   * @default ""
+   */
+  class?: import("../../types").ClassValue | undefined;
+  /**
+   * Per-slot class overrides, merged over the theme. On Slint, the `SearchUi` struct of strings, one per theme slot.
+   * @default ""
+   */
+  ui?: import("../../types").ThemeUI | undefined;
+  /**
+   * The text in the search field. Web reads it from the `updateQuery` event.
+   * @default ""
+   */
+  query?: string | undefined;
   /**
    * Custom trigger content in place of the default search button.
    */

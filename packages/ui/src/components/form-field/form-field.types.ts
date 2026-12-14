@@ -67,7 +67,7 @@ export interface FormFieldProps {
    */
   label?: string | undefined;
   /**
-   * Text under the label. Slint `help` maps here.
+   * Text under the control, shown while there is no error.
    * @default ""
    */
   description?: string | undefined;
@@ -86,6 +86,16 @@ export interface FormFieldProps {
    * @default "md"
    */
   size?: "xs" | "sm" | "md" | "lg" | "xl" | undefined;
+  /**
+   * Extra classes on the root element.
+   * @default ""
+   */
+  class?: import("../../types").ClassValue | undefined;
+  /**
+   * Per-slot class overrides, merged over the theme. On Slint, the `FormFieldUi` struct of strings, one per theme slot.
+   * @default ""
+   */
+  ui?: import("../../types").ThemeUI | undefined;
   /**
    * The control.
    */

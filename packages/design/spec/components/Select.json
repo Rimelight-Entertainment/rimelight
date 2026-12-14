@@ -89,6 +89,30 @@
       "type": "string",
       "default": "",
       "description": "Accessible name."
+    },
+    {
+      "name": "clearable",
+      "type": "bool",
+      "default": false,
+      "platforms": ["slint"],
+      "reason": "Native trigger clear control; web clears through the form control.",
+      "description": "Adds a clear control to the trigger and lets Backspace and Delete clear the value."
+    },
+    {
+      "name": "maxVisible",
+      "type": "number",
+      "default": 8,
+      "platforms": ["slint"],
+      "reason": "Native menu scrolls after a row count; the web menu sizes itself.",
+      "description": "Largest number of rows the menu shows before it scrolls."
+    },
+    {
+      "name": "bottomLimit",
+      "type": "number",
+      "default": 0,
+      "platforms": ["slint"],
+      "reason": "Native popup has no flip; the menu opens above when there is no room below.",
+      "description": "Window y the menu must stay above. 0 disables the flip."
     }
   ],
   "model": [
@@ -111,6 +135,27 @@
           "name": "disabled",
           "type": "bool",
           "description": "Disables this option."
+        },
+        {
+          "name": "icon",
+          "type": "icon",
+          "platforms": ["slint"],
+          "reason": "Native menu shows a per-item icon; the web item has none.",
+          "description": "Icon shown before the label. In the trigger, replaces `leadingIcon` when this item is chosen."
+        },
+        {
+          "name": "badge",
+          "type": "string",
+          "platforms": ["slint"],
+          "reason": "Native menu draws initials where an icon would be (a project with no picture).",
+          "description": "Initials drawn in a square where the icon would be. Empty means none."
+        },
+        {
+          "name": "group",
+          "type": "string",
+          "platforms": ["slint"],
+          "reason": "Native menu shows group headings; the web menu has none.",
+          "description": "Group heading shown above the first item of each run with the same group."
         }
       ]
     }
@@ -309,15 +354,14 @@
   },
   "seed": {
     "slintProps": [
-      "options",
+      "items",
       "value",
       "placeholder",
       "max-visible",
       "clearable",
       "invalid",
       "size",
-      "enabled",
-      "row-height"
+      "disabled"
     ],
     "notes": "Single choice only. Slint MultiSelect folds into InputMenu (`multiple`), not here."
   }

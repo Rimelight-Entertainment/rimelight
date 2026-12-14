@@ -1911,7 +1911,7 @@
           "name": "color",
           "type": "palette",
           "default": "primary",
-          "description": "Intent colour (Slint tone neutral, success, warning, danger, info map to palettes)."
+          "description": "Intent colour. The palette picks the surface, border and text from the theme."
         },
         {
           "name": "dismissible",
@@ -1929,13 +1929,17 @@
           "name": "href",
           "type": "string",
           "default": "",
-          "description": "When set, the banner is a link. Slint: planned, no link role yet (a11y gap)."
+          "description": "When set, the banner is a link.",
+          "platforms": ["web"],
+          "reason": "Slint has no link role, so the Slint banner is never a link."
         },
         {
           "name": "target",
           "type": "string",
           "default": "",
-          "description": "Link target when href is set."
+          "description": "Link target when href is set.",
+          "platforms": ["web"],
+          "reason": "Slint has no link role, so the Slint banner is never a link."
         },
         {
           "name": "ariaLabel",
@@ -2012,6 +2016,24 @@
           "type": "bool",
           "default": false,
           "description": "Disables the link and dismiss."
+        },
+        {
+          "name": "actions",
+          "type": "[ActionButton]",
+          "default": [],
+          "description": "Action buttons before the close control. Each is a button; pressing one fires `action` with its `value`. The `actions` slot replaces them."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `BannerUi` struct of strings, one per theme slot."
         }
       ],
       "model": [
@@ -2075,6 +2097,7 @@
       ],
       "controlled": [],
       "parts": [],
+      "strings": ["banner.close"],
       "theme": {
         "slots": [
           "root",
@@ -2157,8 +2180,18 @@
         }
       },
       "seed": {
-        "slintProps": ["title", "description", "tone", "action-label", "dismiss-label", "compact"],
-        "notes": "Web callout folder is merged here. Slint Banner never hides itself; caller removes it. Web banner is a sticky page strip."
+        "slintProps": [
+          "title",
+          "icon",
+          "color",
+          "dismissible",
+          "close-icon",
+          "aria-label",
+          "disabled",
+          "class",
+          "ui"
+        ],
+        "notes": "Web callout folder is merged here. Slint Banner never hides itself; caller removes it. Web banner is a sticky page strip. Slint close control name comes from UiStrings banner-close."
       },
       "snippets": {
         "tsx": "<Banner\n  color=\"primary\"\n/>",
@@ -5371,6 +5404,18 @@
           "type": "string",
           "default": "",
           "description": "Accessible name when there is no visible label."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `CheckboxUi` struct of strings, one per theme slot."
         }
       ],
       "model": [],
@@ -10118,7 +10163,7 @@
         "slint": "in-progress"
       },
       "excluded": null,
-      "description": "Wraps one control with its label, description, error and help text.",
+      "description": "Wraps one control with its label, description, error and hint text.",
       "props": [
         {
           "name": "label",
@@ -10130,7 +10175,7 @@
           "name": "description",
           "type": "string",
           "default": "",
-          "description": "Text under the label. Slint `help` maps here."
+          "description": "Text under the control, shown while there is no error."
         },
         {
           "name": "error",
@@ -10149,6 +10194,18 @@
           "type": "size",
           "default": "md",
           "description": "Label and text size token."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `FormFieldUi` struct of strings, one per theme slot."
         }
       ],
       "model": [],
@@ -10224,8 +10281,8 @@
         }
       },
       "seed": {
-        "slintProps": ["label", "error", "help", "required"],
-        "notes": "Label, help and error wrapper. Slint Field and Form share field.slint."
+        "slintProps": ["label", "description", "error", "required", "size"],
+        "notes": "Label, description and error wrapper. Slint FormField in field.slint."
       },
       "snippets": {
         "tsx": "<FormField\n  size=\"md\"\n/>",
@@ -11392,7 +11449,19 @@
           "name": "ariaLabel",
           "type": "string",
           "default": "",
-          "description": "Accessible name. Web `ariaLabel`; Slint `accessible-name`."
+          "description": "Accessible name. Web `ariaLabel`; Slint `aria-label`."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `InputUi` struct of strings, one per theme slot."
         }
       ],
       "model": [],
@@ -11507,21 +11576,25 @@
       },
       "seed": {
         "slintProps": [
-          "label",
-          "text",
+          "value",
           "placeholder",
-          "icon",
-          "leading-icon",
-          "password",
-          "revealed",
-          "clearable",
-          "invalid",
-          "read-only",
+          "name",
           "size",
-          "trailing-addon",
-          "enabled"
+          "variant",
+          "type",
+          "leading-icon",
+          "trailing-icon",
+          "clearable",
+          "revealable",
+          "disabled",
+          "readonly",
+          "required",
+          "invalid",
+          "aria-label",
+          "class",
+          "ui"
         ],
-        "notes": "Web password folder is merged here as type=password. Slint password is a flag with reveal and hide labels."
+        "notes": "Web password folder is merged here as type=password. Slint masks the text when type is password; the reveal toggle shows it. The trailing addon of the old Slint Input is the trailing slot. Slint's events are update-value, submit, focused and blurred (focus and blur are the builtin focus() on a forward-focus element)."
       },
       "snippets": {
         "tsx": "<Input\n  type=\"text\"\n  size=\"md\"\n  variant=\"solid\"\n/>",
@@ -16837,13 +16910,33 @@
           "default": "/api/search",
           "description": "URL the web fetches results from.",
           "platforms": ["web"],
-          "reason": "Web fetches results over HTTP; native gets them through queryChange and results."
+          "reason": "Web fetches results over HTTP; native gets them through updateQuery and results."
         },
         {
           "name": "open",
           "type": "bool",
           "default": false,
           "description": "Whether the dialog is open. Controlled with `onUpdateOpen`."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `SearchUi` struct of strings, one per theme slot."
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "default": "",
+          "description": "The text in the search field. Web reads it from the `updateQuery` event.",
+          "platforms": ["slint"],
+          "reason": "Slint has no event-only controlled state for the query; the field text is an in-out property."
         }
       ],
       "model": [
@@ -16959,8 +17052,8 @@
         "defaultVariants": {}
       },
       "seed": {
-        "slintProps": ["placeholder", "shortcut-hint", "clear-label", "text", "size", "enabled"],
-        "notes": "Slint preset over Input. Web uses Input with type search."
+        "slintProps": ["placeholder", "results", "open", "class", "ui"],
+        "notes": "Slint trigger and dialog built on Modal, with a theme-drawn query field and result list. Web uses Input with type search."
       },
       "snippets": {
         "tsx": "<Search />",
@@ -17147,6 +17240,30 @@
           "type": "string",
           "default": "",
           "description": "Accessible name."
+        },
+        {
+          "name": "clearable",
+          "type": "bool",
+          "default": false,
+          "platforms": ["slint"],
+          "reason": "Native trigger clear control; web clears through the form control.",
+          "description": "Adds a clear control to the trigger and lets Backspace and Delete clear the value."
+        },
+        {
+          "name": "maxVisible",
+          "type": "number",
+          "default": 8,
+          "platforms": ["slint"],
+          "reason": "Native menu scrolls after a row count; the web menu sizes itself.",
+          "description": "Largest number of rows the menu shows before it scrolls."
+        },
+        {
+          "name": "bottomLimit",
+          "type": "number",
+          "default": 0,
+          "platforms": ["slint"],
+          "reason": "Native popup has no flip; the menu opens above when there is no room below.",
+          "description": "Window y the menu must stay above. 0 disables the flip."
         }
       ],
       "model": [
@@ -17169,6 +17286,27 @@
               "name": "disabled",
               "type": "bool",
               "description": "Disables this option."
+            },
+            {
+              "name": "icon",
+              "type": "icon",
+              "platforms": ["slint"],
+              "reason": "Native menu shows a per-item icon; the web item has none.",
+              "description": "Icon shown before the label. In the trigger, replaces `leadingIcon` when this item is chosen."
+            },
+            {
+              "name": "badge",
+              "type": "string",
+              "platforms": ["slint"],
+              "reason": "Native menu draws initials where an icon would be (a project with no picture).",
+              "description": "Initials drawn in a square where the icon would be. Empty means none."
+            },
+            {
+              "name": "group",
+              "type": "string",
+              "platforms": ["slint"],
+              "reason": "Native menu shows group headings; the web menu has none.",
+              "description": "Group heading shown above the first item of each run with the same group."
             }
           ]
         }
@@ -17367,15 +17505,14 @@
       },
       "seed": {
         "slintProps": [
-          "options",
+          "items",
           "value",
           "placeholder",
           "max-visible",
           "clearable",
           "invalid",
           "size",
-          "enabled",
-          "row-height"
+          "disabled"
         ],
         "notes": "Single choice only. Slint MultiSelect folds into InputMenu (`multiple`), not here."
       },
@@ -19748,6 +19885,18 @@
           "type": "string",
           "default": "",
           "description": "Accessible name when there is no visible label."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `SwitchUi` struct of strings, one per theme slot."
         }
       ],
       "model": [],
@@ -20959,7 +21108,35 @@
           "name": "ariaLabel",
           "type": "string",
           "default": "",
-          "description": "Accessible name."
+          "description": "Accessible name. Slint `aria-label`."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `TextareaUi` struct of strings, one per theme slot."
+        },
+        {
+          "name": "cursorOffset",
+          "type": "int",
+          "default": 0,
+          "description": "UTF-8 byte offset of the caret. Read-only on Slint, for composer toolbars.",
+          "platforms": ["slint"],
+          "reason": "The mail composer's format buttons read the caret and the selection; web selection goes through the DOM."
+        },
+        {
+          "name": "anchorOffset",
+          "type": "int",
+          "default": 0,
+          "description": "UTF-8 byte offset of the selection anchor. Read-only on Slint; equal to cursorOffset when nothing is selected.",
+          "platforms": ["slint"],
+          "reason": "Read with cursorOffset by the mail composer's format buttons."
         }
       ],
       "model": [],
@@ -21035,13 +21212,21 @@
       },
       "seed": {
         "slintProps": [
-          "text",
+          "value",
           "placeholder",
+          "name",
           "rows",
           "max-rows",
-          "read-only",
+          "auto-grow",
+          "submit-on-enter",
+          "size",
           "invalid",
-          "enabled"
+          "disabled",
+          "readonly",
+          "required",
+          "aria-label",
+          "class",
+          "ui"
         ],
         "notes": "Slint auto-grow counts lines in Rust and ignores soft-wrapped lines."
       },

@@ -86,6 +86,20 @@ export struct ActionButton {
     value: string
 }
 
+export struct BannerUi {
+    root: string,
+    link: string,
+    content: string,
+    container: string,
+    left: string,
+    center: string,
+    right: string,
+    icon: string,
+    title: string,
+    actions: string,
+    close: string
+}
+
 export struct BreadcrumbItem {
     label: string,
     icon: string,
@@ -119,6 +133,18 @@ export struct ChartDataPoint {
     label: string,
     value: float,
     color: string
+}
+
+export struct CheckboxUi {
+    root: string,
+    container: string,
+    input: string,
+    base: string,
+    indicator: string,
+    icon: string,
+    wrapper: string,
+    label: string,
+    description: string
 }
 
 export struct CheckboxItem {
@@ -192,10 +218,30 @@ export struct FormValue {
     value: string
 }
 
+export struct FormFieldUi {
+    root: string,
+    header: string,
+    label: string,
+    required: string,
+    description: string,
+    control: string,
+    error: string,
+    help: string,
+    hint: string
+}
+
 export struct GamepadHighlightGroup {
     label: string,
     buttons: [string],
     color: string
+}
+
+export struct InputUi {
+    root: string,
+    input: string,
+    placeholder: string,
+    leading: string,
+    trailing: string
 }
 
 export struct InputMenuItem {
@@ -278,10 +324,36 @@ export struct SearchResult {
     icon: string
 }
 
+export struct SearchUi {
+    root: string,
+    trigger: string,
+    modal: string,
+    dialog: string,
+    header: string,
+    header-icon: string,
+    input-root: string,
+    input: string,
+    placeholder: string,
+    input-actions: string,
+    loading-icon: string,
+    results: string,
+    result-item: string,
+    result-header: string,
+    result-title: string,
+    result-badge: string,
+    result-snippet: string,
+    empty: string,
+    footer: string,
+    footer-keys: string
+}
+
 export struct SelectItem {
     label: string,
     value: string,
-    disabled: bool
+    disabled: bool,
+    icon: string,
+    badge: string,
+    group: string
 }
 
 export struct SeparatorUi {
@@ -339,6 +411,14 @@ export struct StepItem {
     disabled: bool
 }
 
+export struct SwitchUi {
+    root: string,
+    input: string,
+    track: string,
+    thumb: string,
+    label: string
+}
+
 export struct TableColumn {
     id: string,
     header: string,
@@ -376,6 +456,12 @@ export struct TabItem {
 
 export struct TabBadge {
     label: string
+}
+
+export struct TextareaUi {
+    root: string,
+    textarea: string,
+    placeholder: string
 }
 
 export struct TimelineItem {

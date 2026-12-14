@@ -192,7 +192,7 @@ export interface BannerProps {
    */
   icon?: string | undefined;
   /**
-   * Intent colour (Slint tone neutral, success, warning, danger, info map to palettes).
+   * Intent colour. The palette picks the surface, border and text from the theme.
    * @default "primary"
    */
   color?:
@@ -219,12 +219,14 @@ export interface BannerProps {
    */
   closeIcon?: string | undefined;
   /**
-   * When set, the banner is a link. Slint: planned, no link role yet (a11y gap).
+   * When set, the banner is a link.
+   * Web only: Slint has no link role, so the Slint banner is never a link.
    * @default ""
    */
   href?: string | undefined;
   /**
    * Link target when href is set.
+   * Web only: Slint has no link role, so the Slint banner is never a link.
    * @default ""
    */
   target?: string | undefined;
@@ -286,6 +288,21 @@ export interface BannerProps {
    * @default false
    */
   disabled?: boolean | undefined;
+  /**
+   * Action buttons before the close control. Each is a button; pressing one fires `action` with its `value`. The `actions` slot replaces them.
+   * @default []
+   */
+  actions?: ActionButton[] | undefined;
+  /**
+   * Extra classes on the root element.
+   * @default ""
+   */
+  class?: import("../../types").ClassValue | undefined;
+  /**
+   * Per-slot class overrides, merged over the theme. On Slint, the `BannerUi` struct of strings, one per theme slot.
+   * @default ""
+   */
+  ui?: import("../../types").ThemeUI | undefined;
   /**
    * Content in the left area, before the icon and title.
    */

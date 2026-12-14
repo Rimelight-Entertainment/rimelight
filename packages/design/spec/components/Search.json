@@ -26,13 +26,33 @@
       "default": "/api/search",
       "description": "URL the web fetches results from.",
       "platforms": ["web"],
-      "reason": "Web fetches results over HTTP; native gets them through queryChange and results."
+      "reason": "Web fetches results over HTTP; native gets them through updateQuery and results."
     },
     {
       "name": "open",
       "type": "bool",
       "default": false,
       "description": "Whether the dialog is open. Controlled with `onUpdateOpen`."
+    },
+    {
+      "name": "class",
+      "type": "class",
+      "default": "",
+      "description": "Extra classes on the root element."
+    },
+    {
+      "name": "ui",
+      "type": "ui",
+      "default": "",
+      "description": "Per-slot class overrides, merged over the theme. On Slint, the `SearchUi` struct of strings, one per theme slot."
+    },
+    {
+      "name": "query",
+      "type": "string",
+      "default": "",
+      "description": "The text in the search field. Web reads it from the `updateQuery` event.",
+      "platforms": ["slint"],
+      "reason": "Slint has no event-only controlled state for the query; the field text is an in-out property."
     }
   ],
   "model": [
@@ -148,7 +168,7 @@
     "defaultVariants": {}
   },
   "seed": {
-    "slintProps": ["placeholder", "shortcut-hint", "clear-label", "text", "size", "enabled"],
-    "notes": "Slint preset over Input. Web uses Input with type search."
+    "slintProps": ["placeholder", "results", "open", "class", "ui"],
+    "notes": "Slint trigger and dialog built on Modal, with a theme-drawn query field and result list. Web uses Input with type search."
   }
 }
