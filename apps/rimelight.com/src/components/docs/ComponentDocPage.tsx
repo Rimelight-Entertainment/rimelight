@@ -14,6 +14,7 @@ import { defaultComponentBlocks } from "#docs/references";
 export const ComponentDocPage: Component<{ name: string }> = (props) => {
   const bundle = createMemo<DocsBundle | undefined>(async () => loadDocsBundle(), {
     loadingValue: undefined,
+    ssrSource: "client",
   });
   const prose = createMemo<PublicEntry | null | undefined>(
     async () => {
@@ -23,7 +24,7 @@ export const ComponentDocPage: Component<{ name: string }> = (props) => {
         return null;
       }
     },
-    { loadingValue: undefined },
+    { loadingValue: undefined, ssrSource: "client" },
   );
   const found = () => {
     const b = bundle();

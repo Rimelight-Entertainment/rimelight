@@ -38,6 +38,7 @@ const missingClass = "text-sm italic text-muted";
 function useBundle() {
   return createMemo<DocsBundle | undefined>(async () => loadDocsBundle(), {
     loadingValue: undefined,
+    ssrSource: "client",
   });
 }
 
