@@ -30,11 +30,13 @@ export function defaultComponentBlocks(component: string): BaseBlock[] {
     { type: "ComponentHeader", props: { component } },
     { type: "ComponentExamples", props: { component, stories: [] } },
     { type: "ComponentApi", props: { component, sections: [], hide: [], show: [] } },
+    { type: "ComponentApi", props: { component, sections: ["theme"], hide: [], show: [] } },
+    { type: "ComponentApi", props: { component, sections: ["changelog"], hide: [], show: [] } },
     { type: "ComponentAnatomy", props: { component, parts: [] } },
     { type: "ComponentA11y", props: { component } },
     { type: "ComponentGuidance", props: { component } },
   ];
-  return blocks.map((b) => ({ id: `default-${component}-${b.type}`, ...b })) as BaseBlock[];
+  return blocks.map((b, i) => ({ id: `default-${component}-${i}-${b.type}`, ...b })) as BaseBlock[];
 }
 
 const names = (value: unknown): string[] =>

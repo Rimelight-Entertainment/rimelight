@@ -1,8 +1,9 @@
-import { type Component, For, Show, createMemo } from "solid-js";
+import { type Component, For, Show, createMemo, createSignal } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import type { BaseBlock } from "@rimelight/cms/blocks";
 import {
   componentPartNames,
+  componentSlug,
   findComponent,
   loadDocsBundle,
   typeText,
@@ -143,11 +144,110 @@ const PropsTable: Component<{ props: DocsProp[] }> = (p) => (
   </div>
 );
 
+/** The component's whole theme object (slots, base, variants, compound variants, defaults), collapsed past a height. */
+const ThemeConfig: Component<{ component: DocsComponent }> = (props) => {
+  const [expanded, setExpanded] = createSignal(false);
+  const code = () => JSON.stringify(props.component.theme ?? {}, null, 2);
+  return (
+    <Show
+      when={props.component.theme}
+      fallback={<p class={missingClass}>No theme data available.</p>}
+    >
+      <div class="relative border border-default rounded-lg overflow-hidden">
+        <div class={expanded() ? "" : "max-h-60 overflow-hidden"}>
+          <pre class="overflow-x-auto m-0 bg-muted p-4">
+            <code class="text-sm font-mono">{code()}</code>
+          </pre>
+        </div>
+        <div class="flex justify-center border-t border-default py-2">
+          <button
+            type="button"
+            class="cursor-pointer rounded-md border border-default px-3 py-1 text-xs font-semibold"
+            onClick={() => setExpanded(!expanded())}
+          >
+            {expanded() ? "Hide theme config" : "Show theme config"}
+          </button>
+        </div>
+      </div>
+    </Show>
+  );
+};
+
+interface ChangelogRelease {
+  tag?: string;
+  commits?: Array<{ sha?: string; message?: string }>;
+}
+
+/** The commits that touched the component, grouped by release, from the GitHub changelog endpoint. */
+const Changelog: Component<{ component: DocsComponent }> = (props) => {
+  const releases = createMemo<ChangelogRelease[] | null | undefined>(
+    async () => {
+      try {
+        const res = await fetch(
+          `/api/github/changelog?component=${componentSlug(props.component.name)}`,
+        );
+        if (!res.ok) return null;
+        const data = await res.json();
+        return Array.isArray(data) ? (data as ChangelogRelease[]) : [];
+      } catch {
+        return null;
+      }
+    },
+    { loadingValue: undefined, ssrSource: "client" },
+  );
+  return (
+    <Show when={releases() !== undefined} fallback={<div class="h-16" />}>
+      <Show
+        when={releases() !== null}
+        fallback={<p class={missingClass}>Failed to load the changelog.</p>}
+      >
+        <Show
+          when={(releases() ?? []).length > 0}
+          fallback={<p class={missingClass}>No recent changes found.</p>}
+        >
+          <div class="flex flex-col">
+            <For each={releases() ?? []}>
+              {(release) => (
+                <div class="mb-4">
+                  <Show when={release.tag}>
+                    <div class="mb-2 text-sm font-medium text-highlighted">
+                      <span class="inline-flex items-center rounded border border-primary/20 bg-primary/10 px-2 py-0.5 font-mono text-xs font-semibold text-primary">
+                        {release.tag === "unreleased" ? "Soon" : release.tag}
+                      </span>
+                    </div>
+                  </Show>
+                  <For each={release.commits ?? []}>
+                    {(commit) => (
+                      <div class="flex items-start gap-2 py-1 text-sm">
+                        <a
+                          href={`https://github.com/Rimelight-Entertainment/rimelight/commit/${commit.sha}`}
+                          target="_blank"
+                          rel="noreferrer"
+                          class="shrink-0 rounded border border-default bg-muted px-1.5 py-0.5 font-mono text-xs text-muted hover:text-highlighted"
+                        >
+                          {commit.sha ? commit.sha.slice(0, 7) : ""}
+                        </a>
+                        <span class="pt-0.5 text-sm leading-snug text-muted">{commit.message}</span>
+                      </div>
+                    )}
+                  </For>
+                </div>
+              )}
+            </For>
+          </div>
+        </Show>
+      </Show>
+    </Show>
+  );
+};
+
 export const ComponentApiBlock: Component<ReferenceBlockProps> = (props) => {
   const sections = () => optionList(props.block.props?.["sections"]);
   const hide = () => optionList(props.block.props?.["hide"]);
   const show = () => optionList(props.block.props?.["show"]);
   const wants = (section: string) => sections().length === 0 || sections().includes(section);
+  // Theme and changelog are only shown when the block asks for them.
+  const asked = (section: string) => sections().includes(section);
   return (
     <ComponentRef
       block={props.block}
@@ -228,6 +328,18 @@ export const ComponentApiBlock: Component<ReferenceBlockProps> = (props) => {
                 <ul class="list-disc pl-5 text-sm">
                   <For each={c.model ?? []}>{(m) => <li class="font-mono">{m.name}</li>}</For>
                 </ul>
+              </div>
+            </Show>
+            <Show when={asked("theme")}>
+              <div class="mb-6">
+                <h3 class={sectionTitle}>Theme</h3>
+                <ThemeConfig component={c} />
+              </div>
+            </Show>
+            <Show when={asked("changelog")}>
+              <div class="mb-6">
+                <h3 class={sectionTitle}>Changelog</h3>
+                <Changelog component={c} />
               </div>
             </Show>
           </div>

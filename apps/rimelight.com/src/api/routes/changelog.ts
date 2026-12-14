@@ -22,8 +22,8 @@ const api = new Hono().get("/changelog", async (c) => {
   }
 
   const paths = [
-    `packages/ui/src/components/${component}/RLS${pascalName}.tsx`,
-    `packages/ui/src/components/${component}/${component}.theme.ts`,
+    `packages/ui/src/components/${component}/RL${pascalName}.tsx`,
+    `packages/design/spec/components/${pascalName}.json`,
   ];
   try {
     const allCommitsPromises = paths.map(async (p) => {
