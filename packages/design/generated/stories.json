@@ -1756,6 +1756,206 @@
       ]
     },
     {
+      "id": "components/empty",
+      "title": "Empty",
+      "component": "Empty",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "row",
+              "caption": "variants",
+              "children": [
+                {
+                  "kind": "component",
+                  "component": "Empty",
+                  "props": {
+                    "title": "Solid",
+                    "variant": "solid",
+                    "icon": "inbox"
+                  },
+                  "forced": [],
+                  "slots": {},
+                  "children": []
+                },
+                {
+                  "kind": "component",
+                  "component": "Empty",
+                  "props": {
+                    "title": "Outline",
+                    "variant": "outline",
+                    "icon": "inbox"
+                  },
+                  "forced": [],
+                  "slots": {},
+                  "children": []
+                },
+                {
+                  "kind": "component",
+                  "component": "Empty",
+                  "props": {
+                    "title": "Soft",
+                    "variant": "soft",
+                    "icon": "inbox"
+                  },
+                  "forced": [],
+                  "slots": {},
+                  "children": []
+                },
+                {
+                  "kind": "component",
+                  "component": "Empty",
+                  "props": {
+                    "title": "Subtle",
+                    "variant": "subtle",
+                    "icon": "inbox"
+                  },
+                  "forced": [],
+                  "slots": {},
+                  "children": []
+                },
+                {
+                  "kind": "component",
+                  "component": "Empty",
+                  "props": {
+                    "title": "Ghost",
+                    "variant": "ghost",
+                    "icon": "inbox"
+                  },
+                  "forced": [],
+                  "slots": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "kind": "layout",
+              "layout": "row",
+              "caption": "content",
+              "children": [
+                {
+                  "kind": "component",
+                  "component": "Empty",
+                  "props": {
+                    "title": "No messages",
+                    "description": "New messages show up here.",
+                    "icon": "mail",
+                    "actions": [
+                      {
+                        "label": "Compose",
+                        "icon": "pencil",
+                        "color": "neutral",
+                        "variant": "outline",
+                        "href": "",
+                        "value": "compose"
+                      }
+                    ]
+                  },
+                  "forced": [],
+                  "slots": {},
+                  "children": []
+                },
+                {
+                  "kind": "component",
+                  "component": "Empty",
+                  "props": {
+                    "title": "Loading",
+                    "description": "Fetching your items.",
+                    "loading": true
+                  },
+                  "forced": [],
+                  "slots": {},
+                  "children": []
+                },
+                {
+                  "kind": "component",
+                  "component": "Empty",
+                  "props": {
+                    "title": "Only a title"
+                  },
+                  "forced": [],
+                  "slots": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "kind": "layout",
+              "layout": "row",
+              "caption": "sizes",
+              "children": [
+                {
+                  "kind": "component",
+                  "component": "Empty",
+                  "props": {
+                    "title": "Size xs",
+                    "size": "xs",
+                    "icon": "tag"
+                  },
+                  "forced": [],
+                  "slots": {},
+                  "children": []
+                },
+                {
+                  "kind": "component",
+                  "component": "Empty",
+                  "props": {
+                    "title": "Size sm",
+                    "size": "sm",
+                    "icon": "tag"
+                  },
+                  "forced": [],
+                  "slots": {},
+                  "children": []
+                },
+                {
+                  "kind": "component",
+                  "component": "Empty",
+                  "props": {
+                    "title": "Size md",
+                    "size": "md",
+                    "icon": "tag"
+                  },
+                  "forced": [],
+                  "slots": {},
+                  "children": []
+                },
+                {
+                  "kind": "component",
+                  "component": "Empty",
+                  "props": {
+                    "title": "Size lg",
+                    "size": "lg",
+                    "icon": "tag"
+                  },
+                  "forced": [],
+                  "slots": {},
+                  "children": []
+                },
+                {
+                  "kind": "component",
+                  "component": "Empty",
+                  "props": {
+                    "title": "Size xl",
+                    "size": "xl",
+                    "icon": "tag"
+                  },
+                  "forced": [],
+                  "slots": {},
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "components/icon",
       "title": "Icon",
       "component": "Icon",

@@ -131,7 +131,7 @@ export interface EmptyProps {
    */
   icon?: string | undefined;
   /**
-   * Image URL above the title when no icon is set.
+   * Image shown above the title when no icon is set. Platform note: a URL string on web, an `image` on Slint.
    * @default ""
    */
   avatar?: string | undefined;
@@ -150,6 +150,26 @@ export interface EmptyProps {
    * @default []
    */
   actions?: import("../banner/banner.types").ActionButton[] | undefined;
+  /**
+   * Visual style.
+   * @default "outline"
+   */
+  variant?: "solid" | "outline" | "soft" | "subtle" | "ghost" | undefined;
+  /**
+   * Size token. The actions take the xs size in xs and sm, and sm otherwise.
+   * @default "md"
+   */
+  size?: "xs" | "sm" | "md" | "lg" | "xl" | undefined;
+  /**
+   * Extra classes on the root element.
+   * @default ""
+   */
+  class?: import("../../types").ClassValue | undefined;
+  /**
+   * Per-slot class overrides, merged over the theme. On Slint, the `EmptyUi` struct of strings, one per theme slot.
+   * @default ""
+   */
+  ui?: import("../../types").ThemeUI | undefined;
   /**
    * Replaces the icon or avatar.
    */

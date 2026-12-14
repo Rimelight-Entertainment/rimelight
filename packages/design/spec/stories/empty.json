@@ -1,0 +1,75 @@
+{
+  "id": "components/empty",
+  "title": "Empty",
+  "component": "Empty",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        {
+          "layout": "row",
+          "caption": "variants",
+          "children": [
+            {
+              "component": "Empty",
+              "props": { "title": "Solid", "variant": "solid", "icon": "inbox" }
+            },
+            {
+              "component": "Empty",
+              "props": { "title": "Outline", "variant": "outline", "icon": "inbox" }
+            },
+            {
+              "component": "Empty",
+              "props": { "title": "Soft", "variant": "soft", "icon": "inbox" }
+            },
+            {
+              "component": "Empty",
+              "props": { "title": "Subtle", "variant": "subtle", "icon": "inbox" }
+            },
+            {
+              "component": "Empty",
+              "props": { "title": "Ghost", "variant": "ghost", "icon": "inbox" }
+            }
+          ]
+        },
+        {
+          "layout": "row",
+          "caption": "content",
+          "children": [
+            {
+              "component": "Empty",
+              "props": {
+                "title": "No messages",
+                "description": "New messages show up here.",
+                "icon": "mail",
+                "actions": [{ "label": "Compose", "icon": "pencil", "value": "compose" }]
+              }
+            },
+            {
+              "component": "Empty",
+              "props": {
+                "title": "Loading",
+                "description": "Fetching your items.",
+                "loading": true
+              }
+            },
+            { "component": "Empty", "props": { "title": "Only a title" } }
+          ]
+        },
+        {
+          "layout": "row",
+          "caption": "sizes",
+          "children": [
+            { "component": "Empty", "props": { "title": "Size xs", "size": "xs", "icon": "tag" } },
+            { "component": "Empty", "props": { "title": "Size sm", "size": "sm", "icon": "tag" } },
+            { "component": "Empty", "props": { "title": "Size md", "size": "md", "icon": "tag" } },
+            { "component": "Empty", "props": { "title": "Size lg", "size": "lg", "icon": "tag" } },
+            { "component": "Empty", "props": { "title": "Size xl", "size": "xl", "icon": "tag" } }
+          ]
+        }
+      ]
+    }
+  ]
+}

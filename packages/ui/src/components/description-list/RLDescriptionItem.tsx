@@ -12,7 +12,11 @@ export const RLDescriptionItem: Component<RLDescriptionItemProps> = (props) => {
   });
 
   return (
-    <Tag class={classes().item} data-slot="item" {...rest}>
+    <Tag
+      class={props.class ? `${classes().item} ${props.class}` : classes().item}
+      data-slot="item"
+      {...rest}
+    >
       <dt class={classes().term} data-slot="term">
         {props.term}
       </dt>

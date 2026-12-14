@@ -9113,7 +9113,7 @@
         "slint": "in-progress"
       },
       "excluded": null,
-      "description": "Placeholder for a view with nothing to show: icon or avatar, title, description, actions. Slint: empty-state.slint `EmptyState`, renamed to Empty.",
+      "description": "Placeholder for a view with nothing to show: icon or avatar, title, description, body, actions. Slint: empty.slint `Empty`.",
       "props": [
         {
           "name": "title",
@@ -9135,9 +9135,9 @@
         },
         {
           "name": "avatar",
-          "type": "string",
+          "type": "image",
           "default": "",
-          "description": "Image URL above the title when no icon is set."
+          "description": "Image shown above the title when no icon is set. Platform note: a URL string on web, an `image` on Slint."
         },
         {
           "name": "loading",
@@ -9156,6 +9156,32 @@
           "type": "[ActionButton]",
           "default": [],
           "description": "Buttons under the text."
+        },
+        {
+          "name": "variant",
+          "type": {
+            "enum": ["solid", "outline", "soft", "subtle", "ghost"]
+          },
+          "default": "outline",
+          "description": "Visual style."
+        },
+        {
+          "name": "size",
+          "type": "size",
+          "default": "md",
+          "description": "Size token. The actions take the xs size in xs and sm, and sm otherwise."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `EmptyUi` struct of strings, one per theme slot."
         }
       ],
       "model": [],
@@ -9281,15 +9307,34 @@
         }
       },
       "seed": {
-        "slintProps": ["title", "description", "icon", "action-label", "compact"],
-        "notes": "Media EmptyState includes a recents list and open/new actions. Web and Slint keep one action slot."
+        "slintProps": [
+          "title",
+          "description",
+          "icon",
+          "avatar",
+          "loading",
+          "actions",
+          "variant",
+          "size",
+          "class",
+          "ui"
+        ],
+        "notes": "Slint has no compact flag: a short space passes a shorter class and leaves out the description and actions. The Slint actions are ActionButton structs; the action event carries the pressed button's value."
       },
       "snippets": {
-        "tsx": "<Empty />",
-        "slint": "Empty { }"
+        "tsx": "<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLEmpty title={\"Solid\"} variant={\"solid\"} icon={\"inbox\"} />\n  <RLEmpty title={\"Outline\"} variant={\"outline\"} icon={\"inbox\"} />\n  <RLEmpty title={\"Soft\"} variant={\"soft\"} icon={\"inbox\"} />\n  <RLEmpty title={\"Subtle\"} variant={\"subtle\"} icon={\"inbox\"} />\n  <RLEmpty title={\"Ghost\"} variant={\"ghost\"} icon={\"inbox\"} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLEmpty title={\"No messages\"} description={\"New messages show up here.\"} icon={\"mail\"} actions={[{\"label\":\"Compose\",\"icon\":\"pencil\",\"color\":\"neutral\",\"variant\":\"outline\",\"href\":\"\",\"value\":\"compose\"}]} />\n  <RLEmpty title={\"Loading\"} description={\"Fetching your items.\"} loading />\n  <RLEmpty title={\"Only a title\"} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLEmpty title={\"Size xs\"} size={\"xs\"} icon={\"tag\"} />\n  <RLEmpty title={\"Size sm\"} size={\"sm\"} icon={\"tag\"} />\n  <RLEmpty title={\"Size md\"} size={\"md\"} icon={\"tag\"} />\n  <RLEmpty title={\"Size lg\"} size={\"lg\"} icon={\"tag\"} />\n  <RLEmpty title={\"Size xl\"} size={\"xl\"} icon={\"tag\"} />\n</div>",
+        "slint": "VerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"variants\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Empty {\n            title: \"Solid\";\n            variant: EmptyVariant.solid;\n            icon: \"inbox\";\n        }\n        Empty {\n            title: \"Outline\";\n            variant: EmptyVariant.outline;\n            icon: \"inbox\";\n        }\n        Empty {\n            title: \"Soft\";\n            variant: EmptyVariant.soft;\n            icon: \"inbox\";\n        }\n        Empty {\n            title: \"Subtle\";\n            variant: EmptyVariant.subtle;\n            icon: \"inbox\";\n        }\n        Empty {\n            title: \"Ghost\";\n            variant: EmptyVariant.ghost;\n            icon: \"inbox\";\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"content\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Empty {\n            title: \"No messages\";\n            description: \"New messages show up here.\";\n            icon: \"mail\";\n            actions: [{ label: \"Compose\", icon: \"pencil\", color: UiPalette.neutral, variant: ActionButtonVariant.outline, href: \"\", value: \"compose\" }];\n        }\n        Empty {\n            title: \"Loading\";\n            description: \"Fetching your items.\";\n            loading: true;\n        }\n        Empty {\n            title: \"Only a title\";\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"sizes\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Empty {\n            title: \"Size xs\";\n            size: Size.xs;\n            icon: \"tag\";\n        }\n        Empty {\n            title: \"Size sm\";\n            size: Size.sm;\n            icon: \"tag\";\n        }\n        Empty {\n            title: \"Size md\";\n            size: Size.md;\n            icon: \"tag\";\n        }\n        Empty {\n            title: \"Size lg\";\n            size: Size.lg;\n            icon: \"tag\";\n        }\n        Empty {\n            title: \"Size xl\";\n            size: Size.xl;\n            icon: \"tag\";\n        }\n    }\n}"
       },
-      "stories": [],
-      "examples": []
+      "stories": ["components/empty"],
+      "examples": [
+        {
+          "story": "components/empty",
+          "variant": "default",
+          "title": "Empty: Default",
+          "tsx": "<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLEmpty title={\"Solid\"} variant={\"solid\"} icon={\"inbox\"} />\n  <RLEmpty title={\"Outline\"} variant={\"outline\"} icon={\"inbox\"} />\n  <RLEmpty title={\"Soft\"} variant={\"soft\"} icon={\"inbox\"} />\n  <RLEmpty title={\"Subtle\"} variant={\"subtle\"} icon={\"inbox\"} />\n  <RLEmpty title={\"Ghost\"} variant={\"ghost\"} icon={\"inbox\"} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLEmpty title={\"No messages\"} description={\"New messages show up here.\"} icon={\"mail\"} actions={[{\"label\":\"Compose\",\"icon\":\"pencil\",\"color\":\"neutral\",\"variant\":\"outline\",\"href\":\"\",\"value\":\"compose\"}]} />\n  <RLEmpty title={\"Loading\"} description={\"Fetching your items.\"} loading />\n  <RLEmpty title={\"Only a title\"} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLEmpty title={\"Size xs\"} size={\"xs\"} icon={\"tag\"} />\n  <RLEmpty title={\"Size sm\"} size={\"sm\"} icon={\"tag\"} />\n  <RLEmpty title={\"Size md\"} size={\"md\"} icon={\"tag\"} />\n  <RLEmpty title={\"Size lg\"} size={\"lg\"} icon={\"tag\"} />\n  <RLEmpty title={\"Size xl\"} size={\"xl\"} icon={\"tag\"} />\n</div>",
+          "slint": "VerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"variants\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Empty {\n            title: \"Solid\";\n            variant: EmptyVariant.solid;\n            icon: \"inbox\";\n        }\n        Empty {\n            title: \"Outline\";\n            variant: EmptyVariant.outline;\n            icon: \"inbox\";\n        }\n        Empty {\n            title: \"Soft\";\n            variant: EmptyVariant.soft;\n            icon: \"inbox\";\n        }\n        Empty {\n            title: \"Subtle\";\n            variant: EmptyVariant.subtle;\n            icon: \"inbox\";\n        }\n        Empty {\n            title: \"Ghost\";\n            variant: EmptyVariant.ghost;\n            icon: \"inbox\";\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"content\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Empty {\n            title: \"No messages\";\n            description: \"New messages show up here.\";\n            icon: \"mail\";\n            actions: [{ label: \"Compose\", icon: \"pencil\", color: UiPalette.neutral, variant: ActionButtonVariant.outline, href: \"\", value: \"compose\" }];\n        }\n        Empty {\n            title: \"Loading\";\n            description: \"Fetching your items.\";\n            loading: true;\n        }\n        Empty {\n            title: \"Only a title\";\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"sizes\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Empty {\n            title: \"Size xs\";\n            size: Size.xs;\n            icon: \"tag\";\n        }\n        Empty {\n            title: \"Size sm\";\n            size: Size.sm;\n            icon: \"tag\";\n        }\n        Empty {\n            title: \"Size md\";\n            size: Size.md;\n            icon: \"tag\";\n        }\n        Empty {\n            title: \"Size lg\";\n            size: Size.lg;\n            icon: \"tag\";\n        }\n        Empty {\n            title: \"Size xl\";\n            size: Size.xl;\n            icon: \"tag\";\n        }\n    }\n}"
+        }
+      ]
     },
     {
       "name": "Error",
@@ -23930,6 +23975,206 @@
                   "props": {
                     "label": "Disabled",
                     "disabled": true
+                  },
+                  "forced": [],
+                  "slots": {},
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/empty",
+      "title": "Empty",
+      "component": "Empty",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "row",
+              "caption": "variants",
+              "children": [
+                {
+                  "kind": "component",
+                  "component": "Empty",
+                  "props": {
+                    "title": "Solid",
+                    "variant": "solid",
+                    "icon": "inbox"
+                  },
+                  "forced": [],
+                  "slots": {},
+                  "children": []
+                },
+                {
+                  "kind": "component",
+                  "component": "Empty",
+                  "props": {
+                    "title": "Outline",
+                    "variant": "outline",
+                    "icon": "inbox"
+                  },
+                  "forced": [],
+                  "slots": {},
+                  "children": []
+                },
+                {
+                  "kind": "component",
+                  "component": "Empty",
+                  "props": {
+                    "title": "Soft",
+                    "variant": "soft",
+                    "icon": "inbox"
+                  },
+                  "forced": [],
+                  "slots": {},
+                  "children": []
+                },
+                {
+                  "kind": "component",
+                  "component": "Empty",
+                  "props": {
+                    "title": "Subtle",
+                    "variant": "subtle",
+                    "icon": "inbox"
+                  },
+                  "forced": [],
+                  "slots": {},
+                  "children": []
+                },
+                {
+                  "kind": "component",
+                  "component": "Empty",
+                  "props": {
+                    "title": "Ghost",
+                    "variant": "ghost",
+                    "icon": "inbox"
+                  },
+                  "forced": [],
+                  "slots": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "kind": "layout",
+              "layout": "row",
+              "caption": "content",
+              "children": [
+                {
+                  "kind": "component",
+                  "component": "Empty",
+                  "props": {
+                    "title": "No messages",
+                    "description": "New messages show up here.",
+                    "icon": "mail",
+                    "actions": [
+                      {
+                        "label": "Compose",
+                        "icon": "pencil",
+                        "color": "neutral",
+                        "variant": "outline",
+                        "href": "",
+                        "value": "compose"
+                      }
+                    ]
+                  },
+                  "forced": [],
+                  "slots": {},
+                  "children": []
+                },
+                {
+                  "kind": "component",
+                  "component": "Empty",
+                  "props": {
+                    "title": "Loading",
+                    "description": "Fetching your items.",
+                    "loading": true
+                  },
+                  "forced": [],
+                  "slots": {},
+                  "children": []
+                },
+                {
+                  "kind": "component",
+                  "component": "Empty",
+                  "props": {
+                    "title": "Only a title"
+                  },
+                  "forced": [],
+                  "slots": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "kind": "layout",
+              "layout": "row",
+              "caption": "sizes",
+              "children": [
+                {
+                  "kind": "component",
+                  "component": "Empty",
+                  "props": {
+                    "title": "Size xs",
+                    "size": "xs",
+                    "icon": "tag"
+                  },
+                  "forced": [],
+                  "slots": {},
+                  "children": []
+                },
+                {
+                  "kind": "component",
+                  "component": "Empty",
+                  "props": {
+                    "title": "Size sm",
+                    "size": "sm",
+                    "icon": "tag"
+                  },
+                  "forced": [],
+                  "slots": {},
+                  "children": []
+                },
+                {
+                  "kind": "component",
+                  "component": "Empty",
+                  "props": {
+                    "title": "Size md",
+                    "size": "md",
+                    "icon": "tag"
+                  },
+                  "forced": [],
+                  "slots": {},
+                  "children": []
+                },
+                {
+                  "kind": "component",
+                  "component": "Empty",
+                  "props": {
+                    "title": "Size lg",
+                    "size": "lg",
+                    "icon": "tag"
+                  },
+                  "forced": [],
+                  "slots": {},
+                  "children": []
+                },
+                {
+                  "kind": "component",
+                  "component": "Empty",
+                  "props": {
+                    "title": "Size xl",
+                    "size": "xl",
+                    "icon": "tag"
                   },
                   "forced": [],
                   "slots": {},

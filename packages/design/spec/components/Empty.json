@@ -6,7 +6,7 @@
     "slint": "in-progress"
   },
   "excluded": null,
-  "description": "Placeholder for a view with nothing to show: icon or avatar, title, description, actions. Slint: empty-state.slint `EmptyState`, renamed to Empty.",
+  "description": "Placeholder for a view with nothing to show: icon or avatar, title, description, body, actions. Slint: empty.slint `Empty`.",
   "props": [
     {
       "name": "title",
@@ -28,9 +28,9 @@
     },
     {
       "name": "avatar",
-      "type": "string",
+      "type": "image",
       "default": "",
-      "description": "Image URL above the title when no icon is set."
+      "description": "Image shown above the title when no icon is set. Platform note: a URL string on web, an `image` on Slint."
     },
     {
       "name": "loading",
@@ -49,6 +49,32 @@
       "type": "[ActionButton]",
       "default": [],
       "description": "Buttons under the text."
+    },
+    {
+      "name": "variant",
+      "type": {
+        "enum": ["solid", "outline", "soft", "subtle", "ghost"]
+      },
+      "default": "outline",
+      "description": "Visual style."
+    },
+    {
+      "name": "size",
+      "type": "size",
+      "default": "md",
+      "description": "Size token. The actions take the xs size in xs and sm, and sm otherwise."
+    },
+    {
+      "name": "class",
+      "type": "class",
+      "default": "",
+      "description": "Extra classes on the root element."
+    },
+    {
+      "name": "ui",
+      "type": "ui",
+      "default": "",
+      "description": "Per-slot class overrides, merged over the theme. On Slint, the `EmptyUi` struct of strings, one per theme slot."
     }
   ],
   "model": [],
@@ -174,7 +200,18 @@
     }
   },
   "seed": {
-    "slintProps": ["title", "description", "icon", "action-label", "compact"],
-    "notes": "Media EmptyState includes a recents list and open/new actions. Web and Slint keep one action slot."
+    "slintProps": [
+      "title",
+      "description",
+      "icon",
+      "avatar",
+      "loading",
+      "actions",
+      "variant",
+      "size",
+      "class",
+      "ui"
+    ],
+    "notes": "Slint has no compact flag: a short space passes a shorter class and leaves out the description and actions. The Slint actions are ActionButton structs; the action event carries the pressed button's value."
   }
 }

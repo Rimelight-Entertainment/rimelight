@@ -79,6 +79,15 @@ pub const STORIES: &[Story] = &[
         ],
     },
     Story {
+        id: "components/empty",
+        title: "Empty",
+        component: "Empty",
+        slint_component: "EmptyStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
         id: "components/kbd",
         title: "Kbd",
         component: "Kbd",

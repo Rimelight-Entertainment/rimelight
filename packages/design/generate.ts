@@ -3994,7 +3994,7 @@ function storySlintTyped(
       const items = (list as Array<Record<string, unknown>>).map((item) => {
         const cells = fields.map(
           (f) =>
-            `${kebab(f.name)}: ${storySlintTyped(ctx, f.type, item[f.name], undefined, where)}`,
+            `${kebab(f.name)}: ${storySlintTyped(ctx, f.type, item[f.name], `${inner}${specPascal(f.name)}`, where)}`,
         );
         return `{ ${cells.join(", ")} }`;
       });
