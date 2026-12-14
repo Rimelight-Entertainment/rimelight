@@ -17264,6 +17264,18 @@
           "platforms": ["slint"],
           "reason": "Native popup has no flip; the menu opens above when there is no room below.",
           "description": "Window y the menu must stay above. 0 disables the flip."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `SelectUi` struct of strings, one per theme slot."
         }
       ],
       "model": [
