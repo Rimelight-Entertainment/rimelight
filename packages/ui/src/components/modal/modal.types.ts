@@ -148,11 +148,12 @@ export interface ModalProps {
   size?: "xs" | "sm" | "md" | "lg" | "xl" | undefined;
   /**
    * Controlled open state. Bind with `onUpdateOpen`.
+   * Web only: `open` is the name of the Slint function that opens it; Slint uses open(), close() and the is-open output.
    * @default false
    */
   open?: boolean | undefined;
   /**
-   * Escape, the close control and a scrim press close the dialog.
+   * Escape, the close control and a scrim press close the dialog. When false, the close control is hidden.
    * @default true
    */
   dismissible?: boolean | undefined;
@@ -163,11 +164,13 @@ export interface ModalProps {
   backdrop?: boolean | undefined;
   /**
    * Scrolls the overlay so tall dialogs stay reachable.
+   * Not on Slint yet (planned).
    * @default false
    */
   scrollable?: boolean | undefined;
   /**
    * Animates opening and closing.
+   * Not on Slint yet (planned).
    * @default true
    */
   transition?: boolean | undefined;
@@ -178,6 +181,7 @@ export interface ModalProps {
   fullscreen?: boolean | undefined;
   /**
    * ARIA role. Confirm uses alertdialog.
+   * Web only: Slint 1.18 has no dialog or alertdialog role.
    * @default "dialog"
    */
   role?: "dialog" | "alertdialog" | undefined;
@@ -216,6 +220,21 @@ export interface ModalProps {
    * @default true
    */
   unmountOnHide?: boolean | undefined;
+  /**
+   * A key text that closes a dismissible modal as well as Escape (for example "?" for a shortcuts list that the same key opens). Empty means none.
+   * @default ""
+   */
+  toggleKey?: string | undefined;
+  /**
+   * Width of the window area the modal covers. 0 means the window size from TooltipBounds, which the window root sets.
+   * @default 0
+   */
+  hostWidth?: number | undefined;
+  /**
+   * Height of the window area the modal covers. 0 means the window size from TooltipBounds, which the window root sets.
+   * @default 0
+   */
+  hostHeight?: number | undefined;
   /**
    * Element in the page that opens the dialog. Typed read-only state (`focused`, `hovered`, `pressed`); the dialog opens on the press edge.
    */

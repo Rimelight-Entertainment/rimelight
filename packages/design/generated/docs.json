@@ -7276,7 +7276,7 @@
         "slint": "in-progress"
       },
       "excluded": null,
-      "description": "Preset of Modal for a yes or no question. Its text is fixed anatomy (title, description, two buttons), so it takes string props; it has no slots for those regions. Slint: dialog.slint ConfirmDialog.",
+      "description": "Preset of Modal for a yes or no question. Its text is fixed anatomy (title and description in the ModalHeader, and two buttons in the ModalFooter), so it takes string props; a custom body is a Modal composed from the parts. Slint: components/modal.slint Confirm.",
       "props": [
         {
           "name": "title",
@@ -7306,13 +7306,11 @@
           "name": "color",
           "type": "palette",
           "default": "primary",
-          "description": "Colour of the confirm button. Use error for destructive actions (replaces Slint `danger`)."
+          "description": "Colour of the confirm button. Use error for destructive actions."
         },
         {
           "name": "size",
-          "type": {
-            "enum": ["xs", "sm", "md", "lg", "xl"]
-          },
+          "type": "size",
           "default": "md",
           "description": "Width preset, as Modal."
         },
@@ -7320,25 +7318,30 @@
           "name": "open",
           "type": "bool",
           "default": false,
-          "description": "Controlled open state. Bind with `onUpdateOpen`."
+          "description": "Controlled open state. Bind with `onUpdateOpen`.",
+          "platforms": ["web"],
+          "reason": "`open` is the name of the Slint function that opens it; Slint uses open(), close() and the is-open output."
         },
         {
           "name": "dismissible",
           "type": "bool",
           "default": true,
-          "description": "Close control, Escape and scrim press cancel the dialog."
+          "description": "Close control, Escape and scrim press cancel the dialog. When false, the close control is hidden."
         },
         {
           "name": "transition",
           "type": "bool",
           "default": true,
-          "description": "Animates opening and closing."
+          "description": "Animates opening and closing.",
+          "slint": "planned"
         },
         {
           "name": "ariaLabel",
           "type": "string",
           "default": "",
-          "description": "Accessible name, forwarded to the dialog."
+          "description": "Accessible name, forwarded to the dialog.",
+          "platforms": ["web"],
+          "reason": "Slint labels the close control and the ModalHeader title carries the name."
         },
         {
           "name": "aria-describedby",
@@ -7346,7 +7349,7 @@
           "default": "",
           "description": "Element id that describes the dialog.",
           "platforms": ["web"],
-          "reason": "DOM id reference; Slint uses the description."
+          "reason": "DOM id reference; Slint uses the ModalHeader description."
         },
         {
           "name": "portal",
@@ -7371,6 +7374,22 @@
           "description": "Removes the dialog from the DOM while closed.",
           "platforms": ["web"],
           "reason": "DOM detail."
+        },
+        {
+          "name": "hostWidth",
+          "type": "length",
+          "default": 0,
+          "description": "Width of the window area the dialog covers. 0 means the window size from TooltipBounds, which the window root sets.",
+          "platforms": ["slint"],
+          "reason": "Native popups are clipped to the window; the web covers the viewport."
+        },
+        {
+          "name": "hostHeight",
+          "type": "length",
+          "default": 0,
+          "description": "Height of the window area the dialog covers. 0 means the window size from TooltipBounds, which the window root sets.",
+          "platforms": ["slint"],
+          "reason": "Native popups are clipped to the window; the web covers the viewport."
         }
       ],
       "model": [],
@@ -7384,11 +7403,15 @@
             "pressed": "bool",
             "activated": "callback()",
             "restoreFocus": "callback()"
-          }
+          },
+          "platforms": ["web"],
+          "reason": "Slint has no trigger slot: the caller focuses the opener and calls open()."
         },
         {
           "name": "children",
-          "description": "Extra body content between the description and the buttons."
+          "description": "Extra body content between the description and the buttons.",
+          "platforms": ["web"],
+          "reason": "Slint Confirm has fixed anatomy; a custom body is a Modal composed from ModalHeader, ModalBody and ModalFooter."
         }
       ],
       "events": [
@@ -7443,12 +7466,20 @@
         }
       },
       "seed": {
-        "slintProps": [],
-        "notes": ""
+        "slintProps": [
+          "title",
+          "description",
+          "action-label",
+          "cancel-label",
+          "color",
+          "size",
+          "dismissible"
+        ],
+        "notes": "Slint: components/modal.slint Confirm. It composes Modal with a ModalHeader and a ModalFooter."
       },
       "snippets": {
         "tsx": "<Confirm\n  color=\"primary\"\n  size=\"md\"\n/>",
-        "slint": "Confirm {\n    color: UiPalette.primary;\n    size: ConfirmSize.md;\n}"
+        "slint": "Confirm {\n    color: UiPalette.primary;\n    size: Size.md;\n}"
       },
       "stories": [],
       "examples": []
@@ -14232,13 +14263,11 @@
         "slint": "in-progress"
       },
       "excluded": null,
-      "description": "Dialog over the page with a scrim. Modal overlay: the popup holds `@children`, and header, body and footer are the exported parts ModalHeader, ModalBody and ModalFooter. Confirm is a preset of this component. Slint: spike modal.slint and dialog.slint `Dialog`.",
+      "description": "Dialog over the page with a scrim. The popup holds `@children`, and the content is composed from the exported parts ModalHeader (title, description, and trailing actions as children), ModalBody (children) and ModalFooter (children, right-aligned). Confirm is a preset of this component. Slint: components/modal.slint (Modal, ModalHeader, ModalBody, ModalFooter, Confirm).",
       "props": [
         {
           "name": "size",
-          "type": {
-            "enum": ["xs", "sm", "md", "lg", "xl"]
-          },
+          "type": "size",
           "default": "md",
           "description": "Width preset of the dialog content."
         },
@@ -14246,13 +14275,15 @@
           "name": "open",
           "type": "bool",
           "default": false,
-          "description": "Controlled open state. Bind with `onUpdateOpen`."
+          "description": "Controlled open state. Bind with `onUpdateOpen`.",
+          "platforms": ["web"],
+          "reason": "`open` is the name of the Slint function that opens it; Slint uses open(), close() and the is-open output."
         },
         {
           "name": "dismissible",
           "type": "bool",
           "default": true,
-          "description": "Escape, the close control and a scrim press close the dialog."
+          "description": "Escape, the close control and a scrim press close the dialog. When false, the close control is hidden."
         },
         {
           "name": "backdrop",
@@ -14264,13 +14295,15 @@
           "name": "scrollable",
           "type": "bool",
           "default": false,
-          "description": "Scrolls the overlay so tall dialogs stay reachable."
+          "description": "Scrolls the overlay so tall dialogs stay reachable.",
+          "slint": "planned"
         },
         {
           "name": "transition",
           "type": "bool",
           "default": true,
-          "description": "Animates opening and closing."
+          "description": "Animates opening and closing.",
+          "slint": "planned"
         },
         {
           "name": "fullscreen",
@@ -14284,7 +14317,9 @@
             "enum": ["dialog", "alertdialog"]
           },
           "default": "dialog",
-          "description": "ARIA role. Confirm uses alertdialog."
+          "description": "ARIA role. Confirm uses alertdialog.",
+          "platforms": ["web"],
+          "reason": "Slint 1.18 has no dialog or alertdialog role."
         },
         {
           "name": "ariaLabel",
@@ -14331,6 +14366,30 @@
           "description": "Removes the dialog from the DOM while closed.",
           "platforms": ["web"],
           "reason": "DOM detail; native popups exist only while shown."
+        },
+        {
+          "name": "toggleKey",
+          "type": "string",
+          "default": "",
+          "description": "A key text that closes a dismissible modal as well as Escape (for example \"?\" for a shortcuts list that the same key opens). Empty means none.",
+          "platforms": ["slint"],
+          "reason": "Slint-only shortcut close; the web has no key-toggled modal."
+        },
+        {
+          "name": "hostWidth",
+          "type": "length",
+          "default": 0,
+          "description": "Width of the window area the modal covers. 0 means the window size from TooltipBounds, which the window root sets.",
+          "platforms": ["slint"],
+          "reason": "Native popups are clipped to the window; the web covers the viewport."
+        },
+        {
+          "name": "hostHeight",
+          "type": "length",
+          "default": 0,
+          "description": "Height of the window area the modal covers. 0 means the window size from TooltipBounds, which the window root sets.",
+          "platforms": ["slint"],
+          "reason": "Native popups are clipped to the window; the web covers the viewport."
         }
       ],
       "model": [],
@@ -14344,7 +14403,9 @@
             "pressed": "bool",
             "activated": "callback()",
             "restoreFocus": "callback()"
-          }
+          },
+          "platforms": ["web"],
+          "reason": "Slint has no trigger slot: the caller focuses the opener and calls open()."
         },
         {
           "name": "children",
@@ -14370,11 +14431,23 @@
           "default": false
         }
       ],
-      "parts": [
-        "ModalHeader: props title (string), description (string); @children are trailing actions.",
-        "ModalBody: @children. Scrolls when the dialog is not scrollable.",
-        "ModalFooter: @children, placed below the body."
-      ],
+      "parts": ["ModalHeader", "ModalBody", "ModalFooter"],
+      "partProps": {
+        "ModalHeader": [
+          {
+            "name": "title",
+            "type": "string",
+            "default": "",
+            "description": "Heading of the dialog. The children of ModalHeader are its trailing actions (for example a close or menu button)."
+          },
+          {
+            "name": "description",
+            "type": "string",
+            "default": "",
+            "description": "Text under the title."
+          }
+        ]
+      },
       "strings": ["close"],
       "theme": {
         "slots": [
@@ -14479,20 +14552,20 @@
       },
       "seed": {
         "slintProps": [
-          "title",
-          "description",
           "size",
           "dismissible",
-          "confirm-label",
-          "cancel-label",
-          "danger",
-          "actions"
+          "backdrop",
+          "fullscreen",
+          "toggle-key",
+          "aria-label",
+          "host-width",
+          "host-height"
         ],
-        "notes": "Web confirm folder is merged here (AlertDialog). Web modal = Slint Dialog. Media ConfirmDialog is a yes or no dialog with a name."
+        "notes": "Slint: components/modal.slint. Modal, ModalHeader, ModalBody and ModalFooter are the parts; Confirm is the preset in the same file. The Slint popup is clipped to the window, so it has no scroll or transition yet (see the props marked planned)."
       },
       "snippets": {
         "tsx": "<Modal\n  size=\"md\"\n  role=\"dialog\"\n/>",
-        "slint": "Modal {\n    size: ModalSize.md;\n    role: ModalRole.dialog;\n}"
+        "slint": "Modal {\n    size: Size.md;\n}"
       },
       "stories": [],
       "examples": []

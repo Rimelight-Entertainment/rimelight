@@ -6,7 +6,7 @@
     "slint": "in-progress"
   },
   "excluded": null,
-  "description": "Preset of Modal for a yes or no question. Its text is fixed anatomy (title, description, two buttons), so it takes string props; it has no slots for those regions. Slint: dialog.slint ConfirmDialog.",
+  "description": "Preset of Modal for a yes or no question. Its text is fixed anatomy (title and description in the ModalHeader, and two buttons in the ModalFooter), so it takes string props; a custom body is a Modal composed from the parts. Slint: components/modal.slint Confirm.",
   "props": [
     {
       "name": "title",
@@ -36,13 +36,11 @@
       "name": "color",
       "type": "palette",
       "default": "primary",
-      "description": "Colour of the confirm button. Use error for destructive actions (replaces Slint `danger`)."
+      "description": "Colour of the confirm button. Use error for destructive actions."
     },
     {
       "name": "size",
-      "type": {
-        "enum": ["xs", "sm", "md", "lg", "xl"]
-      },
+      "type": "size",
       "default": "md",
       "description": "Width preset, as Modal."
     },
@@ -50,25 +48,30 @@
       "name": "open",
       "type": "bool",
       "default": false,
-      "description": "Controlled open state. Bind with `onUpdateOpen`."
+      "description": "Controlled open state. Bind with `onUpdateOpen`.",
+      "platforms": ["web"],
+      "reason": "`open` is the name of the Slint function that opens it; Slint uses open(), close() and the is-open output."
     },
     {
       "name": "dismissible",
       "type": "bool",
       "default": true,
-      "description": "Close control, Escape and scrim press cancel the dialog."
+      "description": "Close control, Escape and scrim press cancel the dialog. When false, the close control is hidden."
     },
     {
       "name": "transition",
       "type": "bool",
       "default": true,
-      "description": "Animates opening and closing."
+      "description": "Animates opening and closing.",
+      "slint": "planned"
     },
     {
       "name": "ariaLabel",
       "type": "string",
       "default": "",
-      "description": "Accessible name, forwarded to the dialog."
+      "description": "Accessible name, forwarded to the dialog.",
+      "platforms": ["web"],
+      "reason": "Slint labels the close control and the ModalHeader title carries the name."
     },
     {
       "name": "aria-describedby",
@@ -76,7 +79,7 @@
       "default": "",
       "description": "Element id that describes the dialog.",
       "platforms": ["web"],
-      "reason": "DOM id reference; Slint uses the description."
+      "reason": "DOM id reference; Slint uses the ModalHeader description."
     },
     {
       "name": "portal",
@@ -101,6 +104,22 @@
       "description": "Removes the dialog from the DOM while closed.",
       "platforms": ["web"],
       "reason": "DOM detail."
+    },
+    {
+      "name": "hostWidth",
+      "type": "length",
+      "default": 0,
+      "description": "Width of the window area the dialog covers. 0 means the window size from TooltipBounds, which the window root sets.",
+      "platforms": ["slint"],
+      "reason": "Native popups are clipped to the window; the web covers the viewport."
+    },
+    {
+      "name": "hostHeight",
+      "type": "length",
+      "default": 0,
+      "description": "Height of the window area the dialog covers. 0 means the window size from TooltipBounds, which the window root sets.",
+      "platforms": ["slint"],
+      "reason": "Native popups are clipped to the window; the web covers the viewport."
     }
   ],
   "model": [],
@@ -114,11 +133,15 @@
         "pressed": "bool",
         "activated": "callback()",
         "restoreFocus": "callback()"
-      }
+      },
+      "platforms": ["web"],
+      "reason": "Slint has no trigger slot: the caller focuses the opener and calls open()."
     },
     {
       "name": "children",
-      "description": "Extra body content between the description and the buttons."
+      "description": "Extra body content between the description and the buttons.",
+      "platforms": ["web"],
+      "reason": "Slint Confirm has fixed anatomy; a custom body is a Modal composed from ModalHeader, ModalBody and ModalFooter."
     }
   ],
   "events": [
@@ -173,7 +196,15 @@
     }
   },
   "seed": {
-    "slintProps": [],
-    "notes": ""
+    "slintProps": [
+      "title",
+      "description",
+      "action-label",
+      "cancel-label",
+      "color",
+      "size",
+      "dismissible"
+    ],
+    "notes": "Slint: components/modal.slint Confirm. It composes Modal with a ModalHeader and a ModalFooter."
   }
 }

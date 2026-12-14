@@ -147,7 +147,7 @@ export interface ConfirmProps {
    */
   cancelLabel?: string | undefined;
   /**
-   * Colour of the confirm button. Use error for destructive actions (replaces Slint `danger`).
+   * Colour of the confirm button. Use error for destructive actions.
    * @default "primary"
    */
   color?:
@@ -170,27 +170,30 @@ export interface ConfirmProps {
   size?: "xs" | "sm" | "md" | "lg" | "xl" | undefined;
   /**
    * Controlled open state. Bind with `onUpdateOpen`.
+   * Web only: `open` is the name of the Slint function that opens it; Slint uses open(), close() and the is-open output.
    * @default false
    */
   open?: boolean | undefined;
   /**
-   * Close control, Escape and scrim press cancel the dialog.
+   * Close control, Escape and scrim press cancel the dialog. When false, the close control is hidden.
    * @default true
    */
   dismissible?: boolean | undefined;
   /**
    * Animates opening and closing.
+   * Not on Slint yet (planned).
    * @default true
    */
   transition?: boolean | undefined;
   /**
    * Accessible name, forwarded to the dialog.
+   * Web only: Slint labels the close control and the ModalHeader title carries the name.
    * @default ""
    */
   ariaLabel?: string | undefined;
   /**
    * Element id that describes the dialog.
-   * Web only: DOM id reference; Slint uses the description.
+   * Web only: DOM id reference; Slint uses the ModalHeader description.
    * @default ""
    */
   "aria-describedby"?: string | undefined;
@@ -212,6 +215,16 @@ export interface ConfirmProps {
    * @default true
    */
   unmountOnHide?: boolean | undefined;
+  /**
+   * Width of the window area the dialog covers. 0 means the window size from TooltipBounds, which the window root sets.
+   * @default 0
+   */
+  hostWidth?: number | undefined;
+  /**
+   * Height of the window area the dialog covers. 0 means the window size from TooltipBounds, which the window root sets.
+   * @default 0
+   */
+  hostHeight?: number | undefined;
   /**
    * Element in the page that opens the dialog. Typed read-only state (`focused`, `hovered`, `pressed`); the dialog opens on the press edge.
    */
