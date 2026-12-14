@@ -16973,7 +16973,9 @@
         },
         {
           "name": "empty",
-          "description": "Shown when the query has no results."
+          "description": "Shown when the query has no results.",
+          "platforms": ["web"],
+          "reason": "Slint cannot place a slot inside a popup (the dialog), so the dialog draws the default no-results text."
         }
       ],
       "events": [
@@ -17319,6 +17321,14 @@
               "platforms": ["slint"],
               "reason": "Native menu shows group headings; the web menu has none.",
               "description": "Group heading shown above the first item of each run with the same group."
+            },
+            {
+              "name": "avatar",
+              "type": "image",
+              "default": "",
+              "platforms": ["slint"],
+              "reason": "Slint shows a runtime picture beside the label; the web item uses its own markup.",
+              "description": "Picture shown before the label, round-cropped where it is drawn. Takes precedence over `icon` and `badge` when set. Empty means none."
             }
           ]
         }

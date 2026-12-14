@@ -89,7 +89,9 @@
     },
     {
       "name": "empty",
-      "description": "Shown when the query has no results."
+      "description": "Shown when the query has no results.",
+      "platforms": ["web"],
+      "reason": "Slint cannot place a slot inside a popup (the dialog), so the dialog draws the default no-results text."
     }
   ],
   "events": [

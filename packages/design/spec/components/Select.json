@@ -168,6 +168,14 @@
           "platforms": ["slint"],
           "reason": "Native menu shows group headings; the web menu has none.",
           "description": "Group heading shown above the first item of each run with the same group."
+        },
+        {
+          "name": "avatar",
+          "type": "image",
+          "default": "",
+          "platforms": ["slint"],
+          "reason": "Slint shows a runtime picture beside the label; the web item uses its own markup.",
+          "description": "Picture shown before the label, round-cropped where it is drawn. Takes precedence over `icon` and `badge` when set. Empty means none."
         }
       ]
     }
