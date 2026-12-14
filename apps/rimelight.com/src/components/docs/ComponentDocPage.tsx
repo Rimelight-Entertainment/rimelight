@@ -2,7 +2,7 @@ import { type Component, Show, createMemo } from "solid-js";
 import { getCurrentLocale } from "@rimelight/i18n";
 import { content, type PublicEntry } from "@rimelight/cms/solid";
 import { DocBlocks } from "./DocBlocks";
-import { findComponent, loadDocsBundle, type DocsBundle } from "#docs/bundle";
+import { componentSlug, findComponent, loadDocsBundle, type DocsBundle } from "#docs/bundle";
 import { defaultComponentBlocks } from "#docs/references";
 
 /**
@@ -18,29 +18,34 @@ export const ComponentDocPage: Component<{ name: string }> = (props) => {
   const prose = createMemo<PublicEntry | null | undefined>(
     async () => {
       try {
-        return await content.entry("doc", `docs/components/${props.name}`);
+        return await content.entry("doc", `docs/components/${componentSlug(props.name)}`);
       } catch {
         return null;
       }
     },
     { loadingValue: undefined },
   );
-  const known = () => {
+  const found = () => {
     const b = bundle();
-    return b ? findComponent(b, props.name) !== undefined : false;
+    return b ? findComponent(b, props.name) : undefined;
   };
   return (
     <Show when={bundle()} fallback={<div class="h-24" />}>
       <Show
-        when={known()}
+        when={found()}
         fallback={<p class="py-8 text-danger">Unknown component: {props.name}</p>}
       >
-        <article class="mx-auto max-w-4xl py-8">
-          <Show when={prose()?.blocks?.length}>
-            <DocBlocks blocks={prose()?.blocks ?? []} locale={getCurrentLocale()} />
-          </Show>
-          <DocBlocks blocks={defaultComponentBlocks(props.name)} locale={getCurrentLocale()} />
-        </article>
+        {(component) => (
+          <article class="mx-auto max-w-4xl py-8">
+            <Show when={prose()?.blocks?.length}>
+              <DocBlocks blocks={prose()?.blocks ?? []} locale={getCurrentLocale()} />
+            </Show>
+            <DocBlocks
+              blocks={defaultComponentBlocks(component().name)}
+              locale={getCurrentLocale()}
+            />
+          </article>
+        )}
       </Show>
     </Show>
   );

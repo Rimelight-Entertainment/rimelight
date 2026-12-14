@@ -68,8 +68,18 @@ export function loadDocsBundle(): Promise<DocsBundle> {
   return loaded;
 }
 
+/** The URL and CMS-key form of a component name: `InputMenu` is `input-menu`, `Modal` is `modal`. */
+export function componentSlug(name: string): string {
+  return name
+    .replace(/([a-z0-9])([A-Z])/g, "$1-$2")
+    .replace(/([A-Z]+)([A-Z][a-z])/g, "$1-$2")
+    .toLowerCase();
+}
+
+/** A component by its spec name or by its slug (`Modal` or `modal`, `InputMenu` or `input-menu`). */
 export function findComponent(bundle: DocsBundle, name: string): DocsComponent | undefined {
-  return bundle.components.find((c) => c.name === name);
+  const slug = componentSlug(name);
+  return bundle.components.find((c) => componentSlug(c.name) === slug);
 }
 
 /** The part names a component's anatomy can show: its spec parts and its theme slots. */
