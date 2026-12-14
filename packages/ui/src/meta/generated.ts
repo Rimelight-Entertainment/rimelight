@@ -748,6 +748,14 @@ export const componentMeta: ComponentMetaMap = {
         default: '"primary"',
       },
       {
+        name: "tint",
+        type: "string | undefined",
+        required: false,
+        description:
+          "Colour that overrides the palette background of the avatar circle. Empty uses the palette.",
+        default: '""',
+      },
+      {
         name: "badge",
         type: "boolean | string | number | undefined",
         required: false,
@@ -874,6 +882,7 @@ export const componentMeta: ComponentMetaMap = {
     theme: {
       slots: [
         "root",
+        "tinted",
         "image",
         "fallback",
         "icon",
@@ -886,6 +895,7 @@ export const componentMeta: ComponentMetaMap = {
       ],
       base: {
         root: "inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle relative text-tone bg-elevated",
+        tinted: "bg-[var(--rl-avatar-tint)]",
         image: "h-full w-full rounded-[inherit] object-cover",
         fallback: "font-medium truncate text-current",
         icon: "shrink-0 text-current",
@@ -968,6 +978,13 @@ export const componentMeta: ComponentMetaMap = {
           "Avatars to render from data. When omitted, the `children` are rendered instead.",
       },
       {
+        name: "onSelect",
+        type: "((index: number) => void) | undefined",
+        required: false,
+        description:
+          "Called with the index in `items` of the avatar that was activated (click, Enter or Space). Setting it makes each avatar a focusable button named by its `alt`.",
+      },
+      {
         name: "max",
         type: "number | undefined",
         required: false,
@@ -984,10 +1001,11 @@ export const componentMeta: ComponentMetaMap = {
     ],
     emits: [],
     theme: {
-      slots: ["root", "base", "more"],
+      slots: ["root", "base", "active", "more"],
       base: {
         root: "inline-flex flex-row-reverse justify-end items-center",
         base: "relative rounded-full inline-flex shrink-0 aspect-square ring-2 ring-default first:me-0 hover:z-10 transition-transform",
+        active: "ring-2 ring-accented",
         more: "relative rounded-full ring-2 ring-default first:me-0 inline-flex items-center justify-center shrink-0 select-none cursor-default bg-elevated text-muted font-bold hover:z-10 aspect-square",
       },
       variants: {
@@ -7041,6 +7059,49 @@ export const componentMeta: ComponentMetaMap = {
     theme: {
       slots: ["root"],
       base: {},
+      variants: {},
+      compoundVariants: [],
+      defaultVariants: {},
+    },
+  },
+  "description-item": {
+    name: "DescriptionItem",
+    solidComponent: "RLDescriptionItem.tsx",
+    frameworks: ["solid"],
+    props: [],
+    slots: [],
+    emits: [],
+    theme: null,
+  },
+  "description-list": {
+    name: "DescriptionList",
+    solidComponent: "RLDescriptionList.tsx",
+    frameworks: ["solid"],
+    props: [
+      {
+        name: "aria-label",
+        type: "string | undefined",
+        required: false,
+        description: "Accessible name of the list.",
+        default: "undefined",
+      },
+    ],
+    slots: [
+      {
+        name: "default",
+        bindings: {},
+        description: "The DescriptionItem parts of the list.",
+      },
+    ],
+    emits: [],
+    theme: {
+      slots: ["root", "item", "term", "value"],
+      base: {
+        root: "flex flex-col gap-4 text-sm",
+        item: "flex flex-col gap-1 min-w-0",
+        term: "text-xs font-medium text-muted",
+        value: "text-sm text-ink break-words",
+      },
       variants: {},
       compoundVariants: [],
       defaultVariants: {},
@@ -15228,6 +15289,11 @@ export const componentMeta: ComponentMetaMap = {
         "groupCount",
         "line",
         "loadingLine",
+        "row",
+        "rowDivider",
+        "cell",
+        "cellText",
+        "cellHeader",
       ],
       base: {
         root: "relative block w-full overflow-hidden rounded-lg border border-default shadow-sm outline-primary/25 focus-visible:outline-3",
@@ -15286,6 +15352,12 @@ export const componentMeta: ComponentMetaMap = {
         groupCount: "ml-auto text-muted font-normal normal-case",
         line: "absolute z-30 bg-primary drop-top:inset-x-0 drop-top:top-0 drop-top:h-0.5 drop-bottom:inset-x-0 drop-bottom:bottom-0 drop-bottom:h-0.5 drop-left:inset-y-0 drop-left:start-0 drop-left:w-0.5 drop-right:inset-y-0 drop-right:end-0 drop-right:w-0.5",
         loadingLine: "absolute bottom-0 start-0 z-10 h-0.5 w-full motion-reduce:animate-pulse",
+        row: "flex h-10 items-center gap-3",
+        rowDivider: "border-b-1 border-default/40",
+        cell: "flex min-w-0 flex-1 items-center gap-2 overflow-hidden",
+        cellText: "min-w-0 flex-1 truncate text-sm text-ink",
+        cellHeader:
+          "min-w-0 flex-1 truncate text-xs font-semibold uppercase tracking-wider text-muted",
       },
       variants: {
         pinned: {
@@ -15423,6 +15495,15 @@ export const componentMeta: ComponentMetaMap = {
       },
     },
   },
+  "table-cell": {
+    name: "TableCell",
+    solidComponent: "RLTableCell.tsx",
+    frameworks: ["solid"],
+    props: [],
+    slots: [],
+    emits: [],
+    theme: null,
+  },
   "table-of-contents": {
     name: "TableOfContents",
     solidComponent: "RLTableOfContents.tsx",
@@ -15506,6 +15587,15 @@ export const componentMeta: ComponentMetaMap = {
       compoundVariants: [],
       defaultVariants: {},
     },
+  },
+  "table-row": {
+    name: "TableRow",
+    solidComponent: "RLTableRow.tsx",
+    frameworks: ["solid"],
+    props: [],
+    slots: [],
+    emits: [],
+    theme: null,
   },
   tabs: {
     name: "Tabs",

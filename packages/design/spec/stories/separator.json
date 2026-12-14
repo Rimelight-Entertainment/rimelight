@@ -8,21 +8,29 @@
       "title": "Default",
       "afterRender": "none",
       "tree": [
-        { "layout": "column", "caption": "horizontal", "children": [
-          { "component": "Separator" }
-        ] },
-        { "layout": "column", "caption": "with label", "children": [
-          { "component": "Separator", "props": { "label": "or" } },
-          { "component": "Separator", "props": { "label": "Featured", "icon": "star" } },
-          { "component": "Separator", "props": { "label": "Section", "position": "start" } }
-        ] },
-        { "layout": "column", "caption": "types", "children": [
-          { "component": "Separator", "props": { "type": "dashed", "label": "dashed" } },
-          { "component": "Separator", "props": { "type": "dotted", "label": "dotted" } }
-        ] },
-        { "layout": "column", "caption": "vertical", "children": [
-          { "component": "Separator", "props": { "orientation": "vertical" } }
-        ] }
+        { "layout": "column", "caption": "horizontal", "children": [{ "component": "Separator" }] },
+        {
+          "layout": "column",
+          "caption": "with label",
+          "children": [
+            { "component": "Separator", "props": { "label": "or" } },
+            { "component": "Separator", "props": { "label": "Featured", "icon": "star" } },
+            { "component": "Separator", "props": { "label": "Section", "position": "start" } }
+          ]
+        },
+        {
+          "layout": "column",
+          "caption": "types",
+          "children": [
+            { "component": "Separator", "props": { "type": "dashed", "label": "dashed" } },
+            { "component": "Separator", "props": { "type": "dotted", "label": "dotted" } }
+          ]
+        },
+        {
+          "layout": "column",
+          "caption": "vertical",
+          "children": [{ "component": "Separator", "props": { "orientation": "vertical" } }]
+        }
       ]
     }
   ]

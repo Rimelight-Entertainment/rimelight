@@ -307,8 +307,16 @@
     "state": "disabled and loading set aria-disabled and aria-busy. An external link announces the locale string link.opens-in-new-tab."
   },
   "keyboard": [
-    { "keys": "Enter Space", "action": "click", "note": "Native button. A link activates on Enter." },
-    { "keys": "Tab", "action": "focus", "note": "Disabled and loading buttons leave the tab order." }
+    {
+      "keys": "Enter Space",
+      "action": "click",
+      "note": "Native button. A link activates on Enter."
+    },
+    {
+      "keys": "Tab",
+      "action": "focus",
+      "note": "Disabled and loading buttons leave the tab order."
+    }
   ],
   "strings": ["link.opens-in-new-tab"],
   "theme": {

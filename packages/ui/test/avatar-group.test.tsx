@@ -50,4 +50,32 @@ describe("RLAvatarGroup", () => {
     const html = renderSolid(RLAvatarGroup, { items, id: "team" });
     expect(html).toMatch(/<[a-z]+[^>]*data-slot="root"[^>]*id="team"/);
   });
+
+  it("renders plain spans without onSelect", () => {
+    const html = renderSolid(RLAvatarGroup, { items });
+    expect(html).not.toContain("<button");
+  });
+
+  it("renders each avatar as a button named by its alt when onSelect is set", () => {
+    const html = renderSolid(RLAvatarGroup, { items, onSelect: () => {} });
+    expect(html.match(/<button[^>]*data-slot="base"/g)?.length ?? 0).toBe(3);
+    expect(html).toMatch(/<button[^>]*aria-label="Ada"/);
+  });
+
+  it("marks active avatars with data-active", () => {
+    const html = renderSolid(RLAvatarGroup, {
+      items: [
+        { alt: "Ada", text: "AL", active: true },
+        { alt: "Grace", text: "GH" },
+      ],
+    });
+    expect(html.match(/data-active=""/g)?.length ?? 0).toBe(1);
+  });
+
+  it("passes tint as the --rl-avatar-tint custom property", () => {
+    const html = renderSolid(RLAvatarGroup, {
+      items: [{ alt: "Ada", text: "AL", tint: "var(--rl-test-tint)" }],
+    });
+    expect(html).toMatch(/--rl-avatar-tint:\s*var\(--rl-test-tint\)/);
+  });
 });

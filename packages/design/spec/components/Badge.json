@@ -24,13 +24,7 @@
     {
       "name": "variant",
       "type": {
-        "enum": [
-          "solid",
-          "outline",
-          "soft",
-          "subtle",
-          "ghost"
-        ]
+        "enum": ["solid", "outline", "soft", "subtle", "ghost"]
       },
       "default": "solid",
       "description": "Visual style."
@@ -44,11 +38,7 @@
     {
       "name": "shape",
       "type": {
-        "enum": [
-          "rounded",
-          "pill",
-          "square"
-        ]
+        "enum": ["rounded", "pill", "square"]
       },
       "default": "rounded",
       "description": "Corner shape."
@@ -218,50 +208,35 @@
       },
       {
         "size": "xs",
-        "shape": [
-          "rounded",
-          "pill"
-        ],
+        "shape": ["rounded", "pill"],
         "class": {
           "root": "px-1 py-0.5"
         }
       },
       {
         "size": "sm",
-        "shape": [
-          "rounded",
-          "pill"
-        ],
+        "shape": ["rounded", "pill"],
         "class": {
           "root": "px-1.5 py-1"
         }
       },
       {
         "size": "md",
-        "shape": [
-          "rounded",
-          "pill"
-        ],
+        "shape": ["rounded", "pill"],
         "class": {
           "root": "px-2 py-1"
         }
       },
       {
         "size": "lg",
-        "shape": [
-          "rounded",
-          "pill"
-        ],
+        "shape": ["rounded", "pill"],
         "class": {
           "root": "px-2 py-1"
         }
       },
       {
         "size": "xl",
-        "shape": [
-          "rounded",
-          "pill"
-        ],
+        "shape": ["rounded", "pill"],
         "class": {
           "root": "px-2.5 py-1"
         }
@@ -324,9 +299,7 @@
     }
   },
   "seed": {
-    "slintProps": [
-      "accessible-name"
-    ],
+    "slintProps": ["accessible-name"],
     "notes": "Slint Badge is a static label. Counts and dots are the Avatar badge and StatusDot."
   }
 }

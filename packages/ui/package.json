@@ -573,6 +573,21 @@
       "solid": "./src/components/date/date.types.ts",
       "import": "./src/components/date/date.types.ts"
     },
+    "./components/description-list/RLDescriptionList.tsx": {
+      "types": "./src/components/description-list/RLDescriptionList.tsx",
+      "solid": "./src/components/description-list/RLDescriptionList.tsx",
+      "import": "./src/components/description-list/RLDescriptionList.tsx"
+    },
+    "./components/description-list/RLDescriptionItem.tsx": {
+      "types": "./src/components/description-list/RLDescriptionItem.tsx",
+      "solid": "./src/components/description-list/RLDescriptionItem.tsx",
+      "import": "./src/components/description-list/RLDescriptionItem.tsx"
+    },
+    "./components/description-list/description-list.types.ts": {
+      "types": "./src/components/description-list/description-list.types.ts",
+      "solid": "./src/components/description-list/description-list.types.ts",
+      "import": "./src/components/description-list/description-list.types.ts"
+    },
     "./components/dock/RLDock.tsx": {
       "types": "./src/components/dock/RLDock.tsx",
       "solid": "./src/components/dock/RLDock.tsx",
@@ -1447,6 +1462,16 @@
       "types": "./src/components/table/RLTable.tsx",
       "solid": "./src/components/table/RLTable.tsx",
       "import": "./src/components/table/RLTable.tsx"
+    },
+    "./components/table/RLTableRow.tsx": {
+      "types": "./src/components/table/RLTableRow.tsx",
+      "solid": "./src/components/table/RLTableRow.tsx",
+      "import": "./src/components/table/RLTableRow.tsx"
+    },
+    "./components/table/RLTableCell.tsx": {
+      "types": "./src/components/table/RLTableCell.tsx",
+      "solid": "./src/components/table/RLTableCell.tsx",
+      "import": "./src/components/table/RLTableCell.tsx"
     },
     "./components/table/table.types.ts": {
       "types": "./src/components/table/table.types.ts",

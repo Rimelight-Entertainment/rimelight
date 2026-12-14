@@ -236,21 +236,22 @@ controlled value is one value; the web `defaultX` props are removed (2026-12-10)
 
 ### Type mapping
 
-| Spec type                                      | TypeScript                    | Slint                                                                                |
-| ---------------------------------------------- | ----------------------------- | ------------------------------------------------------------------------------------ |
-| `string`                                       | `string`                      | `string`                                                                             |
-| `bool`                                         | `boolean`                     | `bool`                                                                               |
-| `int` / `float`                                | `number`                      | `int` / `float`                                                                      |
-| `length`                                       | `number` (px)                 | `length`                                                                             |
-| `{ enum: […] }`                                | string union                  | generated `enum` (`ButtonVariant`)                                                   |
-| `palette`                                      | `"primary" \| … \| "neutral"` | generated `enum Palette`                                                             |
-| `size`                                         | `"xs" \| … \| "xl"`           | generated `enum Size`                                                                |
-| `icon`                                         | `string` (icon name)          | `string`, resolved by `Icons.icon-for(name)`                                         |
-| `image`                                        | `string` (URL)                | `image` (a loaded image; the platform note is on the prop: a URL on web, an `image` on Slint) |
-| `[Struct]`                                     | `Struct[]`                    | `[Struct]` model                                                                     |
-| `[string]` (also `[int]`, `[float]`, `[bool]`) | `string[]`                    | `[string]` array (a model of values, e.g. the `value` of InputMenu or CheckboxGroup) |
-| `date`/`time`                                  | ISO string                    | `string` (ISO), helpers in Rust                                                      |
-| optional                                       | `undefined`                   | the spec default (Slint has no undefined); a three-way choice is an enum with `auto` |
+| Spec type                                      | TypeScript                    | Slint                                                                                                |
+| ---------------------------------------------- | ----------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `string`                                       | `string`                      | `string`                                                                                             |
+| `bool`                                         | `boolean`                     | `bool`                                                                                               |
+| `int` / `float`                                | `number`                      | `int` / `float`                                                                                      |
+| `length`                                       | `number` (px)                 | `length`                                                                                             |
+| `{ enum: […] }`                                | string union                  | generated `enum` (`ButtonVariant`)                                                                   |
+| `palette`                                      | `"primary" \| … \| "neutral"` | generated `enum Palette`                                                                             |
+| `size`                                         | `"xs" \| … \| "xl"`           | generated `enum Size`                                                                                |
+| `icon`                                         | `string` (icon name)          | `string`, resolved by `Icons.icon-for(name)`                                                         |
+| `image`                                        | `string` (URL)                | `image` (a loaded image; the platform note is on the prop: a URL on web, an `image` on Slint)        |
+| `[Struct]`                                     | `Struct[]`                    | `[Struct]` model                                                                                     |
+| `[string]` (also `[int]`, `[float]`, `[bool]`) | `string[]`                    | `[string]` array (a model of values, e.g. the `value` of InputMenu or CheckboxGroup)                 |
+| `color`                                        | `string` (CSS colour)         | `color`; empty on the web is transparent on Slint (a prop that means "no override" uses transparent) |
+| `date`/`time`                                  | ISO string                    | `string` (ISO), helpers in Rust                                                                      |
+| optional                                       | `undefined`                   | the spec default (Slint has no undefined); a three-way choice is an enum with `auto`                 |
 
 Slint `UiPalette` is the ten palettes plus `none`, the last member (so the palette ordinals do not move). `none` means no
 palette colour: it resolves to transparent (Rust `palette_choice` finds no palette for it, so the tone is transparent).
@@ -260,17 +261,17 @@ unset web palette is `undefined`. Slint has no struct defaults, so a Slint row t
 
 #### Type language beyond the scalars (2026-12-11)
 
-| Spec type                        | TypeScript (web)                                 | Slint                                                                     |
-| -------------------------------- | ------------------------------------------------ | ------------------------------------------------------------------------- |
+| Spec type                        | TypeScript (web)                                 | Slint                                                                                      |
+| -------------------------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------ |
 | `"ui"`                           | `import("../../types").ThemeUI` (slot overrides) | `<Name>Ui` struct in `structs.slint`, one `string` per theme slot (see "Slint `ui` shape") |
-| `"class"`                        | `import("../../types").ClassValue`               | `string` (one utility class string)                                       |
-| `"null"`                         | `null`                                           | `string` when it appears in a union                                       |
-| `"Event"`                        | `Event`                                          | no field (callbacks are web-only)                                         |
-| `{ "union": [A, B, …] }`         | `A                                               | B                                                                         | …`                                    | `string`, for any union (a numeric member is written as text) |
-| `{ "fn": [{ "name", "type" }] }` | `(name: T, …) => void`                           | no field: a callback in a model is web-only                               |
-| `{ "list": <name or string> }`   | `<type>[]`                                       | `[<name>]`; any other element type is a generator error for a model field |
-| `{ "props": "Button" }`          | `import("../button/button.types").ButtonProps`   | no field: props types have no Slint struct                                |
-| a name from a spec `types` entry | `export type Name = "a"                          | "b"`                                                                      | `export enum Name` (in `enums.slint`) |
+| `"class"`                        | `import("../../types").ClassValue`               | `string` (one utility class string)                                                        |
+| `"null"`                         | `null`                                           | `string` when it appears in a union                                                        |
+| `"Event"`                        | `Event`                                          | no field (callbacks are web-only)                                                          |
+| `{ "union": [A, B, …] }`         | `A                                               | B                                                                                          | …`                                    | `string`, for any union (a numeric member is written as text) |
+| `{ "fn": [{ "name", "type" }] }` | `(name: T, …) => void`                           | no field: a callback in a model is web-only                                                |
+| `{ "list": <name or string> }`   | `<type>[]`                                       | `[<name>]`; any other element type is a generator error for a model field                  |
+| `{ "props": "Button" }`          | `import("../button/button.types").ButtonProps`   | no field: props types have no Slint struct                                                 |
+| a name from a spec `types` entry | `export type Name = "a"                          | "b"`                                                                                       | `export enum Name` (in `enums.slint`) |
 
 Rules that go with these types:
 
@@ -597,24 +598,24 @@ per-component `examples` of `generated/docs.json`, `crate/ui/generated/stories/<
 
 **Nodes.** A node is either a component or a layout.
 
-| Node      | Keys                                                 | Renders as                                      |
-| --------- | ---------------------------------------------------- | ----------------------------------------------- |
-| component | `component`, `props`, `slots`, `children`, `forced`  | the spec component (web `RL<Name>`, Slint `Name`) |
-| layout    | `layout` (`row` or `column`), `caption`, `children`  | a flex row or column (Slint Horizontal/VerticalLayout); a caption is shown above it |
+| Node      | Keys                                                | Renders as                                                                          |
+| --------- | --------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| component | `component`, `props`, `slots`, `children`, `forced` | the spec component (web `RL<Name>`, Slint `Name`)                                   |
+| layout    | `layout` (`row` or `column`), `caption`, `children` | a flex row or column (Slint Horizontal/VerticalLayout); a caption is shown above it |
 
 **Layout constants.** One table, `STORY_LAYOUT` in `generate.ts`, written to `generated/stories.json` and `docs.json` as `layout`.
 The Slint story markup is generated from it and the web gallery reads it from the bundle (CSS custom properties `--story-*`), so both
 renderers lay a story out with the same values. Lengths are px.
 
-| Constant        | Value        | Applies to                                                                              |
-| --------------- | ------------ | --------------------------------------------------------------------------------------- |
-| `pagePadding`   | 24           | inset of the story card in the stage, on every side (applied by the gallery hosts)      |
-| `sectionGap`    | 24           | between the top-level nodes of a variant                                                |
-| `rowGap`        | 12           | between the children of a `row` layout                                                  |
-| `columnGap`     | 12           | between the children of a `column` layout                                               |
-| `captionGap`    | 6            | between a layout's caption and the layout                                               |
-| `captionType`   | `caption`    | the type style of a caption (Noto Sans, 12px, line height 16px, weight 400)             |
-| `captionColor`  | `text.muted` | the colour token of a caption                                                           |
+| Constant       | Value        | Applies to                                                                         |
+| -------------- | ------------ | ---------------------------------------------------------------------------------- |
+| `pagePadding`  | 24           | inset of the story card in the stage, on every side (applied by the gallery hosts) |
+| `sectionGap`   | 24           | between the top-level nodes of a variant                                           |
+| `rowGap`       | 12           | between the children of a `row` layout                                             |
+| `columnGap`    | 12           | between the children of a `column` layout                                          |
+| `captionGap`   | 6            | between a layout's caption and the layout                                          |
+| `captionType`  | `caption`    | the type style of a caption (Noto Sans, 12px, line height 16px, weight 400)        |
+| `captionColor` | `text.muted` | the colour token of a caption                                                      |
 
 Content aligns to the start on both axes in rows, columns and the page; it is never stretched. A Slint layout stretches its children
 across the cross axis, so the generator wraps each placed node in a layout of the other axis with `alignment: start` and sets
@@ -646,9 +647,9 @@ entries are renamed when their tier moves (no alias).
 
 **Generated outputs**
 
-| Output                                                  | Content                                                                                   |
-| ------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| `generated/stories.json`                                | the resolved stories (samples substituted, model fields filled)                           |
-| `generated/docs.json`                                   | `stories` (resolved), per component `stories` (ids) and `examples` (TSX and Slint for each variant); `snippets` is the first example, or the prop-based snippet for a component with no story |
-| `crate/ui/generated/stories/<name>.slint`               | `export component <Name>Story`: `in property <int> variant` (the variant index) and one `if root.variant == i` block per variant |
-| `crate/src/stories_data.rs`                             | `STORIES: &[Story]`: `id`, `title`, `component`, `slint_component`, `variants` (`id`, `title`, `after_render`), for the Slint-side stories |
+| Output                                    | Content                                                                                                                                                                                       |
+| ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `generated/stories.json`                  | the resolved stories (samples substituted, model fields filled)                                                                                                                               |
+| `generated/docs.json`                     | `stories` (resolved), per component `stories` (ids) and `examples` (TSX and Slint for each variant); `snippets` is the first example, or the prop-based snippet for a component with no story |
+| `crate/ui/generated/stories/<name>.slint` | `export component <Name>Story`: `in property <int> variant` (the variant index) and one `if root.variant == i` block per variant                                                              |
+| `crate/src/stories_data.rs`               | `STORIES: &[Story]`: `id`, `title`, `component`, `slint_component`, `variants` (`id`, `title`, `after_render`), for the Slint-side stories                                                    |

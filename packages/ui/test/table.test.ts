@@ -1,6 +1,8 @@
 import { describe, it, expect } from "vite-plus/test";
 
 import { RLTable } from "../src/components/table/RLTable";
+import { RLTableCell } from "../src/components/table/RLTableCell";
+import { RLTableRow } from "../src/components/table/RLTableRow";
 import { renderSolid } from "./utils/normalize";
 import type { TableApi, WebTableColumn, WebTableRow } from "../src/components/table/table.types";
 
@@ -250,6 +252,32 @@ describe("RLTable Theme & Logic Suite", () => {
       });
       expect(html).toContain('data-col-id="actions"');
       expect(html).toContain('data-slot="trigger"');
+    });
+  });
+  describe("TableRow and TableCell parts", () => {
+    it("renders a row with a divider by default and none when divider is off", () => {
+      const on = renderSolid(RLTableRow, { children: "A" });
+      const off = renderSolid(RLTableRow, { divider: false, children: "B" });
+      expect(on).toContain('data-part="TableRow"');
+      expect(on).toContain("border-b-1");
+      expect(off).not.toContain("border-b-1");
+    });
+
+    it("renders the text in a cell with the header look and keeps the children after it", () => {
+      const header = renderSolid(RLTableCell, { text: "Name", header: true });
+      const body = renderSolid(RLTableCell, { text: "Area", children: "CONTROL" });
+      expect(header).toContain('data-part="TableCell"');
+      expect(header).toContain("Name");
+      expect(header).toContain("uppercase");
+      expect(body).toContain("Area");
+      expect(body).not.toContain("uppercase");
+      expect(body.indexOf("Area")).toBeLessThan(body.indexOf("CONTROL"));
+    });
+
+    it("renders no text span when the cell has no text", () => {
+      const html = renderSolid(RLTableCell, { children: "ONLY" });
+      expect(html).not.toContain("truncate");
+      expect(html).toContain("ONLY");
     });
   });
 });

@@ -39,6 +39,7 @@ pub const STORIES: &[Story] = &[
         slint_component: "AvatarGroupStory",
         variants: &[
             Variant { id: "default", title: "Default", after_render: AfterRender::None },
+            Variant { id: "active", title: "Active", after_render: AfterRender::None },
         ],
     },
     Story {

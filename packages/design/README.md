@@ -366,7 +366,7 @@ export global Ui {
 - **Item lists** (Menu, Select, Table, Tree, Tabs, Calendar, Timeline, …): the item model carries the display fields
   the web items have (label, icon, avatar, description, kbds, badge, color, disabled, children). Custom rows: the
   component's loop sits in a `rows` slot (default content) and the component exports its item part (`MenuItem`,
-  `TableRow`, `TableCell`, `CalendarDay`) with its behaviour built in. The caller replaces `rows` with its own loop.
+  `TableDataRow`, `TableCellData`, `CalendarDay`) with its behaviour built in. The caller replaces `rows` with its own loop.
   Keyboard and highlight state reach the parts through a generated context struct the parent exposes. The web keeps
   `itemSlot`/`daySlot`, documented as the same feature.
 - Regions that may be empty use `visible`, never `if`, because a slot cannot sit in an `if`.

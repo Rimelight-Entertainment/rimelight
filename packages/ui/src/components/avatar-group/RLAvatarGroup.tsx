@@ -3,9 +3,10 @@ import { children, For, Show } from "solid-js";
 import type { RLAvatarGroupProps } from "./avatar-group.types";
 import { RLAvatarGroupTheme } from "../../themes.generated";
 import { RLAvatar } from "../avatar/RLAvatar";
+import { RLButton } from "../button/RLButton";
 import { renderSlot } from "../../slot";
 
-const OMIT_KEYS = ["items", "max"] as const;
+const OMIT_KEYS = ["items", "max", "onSelect"] as const;
 
 export const RLAvatarGroup: Component<RLAvatarGroupProps> = (props) => {
   const {
@@ -22,9 +23,11 @@ export const RLAvatarGroup: Component<RLAvatarGroupProps> = (props) => {
 
   // For props.items mode
   const normalizedItems = () => props.items ?? [];
+  // Each rendered entry keeps its index in `items`, which `onSelect` reports.
   const renderedItems = () => {
     const limit = props.max;
-    return limit !== undefined ? normalizedItems().slice(0, limit) : normalizedItems();
+    const all = normalizedItems().map((item, index) => ({ item, index }));
+    return limit !== undefined ? all.slice(0, limit) : all;
   };
   const hiddenItemCount = () => {
     const limit = props.max;
@@ -47,6 +50,9 @@ export const RLAvatarGroup: Component<RLAvatarGroupProps> = (props) => {
     if (limit === undefined) return 0;
     return Math.max(0, childArray().length - limit);
   };
+
+  const baseClass = (active: boolean | undefined) =>
+    active ? `${classes().base} ${classes().active}` : classes().base;
 
   return (
     <Tag data-slot="root" data-part="root" data-theme={theme()} class={classes().root} {...rest}>
@@ -79,21 +85,58 @@ export const RLAvatarGroup: Component<RLAvatarGroupProps> = (props) => {
           </span>
         </Show>
         <For each={[...renderedItems()].reverse()}>
-          {(item) => (
-            <span class={classes().base} data-slot="base" data-part="base">
-              <RLAvatar
-                src={item.src}
-                alt={item.alt}
-                icon={item.icon}
-                text={item.text}
-                size={props.size}
-                color={item.color ?? props.color}
-                indicator={item.indicator}
-                indicatorPosition={item.indicatorPosition}
-                indicatorColor={item.indicatorColor}
-                loading={item.loading}
-              />
-            </span>
+          {(entry) => (
+            <Show
+              when={props.onSelect !== undefined}
+              fallback={
+                <span
+                  class={baseClass(entry.item.active)}
+                  data-slot="base"
+                  data-part="base"
+                  data-active={entry.item.active ? "" : undefined}
+                >
+                  <RLAvatar
+                    src={entry.item.src}
+                    alt={entry.item.alt}
+                    icon={entry.item.icon}
+                    text={entry.item.text}
+                    size={props.size}
+                    color={entry.item.color ?? props.color}
+                    tint={entry.item.tint}
+                    indicator={entry.item.indicator}
+                    indicatorPosition={entry.item.indicatorPosition}
+                    indicatorColor={entry.item.indicatorColor}
+                    loading={entry.item.loading}
+                  />
+                </span>
+              }
+            >
+              <RLButton
+                variant="ghost"
+                shape="bare"
+                type="button"
+                class={baseClass(entry.item.active)}
+                data-slot="base"
+                data-part="base"
+                data-active={entry.item.active ? "" : undefined}
+                aria-label={entry.item.alt || undefined}
+                onClick={() => props.onSelect?.(entry.index)}
+              >
+                <RLAvatar
+                  src={entry.item.src}
+                  alt={entry.item.alt}
+                  icon={entry.item.icon}
+                  text={entry.item.text}
+                  size={props.size}
+                  color={entry.item.color ?? props.color}
+                  tint={entry.item.tint}
+                  indicator={entry.item.indicator}
+                  indicatorPosition={entry.item.indicatorPosition}
+                  indicatorColor={entry.item.indicatorColor}
+                  loading={entry.item.loading}
+                />
+              </RLButton>
+            </Show>
           )}
         </For>
       </Show>

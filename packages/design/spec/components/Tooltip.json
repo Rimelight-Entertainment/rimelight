@@ -24,12 +24,7 @@
     {
       "name": "placement",
       "type": {
-        "enum": [
-          "top",
-          "bottom",
-          "left",
-          "right"
-        ]
+        "enum": ["top", "bottom", "left", "right"]
       },
       "default": "top",
       "description": "Side of the trigger."
@@ -68,18 +63,14 @@
     {
       "name": "content",
       "description": "Rich content in place of the `body` text. Renamed from `body`, which is the prop name.",
-      "platforms": [
-        "web"
-      ],
+      "platforms": ["web"],
       "reason": "Custom DOM content; Slint takes the body text."
     }
   ],
   "events": [
     {
       "name": "updateOpen",
-      "args": [
-        "open: bool"
-      ],
+      "args": ["open: bool"],
       "description": "Fires when the tooltip opens or closes."
     }
   ],
@@ -110,14 +101,7 @@
   ],
   "strings": [],
   "theme": {
-    "slots": [
-      "root",
-      "trigger",
-      "content",
-      "body",
-      "shortcut",
-      "shortcutKey"
-    ],
+    "slots": ["root", "trigger", "content", "body", "shortcut", "shortcutKey"],
     "base": {
       "shortcut": "inline-flex items-center gap-1 ms-2 opacity-70",
       "shortcutKey": "inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-sm ring ring-inset ring-on-accent/25 text-[10px] font-medium uppercase leading-none",
@@ -151,12 +135,7 @@
     }
   },
   "seed": {
-    "slintProps": [
-      "text",
-      "placement",
-      "shortcut",
-      "forced-open"
-    ],
+    "slintProps": ["text", "placement", "shortcut", "forced-open"],
     "notes": "Slint shows on focus and hover after a rest, not clamped to the window."
   }
 }

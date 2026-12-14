@@ -1,6 +1,23 @@
+import type { JSX } from "@solidjs/web";
 import type { SlotRenderer } from "../../types";
 import type { InferThemeProps } from "../../resolver";
 import type { RLTableTheme } from "../../themes.generated";
+/** Props of RLTableRow: one table row as composed parts. */
+export type RLTableRowProps = InferThemeProps<typeof RLTableTheme> & {
+  /** Draws the 1px divider under the row. */
+  divider?: boolean;
+  children?: JSX.Element;
+};
+
+/** Props of RLTableCell: one cell of a row. */
+export type RLTableCellProps = InferThemeProps<typeof RLTableTheme> & {
+  /** Text the cell shows. It is cut short with an ellipsis when it does not fit. */
+  text?: string;
+  /** Header look: caption size in the muted colour. */
+  header?: boolean;
+  children?: JSX.Element;
+};
+
 export interface TableColumnMeta {
   class?: {
     td?: string | ((row: WebTableRow) => string);
@@ -75,9 +92,9 @@ export interface WebTableColumn<T = any> extends Omit<TableColumn, "header"> {
 }
 
 /**
- * Web-only row: the TanStack row. It extends the spec's declarative `TableRow` and adds the row API.
+ * Web-only row: the TanStack row. It extends the spec's declarative `TableDataRow` and adds the row API.
  */
-export interface WebTableRow<T = any> extends TableRow {
+export interface WebTableRow<T = any> extends TableDataRow {
   id: string;
   original: T;
   index: number;
@@ -624,11 +641,11 @@ export interface TableProps {
   /**
    * Renders one cell of a column. Context: the row and column.
    */
-  cellSlot?: ((item: TableCell) => import("@solidjs/web").JSX.Element) | undefined;
+  cellSlot?: ((item: TableCellData) => import("@solidjs/web").JSX.Element) | undefined;
   /**
    * Content under an expanded row. Web only until decided (review O-12).
    */
-  expandedSlot?: ((item: TableRow) => import("@solidjs/web").JSX.Element) | undefined;
+  expandedSlot?: ((item: TableDataRow) => import("@solidjs/web").JSX.Element) | undefined;
   /**
    * A row was picked.
    */
@@ -679,7 +696,7 @@ export interface TableColumn {
   sortable?: boolean | undefined;
 }
 
-export interface TableRow {
+export interface TableDataRow {
   /**
    * Unique row id, used by `selected` and events.
    * @default ""
@@ -697,7 +714,7 @@ export interface TableRow {
   disabled?: boolean | undefined;
 }
 
-export interface TableCell {
+export interface TableCellData {
   /**
    * Column the cell belongs to.
    * @default ""

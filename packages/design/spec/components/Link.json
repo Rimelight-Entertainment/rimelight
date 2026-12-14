@@ -136,7 +136,11 @@
     "state": "current sets aria-current to currentType. disabled sets aria-disabled and removes the link from the tab order."
   },
   "keyboard": [
-    { "keys": "Enter", "action": "activate", "note": "Follows the link, or fires click for an action." }
+    {
+      "keys": "Enter",
+      "action": "activate",
+      "note": "Follows the link, or fires click for an action."
+    }
   ],
   "strings": ["link.opens-in-new-tab"],
   "theme": {

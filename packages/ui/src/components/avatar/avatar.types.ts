@@ -46,6 +46,11 @@ export type RLAvatarProps = InferThemeProps<typeof RLAvatarTheme> & {
    */
   indicatorColor?: string | undefined;
   /**
+   * Colour that overrides the palette background of the avatar circle. Empty uses the palette.
+   * @default ""
+   */
+  tint?: string | undefined;
+  /**
    * Badge content. A string or number is rendered as text; `true` renders an empty badge.
    * @default false
    */
@@ -191,6 +196,11 @@ export interface AvatarProps {
     | "source"
     | (string & {})
     | undefined;
+  /**
+   * Colour that overrides the palette background of the avatar circle. Empty uses the palette. Web: a CSS colour string. Slint: a `color`; transparent uses the palette.
+   * @default ""
+   */
+  tint?: string | undefined;
   /**
    * Primary text when the avatar is shown with its wrapper text.
    * @default ""

@@ -25,12 +25,7 @@
     {
       "name": "variant",
       "type": {
-        "enum": [
-          "solid",
-          "outline",
-          "soft",
-          "subtle"
-        ]
+        "enum": ["solid", "outline", "soft", "subtle"]
       },
       "default": "soft",
       "description": "Visual style."
@@ -100,16 +95,9 @@
       "note": "Activates the remove button and fires remove."
     }
   ],
-  "strings": [
-    "chip.remove"
-  ],
+  "strings": ["chip.remove"],
   "theme": {
-    "slots": [
-      "root",
-      "label",
-      "remove",
-      "removeIcon"
-    ],
+    "slots": ["root", "label", "remove", "removeIcon"],
     "base": {
       "root": "inline-flex items-center gap-1 max-w-full align-middle select-none rounded-md font-medium leading-none disabled:opacity-75 disabled:cursor-not-allowed",
       "label": "truncate",
@@ -193,12 +181,7 @@
     }
   },
   "seed": {
-    "slintProps": [
-      "label",
-      "tone",
-      "removable",
-      "remove-label"
-    ],
+    "slintProps": ["label", "tone", "removable", "remove-label"],
     "notes": "Slint Tag renamed to Chip (tone becomes color). The on-sidebar flag is removed (D7). The corner overlay this spec used to hold is Avatar's indicator and badge (Avatar theme slots)."
   }
 }

@@ -23,6 +23,7 @@ const OMIT_KEYS = [
   "alt",
   "icon",
   "text",
+  "tint",
   "title",
   "subtitle",
   "indicator",
@@ -139,7 +140,8 @@ export const RLAvatar: Component<RLAvatarProps> = (props) => {
       data-slot="root"
       data-part="root"
       data-theme={rootArgs.theme}
-      class={classes().root}
+      class={props.tint ? `${classes().root} ${classes().tinted}` : classes().root}
+      style={{ "--rl-avatar-tint": props.tint }}
       aria-label={props.title || props.alt}
       role={props.title || (!hasImage() && props.alt) ? "img" : undefined}
       {...rest}

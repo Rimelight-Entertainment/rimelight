@@ -68,7 +68,20 @@
         {
           "name": "color",
           "type": "palette",
-          "default": "primary"
+          "default": "primary",
+          "description": "Palette of this avatar's fallback background, when it has no `tint`."
+        },
+        {
+          "name": "tint",
+          "type": "color",
+          "default": "",
+          "description": "Colour that overrides the palette background of this avatar. Empty uses the palette. Web: a CSS colour string. Slint: a `color`; transparent uses the palette."
+        },
+        {
+          "name": "active",
+          "type": "bool",
+          "default": false,
+          "description": "Draws an accent ring on this avatar, for example the person being followed."
         }
       ]
     }
@@ -79,25 +92,44 @@
       "description": "Custom overflow element in place of the count."
     }
   ],
-  "events": [],
+  "events": [
+    {
+      "name": "select",
+      "args": [
+        {
+          "name": "index",
+          "type": "int"
+        }
+      ],
+      "description": "Called with the index in `items` of the avatar that was activated (click, Enter or Space). Setting it makes each avatar a focusable button."
+    }
+  ],
   "controlled": [],
   "parts": [],
   "a11y": {
-    "role": "none; each avatar carries its own accessible name",
-    "label": "Each item's alt names its avatar. The overflow count is text (+N) and is read in order.",
-    "state": ""
+    "role": "none for the group; without select each avatar carries its own name; with select each avatar is a button",
+    "label": "Each item's alt names its avatar, and is the button's name when select is set. The overflow count is text (+N) and is read in order.",
+    "state": "active draws an accent ring; it is not announced. Without select, the avatars are not interactive."
   },
-  "keyboard": [],
+  "keyboard": [
+    {
+      "keys": "Tab",
+      "action": "focus",
+      "note": "With select set, each avatar is in the tab order in display order. The focus-visible ring is on the avatar."
+    },
+    {
+      "keys": "Enter Space",
+      "action": "select",
+      "note": "Activates the focused avatar and fires select with its index in items."
+    }
+  ],
   "strings": [],
   "theme": {
-    "slots": [
-      "root",
-      "base",
-      "more"
-    ],
+    "slots": ["root", "base", "active", "more"],
     "base": {
       "root": "inline-flex flex-row-reverse justify-end items-center",
       "base": "relative rounded-full inline-flex shrink-0 aspect-square ring-2 ring-default first:me-0 hover:z-10 transition-transform",
+      "active": "ring-2 ring-accented",
       "more": "relative rounded-full ring-2 ring-default first:me-0 inline-flex items-center justify-center shrink-0 select-none cursor-default bg-elevated text-muted font-bold hover:z-10 aspect-square"
     },
     "variants": {

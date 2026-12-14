@@ -179,7 +179,7 @@
       ]
     },
     {
-      "name": "TableRow",
+      "name": "TableDataRow",
       "fields": [
         ["id", "string", "", "Unique row id, used by `selected` and events."],
         [
@@ -192,7 +192,7 @@
       ]
     },
     {
-      "name": "TableCell",
+      "name": "TableCellData",
       "fields": [
         ["columnId", "string", "", "Column the cell belongs to."],
         ["value", "string", "", "Text the cell shows (the rendered value of the row field)."],
@@ -217,13 +217,13 @@
       "name": "cell",
       "description": "Renders one cell of a column. Context: the row and column.",
       "kind": "items",
-      "part": "TableCell"
+      "part": "TableCellData"
     },
     {
       "name": "expanded",
       "description": "Content under an expanded row. Web only until decided (review O-12).",
       "kind": "items",
-      "part": "TableRow"
+      "part": "TableDataRow"
     }
   ],
   "events": [
@@ -295,6 +295,30 @@
     }
   ],
   "parts": ["TableCell", "TableRow"],
+  "partProps": {
+    "TableRow": [
+      {
+        "name": "divider",
+        "type": "bool",
+        "default": true,
+        "description": "Draws the 1px divider under the row. The row's cells are its children, laid out in a row."
+      }
+    ],
+    "TableCell": [
+      {
+        "name": "text",
+        "type": "string",
+        "default": "",
+        "description": "Text the cell shows. It is cut short with an ellipsis when it does not fit. Empty shows no text, so the children fill the cell."
+      },
+      {
+        "name": "header",
+        "type": "bool",
+        "default": false,
+        "description": "Header look: caption size in the muted colour. Set it on each cell of a column-title row."
+      }
+    ]
+  },
   "theme": {
     "slots": [
       "root",
@@ -344,7 +368,12 @@
       "groupValue",
       "groupCount",
       "line",
-      "loadingLine"
+      "loadingLine",
+      "row",
+      "rowDivider",
+      "cell",
+      "cellText",
+      "cellHeader"
     ],
     "base": {
       "root": "relative block w-full overflow-hidden rounded-lg border border-default shadow-sm outline-primary/25 focus-visible:outline-3",
@@ -394,7 +423,12 @@
       "groupValue": "text-ink",
       "groupCount": "ml-auto text-muted font-normal normal-case",
       "line": "absolute z-30 bg-primary drop-top:inset-x-0 drop-top:top-0 drop-top:h-0.5 drop-bottom:inset-x-0 drop-bottom:bottom-0 drop-bottom:h-0.5 drop-left:inset-y-0 drop-left:start-0 drop-left:w-0.5 drop-right:inset-y-0 drop-right:end-0 drop-right:w-0.5",
-      "loadingLine": "absolute bottom-0 start-0 z-10 h-0.5 w-full motion-reduce:animate-pulse"
+      "loadingLine": "absolute bottom-0 start-0 z-10 h-0.5 w-full motion-reduce:animate-pulse",
+      "row": "flex h-10 items-center gap-3",
+      "rowDivider": "border-b-1 border-default/40",
+      "cell": "flex min-w-0 flex-1 items-center gap-2 overflow-hidden",
+      "cellText": "min-w-0 flex-1 truncate text-sm text-ink",
+      "cellHeader": "min-w-0 flex-1 truncate text-xs font-semibold uppercase tracking-wider text-muted"
     },
     "variants": {
       "pinned": {

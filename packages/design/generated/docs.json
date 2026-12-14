@@ -1084,6 +1084,12 @@
           "description": "Palette for the fallback background."
         },
         {
+          "name": "tint",
+          "type": "color",
+          "default": "",
+          "description": "Colour that overrides the palette background of the avatar circle. Empty uses the palette. Web: a CSS colour string. Slint: a `color`; transparent uses the palette."
+        },
+        {
           "name": "title",
           "type": "string",
           "default": "",
@@ -1269,6 +1275,7 @@
       "theme": {
         "slots": [
           "root",
+          "tinted",
           "image",
           "fallback",
           "icon",
@@ -1281,6 +1288,7 @@
         ],
         "base": {
           "root": "inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle relative text-tone bg-elevated",
+          "tinted": "bg-[var(--rl-avatar-tint)]",
           "image": "h-full w-full rounded-[inherit] object-cover",
           "fallback": "font-medium truncate text-current",
           "icon": "shrink-0 text-current",
@@ -1437,7 +1445,20 @@
             {
               "name": "color",
               "type": "palette",
-              "default": "primary"
+              "default": "primary",
+              "description": "Palette of this avatar's fallback background, when it has no `tint`."
+            },
+            {
+              "name": "tint",
+              "type": "color",
+              "default": "",
+              "description": "Colour that overrides the palette background of this avatar. Empty uses the palette. Web: a CSS colour string. Slint: a `color`; transparent uses the palette."
+            },
+            {
+              "name": "active",
+              "type": "bool",
+              "default": false,
+              "description": "Draws an accent ring on this avatar, for example the person being followed."
             }
           ]
         }
@@ -1448,21 +1469,44 @@
           "description": "Custom overflow element in place of the count."
         }
       ],
-      "events": [],
+      "events": [
+        {
+          "name": "select",
+          "args": [
+            {
+              "name": "index",
+              "type": "int"
+            }
+          ],
+          "description": "Called with the index in `items` of the avatar that was activated (click, Enter or Space). Setting it makes each avatar a focusable button."
+        }
+      ],
       "controlled": [],
       "parts": [],
       "a11y": {
-        "role": "none; each avatar carries its own accessible name",
-        "label": "Each item's alt names its avatar. The overflow count is text (+N) and is read in order.",
-        "state": ""
+        "role": "none for the group; without select each avatar carries its own name; with select each avatar is a button",
+        "label": "Each item's alt names its avatar, and is the button's name when select is set. The overflow count is text (+N) and is read in order.",
+        "state": "active draws an accent ring; it is not announced. Without select, the avatars are not interactive."
       },
-      "keyboard": [],
+      "keyboard": [
+        {
+          "keys": "Tab",
+          "action": "focus",
+          "note": "With select set, each avatar is in the tab order in display order. The focus-visible ring is on the avatar."
+        },
+        {
+          "keys": "Enter Space",
+          "action": "select",
+          "note": "Activates the focused avatar and fires select with its index in items."
+        }
+      ],
       "strings": [],
       "theme": {
-        "slots": ["root", "base", "more"],
+        "slots": ["root", "base", "active", "more"],
         "base": {
           "root": "inline-flex flex-row-reverse justify-end items-center",
           "base": "relative rounded-full inline-flex shrink-0 aspect-square ring-2 ring-default first:me-0 hover:z-10 transition-transform",
+          "active": "ring-2 ring-accented",
           "more": "relative rounded-full ring-2 ring-default first:me-0 inline-flex items-center justify-center shrink-0 select-none cursor-default bg-elevated text-muted font-bold hover:z-10 aspect-square"
         },
         "variants": {
@@ -1501,8 +1545,8 @@
         "notes": ""
       },
       "snippets": {
-        "tsx": "<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLAvatarGroup items={[{\"src\":\"\",\"alt\":\"Ana Souza\",\"text\":\"AS\",\"color\":\"primary\"},{\"src\":\"\",\"alt\":\"Bruno Lima\",\"text\":\"BL\",\"color\":\"success\"},{\"src\":\"\",\"alt\":\"Carla Mendes\",\"text\":\"CM\",\"color\":\"info\"},{\"src\":\"\",\"alt\":\"Dani Reis\",\"text\":\"DR\",\"color\":\"warning\"},{\"src\":\"\",\"alt\":\"Eva Costa\",\"text\":\"EC\",\"color\":\"error\"},{\"src\":\"\",\"alt\":\"Felipe Dias\",\"text\":\"FD\",\"color\":\"neutral\"}]} max={4} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLAvatarGroup items={[{\"src\":\"\",\"alt\":\"Ana Souza\",\"text\":\"AS\",\"color\":\"primary\"},{\"src\":\"\",\"alt\":\"Bruno Lima\",\"text\":\"BL\",\"color\":\"success\"},{\"src\":\"\",\"alt\":\"Carla Mendes\",\"text\":\"CM\",\"color\":\"info\"},{\"src\":\"\",\"alt\":\"Dani Reis\",\"text\":\"DR\",\"color\":\"warning\"},{\"src\":\"\",\"alt\":\"Eva Costa\",\"text\":\"EC\",\"color\":\"error\"},{\"src\":\"\",\"alt\":\"Felipe Dias\",\"text\":\"FD\",\"color\":\"neutral\"}]} max={2} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLAvatarGroup items={[{\"src\":\"\",\"alt\":\"Ana Souza\",\"text\":\"AS\",\"color\":\"primary\"},{\"src\":\"\",\"alt\":\"Bruno Lima\",\"text\":\"BL\",\"color\":\"success\"},{\"src\":\"\",\"alt\":\"Carla Mendes\",\"text\":\"CM\",\"color\":\"info\"},{\"src\":\"\",\"alt\":\"Dani Reis\",\"text\":\"DR\",\"color\":\"warning\"},{\"src\":\"\",\"alt\":\"Eva Costa\",\"text\":\"EC\",\"color\":\"error\"},{\"src\":\"\",\"alt\":\"Felipe Dias\",\"text\":\"FD\",\"color\":\"neutral\"}]} max={3} size={\"xs\"} />\n  <RLAvatarGroup items={[{\"src\":\"\",\"alt\":\"Ana Souza\",\"text\":\"AS\",\"color\":\"primary\"},{\"src\":\"\",\"alt\":\"Bruno Lima\",\"text\":\"BL\",\"color\":\"success\"},{\"src\":\"\",\"alt\":\"Carla Mendes\",\"text\":\"CM\",\"color\":\"info\"},{\"src\":\"\",\"alt\":\"Dani Reis\",\"text\":\"DR\",\"color\":\"warning\"},{\"src\":\"\",\"alt\":\"Eva Costa\",\"text\":\"EC\",\"color\":\"error\"},{\"src\":\"\",\"alt\":\"Felipe Dias\",\"text\":\"FD\",\"color\":\"neutral\"}]} max={3} size={\"sm\"} />\n  <RLAvatarGroup items={[{\"src\":\"\",\"alt\":\"Ana Souza\",\"text\":\"AS\",\"color\":\"primary\"},{\"src\":\"\",\"alt\":\"Bruno Lima\",\"text\":\"BL\",\"color\":\"success\"},{\"src\":\"\",\"alt\":\"Carla Mendes\",\"text\":\"CM\",\"color\":\"info\"},{\"src\":\"\",\"alt\":\"Dani Reis\",\"text\":\"DR\",\"color\":\"warning\"},{\"src\":\"\",\"alt\":\"Eva Costa\",\"text\":\"EC\",\"color\":\"error\"},{\"src\":\"\",\"alt\":\"Felipe Dias\",\"text\":\"FD\",\"color\":\"neutral\"}]} max={3} size={\"md\"} />\n  <RLAvatarGroup items={[{\"src\":\"\",\"alt\":\"Ana Souza\",\"text\":\"AS\",\"color\":\"primary\"},{\"src\":\"\",\"alt\":\"Bruno Lima\",\"text\":\"BL\",\"color\":\"success\"},{\"src\":\"\",\"alt\":\"Carla Mendes\",\"text\":\"CM\",\"color\":\"info\"},{\"src\":\"\",\"alt\":\"Dani Reis\",\"text\":\"DR\",\"color\":\"warning\"},{\"src\":\"\",\"alt\":\"Eva Costa\",\"text\":\"EC\",\"color\":\"error\"},{\"src\":\"\",\"alt\":\"Felipe Dias\",\"text\":\"FD\",\"color\":\"neutral\"}]} max={3} size={\"lg\"} />\n  <RLAvatarGroup items={[{\"src\":\"\",\"alt\":\"Ana Souza\",\"text\":\"AS\",\"color\":\"primary\"},{\"src\":\"\",\"alt\":\"Bruno Lima\",\"text\":\"BL\",\"color\":\"success\"},{\"src\":\"\",\"alt\":\"Carla Mendes\",\"text\":\"CM\",\"color\":\"info\"},{\"src\":\"\",\"alt\":\"Dani Reis\",\"text\":\"DR\",\"color\":\"warning\"},{\"src\":\"\",\"alt\":\"Eva Costa\",\"text\":\"EC\",\"color\":\"error\"},{\"src\":\"\",\"alt\":\"Felipe Dias\",\"text\":\"FD\",\"color\":\"neutral\"}]} max={3} size={\"xl\"} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLAvatarGroup items={[{\"src\":\"\",\"alt\":\"Ana Souza\",\"text\":\"AS\",\"color\":\"primary\"},{\"src\":\"\",\"alt\":\"Bruno Lima\",\"text\":\"BL\",\"color\":\"success\"},{\"src\":\"\",\"alt\":\"Carla Mendes\",\"text\":\"CM\",\"color\":\"info\"},{\"src\":\"\",\"alt\":\"Dani Reis\",\"text\":\"DR\",\"color\":\"warning\"},{\"src\":\"\",\"alt\":\"Eva Costa\",\"text\":\"EC\",\"color\":\"error\"},{\"src\":\"\",\"alt\":\"Felipe Dias\",\"text\":\"FD\",\"color\":\"neutral\"}]} max={4} color={\"success\"} />\n</div>",
-        "slint": "VerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"fits (4 of 6, max 4)\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        AvatarGroup {\n            items: [{ src: @image-url(\"\"), alt: \"Ana Souza\", text: \"AS\", color: UiPalette.primary }, { src: @image-url(\"\"), alt: \"Bruno Lima\", text: \"BL\", color: UiPalette.success }, { src: @image-url(\"\"), alt: \"Carla Mendes\", text: \"CM\", color: UiPalette.info }, { src: @image-url(\"\"), alt: \"Dani Reis\", text: \"DR\", color: UiPalette.warning }, { src: @image-url(\"\"), alt: \"Eva Costa\", text: \"EC\", color: UiPalette.error }, { src: @image-url(\"\"), alt: \"Felipe Dias\", text: \"FD\", color: UiPalette.neutral }];\n            max: 4;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"overflow (6, max 2)\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        AvatarGroup {\n            items: [{ src: @image-url(\"\"), alt: \"Ana Souza\", text: \"AS\", color: UiPalette.primary }, { src: @image-url(\"\"), alt: \"Bruno Lima\", text: \"BL\", color: UiPalette.success }, { src: @image-url(\"\"), alt: \"Carla Mendes\", text: \"CM\", color: UiPalette.info }, { src: @image-url(\"\"), alt: \"Dani Reis\", text: \"DR\", color: UiPalette.warning }, { src: @image-url(\"\"), alt: \"Eva Costa\", text: \"EC\", color: UiPalette.error }, { src: @image-url(\"\"), alt: \"Felipe Dias\", text: \"FD\", color: UiPalette.neutral }];\n            max: 2;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"sizes (max 3)\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        AvatarGroup {\n            items: [{ src: @image-url(\"\"), alt: \"Ana Souza\", text: \"AS\", color: UiPalette.primary }, { src: @image-url(\"\"), alt: \"Bruno Lima\", text: \"BL\", color: UiPalette.success }, { src: @image-url(\"\"), alt: \"Carla Mendes\", text: \"CM\", color: UiPalette.info }, { src: @image-url(\"\"), alt: \"Dani Reis\", text: \"DR\", color: UiPalette.warning }, { src: @image-url(\"\"), alt: \"Eva Costa\", text: \"EC\", color: UiPalette.error }, { src: @image-url(\"\"), alt: \"Felipe Dias\", text: \"FD\", color: UiPalette.neutral }];\n            max: 3;\n            size: Size.xs;\n        }\n        AvatarGroup {\n            items: [{ src: @image-url(\"\"), alt: \"Ana Souza\", text: \"AS\", color: UiPalette.primary }, { src: @image-url(\"\"), alt: \"Bruno Lima\", text: \"BL\", color: UiPalette.success }, { src: @image-url(\"\"), alt: \"Carla Mendes\", text: \"CM\", color: UiPalette.info }, { src: @image-url(\"\"), alt: \"Dani Reis\", text: \"DR\", color: UiPalette.warning }, { src: @image-url(\"\"), alt: \"Eva Costa\", text: \"EC\", color: UiPalette.error }, { src: @image-url(\"\"), alt: \"Felipe Dias\", text: \"FD\", color: UiPalette.neutral }];\n            max: 3;\n            size: Size.sm;\n        }\n        AvatarGroup {\n            items: [{ src: @image-url(\"\"), alt: \"Ana Souza\", text: \"AS\", color: UiPalette.primary }, { src: @image-url(\"\"), alt: \"Bruno Lima\", text: \"BL\", color: UiPalette.success }, { src: @image-url(\"\"), alt: \"Carla Mendes\", text: \"CM\", color: UiPalette.info }, { src: @image-url(\"\"), alt: \"Dani Reis\", text: \"DR\", color: UiPalette.warning }, { src: @image-url(\"\"), alt: \"Eva Costa\", text: \"EC\", color: UiPalette.error }, { src: @image-url(\"\"), alt: \"Felipe Dias\", text: \"FD\", color: UiPalette.neutral }];\n            max: 3;\n            size: Size.md;\n        }\n        AvatarGroup {\n            items: [{ src: @image-url(\"\"), alt: \"Ana Souza\", text: \"AS\", color: UiPalette.primary }, { src: @image-url(\"\"), alt: \"Bruno Lima\", text: \"BL\", color: UiPalette.success }, { src: @image-url(\"\"), alt: \"Carla Mendes\", text: \"CM\", color: UiPalette.info }, { src: @image-url(\"\"), alt: \"Dani Reis\", text: \"DR\", color: UiPalette.warning }, { src: @image-url(\"\"), alt: \"Eva Costa\", text: \"EC\", color: UiPalette.error }, { src: @image-url(\"\"), alt: \"Felipe Dias\", text: \"FD\", color: UiPalette.neutral }];\n            max: 3;\n            size: Size.lg;\n        }\n        AvatarGroup {\n            items: [{ src: @image-url(\"\"), alt: \"Ana Souza\", text: \"AS\", color: UiPalette.primary }, { src: @image-url(\"\"), alt: \"Bruno Lima\", text: \"BL\", color: UiPalette.success }, { src: @image-url(\"\"), alt: \"Carla Mendes\", text: \"CM\", color: UiPalette.info }, { src: @image-url(\"\"), alt: \"Dani Reis\", text: \"DR\", color: UiPalette.warning }, { src: @image-url(\"\"), alt: \"Eva Costa\", text: \"EC\", color: UiPalette.error }, { src: @image-url(\"\"), alt: \"Felipe Dias\", text: \"FD\", color: UiPalette.neutral }];\n            max: 3;\n            size: Size.xl;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"color\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        AvatarGroup {\n            items: [{ src: @image-url(\"\"), alt: \"Ana Souza\", text: \"AS\", color: UiPalette.primary }, { src: @image-url(\"\"), alt: \"Bruno Lima\", text: \"BL\", color: UiPalette.success }, { src: @image-url(\"\"), alt: \"Carla Mendes\", text: \"CM\", color: UiPalette.info }, { src: @image-url(\"\"), alt: \"Dani Reis\", text: \"DR\", color: UiPalette.warning }, { src: @image-url(\"\"), alt: \"Eva Costa\", text: \"EC\", color: UiPalette.error }, { src: @image-url(\"\"), alt: \"Felipe Dias\", text: \"FD\", color: UiPalette.neutral }];\n            max: 4;\n            color: UiPalette.success;\n        }\n    }\n}"
+        "tsx": "<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLAvatarGroup items={[{\"src\":\"\",\"alt\":\"Ana Souza\",\"text\":\"AS\",\"color\":\"primary\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Bruno Lima\",\"text\":\"BL\",\"color\":\"success\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Carla Mendes\",\"text\":\"CM\",\"color\":\"info\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Dani Reis\",\"text\":\"DR\",\"color\":\"warning\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Eva Costa\",\"text\":\"EC\",\"color\":\"error\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Felipe Dias\",\"text\":\"FD\",\"color\":\"neutral\",\"tint\":\"\",\"active\":false}]} max={4} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLAvatarGroup items={[{\"src\":\"\",\"alt\":\"Ana Souza\",\"text\":\"AS\",\"color\":\"primary\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Bruno Lima\",\"text\":\"BL\",\"color\":\"success\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Carla Mendes\",\"text\":\"CM\",\"color\":\"info\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Dani Reis\",\"text\":\"DR\",\"color\":\"warning\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Eva Costa\",\"text\":\"EC\",\"color\":\"error\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Felipe Dias\",\"text\":\"FD\",\"color\":\"neutral\",\"tint\":\"\",\"active\":false}]} max={2} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLAvatarGroup items={[{\"src\":\"\",\"alt\":\"Ana Souza\",\"text\":\"AS\",\"color\":\"primary\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Bruno Lima\",\"text\":\"BL\",\"color\":\"success\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Carla Mendes\",\"text\":\"CM\",\"color\":\"info\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Dani Reis\",\"text\":\"DR\",\"color\":\"warning\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Eva Costa\",\"text\":\"EC\",\"color\":\"error\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Felipe Dias\",\"text\":\"FD\",\"color\":\"neutral\",\"tint\":\"\",\"active\":false}]} max={3} size={\"xs\"} />\n  <RLAvatarGroup items={[{\"src\":\"\",\"alt\":\"Ana Souza\",\"text\":\"AS\",\"color\":\"primary\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Bruno Lima\",\"text\":\"BL\",\"color\":\"success\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Carla Mendes\",\"text\":\"CM\",\"color\":\"info\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Dani Reis\",\"text\":\"DR\",\"color\":\"warning\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Eva Costa\",\"text\":\"EC\",\"color\":\"error\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Felipe Dias\",\"text\":\"FD\",\"color\":\"neutral\",\"tint\":\"\",\"active\":false}]} max={3} size={\"sm\"} />\n  <RLAvatarGroup items={[{\"src\":\"\",\"alt\":\"Ana Souza\",\"text\":\"AS\",\"color\":\"primary\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Bruno Lima\",\"text\":\"BL\",\"color\":\"success\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Carla Mendes\",\"text\":\"CM\",\"color\":\"info\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Dani Reis\",\"text\":\"DR\",\"color\":\"warning\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Eva Costa\",\"text\":\"EC\",\"color\":\"error\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Felipe Dias\",\"text\":\"FD\",\"color\":\"neutral\",\"tint\":\"\",\"active\":false}]} max={3} size={\"md\"} />\n  <RLAvatarGroup items={[{\"src\":\"\",\"alt\":\"Ana Souza\",\"text\":\"AS\",\"color\":\"primary\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Bruno Lima\",\"text\":\"BL\",\"color\":\"success\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Carla Mendes\",\"text\":\"CM\",\"color\":\"info\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Dani Reis\",\"text\":\"DR\",\"color\":\"warning\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Eva Costa\",\"text\":\"EC\",\"color\":\"error\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Felipe Dias\",\"text\":\"FD\",\"color\":\"neutral\",\"tint\":\"\",\"active\":false}]} max={3} size={\"lg\"} />\n  <RLAvatarGroup items={[{\"src\":\"\",\"alt\":\"Ana Souza\",\"text\":\"AS\",\"color\":\"primary\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Bruno Lima\",\"text\":\"BL\",\"color\":\"success\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Carla Mendes\",\"text\":\"CM\",\"color\":\"info\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Dani Reis\",\"text\":\"DR\",\"color\":\"warning\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Eva Costa\",\"text\":\"EC\",\"color\":\"error\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Felipe Dias\",\"text\":\"FD\",\"color\":\"neutral\",\"tint\":\"\",\"active\":false}]} max={3} size={\"xl\"} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLAvatarGroup items={[{\"src\":\"\",\"alt\":\"Ana Souza\",\"text\":\"AS\",\"color\":\"primary\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Bruno Lima\",\"text\":\"BL\",\"color\":\"success\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Carla Mendes\",\"text\":\"CM\",\"color\":\"info\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Dani Reis\",\"text\":\"DR\",\"color\":\"warning\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Eva Costa\",\"text\":\"EC\",\"color\":\"error\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Felipe Dias\",\"text\":\"FD\",\"color\":\"neutral\",\"tint\":\"\",\"active\":false}]} max={4} color={\"success\"} />\n</div>",
+        "slint": "VerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"fits (4 of 6, max 4)\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        AvatarGroup {\n            items: [{ src: @image-url(\"\"), alt: \"Ana Souza\", text: \"AS\", color: UiPalette.primary, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Bruno Lima\", text: \"BL\", color: UiPalette.success, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Carla Mendes\", text: \"CM\", color: UiPalette.info, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Dani Reis\", text: \"DR\", color: UiPalette.warning, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Eva Costa\", text: \"EC\", color: UiPalette.error, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Felipe Dias\", text: \"FD\", color: UiPalette.neutral, tint: transparent, active: false }];\n            max: 4;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"overflow (6, max 2)\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        AvatarGroup {\n            items: [{ src: @image-url(\"\"), alt: \"Ana Souza\", text: \"AS\", color: UiPalette.primary, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Bruno Lima\", text: \"BL\", color: UiPalette.success, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Carla Mendes\", text: \"CM\", color: UiPalette.info, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Dani Reis\", text: \"DR\", color: UiPalette.warning, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Eva Costa\", text: \"EC\", color: UiPalette.error, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Felipe Dias\", text: \"FD\", color: UiPalette.neutral, tint: transparent, active: false }];\n            max: 2;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"sizes (max 3)\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        AvatarGroup {\n            items: [{ src: @image-url(\"\"), alt: \"Ana Souza\", text: \"AS\", color: UiPalette.primary, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Bruno Lima\", text: \"BL\", color: UiPalette.success, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Carla Mendes\", text: \"CM\", color: UiPalette.info, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Dani Reis\", text: \"DR\", color: UiPalette.warning, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Eva Costa\", text: \"EC\", color: UiPalette.error, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Felipe Dias\", text: \"FD\", color: UiPalette.neutral, tint: transparent, active: false }];\n            max: 3;\n            size: Size.xs;\n        }\n        AvatarGroup {\n            items: [{ src: @image-url(\"\"), alt: \"Ana Souza\", text: \"AS\", color: UiPalette.primary, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Bruno Lima\", text: \"BL\", color: UiPalette.success, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Carla Mendes\", text: \"CM\", color: UiPalette.info, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Dani Reis\", text: \"DR\", color: UiPalette.warning, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Eva Costa\", text: \"EC\", color: UiPalette.error, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Felipe Dias\", text: \"FD\", color: UiPalette.neutral, tint: transparent, active: false }];\n            max: 3;\n            size: Size.sm;\n        }\n        AvatarGroup {\n            items: [{ src: @image-url(\"\"), alt: \"Ana Souza\", text: \"AS\", color: UiPalette.primary, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Bruno Lima\", text: \"BL\", color: UiPalette.success, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Carla Mendes\", text: \"CM\", color: UiPalette.info, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Dani Reis\", text: \"DR\", color: UiPalette.warning, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Eva Costa\", text: \"EC\", color: UiPalette.error, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Felipe Dias\", text: \"FD\", color: UiPalette.neutral, tint: transparent, active: false }];\n            max: 3;\n            size: Size.md;\n        }\n        AvatarGroup {\n            items: [{ src: @image-url(\"\"), alt: \"Ana Souza\", text: \"AS\", color: UiPalette.primary, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Bruno Lima\", text: \"BL\", color: UiPalette.success, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Carla Mendes\", text: \"CM\", color: UiPalette.info, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Dani Reis\", text: \"DR\", color: UiPalette.warning, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Eva Costa\", text: \"EC\", color: UiPalette.error, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Felipe Dias\", text: \"FD\", color: UiPalette.neutral, tint: transparent, active: false }];\n            max: 3;\n            size: Size.lg;\n        }\n        AvatarGroup {\n            items: [{ src: @image-url(\"\"), alt: \"Ana Souza\", text: \"AS\", color: UiPalette.primary, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Bruno Lima\", text: \"BL\", color: UiPalette.success, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Carla Mendes\", text: \"CM\", color: UiPalette.info, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Dani Reis\", text: \"DR\", color: UiPalette.warning, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Eva Costa\", text: \"EC\", color: UiPalette.error, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Felipe Dias\", text: \"FD\", color: UiPalette.neutral, tint: transparent, active: false }];\n            max: 3;\n            size: Size.xl;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"color\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        AvatarGroup {\n            items: [{ src: @image-url(\"\"), alt: \"Ana Souza\", text: \"AS\", color: UiPalette.primary, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Bruno Lima\", text: \"BL\", color: UiPalette.success, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Carla Mendes\", text: \"CM\", color: UiPalette.info, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Dani Reis\", text: \"DR\", color: UiPalette.warning, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Eva Costa\", text: \"EC\", color: UiPalette.error, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Felipe Dias\", text: \"FD\", color: UiPalette.neutral, tint: transparent, active: false }];\n            max: 4;\n            color: UiPalette.success;\n        }\n    }\n}"
       },
       "stories": ["components/avatar-group"],
       "examples": [
@@ -1510,8 +1554,15 @@
           "story": "components/avatar-group",
           "variant": "default",
           "title": "Avatar group: Default",
-          "tsx": "<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLAvatarGroup items={[{\"src\":\"\",\"alt\":\"Ana Souza\",\"text\":\"AS\",\"color\":\"primary\"},{\"src\":\"\",\"alt\":\"Bruno Lima\",\"text\":\"BL\",\"color\":\"success\"},{\"src\":\"\",\"alt\":\"Carla Mendes\",\"text\":\"CM\",\"color\":\"info\"},{\"src\":\"\",\"alt\":\"Dani Reis\",\"text\":\"DR\",\"color\":\"warning\"},{\"src\":\"\",\"alt\":\"Eva Costa\",\"text\":\"EC\",\"color\":\"error\"},{\"src\":\"\",\"alt\":\"Felipe Dias\",\"text\":\"FD\",\"color\":\"neutral\"}]} max={4} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLAvatarGroup items={[{\"src\":\"\",\"alt\":\"Ana Souza\",\"text\":\"AS\",\"color\":\"primary\"},{\"src\":\"\",\"alt\":\"Bruno Lima\",\"text\":\"BL\",\"color\":\"success\"},{\"src\":\"\",\"alt\":\"Carla Mendes\",\"text\":\"CM\",\"color\":\"info\"},{\"src\":\"\",\"alt\":\"Dani Reis\",\"text\":\"DR\",\"color\":\"warning\"},{\"src\":\"\",\"alt\":\"Eva Costa\",\"text\":\"EC\",\"color\":\"error\"},{\"src\":\"\",\"alt\":\"Felipe Dias\",\"text\":\"FD\",\"color\":\"neutral\"}]} max={2} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLAvatarGroup items={[{\"src\":\"\",\"alt\":\"Ana Souza\",\"text\":\"AS\",\"color\":\"primary\"},{\"src\":\"\",\"alt\":\"Bruno Lima\",\"text\":\"BL\",\"color\":\"success\"},{\"src\":\"\",\"alt\":\"Carla Mendes\",\"text\":\"CM\",\"color\":\"info\"},{\"src\":\"\",\"alt\":\"Dani Reis\",\"text\":\"DR\",\"color\":\"warning\"},{\"src\":\"\",\"alt\":\"Eva Costa\",\"text\":\"EC\",\"color\":\"error\"},{\"src\":\"\",\"alt\":\"Felipe Dias\",\"text\":\"FD\",\"color\":\"neutral\"}]} max={3} size={\"xs\"} />\n  <RLAvatarGroup items={[{\"src\":\"\",\"alt\":\"Ana Souza\",\"text\":\"AS\",\"color\":\"primary\"},{\"src\":\"\",\"alt\":\"Bruno Lima\",\"text\":\"BL\",\"color\":\"success\"},{\"src\":\"\",\"alt\":\"Carla Mendes\",\"text\":\"CM\",\"color\":\"info\"},{\"src\":\"\",\"alt\":\"Dani Reis\",\"text\":\"DR\",\"color\":\"warning\"},{\"src\":\"\",\"alt\":\"Eva Costa\",\"text\":\"EC\",\"color\":\"error\"},{\"src\":\"\",\"alt\":\"Felipe Dias\",\"text\":\"FD\",\"color\":\"neutral\"}]} max={3} size={\"sm\"} />\n  <RLAvatarGroup items={[{\"src\":\"\",\"alt\":\"Ana Souza\",\"text\":\"AS\",\"color\":\"primary\"},{\"src\":\"\",\"alt\":\"Bruno Lima\",\"text\":\"BL\",\"color\":\"success\"},{\"src\":\"\",\"alt\":\"Carla Mendes\",\"text\":\"CM\",\"color\":\"info\"},{\"src\":\"\",\"alt\":\"Dani Reis\",\"text\":\"DR\",\"color\":\"warning\"},{\"src\":\"\",\"alt\":\"Eva Costa\",\"text\":\"EC\",\"color\":\"error\"},{\"src\":\"\",\"alt\":\"Felipe Dias\",\"text\":\"FD\",\"color\":\"neutral\"}]} max={3} size={\"md\"} />\n  <RLAvatarGroup items={[{\"src\":\"\",\"alt\":\"Ana Souza\",\"text\":\"AS\",\"color\":\"primary\"},{\"src\":\"\",\"alt\":\"Bruno Lima\",\"text\":\"BL\",\"color\":\"success\"},{\"src\":\"\",\"alt\":\"Carla Mendes\",\"text\":\"CM\",\"color\":\"info\"},{\"src\":\"\",\"alt\":\"Dani Reis\",\"text\":\"DR\",\"color\":\"warning\"},{\"src\":\"\",\"alt\":\"Eva Costa\",\"text\":\"EC\",\"color\":\"error\"},{\"src\":\"\",\"alt\":\"Felipe Dias\",\"text\":\"FD\",\"color\":\"neutral\"}]} max={3} size={\"lg\"} />\n  <RLAvatarGroup items={[{\"src\":\"\",\"alt\":\"Ana Souza\",\"text\":\"AS\",\"color\":\"primary\"},{\"src\":\"\",\"alt\":\"Bruno Lima\",\"text\":\"BL\",\"color\":\"success\"},{\"src\":\"\",\"alt\":\"Carla Mendes\",\"text\":\"CM\",\"color\":\"info\"},{\"src\":\"\",\"alt\":\"Dani Reis\",\"text\":\"DR\",\"color\":\"warning\"},{\"src\":\"\",\"alt\":\"Eva Costa\",\"text\":\"EC\",\"color\":\"error\"},{\"src\":\"\",\"alt\":\"Felipe Dias\",\"text\":\"FD\",\"color\":\"neutral\"}]} max={3} size={\"xl\"} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLAvatarGroup items={[{\"src\":\"\",\"alt\":\"Ana Souza\",\"text\":\"AS\",\"color\":\"primary\"},{\"src\":\"\",\"alt\":\"Bruno Lima\",\"text\":\"BL\",\"color\":\"success\"},{\"src\":\"\",\"alt\":\"Carla Mendes\",\"text\":\"CM\",\"color\":\"info\"},{\"src\":\"\",\"alt\":\"Dani Reis\",\"text\":\"DR\",\"color\":\"warning\"},{\"src\":\"\",\"alt\":\"Eva Costa\",\"text\":\"EC\",\"color\":\"error\"},{\"src\":\"\",\"alt\":\"Felipe Dias\",\"text\":\"FD\",\"color\":\"neutral\"}]} max={4} color={\"success\"} />\n</div>",
-          "slint": "VerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"fits (4 of 6, max 4)\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        AvatarGroup {\n            items: [{ src: @image-url(\"\"), alt: \"Ana Souza\", text: \"AS\", color: UiPalette.primary }, { src: @image-url(\"\"), alt: \"Bruno Lima\", text: \"BL\", color: UiPalette.success }, { src: @image-url(\"\"), alt: \"Carla Mendes\", text: \"CM\", color: UiPalette.info }, { src: @image-url(\"\"), alt: \"Dani Reis\", text: \"DR\", color: UiPalette.warning }, { src: @image-url(\"\"), alt: \"Eva Costa\", text: \"EC\", color: UiPalette.error }, { src: @image-url(\"\"), alt: \"Felipe Dias\", text: \"FD\", color: UiPalette.neutral }];\n            max: 4;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"overflow (6, max 2)\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        AvatarGroup {\n            items: [{ src: @image-url(\"\"), alt: \"Ana Souza\", text: \"AS\", color: UiPalette.primary }, { src: @image-url(\"\"), alt: \"Bruno Lima\", text: \"BL\", color: UiPalette.success }, { src: @image-url(\"\"), alt: \"Carla Mendes\", text: \"CM\", color: UiPalette.info }, { src: @image-url(\"\"), alt: \"Dani Reis\", text: \"DR\", color: UiPalette.warning }, { src: @image-url(\"\"), alt: \"Eva Costa\", text: \"EC\", color: UiPalette.error }, { src: @image-url(\"\"), alt: \"Felipe Dias\", text: \"FD\", color: UiPalette.neutral }];\n            max: 2;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"sizes (max 3)\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        AvatarGroup {\n            items: [{ src: @image-url(\"\"), alt: \"Ana Souza\", text: \"AS\", color: UiPalette.primary }, { src: @image-url(\"\"), alt: \"Bruno Lima\", text: \"BL\", color: UiPalette.success }, { src: @image-url(\"\"), alt: \"Carla Mendes\", text: \"CM\", color: UiPalette.info }, { src: @image-url(\"\"), alt: \"Dani Reis\", text: \"DR\", color: UiPalette.warning }, { src: @image-url(\"\"), alt: \"Eva Costa\", text: \"EC\", color: UiPalette.error }, { src: @image-url(\"\"), alt: \"Felipe Dias\", text: \"FD\", color: UiPalette.neutral }];\n            max: 3;\n            size: Size.xs;\n        }\n        AvatarGroup {\n            items: [{ src: @image-url(\"\"), alt: \"Ana Souza\", text: \"AS\", color: UiPalette.primary }, { src: @image-url(\"\"), alt: \"Bruno Lima\", text: \"BL\", color: UiPalette.success }, { src: @image-url(\"\"), alt: \"Carla Mendes\", text: \"CM\", color: UiPalette.info }, { src: @image-url(\"\"), alt: \"Dani Reis\", text: \"DR\", color: UiPalette.warning }, { src: @image-url(\"\"), alt: \"Eva Costa\", text: \"EC\", color: UiPalette.error }, { src: @image-url(\"\"), alt: \"Felipe Dias\", text: \"FD\", color: UiPalette.neutral }];\n            max: 3;\n            size: Size.sm;\n        }\n        AvatarGroup {\n            items: [{ src: @image-url(\"\"), alt: \"Ana Souza\", text: \"AS\", color: UiPalette.primary }, { src: @image-url(\"\"), alt: \"Bruno Lima\", text: \"BL\", color: UiPalette.success }, { src: @image-url(\"\"), alt: \"Carla Mendes\", text: \"CM\", color: UiPalette.info }, { src: @image-url(\"\"), alt: \"Dani Reis\", text: \"DR\", color: UiPalette.warning }, { src: @image-url(\"\"), alt: \"Eva Costa\", text: \"EC\", color: UiPalette.error }, { src: @image-url(\"\"), alt: \"Felipe Dias\", text: \"FD\", color: UiPalette.neutral }];\n            max: 3;\n            size: Size.md;\n        }\n        AvatarGroup {\n            items: [{ src: @image-url(\"\"), alt: \"Ana Souza\", text: \"AS\", color: UiPalette.primary }, { src: @image-url(\"\"), alt: \"Bruno Lima\", text: \"BL\", color: UiPalette.success }, { src: @image-url(\"\"), alt: \"Carla Mendes\", text: \"CM\", color: UiPalette.info }, { src: @image-url(\"\"), alt: \"Dani Reis\", text: \"DR\", color: UiPalette.warning }, { src: @image-url(\"\"), alt: \"Eva Costa\", text: \"EC\", color: UiPalette.error }, { src: @image-url(\"\"), alt: \"Felipe Dias\", text: \"FD\", color: UiPalette.neutral }];\n            max: 3;\n            size: Size.lg;\n        }\n        AvatarGroup {\n            items: [{ src: @image-url(\"\"), alt: \"Ana Souza\", text: \"AS\", color: UiPalette.primary }, { src: @image-url(\"\"), alt: \"Bruno Lima\", text: \"BL\", color: UiPalette.success }, { src: @image-url(\"\"), alt: \"Carla Mendes\", text: \"CM\", color: UiPalette.info }, { src: @image-url(\"\"), alt: \"Dani Reis\", text: \"DR\", color: UiPalette.warning }, { src: @image-url(\"\"), alt: \"Eva Costa\", text: \"EC\", color: UiPalette.error }, { src: @image-url(\"\"), alt: \"Felipe Dias\", text: \"FD\", color: UiPalette.neutral }];\n            max: 3;\n            size: Size.xl;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"color\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        AvatarGroup {\n            items: [{ src: @image-url(\"\"), alt: \"Ana Souza\", text: \"AS\", color: UiPalette.primary }, { src: @image-url(\"\"), alt: \"Bruno Lima\", text: \"BL\", color: UiPalette.success }, { src: @image-url(\"\"), alt: \"Carla Mendes\", text: \"CM\", color: UiPalette.info }, { src: @image-url(\"\"), alt: \"Dani Reis\", text: \"DR\", color: UiPalette.warning }, { src: @image-url(\"\"), alt: \"Eva Costa\", text: \"EC\", color: UiPalette.error }, { src: @image-url(\"\"), alt: \"Felipe Dias\", text: \"FD\", color: UiPalette.neutral }];\n            max: 4;\n            color: UiPalette.success;\n        }\n    }\n}"
+          "tsx": "<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLAvatarGroup items={[{\"src\":\"\",\"alt\":\"Ana Souza\",\"text\":\"AS\",\"color\":\"primary\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Bruno Lima\",\"text\":\"BL\",\"color\":\"success\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Carla Mendes\",\"text\":\"CM\",\"color\":\"info\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Dani Reis\",\"text\":\"DR\",\"color\":\"warning\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Eva Costa\",\"text\":\"EC\",\"color\":\"error\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Felipe Dias\",\"text\":\"FD\",\"color\":\"neutral\",\"tint\":\"\",\"active\":false}]} max={4} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLAvatarGroup items={[{\"src\":\"\",\"alt\":\"Ana Souza\",\"text\":\"AS\",\"color\":\"primary\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Bruno Lima\",\"text\":\"BL\",\"color\":\"success\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Carla Mendes\",\"text\":\"CM\",\"color\":\"info\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Dani Reis\",\"text\":\"DR\",\"color\":\"warning\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Eva Costa\",\"text\":\"EC\",\"color\":\"error\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Felipe Dias\",\"text\":\"FD\",\"color\":\"neutral\",\"tint\":\"\",\"active\":false}]} max={2} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLAvatarGroup items={[{\"src\":\"\",\"alt\":\"Ana Souza\",\"text\":\"AS\",\"color\":\"primary\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Bruno Lima\",\"text\":\"BL\",\"color\":\"success\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Carla Mendes\",\"text\":\"CM\",\"color\":\"info\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Dani Reis\",\"text\":\"DR\",\"color\":\"warning\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Eva Costa\",\"text\":\"EC\",\"color\":\"error\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Felipe Dias\",\"text\":\"FD\",\"color\":\"neutral\",\"tint\":\"\",\"active\":false}]} max={3} size={\"xs\"} />\n  <RLAvatarGroup items={[{\"src\":\"\",\"alt\":\"Ana Souza\",\"text\":\"AS\",\"color\":\"primary\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Bruno Lima\",\"text\":\"BL\",\"color\":\"success\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Carla Mendes\",\"text\":\"CM\",\"color\":\"info\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Dani Reis\",\"text\":\"DR\",\"color\":\"warning\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Eva Costa\",\"text\":\"EC\",\"color\":\"error\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Felipe Dias\",\"text\":\"FD\",\"color\":\"neutral\",\"tint\":\"\",\"active\":false}]} max={3} size={\"sm\"} />\n  <RLAvatarGroup items={[{\"src\":\"\",\"alt\":\"Ana Souza\",\"text\":\"AS\",\"color\":\"primary\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Bruno Lima\",\"text\":\"BL\",\"color\":\"success\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Carla Mendes\",\"text\":\"CM\",\"color\":\"info\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Dani Reis\",\"text\":\"DR\",\"color\":\"warning\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Eva Costa\",\"text\":\"EC\",\"color\":\"error\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Felipe Dias\",\"text\":\"FD\",\"color\":\"neutral\",\"tint\":\"\",\"active\":false}]} max={3} size={\"md\"} />\n  <RLAvatarGroup items={[{\"src\":\"\",\"alt\":\"Ana Souza\",\"text\":\"AS\",\"color\":\"primary\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Bruno Lima\",\"text\":\"BL\",\"color\":\"success\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Carla Mendes\",\"text\":\"CM\",\"color\":\"info\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Dani Reis\",\"text\":\"DR\",\"color\":\"warning\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Eva Costa\",\"text\":\"EC\",\"color\":\"error\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Felipe Dias\",\"text\":\"FD\",\"color\":\"neutral\",\"tint\":\"\",\"active\":false}]} max={3} size={\"lg\"} />\n  <RLAvatarGroup items={[{\"src\":\"\",\"alt\":\"Ana Souza\",\"text\":\"AS\",\"color\":\"primary\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Bruno Lima\",\"text\":\"BL\",\"color\":\"success\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Carla Mendes\",\"text\":\"CM\",\"color\":\"info\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Dani Reis\",\"text\":\"DR\",\"color\":\"warning\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Eva Costa\",\"text\":\"EC\",\"color\":\"error\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Felipe Dias\",\"text\":\"FD\",\"color\":\"neutral\",\"tint\":\"\",\"active\":false}]} max={3} size={\"xl\"} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLAvatarGroup items={[{\"src\":\"\",\"alt\":\"Ana Souza\",\"text\":\"AS\",\"color\":\"primary\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Bruno Lima\",\"text\":\"BL\",\"color\":\"success\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Carla Mendes\",\"text\":\"CM\",\"color\":\"info\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Dani Reis\",\"text\":\"DR\",\"color\":\"warning\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Eva Costa\",\"text\":\"EC\",\"color\":\"error\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Felipe Dias\",\"text\":\"FD\",\"color\":\"neutral\",\"tint\":\"\",\"active\":false}]} max={4} color={\"success\"} />\n</div>",
+          "slint": "VerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"fits (4 of 6, max 4)\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        AvatarGroup {\n            items: [{ src: @image-url(\"\"), alt: \"Ana Souza\", text: \"AS\", color: UiPalette.primary, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Bruno Lima\", text: \"BL\", color: UiPalette.success, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Carla Mendes\", text: \"CM\", color: UiPalette.info, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Dani Reis\", text: \"DR\", color: UiPalette.warning, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Eva Costa\", text: \"EC\", color: UiPalette.error, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Felipe Dias\", text: \"FD\", color: UiPalette.neutral, tint: transparent, active: false }];\n            max: 4;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"overflow (6, max 2)\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        AvatarGroup {\n            items: [{ src: @image-url(\"\"), alt: \"Ana Souza\", text: \"AS\", color: UiPalette.primary, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Bruno Lima\", text: \"BL\", color: UiPalette.success, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Carla Mendes\", text: \"CM\", color: UiPalette.info, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Dani Reis\", text: \"DR\", color: UiPalette.warning, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Eva Costa\", text: \"EC\", color: UiPalette.error, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Felipe Dias\", text: \"FD\", color: UiPalette.neutral, tint: transparent, active: false }];\n            max: 2;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"sizes (max 3)\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        AvatarGroup {\n            items: [{ src: @image-url(\"\"), alt: \"Ana Souza\", text: \"AS\", color: UiPalette.primary, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Bruno Lima\", text: \"BL\", color: UiPalette.success, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Carla Mendes\", text: \"CM\", color: UiPalette.info, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Dani Reis\", text: \"DR\", color: UiPalette.warning, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Eva Costa\", text: \"EC\", color: UiPalette.error, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Felipe Dias\", text: \"FD\", color: UiPalette.neutral, tint: transparent, active: false }];\n            max: 3;\n            size: Size.xs;\n        }\n        AvatarGroup {\n            items: [{ src: @image-url(\"\"), alt: \"Ana Souza\", text: \"AS\", color: UiPalette.primary, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Bruno Lima\", text: \"BL\", color: UiPalette.success, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Carla Mendes\", text: \"CM\", color: UiPalette.info, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Dani Reis\", text: \"DR\", color: UiPalette.warning, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Eva Costa\", text: \"EC\", color: UiPalette.error, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Felipe Dias\", text: \"FD\", color: UiPalette.neutral, tint: transparent, active: false }];\n            max: 3;\n            size: Size.sm;\n        }\n        AvatarGroup {\n            items: [{ src: @image-url(\"\"), alt: \"Ana Souza\", text: \"AS\", color: UiPalette.primary, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Bruno Lima\", text: \"BL\", color: UiPalette.success, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Carla Mendes\", text: \"CM\", color: UiPalette.info, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Dani Reis\", text: \"DR\", color: UiPalette.warning, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Eva Costa\", text: \"EC\", color: UiPalette.error, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Felipe Dias\", text: \"FD\", color: UiPalette.neutral, tint: transparent, active: false }];\n            max: 3;\n            size: Size.md;\n        }\n        AvatarGroup {\n            items: [{ src: @image-url(\"\"), alt: \"Ana Souza\", text: \"AS\", color: UiPalette.primary, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Bruno Lima\", text: \"BL\", color: UiPalette.success, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Carla Mendes\", text: \"CM\", color: UiPalette.info, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Dani Reis\", text: \"DR\", color: UiPalette.warning, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Eva Costa\", text: \"EC\", color: UiPalette.error, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Felipe Dias\", text: \"FD\", color: UiPalette.neutral, tint: transparent, active: false }];\n            max: 3;\n            size: Size.lg;\n        }\n        AvatarGroup {\n            items: [{ src: @image-url(\"\"), alt: \"Ana Souza\", text: \"AS\", color: UiPalette.primary, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Bruno Lima\", text: \"BL\", color: UiPalette.success, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Carla Mendes\", text: \"CM\", color: UiPalette.info, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Dani Reis\", text: \"DR\", color: UiPalette.warning, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Eva Costa\", text: \"EC\", color: UiPalette.error, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Felipe Dias\", text: \"FD\", color: UiPalette.neutral, tint: transparent, active: false }];\n            max: 3;\n            size: Size.xl;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"color\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        AvatarGroup {\n            items: [{ src: @image-url(\"\"), alt: \"Ana Souza\", text: \"AS\", color: UiPalette.primary, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Bruno Lima\", text: \"BL\", color: UiPalette.success, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Carla Mendes\", text: \"CM\", color: UiPalette.info, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Dani Reis\", text: \"DR\", color: UiPalette.warning, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Eva Costa\", text: \"EC\", color: UiPalette.error, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Felipe Dias\", text: \"FD\", color: UiPalette.neutral, tint: transparent, active: false }];\n            max: 4;\n            color: UiPalette.success;\n        }\n    }\n}"
+        },
+        {
+          "story": "components/avatar-group",
+          "variant": "active",
+          "title": "Avatar group: Active",
+          "tsx": "<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLAvatarGroup items={[{\"src\":\"\",\"alt\":\"Ana Souza\",\"text\":\"AS\",\"color\":\"primary\",\"tint\":\"\",\"active\":true},{\"src\":\"\",\"alt\":\"Bruno Lima\",\"text\":\"BL\",\"color\":\"success\",\"tint\":\"\",\"active\":false},{\"src\":\"\",\"alt\":\"Carla Mendes\",\"text\":\"CM\",\"color\":\"info\",\"tint\":\"\",\"active\":false}]} />\n</div>",
+          "slint": "VerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"active ring on the first avatar\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        AvatarGroup {\n            items: [{ src: @image-url(\"\"), alt: \"Ana Souza\", text: \"AS\", color: UiPalette.primary, tint: transparent, active: true }, { src: @image-url(\"\"), alt: \"Bruno Lima\", text: \"BL\", color: UiPalette.success, tint: transparent, active: false }, { src: @image-url(\"\"), alt: \"Carla Mendes\", text: \"CM\", color: UiPalette.info, tint: transparent, active: false }];\n        }\n    }\n}"
         }
       ]
     },
@@ -8507,19 +8558,83 @@
       "category": "data",
       "tier": 7,
       "platforms": {
-        "web": "planned",
+        "web": "done",
         "slint": "done"
       },
       "excluded": null,
-      "description": "Slint-only term and value list.",
-      "props": [],
-      "slots": [],
+      "description": "A list of terms, each with its value. DescriptionList is the container; each DescriptionItem gives one term (`term`) and its value as children, so a value can be any content: text, a coloured text, a Button, chips or a link. Web: `dl` with a `div` group per item holding `dt` (term) and `dd` (value). Slint: description-list.slint, one column, term caption above the value.",
+      "props": [
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": {},
+          "description": "Slot class overrides, merged over the component theme."
+        }
+      ],
+      "model": [],
+      "slots": [
+        {
+          "name": "children",
+          "description": "The DescriptionItem parts of the list."
+        }
+      ],
       "events": [],
       "controlled": [],
-      "theme": null,
+      "parts": ["DescriptionItem"],
+      "partProps": {
+        "DescriptionItem": [
+          {
+            "name": "term",
+            "type": "string",
+            "default": "",
+            "description": "The term, shown in the caption type above the value. Web: the dt text."
+          },
+          {
+            "name": "children",
+            "type": "content",
+            "default": "",
+            "description": "The value. Any content: text, a Button, chips, a link. Web: the dd content."
+          },
+          {
+            "name": "class",
+            "type": "class",
+            "default": "",
+            "description": "Extra classes on the item's root element."
+          },
+          {
+            "name": "ui",
+            "type": "ui",
+            "default": {},
+            "description": "Per-item slot class overrides, merged over the component theme."
+          }
+        ]
+      },
+      "a11y": {
+        "role": "Native description list: dl, dt and dd. No ARIA role is set; the element semantics carry the term and value pairs.",
+        "label": "Optional accessible name on the dl (web aria-label). Slint: the list has no focus and reads its items in order."
+      },
+      "keyboard": [],
+      "theme": {
+        "slots": ["root", "item", "term", "value"],
+        "base": {
+          "root": "flex flex-col gap-4 text-sm",
+          "item": "flex flex-col gap-1 min-w-0",
+          "term": "text-xs font-medium text-muted",
+          "value": "text-sm text-ink break-words"
+        },
+        "variants": {},
+        "compoundVariants": [],
+        "defaultVariants": {}
+      },
       "seed": {
         "slintProps": ["items", "columns"],
-        "notes": "Slint-only term and value list."
+        "notes": "Replaces the Slint-only items array and the DescriptionItem string struct (2026-12-13). Slint: DescriptionList (vertical container) and DescriptionItem (term caption, then @children as the value). The two-column split is gone; a consumer that needs two columns places two lists side by side."
       },
       "snippets": {
         "tsx": "<DescriptionList />",
@@ -19844,7 +19959,7 @@
           ]
         },
         {
-          "name": "TableRow",
+          "name": "TableDataRow",
           "fields": [
             ["id", "string", "", "Unique row id, used by `selected` and events."],
             [
@@ -19857,7 +19972,7 @@
           ]
         },
         {
-          "name": "TableCell",
+          "name": "TableCellData",
           "fields": [
             ["columnId", "string", "", "Column the cell belongs to."],
             ["value", "string", "", "Text the cell shows (the rendered value of the row field)."],
@@ -19882,13 +19997,13 @@
           "name": "cell",
           "description": "Renders one cell of a column. Context: the row and column.",
           "kind": "items",
-          "part": "TableCell"
+          "part": "TableCellData"
         },
         {
           "name": "expanded",
           "description": "Content under an expanded row. Web only until decided (review O-12).",
           "kind": "items",
-          "part": "TableRow"
+          "part": "TableDataRow"
         }
       ],
       "events": [
@@ -19960,6 +20075,30 @@
         }
       ],
       "parts": ["TableCell", "TableRow"],
+      "partProps": {
+        "TableRow": [
+          {
+            "name": "divider",
+            "type": "bool",
+            "default": true,
+            "description": "Draws the 1px divider under the row. The row's cells are its children, laid out in a row."
+          }
+        ],
+        "TableCell": [
+          {
+            "name": "text",
+            "type": "string",
+            "default": "",
+            "description": "Text the cell shows. It is cut short with an ellipsis when it does not fit. Empty shows no text, so the children fill the cell."
+          },
+          {
+            "name": "header",
+            "type": "bool",
+            "default": false,
+            "description": "Header look: caption size in the muted colour. Set it on each cell of a column-title row."
+          }
+        ]
+      },
       "theme": {
         "slots": [
           "root",
@@ -20009,7 +20148,12 @@
           "groupValue",
           "groupCount",
           "line",
-          "loadingLine"
+          "loadingLine",
+          "row",
+          "rowDivider",
+          "cell",
+          "cellText",
+          "cellHeader"
         ],
         "base": {
           "root": "relative block w-full overflow-hidden rounded-lg border border-default shadow-sm outline-primary/25 focus-visible:outline-3",
@@ -20059,7 +20203,12 @@
           "groupValue": "text-ink",
           "groupCount": "ml-auto text-muted font-normal normal-case",
           "line": "absolute z-30 bg-primary drop-top:inset-x-0 drop-top:top-0 drop-top:h-0.5 drop-bottom:inset-x-0 drop-bottom:bottom-0 drop-bottom:h-0.5 drop-left:inset-y-0 drop-left:start-0 drop-left:w-0.5 drop-right:inset-y-0 drop-right:end-0 drop-right:w-0.5",
-          "loadingLine": "absolute bottom-0 start-0 z-10 h-0.5 w-full motion-reduce:animate-pulse"
+          "loadingLine": "absolute bottom-0 start-0 z-10 h-0.5 w-full motion-reduce:animate-pulse",
+          "row": "flex h-10 items-center gap-3",
+          "rowDivider": "border-b-1 border-default/40",
+          "cell": "flex min-w-0 flex-1 items-center gap-2 overflow-hidden",
+          "cellText": "min-w-0 flex-1 truncate text-sm text-ink",
+          "cellHeader": "min-w-0 flex-1 truncate text-xs font-semibold uppercase tracking-wider text-muted"
         },
         "variants": {
           "pinned": {
@@ -22076,37 +22225,49 @@
                         "src": "",
                         "alt": "Ana Souza",
                         "text": "AS",
-                        "color": "primary"
+                        "color": "primary",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Bruno Lima",
                         "text": "BL",
-                        "color": "success"
+                        "color": "success",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Carla Mendes",
                         "text": "CM",
-                        "color": "info"
+                        "color": "info",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Dani Reis",
                         "text": "DR",
-                        "color": "warning"
+                        "color": "warning",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Eva Costa",
                         "text": "EC",
-                        "color": "error"
+                        "color": "error",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Felipe Dias",
                         "text": "FD",
-                        "color": "neutral"
+                        "color": "neutral",
+                        "tint": "",
+                        "active": false
                       }
                     ],
                     "max": 4
@@ -22131,37 +22292,49 @@
                         "src": "",
                         "alt": "Ana Souza",
                         "text": "AS",
-                        "color": "primary"
+                        "color": "primary",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Bruno Lima",
                         "text": "BL",
-                        "color": "success"
+                        "color": "success",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Carla Mendes",
                         "text": "CM",
-                        "color": "info"
+                        "color": "info",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Dani Reis",
                         "text": "DR",
-                        "color": "warning"
+                        "color": "warning",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Eva Costa",
                         "text": "EC",
-                        "color": "error"
+                        "color": "error",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Felipe Dias",
                         "text": "FD",
-                        "color": "neutral"
+                        "color": "neutral",
+                        "tint": "",
+                        "active": false
                       }
                     ],
                     "max": 2
@@ -22186,37 +22359,49 @@
                         "src": "",
                         "alt": "Ana Souza",
                         "text": "AS",
-                        "color": "primary"
+                        "color": "primary",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Bruno Lima",
                         "text": "BL",
-                        "color": "success"
+                        "color": "success",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Carla Mendes",
                         "text": "CM",
-                        "color": "info"
+                        "color": "info",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Dani Reis",
                         "text": "DR",
-                        "color": "warning"
+                        "color": "warning",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Eva Costa",
                         "text": "EC",
-                        "color": "error"
+                        "color": "error",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Felipe Dias",
                         "text": "FD",
-                        "color": "neutral"
+                        "color": "neutral",
+                        "tint": "",
+                        "active": false
                       }
                     ],
                     "max": 3,
@@ -22235,37 +22420,49 @@
                         "src": "",
                         "alt": "Ana Souza",
                         "text": "AS",
-                        "color": "primary"
+                        "color": "primary",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Bruno Lima",
                         "text": "BL",
-                        "color": "success"
+                        "color": "success",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Carla Mendes",
                         "text": "CM",
-                        "color": "info"
+                        "color": "info",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Dani Reis",
                         "text": "DR",
-                        "color": "warning"
+                        "color": "warning",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Eva Costa",
                         "text": "EC",
-                        "color": "error"
+                        "color": "error",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Felipe Dias",
                         "text": "FD",
-                        "color": "neutral"
+                        "color": "neutral",
+                        "tint": "",
+                        "active": false
                       }
                     ],
                     "max": 3,
@@ -22284,37 +22481,49 @@
                         "src": "",
                         "alt": "Ana Souza",
                         "text": "AS",
-                        "color": "primary"
+                        "color": "primary",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Bruno Lima",
                         "text": "BL",
-                        "color": "success"
+                        "color": "success",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Carla Mendes",
                         "text": "CM",
-                        "color": "info"
+                        "color": "info",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Dani Reis",
                         "text": "DR",
-                        "color": "warning"
+                        "color": "warning",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Eva Costa",
                         "text": "EC",
-                        "color": "error"
+                        "color": "error",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Felipe Dias",
                         "text": "FD",
-                        "color": "neutral"
+                        "color": "neutral",
+                        "tint": "",
+                        "active": false
                       }
                     ],
                     "max": 3,
@@ -22333,37 +22542,49 @@
                         "src": "",
                         "alt": "Ana Souza",
                         "text": "AS",
-                        "color": "primary"
+                        "color": "primary",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Bruno Lima",
                         "text": "BL",
-                        "color": "success"
+                        "color": "success",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Carla Mendes",
                         "text": "CM",
-                        "color": "info"
+                        "color": "info",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Dani Reis",
                         "text": "DR",
-                        "color": "warning"
+                        "color": "warning",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Eva Costa",
                         "text": "EC",
-                        "color": "error"
+                        "color": "error",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Felipe Dias",
                         "text": "FD",
-                        "color": "neutral"
+                        "color": "neutral",
+                        "tint": "",
+                        "active": false
                       }
                     ],
                     "max": 3,
@@ -22382,37 +22603,49 @@
                         "src": "",
                         "alt": "Ana Souza",
                         "text": "AS",
-                        "color": "primary"
+                        "color": "primary",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Bruno Lima",
                         "text": "BL",
-                        "color": "success"
+                        "color": "success",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Carla Mendes",
                         "text": "CM",
-                        "color": "info"
+                        "color": "info",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Dani Reis",
                         "text": "DR",
-                        "color": "warning"
+                        "color": "warning",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Eva Costa",
                         "text": "EC",
-                        "color": "error"
+                        "color": "error",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Felipe Dias",
                         "text": "FD",
-                        "color": "neutral"
+                        "color": "neutral",
+                        "tint": "",
+                        "active": false
                       }
                     ],
                     "max": 3,
@@ -22438,41 +22671,103 @@
                         "src": "",
                         "alt": "Ana Souza",
                         "text": "AS",
-                        "color": "primary"
+                        "color": "primary",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Bruno Lima",
                         "text": "BL",
-                        "color": "success"
+                        "color": "success",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Carla Mendes",
                         "text": "CM",
-                        "color": "info"
+                        "color": "info",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Dani Reis",
                         "text": "DR",
-                        "color": "warning"
+                        "color": "warning",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Eva Costa",
                         "text": "EC",
-                        "color": "error"
+                        "color": "error",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Felipe Dias",
                         "text": "FD",
-                        "color": "neutral"
+                        "color": "neutral",
+                        "tint": "",
+                        "active": false
                       }
                     ],
                     "max": 4,
                     "color": "success"
+                  },
+                  "forced": [],
+                  "slots": {},
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "active",
+          "title": "Active",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "row",
+              "caption": "active ring on the first avatar",
+              "children": [
+                {
+                  "kind": "component",
+                  "component": "AvatarGroup",
+                  "props": {
+                    "items": [
+                      {
+                        "src": "",
+                        "alt": "Ana Souza",
+                        "text": "AS",
+                        "color": "primary",
+                        "tint": "",
+                        "active": true
+                      },
+                      {
+                        "src": "",
+                        "alt": "Bruno Lima",
+                        "text": "BL",
+                        "color": "success",
+                        "tint": "",
+                        "active": false
+                      },
+                      {
+                        "src": "",
+                        "alt": "Carla Mendes",
+                        "text": "CM",
+                        "color": "info",
+                        "tint": "",
+                        "active": false
+                      }
+                    ]
                   },
                   "forced": [],
                   "slots": {},

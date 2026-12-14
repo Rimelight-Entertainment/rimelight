@@ -264,6 +264,7 @@ export const RLAudioTheme = defineTheme("audio", {
 export const RLAvatarTheme = defineTheme("avatar", {
   slots: [
     "root",
+    "tinted",
     "image",
     "fallback",
     "icon",
@@ -276,6 +277,7 @@ export const RLAvatarTheme = defineTheme("avatar", {
   ],
   base: {
     root: "inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle relative text-tone bg-elevated",
+    tinted: "bg-[var(--rl-avatar-tint)]",
     image: "h-full w-full rounded-[inherit] object-cover",
     fallback: "font-medium truncate text-current",
     icon: "shrink-0 text-current",
@@ -317,10 +319,11 @@ export const RLAvatarTheme = defineTheme("avatar", {
   defaultVariants: { size: "md", color: "primary", indicatorPosition: "top-right" },
 });
 export const RLAvatarGroupTheme = defineTheme("avatar-group", {
-  slots: ["root", "base", "more"],
+  slots: ["root", "base", "active", "more"],
   base: {
     root: "inline-flex flex-row-reverse justify-end items-center",
     base: "relative rounded-full inline-flex shrink-0 aspect-square ring-2 ring-default first:me-0 hover:z-10 transition-transform",
+    active: "ring-2 ring-accented",
     more: "relative rounded-full ring-2 ring-default first:me-0 inline-flex items-center justify-center shrink-0 select-none cursor-default bg-elevated text-muted font-bold hover:z-10 aspect-square",
   },
   variants: {
@@ -2033,6 +2036,18 @@ export const RLDashboardToolbarTheme = defineTheme("dashboard-toolbar", {
 export const RLDateTheme = defineTheme("date", {
   slots: ["root"],
   base: {},
+  variants: {},
+  compoundVariants: [],
+  defaultVariants: {},
+});
+export const RLDescriptionListTheme = defineTheme("description-list", {
+  slots: ["root", "item", "term", "value"],
+  base: {
+    root: "flex flex-col gap-4 text-sm",
+    item: "flex flex-col gap-1 min-w-0",
+    term: "text-xs font-medium text-muted",
+    value: "text-sm text-ink break-words",
+  },
   variants: {},
   compoundVariants: [],
   defaultVariants: {},
@@ -4368,6 +4383,11 @@ export const RLTableTheme = defineTheme("table", {
     "groupCount",
     "line",
     "loadingLine",
+    "row",
+    "rowDivider",
+    "cell",
+    "cellText",
+    "cellHeader",
   ],
   base: {
     root: "relative block w-full overflow-hidden rounded-lg border border-default shadow-sm outline-primary/25 focus-visible:outline-3",
@@ -4425,6 +4445,11 @@ export const RLTableTheme = defineTheme("table", {
     groupCount: "ml-auto text-muted font-normal normal-case",
     line: "absolute z-30 bg-primary drop-top:inset-x-0 drop-top:top-0 drop-top:h-0.5 drop-bottom:inset-x-0 drop-bottom:bottom-0 drop-bottom:h-0.5 drop-left:inset-y-0 drop-left:start-0 drop-left:w-0.5 drop-right:inset-y-0 drop-right:end-0 drop-right:w-0.5",
     loadingLine: "absolute bottom-0 start-0 z-10 h-0.5 w-full motion-reduce:animate-pulse",
+    row: "flex h-10 items-center gap-3",
+    rowDivider: "border-b-1 border-default/40",
+    cell: "flex min-w-0 flex-1 items-center gap-2 overflow-hidden",
+    cellText: "min-w-0 flex-1 truncate text-sm text-ink",
+    cellHeader: "min-w-0 flex-1 truncate text-xs font-semibold uppercase tracking-wider text-muted",
   },
   variants: {
     pinned: {

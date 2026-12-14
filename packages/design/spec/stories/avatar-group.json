@@ -10,6 +10,11 @@
       { "alt": "Dani Reis", "text": "DR", "color": "warning" },
       { "alt": "Eva Costa", "text": "EC", "color": "error" },
       { "alt": "Felipe Dias", "text": "FD", "color": "neutral" }
+    ],
+    "active": [
+      { "alt": "Ana Souza", "text": "AS", "active": true },
+      { "alt": "Bruno Lima", "text": "BL", "color": "success" },
+      { "alt": "Carla Mendes", "text": "CM", "color": "info" }
     ]
   },
   "variants": [
@@ -18,22 +23,70 @@
       "title": "Default",
       "afterRender": "none",
       "tree": [
-        { "layout": "row", "caption": "fits (4 of 6, max 4)", "children": [
-          { "component": "AvatarGroup", "props": { "items": { "$sample": "team" }, "max": 4 } }
-        ] },
-        { "layout": "row", "caption": "overflow (6, max 2)", "children": [
-          { "component": "AvatarGroup", "props": { "items": { "$sample": "team" }, "max": 2 } }
-        ] },
-        { "layout": "row", "caption": "sizes (max 3)", "children": [
-          { "component": "AvatarGroup", "props": { "items": { "$sample": "team" }, "max": 3, "size": "xs" } },
-          { "component": "AvatarGroup", "props": { "items": { "$sample": "team" }, "max": 3, "size": "sm" } },
-          { "component": "AvatarGroup", "props": { "items": { "$sample": "team" }, "max": 3, "size": "md" } },
-          { "component": "AvatarGroup", "props": { "items": { "$sample": "team" }, "max": 3, "size": "lg" } },
-          { "component": "AvatarGroup", "props": { "items": { "$sample": "team" }, "max": 3, "size": "xl" } }
-        ] },
-        { "layout": "row", "caption": "color", "children": [
-          { "component": "AvatarGroup", "props": { "items": { "$sample": "team" }, "max": 4, "color": "success" } }
-        ] }
+        {
+          "layout": "row",
+          "caption": "fits (4 of 6, max 4)",
+          "children": [
+            { "component": "AvatarGroup", "props": { "items": { "$sample": "team" }, "max": 4 } }
+          ]
+        },
+        {
+          "layout": "row",
+          "caption": "overflow (6, max 2)",
+          "children": [
+            { "component": "AvatarGroup", "props": { "items": { "$sample": "team" }, "max": 2 } }
+          ]
+        },
+        {
+          "layout": "row",
+          "caption": "sizes (max 3)",
+          "children": [
+            {
+              "component": "AvatarGroup",
+              "props": { "items": { "$sample": "team" }, "max": 3, "size": "xs" }
+            },
+            {
+              "component": "AvatarGroup",
+              "props": { "items": { "$sample": "team" }, "max": 3, "size": "sm" }
+            },
+            {
+              "component": "AvatarGroup",
+              "props": { "items": { "$sample": "team" }, "max": 3, "size": "md" }
+            },
+            {
+              "component": "AvatarGroup",
+              "props": { "items": { "$sample": "team" }, "max": 3, "size": "lg" }
+            },
+            {
+              "component": "AvatarGroup",
+              "props": { "items": { "$sample": "team" }, "max": 3, "size": "xl" }
+            }
+          ]
+        },
+        {
+          "layout": "row",
+          "caption": "color",
+          "children": [
+            {
+              "component": "AvatarGroup",
+              "props": { "items": { "$sample": "team" }, "max": 4, "color": "success" }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "active",
+      "title": "Active",
+      "afterRender": "none",
+      "tree": [
+        {
+          "layout": "row",
+          "caption": "active ring on the first avatar",
+          "children": [
+            { "component": "AvatarGroup", "props": { "items": { "$sample": "active" } } }
+          ]
+        }
       ]
     }
   ]

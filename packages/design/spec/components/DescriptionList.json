@@ -3,18 +3,82 @@
   "category": "data",
   "tier": 7,
   "platforms": {
-    "web": "planned",
+    "web": "done",
     "slint": "done"
   },
   "excluded": null,
-  "description": "Slint-only term and value list.",
-  "props": [],
-  "slots": [],
+  "description": "A list of terms, each with its value. DescriptionList is the container; each DescriptionItem gives one term (`term`) and its value as children, so a value can be any content: text, a coloured text, a Button, chips or a link. Web: `dl` with a `div` group per item holding `dt` (term) and `dd` (value). Slint: description-list.slint, one column, term caption above the value.",
+  "props": [
+    {
+      "name": "class",
+      "type": "class",
+      "default": "",
+      "description": "Extra classes on the root element."
+    },
+    {
+      "name": "ui",
+      "type": "ui",
+      "default": {},
+      "description": "Slot class overrides, merged over the component theme."
+    }
+  ],
+  "model": [],
+  "slots": [
+    {
+      "name": "children",
+      "description": "The DescriptionItem parts of the list."
+    }
+  ],
   "events": [],
   "controlled": [],
-  "theme": null,
+  "parts": ["DescriptionItem"],
+  "partProps": {
+    "DescriptionItem": [
+      {
+        "name": "term",
+        "type": "string",
+        "default": "",
+        "description": "The term, shown in the caption type above the value. Web: the dt text."
+      },
+      {
+        "name": "children",
+        "type": "content",
+        "default": "",
+        "description": "The value. Any content: text, a Button, chips, a link. Web: the dd content."
+      },
+      {
+        "name": "class",
+        "type": "class",
+        "default": "",
+        "description": "Extra classes on the item's root element."
+      },
+      {
+        "name": "ui",
+        "type": "ui",
+        "default": {},
+        "description": "Per-item slot class overrides, merged over the component theme."
+      }
+    ]
+  },
+  "a11y": {
+    "role": "Native description list: dl, dt and dd. No ARIA role is set; the element semantics carry the term and value pairs.",
+    "label": "Optional accessible name on the dl (web aria-label). Slint: the list has no focus and reads its items in order."
+  },
+  "keyboard": [],
+  "theme": {
+    "slots": ["root", "item", "term", "value"],
+    "base": {
+      "root": "flex flex-col gap-4 text-sm",
+      "item": "flex flex-col gap-1 min-w-0",
+      "term": "text-xs font-medium text-muted",
+      "value": "text-sm text-ink break-words"
+    },
+    "variants": {},
+    "compoundVariants": [],
+    "defaultVariants": {}
+  },
   "seed": {
     "slintProps": ["items", "columns"],
-    "notes": "Slint-only term and value list."
+    "notes": "Replaces the Slint-only items array and the DescriptionItem string struct (2026-12-13). Slint: DescriptionList (vertical container) and DescriptionItem (term caption, then @children as the value). The two-column split is gone; a consumer that needs two columns places two lists side by side."
   }
 }

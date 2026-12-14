@@ -12,12 +12,7 @@
     {
       "name": "variant",
       "type": {
-        "enum": [
-          "solid",
-          "outline",
-          "soft",
-          "subtle"
-        ]
+        "enum": ["solid", "outline", "soft", "subtle"]
       },
       "default": "outline",
       "description": "Visual style."
@@ -66,9 +61,7 @@
   "keyboard": [],
   "strings": [],
   "theme": {
-    "slots": [
-      "root"
-    ],
+    "slots": ["root"],
     "base": {
       "root": "inline-flex items-center justify-center px-1 rounded-sm font-medium font-sans uppercase"
     },
@@ -143,9 +136,7 @@
     }
   },
   "seed": {
-    "slintProps": [
-      "text"
-    ],
+    "slintProps": ["text"],
     "notes": "Slint takes the key text as the `text` prop, styled by the theme."
   }
 }

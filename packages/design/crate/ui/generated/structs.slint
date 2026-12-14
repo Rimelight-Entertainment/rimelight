@@ -39,6 +39,7 @@ export struct AudioTrackItem {
 
 export struct AvatarUi {
     root: string,
+    tinted: string,
     image: string,
     fallback: string,
     icon: string,
@@ -54,12 +55,15 @@ export struct AvatarItem {
     src: image,
     alt: string,
     text: string,
-    color: UiPalette
+    color: UiPalette,
+    tint: color,
+    active: bool
 }
 
 export struct AvatarGroupUi {
     root: string,
     base: string,
+    active: string,
     more: string
 }
 
@@ -140,6 +144,13 @@ export struct CommandItem {
     group: string,
     kbds: [string],
     disabled: bool
+}
+
+export struct DescriptionListUi {
+    root: string,
+    item: string,
+    term: string,
+    value: string
 }
 
 export struct MenuItem {
@@ -323,13 +334,13 @@ export struct TableColumn {
     sortable: bool
 }
 
-export struct TableRow {
+export struct TableDataRow {
     id: string,
     cells: [string],
     disabled: bool
 }
 
-export struct TableCell {
+export struct TableCellData {
     column-id: string,
     value: string,
     editing: bool

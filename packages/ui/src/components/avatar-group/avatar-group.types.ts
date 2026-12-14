@@ -13,17 +13,29 @@ export type AvatarItemData = Pick<
   | "icon"
   | "text"
   | "color"
+  | "tint"
   | "indicator"
   | "indicatorPosition"
   | "indicatorColor"
   | "loading"
->;
+> & {
+  /**
+   * Draws an accent ring on this avatar, for example the person being followed.
+   * @default false
+   */
+  active?: boolean | undefined;
+};
 
 export type RLAvatarGroupProps = InferThemeProps<typeof RLAvatarGroupTheme> & {
   /**
    * Avatars to render from data. When omitted, the `children` are rendered instead.
    */
   items?: AvatarItemData[];
+  /**
+   * Called with the index in `items` of the avatar that was activated (click, Enter or Space).
+   * Setting it makes each avatar a focusable button named by its `alt`.
+   */
+  onSelect?: ((index: number) => void) | undefined;
   /**
    * Maximum number of avatars to display. The remainder is shown as a `+X` counter.
    * When omitted, every avatar is displayed.
@@ -88,6 +100,10 @@ export interface AvatarGroupProps {
    * Custom overflow element in place of the count.
    */
   moreSlot?: import("@solidjs/web").JSX.Element | undefined;
+  /**
+   * Called with the index in `items` of the avatar that was activated (click, Enter or Space). Setting it makes each avatar a focusable button.
+   */
+  onSelect?: ((index: number) => void) | undefined;
 }
 
 export interface AvatarItem {
@@ -104,6 +120,7 @@ export interface AvatarItem {
    */
   text?: string | undefined;
   /**
+   * Palette of this avatar's fallback background, when it has no `tint`.
    * @default "primary"
    */
   color?:
@@ -119,5 +136,15 @@ export interface AvatarItem {
     | "source"
     | (string & {})
     | undefined;
+  /**
+   * Colour that overrides the palette background of this avatar. Empty uses the palette. Web: a CSS colour string. Slint: a `color`; transparent uses the palette.
+   * @default ""
+   */
+  tint?: string | undefined;
+  /**
+   * Draws an accent ring on this avatar, for example the person being followed.
+   * @default false
+   */
+  active?: boolean | undefined;
 }
 // END GENERATED from spec/components/AvatarGroup.json

@@ -759,7 +759,9 @@ function cssOutput(leaves: Leaf[], ramps: string[], shadeOrder: string[]): strin
   lines.push("}");
   // light-dark() is resolved where a variable is declared once it is lowered for older browsers, so a subtree
   // with its own data-theme has to declare the colour variables again to resolve them for its own scheme.
-  const schemeLines = lines.filter((x) => x.includes("light-dark(") || x.includes("var(--rl-ramp-"));
+  const schemeLines = lines.filter(
+    (x) => x.includes("light-dark(") || x.includes("var(--rl-ramp-"),
+  );
   for (const scheme of ["light", "dark"]) {
     lines.push(`[data-theme="${scheme}"] {`, `  color-scheme: ${scheme};`, ...schemeLines, "}");
   }
@@ -2066,6 +2068,8 @@ const SPEC_TS: Record<string, string> = {
   string: "string",
   image: "string",
   icon: "string",
+  // A CSS colour string (web). Slint has a `color`, see SPEC_SLINT_SCALARS.
+  color: "string",
   date: "string",
   time: "string",
   tag: 'import("@solidjs/web").ValidComponent',
@@ -2441,6 +2445,7 @@ function slintValue(v: string): string {
 const SPEC_SLINT_SCALARS: Record<string, string> = {
   string: "string",
   image: "image",
+  color: "color",
   icon: "string",
   class: "string",
   date: "string",
@@ -3667,15 +3672,17 @@ function storyModel(
 ): Record<string, unknown> {
   if (!isObject(v)) return storyFail(env, where, `expected a ${name}`) as never;
   const fields = env.models.get(name) ?? [];
-  storyKeys(env, where, v, fields.map((f) => f.name));
+  storyKeys(
+    env,
+    where,
+    v,
+    fields.map((f) => f.name),
+  );
   const out: Record<string, unknown> = {};
   for (const f of fields) {
     const given = v[f.name];
     const w = `${where}.${f.name}`;
-    out[f.name] =
-      given === undefined
-        ? storyDefault(env, f, w)
-        : storyValue(env, f.type, given, w);
+    out[f.name] = given === undefined ? storyDefault(env, f, w) : storyValue(env, f.type, given, w);
   }
   return out;
 }
@@ -3695,7 +3702,7 @@ function storyProps(
       storyFail(env, w, `${key} is not on both platforms, so a shared story cannot use it`);
     let v: unknown = given;
     if (isObject(given) && "$sample" in given) {
-      const sample = String(given.$sample);
+      const sample = String(given["$sample"]);
       if (!Object.hasOwn(env.samples, sample)) storyFail(env, w, `no sample ${sample}`);
       v = env.samples[sample];
     }
@@ -3706,38 +3713,39 @@ function storyProps(
 
 function storyNode(env: StoryEnv, raw: unknown, where: string): StoryNode {
   if (!isObject(raw)) return storyFail(env, where, "a node is an object") as never;
-  if (raw.layout !== undefined) {
+  if (raw["layout"] !== undefined) {
     storyKeys(env, where, raw, ["layout", "caption", "children"]);
-    if (typeof raw.layout !== "string" || !STORY_LAYOUTS.includes(raw.layout))
+    if (typeof raw["layout"] !== "string" || !STORY_LAYOUTS.includes(raw["layout"]))
       storyFail(env, where, `layout is ${STORY_LAYOUTS.join(" or ")}`);
-    if (raw.caption !== undefined && typeof raw.caption !== "string")
+    if (raw["caption"] !== undefined && typeof raw["caption"] !== "string")
       storyFail(env, where, "caption is a string");
-    if (!Array.isArray(raw.children)) storyFail(env, where, "a layout has a children list");
+    if (!Array.isArray(raw["children"])) storyFail(env, where, "a layout has a children list");
     return {
       kind: "layout",
-      layout: raw.layout as string,
-      caption: raw.caption as string | undefined,
-      children: raw.children.map((n, i) => storyNode(env, n, `${where}.children[${i}]`)),
+      layout: raw["layout"] as string,
+      ...(typeof raw["caption"] === "string" ? { caption: raw["caption"] } : {}),
+      children: raw["children"].map((n, i) => storyNode(env, n, `${where}.children[${i}]`)),
     };
   }
   storyKeys(env, where, raw, ["component", "props", "forced", "slots", "children"]);
-  const compName = raw.component;
+  const compName = raw["component"];
   const c = typeof compName === "string" ? env.comps.get(compName) : undefined;
   if (!c) return storyFail(env, where, `unknown component ${JSON.stringify(compName)}`) as never;
-  if (raw.props !== undefined && !isObject(raw.props))
+  if (raw["props"] !== undefined && !isObject(raw["props"]))
     storyFail(env, where, "props is an object");
-  const props = storyProps(env, c, isObject(raw.props) ? raw.props : {}, where);
-  const forced = raw.forced === undefined ? [] : raw.forced;
+  const props = storyProps(env, c, isObject(raw["props"]) ? raw["props"] : {}, where);
+  const forced = raw["forced"] === undefined ? [] : raw["forced"];
   if (
     !Array.isArray(forced) ||
     forced.length > 1 ||
     forced.some((f) => !STORY_FORCED.includes(String(f)))
   )
     storyFail(env, where, `forced is at most one of ${STORY_FORCED.join(", ")}`);
-  if (raw.slots !== undefined && !isObject(raw.slots)) storyFail(env, where, "slots is an object");
+  if (raw["slots"] !== undefined && !isObject(raw["slots"]))
+    storyFail(env, where, "slots is an object");
   const slotNames = new Set((c.slots ?? []).map((s) => s.name));
   const slots: Record<string, StoryNode[] | string> = {};
-  for (const [slot, val] of Object.entries(isObject(raw.slots) ? raw.slots : {})) {
+  for (const [slot, val] of Object.entries(isObject(raw["slots"]) ? raw["slots"] : {})) {
     const w = `${where}.slots.${slot}`;
     if (slot === "children" || !slotNames.has(slot))
       storyFail(env, w, `${c.name} has no slot ${slot}`);
@@ -3746,11 +3754,11 @@ function storyNode(env: StoryEnv, raw: unknown, where: string): StoryNode {
     else slots[slot] = [storyNode(env, val, w)];
   }
   let children: StoryNode[] | string = [];
-  if (raw.children !== undefined) {
+  if (raw["children"] !== undefined) {
     if (!slotNames.has("children")) storyFail(env, where, `${c.name} has no children slot`);
-    if (typeof raw.children === "string") children = raw.children;
-    else if (Array.isArray(raw.children))
-      children = raw.children.map((n, i) => storyNode(env, n, `${where}.children[${i}]`));
+    if (typeof raw["children"] === "string") children = raw["children"];
+    else if (Array.isArray(raw["children"]))
+      children = raw["children"].map((n, i) => storyNode(env, n, `${where}.children[${i}]`));
     else storyFail(env, where, "children is text or a list of nodes");
   }
   return {
@@ -3778,33 +3786,42 @@ function storyNodeAt(tree: StoryNode[], path: number[]): StoryNode | undefined {
 function storyVariant(env: StoryEnv, raw: unknown, where: string): StoryVariant {
   if (!isObject(raw)) return storyFail(env, where, "a variant is an object") as never;
   storyKeys(env, where, raw, ["id", "title", "afterRender", "steps", "tree"]);
-  if (typeof raw.id !== "string" || !STORY_ID.test(raw.id))
+  if (typeof raw["id"] !== "string" || !STORY_ID.test(raw["id"]))
     storyFail(env, where, "id is a lowercase slug");
-  if (typeof raw.title !== "string") storyFail(env, where, "title is a string");
-  const after = raw.afterRender === undefined ? "none" : raw.afterRender;
+  if (typeof raw["title"] !== "string") storyFail(env, where, "title is a string");
+  const after = raw["afterRender"] === undefined ? "none" : raw["afterRender"];
   if (typeof after !== "string" || !STORY_AFTER.includes(after))
     storyFail(env, where, `afterRender is one of ${STORY_AFTER.join(", ")}`);
-  if (!Array.isArray(raw.tree) || raw.tree.length === 0)
+  if (!Array.isArray(raw["tree"]) || raw["tree"].length === 0)
     storyFail(env, where, "tree is a non-empty list of nodes");
-  const tree = raw.tree.map((n, i) => storyNode(env, n, `${where}.tree[${i}]`));
+  const tree = raw["tree"].map((n, i) => storyNode(env, n, `${where}.tree[${i}]`));
   const steps: StoryStep[] = [];
-  if (raw.steps !== undefined && !Array.isArray(raw.steps))
+  if (raw["steps"] !== undefined && !Array.isArray(raw["steps"]))
     storyFail(env, where, "steps is a list");
-  for (const [i, s] of (Array.isArray(raw.steps) ? raw.steps : []).entries()) {
+  for (const [i, s] of (Array.isArray(raw["steps"]) ? raw["steps"] : []).entries()) {
     const w = `${where}.steps[${i}]`;
     if (!isObject(s)) storyFail(env, w, "a step is an object");
     storyKeys(env, w, s, ["do", "path", "key"]);
-    if (typeof s.do !== "string" || !STORY_STEPS.includes(s.do))
+    if (typeof s["do"] !== "string" || !STORY_STEPS.includes(s["do"]))
       storyFail(env, w, `do is one of ${STORY_STEPS.join(", ")}`);
-    if (!Array.isArray(s.path) || s.path.length === 0 || !s.path.every((x) => Number.isInteger(x)))
+    if (
+      !Array.isArray(s["path"]) ||
+      s["path"].length === 0 ||
+      !s["path"].every((x) => Number.isInteger(x))
+    )
       storyFail(env, w, "path is a non-empty list of indexes");
-    const path = s.path as number[];
+    const path = s["path"] as number[];
     if (storyNodeAt(tree, path) === undefined)
       storyFail(env, w, `no node at path ${path.join(".")}`);
-    if (s.key !== undefined && typeof s.key !== "string") storyFail(env, w, "key is a string");
-    steps.push({ do: s.do, path, ...(s.key !== undefined ? { key: s.key as string } : {}) });
+    if (s["key"] !== undefined && typeof s["key"] !== "string")
+      storyFail(env, w, "key is a string");
+    steps.push({
+      do: s["do"],
+      path,
+      ...(s["key"] !== undefined ? { key: s["key"] as string } : {}),
+    });
   }
-  return { id: raw.id, title: raw.title, afterRender: after, steps, tree };
+  return { id: raw["id"], title: raw["title"], afterRender: after, steps, tree };
 }
 
 function storyDoc(
@@ -3820,33 +3837,34 @@ function storyDoc(
     file: name,
     comps: byName,
     models,
-    samples: isObject(raw.samples) ? raw.samples : {},
+    samples: isObject(raw["samples"]) ? raw["samples"] : {},
     ramps,
     sizes,
   };
   storyKeys(env, "story", raw, ["id", "title", "component", "variants", "samples"]);
-  const compName = raw.component;
+  const compName = raw["component"];
   const comp = typeof compName === "string" ? byName.get(compName) : undefined;
-  if (!comp) return storyFail(env, "component", `unknown component ${JSON.stringify(compName)}`) as never;
+  if (!comp)
+    return storyFail(env, "component", `unknown component ${JSON.stringify(compName)}`) as never;
   const base = kebab(comp.name);
   if (name !== `${base}.json`) storyFail(env, "file", `a ${comp.name} story is named ${base}.json`);
-  if (raw.id !== `components/${base}`) storyFail(env, "id", `expected components/${base}`);
-  if (typeof raw.title !== "string") storyFail(env, "title", "title is a string");
-  if (raw.samples !== undefined && !isObject(raw.samples))
+  if (raw["id"] !== `components/${base}`) storyFail(env, "id", `expected components/${base}`);
+  if (typeof raw["title"] !== "string") storyFail(env, "title", "title is a string");
+  if (raw["samples"] !== undefined && !isObject(raw["samples"]))
     storyFail(env, "samples", "samples is an object of lists");
   for (const [k, v] of Object.entries(env.samples)) {
     if (!Array.isArray(v)) storyFail(env, `samples.${k}`, "a sample is a list");
   }
-  if (!Array.isArray(raw.variants) || raw.variants.length === 0)
+  if (!Array.isArray(raw["variants"]) || raw["variants"].length === 0)
     storyFail(env, "variants", "at least one variant");
-  const variants = raw.variants.map((v, i) => storyVariant(env, v, `variants[${i}]`));
+  const variants = raw["variants"].map((v, i) => storyVariant(env, v, `variants[${i}]`));
   const seen = new Set<string>();
   for (const v of variants) {
     if (seen.has(v.id)) storyFail(env, "variants", `duplicate variant ${v.id}`);
     seen.add(v.id);
   }
   if (variants[0]?.id !== "default") storyFail(env, "variants", "the first variant is default");
-  return { id: String(raw.id), title: String(raw.title), component: comp.name, variants };
+  return { id: String(raw["id"]), title: String(raw["title"]), component: comp.name, variants };
 }
 
 // Every component a story tree uses, including those in slots.
@@ -3867,7 +3885,7 @@ function storyComponents(nodes: StoryNode[], out: Set<string> = new Set()): Set<
 
 function slintReady(c: SpecComponent | undefined): boolean {
   if (!c) return false;
-  if (c.platforms.slint === "planned") return false;
+  if (c.platforms["slint"] === "planned") return false;
   return !(c.excluded && c.excluded.platform === "slint");
 }
 
@@ -3892,13 +3910,15 @@ function storyTsxNodes(nodes: StoryNode[], ind: string): string[] {
 
 function storyTsxNode(n: StoryNode, ind: string): string[] {
   if (n.kind === "layout") {
-    const cls = n.layout === "row" ? "flex flex-row flex-wrap items-center gap-3" : "flex flex-col gap-3";
+    const cls =
+      n.layout === "row" ? "flex flex-row flex-wrap items-center gap-3" : "flex flex-col gap-3";
     return [`${ind}<div class="${cls}">`, ...storyTsxNodes(n.children, `${ind}  `), `${ind}</div>`];
   }
   const tag = `RL${n.component}`;
   const attrs: string[] = [];
   for (const [k, v] of Object.entries(n.props)) attrs.push(storyTsxAttr(k, v));
-  for (const [slot, val] of Object.entries(n.slots)) attrs.push(`${slot}Slot={${storyTsxInline(val)}}`);
+  for (const [slot, val] of Object.entries(n.slots))
+    attrs.push(`${slot}Slot={${storyTsxInline(val)}}`);
   // A forced state has no TSX form: the web gallery applies it from the story data.
   const head = attrs.length > 0 ? `<${tag} ${attrs.join(" ")}` : `<${tag}`;
   if (typeof n.children === "string") return [`${ind}${head}>${n.children}</${tag}>`];
@@ -3929,7 +3949,8 @@ interface StoryCtx {
 }
 
 function storySlintEnum(ctx: StoryCtx, name: string, value: string): string {
-  if (ctx.strict && !ctx.enumNames.has(name)) fail(`stories: Slint enum ${name} is not in enums.slint`);
+  if (ctx.strict && !ctx.enumNames.has(name))
+    fail(`stories: Slint enum ${name} is not in enums.slint`);
   ctx.enums.add(name);
   return `${name}.${slintValue(value)}`;
 }
@@ -3946,10 +3967,18 @@ function storySlintTyped(
     if (t === "size") return storySlintEnum(ctx, "Size", String(v));
     if (t === "image") {
       // An image is a file known at compile time: no URL can be written as markup. An empty image is `@image-url("")`.
-      if (v !== "") return fail(`${where}: a non-empty image cannot be written in Slint story markup`);
+      if (v !== "")
+        return fail(`${where}: a non-empty image cannot be written in Slint story markup`);
       return `@image-url("")`;
     }
-    if (t === "string" || t === "class" || t === "icon" || t === "date" || t === "time") return slString(String(v));
+    if (t === "color") {
+      // A colour is a runtime CSS string on the web; story markup cannot write one (no raw colours), so only "no override" is written.
+      if (v !== "")
+        return fail(`${where}: a non-empty color cannot be written in Slint story markup`);
+      return "transparent";
+    }
+    if (t === "string" || t === "class" || t === "icon" || t === "date" || t === "time")
+      return slString(String(v));
     if (t === "bool" || t === "int" || t === "float") return String(v);
     if (t === "length") return `${v}px`;
     if (t.startsWith("[")) {
@@ -3964,7 +3993,8 @@ function storySlintTyped(
       );
       const items = (list as Array<Record<string, unknown>>).map((item) => {
         const cells = fields.map(
-          (f) => `${kebab(f.name)}: ${storySlintTyped(ctx, f.type, item[f.name], undefined, where)}`,
+          (f) =>
+            `${kebab(f.name)}: ${storySlintTyped(ctx, f.type, item[f.name], undefined, where)}`,
         );
         return `{ ${cells.join(", ")} }`;
       });
@@ -3994,7 +4024,12 @@ function storySlintText(ctx: StoryCtx, text: string, ind: string): string[] {
   ];
 }
 
-function storySlintSlot(ctx: StoryCtx, slot: string, val: StoryNode[] | string, pad: string): string[] {
+function storySlintSlot(
+  ctx: StoryCtx,
+  slot: string,
+  val: StoryNode[] | string,
+  pad: string,
+): string[] {
   const name = kebab(slot);
   if (typeof val === "string") {
     const [first, ...rest] = storySlintText(ctx, val, pad);
@@ -4004,7 +4039,11 @@ function storySlintSlot(ctx: StoryCtx, slot: string, val: StoryNode[] | string, 
     const [first, ...rest] = storySlintNode(ctx, val[0] as StoryNode, pad);
     return [`${pad}${name} << ${(first ?? "").trimStart()}`, ...rest];
   }
-  return [`${pad}${name} << VerticalLayout {`, ...storySlintNodes(ctx, val, `${pad}    `), `${pad}}`];
+  return [
+    `${pad}${name} << VerticalLayout {`,
+    ...storySlintNodes(ctx, val, `${pad}    `),
+    `${pad}}`,
+  ];
 }
 
 function storySlintNodes(ctx: StoryCtx, nodes: StoryNode[], ind: string): string[] {
@@ -4024,13 +4063,16 @@ function storyFillsWidth(ctx: StoryCtx, n: Extract<StoryNode, { kind: "component
   if (theme === undefined) return false;
   // A width utility in the node's own `class` replaces the theme's `w-full`.
   const own = typeof n.props["class"] === "string" ? n.props["class"].split(/s+/) : [];
-  if (own.some((c) => /^w-/.test(c))) return own.includes("w-full");
+  if (own.some((c) => c.startsWith("w-"))) return own.includes("w-full");
   // The root, or the container the root draws around its content (the Skeleton with children), fills the width.
-  const classes = [theme.base?.root ?? "", theme.base?.container ?? ""];
+  const classes = [theme.base?.["root"] ?? "", theme.base?.["container"] ?? ""];
   for (const [axis, values] of Object.entries(theme.variants ?? {})) {
     if (typeof values !== "object" || values === null) continue;
     const chosen = n.props[axis] ?? theme.defaultVariants?.[axis];
-    classes.push((values as Record<string, Record<string, string> | undefined>)[String(chosen)]?.root ?? "");
+    classes.push(
+      (values as Record<string, Record<string, string> | undefined>)[String(chosen)]?.["root"] ??
+        "",
+    );
   }
   // A theme value is a string or a list of strings.
   return classes.some((c) => [c].flat().join(" ").split(/\s+/).includes("w-full"));
@@ -4045,7 +4087,8 @@ function storySlintPlaced(ctx: StoryCtx, nodes: StoryNode[], ind: string, row: b
   if (!ctx.placed) return storySlintNodes(ctx, nodes, ind);
   const wrap = row ? "VerticalLayout" : "HorizontalLayout";
   return nodes.flatMap((n) => {
-    if (!row && n.kind === "component" && storyFillsWidth(ctx, n)) return storySlintNode(ctx, n, ind);
+    if (!row && n.kind === "component" && storyFillsWidth(ctx, n))
+      return storySlintNode(ctx, n, ind);
     // A layout in a column stretches across it, as the web block does: a row then wraps at the card width.
     if (!row && n.kind === "layout") return storySlintNode(ctx, n, ind);
     return [
@@ -4097,7 +4140,7 @@ function storySlintWrapRow(ctx: StoryCtx, nodes: StoryNode[], ind: string): stri
       `${ind}    property <length> bottom-${i}: wraps-${i} ? ${c(i)}.y + ${c(i)}.height : max(bottom-${i - 1}, ${c(i)}.y + ${c(i)}.height);`,
     );
   lines.push(`${ind}    preferred-height: bottom-${nodes.length - 1};`);
-  const saved = ctx.inRow;
+  const saved = ctx.inRow ?? false;
   ctx.inRow = true;
   nodes.forEach((n, i) => {
     lines.push(
@@ -4128,7 +4171,11 @@ function storySlintNode(ctx: StoryCtx, n: StoryNode, ind: string): string[] {
     const fillsRow = ctx.placed && only?.kind === "component" && storyFillsWidth(ctx, only);
     const row = n.layout === "row" && !fillsRow;
     if (row && ctx.placed && !ctx.inRow && n.children.length > 1) {
-      const wrapped = storySlintWrapRow(ctx, n.children, n.caption === undefined ? ind : `${ind}    `);
+      const wrapped = storySlintWrapRow(
+        ctx,
+        n.children,
+        n.caption === undefined ? ind : `${ind}    `,
+      );
       return n.caption === undefined
         ? wrapped
         : [
@@ -4174,7 +4221,8 @@ function storySlintNode(ctx: StoryCtx, n: StoryNode, ind: string): string[] {
     const value = storySlintTyped(ctx, p.type, v, `${c.name}${specPascal(k)}`, `${c.name}.${k}`);
     lines.push(`${pad}${kebab(k)}: ${value};`);
   }
-  for (const [slot, val] of Object.entries(n.slots)) lines.push(...storySlintSlot(ctx, slot, val, pad));
+  for (const [slot, val] of Object.entries(n.slots))
+    lines.push(...storySlintSlot(ctx, slot, val, pad));
   const textProp = (c.slots ?? []).find((s) => s.name === "children")?.slintProp;
   if (typeof n.children === "string" && textProp !== undefined)
     lines.push(`${pad}${kebab(textProp)}: ${slString(n.children)};`);
@@ -4223,7 +4271,13 @@ function storyCode(
   base: Pick<StoryCtx, "comps" | "models" | "enumNames">,
   v: StoryVariant,
 ): StoryCode {
-  const ctx: StoryCtx = { ...base, strict: false, components: new Set(), enums: new Set(), placed: false };
+  const ctx: StoryCtx = {
+    ...base,
+    strict: false,
+    components: new Set(),
+    enums: new Set(),
+    placed: false,
+  };
   return {
     tsx: storyTsxNodes(v.tree, "").join("\n"),
     slint: storySlintNodes(ctx, v.tree, "").join("\n"),
@@ -4329,7 +4383,9 @@ export function storiesOutput(specDir: string, root: any, enumsText: string): St
   );
   const dir = join(specDir, "stories");
   const names = existsSync(dir)
-    ? readdirSync(dir).filter((f) => f.endsWith(".json")).sort()
+    ? readdirSync(dir)
+        .filter((f) => f.endsWith(".json"))
+        .sort()
     : [];
   const stories: ResolvedStory[] = [];
   const ids = new Set<string>();
@@ -4356,10 +4412,7 @@ export function storiesOutput(specDir: string, root: any, enumsText: string): St
       enums: new Set(),
       placed: true,
     };
-    files.set(
-      `crate/ui/generated/stories/${kebab(s.component)}.slint`,
-      storySlintStory(ctx, s),
-    );
+    files.set(`crate/ui/generated/stories/${kebab(s.component)}.slint`, storySlintStory(ctx, s));
     slintStories.push(s);
   }
   files.set("crate/src/stories_data.rs", storiesRust(slintStories));

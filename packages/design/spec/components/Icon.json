@@ -38,9 +38,7 @@
   "keyboard": [],
   "strings": [],
   "theme": {
-    "slots": [
-      "root"
-    ],
+    "slots": ["root"],
     "base": {
       "root": "shrink-0 inline-flex items-center justify-center leading-none"
     },

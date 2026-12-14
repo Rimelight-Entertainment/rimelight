@@ -187,6 +187,7 @@ settings:
 
 overrides:
   ws: '>=8.23.0'
+  playwright: 1.55.1
 
 importers:
 
@@ -206,7 +207,7 @@ importers:
         version: 7.1.0-beta
       vite-plus:
         specifier: 1.8.0
-        version: 1.8.0(@types/node@26.6.5)(@vitest/browser-preview@5.1.1)(@vitest/ui@5.1.1)(happy-dom@21.0.4)(jiti@2.7.0)(playwright@1.55.0)(typescript@7.1.0-beta)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0))(vitest@5.1.1)
+        version: 1.8.0(@types/node@26.6.5)(@vitest/browser-preview@5.1.1)(@vitest/ui@5.1.1)(happy-dom@21.0.4)(jiti@2.7.0)(playwright@1.55.1)(typescript@7.1.0-beta)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0))(vitest@5.1.1)
 
   apps/gallery:
     dependencies:
@@ -228,7 +229,7 @@ importers:
     devDependencies:
       '@axe-core/playwright':
         specifier: 4.10.1
-        version: 4.10.1(playwright-core@1.55.0)
+        version: 4.10.1(playwright-core@1.55.1)
       '@rimelight/config':
         specifier: workspace:*
         version: link:../../packages/config
@@ -239,8 +240,8 @@ importers:
         specifier: 7.1.0
         version: 7.1.0
       playwright:
-        specifier: 1.55.0
-        version: 1.55.0
+        specifier: 1.55.1
+        version: 1.55.1
       pngjs:
         specifier: 7.0.0
         version: 7.0.0
@@ -364,7 +365,7 @@ importers:
         version: 2.0.4
       vite-plus:
         specifier: ^1.0.0
-        version: 1.8.0(@types/node@26.6.5)(@vitest/browser-preview@5.1.1)(@vitest/ui@5.1.1)(happy-dom@21.0.4)(jiti@2.7.0)(playwright@1.55.0)(typescript@7.1.0-beta)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0))(vitest@5.1.1)
+        version: 1.8.0(@types/node@26.6.5)(@vitest/browser-preview@5.1.1)(@vitest/ui@5.1.1)(happy-dom@21.0.4)(jiti@2.7.0)(playwright@1.55.1)(typescript@7.1.0-beta)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0))(vitest@5.1.1)
     devDependencies:
       '@rimelight/config':
         specifier: workspace:*
@@ -389,7 +390,7 @@ importers:
     dependencies:
       vite-plus:
         specifier: ^1.0.0
-        version: 1.8.0(@types/node@26.6.5)(@vitest/browser-preview@5.1.1)(@vitest/ui@5.1.1)(happy-dom@21.0.4)(jiti@2.7.0)(playwright@1.55.0)(typescript@7.1.0-beta)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0))(vitest@5.1.1)
+        version: 1.8.0(@types/node@26.6.5)(@vitest/browser-preview@5.1.1)(@vitest/ui@5.1.1)(happy-dom@21.0.4)(jiti@2.7.0)(playwright@1.55.1)(typescript@7.1.0-beta)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0))(vitest@5.1.1)
 
   packages/design:
     devDependencies:
@@ -401,7 +402,7 @@ importers:
     dependencies:
       vite-plus:
         specifier: ^1.0.0
-        version: 1.8.0(@types/node@26.6.5)(@vitest/browser-preview@5.1.1)(@vitest/ui@5.1.1)(happy-dom@21.0.4)(jiti@2.7.0)(playwright@1.55.0)(typescript@7.1.0-beta)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0))(vitest@5.1.1)
+        version: 1.8.0(@types/node@26.6.5)(@vitest/browser-preview@5.1.1)(@vitest/ui@5.1.1)(happy-dom@21.0.4)(jiti@2.7.0)(playwright@1.55.1)(typescript@7.1.0-beta)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0))(vitest@5.1.1)
     devDependencies:
       '@rimelight/config':
         specifier: workspace:*
@@ -423,7 +424,7 @@ importers:
     dependencies:
       vite-plus:
         specifier: ^1.0.0
-        version: 1.8.0(@types/node@26.6.5)(@vitest/browser-preview@5.1.1)(@vitest/ui@5.1.1)(happy-dom@21.0.4)(jiti@2.7.0)(playwright@1.55.0)(typescript@7.1.0-beta)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0))(vitest@5.1.1)
+        version: 1.8.0(@types/node@26.6.5)(@vitest/browser-preview@5.1.1)(@vitest/ui@5.1.1)(happy-dom@21.0.4)(jiti@2.7.0)(playwright@1.55.1)(typescript@7.1.0-beta)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0))(vitest@5.1.1)
     devDependencies:
       '@rimelight/config':
         specifier: workspace:*
@@ -436,7 +437,7 @@ importers:
     dependencies:
       vite-plus:
         specifier: ^1.0.0
-        version: 1.8.0(@types/node@26.6.5)(@vitest/browser-preview@5.1.1)(@vitest/ui@5.1.1)(happy-dom@21.0.4)(jiti@2.7.0)(playwright@1.55.0)(typescript@7.1.0-beta)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0))(vitest@5.1.1)
+        version: 1.8.0(@types/node@26.6.5)(@vitest/browser-preview@5.1.1)(@vitest/ui@5.1.1)(happy-dom@21.0.4)(jiti@2.7.0)(playwright@1.55.1)(typescript@7.1.0-beta)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0))(vitest@5.1.1)
     devDependencies:
       '@rimelight/config':
         specifier: workspace:*
@@ -467,7 +468,7 @@ importers:
         version: 66.13.0(@oxc-project/types@0.159.0)(cac@7.1.0)(rolldown@1.2.19)(srvx@1.0.7)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0))
       vite-plus:
         specifier: ^1.0.0
-        version: 1.8.0(@types/node@26.6.5)(@vitest/browser-preview@5.1.1)(@vitest/ui@5.1.1)(happy-dom@21.0.4)(jiti@2.7.0)(playwright@1.55.0)(typescript@7.1.0-beta)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0))(vitest@5.1.1)
+        version: 1.8.0(@types/node@26.6.5)(@vitest/browser-preview@5.1.1)(@vitest/ui@5.1.1)(happy-dom@21.0.4)(jiti@2.7.0)(playwright@1.55.1)(typescript@7.1.0-beta)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0))(vitest@5.1.1)
     devDependencies:
       '@rimelight/config':
         specifier: workspace:*
@@ -2836,13 +2837,13 @@ packages:
     resolution: {integrity: sha512-rpuo5k4FIEHW7A84KBGE4iNTbBxX1+ehtKSKOeRXWuxdIEQCOhSg1X8Wop0Hpn+/YYH1AoKTkHg7RZqsdsZ2zQ==}
     hasBin: true
 
-  playwright-core@1.55.0:
-    resolution: {integrity: sha512-GvZs4vU3U5ro2nZpeiwyb0zuFaqb9sUiAJuyrWpcGouD8y9/HLgGbNRjIph7zU9D3hnPaisMl9zG9CgFi/biIg==}
+  playwright-core@1.55.1:
+    resolution: {integrity: sha512-Z6Mh9mkwX+zxSlHqdr5AOcJnfp+xUWLCt9uKV18fhzA8eyxUd8NUWzAjxUh55RZKSYwDGX0cfaySdhZJGMoJ+w==}
     engines: {node: '>=18'}
     hasBin: true
 
-  playwright@1.55.0:
-    resolution: {integrity: sha512-sdCWStblvV1YU909Xqx0DhOjPZE4/5lJsIS84IfN9dAZfcl/CIZ5O8l3o0j7hPMjDvqoTF8ZUcc+i/GL5erstA==}
+  playwright@1.55.1:
+    resolution: {integrity: sha512-cJW4Xd/G3v5ovXtJJ52MAOclqeac9S/aGGgRzLabuF8TnIb6xHvMzKIa6JmrRzUkeXJgfL1MhukP0NK6l39h3A==}
     engines: {node: '>=18'}
     hasBin: true
 
@@ -3070,7 +3071,7 @@ packages:
     peerDependencies:
       '@vitest/browser-playwright': 5.1.1
       '@vitest/browser-webdriverio': ^5.0.0-beta.5 || >=5.0.0
-      playwright: '*'
+      playwright: 1.55.1
     peerDependenciesMeta:
       '@vitest/browser-playwright':
         optional: true
@@ -3256,10 +3257,10 @@ snapshots:
       - vite
       - webpack
 
-  '@axe-core/playwright@4.10.1(playwright-core@1.55.0)':
+  '@axe-core/playwright@4.10.1(playwright-core@1.55.1)':
     dependencies:
       axe-core: 4.10.3
-      playwright-core: 1.55.0
+      playwright-core: 1.55.1
 
   '@babel/code-frame@7.29.7':
     dependencies:
@@ -4949,7 +4950,7 @@ snapshots:
       oxc-parser: 0.153.0
       rolldown: 1.2.19
 
-  oxfmt@0.79.0(vite-plus@1.8.0(@types/node@26.6.5)(@vitest/browser-preview@5.1.1)(@vitest/ui@5.1.1)(happy-dom@21.0.4)(jiti@2.7.0)(playwright@1.55.0)(typescript@7.1.0-beta)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0))(vitest@5.1.1)):
+  oxfmt@0.79.0(vite-plus@1.8.0(@types/node@26.6.5)(@vitest/browser-preview@5.1.1)(@vitest/ui@5.1.1)(happy-dom@21.0.4)(jiti@2.7.0)(playwright@1.55.1)(typescript@7.1.0-beta)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0))(vitest@5.1.1)):
     dependencies:
       tinypool: 2.2.0
     optionalDependencies:
@@ -4972,9 +4973,9 @@ snapshots:
       '@oxfmt/binding-win32-arm64-msvc': 0.79.0
       '@oxfmt/binding-win32-ia32-msvc': 0.79.0
       '@oxfmt/binding-win32-x64-msvc': 0.79.0
-      vite-plus: 1.8.0(@types/node@26.6.5)(@vitest/browser-preview@5.1.1)(@vitest/ui@5.1.1)(happy-dom@21.0.4)(jiti@2.7.0)(playwright@1.55.0)(typescript@7.1.0-beta)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0))(vitest@5.1.1)
+      vite-plus: 1.8.0(@types/node@26.6.5)(@vitest/browser-preview@5.1.1)(@vitest/ui@5.1.1)(happy-dom@21.0.4)(jiti@2.7.0)(playwright@1.55.1)(typescript@7.1.0-beta)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0))(vitest@5.1.1)
 
-  oxlint@1.94.0(vite-plus@1.8.0(@types/node@26.6.5)(@vitest/browser-preview@5.1.1)(@vitest/ui@5.1.1)(happy-dom@21.0.4)(jiti@2.7.0)(playwright@1.55.0)(typescript@7.1.0-beta)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0))(vitest@5.1.1)):
+  oxlint@1.94.0(vite-plus@1.8.0(@types/node@26.6.5)(@vitest/browser-preview@5.1.1)(@vitest/ui@5.1.1)(happy-dom@21.0.4)(jiti@2.7.0)(playwright@1.55.1)(typescript@7.1.0-beta)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0))(vitest@5.1.1)):
     optionalDependencies:
       '@oxlint/binding-android-arm-eabi': 1.94.0
       '@oxlint/binding-android-arm64': 1.94.0
@@ -4995,7 +4996,7 @@ snapshots:
       '@oxlint/binding-win32-arm64-msvc': 1.94.0
       '@oxlint/binding-win32-ia32-msvc': 1.94.0
       '@oxlint/binding-win32-x64-msvc': 1.94.0
-      vite-plus: 1.8.0(@types/node@26.6.5)(@vitest/browser-preview@5.1.1)(@vitest/ui@5.1.1)(happy-dom@21.0.4)(jiti@2.7.0)(playwright@1.55.0)(typescript@7.1.0-beta)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0))(vitest@5.1.1)
+      vite-plus: 1.8.0(@types/node@26.6.5)(@vitest/browser-preview@5.1.1)(@vitest/ui@5.1.1)(happy-dom@21.0.4)(jiti@2.7.0)(playwright@1.55.1)(typescript@7.1.0-beta)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0))(vitest@5.1.1)
 
   package-manager-detector@1.9.0: {}
 
@@ -5024,11 +5025,11 @@ snapshots:
 
   pkg-pr-new@0.0.95: {}
 
-  playwright-core@1.55.0: {}
+  playwright-core@1.55.1: {}
 
-  playwright@1.55.0:
+  playwright@1.55.1:
     dependencies:
-      playwright-core: 1.55.0
+      playwright-core: 1.55.1
     optionalDependencies:
       fsevents: 2.3.2
 
@@ -5277,7 +5278,7 @@ snapshots:
       rolldown: 1.2.19
       vite: 8.3.8(@types/node@26.6.5)(jiti@2.7.0)
 
-  vite-plus@1.8.0(@types/node@26.6.5)(@vitest/browser-preview@5.1.1)(@vitest/ui@5.1.1)(happy-dom@21.0.4)(jiti@2.7.0)(playwright@1.55.0)(typescript@7.1.0-beta)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0))(vitest@5.1.1):
+  vite-plus@1.8.0(@types/node@26.6.5)(@vitest/browser-preview@5.1.1)(@vitest/ui@5.1.1)(happy-dom@21.0.4)(jiti@2.7.0)(playwright@1.55.1)(typescript@7.1.0-beta)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0))(vitest@5.1.1):
     dependencies:
       '@oxc-project/runtime': 0.159.0
       '@oxc-project/types': 0.159.0
@@ -5289,8 +5290,8 @@ snapshots:
       '@vitest/snapshot': 5.1.1
       '@vitest/spy': 5.1.1
       '@vitest/utils': 5.1.1
-      oxfmt: 0.79.0(vite-plus@1.8.0(@types/node@26.6.5)(@vitest/browser-preview@5.1.1)(@vitest/ui@5.1.1)(happy-dom@21.0.4)(jiti@2.7.0)(playwright@1.55.0)(typescript@7.1.0-beta)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0))(vitest@5.1.1))
-      oxlint: 1.94.0(vite-plus@1.8.0(@types/node@26.6.5)(@vitest/browser-preview@5.1.1)(@vitest/ui@5.1.1)(happy-dom@21.0.4)(jiti@2.7.0)(playwright@1.55.0)(typescript@7.1.0-beta)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0))(vitest@5.1.1))
+      oxfmt: 0.79.0(vite-plus@1.8.0(@types/node@26.6.5)(@vitest/browser-preview@5.1.1)(@vitest/ui@5.1.1)(happy-dom@21.0.4)(jiti@2.7.0)(playwright@1.55.1)(typescript@7.1.0-beta)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0))(vitest@5.1.1))
+      oxlint: 1.94.0(vite-plus@1.8.0(@types/node@26.6.5)(@vitest/browser-preview@5.1.1)(@vitest/ui@5.1.1)(happy-dom@21.0.4)(jiti@2.7.0)(playwright@1.55.1)(typescript@7.1.0-beta)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0))(vitest@5.1.1))
       tsrs: 7.1.0-beta.tsrs4
       vite: '@voidzero-dev/vite-plus-core@8.3.8001(@types/node@26.6.5)(jiti@2.7.0)(typescript@7.1.0-beta)'
       vitest: 5.1.1(@types/node@26.6.5)(@vitest/browser-preview@5.1.1)(@vitest/ui@5.1.1)(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@26.6.5)(jiti@2.7.0)(typescript@7.1.0-beta))(happy-dom@21.0.4)
@@ -5303,7 +5304,7 @@ snapshots:
       '@voidzero-dev/vite-plus-linux-x64-musl': 1.8.0
       '@voidzero-dev/vite-plus-win32-arm64-msvc': 1.8.0
       '@voidzero-dev/vite-plus-win32-x64-msvc': 1.8.0
-      playwright: 1.55.0
+      playwright: 1.55.1
     transitivePeerDependencies:
       - '@arethetypeswrong/core'
       - '@astrojs/compiler-rs'

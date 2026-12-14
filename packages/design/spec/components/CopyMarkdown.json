@@ -27,9 +27,7 @@
       "type": "ui",
       "default": "",
       "description": "Per-slot class overrides, merged over the theme.",
-      "platforms": [
-        "web"
-      ],
+      "platforms": ["web"],
       "reason": "Object of class strings per slot; DOM only."
     },
     {
@@ -37,9 +35,7 @@
       "type": "class",
       "default": "",
       "description": "Extra classes on the root element.",
-      "platforms": [
-        "web"
-      ],
+      "platforms": ["web"],
       "reason": "CSS class; DOM only."
     }
   ],
@@ -47,9 +43,7 @@
   "events": [],
   "controlled": [],
   "theme": {
-    "slots": [
-      "root"
-    ],
+    "slots": ["root"],
     "base": {
       "root": "rl-copy-markdown"
     },

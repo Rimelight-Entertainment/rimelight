@@ -39,37 +39,49 @@
                         "src": "",
                         "alt": "Ana Souza",
                         "text": "AS",
-                        "color": "primary"
+                        "color": "primary",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Bruno Lima",
                         "text": "BL",
-                        "color": "success"
+                        "color": "success",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Carla Mendes",
                         "text": "CM",
-                        "color": "info"
+                        "color": "info",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Dani Reis",
                         "text": "DR",
-                        "color": "warning"
+                        "color": "warning",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Eva Costa",
                         "text": "EC",
-                        "color": "error"
+                        "color": "error",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Felipe Dias",
                         "text": "FD",
-                        "color": "neutral"
+                        "color": "neutral",
+                        "tint": "",
+                        "active": false
                       }
                     ],
                     "max": 4
@@ -94,37 +106,49 @@
                         "src": "",
                         "alt": "Ana Souza",
                         "text": "AS",
-                        "color": "primary"
+                        "color": "primary",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Bruno Lima",
                         "text": "BL",
-                        "color": "success"
+                        "color": "success",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Carla Mendes",
                         "text": "CM",
-                        "color": "info"
+                        "color": "info",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Dani Reis",
                         "text": "DR",
-                        "color": "warning"
+                        "color": "warning",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Eva Costa",
                         "text": "EC",
-                        "color": "error"
+                        "color": "error",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Felipe Dias",
                         "text": "FD",
-                        "color": "neutral"
+                        "color": "neutral",
+                        "tint": "",
+                        "active": false
                       }
                     ],
                     "max": 2
@@ -149,37 +173,49 @@
                         "src": "",
                         "alt": "Ana Souza",
                         "text": "AS",
-                        "color": "primary"
+                        "color": "primary",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Bruno Lima",
                         "text": "BL",
-                        "color": "success"
+                        "color": "success",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Carla Mendes",
                         "text": "CM",
-                        "color": "info"
+                        "color": "info",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Dani Reis",
                         "text": "DR",
-                        "color": "warning"
+                        "color": "warning",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Eva Costa",
                         "text": "EC",
-                        "color": "error"
+                        "color": "error",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Felipe Dias",
                         "text": "FD",
-                        "color": "neutral"
+                        "color": "neutral",
+                        "tint": "",
+                        "active": false
                       }
                     ],
                     "max": 3,
@@ -198,37 +234,49 @@
                         "src": "",
                         "alt": "Ana Souza",
                         "text": "AS",
-                        "color": "primary"
+                        "color": "primary",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Bruno Lima",
                         "text": "BL",
-                        "color": "success"
+                        "color": "success",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Carla Mendes",
                         "text": "CM",
-                        "color": "info"
+                        "color": "info",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Dani Reis",
                         "text": "DR",
-                        "color": "warning"
+                        "color": "warning",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Eva Costa",
                         "text": "EC",
-                        "color": "error"
+                        "color": "error",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Felipe Dias",
                         "text": "FD",
-                        "color": "neutral"
+                        "color": "neutral",
+                        "tint": "",
+                        "active": false
                       }
                     ],
                     "max": 3,
@@ -247,37 +295,49 @@
                         "src": "",
                         "alt": "Ana Souza",
                         "text": "AS",
-                        "color": "primary"
+                        "color": "primary",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Bruno Lima",
                         "text": "BL",
-                        "color": "success"
+                        "color": "success",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Carla Mendes",
                         "text": "CM",
-                        "color": "info"
+                        "color": "info",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Dani Reis",
                         "text": "DR",
-                        "color": "warning"
+                        "color": "warning",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Eva Costa",
                         "text": "EC",
-                        "color": "error"
+                        "color": "error",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Felipe Dias",
                         "text": "FD",
-                        "color": "neutral"
+                        "color": "neutral",
+                        "tint": "",
+                        "active": false
                       }
                     ],
                     "max": 3,
@@ -296,37 +356,49 @@
                         "src": "",
                         "alt": "Ana Souza",
                         "text": "AS",
-                        "color": "primary"
+                        "color": "primary",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Bruno Lima",
                         "text": "BL",
-                        "color": "success"
+                        "color": "success",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Carla Mendes",
                         "text": "CM",
-                        "color": "info"
+                        "color": "info",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Dani Reis",
                         "text": "DR",
-                        "color": "warning"
+                        "color": "warning",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Eva Costa",
                         "text": "EC",
-                        "color": "error"
+                        "color": "error",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Felipe Dias",
                         "text": "FD",
-                        "color": "neutral"
+                        "color": "neutral",
+                        "tint": "",
+                        "active": false
                       }
                     ],
                     "max": 3,
@@ -345,37 +417,49 @@
                         "src": "",
                         "alt": "Ana Souza",
                         "text": "AS",
-                        "color": "primary"
+                        "color": "primary",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Bruno Lima",
                         "text": "BL",
-                        "color": "success"
+                        "color": "success",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Carla Mendes",
                         "text": "CM",
-                        "color": "info"
+                        "color": "info",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Dani Reis",
                         "text": "DR",
-                        "color": "warning"
+                        "color": "warning",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Eva Costa",
                         "text": "EC",
-                        "color": "error"
+                        "color": "error",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Felipe Dias",
                         "text": "FD",
-                        "color": "neutral"
+                        "color": "neutral",
+                        "tint": "",
+                        "active": false
                       }
                     ],
                     "max": 3,
@@ -401,41 +485,103 @@
                         "src": "",
                         "alt": "Ana Souza",
                         "text": "AS",
-                        "color": "primary"
+                        "color": "primary",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Bruno Lima",
                         "text": "BL",
-                        "color": "success"
+                        "color": "success",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Carla Mendes",
                         "text": "CM",
-                        "color": "info"
+                        "color": "info",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Dani Reis",
                         "text": "DR",
-                        "color": "warning"
+                        "color": "warning",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Eva Costa",
                         "text": "EC",
-                        "color": "error"
+                        "color": "error",
+                        "tint": "",
+                        "active": false
                       },
                       {
                         "src": "",
                         "alt": "Felipe Dias",
                         "text": "FD",
-                        "color": "neutral"
+                        "color": "neutral",
+                        "tint": "",
+                        "active": false
                       }
                     ],
                     "max": 4,
                     "color": "success"
+                  },
+                  "forced": [],
+                  "slots": {},
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "active",
+          "title": "Active",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "row",
+              "caption": "active ring on the first avatar",
+              "children": [
+                {
+                  "kind": "component",
+                  "component": "AvatarGroup",
+                  "props": {
+                    "items": [
+                      {
+                        "src": "",
+                        "alt": "Ana Souza",
+                        "text": "AS",
+                        "color": "primary",
+                        "tint": "",
+                        "active": true
+                      },
+                      {
+                        "src": "",
+                        "alt": "Bruno Lima",
+                        "text": "BL",
+                        "color": "success",
+                        "tint": "",
+                        "active": false
+                      },
+                      {
+                        "src": "",
+                        "alt": "Carla Mendes",
+                        "text": "CM",
+                        "color": "info",
+                        "tint": "",
+                        "active": false
+                      }
+                    ]
                   },
                   "forced": [],
                   "slots": {},
