@@ -127,7 +127,7 @@ export interface CardProps {
    */
   description?: string | undefined;
   /**
-   * Image URL for the media area. Ignored when the media slot is set.
+   * Image URL for the media area. Ignored when the media slot is set. Platform note: a string on web; an `image` on Slint, loaded from the URL by the app.
    * @default ""
    */
   mediaSrc?: string | undefined;

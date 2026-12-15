@@ -4206,9 +4206,9 @@
         },
         {
           "name": "mediaSrc",
-          "type": "string",
+          "type": "image",
           "default": "",
-          "description": "Image URL for the media area. Ignored when the media slot is set."
+          "description": "Image URL for the media area. Ignored when the media slot is set. Platform note: a string on web; an `image` on Slint, loaded from the URL by the app."
         },
         {
           "name": "variant",
