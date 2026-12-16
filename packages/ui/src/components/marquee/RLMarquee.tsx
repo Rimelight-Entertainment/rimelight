@@ -5,7 +5,7 @@ import { RLMarqueeTheme } from "../../themes.generated";
 const OMIT_KEYS = ["speed", "gap", "style", "reverse"] as const;
 
 export const RLMarquee: Component<RLMarqueeProps> = (props) => {
-  const { Tag, classes, rest, children, theme } = RLMarqueeTheme.setup(props, {
+  const { Tag, classes, rest, renderChildren, theme } = RLMarqueeTheme.setup(props, {
     omit: OMIT_KEYS,
   });
 
@@ -36,10 +36,10 @@ export const RLMarquee: Component<RLMarqueeProps> = (props) => {
       {...rest}
     >
       <div class={classes().track} data-slot="track">
-        {children()}
+        {renderChildren()}
       </div>
       <div class={classes().track} data-slot="track" aria-hidden="true">
-        {children()}
+        {renderChildren()}
       </div>
     </Tag>
   );

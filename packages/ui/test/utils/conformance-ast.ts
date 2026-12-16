@@ -200,7 +200,11 @@ export function staticAttrString(attr: ts.JsxAttribute | undefined): string | un
 export function usesChildren(rlFile: string): boolean {
   let found = false;
   walk(parseFile(rlFile), (n) => {
-    if (ts.isCallExpression(n) && ts.isIdentifier(n.expression) && n.expression.text === "children")
+    if (
+      ts.isCallExpression(n) &&
+      ts.isIdentifier(n.expression) &&
+      (n.expression.text === "children" || n.expression.text === "renderChildren")
+    )
       found = true;
   });
   return found;

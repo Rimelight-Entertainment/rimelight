@@ -217,6 +217,11 @@ export interface ThemeSetupResult<
   id: Accessor<string>;
   slots: { [P in SK]-?: Accessor<T[P]> };
   children: Accessor<JSX.Element>;
+  /**
+   * Reads `children` without the memo, building a new subtree on every call. A DOM node has one
+   * parent, so a component that shows its children in two places at once calls this for each.
+   */
+  renderChildren: () => JSX.Element;
   ui: Accessor<ThemeUI<S> | undefined>;
   theme: Accessor<Theme | undefined>;
   tagProp: Accessor<ValidComponent | undefined>;
@@ -484,6 +489,7 @@ export function defineTheme<
       rest: omitWithList(props, omitKeys as readonly (K | SK)[] | undefined),
       slots,
       children,
+      renderChildren: () => props["children"],
       ui: slot(() => props["ui"]),
       theme: slot(() => props["theme"]),
       tagProp: slot(() => props["as"]),
