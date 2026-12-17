@@ -1,5 +1,5 @@
 import type { Component } from "solid-js";
-import { For, Show, createMemo, onSettled } from "solid-js";
+import { For, Show, createMemo, createSignal, onSettled } from "solid-js";
 import { Dynamic, isServer, type JSX } from "@solidjs/web";
 import { setCurrentLocale } from "@rimelight/i18n";
 import { RLAvatar } from "@rimelight/ui/components/avatar/RLAvatar.tsx";
@@ -18,8 +18,13 @@ import { RLSkeleton } from "@rimelight/ui/components/skeleton/RLSkeleton.tsx";
 import { RLSpinner } from "@rimelight/ui/components/spinner/RLSpinner.tsx";
 import { RLTooltip } from "@rimelight/ui/components/tooltip/RLTooltip.tsx";
 import {
+  COMPONENT_LIST,
+  SPECS,
+  STORIES_BY_COMPONENT,
   findRootPath,
+  slugOf,
   type ComponentNodeSpec,
+  type ComponentSpec,
   type LayoutNodeSpec,
   type NodeSpec,
   type PropValues,
@@ -285,5 +290,358 @@ export function Stage(props: StageProps) {
         }}
       </Show>
     </div>
+  );
+}
+
+// ---------- API pages and the coverage view ----------
+
+function typeLabel(type: unknown): string {
+  if (typeof type === "string") return type;
+  if (type && typeof type === "object") {
+    const t = type as Record<string, unknown>;
+    if (Array.isArray(t["enum"])) return (t["enum"] as unknown[]).map((v) => String(v)).join(" | ");
+    if (Array.isArray(t["union"])) return (t["union"] as unknown[]).map(typeLabel).join(" | ");
+    if ("list" in t) return `[${typeLabel(t["list"])}]`;
+    if (typeof t["props"] === "string") return t["props"];
+    if ("fn" in t) return "function";
+  }
+  return JSON.stringify(type);
+}
+
+function argLabel(arg: unknown): string {
+  if (arg && typeof arg === "object") {
+    const a = arg as { name?: string; type?: unknown };
+    return a.name ? `${a.name}: ${typeLabel(a.type)}` : typeLabel(a.type);
+  }
+  return typeLabel(arg);
+}
+
+function valueLabel(value: unknown): string {
+  if (value === undefined || value === null) return "";
+  return typeof value === "string" ? value : JSON.stringify(value);
+}
+
+const PLATFORM_NAMES = { web: "Web", slint: "Slint" } as const;
+
+/** A status chip: `Web done`, `Slint planned`. The colour follows the status. */
+export function StatusChip(props: { platform: keyof typeof PLATFORM_NAMES; status: string }) {
+  return (
+    <span class="gallery-chip" data-status={props.status} data-platform={props.platform}>
+      {PLATFORM_NAMES[props.platform]} {props.status}
+    </span>
+  );
+}
+
+function platformsText(platforms: string[] | undefined): string {
+  return platforms && platforms.length > 0 ? platforms.join(", ") + " only" : "";
+}
+
+/** The API of one component, from the spec: status, props, slots, events, controlled props, parts and snippets. */
+export function ApiDocs(props: { name: () => string | undefined }) {
+  const spec = createMemo(() => SPECS.get(props.name() ?? ""));
+  return (
+    <Show when={spec()} keyed>
+      {(component) => (
+        <section class="gallery-api" aria-label={`${component.name} API`}>
+          <header class="gallery-api-head">
+            <h2 class="gallery-api-title">{component.name}</h2>
+            <StatusChip platform="web" status={component.platforms.web} />
+            <StatusChip platform="slint" status={component.platforms.slint} />
+            <Show when={component.tier !== undefined}>
+              <span class="gallery-chip">Tier {component.tier}</span>
+            </Show>
+            <span class="gallery-chip">{component.category}</span>
+          </header>
+          <p class="gallery-api-text">{component.description}</p>
+          <Show when={component.excluded}>
+            <p class="gallery-api-note">Excluded: {component.excluded}</p>
+          </Show>
+          <Show when={component.platforms.web !== "done" || component.platforms.slint !== "done"}>
+            <p class="gallery-api-note">
+              Not done yet:{" "}
+              {[
+                component.platforms.web !== "done" && component.platforms.web !== "excluded"
+                  ? `web is ${component.platforms.web}`
+                  : "",
+                component.platforms.slint !== "done" && component.platforms.slint !== "excluded"
+                  ? `Slint is ${component.platforms.slint}`
+                  : "",
+              ]
+                .filter(Boolean)
+                .join(", ") || "excluded on one platform"}
+              .
+            </p>
+          </Show>
+
+          <h3 class="gallery-api-sub">Props</h3>
+          <Show when={component.props.length > 0} fallback={<p class="gallery-muted">No props.</p>}>
+            <table class="gallery-table gallery-api-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Type</th>
+                  <th>Default</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <For each={component.props}>
+                  {(prop) => (
+                    <tr>
+                      <td>
+                        <code>{prop.name}</code>
+                        <Show when={platformsText(prop.platforms)}>
+                          <div class="gallery-muted">{platformsText(prop.platforms)}</div>
+                        </Show>
+                      </td>
+                      <td>
+                        <code>{typeLabel(prop.type)}</code>
+                      </td>
+                      <td>
+                        <code>{valueLabel(prop.default)}</code>
+                      </td>
+                      <td>{prop.description ?? ""}</td>
+                    </tr>
+                  )}
+                </For>
+              </tbody>
+            </table>
+          </Show>
+
+          <Show when={(component.slots ?? []).length > 0}>
+            <h3 class="gallery-api-sub">Slots</h3>
+            <table class="gallery-table gallery-api-table">
+              <tbody>
+                <For each={component.slots}>
+                  {(slot) => (
+                    <tr>
+                      <td>
+                        <code>{slot.name}</code>
+                        <Show when={platformsText(slot.platforms)}>
+                          <div class="gallery-muted">{platformsText(slot.platforms)}</div>
+                        </Show>
+                      </td>
+                      <td>
+                        {slot.description ?? ""}
+                        <Show when={slot.reason}>
+                          <div class="gallery-muted">{slot.reason}</div>
+                        </Show>
+                      </td>
+                    </tr>
+                  )}
+                </For>
+              </tbody>
+            </table>
+          </Show>
+
+          <Show when={(component.events ?? []).length > 0}>
+            <h3 class="gallery-api-sub">Events</h3>
+            <table class="gallery-table gallery-api-table">
+              <tbody>
+                <For each={component.events}>
+                  {(event) => (
+                    <tr>
+                      <td>
+                        <code>{event.name}</code>
+                        <Show when={platformsText(event.platforms)}>
+                          <div class="gallery-muted">{platformsText(event.platforms)}</div>
+                        </Show>
+                      </td>
+                      <td>
+                        <code>({(event.args ?? []).map((a) => argLabel(a)).join(", ")})</code>
+                      </td>
+                      <td>{event.description ?? ""}</td>
+                    </tr>
+                  )}
+                </For>
+              </tbody>
+            </table>
+          </Show>
+
+          <Show when={(component.controlled ?? []).length > 0}>
+            <h3 class="gallery-api-sub">Controlled</h3>
+            <ul class="gallery-api-list">
+              <For each={component.controlled}>
+                {(pair) => (
+                  <li>
+                    <code>{pair.prop}</code> is set from <code>{pair.event}</code>
+                  </li>
+                )}
+              </For>
+            </ul>
+          </Show>
+
+          <Show when={(component.parts ?? []).length > 0}>
+            <h3 class="gallery-api-sub">Parts</h3>
+            <p>
+              <For each={component.parts}>
+                {(part) => <code class="gallery-api-part">{part}</code>}
+              </For>
+            </p>
+          </Show>
+
+          <Show when={component.snippets?.tsx || component.snippets?.slint}>
+            <h3 class="gallery-api-sub">Usage</h3>
+            <div class="gallery-api-code">
+              <Show when={component.snippets?.tsx}>
+                <div>
+                  <div class="gallery-muted">Solid</div>
+                  <pre>{component.snippets?.tsx}</pre>
+                </div>
+              </Show>
+              <Show when={component.snippets?.slint && component.platforms.slint !== "excluded"}>
+                <div>
+                  <div class="gallery-muted">Slint</div>
+                  <pre>{component.snippets?.slint}</pre>
+                </div>
+              </Show>
+            </div>
+          </Show>
+        </section>
+      )}
+    </Show>
+  );
+}
+
+type CoverageFilter = "all" | "todo" | "slint-missing" | "web-missing" | "no-story" | "done";
+
+const COVERAGE_FILTERS: { id: CoverageFilter; label: string }[] = [
+  { id: "all", label: "All" },
+  { id: "todo", label: "Not done on a platform" },
+  { id: "slint-missing", label: "Slint missing" },
+  { id: "web-missing", label: "Web missing" },
+  { id: "no-story", label: "No story yet" },
+  { id: "done", label: "Done on both" },
+];
+
+function isDone(status: string): boolean {
+  return status === "done" || status === "excluded";
+}
+
+function matchesFilter(component: ComponentSpec, filter: CoverageFilter): boolean {
+  const { web, slint } = component.platforms;
+  switch (filter) {
+    case "todo":
+      return !isDone(web) || !isDone(slint);
+    case "slint-missing":
+      return !isDone(slint);
+    case "web-missing":
+      return !isDone(web);
+    case "no-story":
+      return !STORIES_BY_COMPONENT.has(component.name);
+    case "done":
+      return isDone(web) && isDone(slint);
+    default:
+      return true;
+  }
+}
+
+/** Every spec component with its status on both platforms, whether it has a story, and the gap. */
+export function Coverage(props: { onOpen: (id: string) => void }) {
+  const [filter, setFilter] = createSignal<CoverageFilter>("todo");
+  const [query, setQuery] = createSignal("");
+  const rows = createMemo(() => {
+    const q = query().trim().toLowerCase();
+    return COMPONENT_LIST.filter(
+      (component) =>
+        matchesFilter(component, filter()) &&
+        (q === "" || component.name.toLowerCase().includes(q) || component.category.includes(q)),
+    ).sort((a, b) => (a.tier ?? 99) - (b.tier ?? 99) || a.name.localeCompare(b.name));
+  });
+  const total = COMPONENT_LIST.length;
+  const count = (test: (c: ComponentSpec) => boolean) => COMPONENT_LIST.filter(test).length;
+  const summary = [
+    { label: "Components in the spec", value: total },
+    {
+      label: "Done on both",
+      value: count((c) => isDone(c.platforms.web) && isDone(c.platforms.slint)),
+    },
+    { label: "Slint missing", value: count((c) => !isDone(c.platforms.slint)) },
+    { label: "Web missing", value: count((c) => !isDone(c.platforms.web)) },
+    { label: "With a story", value: STORIES_BY_COMPONENT.size },
+  ];
+  return (
+    <section class="gallery-coverage" aria-label="Coverage">
+      <h1 class="gallery-foundation-title">Coverage</h1>
+      <p class="gallery-api-text">
+        Every component in the spec, with where it is on Web and on Slint. Open a row for its API
+        and, when it has one, its story.
+      </p>
+      <ul class="gallery-summary">
+        <For each={summary}>
+          {(item) => (
+            <li class="gallery-summary-card">
+              <strong>{item.value}</strong>
+              <span class="gallery-muted">{item.label}</span>
+            </li>
+          )}
+        </For>
+      </ul>
+      <div class="gallery-coverage-controls">
+        <label class="gallery-field">
+          Show
+          <select
+            class="gallery-select"
+            value={filter()}
+            onChange={(event: Event) =>
+              setFilter((event.currentTarget as HTMLSelectElement).value as CoverageFilter)
+            }
+          >
+            <For each={COVERAGE_FILTERS}>
+              {(item) => <option value={item.id}>{item.label}</option>}
+            </For>
+          </select>
+        </label>
+        <label class="gallery-field">
+          Search
+          <input
+            class="gallery-select"
+            type="search"
+            placeholder="Component or category"
+            value={query()}
+            onInput={(event: Event) => setQuery((event.currentTarget as HTMLInputElement).value)}
+          />
+        </label>
+        <span class="gallery-muted">{rows().length} shown</span>
+      </div>
+      <table class="gallery-table gallery-coverage-table">
+        <thead>
+          <tr>
+            <th>Component</th>
+            <th>Category</th>
+            <th>Tier</th>
+            <th>Web</th>
+            <th>Slint</th>
+            <th>Story</th>
+          </tr>
+        </thead>
+        <tbody>
+          <For each={rows()}>
+            {(component) => (
+              <tr>
+                <td>
+                  <button
+                    type="button"
+                    class="gallery-link-button"
+                    onClick={() => props.onOpen(`components/${slugOf(component.name)}`)}
+                  >
+                    {component.name}
+                  </button>
+                </td>
+                <td>{component.category}</td>
+                <td>{component.tier ?? ""}</td>
+                <td>
+                  <StatusChip platform="web" status={component.platforms.web} />
+                </td>
+                <td>
+                  <StatusChip platform="slint" status={component.platforms.slint} />
+                </td>
+                <td>{STORIES_BY_COMPONENT.has(component.name) ? "yes" : "no"}</td>
+              </tr>
+            )}
+          </For>
+        </tbody>
+      </table>
+    </section>
   );
 }

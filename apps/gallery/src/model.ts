@@ -59,13 +59,44 @@ export interface SpecProp {
   platforms?: string[];
 }
 
+export interface SpecSlot {
+  name: string;
+  description?: string;
+  platforms?: string[];
+  reason?: string;
+}
+
+export interface SpecEvent {
+  name: string;
+  args?: unknown[];
+  description?: string;
+  platforms?: string[];
+}
+
+export interface SpecControlled {
+  prop: string;
+  event: string;
+  default?: unknown;
+}
+
 export interface ComponentSpec {
   name: string;
   category: string;
   description: string;
   platforms: { web: string; slint: string };
+  tier?: number;
+  excluded?: string | null;
   props: SpecProp[];
+  slots?: SpecSlot[];
+  events?: SpecEvent[];
+  controlled?: SpecControlled[];
+  parts?: string[];
+  snippets?: { tsx?: string; slint?: string };
+  seed?: { notes?: string };
 }
+
+/** Where a component is on one platform: the spec's status words. */
+export type Status = "done" | "in-progress" | "planned" | "excluded";
 
 /** The story layout table (generate.ts STORY_LAYOUT): lengths in px, the caption's type style and colour token. */
 export interface StoryLayout {
@@ -95,6 +126,7 @@ export const SPECS = new Map(DOCS.components.map((component) => [component.name,
 // ---------- entries: foundations pages and component stories ----------
 
 export const SECTIONS = [
+  { id: "overview", title: "Overview" },
   { id: "foundations", title: "Foundations" },
   { id: "components", title: "Components" },
   { id: "templates", title: "Templates" },
@@ -118,6 +150,8 @@ export interface Entry {
   section: string;
   component?: string;
   variants: VariantSpec[];
+  /** True when the component has no story yet: the page shows its API and status only. */
+  apiOnly?: boolean;
 }
 
 const FOUNDATION_VARIANT: VariantSpec = {
@@ -128,7 +162,17 @@ const FOUNDATION_VARIANT: VariantSpec = {
   tree: [],
 };
 
+/** The spec name as a story id part: InputMenu is input-menu. */
+export function slugOf(name: string): string {
+  return name.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
+}
+
+const STORY_COMPONENTS = new Set(DOCS.stories.map((story) => story.component));
+
+export const COVERAGE_ID = "overview/coverage";
+
 export const ENTRIES: Entry[] = [
+  { id: COVERAGE_ID, title: "Coverage", section: "overview", variants: [FOUNDATION_VARIANT] },
   ...FOUNDATION_PAGES.map((page) => ({
     id: `foundations/${page.slug}`,
     title: page.title,
@@ -142,9 +186,27 @@ export const ENTRIES: Entry[] = [
     component: story.component,
     variants: story.variants,
   })),
+  ...DOCS.components
+    .filter((component) => !STORY_COMPONENTS.has(component.name))
+    .map((component) => ({
+      id: `components/${slugOf(component.name)}`,
+      title: component.name,
+      section: "components",
+      component: component.name,
+      variants: [FOUNDATION_VARIANT],
+      apiOnly: true,
+    })),
 ];
 
-export const DEFAULT_ENTRY_ID = "foundations/ramps";
+/** Every spec component, in spec order. */
+export const COMPONENT_LIST: ComponentSpec[] = DOCS.components;
+
+/** The ids of the stories each component has, by component name. */
+export const STORIES_BY_COMPONENT = new Map<string, StorySpec>(
+  DOCS.stories.map((story) => [story.component, story]),
+);
+
+export const DEFAULT_ENTRY_ID = "overview/coverage";
 
 export function findEntry(id: string | undefined): Entry | undefined {
   return ENTRIES.find((entry) => entry.id === id);

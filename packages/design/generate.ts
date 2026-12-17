@@ -937,8 +937,9 @@ function rustOutput(leaves: Leaf[]): string {
         const name = rustIdent(rest);
         g.light.push(`pub const ${name}: Rgba = ${rgbaLiteral(l.value.light)};`);
         g.dark.push(`pub const ${name}: Rgba = ${rgbaLiteral(l.value.dark)};`);
-        if (l.path[0] === "color")
-          roles.push(`    ("${l.path.join(".")}", color::light::${name}, color::dark::${name}),`);
+        // The colour roles, and the extension colours (the media stage ink and fills) the utilities name as roles.
+        if (l.path[0] === "color" || l.path[0] === "extension")
+          roles.push(`    ("${l.path.join(".")}", ${mod}::light::${name}, ${mod}::dark::${name}),`);
         break;
       }
       case "px":

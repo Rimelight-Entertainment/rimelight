@@ -1,8 +1,10 @@
 import { For, Show, createMemo, createSignal } from "solid-js";
 import { Foundation } from "./foundations.tsx";
 import {
+  COVERAGE_ID,
   DEFAULT_ENTRY_ID,
   ENTRIES,
+  SPECS,
   LOCALES,
   SECTIONS,
   THEMES,
@@ -19,7 +21,7 @@ import {
 } from "./model.ts";
 import { Parity } from "./parity.tsx";
 import { PropsPanel } from "./props-panel.tsx";
-import { Stage } from "./story.tsx";
+import { ApiDocs, Coverage, Stage } from "./story.tsx";
 
 export interface AppProps {
   /** The request path. `/parity` is the parity view; anything else is the stories frame. */
@@ -29,6 +31,8 @@ export interface AppProps {
 }
 
 const FALLBACK_ENTRY = findEntry(DEFAULT_ENTRY_ID) ?? ENTRIES[0];
+
+const specOf = (item: Entry) => (item.component ? SPECS.get(item.component) : undefined);
 
 function omitKey(values: PropValues, name: string): PropValues {
   const next = { ...values };
@@ -40,6 +44,26 @@ export default function App(props: AppProps) {
   const [state, setState] = createSignal<GalleryState>(props.initial);
   // Prop overrides from the panel. They are not part of the URL and reset when the story or variant changes.
   const [overrides, setOverrides] = createSignal<PropValues>({});
+  // The sidebar's component filter: text, and only the components that are not done on a platform.
+  const [navQuery, setNavQuery] = createSignal("");
+  const [navTodoOnly, setNavTodoOnly] = createSignal(false);
+  const navItems = (section: string) => {
+    const q = navQuery().trim().toLowerCase();
+    return ENTRIES.filter((item) => item.section === section)
+      .filter((item) => {
+        if (section !== "components") return true;
+        const spec = item.component ? SPECS.get(item.component) : undefined;
+        if (
+          navTodoOnly() &&
+          spec &&
+          spec.platforms.web === "done" &&
+          spec.platforms.slint === "done"
+        )
+          return false;
+        return q === "" || item.title.toLowerCase().includes(q);
+      })
+      .sort((x, y) => (section === "components" ? x.title.localeCompare(y.title) : 0));
+  };
 
   // Writes happen in event handlers only (Solid 2 forbids writes in owned scopes).
   const update = (patch: Partial<GalleryState>) => {
@@ -160,7 +184,7 @@ export default function App(props: AppProps) {
         <a class="gallery-link" href={`${props.path}${queryFor(state())}&ssr=off`}>
           Client only
         </a>
-        <a class="gallery-link" href={`/parity${queryFor(state())}`}>
+        <a class="gallery-link" href={`/parity${queryFor(state())}&ssr=off`}>
           Parity
         </a>
       </header>
@@ -173,8 +197,29 @@ export default function App(props: AppProps) {
                 {(section) => (
                   <section class="gallery-section">
                     <h2 class="gallery-section-title">{section.title}</h2>
+                    <Show when={section.id === "components"}>
+                      <input
+                        class="gallery-nav-filter"
+                        type="search"
+                        placeholder="Filter components"
+                        value={navQuery()}
+                        onInput={(event: Event) =>
+                          setNavQuery((event.currentTarget as HTMLInputElement).value)
+                        }
+                      />
+                      <label class="gallery-nav-check">
+                        <input
+                          type="checkbox"
+                          checked={navTodoOnly()}
+                          onChange={(event: Event) =>
+                            setNavTodoOnly((event.currentTarget as HTMLInputElement).checked)
+                          }
+                        />
+                        Not done yet
+                      </label>
+                    </Show>
                     <For
-                      each={ENTRIES.filter((item) => item.section === section.id)}
+                      each={navItems(section.id)}
                       fallback={<p class="gallery-muted">Nothing here yet.</p>}
                     >
                       {(item) => (
@@ -185,6 +230,14 @@ export default function App(props: AppProps) {
                           onClick={() => selectEntry(item.id)}
                         >
                           {item.title}
+                          <Show when={specOf(item)}>
+                            {(spec) => (
+                              <span class="gallery-nav-dots" aria-hidden="true">
+                                <i data-status={spec().platforms.web} />
+                                <i data-status={spec().platforms.slint} />
+                              </span>
+                            )}
+                          </Show>
                         </button>
                       )}
                     </For>
@@ -195,61 +248,72 @@ export default function App(props: AppProps) {
           </Show>
 
           <main class="gallery-main">
-            <Show
-              when={entry().section === "foundations"}
-              fallback={
-                <div class="gallery-workspace">
-                  <Show when={state().chrome}>
-                    <header class="gallery-story-head">
-                      <h1 class="gallery-foundation-title">{entry().title}</h1>
-                      <code class="gallery-muted">{entry().id}</code>
-                      <nav class="gallery-variants" aria-label="Variants">
-                        <For each={entry().variants}>
-                          {(item) => (
-                            <button
-                              type="button"
-                              class="gallery-tab"
-                              aria-pressed={item.id === variant().id ? "true" : "false"}
-                              onClick={() => selectVariant(item.id)}
-                            >
-                              {item.title}
-                            </button>
-                          )}
-                        </For>
-                      </nav>
-                    </header>
-                  </Show>
+            <Show when={entry().id !== COVERAGE_ID} fallback={<Coverage onOpen={selectEntry} />}>
+              <Show
+                when={entry().section === "foundations"}
+                fallback={
+                  <div class="gallery-workspace">
+                    <Show when={state().chrome}>
+                      <header class="gallery-story-head">
+                        <h1 class="gallery-foundation-title">{entry().title}</h1>
+                        <code class="gallery-muted">{entry().id}</code>
+                        <nav
+                          class="gallery-variants"
+                          aria-label="Variants"
+                          hidden={entry().apiOnly}
+                        >
+                          <For each={entry().variants}>
+                            {(item) => (
+                              <button
+                                type="button"
+                                class="gallery-tab"
+                                aria-pressed={item.id === variant().id ? "true" : "false"}
+                                onClick={() => selectVariant(item.id)}
+                              >
+                                {item.title}
+                              </button>
+                            )}
+                          </For>
+                        </nav>
+                      </header>
+                    </Show>
 
-                  <div class="gallery-stage-row">
-                    <div class="gallery-stage-frame">
-                      <Show when={stageKey()} keyed>
-                        {(_key) => (
-                          <Stage
-                            story={() => entry()}
-                            variant={() => variant()}
-                            options={options}
+                    <Show when={!entry().apiOnly}>
+                      <div class="gallery-stage-row">
+                        <div class="gallery-stage-frame">
+                          <Show when={stageKey()} keyed>
+                            {(_key) => (
+                              <Stage
+                                story={() => entry()}
+                                variant={() => variant()}
+                                options={options}
+                                overrides={overrides}
+                              />
+                            )}
+                          </Show>
+                        </div>
+                        <Show when={state().chrome && entry().component}>
+                          <PropsPanel
+                            component={() => entry().component}
+                            variant={variant}
                             overrides={overrides}
+                            onOverride={(name, value) =>
+                              setOverrides((current) => ({ ...current, [name]: value }))
+                            }
+                            onReset={(name) => setOverrides((current) => omitKey(current, name))}
+                            onResetAll={() => setOverrides({})}
                           />
-                        )}
-                      </Show>
-                    </div>
-                    <Show when={state().chrome && entry().component}>
-                      <PropsPanel
-                        component={() => entry().component}
-                        variant={variant}
-                        overrides={overrides}
-                        onOverride={(name, value) =>
-                          setOverrides((current) => ({ ...current, [name]: value }))
-                        }
-                        onReset={(name) => setOverrides((current) => omitKey(current, name))}
-                        onResetAll={() => setOverrides({})}
-                      />
+                        </Show>
+                      </div>
+                    </Show>
+                    <Show when={entry().component}>
+                      <ApiDocs name={() => entry().component} />
                     </Show>
                   </div>
-                </div>
-              }
-            >
-              <Foundation slug={foundationSlug()} />
+                }
+              >
+                <Foundation slug={foundationSlug()} />
+              </Show>
             </Show>
           </main>
         </div>

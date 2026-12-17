@@ -1,5 +1,4 @@
-import { For, Show, createSignal, onSettled } from "solid-js";
-import { isServer } from "@solidjs/web";
+import { For, Show, createSignal } from "solid-js";
 import {
   VIEWPORT_WIDTH,
   queryFor,
@@ -11,16 +10,15 @@ import type { ParityCase, ParityReport, ParityRow } from "./parity-report.ts";
 import { Stage } from "./story.tsx";
 
 /**
- * The Slint side is a prebuilt wasm bundle written into the gallery's static folder (README 5.3, 5.6).
- * Its file names are a guess until the wasm build exists; the view only checks that they are served.
+ * The Slint side is the native gallery's own capture of the story (README 5.5): `rimelight_gallery --capture-all` writes
+ * `parity-out/slint/<story>/<variant>.<theme>.<viewport>.png`. A live wasm gallery is not used: the interpreter in the browser has no
+ * fonts or icon files.
  */
-const SLINT_DIR = "/slint";
-const SLINT_FILES = [`${SLINT_DIR}/rimelight_gallery.js`, `${SLINT_DIR}/rimelight_gallery_bg.wasm`];
+const SLINT_DIR = "/parity-out/slint";
 
 /** Written by `pnpm parity:compare` (README 5.5). In `vp dev` Vite serves it from the project root. */
 const REPORT_URL = "/parity-out/report.json";
 
-type SlintStatus = "checking" | "present" | "absent";
 type ParityView = "split" | "overlay" | "report";
 type ReportState =
   | { status: "idle" }
@@ -46,13 +44,6 @@ async function loadReport(): Promise<ReportState> {
   return { status: "ready", report: (await response.json()) as ParityReport };
 }
 
-async function isServed(url: string): Promise<boolean> {
-  const response = await fetch(url, { method: "HEAD" });
-  // The dev server answers unknown paths with the HTML shell, so the type must be the module or wasm type.
-  const type = response.headers.get("content-type") ?? "";
-  return response.ok && !type.includes("text/html");
-}
-
 export interface ParityProps {
   entry: () => Entry;
   variant: () => VariantSpec;
@@ -61,7 +52,7 @@ export interface ParityProps {
 
 export function Parity(props: ParityProps) {
   const [view, setView] = createSignal<ParityView>("split");
-  const [slint, setSlint] = createSignal<SlintStatus>("checking");
+  const [missing, setMissing] = createSignal(false);
   const [opacity, setOpacity] = createSignal(50);
   const [report, setReport] = createSignal<ReportState>({ status: "idle" });
 
@@ -75,35 +66,38 @@ export function Parity(props: ParityProps) {
     }
   };
 
-  onSettled(() => {
-    if (isServer) return;
-    Promise.all(SLINT_FILES.map(isServed)).then(
-      (served) => setSlint(served.every(Boolean) ? "present" : "absent"),
-      () => setSlint("absent"),
-    );
-  });
-
   // The Solid side always renders with chrome off, as the Slint side does.
   const solidOptions = () => ({ ...props.state(), chrome: false });
-  const slintSrc = () => `${SLINT_DIR}/index.html${queryFor({ ...props.state(), chrome: false })}`;
+  const slintSrc = () => {
+    const st = props.state();
+    return `${SLINT_DIR}/${props.entry().id}/${props.variant().id}.${st.theme}.${st.viewport}.png`;
+  };
 
   const SlintSlot = () => (
     <Show
-      when={slint() === "present"}
+      when={!missing()}
       fallback={
         <div class="gallery-slint-missing">
-          {slint() === "checking" ? "Checking for the wasm bundle" : "wasm bundle not built"}
+          No native capture for this story. Run{" "}
+          <code>cargo run -p rimelight_gallery -- --capture-all apps/gallery/parity-out/slint</code>{" "}
+          in rimelight-native.
         </div>
       }
     >
-      <iframe class="gallery-slint-frame" src={slintSrc()} title="Slint gallery" />
+      <img
+        class="gallery-slint-frame"
+        src={slintSrc()}
+        alt="Native Slint capture"
+        onError={() => setMissing(true)}
+        onLoad={() => setMissing(false)}
+      />
     </Show>
   );
 
   return (
     <section class="gallery-parity">
       <header class="gallery-parity-head">
-        <a class="gallery-link" href={`/${queryFor(props.state())}`}>
+        <a class="gallery-link" href={`/${queryFor(props.state())}&ssr=off`}>
           Back to stories
         </a>
         <h1 class="gallery-foundation-title">{props.entry().title}</h1>
