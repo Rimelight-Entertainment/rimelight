@@ -3236,7 +3236,7 @@
             "color": "neutral",
             "variant": "ghost",
             "class": {
-              "root": "text-default hover:bg-elevated active:bg-elevated focus:outline-none focus-visible:bg-elevated hover:disabled:bg-transparent"
+              "root": "text-default hover:bg-muted active:bg-muted focus:outline-none focus-visible:bg-muted hover:disabled:bg-transparent"
             }
           },
           {
