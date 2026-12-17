@@ -235,7 +235,8 @@
   },
   "tree": {
     "expand": "Expand",
-    "collapse": "Collapse"
+    "collapse": "Collapse",
+    "remove": "Remove"
   },
   "video": {
     "defaultTitle": "YouTube Video Player",

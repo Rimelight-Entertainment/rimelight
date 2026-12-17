@@ -45,6 +45,33 @@ export type RLTreeProps = InferThemeProps<typeof RLTreeTheme> & {
   onUpdateExpanded?: ((ids: string[]) => void) | undefined;
 
   /**
+   * Multiple selection. Off: a click selects one node (`value`). On: a click reports the node and its modifiers (`onPick`), and `selected` holds the chosen ids.
+   * @default false
+   */
+  multiple?: boolean | undefined;
+
+  /**
+   * Chosen node ids when `multiple` is on (controlled: bind with `onUpdateSelected`).
+   * @default []
+   */
+  selected?: string[] | undefined;
+
+  /**
+   * The chosen ids changed (multiple selection).
+   */
+  onUpdateSelected?: ((ids: string[]) => void) | undefined;
+
+  /**
+   * A node was pressed with multiple selection on, with its modifiers. The caller decides what is chosen.
+   */
+  onPick?: ((id: string, shift: boolean, ctrl: boolean) => void) | undefined;
+
+  /**
+   * The trailing action of a node was pressed.
+   */
+  onAction?: ((id: string) => void) | undefined;
+
+  /**
    * Extra attributes for a row, such as drag-and-drop handlers or data attributes.
    * @default undefined
    */
@@ -97,6 +124,16 @@ export interface TreeProps {
    */
   expanded?: string[] | undefined;
   /**
+   * Multiple selection. Off: a click selects one node (`value`). On: a click reports the node and its modifiers (`pick`), and `selected` holds the chosen ids. Shift and Ctrl extend the selection, as in a file list.
+   * @default false
+   */
+  multiple?: boolean | undefined;
+  /**
+   * Chosen node ids when `multiple` is on (controlled: bind with `updateSelected`).
+   * @default []
+   */
+  selected?: string[] | undefined;
+  /**
    * Class per row, as a function of the node.
    * Web only: Web only: set `class` on the node model instead (review).
    * @default {}
@@ -129,6 +166,18 @@ export interface TreeProps {
    * A node opened or closed.
    */
   onUpdateExpanded?: ((ids: string[]) => void) | undefined;
+  /**
+   * The chosen ids changed (multiple selection).
+   */
+  onUpdateSelected?: ((ids: string[]) => void) | undefined;
+  /**
+   * A node was pressed with multiple selection on, with its modifiers. The caller decides what is chosen.
+   */
+  onPick?: ((id: string, shift: boolean, ctrl: boolean) => void) | undefined;
+  /**
+   * The trailing action of a node was pressed.
+   */
+  onAction?: ((id: string) => void) | undefined;
 }
 
 export interface TreeItem {
@@ -148,6 +197,23 @@ export interface TreeItem {
    * Cannot be selected.
    */
   disabled?: boolean | undefined;
+  /**
+   * "node" (default) is a row that can be chosen. "header" is a section title and "hint" a note under an empty section: text only, no press, no chevron.
+   * @default "node"
+   */
+  kind?: string | undefined;
+  /**
+   * The current location: drawn with a hover-like fill, apart from the chosen state.
+   */
+  current?: boolean | undefined;
+  /**
+   * Shows a trailing action (an X, a remove or unpin). Its click fires `action`.
+   */
+  action?: boolean | undefined;
+  /**
+   * A file-type tile drawn before the label for this kind (Folder, Drive, Picture, Video, Audio, Text, ...). Empty draws none; it takes the place of `icon`.
+   */
+  tile?: string | undefined;
   /**
    * Nesting depth, 0 at the top. Set by the tree.
    */

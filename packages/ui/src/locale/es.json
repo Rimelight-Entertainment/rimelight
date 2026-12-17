@@ -235,7 +235,8 @@
   },
   "tree": {
     "expand": "Expandir",
-    "collapse": "Contraer"
+    "collapse": "Contraer",
+    "remove": "Quitar"
   },
   "video": {
     "defaultTitle": "Reproductor de vídeo de YouTube",

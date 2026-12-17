@@ -13,9 +13,45 @@ const OMIT_KEYS = [
   "onUpdateValue",
   "expanded",
   "onUpdateExpanded",
+  "selected",
+  "onUpdateSelected",
+  "onPick",
+  "onAction",
+  "multiple",
   "itemAttrs",
   "itemClass",
 ] as const;
+
+// The file-type tiles: the colours and glyph of each kind. The same values as the native FileKinds (tile.slint).
+const TILE_COLOURS: Record<string, [string, string]> = {
+  Folder: ["#FDE047", "#CA8A04"],
+  Cloud: ["#BAE6FD", "#0284C7"],
+  Desktop: ["#C7D2FE", "#4F46E5"],
+  Documents: ["#BFDBFE", "#2563EB"],
+  Downloads: ["#A7F3D0", "#059669"],
+  Drive: ["#CBD5E1", "#475569"],
+  Encrypted: ["#CBD5E1", "#64748B"],
+  Archive: ["#FDBA74", "#EA580C"],
+  Picture: ["#7DD3FC", "#0284C7"],
+  Video: ["#C4B5FD", "#7C3AED"],
+  Audio: ["#FDA4AF", "#E11D48"],
+  Text: ["#86EFAC", "#16A34A"],
+};
+const TILE_GLYPHS: Record<string, string> = {
+  Folder: "folder",
+  Cloud: "cloud",
+  Recycle: "trash",
+  Desktop: "app-window",
+  Documents: "file-text",
+  Downloads: "download",
+  Drive: "hard-drive",
+  Encrypted: "lock",
+  Archive: "archive",
+  Picture: "image",
+  Video: "video",
+  Audio: "music",
+  Text: "file-text",
+};
 
 // The item as the callbacks see it: its depth is a field of the item.
 const withDepth = (node: { item: TreeItem; depth: number }): TreeItem => ({
@@ -36,13 +72,41 @@ export const RLTree: Component<RLTreeProps> = (props) => {
   const isOpen = (id: string) => expanded().includes(id);
   const toggle = (id: string) =>
     setExpanded(isOpen(id) ? expanded().filter((x) => x !== id) : [...expanded(), id]);
-  const select = (item: TreeItem) => {
-    if (!item.disabled) props.onUpdateValue?.(item.id);
+  const select = (item: TreeItem, event?: MouseEvent) => {
+    if (item.disabled) return;
+    if (props.multiple) {
+      // Multiple selection: the caller decides what is chosen, with the modifiers of the press.
+      props.onPick?.(
+        item.id,
+        event?.shiftKey ?? false,
+        (event?.ctrlKey || event?.metaKey) ?? false,
+      );
+    } else {
+      props.onUpdateValue?.(item.id);
+    }
   };
+  const isChosen = (item: TreeItem) =>
+    props.multiple ? (props.selected ?? []).includes(item.id) : props.value === item.id;
 
   const Node: Component<{ item: TreeItem; depth: number }> = (node) => {
+    const kind = () => node.item.kind ?? "node";
     const hasChildren = () => (node.item.children?.length ?? 0) > 0;
-    const selected = () => props.value === node.item.id;
+    const selected = () => isChosen(node.item);
+
+    // A section title or the hint under an empty section: text only.
+    if (kind() === "header" || kind() === "hint") {
+      return (
+        <div
+          class={kind() === "header" ? classes().heading : classes().hint}
+          data-slot={kind()}
+          role="none"
+        >
+          {node.item.label}
+        </div>
+      );
+    }
+
+    const tileColours = () => (node.item.tile ? TILE_COLOURS[node.item.tile] : undefined);
     return (
       <div class={classes().item} data-slot="item" role="none">
         <div
@@ -50,6 +114,7 @@ export const RLTree: Component<RLTreeProps> = (props) => {
           style={{ "--rl-tree-indent": `${node.depth * 12 + 4}px` }}
           data-slot="row"
           data-disabled={node.item.disabled ? "" : undefined}
+          data-current={node.item.current ? "" : undefined}
           role="treeitem"
           aria-level={node.depth + 1}
           aria-selected={selected() ? "true" : "false"}
@@ -82,9 +147,25 @@ export const RLTree: Component<RLTreeProps> = (props) => {
                 class={classes().label}
                 data-slot="label"
                 disabled={node.item.disabled}
-                onClick={() => select(node.item)}
+                onClick={(event: MouseEvent) => select(node.item, event)}
               >
-                <Show when={node.item.icon}>
+                <Show when={tileColours()}>
+                  {(colours) => (
+                    <span
+                      class={classes().tile}
+                      data-slot="tile"
+                      style={{
+                        background: `linear-gradient(${colours()[0]}, ${colours()[1]})`,
+                      }}
+                    >
+                      <RLIcon
+                        name={TILE_GLYPHS[node.item.tile ?? ""] ?? "file"}
+                        aria-hidden="true"
+                      />
+                    </span>
+                  )}
+                </Show>
+                <Show when={!node.item.tile && node.item.icon}>
                   {(icon) => (
                     <span class={classes().icon} data-slot="icon">
                       <RLIcon name={icon()} aria-hidden="true" />
@@ -98,6 +179,19 @@ export const RLTree: Component<RLTreeProps> = (props) => {
             }
           >
             {renderSlot(slots.itemSlot(), { item: withDepth(node) })}
+          </Show>
+          <Show when={node.item.action}>
+            <RLButton
+              variant="ghost"
+              color="neutral"
+              type="button"
+              class={classes().action}
+              data-slot="action"
+              aria-label={uiT("tree.remove")}
+              onClick={() => props.onAction?.(node.item.id)}
+            >
+              <RLIcon name="x" aria-hidden="true" />
+            </RLButton>
           </Show>
         </div>
         <Show when={hasChildren() && isOpen(node.item.id)}>

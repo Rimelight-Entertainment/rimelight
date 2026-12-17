@@ -792,7 +792,7 @@ export const RLButtonTheme = defineTheme("button", {
       color: "neutral",
       variant: "ghost",
       class: {
-        root: "text-default hover:bg-elevated active:bg-elevated focus:outline-none focus-visible:bg-elevated hover:disabled:bg-transparent",
+        root: "text-default hover:bg-muted active:bg-muted focus:outline-none focus-visible:bg-muted hover:disabled:bg-transparent",
       },
     },
     {
@@ -4815,8 +4815,26 @@ export const RLTourTheme = defineTheme("tour", {
   defaultVariants: {},
 });
 export const RLTreeTheme = defineTheme("tree", {
-  slots: ["root", "item", "row", "toggle", "label", "icon", "text", "children"],
+  slots: [
+    "root",
+    "item",
+    "row",
+    "toggle",
+    "label",
+    "icon",
+    "tile",
+    "text",
+    "action",
+    "heading",
+    "hint",
+    "children",
+  ],
   base: {
+    tile: "flex size-4.5 shrink-0 items-center justify-center rounded-md text-white",
+    action:
+      "ml-auto flex size-5 shrink-0 cursor-pointer items-center justify-center rounded text-muted hover:text-ink",
+    heading: "px-2 pt-2 pb-1 text-xs font-semibold text-muted",
+    hint: "px-2 py-1 text-sm text-faint",
     root: "flex flex-col gap-0.5 text-sm",
     item: "flex flex-col",
     row: "group flex items-center gap-1 rounded-md pl-[var(--rl-tree-indent,4px)] pr-2 py-1 text-ink hover:bg-elevated selected:bg-primary/10 selected:text-primary disabled:opacity-50",
