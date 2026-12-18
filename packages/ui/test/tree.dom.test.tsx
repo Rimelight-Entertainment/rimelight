@@ -123,3 +123,28 @@ describe("RLTree multiple selection and trailing actions", () => {
     expect(container.querySelector('[data-slot="hint"]')?.textContent).toBe("Hint text");
   });
 });
+
+describe("RLTree avatar and detail", () => {
+  it("draws an avatar before the label and a detail note at the right edge", () => {
+    const container = mount(() => (
+      <RLTree
+        items={[
+          {
+            id: "ana",
+            label: "Ana Lima",
+            avatar: true,
+            avatarText: "AL",
+            detail: "Lead · 2 reports",
+          },
+          { id: "open", label: "Open seat", avatar: false },
+        ]}
+      />
+    ));
+
+    const ana = rowFor(container, "Ana Lima");
+    expect(ana?.querySelector('[data-slot="avatar"]')).not.toBeNull();
+    expect(ana?.querySelector('[data-slot="detail"]')?.textContent).toBe("Lead · 2 reports");
+    expect(rowFor(container, "Open seat")?.querySelector('[data-slot="avatar"]')).toBeNull();
+    expect(rowFor(container, "Open seat")?.querySelector('[data-slot="detail"]')).toBeNull();
+  });
+});

@@ -215,6 +215,22 @@ export interface TreeItem {
    */
   tile?: string | undefined;
   /**
+   * Draws an Avatar before the label (after the icon or tile). Its initials and picture are `avatarText` and `avatarSrc`.
+   */
+  avatar?: boolean | undefined;
+  /**
+   * Initials of the Avatar (see `avatar`).
+   */
+  avatarText?: string | undefined;
+  /**
+   * Picture of the Avatar (see `avatar`).
+   */
+  avatarSrc?: string | undefined;
+  /**
+   * A muted note at the row's right edge (a count, say). Empty draws none.
+   */
+  detail?: string | undefined;
+  /**
    * Nesting depth, 0 at the top. Set by the tree.
    */
   depth?: number | undefined;

@@ -3,6 +3,7 @@ import type { RLTreeProps, TreeItem } from "./tree.types";
 import { RLTreeTheme } from "../../themes.generated";
 import { RLIcon } from "../icon/RLIcon";
 import { RLButton } from "../button/RLButton";
+import { RLAvatar } from "../avatar/RLAvatar";
 import { createControllable } from "../../controllable";
 import { renderSlot } from "../../slot";
 import { uiT } from "../../locale";
@@ -172,9 +173,24 @@ export const RLTree: Component<RLTreeProps> = (props) => {
                     </span>
                   )}
                 </Show>
+                <Show when={node.item.avatar}>
+                  <span class={classes().icon} data-slot="avatar">
+                    <RLAvatar
+                      size="sm"
+                      alt={node.item.label}
+                      text={node.item.avatarText}
+                      src={node.item.avatarSrc}
+                    />
+                  </span>
+                </Show>
                 <span class={classes().text} data-slot="text">
                   {node.item.label}
                 </span>
+                <Show when={node.item.detail}>
+                  <span class={classes().text} data-slot="detail">
+                    {node.item.detail}
+                  </span>
+                </Show>
               </RLButton>
             }
           >

@@ -43,7 +43,9 @@
       "type": "object",
       "default": {},
       "description": "Class per row, as a function of the node.",
-      "platforms": ["web"],
+      "platforms": [
+        "web"
+      ],
       "reason": "Web only: set `class` on the node model instead (review)."
     },
     {
@@ -51,7 +53,9 @@
       "type": "object",
       "default": {},
       "description": "Extra attributes per row, such as drag handlers.",
-      "platforms": ["web"],
+      "platforms": [
+        "web"
+      ],
       "reason": "DOM attributes; native drag uses the row-drop callbacks in phase 6."
     },
     {
@@ -107,6 +111,26 @@
           "name": "tile",
           "type": "string",
           "description": "A file-type tile drawn before the label for this kind (Folder, Drive, Picture, Video, Audio, Text, ...). Empty draws none; it takes the place of `icon`."
+        },
+        {
+          "name": "avatar",
+          "type": "bool",
+          "description": "Draws an Avatar before the label (after the icon or tile). Its initials and picture are `avatarText` and `avatarSrc`."
+        },
+        {
+          "name": "avatarText",
+          "type": "string",
+          "description": "Initials of the Avatar (see `avatar`)."
+        },
+        {
+          "name": "avatarSrc",
+          "type": "string",
+          "description": "Picture of the Avatar (see `avatar`)."
+        },
+        {
+          "name": "detail",
+          "type": "string",
+          "description": "A muted note at the row's right edge (a count, say). Empty draws none."
         },
         {
           "name": "depth",
@@ -212,9 +236,24 @@
       "default": []
     }
   ],
-  "parts": ["TreeItemRow"],
+  "parts": [
+    "TreeItemRow"
+  ],
   "theme": {
-    "slots": ["root", "item", "row", "toggle", "label", "icon", "tile", "text", "action", "heading", "hint", "children"],
+    "slots": [
+      "root",
+      "item",
+      "row",
+      "toggle",
+      "label",
+      "icon",
+      "tile",
+      "text",
+      "action",
+      "heading",
+      "hint",
+      "children"
+    ],
     "base": {
       "tile": "flex size-4.5 shrink-0 items-center justify-center rounded-md text-white",
       "action": "ml-auto flex size-5 shrink-0 cursor-pointer items-center justify-center rounded text-muted hover:text-ink",
@@ -234,7 +273,13 @@
     "defaultVariants": {}
   },
   "seed": {
-    "slintProps": ["rows", "focus-row", "selected-node", "accessible-name", "forced-state"],
+    "slintProps": [
+      "rows",
+      "focus-row",
+      "selected-node",
+      "accessible-name",
+      "forced-state"
+    ],
     "notes": "Slint tree is one Tab stop with roving keys; Slint caller supplies visible rows."
   }
 }
