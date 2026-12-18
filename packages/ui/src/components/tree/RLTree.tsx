@@ -23,20 +23,21 @@ const OMIT_KEYS = [
   "itemClass",
 ] as const;
 
-// The file-type tiles: the colours and glyph of each kind. The same values as the native FileKinds (tile.slint).
+// The file-type tiles: the gradient ends (top and bottom) of each kind, as design tokens (`extension-file-kind-*`, the same
+// values as the native FileKinds in tile.slint). The tile reads them as CSS custom properties.
 const TILE_COLOURS: Record<string, [string, string]> = {
-  Folder: ["#FDE047", "#CA8A04"],
-  Cloud: ["#BAE6FD", "#0284C7"],
-  Desktop: ["#C7D2FE", "#4F46E5"],
-  Documents: ["#BFDBFE", "#2563EB"],
-  Downloads: ["#A7F3D0", "#059669"],
-  Drive: ["#CBD5E1", "#475569"],
-  Encrypted: ["#CBD5E1", "#64748B"],
-  Archive: ["#FDBA74", "#EA580C"],
-  Picture: ["#7DD3FC", "#0284C7"],
-  Video: ["#C4B5FD", "#7C3AED"],
-  Audio: ["#FDA4AF", "#E11D48"],
-  Text: ["#86EFAC", "#16A34A"],
+  Folder: ["folder-top", "folder-bottom"],
+  Cloud: ["cloud-top", "cloud-bottom"],
+  Desktop: ["desktop-top", "desktop-bottom"],
+  Documents: ["documents-top", "documents-bottom"],
+  Downloads: ["downloads-top", "downloads-bottom"],
+  Drive: ["drive-top", "drive-bottom"],
+  Encrypted: ["encrypted-top", "encrypted-bottom"],
+  Archive: ["archive-top", "archive-bottom"],
+  Picture: ["picture", "picture-bottom"],
+  Video: ["video", "video-bottom"],
+  Audio: ["music", "music-bottom"],
+  Text: ["text", "text-bottom"],
 };
 const TILE_GLYPHS: Record<string, string> = {
   Folder: "folder",
@@ -156,7 +157,8 @@ export const RLTree: Component<RLTreeProps> = (props) => {
                       class={classes().tile}
                       data-slot="tile"
                       style={{
-                        background: `linear-gradient(${colours()[0]}, ${colours()[1]})`,
+                        "--rl-tree-tile-top": `var(--rl-extension-file-kind-${colours()[0]})`,
+                        "--rl-tree-tile-bottom": `var(--rl-extension-file-kind-${colours()[1]})`,
                       }}
                     >
                       <RLIcon

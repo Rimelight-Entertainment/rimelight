@@ -778,6 +778,16 @@
       "solid": "./src/components/header/header.helpers.ts",
       "import": "./src/components/header/header.helpers.ts"
     },
+    "./components/heatmap/RLHeatmap.tsx": {
+      "types": "./src/components/heatmap/RLHeatmap.tsx",
+      "solid": "./src/components/heatmap/RLHeatmap.tsx",
+      "import": "./src/components/heatmap/RLHeatmap.tsx"
+    },
+    "./components/heatmap/heatmap.types.ts": {
+      "types": "./src/components/heatmap/heatmap.types.ts",
+      "solid": "./src/components/heatmap/heatmap.types.ts",
+      "import": "./src/components/heatmap/heatmap.types.ts"
+    },
     "./components/hover-card/RLHoverCard.tsx": {
       "types": "./src/components/hover-card/RLHoverCard.tsx",
       "solid": "./src/components/hover-card/RLHoverCard.tsx",

@@ -54,7 +54,7 @@ export interface ButtonProps {
   variant?: "solid" | "outline" | "soft" | "subtle" | "ghost" | "link" | "unstyled" | undefined;
   /**
    * Palette for fill, ring and text.
-   * @default "primary"
+   * @default "neutral"
    */
   color?:
     | "neutral"
@@ -126,7 +126,7 @@ export interface ButtonProps {
   active?: boolean | undefined;
   /**
    * Colour used while `active`.
-   * @default "primary"
+   * @default "neutral"
    */
   activeColor?:
     | "neutral"

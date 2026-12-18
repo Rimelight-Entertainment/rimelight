@@ -2476,6 +2476,18 @@ export const RLHeaderTheme = defineTheme("header", {
   compoundVariants: [],
   defaultVariants: { contain: true, sticky: true, fixed: false },
 });
+export const RLHeatmapTheme = defineTheme("heatmap", {
+  slots: ["root", "row", "cell", "cellDone"],
+  base: {
+    root: "flex flex-col gap-1",
+    row: "flex items-start gap-1",
+    cell: "size-2.5 rounded-sm border border-default bg-muted",
+    cellDone: "border-transparent bg-accent",
+  },
+  variants: {},
+  compoundVariants: [],
+  defaultVariants: {},
+});
 export const RLHoverCardTheme = defineTheme("hover-card", {
   slots: ["root", "trigger", "label", "body"],
   base: {
@@ -4830,7 +4842,7 @@ export const RLTreeTheme = defineTheme("tree", {
     "children",
   ],
   base: {
-    tile: "flex size-4.5 shrink-0 items-center justify-center rounded-md text-white",
+    tile: "flex size-4.5 shrink-0 items-center justify-center rounded-md text-on-accent bg-[linear-gradient(135deg,var(--rl-tree-tile-top),var(--rl-tree-tile-bottom))]",
     action:
       "ml-auto flex size-5 shrink-0 cursor-pointer items-center justify-center rounded text-muted hover:text-ink",
     heading: "px-2 pt-2 pb-1 text-xs font-semibold text-muted",

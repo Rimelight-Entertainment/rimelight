@@ -43,9 +43,7 @@
       "type": "object",
       "default": {},
       "description": "Class per row, as a function of the node.",
-      "platforms": [
-        "web"
-      ],
+      "platforms": ["web"],
       "reason": "Web only: set `class` on the node model instead (review)."
     },
     {
@@ -53,9 +51,7 @@
       "type": "object",
       "default": {},
       "description": "Extra attributes per row, such as drag handlers.",
-      "platforms": [
-        "web"
-      ],
+      "platforms": ["web"],
       "reason": "DOM attributes; native drag uses the row-drop callbacks in phase 6."
     },
     {
@@ -236,9 +232,7 @@
       "default": []
     }
   ],
-  "parts": [
-    "TreeItemRow"
-  ],
+  "parts": ["TreeItemRow"],
   "theme": {
     "slots": [
       "root",
@@ -255,7 +249,7 @@
       "children"
     ],
     "base": {
-      "tile": "flex size-4.5 shrink-0 items-center justify-center rounded-md text-white",
+      "tile": "flex size-4.5 shrink-0 items-center justify-center rounded-md text-on-accent bg-[linear-gradient(135deg,var(--rl-tree-tile-top),var(--rl-tree-tile-bottom))]",
       "action": "ml-auto flex size-5 shrink-0 cursor-pointer items-center justify-center rounded text-muted hover:text-ink",
       "heading": "px-2 pt-2 pb-1 text-xs font-semibold text-muted",
       "hint": "px-2 py-1 text-sm text-faint",
@@ -273,13 +267,7 @@
     "defaultVariants": {}
   },
   "seed": {
-    "slintProps": [
-      "rows",
-      "focus-row",
-      "selected-node",
-      "accessible-name",
-      "forced-state"
-    ],
+    "slintProps": ["rows", "focus-row", "selected-node", "accessible-name", "forced-state"],
     "notes": "Slint tree is one Tab stop with roving keys; Slint caller supplies visible rows."
   }
 }

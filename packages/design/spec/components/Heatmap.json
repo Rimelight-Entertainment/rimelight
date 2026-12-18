@@ -1,0 +1,108 @@
+{
+  "name": "Heatmap",
+  "category": "data",
+  "platforms": {
+    "web": "done",
+    "slint": "done"
+  },
+  "excluded": null,
+  "description": "A grid of small day cells, one row per week (or per calendar line). A cell is filled when its day is done, and a press on it reports the day's date.",
+  "guidance": "Use Heatmap for a year of day-by-day state, such as habits done or not done. Each cell is a button named by its date and whether it is done, and keyboard users reach the cells in reading order.",
+  "props": [
+    {
+      "name": "weeks",
+      "type": "[HeatmapWeek]",
+      "default": [],
+      "description": "The rows, top to bottom. Each row holds its days in order."
+    },
+    {
+      "name": "class",
+      "type": "class",
+      "default": "",
+      "description": "Extra classes on the root element."
+    },
+    {
+      "name": "ui",
+      "type": "ui",
+      "default": "",
+      "description": "Per-slot class overrides, merged over the theme. On Slint, the `HeatmapUi` struct of strings, one per theme slot."
+    }
+  ],
+  "model": [
+    {
+      "name": "HeatmapDay",
+      "fields": [
+        {
+          "name": "date",
+          "type": "string",
+          "description": "The day as YYYY-MM-DD. The cell's accessible name and the value the picked event reports."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "The day of the month, for a visible label if the caller shows one."
+        },
+        {
+          "name": "done",
+          "type": "bool",
+          "description": "The day is done: the cell is filled."
+        }
+      ]
+    },
+    {
+      "name": "HeatmapWeek",
+      "fields": [
+        {
+          "name": "days",
+          "type": "[HeatmapDay]",
+          "description": "The cells of this row, in order."
+        }
+      ]
+    }
+  ],
+  "slots": [],
+  "events": [
+    {
+      "name": "picked",
+      "args": [
+        {
+          "name": "date",
+          "type": "string"
+        }
+      ],
+      "description": "A cell was pressed. The caller toggles that day."
+    }
+  ],
+  "controlled": [],
+  "parts": [],
+  "a11y": {
+    "role": "group",
+    "label": "Each cell is a button named by its date and whether it is done. The grid has no accessible name of its own; put a visible heading above it.",
+    "state": ""
+  },
+  "keyboard": [],
+  "strings": [
+    {
+      "name": "done",
+      "default": "Completed",
+      "description": "Accessible state of a filled cell."
+    },
+    {
+      "name": "notDone",
+      "default": "Not completed",
+      "description": "Accessible state of an empty cell."
+    }
+  ],
+  "theme": {
+    "slots": ["root", "row", "cell", "cellDone"],
+    "base": {
+      "root": "flex flex-col gap-1",
+      "row": "flex items-start gap-1",
+      "cell": "size-2.5 rounded-sm border border-default bg-muted",
+      "cellDone": "border-transparent bg-accent"
+    },
+    "variants": {},
+    "compoundVariants": [],
+    "defaultVariants": {}
+  }
+}

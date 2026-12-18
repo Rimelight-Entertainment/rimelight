@@ -17,6 +17,7 @@ export const RLChatPromptSubmit: Component<RLChatPromptSubmitProps> = (props) =>
       data-slot="root"
       data-theme={theme()}
       type={props.status === "streaming" ? "button" : "submit"}
+      color="primary"
       icon={props.status === "streaming" ? "square" : "send"}
       loading={props.status === "submitted"}
       disabled={props.disabled}

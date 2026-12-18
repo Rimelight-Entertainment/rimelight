@@ -2790,7 +2790,7 @@
         {
           "name": "color",
           "type": "palette",
-          "default": "primary",
+          "default": "neutral",
           "description": "Palette for fill, ring and text."
         },
         {
@@ -2873,7 +2873,7 @@
         {
           "name": "activeColor",
           "type": "palette",
-          "default": "primary",
+          "default": "neutral",
           "description": "Colour used while `active`."
         },
         {
@@ -10732,6 +10732,120 @@
       "snippets": {
         "tsx": "<Header\n  layerType=\"header\"\n/>",
         "slint": "Header {\n    layer-type: HeaderLayerType.header;\n}"
+      },
+      "stories": [],
+      "examples": []
+    },
+    {
+      "name": "Heatmap",
+      "category": "data",
+      "platforms": {
+        "web": "done",
+        "slint": "done"
+      },
+      "excluded": null,
+      "description": "A grid of small day cells, one row per week (or per calendar line). A cell is filled when its day is done, and a press on it reports the day's date.",
+      "guidance": "Use Heatmap for a year of day-by-day state, such as habits done or not done. Each cell is a button named by its date and whether it is done, and keyboard users reach the cells in reading order.",
+      "props": [
+        {
+          "name": "weeks",
+          "type": "[HeatmapWeek]",
+          "default": [],
+          "description": "The rows, top to bottom. Each row holds its days in order."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `HeatmapUi` struct of strings, one per theme slot."
+        }
+      ],
+      "model": [
+        {
+          "name": "HeatmapDay",
+          "fields": [
+            {
+              "name": "date",
+              "type": "string",
+              "description": "The day as YYYY-MM-DD. The cell's accessible name and the value the picked event reports."
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "description": "The day of the month, for a visible label if the caller shows one."
+            },
+            {
+              "name": "done",
+              "type": "bool",
+              "description": "The day is done: the cell is filled."
+            }
+          ]
+        },
+        {
+          "name": "HeatmapWeek",
+          "fields": [
+            {
+              "name": "days",
+              "type": "[HeatmapDay]",
+              "description": "The cells of this row, in order."
+            }
+          ]
+        }
+      ],
+      "slots": [],
+      "events": [
+        {
+          "name": "picked",
+          "args": [
+            {
+              "name": "date",
+              "type": "string"
+            }
+          ],
+          "description": "A cell was pressed. The caller toggles that day."
+        }
+      ],
+      "controlled": [],
+      "parts": [],
+      "a11y": {
+        "role": "group",
+        "label": "Each cell is a button named by its date and whether it is done. The grid has no accessible name of its own; put a visible heading above it.",
+        "state": ""
+      },
+      "keyboard": [],
+      "strings": [
+        {
+          "name": "done",
+          "default": "Completed",
+          "description": "Accessible state of a filled cell."
+        },
+        {
+          "name": "notDone",
+          "default": "Not completed",
+          "description": "Accessible state of an empty cell."
+        }
+      ],
+      "theme": {
+        "slots": ["root", "row", "cell", "cellDone"],
+        "base": {
+          "root": "flex flex-col gap-1",
+          "row": "flex items-start gap-1",
+          "cell": "size-2.5 rounded-sm border border-default bg-muted",
+          "cellDone": "border-transparent bg-accent"
+        },
+        "variants": {},
+        "compoundVariants": [],
+        "defaultVariants": {}
+      },
+      "snippets": {
+        "tsx": "<Heatmap />",
+        "slint": "Heatmap { }"
       },
       "stories": [],
       "examples": []
@@ -22261,6 +22375,26 @@
               "description": "A file-type tile drawn before the label for this kind (Folder, Drive, Picture, Video, Audio, Text, ...). Empty draws none; it takes the place of `icon`."
             },
             {
+              "name": "avatar",
+              "type": "bool",
+              "description": "Draws an Avatar before the label (after the icon or tile). Its initials and picture are `avatarText` and `avatarSrc`."
+            },
+            {
+              "name": "avatarText",
+              "type": "string",
+              "description": "Initials of the Avatar (see `avatar`)."
+            },
+            {
+              "name": "avatarSrc",
+              "type": "string",
+              "description": "Picture of the Avatar (see `avatar`)."
+            },
+            {
+              "name": "detail",
+              "type": "string",
+              "description": "A muted note at the row's right edge (a count, say). Empty draws none."
+            },
+            {
               "name": "depth",
               "type": "int",
               "description": "Nesting depth, 0 at the top. Set by the tree."
@@ -22381,7 +22515,7 @@
           "children"
         ],
         "base": {
-          "tile": "flex size-4.5 shrink-0 items-center justify-center rounded-md text-white",
+          "tile": "flex size-4.5 shrink-0 items-center justify-center rounded-md text-on-accent bg-[linear-gradient(135deg,var(--rl-tree-tile-top),var(--rl-tree-tile-bottom))]",
           "action": "ml-auto flex size-5 shrink-0 cursor-pointer items-center justify-center rounded text-muted hover:text-ink",
           "heading": "px-2 pt-2 pb-1 text-xs font-semibold text-muted",
           "hint": "px-2 py-1 text-sm text-faint",
@@ -27176,11 +27310,130 @@
         "dark": "#D0DCEF"
       }
     },
+    "extension.file-kind.archive-bottom": {
+      "$type": "color",
+      "$value": {
+        "light": "#EA580C",
+        "dark": "#EA580C"
+      }
+    },
+    "extension.file-kind.archive-top": {
+      "$type": "color",
+      "$value": {
+        "light": "#FDBA74",
+        "dark": "#FDBA74"
+      }
+    },
+    "extension.file-kind.cloud-bottom": {
+      "$type": "color",
+      "$value": {
+        "light": "#0284C7",
+        "dark": "#0284C7"
+      }
+    },
+    "extension.file-kind.cloud-top": {
+      "$type": "color",
+      "$value": {
+        "light": "#BAE6FD",
+        "dark": "#BAE6FD"
+      }
+    },
+    "extension.file-kind.desktop-bottom": {
+      "$type": "color",
+      "$value": {
+        "light": "#4F46E5",
+        "dark": "#4F46E5"
+      }
+    },
+    "extension.file-kind.desktop-top": {
+      "$type": "color",
+      "$value": {
+        "light": "#C7D2FE",
+        "dark": "#C7D2FE"
+      }
+    },
+    "extension.file-kind.documents-bottom": {
+      "$type": "color",
+      "$value": {
+        "light": "#2563EB",
+        "dark": "#2563EB"
+      }
+    },
+    "extension.file-kind.documents-top": {
+      "$type": "color",
+      "$value": {
+        "light": "#BFDBFE",
+        "dark": "#BFDBFE"
+      }
+    },
+    "extension.file-kind.downloads-bottom": {
+      "$type": "color",
+      "$value": {
+        "light": "#059669",
+        "dark": "#059669"
+      }
+    },
+    "extension.file-kind.downloads-top": {
+      "$type": "color",
+      "$value": {
+        "light": "#A7F3D0",
+        "dark": "#A7F3D0"
+      }
+    },
+    "extension.file-kind.drive-bottom": {
+      "$type": "color",
+      "$value": {
+        "light": "#475569",
+        "dark": "#475569"
+      }
+    },
+    "extension.file-kind.drive-top": {
+      "$type": "color",
+      "$value": {
+        "light": "#CBD5E1",
+        "dark": "#CBD5E1"
+      }
+    },
+    "extension.file-kind.encrypted-bottom": {
+      "$type": "color",
+      "$value": {
+        "light": "#64748B",
+        "dark": "#64748B"
+      }
+    },
+    "extension.file-kind.encrypted-top": {
+      "$type": "color",
+      "$value": {
+        "light": "#CBD5E1",
+        "dark": "#CBD5E1"
+      }
+    },
+    "extension.file-kind.folder-bottom": {
+      "$type": "color",
+      "$value": {
+        "light": "#CA8A04",
+        "dark": "#CA8A04"
+      }
+    },
+    "extension.file-kind.folder-top": {
+      "$type": "color",
+      "$value": {
+        "light": "#FDE047",
+        "dark": "#FDE047"
+      }
+    },
     "extension.file-kind.music": {
       "$type": "color",
       "$value": {
         "light": "#FDA4AF",
         "dark": "#FDA4AF"
+      }
+    },
+    "extension.file-kind.music-bottom": {
+      "$type": "color",
+      "$value": {
+        "light": "#E11D48",
+        "dark": "#E11D48"
       }
     },
     "extension.file-kind.picture": {
@@ -27190,6 +27443,13 @@
         "dark": "#7DD3FC"
       }
     },
+    "extension.file-kind.picture-bottom": {
+      "$type": "color",
+      "$value": {
+        "light": "#0284C7",
+        "dark": "#0284C7"
+      }
+    },
     "extension.file-kind.text": {
       "$type": "color",
       "$value": {
@@ -27197,11 +27457,25 @@
         "dark": "#86EFAC"
       }
     },
+    "extension.file-kind.text-bottom": {
+      "$type": "color",
+      "$value": {
+        "light": "#16A34A",
+        "dark": "#16A34A"
+      }
+    },
     "extension.file-kind.video": {
       "$type": "color",
       "$value": {
         "light": "#C4B5FD",
         "dark": "#C4B5FD"
+      }
+    },
+    "extension.file-kind.video-bottom": {
+      "$type": "color",
+      "$value": {
+        "light": "#7C3AED",
+        "dark": "#7C3AED"
       }
     },
     "extension.media.record": {

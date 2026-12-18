@@ -568,6 +568,14 @@ pub const THEMES: &[Theme] = &[
         defaults: &[("contain", "true"), ("sticky", "true"), ("fixed", "false")],
     },
     Theme {
+        name: "heatmap",
+        slots: &["root", "row", "cell", "cellDone"],
+        base: &[("root", "flex flex-col gap-1"), ("row", "flex items-start gap-1"), ("cell", "size-2.5 rounded-sm border border-default bg-muted"), ("cellDone", "border-transparent bg-accent")],
+        variants: &[],
+        compound: &[],
+        defaults: &[],
+    },
+    Theme {
         name: "hover-card",
         slots: &["root", "trigger", "label", "body"],
         base: &[("root", "relative inline-block"), ("label", "cursor-help underline decoration-dotted"), ("body", "absolute z-50 w-80 rounded-lg border border-default bg-elevated p-4 text-ink shadow-md outline-none transition-all duration-200 invisible opacity-0 scale-95 origin-center pointer-events-none open:visible open:opacity-100 open:scale-100 open:pointer-events-auto")],
@@ -1170,7 +1178,7 @@ pub const THEMES: &[Theme] = &[
     Theme {
         name: "tree",
         slots: &["root", "item", "row", "toggle", "label", "icon", "tile", "text", "action", "heading", "hint", "children"],
-        base: &[("root", "flex flex-col gap-0.5 text-sm"), ("item", "flex flex-col"), ("row", "group flex items-center gap-1 rounded-md pl-[var(--rl-tree-indent,4px)] pr-2 py-1 text-ink hover:bg-elevated selected:bg-primary/10 selected:text-primary disabled:opacity-50"), ("toggle", "flex size-5 shrink-0 cursor-pointer items-center justify-center rounded text-muted hover:text-ink disabled:cursor-default disabled:opacity-0"), ("label", "flex min-w-0 flex-1 cursor-pointer items-center gap-1.5 text-left"), ("icon", "shrink-0 text-muted group-selected:text-primary"), ("tile", "flex size-4.5 shrink-0 items-center justify-center rounded-md text-white"), ("text", "min-w-0 truncate"), ("action", "ml-auto flex size-5 shrink-0 cursor-pointer items-center justify-center rounded text-muted hover:text-ink"), ("heading", "px-2 pt-2 pb-1 text-xs font-semibold text-muted"), ("hint", "px-2 py-1 text-sm text-faint"), ("children", "flex flex-col gap-0.5")],
+        base: &[("root", "flex flex-col gap-0.5 text-sm"), ("item", "flex flex-col"), ("row", "group flex items-center gap-1 rounded-md pl-[var(--rl-tree-indent,4px)] pr-2 py-1 text-ink hover:bg-elevated selected:bg-primary/10 selected:text-primary disabled:opacity-50"), ("toggle", "flex size-5 shrink-0 cursor-pointer items-center justify-center rounded text-muted hover:text-ink disabled:cursor-default disabled:opacity-0"), ("label", "flex min-w-0 flex-1 cursor-pointer items-center gap-1.5 text-left"), ("icon", "shrink-0 text-muted group-selected:text-primary"), ("tile", "flex size-4.5 shrink-0 items-center justify-center rounded-md text-on-accent bg-[linear-gradient(135deg,var(--rl-tree-tile-top),var(--rl-tree-tile-bottom))]"), ("text", "min-w-0 truncate"), ("action", "ml-auto flex size-5 shrink-0 cursor-pointer items-center justify-center rounded text-muted hover:text-ink"), ("heading", "px-2 pt-2 pb-1 text-xs font-semibold text-muted"), ("hint", "px-2 py-1 text-sm text-faint"), ("children", "flex flex-col gap-0.5")],
         variants: &[],
         compound: &[],
         defaults: &[],
@@ -2253,6 +2261,7 @@ pub const UI_STRINGS: &[(&str, &str, &str)] = &[
     ("image-viewer.close", "Close image viewer", "Fechar visualizador"),
     ("tree.expand", "Expand", "Expandir"),
     ("tree.collapse", "Collapse", "Recolher"),
+    ("tree.remove", "Remove", "Remover"),
     ("video.defaultTitle", "YouTube Video Player", "Player de vídeo do YouTube"),
     ("video.playLabel", "Play YouTube Video", "Reproduzir vídeo do YouTube"),
     ("video.unavailableLabel", "YouTube Video Unavailable", "Vídeo do YouTube indisponível"),

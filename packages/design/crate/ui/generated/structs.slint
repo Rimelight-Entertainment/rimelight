@@ -236,6 +236,23 @@ export struct GamepadHighlightGroup {
     color: string
 }
 
+export struct HeatmapDay {
+    date: string,
+    label: string,
+    done: bool
+}
+
+export struct HeatmapWeek {
+    days: [HeatmapDay]
+}
+
+export struct HeatmapUi {
+    root: string,
+    row: string,
+    cell: string,
+    cell-done: string
+}
+
 export struct InputUi {
     root: string,
     input: string,
@@ -511,5 +528,9 @@ export struct TreeItem {
     current: bool,
     action: bool,
     tile: string,
+    avatar: bool,
+    avatar-text: string,
+    avatar-src: string,
+    detail: string,
     depth: int
 }

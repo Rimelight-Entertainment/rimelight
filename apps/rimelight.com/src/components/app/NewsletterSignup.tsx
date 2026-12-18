@@ -41,7 +41,12 @@ export const NewsletterSignup: Component<NewsletterSignupProps> = (props) => {
             placeholder={props.placeholder || "email@domain.com"}
             class={props.rc?.input}
           />
-          <RLButton type="submit" label={resolvedButtonLabel()} class={props.rc?.button} />
+          <RLButton
+            type="submit"
+            color="primary"
+            label={resolvedButtonLabel()}
+            class={props.rc?.button}
+          />
         </RLFieldGroup>
       </RLFormField>
     </RLForm>

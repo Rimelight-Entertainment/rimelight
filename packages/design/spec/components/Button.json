@@ -20,7 +20,7 @@
     {
       "name": "color",
       "type": "palette",
-      "default": "primary",
+      "default": "neutral",
       "description": "Palette for fill, ring and text."
     },
     {
@@ -96,7 +96,7 @@
     {
       "name": "activeColor",
       "type": "palette",
-      "default": "primary",
+      "default": "neutral",
       "description": "Colour used while `active`."
     },
     {

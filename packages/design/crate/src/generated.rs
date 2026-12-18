@@ -608,6 +608,26 @@ pub mod tokens {
             pub const MEDIA_STAGE_SCRIM: Rgba = Rgba { r: 0, g: 0, b: 0, a: 96 };
             pub const MEDIA_TEXT_ON_STAGE: Rgba = Rgba { r: 242, g: 241, b: 238, a: 255 };
             pub const MEDIA_RECORD: Rgba = Rgba { r: 229, g: 72, b: 77, a: 255 };
+            pub const FILE_KIND_FOLDER_TOP: Rgba = Rgba { r: 253, g: 224, b: 71, a: 255 };
+            pub const FILE_KIND_FOLDER_BOTTOM: Rgba = Rgba { r: 202, g: 138, b: 4, a: 255 };
+            pub const FILE_KIND_CLOUD_TOP: Rgba = Rgba { r: 186, g: 230, b: 253, a: 255 };
+            pub const FILE_KIND_CLOUD_BOTTOM: Rgba = Rgba { r: 2, g: 132, b: 199, a: 255 };
+            pub const FILE_KIND_DESKTOP_TOP: Rgba = Rgba { r: 199, g: 210, b: 254, a: 255 };
+            pub const FILE_KIND_DESKTOP_BOTTOM: Rgba = Rgba { r: 79, g: 70, b: 229, a: 255 };
+            pub const FILE_KIND_DOCUMENTS_TOP: Rgba = Rgba { r: 191, g: 219, b: 254, a: 255 };
+            pub const FILE_KIND_DOCUMENTS_BOTTOM: Rgba = Rgba { r: 37, g: 99, b: 235, a: 255 };
+            pub const FILE_KIND_DOWNLOADS_TOP: Rgba = Rgba { r: 167, g: 243, b: 208, a: 255 };
+            pub const FILE_KIND_DOWNLOADS_BOTTOM: Rgba = Rgba { r: 5, g: 150, b: 105, a: 255 };
+            pub const FILE_KIND_DRIVE_TOP: Rgba = Rgba { r: 203, g: 213, b: 225, a: 255 };
+            pub const FILE_KIND_DRIVE_BOTTOM: Rgba = Rgba { r: 71, g: 85, b: 105, a: 255 };
+            pub const FILE_KIND_ENCRYPTED_TOP: Rgba = Rgba { r: 203, g: 213, b: 225, a: 255 };
+            pub const FILE_KIND_ENCRYPTED_BOTTOM: Rgba = Rgba { r: 100, g: 116, b: 139, a: 255 };
+            pub const FILE_KIND_ARCHIVE_TOP: Rgba = Rgba { r: 253, g: 186, b: 116, a: 255 };
+            pub const FILE_KIND_ARCHIVE_BOTTOM: Rgba = Rgba { r: 234, g: 88, b: 12, a: 255 };
+            pub const FILE_KIND_PICTURE_BOTTOM: Rgba = Rgba { r: 2, g: 132, b: 199, a: 255 };
+            pub const FILE_KIND_VIDEO_BOTTOM: Rgba = Rgba { r: 124, g: 58, b: 237, a: 255 };
+            pub const FILE_KIND_MUSIC_BOTTOM: Rgba = Rgba { r: 225, g: 29, b: 72, a: 255 };
+            pub const FILE_KIND_TEXT_BOTTOM: Rgba = Rgba { r: 22, g: 163, b: 74, a: 255 };
             pub const FILE_KIND_PICTURE: Rgba = Rgba { r: 125, g: 211, b: 252, a: 255 };
             pub const FILE_KIND_VIDEO: Rgba = Rgba { r: 196, g: 181, b: 253, a: 255 };
             pub const FILE_KIND_MUSIC: Rgba = Rgba { r: 253, g: 164, b: 175, a: 255 };
@@ -639,6 +659,26 @@ pub mod tokens {
             pub const MEDIA_STAGE_SCRIM: Rgba = Rgba { r: 0, g: 0, b: 0, a: 96 };
             pub const MEDIA_TEXT_ON_STAGE: Rgba = Rgba { r: 242, g: 241, b: 238, a: 255 };
             pub const MEDIA_RECORD: Rgba = Rgba { r: 229, g: 72, b: 77, a: 255 };
+            pub const FILE_KIND_FOLDER_TOP: Rgba = Rgba { r: 253, g: 224, b: 71, a: 255 };
+            pub const FILE_KIND_FOLDER_BOTTOM: Rgba = Rgba { r: 202, g: 138, b: 4, a: 255 };
+            pub const FILE_KIND_CLOUD_TOP: Rgba = Rgba { r: 186, g: 230, b: 253, a: 255 };
+            pub const FILE_KIND_CLOUD_BOTTOM: Rgba = Rgba { r: 2, g: 132, b: 199, a: 255 };
+            pub const FILE_KIND_DESKTOP_TOP: Rgba = Rgba { r: 199, g: 210, b: 254, a: 255 };
+            pub const FILE_KIND_DESKTOP_BOTTOM: Rgba = Rgba { r: 79, g: 70, b: 229, a: 255 };
+            pub const FILE_KIND_DOCUMENTS_TOP: Rgba = Rgba { r: 191, g: 219, b: 254, a: 255 };
+            pub const FILE_KIND_DOCUMENTS_BOTTOM: Rgba = Rgba { r: 37, g: 99, b: 235, a: 255 };
+            pub const FILE_KIND_DOWNLOADS_TOP: Rgba = Rgba { r: 167, g: 243, b: 208, a: 255 };
+            pub const FILE_KIND_DOWNLOADS_BOTTOM: Rgba = Rgba { r: 5, g: 150, b: 105, a: 255 };
+            pub const FILE_KIND_DRIVE_TOP: Rgba = Rgba { r: 203, g: 213, b: 225, a: 255 };
+            pub const FILE_KIND_DRIVE_BOTTOM: Rgba = Rgba { r: 71, g: 85, b: 105, a: 255 };
+            pub const FILE_KIND_ENCRYPTED_TOP: Rgba = Rgba { r: 203, g: 213, b: 225, a: 255 };
+            pub const FILE_KIND_ENCRYPTED_BOTTOM: Rgba = Rgba { r: 100, g: 116, b: 139, a: 255 };
+            pub const FILE_KIND_ARCHIVE_TOP: Rgba = Rgba { r: 253, g: 186, b: 116, a: 255 };
+            pub const FILE_KIND_ARCHIVE_BOTTOM: Rgba = Rgba { r: 234, g: 88, b: 12, a: 255 };
+            pub const FILE_KIND_PICTURE_BOTTOM: Rgba = Rgba { r: 2, g: 132, b: 199, a: 255 };
+            pub const FILE_KIND_VIDEO_BOTTOM: Rgba = Rgba { r: 124, g: 58, b: 237, a: 255 };
+            pub const FILE_KIND_MUSIC_BOTTOM: Rgba = Rgba { r: 225, g: 29, b: 72, a: 255 };
+            pub const FILE_KIND_TEXT_BOTTOM: Rgba = Rgba { r: 22, g: 163, b: 74, a: 255 };
             pub const FILE_KIND_PICTURE: Rgba = Rgba { r: 125, g: 211, b: 252, a: 255 };
             pub const FILE_KIND_VIDEO: Rgba = Rgba { r: 196, g: 181, b: 253, a: 255 };
             pub const FILE_KIND_MUSIC: Rgba = Rgba { r: 253, g: 164, b: 175, a: 255 };
@@ -1023,6 +1063,26 @@ pub mod tokens {
     ("extension.media.stage-scrim", extension::light::MEDIA_STAGE_SCRIM, extension::dark::MEDIA_STAGE_SCRIM),
     ("extension.media.text-on-stage", extension::light::MEDIA_TEXT_ON_STAGE, extension::dark::MEDIA_TEXT_ON_STAGE),
     ("extension.media.record", extension::light::MEDIA_RECORD, extension::dark::MEDIA_RECORD),
+    ("extension.file-kind.folder-top", extension::light::FILE_KIND_FOLDER_TOP, extension::dark::FILE_KIND_FOLDER_TOP),
+    ("extension.file-kind.folder-bottom", extension::light::FILE_KIND_FOLDER_BOTTOM, extension::dark::FILE_KIND_FOLDER_BOTTOM),
+    ("extension.file-kind.cloud-top", extension::light::FILE_KIND_CLOUD_TOP, extension::dark::FILE_KIND_CLOUD_TOP),
+    ("extension.file-kind.cloud-bottom", extension::light::FILE_KIND_CLOUD_BOTTOM, extension::dark::FILE_KIND_CLOUD_BOTTOM),
+    ("extension.file-kind.desktop-top", extension::light::FILE_KIND_DESKTOP_TOP, extension::dark::FILE_KIND_DESKTOP_TOP),
+    ("extension.file-kind.desktop-bottom", extension::light::FILE_KIND_DESKTOP_BOTTOM, extension::dark::FILE_KIND_DESKTOP_BOTTOM),
+    ("extension.file-kind.documents-top", extension::light::FILE_KIND_DOCUMENTS_TOP, extension::dark::FILE_KIND_DOCUMENTS_TOP),
+    ("extension.file-kind.documents-bottom", extension::light::FILE_KIND_DOCUMENTS_BOTTOM, extension::dark::FILE_KIND_DOCUMENTS_BOTTOM),
+    ("extension.file-kind.downloads-top", extension::light::FILE_KIND_DOWNLOADS_TOP, extension::dark::FILE_KIND_DOWNLOADS_TOP),
+    ("extension.file-kind.downloads-bottom", extension::light::FILE_KIND_DOWNLOADS_BOTTOM, extension::dark::FILE_KIND_DOWNLOADS_BOTTOM),
+    ("extension.file-kind.drive-top", extension::light::FILE_KIND_DRIVE_TOP, extension::dark::FILE_KIND_DRIVE_TOP),
+    ("extension.file-kind.drive-bottom", extension::light::FILE_KIND_DRIVE_BOTTOM, extension::dark::FILE_KIND_DRIVE_BOTTOM),
+    ("extension.file-kind.encrypted-top", extension::light::FILE_KIND_ENCRYPTED_TOP, extension::dark::FILE_KIND_ENCRYPTED_TOP),
+    ("extension.file-kind.encrypted-bottom", extension::light::FILE_KIND_ENCRYPTED_BOTTOM, extension::dark::FILE_KIND_ENCRYPTED_BOTTOM),
+    ("extension.file-kind.archive-top", extension::light::FILE_KIND_ARCHIVE_TOP, extension::dark::FILE_KIND_ARCHIVE_TOP),
+    ("extension.file-kind.archive-bottom", extension::light::FILE_KIND_ARCHIVE_BOTTOM, extension::dark::FILE_KIND_ARCHIVE_BOTTOM),
+    ("extension.file-kind.picture-bottom", extension::light::FILE_KIND_PICTURE_BOTTOM, extension::dark::FILE_KIND_PICTURE_BOTTOM),
+    ("extension.file-kind.video-bottom", extension::light::FILE_KIND_VIDEO_BOTTOM, extension::dark::FILE_KIND_VIDEO_BOTTOM),
+    ("extension.file-kind.music-bottom", extension::light::FILE_KIND_MUSIC_BOTTOM, extension::dark::FILE_KIND_MUSIC_BOTTOM),
+    ("extension.file-kind.text-bottom", extension::light::FILE_KIND_TEXT_BOTTOM, extension::dark::FILE_KIND_TEXT_BOTTOM),
     ("extension.file-kind.picture", extension::light::FILE_KIND_PICTURE, extension::dark::FILE_KIND_PICTURE),
     ("extension.file-kind.video", extension::light::FILE_KIND_VIDEO, extension::dark::FILE_KIND_VIDEO),
     ("extension.file-kind.music", extension::light::FILE_KIND_MUSIC, extension::dark::FILE_KIND_MUSIC),

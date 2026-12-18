@@ -2035,7 +2035,7 @@ export const componentMeta: ComponentMetaMap = {
         type: '"neutral" | "primary" | "secondary" | "info" | "success" | "warning" | "error" | "commentary" | "ideation" | "source" | (string & {}) | undefined',
         required: false,
         description: "Palette for fill, ring and text.",
-        default: '"primary"',
+        default: '"neutral"',
       },
       {
         name: "size",
@@ -2123,7 +2123,7 @@ export const componentMeta: ComponentMetaMap = {
         type: '"neutral" | "primary" | "secondary" | "info" | "success" | "warning" | "error" | "commentary" | "ideation" | "source" | (string & {}) | undefined',
         required: false,
         description: "Colour used while `active`.",
-        default: '"primary"',
+        default: '"neutral"',
       },
       {
         name: "activeVariant",
@@ -8490,6 +8490,55 @@ export const componentMeta: ComponentMetaMap = {
         sticky: true,
         fixed: false,
       },
+    },
+  },
+  heatmap: {
+    name: "Heatmap",
+    solidComponent: "RLHeatmap.tsx",
+    frameworks: ["solid"],
+    props: [
+      {
+        name: "weeks",
+        type: "HeatmapWeek[] | undefined",
+        required: false,
+        description: "The rows, top to bottom. Each row holds its days in order.",
+        default: "[]",
+      },
+      {
+        name: "class",
+        type: 'import("../../types").ClassValue | undefined',
+        required: false,
+        description: "Extra classes on the root element.",
+        default: '""',
+      },
+      {
+        name: "ui",
+        type: 'import("../../types").ThemeUI | undefined',
+        required: false,
+        description:
+          "Per-slot class overrides, merged over the theme. On Slint, the `HeatmapUi` struct of strings, one per theme slot.",
+        default: '""',
+      },
+      {
+        name: "onPicked",
+        type: "((date: string) => void) | undefined",
+        required: false,
+        description: "A cell was pressed. The caller toggles that day.",
+      },
+    ],
+    slots: [],
+    emits: [],
+    theme: {
+      slots: ["root", "row", "cell", "cellDone"],
+      base: {
+        root: "flex flex-col gap-1",
+        row: "flex items-start gap-1",
+        cell: "size-2.5 rounded-sm border border-default bg-muted",
+        cellDone: "border-transparent bg-accent",
+      },
+      variants: {},
+      compoundVariants: [],
+      defaultVariants: {},
     },
   },
   "hover-card": {
@@ -16582,6 +16631,41 @@ export const componentMeta: ComponentMetaMap = {
         default: "undefined",
       },
       {
+        name: "multiple",
+        type: "boolean | undefined",
+        required: false,
+        description:
+          "Multiple selection. Off: a click selects one node (`value`). On: a click reports the node and its modifiers (`onPick`), and `selected` holds the chosen ids.",
+        default: "false",
+      },
+      {
+        name: "selected",
+        type: "string[] | undefined",
+        required: false,
+        description:
+          "Chosen node ids when `multiple` is on (controlled: bind with `onUpdateSelected`).",
+        default: "[]",
+      },
+      {
+        name: "onUpdateSelected",
+        type: "((ids: string[]) => void) | undefined",
+        required: false,
+        description: "The chosen ids changed (multiple selection).",
+      },
+      {
+        name: "onPick",
+        type: "((id: string, shift: boolean, ctrl: boolean) => void) | undefined",
+        required: false,
+        description:
+          "A node was pressed with multiple selection on, with its modifiers. The caller decides what is chosen.",
+      },
+      {
+        name: "onAction",
+        type: "((id: string) => void) | undefined",
+        required: false,
+        description: "The trailing action of a node was pressed.",
+      },
+      {
         name: "itemAttrs",
         type: "((item: TreeItem) => Record<string, unknown>) | undefined",
         required: false,
@@ -16634,7 +16718,7 @@ export const componentMeta: ComponentMetaMap = {
         "children",
       ],
       base: {
-        tile: "flex size-4.5 shrink-0 items-center justify-center rounded-md text-white",
+        tile: "flex size-4.5 shrink-0 items-center justify-center rounded-md text-on-accent bg-[linear-gradient(135deg,var(--rl-tree-tile-top),var(--rl-tree-tile-bottom))]",
         action:
           "ml-auto flex size-5 shrink-0 cursor-pointer items-center justify-center rounded text-muted hover:text-ink",
         heading: "px-2 pt-2 pb-1 text-xs font-semibold text-muted",
