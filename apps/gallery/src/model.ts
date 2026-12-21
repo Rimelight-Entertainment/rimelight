@@ -114,6 +114,7 @@ export interface StoryLayout {
 interface DocsBundle {
   layout: StoryLayout;
   components: ComponentSpec[];
+  routes: { id: string; title: string; section: "overview" | "foundations" | "components" }[];
   stories: StorySpec[];
 }
 
@@ -129,19 +130,6 @@ export const SECTIONS = [
   { id: "overview", title: "Overview" },
   { id: "foundations", title: "Foundations" },
   { id: "components", title: "Components" },
-  { id: "templates", title: "Templates" },
-  { id: "shell", title: "Shell" },
-] as const;
-
-export const FOUNDATION_PAGES = [
-  { slug: "ramps", title: "Ramps" },
-  { slug: "roles", title: "Roles" },
-  { slug: "contrast", title: "Contrast" },
-  { slug: "type", title: "Type" },
-  { slug: "spacing", title: "Spacing" },
-  { slug: "radius", title: "Radius" },
-  { slug: "shadows", title: "Shadows" },
-  { slug: "icons", title: "Icons" },
 ] as const;
 
 export interface Entry {
@@ -167,36 +155,36 @@ export function slugOf(name: string): string {
   return name.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
 }
 
-const STORY_COMPONENTS = new Set(DOCS.stories.map((story) => story.component));
-
 export const COVERAGE_ID = "overview/coverage";
 
-export const ENTRIES: Entry[] = [
-  { id: COVERAGE_ID, title: "Coverage", section: "overview", variants: [FOUNDATION_VARIANT] },
-  ...FOUNDATION_PAGES.map((page) => ({
-    id: `foundations/${page.slug}`,
-    title: page.title,
-    section: "foundations",
+const STORY_BY_ID = new Map(DOCS.stories.map((story) => [story.id, story] as const));
+const COMPONENT_BY_ROUTE = new Map<string, ComponentSpec>(
+  DOCS.components.map((component) => [`components/${slugOf(component.name)}`, component]),
+);
+
+/** Every route of the library gallery, from the generated route list (spec components plus the overview and foundations pages). */
+export const ENTRIES: Entry[] = DOCS.routes.map((route): Entry => {
+  const story = STORY_BY_ID.get(route.id);
+  if (story) {
+    return {
+      id: story.id,
+      title: story.title,
+      section: route.section,
+      component: story.component,
+      variants: story.variants,
+    };
+  }
+  const component = COMPONENT_BY_ROUTE.get(route.id);
+  const entry: Entry = {
+    id: route.id,
+    title: route.title,
+    section: route.section,
     variants: [FOUNDATION_VARIANT],
-  })),
-  ...DOCS.stories.map((story) => ({
-    id: story.id,
-    title: story.title,
-    section: story.id.split("/")[0] ?? "components",
-    component: story.component,
-    variants: story.variants,
-  })),
-  ...DOCS.components
-    .filter((component) => !STORY_COMPONENTS.has(component.name))
-    .map((component) => ({
-      id: `components/${slugOf(component.name)}`,
-      title: component.name,
-      section: "components",
-      component: component.name,
-      variants: [FOUNDATION_VARIANT],
-      apiOnly: true,
-    })),
-];
+  };
+  if (component) entry.component = component.name;
+  if (route.section === "components") entry.apiOnly = true;
+  return entry;
+});
 
 /** Every spec component, in spec order. */
 export const COMPONENT_LIST: ComponentSpec[] = DOCS.components;

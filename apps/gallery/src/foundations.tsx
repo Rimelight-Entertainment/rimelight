@@ -81,6 +81,14 @@ const CONTRAST_PAIRS: [string, string][] = [
 
 // ---------- pages ----------
 
+function Motion() {
+  return <Page title="Motion" note="Not built yet." children={null} />;
+}
+
+function About() {
+  return <Page title="About" note="Not built yet." children={null} />;
+}
+
 function Page(props: { title: string; note?: string; children: JSX.Element }) {
   let section: HTMLElement | undefined;
   onSettled(() => {
@@ -421,6 +429,8 @@ export const FOUNDATION_VIEWS: Record<string, Component> = {
   radius: Radius,
   shadows: Shadows,
   icons: Icons,
+  motion: Motion,
+  about: About,
 };
 
 /** One foundations page; `slug` is the part after `foundations/`. */

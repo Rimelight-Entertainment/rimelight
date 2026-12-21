@@ -189,58 +189,6 @@
       "examples": []
     },
     {
-      "name": "AccountMenu",
-      "category": "shell",
-      "tier": 5,
-      "platforms": {
-        "web": "planned",
-        "slint": "in-progress"
-      },
-      "excluded": null,
-      "description": "Slint-only account menu with presence picker, settings, feedback and sign-out.",
-      "props": [],
-      "slots": [],
-      "events": [],
-      "controlled": [],
-      "theme": null,
-      "seed": {
-        "slintProps": ["user-name", "user-email", "user-initials", "presence"],
-        "notes": "Slint-only account menu with presence picker, settings, feedback and sign-out. Moved to rimelight_shell (ST2.5b); ProfileMenu is the old name."
-      },
-      "snippets": {
-        "tsx": "<AccountMenu />",
-        "slint": "AccountMenu { }"
-      },
-      "stories": [],
-      "examples": []
-    },
-    {
-      "name": "ActionRow",
-      "category": "action",
-      "tier": 7,
-      "platforms": {
-        "web": "planned",
-        "slint": "done"
-      },
-      "excluded": null,
-      "description": "Confirm and cancel row used beside dialogs and forms.",
-      "props": [],
-      "slots": [],
-      "events": [],
-      "controlled": [],
-      "theme": null,
-      "seed": {
-        "slintProps": ["show-confirm", "confirm-text", "cancel-text", "confirm-enabled"],
-        "notes": "Confirm and cancel row used beside dialogs and forms. Shared in rimelight_ui (WS4 ST4.2); Media uses this one."
-      },
-      "snippets": {
-        "tsx": "<ActionRow />",
-        "slint": "ActionRow { }"
-      },
-      "stories": [],
-      "examples": []
-    },
-    {
       "name": "ActivityFeed",
       "category": "data",
       "tier": 7,
@@ -14758,32 +14706,6 @@
       "examples": []
     },
     {
-      "name": "MoreDrawer",
-      "category": "overlay",
-      "tier": 3,
-      "platforms": {
-        "web": "planned",
-        "slint": "done"
-      },
-      "excluded": null,
-      "description": "Slint-only overflow drawer of app actions.",
-      "props": [],
-      "slots": [],
-      "events": [],
-      "controlled": [],
-      "theme": null,
-      "seed": {
-        "slintProps": ["areas", "jobs", "language-names", "theme-label", "timer-text", "value"],
-        "notes": "Slint-only overflow drawer of app actions."
-      },
-      "snippets": {
-        "tsx": "<MoreDrawer />",
-        "slint": "MoreDrawer { }"
-      },
-      "stories": [],
-      "examples": []
-    },
-    {
       "name": "NavigationMenu",
       "category": "navigation",
       "platforms": {
@@ -16716,40 +16638,6 @@
       "examples": []
     },
     {
-      "name": "RecentList",
-      "category": "data",
-      "tier": 7,
-      "platforms": {
-        "web": "planned",
-        "slint": "done"
-      },
-      "excluded": null,
-      "description": "Recents list with clear action.",
-      "props": [],
-      "slots": [],
-      "events": [],
-      "controlled": [],
-      "theme": null,
-      "seed": {
-        "slintProps": [
-          "recents",
-          "title",
-          "clear-text",
-          "empty-text",
-          "ink",
-          "muted",
-          "file-kind-styles"
-        ],
-        "notes": "Recents list with clear action. title, clear-text and empty-text are props; file-kind-styles sets each file kind's tile colours and glyph (Media passes its own, the shared look is the default)."
-      },
-      "snippets": {
-        "tsx": "<RecentList />",
-        "slint": "RecentList { }"
-      },
-      "stories": [],
-      "examples": []
-    },
-    {
       "name": "RouteAnnouncer",
       "category": "feedback",
       "tier": 6,
@@ -18578,43 +18466,6 @@
       "examples": []
     },
     {
-      "name": "SignInScreen",
-      "category": "shell",
-      "tier": 5,
-      "platforms": {
-        "web": "planned",
-        "slint": "done"
-      },
-      "excluded": null,
-      "description": "Slint-only sign-in state screen.",
-      "props": [],
-      "slots": [],
-      "events": [],
-      "controlled": [],
-      "theme": null,
-      "seed": {
-        "slintProps": [
-          "phase",
-          "product-name",
-          "sign-in-label",
-          "cancel-label",
-          "retry-label",
-          "waiting-text",
-          "loading-text",
-          "error-text",
-          "unreachable-title",
-          "unreachable-text"
-        ],
-        "notes": "Slint-only sign-in state screen."
-      },
-      "snippets": {
-        "tsx": "<SignInScreen />",
-        "slint": "SignInScreen { }"
-      },
-      "stories": [],
-      "examples": []
-    },
-    {
       "name": "Skeleton",
       "category": "feedback",
       "platforms": {
@@ -19462,32 +19313,6 @@
       "snippets": {
         "tsx": "<Stat />",
         "slint": "Stat { }"
-      },
-      "stories": [],
-      "examples": []
-    },
-    {
-      "name": "StatusBar",
-      "category": "shell",
-      "tier": 5,
-      "platforms": {
-        "web": "planned",
-        "slint": "done"
-      },
-      "excluded": null,
-      "description": "Slint StatusBar is a frame with no props; the app composes its parts (StatusButton, StatusPin, StatusZoom, StatusLanguage, StatusJobs, StatusTimer, StatusClock) in its row.",
-      "props": [],
-      "slots": [],
-      "events": [],
-      "controlled": [],
-      "theme": null,
-      "seed": {
-        "slintProps": [],
-        "notes": "Slint StatusBar is a frame with no props; the app composes its parts (StatusButton, StatusPin, StatusZoom, StatusLanguage, StatusJobs, StatusTimer, StatusClock) in its row. Media StatusBar is its own frame (widgets.slint) with Media BarState wiring."
-      },
-      "snippets": {
-        "tsx": "<StatusBar />",
-        "slint": "StatusBar { }"
       },
       "stories": [],
       "examples": []
@@ -22737,6 +22562,938 @@
       },
       "stories": [],
       "examples": []
+    }
+  ],
+  "routes": [
+    {
+      "id": "overview/coverage",
+      "title": "Coverage",
+      "section": "overview"
+    },
+    {
+      "id": "overview/about",
+      "title": "About",
+      "section": "overview"
+    },
+    {
+      "id": "foundations/ramps",
+      "title": "Ramps",
+      "section": "foundations"
+    },
+    {
+      "id": "foundations/roles",
+      "title": "Roles",
+      "section": "foundations"
+    },
+    {
+      "id": "foundations/contrast",
+      "title": "Contrast",
+      "section": "foundations"
+    },
+    {
+      "id": "foundations/type",
+      "title": "Type",
+      "section": "foundations"
+    },
+    {
+      "id": "foundations/spacing",
+      "title": "Spacing",
+      "section": "foundations"
+    },
+    {
+      "id": "foundations/radius",
+      "title": "Radius",
+      "section": "foundations"
+    },
+    {
+      "id": "foundations/shadows",
+      "title": "Shadows",
+      "section": "foundations"
+    },
+    {
+      "id": "foundations/motion",
+      "title": "Motion",
+      "section": "foundations"
+    },
+    {
+      "id": "foundations/icons",
+      "title": "Icons",
+      "section": "foundations"
+    },
+    {
+      "id": "components/accordion",
+      "title": "Accordion",
+      "section": "components"
+    },
+    {
+      "id": "components/activity-feed",
+      "title": "ActivityFeed",
+      "section": "components"
+    },
+    {
+      "id": "components/aspect-ratio",
+      "title": "AspectRatio",
+      "section": "components"
+    },
+    {
+      "id": "components/attachment-grid",
+      "title": "AttachmentGrid",
+      "section": "components"
+    },
+    {
+      "id": "components/audio",
+      "title": "Audio",
+      "section": "components"
+    },
+    {
+      "id": "components/avatar",
+      "title": "Avatar",
+      "section": "components"
+    },
+    {
+      "id": "components/avatar-group",
+      "title": "AvatarGroup",
+      "section": "components"
+    },
+    {
+      "id": "components/badge",
+      "title": "Badge",
+      "section": "components"
+    },
+    {
+      "id": "components/banner",
+      "title": "Banner",
+      "section": "components"
+    },
+    {
+      "id": "components/breadcrumb",
+      "title": "Breadcrumb",
+      "section": "components"
+    },
+    {
+      "id": "components/browser-mockup",
+      "title": "BrowserMockup",
+      "section": "components"
+    },
+    {
+      "id": "components/button",
+      "title": "Button",
+      "section": "components"
+    },
+    {
+      "id": "components/calendar",
+      "title": "Calendar",
+      "section": "components"
+    },
+    {
+      "id": "components/callout",
+      "title": "Callout",
+      "section": "components"
+    },
+    {
+      "id": "components/card",
+      "title": "Card",
+      "section": "components"
+    },
+    {
+      "id": "components/carousel",
+      "title": "Carousel",
+      "section": "components"
+    },
+    {
+      "id": "components/chart",
+      "title": "Chart",
+      "section": "components"
+    },
+    {
+      "id": "components/chat",
+      "title": "Chat",
+      "section": "components"
+    },
+    {
+      "id": "components/chat-message",
+      "title": "ChatMessage",
+      "section": "components"
+    },
+    {
+      "id": "components/chat-messages",
+      "title": "ChatMessages",
+      "section": "components"
+    },
+    {
+      "id": "components/chat-palette",
+      "title": "ChatPalette",
+      "section": "components"
+    },
+    {
+      "id": "components/chat-prompt",
+      "title": "ChatPrompt",
+      "section": "components"
+    },
+    {
+      "id": "components/chat-prompt-submit",
+      "title": "ChatPromptSubmit",
+      "section": "components"
+    },
+    {
+      "id": "components/chat-reasoning",
+      "title": "ChatReasoning",
+      "section": "components"
+    },
+    {
+      "id": "components/chat-shimmer",
+      "title": "ChatShimmer",
+      "section": "components"
+    },
+    {
+      "id": "components/chat-tool",
+      "title": "ChatTool",
+      "section": "components"
+    },
+    {
+      "id": "components/checkbox",
+      "title": "Checkbox",
+      "section": "components"
+    },
+    {
+      "id": "components/checkbox-group",
+      "title": "CheckboxGroup",
+      "section": "components"
+    },
+    {
+      "id": "components/chip",
+      "title": "Chip",
+      "section": "components"
+    },
+    {
+      "id": "components/collapsible",
+      "title": "Collapsible",
+      "section": "components"
+    },
+    {
+      "id": "components/color-area",
+      "title": "ColorArea",
+      "section": "components"
+    },
+    {
+      "id": "components/color-field",
+      "title": "ColorField",
+      "section": "components"
+    },
+    {
+      "id": "components/color-picker",
+      "title": "ColorPicker",
+      "section": "components"
+    },
+    {
+      "id": "components/color-slider",
+      "title": "ColorSlider",
+      "section": "components"
+    },
+    {
+      "id": "components/command-palette",
+      "title": "CommandPalette",
+      "section": "components"
+    },
+    {
+      "id": "components/compare",
+      "title": "Compare",
+      "section": "components"
+    },
+    {
+      "id": "components/confirm",
+      "title": "Confirm",
+      "section": "components"
+    },
+    {
+      "id": "components/container",
+      "title": "Container",
+      "section": "components"
+    },
+    {
+      "id": "components/context-menu",
+      "title": "ContextMenu",
+      "section": "components"
+    },
+    {
+      "id": "components/copy-markdown",
+      "title": "CopyMarkdown",
+      "section": "components"
+    },
+    {
+      "id": "components/dashboard-group",
+      "title": "DashboardGroup",
+      "section": "components"
+    },
+    {
+      "id": "components/dashboard-navbar",
+      "title": "DashboardNavbar",
+      "section": "components"
+    },
+    {
+      "id": "components/dashboard-panel",
+      "title": "DashboardPanel",
+      "section": "components"
+    },
+    {
+      "id": "components/dashboard-resize-handle",
+      "title": "DashboardResizeHandle",
+      "section": "components"
+    },
+    {
+      "id": "components/dashboard-search",
+      "title": "DashboardSearch",
+      "section": "components"
+    },
+    {
+      "id": "components/dashboard-search-button",
+      "title": "DashboardSearchButton",
+      "section": "components"
+    },
+    {
+      "id": "components/dashboard-sidebar",
+      "title": "DashboardSidebar",
+      "section": "components"
+    },
+    {
+      "id": "components/dashboard-sidebar-collapse",
+      "title": "DashboardSidebarCollapse",
+      "section": "components"
+    },
+    {
+      "id": "components/dashboard-sidebar-toggle",
+      "title": "DashboardSidebarToggle",
+      "section": "components"
+    },
+    {
+      "id": "components/dashboard-toolbar",
+      "title": "DashboardToolbar",
+      "section": "components"
+    },
+    {
+      "id": "components/date",
+      "title": "Date",
+      "section": "components"
+    },
+    {
+      "id": "components/description-list",
+      "title": "DescriptionList",
+      "section": "components"
+    },
+    {
+      "id": "components/dock",
+      "title": "Dock",
+      "section": "components"
+    },
+    {
+      "id": "components/dropdown-menu",
+      "title": "DropdownMenu",
+      "section": "components"
+    },
+    {
+      "id": "components/editor",
+      "title": "Editor",
+      "section": "components"
+    },
+    {
+      "id": "components/empty",
+      "title": "Empty",
+      "section": "components"
+    },
+    {
+      "id": "components/error",
+      "title": "Error",
+      "section": "components"
+    },
+    {
+      "id": "components/error-boundary",
+      "title": "ErrorBoundary",
+      "section": "components"
+    },
+    {
+      "id": "components/field-group",
+      "title": "FieldGroup",
+      "section": "components"
+    },
+    {
+      "id": "components/fieldset",
+      "title": "Fieldset",
+      "section": "components"
+    },
+    {
+      "id": "components/file-tile",
+      "title": "FileTile",
+      "section": "components"
+    },
+    {
+      "id": "components/file-upload",
+      "title": "FileUpload",
+      "section": "components"
+    },
+    {
+      "id": "components/filter-bar",
+      "title": "FilterBar",
+      "section": "components"
+    },
+    {
+      "id": "components/floating-action",
+      "title": "FloatingAction",
+      "section": "components"
+    },
+    {
+      "id": "components/footer",
+      "title": "Footer",
+      "section": "components"
+    },
+    {
+      "id": "components/form",
+      "title": "Form",
+      "section": "components"
+    },
+    {
+      "id": "components/form-field",
+      "title": "FormField",
+      "section": "components"
+    },
+    {
+      "id": "components/gallery",
+      "title": "Gallery",
+      "section": "components"
+    },
+    {
+      "id": "components/gamepad",
+      "title": "Gamepad",
+      "section": "components"
+    },
+    {
+      "id": "components/grid",
+      "title": "Grid",
+      "section": "components"
+    },
+    {
+      "id": "components/handle",
+      "title": "Handle",
+      "section": "components"
+    },
+    {
+      "id": "components/header",
+      "title": "Header",
+      "section": "components"
+    },
+    {
+      "id": "components/heatmap",
+      "title": "Heatmap",
+      "section": "components"
+    },
+    {
+      "id": "components/hover-card",
+      "title": "HoverCard",
+      "section": "components"
+    },
+    {
+      "id": "components/icon",
+      "title": "Icon",
+      "section": "components"
+    },
+    {
+      "id": "components/image",
+      "title": "Image",
+      "section": "components"
+    },
+    {
+      "id": "components/image-viewer",
+      "title": "ImageViewer",
+      "section": "components"
+    },
+    {
+      "id": "components/input",
+      "title": "Input",
+      "section": "components"
+    },
+    {
+      "id": "components/input-date",
+      "title": "InputDate",
+      "section": "components"
+    },
+    {
+      "id": "components/input-menu",
+      "title": "InputMenu",
+      "section": "components"
+    },
+    {
+      "id": "components/input-number",
+      "title": "InputNumber",
+      "section": "components"
+    },
+    {
+      "id": "components/input-pin",
+      "title": "InputPin",
+      "section": "components"
+    },
+    {
+      "id": "components/input-rating",
+      "title": "InputRating",
+      "section": "components"
+    },
+    {
+      "id": "components/input-tags",
+      "title": "InputTags",
+      "section": "components"
+    },
+    {
+      "id": "components/input-time",
+      "title": "InputTime",
+      "section": "components"
+    },
+    {
+      "id": "components/kbd",
+      "title": "Kbd",
+      "section": "components"
+    },
+    {
+      "id": "components/keyboard",
+      "title": "Keyboard",
+      "section": "components"
+    },
+    {
+      "id": "components/knob",
+      "title": "Knob",
+      "section": "components"
+    },
+    {
+      "id": "components/label",
+      "title": "Label",
+      "section": "components"
+    },
+    {
+      "id": "components/layout-grid",
+      "title": "LayoutGrid",
+      "section": "components"
+    },
+    {
+      "id": "components/link",
+      "title": "Link",
+      "section": "components"
+    },
+    {
+      "id": "components/link-group",
+      "title": "LinkGroup",
+      "section": "components"
+    },
+    {
+      "id": "components/list",
+      "title": "List",
+      "section": "components"
+    },
+    {
+      "id": "components/listbox",
+      "title": "Listbox",
+      "section": "components"
+    },
+    {
+      "id": "components/locale-selector",
+      "title": "LocaleSelector",
+      "section": "components"
+    },
+    {
+      "id": "components/logo",
+      "title": "Logo",
+      "section": "components"
+    },
+    {
+      "id": "components/main",
+      "title": "Main",
+      "section": "components"
+    },
+    {
+      "id": "components/marquee",
+      "title": "Marquee",
+      "section": "components"
+    },
+    {
+      "id": "components/meter",
+      "title": "Meter",
+      "section": "components"
+    },
+    {
+      "id": "components/modal",
+      "title": "Modal",
+      "section": "components"
+    },
+    {
+      "id": "components/navigation-menu",
+      "title": "NavigationMenu",
+      "section": "components"
+    },
+    {
+      "id": "components/package-managers",
+      "title": "PackageManagers",
+      "section": "components"
+    },
+    {
+      "id": "components/page",
+      "title": "Page",
+      "section": "components"
+    },
+    {
+      "id": "components/page-aside",
+      "title": "PageAside",
+      "section": "components"
+    },
+    {
+      "id": "components/page-body",
+      "title": "PageBody",
+      "section": "components"
+    },
+    {
+      "id": "components/page-header",
+      "title": "PageHeader",
+      "section": "components"
+    },
+    {
+      "id": "components/page-section",
+      "title": "PageSection",
+      "section": "components"
+    },
+    {
+      "id": "components/page-state",
+      "title": "PageState",
+      "section": "components"
+    },
+    {
+      "id": "components/pagination",
+      "title": "Pagination",
+      "section": "components"
+    },
+    {
+      "id": "components/phone-mockup",
+      "title": "PhoneMockup",
+      "section": "components"
+    },
+    {
+      "id": "components/placeholder",
+      "title": "Placeholder",
+      "section": "components"
+    },
+    {
+      "id": "components/popover",
+      "title": "Popover",
+      "section": "components"
+    },
+    {
+      "id": "components/post",
+      "title": "Post",
+      "section": "components"
+    },
+    {
+      "id": "components/presence-dot",
+      "title": "PresenceDot",
+      "section": "components"
+    },
+    {
+      "id": "components/prev-next",
+      "title": "PrevNext",
+      "section": "components"
+    },
+    {
+      "id": "components/pricing-plan",
+      "title": "PricingPlan",
+      "section": "components"
+    },
+    {
+      "id": "components/pricing-table",
+      "title": "PricingTable",
+      "section": "components"
+    },
+    {
+      "id": "components/progress",
+      "title": "Progress",
+      "section": "components"
+    },
+    {
+      "id": "components/progress-ring",
+      "title": "ProgressRing",
+      "section": "components"
+    },
+    {
+      "id": "components/prose",
+      "title": "Prose",
+      "section": "components"
+    },
+    {
+      "id": "components/qr-code",
+      "title": "QrCode",
+      "section": "components"
+    },
+    {
+      "id": "components/quick-action",
+      "title": "QuickAction",
+      "section": "components"
+    },
+    {
+      "id": "components/quote",
+      "title": "Quote",
+      "section": "components"
+    },
+    {
+      "id": "components/radar-chart",
+      "title": "RadarChart",
+      "section": "components"
+    },
+    {
+      "id": "components/radio-group",
+      "title": "RadioGroup",
+      "section": "components"
+    },
+    {
+      "id": "components/rail",
+      "title": "Rail",
+      "section": "components"
+    },
+    {
+      "id": "components/rating",
+      "title": "Rating",
+      "section": "components"
+    },
+    {
+      "id": "components/route-announcer",
+      "title": "RouteAnnouncer",
+      "section": "components"
+    },
+    {
+      "id": "components/scroll-area",
+      "title": "ScrollArea",
+      "section": "components"
+    },
+    {
+      "id": "components/scroll-to-top",
+      "title": "ScrollToTop",
+      "section": "components"
+    },
+    {
+      "id": "components/search",
+      "title": "Search",
+      "section": "components"
+    },
+    {
+      "id": "components/search-dialog",
+      "title": "SearchDialog",
+      "section": "components"
+    },
+    {
+      "id": "components/section",
+      "title": "Section",
+      "section": "components"
+    },
+    {
+      "id": "components/select",
+      "title": "Select",
+      "section": "components"
+    },
+    {
+      "id": "components/separator",
+      "title": "Separator",
+      "section": "components"
+    },
+    {
+      "id": "components/settings-modal",
+      "title": "SettingsModal",
+      "section": "components"
+    },
+    {
+      "id": "components/settings-row",
+      "title": "SettingsRow",
+      "section": "components"
+    },
+    {
+      "id": "components/settings-section",
+      "title": "SettingsSection",
+      "section": "components"
+    },
+    {
+      "id": "components/share",
+      "title": "Share",
+      "section": "components"
+    },
+    {
+      "id": "components/shortcuts",
+      "title": "Shortcuts",
+      "section": "components"
+    },
+    {
+      "id": "components/shortcuts-dialog",
+      "title": "ShortcutsDialog",
+      "section": "components"
+    },
+    {
+      "id": "components/sidebar",
+      "title": "Sidebar",
+      "section": "components"
+    },
+    {
+      "id": "components/skeleton",
+      "title": "Skeleton",
+      "section": "components"
+    },
+    {
+      "id": "components/slideover",
+      "title": "Slideover",
+      "section": "components"
+    },
+    {
+      "id": "components/slider",
+      "title": "Slider",
+      "section": "components"
+    },
+    {
+      "id": "components/speed-dial",
+      "title": "SpeedDial",
+      "section": "components"
+    },
+    {
+      "id": "components/spinner",
+      "title": "Spinner",
+      "section": "components"
+    },
+    {
+      "id": "components/splitter",
+      "title": "Splitter",
+      "section": "components"
+    },
+    {
+      "id": "components/spoiler",
+      "title": "Spoiler",
+      "section": "components"
+    },
+    {
+      "id": "components/stat",
+      "title": "Stat",
+      "section": "components"
+    },
+    {
+      "id": "components/status-dot",
+      "title": "StatusDot",
+      "section": "components"
+    },
+    {
+      "id": "components/stepper",
+      "title": "Stepper",
+      "section": "components"
+    },
+    {
+      "id": "components/sticky-surface",
+      "title": "StickySurface",
+      "section": "components"
+    },
+    {
+      "id": "components/surround",
+      "title": "Surround",
+      "section": "components"
+    },
+    {
+      "id": "components/switch",
+      "title": "Switch",
+      "section": "components"
+    },
+    {
+      "id": "components/tab-bar",
+      "title": "TabBar",
+      "section": "components"
+    },
+    {
+      "id": "components/tab-strip",
+      "title": "TabStrip",
+      "section": "components"
+    },
+    {
+      "id": "components/table",
+      "title": "Table",
+      "section": "components"
+    },
+    {
+      "id": "components/table-of-contents",
+      "title": "TableOfContents",
+      "section": "components"
+    },
+    {
+      "id": "components/tabs",
+      "title": "Tabs",
+      "section": "components"
+    },
+    {
+      "id": "components/textarea",
+      "title": "Textarea",
+      "section": "components"
+    },
+    {
+      "id": "components/theme-selector",
+      "title": "ThemeSelector",
+      "section": "components"
+    },
+    {
+      "id": "components/tile",
+      "title": "Tile",
+      "section": "components"
+    },
+    {
+      "id": "components/timeline",
+      "title": "Timeline",
+      "section": "components"
+    },
+    {
+      "id": "components/toast",
+      "title": "Toast",
+      "section": "components"
+    },
+    {
+      "id": "components/toaster",
+      "title": "Toaster",
+      "section": "components"
+    },
+    {
+      "id": "components/toolbar",
+      "title": "Toolbar",
+      "section": "components"
+    },
+    {
+      "id": "components/tooltip",
+      "title": "Tooltip",
+      "section": "components"
+    },
+    {
+      "id": "components/tour",
+      "title": "Tour",
+      "section": "components"
+    },
+    {
+      "id": "components/tree",
+      "title": "Tree",
+      "section": "components"
+    },
+    {
+      "id": "components/user",
+      "title": "User",
+      "section": "components"
+    },
+    {
+      "id": "components/video",
+      "title": "Video",
+      "section": "components"
+    },
+    {
+      "id": "components/view-switcher",
+      "title": "ViewSwitcher",
+      "section": "components"
+    },
+    {
+      "id": "components/watermark",
+      "title": "Watermark",
+      "section": "components"
+    },
+    {
+      "id": "components/window-mockup",
+      "title": "WindowMockup",
+      "section": "components"
     }
   ],
   "layout": {

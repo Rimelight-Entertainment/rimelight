@@ -3456,6 +3456,40 @@ function docsSlintSnippet(c: SpecComponent): string {
 // The docs bundle text. `icons` and `tokens` are the parsed generated/icons.json and generated/tokens.json.
 // A component's `snippets` are the first variant of its first story (stories, 5.1). A component without a story keeps
 // the prop-based snippets until its tier moves to stories.
+// Every route of the two galleries that belongs to the component library (README 5.3): the overview pages, the foundations
+// pages and one page per spec component. Both galleries list exactly these ids; native adds its own shell and template
+// stories outside this list.
+export interface GalleryRoute {
+  id: string;
+  title: string;
+  section: "overview" | "foundations" | "components";
+}
+
+const PAGE_ROUTES: GalleryRoute[] = [
+  { id: "overview/coverage", title: "Coverage", section: "overview" },
+  { id: "overview/about", title: "About", section: "overview" },
+  { id: "foundations/ramps", title: "Ramps", section: "foundations" },
+  { id: "foundations/roles", title: "Roles", section: "foundations" },
+  { id: "foundations/contrast", title: "Contrast", section: "foundations" },
+  { id: "foundations/type", title: "Type", section: "foundations" },
+  { id: "foundations/spacing", title: "Spacing", section: "foundations" },
+  { id: "foundations/radius", title: "Radius", section: "foundations" },
+  { id: "foundations/shadows", title: "Shadows", section: "foundations" },
+  { id: "foundations/motion", title: "Motion", section: "foundations" },
+  { id: "foundations/icons", title: "Icons", section: "foundations" },
+];
+
+export function galleryRoutes(specDir: string): GalleryRoute[] {
+  return [
+    ...PAGE_ROUTES,
+    ...readSpecComponents(specDir).map((c) => ({
+      id: `components/${kebab(c.name)}`,
+      title: c.name,
+      section: "components" as const,
+    })),
+  ];
+}
+
 export function docsOutput(
   specDir: string,
   icons: any,
@@ -3495,6 +3529,7 @@ export function docsOutput(
     version,
     platforms: [...DOCS_PLATFORMS],
     components,
+    routes: galleryRoutes(specDir),
     layout: STORY_LAYOUT,
     stories,
     icons: {
@@ -4286,7 +4321,7 @@ function storyCode(
 }
 
 // crate/src/stories_data.rs: the Slint-side stories only (the ones with markup), in spec order.
-function storiesRust(list: ResolvedStory[]): string {
+function storiesRust(list: ResolvedStory[], routes: GalleryRoute[]): string {
   const stories = list.map((s) => {
     const variants = s.variants.map(
       (v) =>
@@ -4340,6 +4375,22 @@ function storiesRust(list: ResolvedStory[]): string {
     "",
     "pub const STORIES: &[Story] = &[",
     ...stories,
+    "];",
+    "",
+    "/// One route of the component library's galleries (the web and the native gallery list the same ids).",
+    "#[derive(Clone, Copy, Debug, PartialEq, Eq)]",
+    "pub struct Route {",
+    "    pub id: &'static str,",
+    "    pub title: &'static str,",
+    "    /// `overview`, `foundations` or `components`.",
+    "    pub section: &'static str,",
+    "}",
+    "",
+    "pub const ROUTES: &[Route] = &[",
+    ...routes.map(
+      (r) =>
+        `    Route { id: ${JSON.stringify(r.id)}, title: ${JSON.stringify(r.title)}, section: ${JSON.stringify(r.section)} },`,
+    ),
     "];",
     "",
   ].join("\n");
@@ -4416,7 +4467,7 @@ export function storiesOutput(specDir: string, root: any, enumsText: string): St
     files.set(`crate/ui/generated/stories/${kebab(s.component)}.slint`, storySlintStory(ctx, s));
     slintStories.push(s);
   }
-  files.set("crate/src/stories_data.rs", storiesRust(slintStories));
+  files.set("crate/src/stories_data.rs", storiesRust(slintStories, galleryRoutes(specDir)));
   files.set(
     "generated/stories.json",
     `${JSON.stringify({ $generated: STORY_HEADER, schema: 1, layout: STORY_LAYOUT, stories }, null, 2)}\n`,

@@ -99,7 +99,7 @@ export default function App(props: AppProps) {
     update({ variant: id });
   };
 
-  const foundationSlug = () => entry().id.slice("foundations/".length);
+  const foundationSlug = () => entry().id.split("/")[1] ?? "";
 
   return (
     <div class="gallery" data-chrome={state().chrome ? "on" : "off"}>
@@ -244,7 +244,7 @@ export default function App(props: AppProps) {
         <main class="gallery-main">
           <Show when={entry().id !== COVERAGE_ID} fallback={<Coverage onOpen={selectEntry} />}>
             <Show
-              when={entry().section === "foundations"}
+              when={entry().section === "foundations" || entry().section === "overview"}
               fallback={
                 <div class="gallery-workspace">
                   <Show when={state().chrome}>
