@@ -80,6 +80,143 @@
       "default": 0
     }
   ],
+  "slots": null,
+  "events": [
+    {
+      "name": "activated",
+      "args": [
+        {
+          "name": "index",
+          "type": "int"
+        }
+      ]
+    },
+    {
+      "name": "closed",
+      "args": [
+        {
+          "name": "index",
+          "type": "int"
+        }
+      ]
+    },
+    {
+      "name": "dragMoved",
+      "args": [
+        {
+          "name": "index",
+          "type": "int"
+        },
+        {
+          "name": "value",
+          "type": "float"
+        },
+        {
+          "name": "value2",
+          "type": "float"
+        }
+      ]
+    },
+    {
+      "name": "dragDropped",
+      "args": [
+        {
+          "name": "index",
+          "type": "int"
+        },
+        {
+          "name": "value",
+          "type": "float"
+        },
+        {
+          "name": "value2",
+          "type": "float"
+        }
+      ]
+    },
+    {
+      "name": "contextRequested",
+      "args": [
+        {
+          "name": "index",
+          "type": "int"
+        },
+        {
+          "name": "value",
+          "type": "float"
+        },
+        {
+          "name": "value2",
+          "type": "float"
+        }
+      ]
+    },
+    {
+      "name": "leaveRequested",
+      "args": [],
+      "description": "Escape on the strip: the owner moves the keyboard focus back to the content."
+    },
+    {
+      "name": "focusChanged",
+      "args": [
+        {
+          "name": "value",
+          "type": "bool"
+        },
+        {
+          "name": "index",
+          "type": "int"
+        }
+      ],
+      "description": "The strip's keyboard focus: whether it has it, and the focused tab (-1 when it has none)."
+    },
+    {
+      "name": "tipChanged",
+      "args": [
+        {
+          "name": "value",
+          "type": "bool"
+        },
+        {
+          "name": "value2",
+          "type": "string"
+        },
+        {
+          "name": "value3",
+          "type": "float"
+        },
+        {
+          "name": "value4",
+          "type": "float"
+        },
+        {
+          "name": "value5",
+          "type": "float"
+        },
+        {
+          "name": "value6",
+          "type": "float"
+        }
+      ],
+      "description": "The pinned tooltip to show (false to hide), its text and the tab's window rectangle in px."
+    }
+  ],
+  "controlled": [
+    {
+      "prop": "active",
+      "event": "updateActive",
+      "default": 0
+    },
+    {
+      "prop": "focusIndex",
+      "event": "updateFocusIndex",
+      "default": 0
+    }
+  ],
+  "parts": null,
+  "theme": {
+    "slots": ["root"]
+  },
   "seed": {
     "slintProps": [
       "tabs",

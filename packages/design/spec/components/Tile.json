@@ -43,6 +43,18 @@
       "default": ""
     }
   ],
+  "slots": null,
+  "events": [
+    {
+      "name": "clicked",
+      "args": []
+    }
+  ],
+  "controlled": null,
+  "parts": ["FileKindTile"],
+  "theme": {
+    "slots": ["root"]
+  },
   "seed": {
     "slintProps": ["icon", "title", "detail", "keys", "accent"],
     "notes": "Launch tile with a keyboard hint. Shared in rimelight_ui (WS4 ST4.2); Media uses this one."

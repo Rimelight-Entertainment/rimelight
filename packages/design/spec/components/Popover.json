@@ -76,6 +76,16 @@
       "description": "Panel content, placed inside the popup (`@children`)."
     }
   ],
+  "events": [
+    {
+      "name": "opened",
+      "args": []
+    },
+    {
+      "name": "closed",
+      "args": []
+    }
+  ],
   "controlled": [
     {
       "prop": "open",
@@ -83,6 +93,7 @@
       "default": false
     }
   ],
+  "parts": ["PopoverTrigger"],
   "theme": {
     "slots": ["root", "trigger", "content"],
     "base": {

@@ -23,6 +23,12 @@
       "description": "Controlled open state of the search dialog. Omit to let the component manage it."
     }
   ],
+  "slots": [
+    {
+      "name": "children",
+      "description": "Content of the component."
+    }
+  ],
   "events": [
     {
       "name": "updateOpen",

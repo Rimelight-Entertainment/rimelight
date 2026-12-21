@@ -47,6 +47,9 @@
       "description": "Content rendered in the trailing column. The column is only rendered when provided."
     }
   ],
+  "events": null,
+  "controlled": null,
+  "parts": null,
   "theme": {
     "slots": ["root", "leading", "center", "trailing"],
     "base": {

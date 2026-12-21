@@ -47,6 +47,9 @@
       "description": "Content of the trailing region (end edge). Used when `children` is not provided."
     }
   ],
+  "events": null,
+  "controlled": null,
+  "parts": null,
   "theme": {
     "slots": ["root", "leading", "trailing"],
     "base": {

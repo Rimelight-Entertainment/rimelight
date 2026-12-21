@@ -44,6 +44,9 @@
   "events": null,
   "controlled": null,
   "parts": null,
+  "theme": {
+    "slots": ["root"]
+  },
   "seed": {
     "slintProps": [],
     "notes": "New in 2026-12-10 (settings set, P1). Merges Media KeyRow with Personal ShortcutInfoRow."

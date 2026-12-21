@@ -50,6 +50,7 @@
       "description": "Content shown while open."
     }
   ],
+  "events": null,
   "controlled": [
     {
       "prop": "open",

@@ -48,6 +48,12 @@
       "tsType": "string | undefined"
     }
   ],
+  "slots": [
+    {
+      "name": "children",
+      "description": "Content of the component."
+    }
+  ],
   "events": [
     {
       "name": "updateValue",

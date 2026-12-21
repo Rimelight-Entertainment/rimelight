@@ -170,6 +170,7 @@
       "default": false
     }
   ],
+  "parts": null,
   "theme": {
     "slots": ["root", "actions", "cancelButton", "actionButton"],
     "base": {

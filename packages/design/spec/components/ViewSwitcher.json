@@ -55,6 +55,29 @@
       ]
     }
   ],
+  "slots": null,
+  "events": [
+    {
+      "name": "picked",
+      "args": [
+        {
+          "name": "index",
+          "type": "int"
+        }
+      ]
+    }
+  ],
+  "controlled": [
+    {
+      "prop": "active",
+      "event": "updateActive",
+      "default": 0
+    }
+  ],
+  "parts": null,
+  "theme": {
+    "slots": ["root"]
+  },
   "seed": {
     "slintProps": ["options", "active", "trigger-height", "accessible-name"],
     "notes": "Slint-only view picker."

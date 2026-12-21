@@ -104,6 +104,13 @@
       "description": "Called with the selected item before navigation."
     }
   ],
+  "controlled": [
+    {
+      "prop": "currentLocale",
+      "event": "updateValue",
+      "default": null
+    }
+  ],
   "parts": null,
   "theme": {
     "slots": ["root", "wrapper", "select"],

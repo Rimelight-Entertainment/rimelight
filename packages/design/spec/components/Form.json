@@ -67,6 +67,8 @@
       "description": "Fires on submit with each named control's value."
     }
   ],
+  "controlled": null,
+  "parts": null,
   "strings": [],
   "theme": {
     "slots": ["root"],

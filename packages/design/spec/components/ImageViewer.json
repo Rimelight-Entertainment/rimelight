@@ -28,6 +28,9 @@
   "controlled": null,
   "parts": null,
   "strings": ["image-viewer.close"],
+  "theme": {
+    "slots": ["root"]
+  },
   "seed": {
     "slintProps": [
       "images",

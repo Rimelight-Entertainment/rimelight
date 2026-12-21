@@ -185,6 +185,7 @@
     }
   ],
   "controlled": null,
+  "parts": ["BreadcrumbSegment"],
   "theme": {
     "slots": [
       "root",

@@ -23,6 +23,12 @@
       "description": "Icon name shown on the collapse button."
     }
   ],
+  "slots": [
+    {
+      "name": "children",
+      "description": "Content of the component."
+    }
+  ],
   "events": null,
   "controlled": null,
   "parts": null,

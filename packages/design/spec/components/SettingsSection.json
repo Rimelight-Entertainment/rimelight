@@ -38,6 +38,9 @@
   "events": null,
   "controlled": null,
   "parts": ["SettingsRow"],
+  "theme": {
+    "slots": ["root"]
+  },
   "seed": {
     "slintProps": [],
     "notes": "New in 2026-12-10 (settings set, P1). Media SettingsSection look: title in the heading type, detail in caption."

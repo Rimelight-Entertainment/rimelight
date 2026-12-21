@@ -122,6 +122,9 @@
       "part": "TimelineItem"
     }
   ],
+  "events": null,
+  "controlled": null,
+  "parts": null,
   "theme": {
     "slots": [
       "root",

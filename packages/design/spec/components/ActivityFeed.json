@@ -58,6 +58,19 @@
       ]
     }
   ],
+  "slots": null,
+  "events": [
+    {
+      "name": "loadMore",
+      "args": [],
+      "description": "Asks the caller for the next page. Fires on a click, Enter or Space on the button."
+    }
+  ],
+  "controlled": null,
+  "parts": null,
+  "theme": {
+    "slots": ["root"]
+  },
   "seed": {
     "slintProps": ["items", "has-more"],
     "notes": "Slint-only activity list with Load more."

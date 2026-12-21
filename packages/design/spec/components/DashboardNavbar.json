@@ -65,6 +65,7 @@
       "description": "Content rendered at the trailing edge, before the toggle when `side` is `\"right\"`."
     }
   ],
+  "events": null,
   "controlled": null,
   "parts": null,
   "theme": {

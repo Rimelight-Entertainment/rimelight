@@ -55,6 +55,7 @@
       "description": "Card content, placed inside the popup."
     }
   ],
+  "events": null,
   "controlled": [
     {
       "prop": "open",
@@ -62,6 +63,7 @@
       "default": false
     }
   ],
+  "parts": null,
   "theme": {
     "slots": ["root", "trigger", "label", "body"],
     "base": {

@@ -27,6 +27,18 @@
       "default": ""
     }
   ],
+  "slots": [
+    {
+      "name": "children",
+      "description": "Content of the component."
+    }
+  ],
+  "events": null,
+  "controlled": null,
+  "parts": null,
+  "theme": {
+    "slots": ["root"]
+  },
   "seed": {
     "slintProps": ["title", "description"],
     "notes": "Slint Section has no surface. Web page-section is a marketing section."

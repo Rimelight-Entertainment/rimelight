@@ -111,6 +111,7 @@
       "description": "Content rendered in the footer below the post body."
     }
   ],
+  "events": null,
   "controlled": null,
   "parts": null,
   "theme": {

@@ -36,6 +36,12 @@
       "description": "Whether the section is expanded. Controlled with `onUpdateOpen`."
     }
   ],
+  "slots": [
+    {
+      "name": "children",
+      "description": "Content of the component."
+    }
+  ],
   "events": [
     {
       "name": "updateOpen",

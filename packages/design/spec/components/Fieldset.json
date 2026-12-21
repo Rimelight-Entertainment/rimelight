@@ -35,6 +35,7 @@
       "description": "The grouped controls."
     }
   ],
+  "events": null,
   "controlled": null,
   "parts": null,
   "strings": [],

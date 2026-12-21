@@ -41,6 +41,7 @@
       "description": "Replaces the default drag handle. Only rendered when `resizable` is set."
     }
   ],
+  "events": null,
   "controlled": null,
   "parts": null,
   "theme": {

@@ -32,6 +32,13 @@
       "default": ""
     }
   ],
+  "slots": null,
+  "events": null,
+  "controlled": null,
+  "parts": null,
+  "theme": {
+    "slots": ["root"]
+  },
   "seed": {
     "slintProps": ["label", "tone", "accessible-name"],
     "notes": "Slint-only read-only status indicator."

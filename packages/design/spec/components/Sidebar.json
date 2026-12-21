@@ -148,6 +148,67 @@
       "description": "Custom footer content. @default undefined"
     }
   ],
+  "events": [
+    {
+      "name": "backClicked",
+      "args": []
+    },
+    {
+      "name": "projectFilterChanged",
+      "args": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "projectPicked",
+      "args": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "projectCreateRequested",
+      "args": []
+    },
+    {
+      "name": "activated",
+      "args": [
+        {
+          "name": "index",
+          "type": "int"
+        }
+      ]
+    },
+    {
+      "name": "openedInNewTab",
+      "args": [
+        {
+          "name": "index",
+          "type": "int"
+        }
+      ],
+      "description": "A page or conversation row was asked to open in a new tab: Ctrl+click (Cmd+click on macOS) or a middle-button click."
+    },
+    {
+      "name": "collapseClicked",
+      "args": []
+    },
+    {
+      "name": "toggled",
+      "args": [
+        {
+          "name": "index",
+          "type": "int"
+        }
+      ],
+      "description": "A collapsible row (heading, pinned or group) was clicked: the Rust side flips its expanded state and rebuilds the rows."
+    }
+  ],
   "controlled": null,
   "parts": null,
   "theme": {

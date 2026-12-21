@@ -70,6 +70,18 @@
       "default": "Try again"
     }
   ],
+  "slots": null,
+  "events": [
+    {
+      "name": "retry",
+      "args": []
+    }
+  ],
+  "controlled": null,
+  "parts": null,
+  "theme": {
+    "slots": ["root"]
+  },
   "seed": {
     "slintProps": [
       "state",

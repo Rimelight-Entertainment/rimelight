@@ -70,6 +70,29 @@
       ]
     }
   ],
+  "slots": null,
+  "events": [
+    {
+      "name": "activated",
+      "args": [
+        {
+          "name": "index",
+          "type": "int"
+        }
+      ]
+    }
+  ],
+  "controlled": [
+    {
+      "prop": "selected",
+      "event": "updateSelected",
+      "default": 0
+    }
+  ],
+  "parts": null,
+  "theme": {
+    "slots": ["root"]
+  },
   "seed": {
     "slintProps": ["items", "selected", "badges"],
     "notes": "Slint-only icon rail for app sections."

@@ -117,6 +117,7 @@
     }
   ],
   "controlled": null,
+  "parts": null,
   "theme": {
     "slots": [
       "root",

@@ -43,6 +43,7 @@
       "description": "Accessible name, for example 'Resize panels'."
     }
   ],
+  "slots": null,
   "events": [
     {
       "name": "dragStart",
@@ -62,6 +63,9 @@
   ],
   "controlled": null,
   "parts": null,
+  "theme": {
+    "slots": ["root"]
+  },
   "seed": {
     "slintProps": [],
     "notes": "New in 2026-12-10 (app audit P2). Slint: Splitter's handle is one Tab stop; Media's handles merge here."

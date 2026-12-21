@@ -54,6 +54,10 @@
       "default": false
     }
   ],
+  "parts": null,
+  "theme": {
+    "slots": ["root"]
+  },
   "seed": {
     "slintProps": [],
     "notes": "Web-only search dialog with results and an endpoint."

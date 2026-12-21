@@ -64,6 +64,7 @@
     }
   ],
   "slots": null,
+  "events": null,
   "controlled": null,
   "parts": null,
   "theme": {

@@ -50,6 +50,13 @@
       "description": "Empty hides the caption."
     }
   ],
+  "slots": null,
+  "events": null,
+  "controlled": null,
+  "parts": null,
+  "theme": {
+    "slots": ["root"]
+  },
   "seed": {
     "slintProps": ["label", "value", "delta", "direction", "caption"],
     "notes": "Slint-only KPI tile. Web Chart and Meter do not cover it."

@@ -47,6 +47,9 @@
       "description": "Attribution rendered below the quote as a `figcaption`. Not rendered when omitted."
     }
   ],
+  "events": null,
+  "controlled": null,
+  "parts": null,
   "theme": {
     "slots": ["root", "icon", "quote", "caption"],
     "base": {

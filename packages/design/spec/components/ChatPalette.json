@@ -24,6 +24,12 @@
       "tsType": "string | undefined"
     }
   ],
+  "slots": [
+    {
+      "name": "children",
+      "description": "Content of the component."
+    }
+  ],
   "events": null,
   "controlled": null,
   "parts": null,

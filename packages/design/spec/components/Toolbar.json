@@ -63,6 +63,29 @@
       ]
     }
   ],
+  "slots": null,
+  "events": [
+    {
+      "name": "activated",
+      "args": [
+        {
+          "name": "index",
+          "type": "int"
+        }
+      ]
+    }
+  ],
+  "controlled": [
+    {
+      "prop": "focusIndex",
+      "event": "updateFocusIndex",
+      "default": 0
+    }
+  ],
+  "parts": ["ToolbarRow", "ToolDivider"],
+  "theme": {
+    "slots": ["root"]
+  },
   "seed": {
     "slintProps": ["items", "focus-index", "accessible-name", "forced-state"],
     "notes": "Web is a slot container; Slint is roving-focus items with icon labels. The children-based bar (left and right split with a spacer) is ToolbarRow in the same Slint file; Media uses ToolbarRow from rimelight_ui."

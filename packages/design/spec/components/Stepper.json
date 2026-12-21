@@ -129,6 +129,7 @@
       "default": ""
     }
   ],
+  "parts": null,
   "theme": {
     "slots": [
       "root",

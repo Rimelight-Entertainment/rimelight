@@ -25,6 +25,12 @@
       "description": "Speaker of the message. Drives alignment and styling."
     }
   ],
+  "slots": [
+    {
+      "name": "children",
+      "description": "Content of the component."
+    }
+  ],
   "events": null,
   "controlled": null,
   "parts": null,

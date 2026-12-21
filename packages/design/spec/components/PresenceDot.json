@@ -33,6 +33,13 @@
       "default": ""
     }
   ],
+  "slots": null,
+  "events": null,
+  "controlled": null,
+  "parts": null,
+  "theme": {
+    "slots": ["root"]
+  },
   "seed": {
     "slintProps": ["presence", "accessible-name"],
     "notes": "Slint-only. Same presence states as Avatar."

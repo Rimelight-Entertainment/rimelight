@@ -83,6 +83,24 @@
       ]
     }
   ],
+  "slots": null,
+  "events": [
+    {
+      "name": "itemPicked",
+      "args": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "description": "Fired when an item is picked. The menu closes in the markup."
+    }
+  ],
+  "controlled": null,
+  "parts": null,
+  "theme": {
+    "slots": ["root"]
+  },
   "seed": {
     "slintProps": ["categories", "item-count", "open-request"],
     "notes": "Slint-only quick-action launcher for Space."

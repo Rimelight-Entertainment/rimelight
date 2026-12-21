@@ -81,6 +81,9 @@
     }
   ],
   "parts": ["SettingsSection", "SettingsRow"],
+  "theme": {
+    "slots": ["root"]
+  },
   "seed": {
     "slintProps": [],
     "notes": "New in 2026-12-10 (settings set, P1). Media SettingsModal and Personal SettingsModal merge here."

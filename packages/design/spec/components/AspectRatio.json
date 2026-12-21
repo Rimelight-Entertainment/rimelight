@@ -23,6 +23,12 @@
       "description": "The aspect ratio fraction/decimal (e.g. 16/9, 4/3, 1). Non-finite or non-positive values fall back to 1 (square)."
     }
   ],
+  "slots": [
+    {
+      "name": "children",
+      "description": "Content of the component."
+    }
+  ],
   "events": null,
   "controlled": null,
   "parts": null,

@@ -109,6 +109,7 @@
       "description": "Covers the card in place of the other regions."
     }
   ],
+  "events": null,
   "controlled": null,
   "parts": null,
   "theme": {

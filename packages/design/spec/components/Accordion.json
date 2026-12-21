@@ -157,6 +157,7 @@
       "default": []
     }
   ],
+  "parts": null,
   "theme": {
     "slots": ["root", "item", "trigger", "body", "leadingIcon", "trailingIcon", "label"],
     "base": {

@@ -62,6 +62,42 @@
       ]
     }
   ],
+  "slots": null,
+  "events": [
+    {
+      "name": "queryChanged",
+      "args": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "chipRemoved",
+      "args": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "cleared",
+      "args": []
+    }
+  ],
+  "controlled": [
+    {
+      "prop": "query",
+      "event": "updateQuery",
+      "default": ""
+    }
+  ],
+  "parts": null,
+  "theme": {
+    "slots": ["root"]
+  },
   "seed": {
     "slintProps": ["query", "chips", "placeholder", "search-label", "clear-all-label"],
     "notes": "Slint-only search with removable filter chips."

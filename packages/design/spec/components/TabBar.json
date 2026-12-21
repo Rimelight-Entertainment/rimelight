@@ -27,6 +27,23 @@
       "default": -1
     }
   ],
+  "slots": null,
+  "events": [
+    {
+      "name": "activated",
+      "args": [
+        {
+          "name": "index",
+          "type": "int"
+        }
+      ]
+    }
+  ],
+  "controlled": null,
+  "parts": null,
+  "theme": {
+    "slots": ["root"]
+  },
   "seed": {
     "slintProps": ["items", "selected"],
     "notes": "Slint-only bar of tabs."

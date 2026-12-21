@@ -90,6 +90,20 @@
       "description": "Per-slot class overrides, merged over the theme. On Slint, the `SeparatorUi` struct of strings, one per theme slot."
     }
   ],
+  "slots": [
+    {
+      "name": "children",
+      "description": "Content of the component."
+    },
+    {
+      "name": "avatar",
+      "description": "Visual divider, optionally carrying a label, icon, or avatar. / export type RLSeparatorProps = InferThemeProps<typeof RLSeparatorTheme> & { /** Whether to treat as purely decorative (hides from accessibility tree). / decorative?: boolean | undefined; /** Text rendered in the middle of the separator. / label?: string | undefined; /** Icon name rendered in the middle of the separator. / icon?: string | undefined; /** Avatar props, or an image URL, rendered in the middle of the separator. / avatar?: RLAvatarProps | string | undefined; /** Replaces the avatar with custom JSX."
+    },
+    {
+      "name": "icon",
+      "description": "Visual divider, optionally carrying a label, icon, or avatar. / export type RLSeparatorProps = InferThemeProps<typeof RLSeparatorTheme> & { /** Whether to treat as purely decorative (hides from accessibility tree). / decorative?: boolean | undefined; /** Text rendered in the middle of the separator. / label?: string | undefined; /** Icon name rendered in the middle of the separator. / icon?: string | undefined; /** Avatar props, or an image URL, rendered in the middle of the separator. / avatar?: RLAvatarProps | string | undefined; /** Replaces the avatar with custom JSX. / avatarSlot?: SlotRenderer; /** Replaces the icon with custom JSX."
+    }
+  ],
   "events": null,
   "controlled": null,
   "parts": null,
