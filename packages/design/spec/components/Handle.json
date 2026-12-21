@@ -64,7 +64,33 @@
   "controlled": null,
   "parts": null,
   "theme": {
-    "slots": ["root"]
+    "slots": ["root"],
+    "base": {
+      "root": "shrink-0 rounded-full bg-muted"
+    },
+    "variants": {
+      "size": {
+        "xs": {
+          "root": "size-1"
+        },
+        "sm": {
+          "root": "size-1.5"
+        },
+        "md": {
+          "root": "size-2"
+        },
+        "lg": {
+          "root": "size-3"
+        },
+        "xl": {
+          "root": "size-4"
+        }
+      }
+    },
+    "compoundVariants": [],
+    "defaultVariants": {
+      "size": "md"
+    }
   },
   "seed": {
     "slintProps": [],

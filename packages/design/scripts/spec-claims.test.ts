@@ -108,3 +108,68 @@ describe("spec claims (web)", () => {
     expect(extra, `stories without a component: ${extra.join(", ")}`).toEqual([]);
   });
 });
+
+// A section of a component spec is present (a non-empty list or object), none by design (`null`), or missing (key absent).
+// The Coverage table shows them as a check, a blank and a cross; the API page both galleries draw must hold the content only
+// where the cell is a check.
+describe("spec sections (both galleries)", () => {
+  const sections = ["props", "slots", "events", "controlled", "parts", "theme"] as const;
+  const api = readJson(join(designDir, "generated", "api.json"));
+  const columns: string[] = api.coverage.columns.map((c: { id: string }) => c.id);
+  const rows = new Map<string, any>(api.coverage.rows.map((r: any) => [r.id, r]));
+  const pages = new Map<string, any>(api.pages.map((p: any) => [p.id, p]));
+  const expectedMark = (value: unknown): "yes" | "no" | "na" =>
+    value === undefined ? "no" : value === null ? "na" : "yes";
+  const filled = (value: unknown): boolean =>
+    Array.isArray(value) ? value.length > 0 : value !== null && typeof value === "object";
+
+  it("no section is an empty list", () => {
+    const problems: string[] = [];
+    for (const c of components)
+      for (const s of sections)
+        if (Array.isArray(c[s]) && c[s].length === 0)
+          problems.push(`${c.name}: ${s} is [] (use null for none by design)`);
+    expect(problems, problems.join("\n")).toEqual([]);
+  });
+
+  it("each Coverage cell matches the spec: present, none by design, or missing", () => {
+    const problems: string[] = [];
+    for (const c of components) {
+      const row = rows.get(`components/${kebab(c.name)}`);
+      for (const s of sections) {
+        const cell = row?.cells[columns.indexOf(s)];
+        const want = expectedMark(c[s]);
+        if (cell !== want) problems.push(`${c.name}: ${s} shows ${cell}, the spec says ${want}`);
+      }
+    }
+    expect(problems, problems.join("\n")).toEqual([]);
+  });
+
+  it("the API page has the section's content exactly where its cell is a check", () => {
+    const problems: string[] = [];
+    for (const c of components) {
+      const page = pages.get(`components/${kebab(c.name)}`);
+      for (const s of sections) {
+        const has = filled(page?.[s]);
+        const mark = expectedMark(c[s]);
+        if (has !== (mark === "yes"))
+          problems.push(
+            `${c.name}: ${s} is ${mark} in the spec but the API page ${has ? "has" : "lacks"} it`,
+          );
+      }
+    }
+    expect(problems, problems.join("\n")).toEqual([]);
+  });
+
+  it("a row is filed under section exactly when a section cell is a cross", () => {
+    const problems: string[] = [];
+    for (const row of rows.values()) {
+      const cross = sections.some((s) => row.cells[columns.indexOf(s)] === "no");
+      if (row.missing.includes("section") !== cross)
+        problems.push(
+          `${row.name}: ${cross ? "has a section cross" : "has none"} but missing is ${JSON.stringify(row.missing)}`,
+        );
+    }
+    expect(problems, problems.join("\n")).toEqual([]);
+  });
+});

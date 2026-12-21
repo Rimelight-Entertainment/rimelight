@@ -636,6 +636,9 @@ Tests cover what can be verified without looking:
   test (`packages/design/scripts/spec-claims.test.ts`) checks the web paths, the story file and the route; the native test
   (`spec_claims_exist_on_slint` in `packages/gallery/tests/catalogue.rs`) checks the Slint paths, the registry entry and the
   story markup. Each lists every missing thing. `generate.ts` does not read the other repository.
+- **Sections:** the same test file checks that no section is `[]`, that each Coverage cell for props, slots, events, controlled,
+  parts and theme is a check, a blank or a cross exactly as the spec says (present, `null`, missing), and that the API page both
+  galleries draw holds the content only where the cell is a check.
 - **Order:** the keys of every spec file are in one order (SCHEMA.md "Key order"); `generate.ts` fails when a file is out of order.
 - **Coverage table:** one list, `coverage` in `generated/api.json`, drawn as it is by both galleries (below).
 - **Tokens and themes:** both sides are generated from `tokens.json` and the spec themes; `node generate.ts --check`

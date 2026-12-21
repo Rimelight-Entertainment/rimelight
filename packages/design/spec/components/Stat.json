@@ -17,7 +17,7 @@
   "description": "Slint-only KPI tile.",
   "types": [
     {
-      "name": "DeltaDirection",
+      "name": "DeltaTrend",
       "enum": ["up", "down", "flat"]
     }
   ],
@@ -39,8 +39,8 @@
       "description": "Empty hides the delta row."
     },
     {
-      "name": "direction",
-      "type": "DeltaDirection",
+      "name": "trend",
+      "type": "DeltaTrend",
       "default": "flat"
     },
     {
@@ -58,7 +58,7 @@
     "slots": ["root"]
   },
   "seed": {
-    "slintProps": ["label", "value", "delta", "direction", "caption"],
+    "slintProps": ["label", "value", "delta", "trend", "caption"],
     "notes": "Slint-only KPI tile. Web Chart and Meter do not cover it."
   }
 }

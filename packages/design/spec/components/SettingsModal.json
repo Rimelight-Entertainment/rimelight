@@ -82,7 +82,30 @@
   ],
   "parts": ["SettingsSection", "SettingsRow"],
   "theme": {
-    "slots": ["root"]
+    "slots": ["root"],
+    "base": {
+      "root": "w-full"
+    },
+    "variants": {
+      "size": {
+        "sm": {
+          "root": "max-w-sm"
+        },
+        "md": {
+          "root": "max-w-md"
+        },
+        "lg": {
+          "root": "max-w-lg"
+        },
+        "xl": {
+          "root": "max-w-xl"
+        }
+      }
+    },
+    "compoundVariants": [],
+    "defaultVariants": {
+      "size": "lg"
+    }
   },
   "seed": {
     "slintProps": [],
