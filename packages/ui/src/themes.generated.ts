@@ -2454,7 +2454,21 @@ export const RLGridTheme = defineTheme("grid", {
   compoundVariants: [],
   defaultVariants: { cols: 2, gap: "md", stagger: false },
 });
-export const RLHandleTheme = defineTheme("handle", { slots: ["root"] });
+export const RLHandleTheme = defineTheme("handle", {
+  slots: ["root"],
+  base: { root: "shrink-0 rounded-full bg-muted" },
+  variants: {
+    size: {
+      xs: { root: "size-1" },
+      sm: { root: "size-1.5" },
+      md: { root: "size-2" },
+      lg: { root: "size-3" },
+      xl: { root: "size-4" },
+    },
+  },
+  compoundVariants: [],
+  defaultVariants: { size: "md" },
+});
 export const RLHeaderTheme = defineTheme("header", {
   slots: ["root", "content", "container", "leading", "center", "trailing"],
   base: {
@@ -3896,7 +3910,20 @@ export const RLSeparatorTheme = defineTheme("separator", {
     position: "center",
   },
 });
-export const RLSettingsModalTheme = defineTheme("settings-modal", { slots: ["root"] });
+export const RLSettingsModalTheme = defineTheme("settings-modal", {
+  slots: ["root"],
+  base: { root: "w-full" },
+  variants: {
+    size: {
+      sm: { root: "max-w-sm" },
+      md: { root: "max-w-md" },
+      lg: { root: "max-w-lg" },
+      xl: { root: "max-w-xl" },
+    },
+  },
+  compoundVariants: [],
+  defaultVariants: { size: "lg" },
+});
 export const RLSettingsRowTheme = defineTheme("settings-row", { slots: ["root"] });
 export const RLSettingsSectionTheme = defineTheme("settings-section", { slots: ["root"] });
 export const RLShareTheme = defineTheme("share", {

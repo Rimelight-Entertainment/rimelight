@@ -259,6 +259,10 @@
   "banner": {
     "close": "Dispensar banner"
   },
+  "heatmap": {
+    "done": "Concluído",
+    "notDone": "Não concluído"
+  },
   "callout": {
     "close": "Dispensar aviso"
   },

@@ -5,7 +5,7 @@
  */
 /**
  */
-export type DeltaDirection = "up" | "down" | "flat";
+export type DeltaTrend = "up" | "down" | "flat";
 
 export interface StatProps {
   /**
@@ -24,7 +24,7 @@ export interface StatProps {
   /**
    * @default "flat"
    */
-  direction?: DeltaDirection | undefined;
+  trend?: DeltaTrend | undefined;
   /**
    * Empty hides the caption.
    * @default ""

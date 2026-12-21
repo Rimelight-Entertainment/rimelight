@@ -2,6 +2,7 @@ import type { Component } from "solid-js";
 import { For } from "solid-js";
 import type { RLHeatmapProps } from "./heatmap.types";
 import { RLHeatmapTheme } from "../../themes.generated";
+import { uiT } from "../../locale";
 import { RLButton } from "../button/RLButton";
 
 const OMIT_KEYS = ["weeks", "onPicked"] as const;
@@ -18,7 +19,7 @@ export const RLHeatmap: Component<RLHeatmapProps> = (props) => {
           <div class={classes().row} data-slot="row" data-part="row">
             <For each={week.days ?? []}>
               {(day) => {
-                const label = `${day.date ?? ""}: ${day.done ? "Completed" : "Not completed"}`;
+                const label = `${day.date ?? ""}: ${uiT(day.done ? "heatmap.done" : "heatmap.notDone")}`;
                 return (
                   <RLButton
                     variant="unstyled"

@@ -8831,10 +8831,32 @@ export const componentMeta: ComponentMetaMap = {
     emits: [],
     theme: {
       slots: ["root"],
-      base: {},
-      variants: {},
+      base: {
+        root: "shrink-0 rounded-full bg-muted",
+      },
+      variants: {
+        size: {
+          xs: {
+            root: "size-1",
+          },
+          sm: {
+            root: "size-1.5",
+          },
+          md: {
+            root: "size-2",
+          },
+          lg: {
+            root: "size-3",
+          },
+          xl: {
+            root: "size-4",
+          },
+        },
+      },
       compoundVariants: [],
-      defaultVariants: {},
+      defaultVariants: {
+        size: "md",
+      },
     },
   },
   header: {
@@ -15092,10 +15114,29 @@ export const componentMeta: ComponentMetaMap = {
     emits: [],
     theme: {
       slots: ["root"],
-      base: {},
-      variants: {},
+      base: {
+        root: "w-full",
+      },
+      variants: {
+        size: {
+          sm: {
+            root: "max-w-sm",
+          },
+          md: {
+            root: "max-w-md",
+          },
+          lg: {
+            root: "max-w-lg",
+          },
+          xl: {
+            root: "max-w-xl",
+          },
+        },
+      },
       compoundVariants: [],
-      defaultVariants: {},
+      defaultVariants: {
+        size: "lg",
+      },
     },
   },
   "settings-row": {
@@ -16120,8 +16161,8 @@ export const componentMeta: ComponentMetaMap = {
         default: '""',
       },
       {
-        name: "direction",
-        type: "DeltaDirection | undefined",
+        name: "trend",
+        type: "DeltaTrend | undefined",
         required: false,
         description: "",
         default: '"flat"',

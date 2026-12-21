@@ -259,6 +259,10 @@
   "banner": {
     "close": "Descartar banner"
   },
+  "heatmap": {
+    "done": "Completado",
+    "notDone": "No completado"
+  },
   "callout": {
     "close": "Descartar aviso"
   },
