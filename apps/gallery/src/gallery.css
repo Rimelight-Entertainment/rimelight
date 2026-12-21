@@ -18,33 +18,16 @@ body {
   flex-direction: column;
 }
 
-.gallery-toolbar {
-  position: sticky;
-  top: 0;
-  z-index: 10;
+/* The toolbar is an RLHeader; its controls sit in one wrapping row. */
+.gallery-controls {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px 16px;
-  padding: 10px 16px;
-  background: var(--rl-color-surface-base, #fff);
-  border-bottom: 1px solid var(--rl-color-border-subtle, #d9d9de);
-  font-size: 13px;
+  gap: 8px 12px;
 }
 
-.gallery-brand {
-  font-weight: 600;
-}
-
-.gallery-field {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.gallery-select,
-.gallery-input,
-.gallery-textarea {
+/* The Coverage page (story.tsx) still uses these native controls. */
+.gallery-select {
   font: inherit;
   color: inherit;
   background: var(--rl-color-surface-base, #fff);
@@ -53,90 +36,22 @@ body {
   padding: 4px 6px;
 }
 
-.gallery-textarea {
-  width: 100%;
-  box-sizing: border-box;
-  font-family: var(--rl-font-mono, monospace);
-  font-size: 12px;
-}
-
-.gallery-button {
-  font: inherit;
-  font-size: 12px;
-  padding: 4px 8px;
-  border: 1px solid var(--rl-color-border-input, #b8b8c0);
-  border-radius: var(--rl-radius-control, 6px);
-  background: var(--rl-color-surface-base, #fff);
-  color: inherit;
-  cursor: pointer;
-}
-
-.gallery-link {
-  color: var(--rl-color-accent-default, #0d7fff);
-  background: none;
-  border: 0;
-  padding: 0;
-  font: inherit;
-  cursor: pointer;
-  text-decoration: underline;
-}
-
 .gallery-muted,
 .gallery-caption {
   color: var(--rl-color-text-muted, #5c5c66);
   font-size: 12px;
 }
 
-.gallery-error {
-  color: var(--rl-color-status-danger-text, #b42318);
-  font-size: 12px;
-  margin: 4px 0 0;
-}
-
 .gallery-body {
   display: grid;
-  grid-template-columns: 220px minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1fr);
   flex: 1;
 }
 
-.gallery-sidebar {
-  padding: 12px;
-  border-right: 1px solid var(--rl-color-border-subtle, #d9d9de);
-  background: var(--rl-color-surface-base, #fff);
-  overflow-y: auto;
-}
-
 .gallery-section {
-  margin-bottom: 16px;
-}
-
-.gallery-section-title {
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--rl-color-text-muted, #5c5c66);
-  margin: 0 0 6px;
-}
-
-.gallery-nav-item {
-  display: block;
-  width: 100%;
-  text-align: left;
-  font: inherit;
-  font-size: 13px;
-  padding: 5px 8px;
-  border: 0;
-  border-radius: var(--rl-radius-control, 6px);
-  background: none;
-  color: inherit;
-  cursor: pointer;
-}
-
-.gallery-nav-item[aria-current="page"],
-.gallery-tab[aria-pressed="true"],
-.gallery-tab[aria-selected="true"] {
-  background: var(--rl-color-accent-fill, #1659c4);
-  color: var(--rl-color-text-on-accent, #fff);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
 .gallery-main {
@@ -163,22 +78,10 @@ body {
   margin: 0;
 }
 
-.gallery-variants,
-.gallery-tabs {
+.gallery-variants {
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
-}
-
-.gallery-tab {
-  font: inherit;
-  font-size: 12px;
-  padding: 4px 10px;
-  border: 1px solid var(--rl-color-border-input, #b8b8c0);
-  border-radius: 999px;
-  background: var(--rl-color-surface-base, #fff);
-  color: inherit;
-  cursor: pointer;
 }
 
 .gallery-stage-row {
@@ -356,11 +259,6 @@ body {
   align-items: center;
 }
 
-.gallery-prop-name {
-  font-family: var(--rl-font-mono, monospace);
-  font-size: 12px;
-}
-
 .gallery-json {
   display: flex;
   flex-direction: column;
@@ -511,64 +409,19 @@ body {
 
 /* ---------- API pages, coverage and the sidebar's component filter ---------- */
 
-.gallery-nav-filter {
-  width: 100%;
-  box-sizing: border-box;
-  font: inherit;
-  font-size: 13px;
-  padding: 4px 8px;
-  margin-bottom: 6px;
-  border: 1px solid var(--rl-color-border-subtle, #d9d9de);
-  border-radius: var(--rl-radius-control, 6px);
-  background: transparent;
-  color: inherit;
-}
-
-.gallery-nav-check {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 12px;
-  margin-bottom: 6px;
-  color: var(--rl-color-text-muted, #5c5c66);
-}
-
-.gallery-nav-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
+/* The two platform dots of a sidebar item are RLBadge pills; this only lays them out. */
 .gallery-nav-dots {
   display: inline-flex;
   gap: 3px;
   flex: none;
 }
 
-.gallery-nav-dots i,
 .gallery-chip[data-status]::before {
   display: inline-block;
   width: 8px;
   height: 8px;
   border-radius: 50%;
   background: var(--rl-color-text-muted, #5c5c66);
-}
-
-.gallery-nav-dots i[data-status="done"] {
-  background: var(--rl-color-success-fill, #1a7f37);
-}
-
-.gallery-nav-dots i[data-status="in-progress"] {
-  background: var(--rl-color-warning-fill, #b8860b);
-}
-
-.gallery-nav-dots i[data-status="planned"] {
-  background: var(--rl-color-error-fill, #cf222e);
-}
-
-.gallery-nav-dots i[data-status="excluded"] {
-  opacity: 0.35;
 }
 
 .gallery-chip {

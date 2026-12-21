@@ -1,4 +1,10 @@
 import { For, Show, createMemo, createSignal } from "solid-js";
+import { RLButton } from "@rimelight/ui/components/button/RLButton.tsx";
+import { RLCheckbox } from "@rimelight/ui/components/checkbox/RLCheckbox.tsx";
+import { RLInput } from "@rimelight/ui/components/input/RLInput.tsx";
+import { RLLabel } from "@rimelight/ui/components/label/RLLabel.tsx";
+import { RLSelect } from "@rimelight/ui/components/select/RLSelect.tsx";
+import { RLTextarea } from "@rimelight/ui/components/textarea/RLTextarea.tsx";
 import {
   PALETTES,
   SIZES,
@@ -91,12 +97,12 @@ export function PropsPanel(props: PropsPanelProps) {
       <header class="gallery-props-head">
         <h2>Props</h2>
         <Show when={Object.keys(props.overrides()).length > 0}>
-          <button type="button" class="gallery-button" onClick={() => props.onResetAll()}>
+          <RLButton variant="outline" size="xs" onClick={() => props.onResetAll()}>
             Reset all
-          </button>
+          </RLButton>
         </Show>
       </header>
-      <Show when={spec()} fallback={<p class="gallery-muted">This page has no component spec.</p>}>
+      <Show when={spec()} fallback={<RLLabel size="xs">This page has no component spec.</RLLabel>}>
         <For each={rows()}>
           {(prop) => (
             <PropRow
@@ -125,13 +131,11 @@ function PropRow(props: PropRowProps) {
   return (
     <div class="gallery-prop">
       <div class="gallery-prop-head">
-        <label class="gallery-prop-name" title={props.prop.description ?? ""}>
-          {props.prop.name}
-        </label>
+        <RLLabel title={props.prop.description ?? ""}>{props.prop.name}</RLLabel>
         <Show when={props.overridden()}>
-          <button type="button" class="gallery-link" onClick={() => props.onReset()}>
+          <RLButton variant="link" size="xs" onClick={() => props.onReset()}>
             reset
-          </button>
+          </RLButton>
         </Show>
       </div>
       <PropControl
@@ -170,12 +174,10 @@ function PropControl(props: PropControlProps) {
       when={kind() === "bool"}
       fallback={<OtherControl {...props} kind={kind()} options={options()} />}
     >
-      <input
-        type="checkbox"
+      <RLCheckbox
+        size="sm"
         checked={Boolean(props.value())}
-        onChange={(event: Event) =>
-          props.onChange((event.currentTarget as HTMLInputElement).checked)
-        }
+        onUpdateChecked={(checked) => props.onChange(checked)}
       />
     </Show>
   );
@@ -187,23 +189,20 @@ function OtherControl(props: PropControlProps & { kind: ControlKind; options: st
       <Show
         when={props.kind === "text" || props.kind === "number"}
         fallback={
-          <select
-            class="gallery-select"
+          <RLSelect
+            size="sm"
+            items={props.options}
             value={displayText(props.value())}
-            onChange={(event: Event) =>
-              props.onChange((event.currentTarget as HTMLSelectElement).value)
-            }
-          >
-            <For each={props.options}>{(option) => <option value={option}>{option}</option>}</For>
-          </select>
+            onChange={(event) => props.onChange(event.currentTarget.value)}
+          />
         }
       >
-        <input
-          class="gallery-input"
+        <RLInput
+          size="sm"
           type={props.kind === "number" ? "number" : "text"}
           value={displayText(props.value())}
-          onInput={(event: Event) => {
-            const raw = (event.currentTarget as HTMLInputElement).value;
+          onInput={(event: InputEvent & { currentTarget: HTMLInputElement }) => {
+            const raw = event.currentTarget.value;
             if (props.kind === "text") props.onChange(raw);
             else if (raw !== "" && Number.isFinite(Number(raw))) props.onChange(Number(raw));
           }}
@@ -222,13 +221,11 @@ function JsonControl(props: PropControlProps) {
 
   return (
     <div class="gallery-json">
-      <textarea
-        class="gallery-textarea"
+      <RLTextarea
+        size="sm"
         rows={4}
-        spellcheck={false}
         value={shown()}
-        onInput={(event: Event) => {
-          const raw = (event.currentTarget as HTMLTextAreaElement).value;
+        onUpdateValue={(raw) => {
           setText(raw);
           try {
             const parsed: unknown = JSON.parse(raw);
@@ -239,7 +236,7 @@ function JsonControl(props: PropControlProps) {
           }
         }}
       />
-      <Show when={error()}>{(message) => <p class="gallery-error">{message()}</p>}</Show>
+      <Show when={error()}>{(message) => <RLLabel size="xs">{message()}</RLLabel>}</Show>
     </div>
   );
 }

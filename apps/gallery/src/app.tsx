@@ -1,4 +1,13 @@
 import { For, Show, createMemo, createSignal } from "solid-js";
+import { RLBadge } from "@rimelight/ui/components/badge/RLBadge.tsx";
+import { RLButton } from "@rimelight/ui/components/button/RLButton.tsx";
+import { RLCheckbox } from "@rimelight/ui/components/checkbox/RLCheckbox.tsx";
+import { RLHeader } from "@rimelight/ui/components/header/RLHeader.tsx";
+import { RLInput } from "@rimelight/ui/components/input/RLInput.tsx";
+import { RLLabel } from "@rimelight/ui/components/label/RLLabel.tsx";
+import { RLSelect } from "@rimelight/ui/components/select/RLSelect.tsx";
+import { RLSidebar } from "@rimelight/ui/components/sidebar/RLSidebar.tsx";
+import { RLSlider } from "@rimelight/ui/components/slider/RLSlider.tsx";
 import { Foundation } from "./foundations.tsx";
 import {
   COVERAGE_ID,
@@ -32,6 +41,15 @@ export interface AppProps {
 const FALLBACK_ENTRY = findEntry(DEFAULT_ENTRY_ID) ?? ENTRIES[0];
 
 const specOf = (item: Entry) => (item.component ? SPECS.get(item.component) : undefined);
+
+/** The status dot colour of a platform: done, in progress, planned or excluded. */
+const DOT_COLOR: Record<string, "success" | "warning" | "error" | "neutral"> = {
+  done: "success",
+  "in-progress": "warning",
+  planned: "error",
+  excluded: "neutral",
+};
+const dotColor = (status: string) => DOT_COLOR[status] ?? "neutral";
 
 function omitKey(values: PropValues, name: string): PropValues {
   const next = { ...values };
@@ -96,142 +114,136 @@ export default function App(props: AppProps) {
 
   return (
     <div class="gallery" data-chrome={state().chrome ? "on" : "off"}>
-      <header class="gallery-toolbar" aria-label="Gallery toolbar">
-        <strong class="gallery-brand">Rimelight gallery</strong>
-        <label class="gallery-field">
-          Theme
-          <select
-            class="gallery-select"
-            value={state().theme}
-            onChange={(event: Event) =>
-              update({ theme: (event.currentTarget as HTMLSelectElement).value as Theme })
-            }
-          >
-            <For each={[...THEMES]}>{(theme) => <option value={theme}>{theme}</option>}</For>
-          </select>
-        </label>
-        <label class="gallery-field">
-          Locale
-          <select
-            class="gallery-select"
-            value={state().locale}
-            onChange={(event: Event) =>
-              update({ locale: (event.currentTarget as HTMLSelectElement).value as Locale })
-            }
-          >
-            <For each={[...LOCALES]}>{(locale) => <option value={locale}>{locale}</option>}</For>
-          </select>
-        </label>
-        <label class="gallery-field">
-          Viewport
-          <select
-            class="gallery-select"
-            value={state().viewport}
-            onChange={(event: Event) =>
-              update({ viewport: (event.currentTarget as HTMLSelectElement).value as Viewport })
-            }
-          >
-            <For each={[...VIEWPORTS]}>
-              {(viewport) => <option value={viewport}>{viewport}</option>}
-            </For>
-          </select>
-        </label>
-        <label class="gallery-field">
-          Text scale
-          <input
-            type="range"
-            min="100"
-            max="200"
-            step="5"
-            value={state().scale}
-            onInput={(event: Event) =>
-              update({ scale: Number((event.currentTarget as HTMLInputElement).value) })
-            }
-          />
-          <span class="gallery-muted">{state().scale}%</span>
-        </label>
-        <label class="gallery-field">
-          <input
-            type="checkbox"
-            checked={state().motion === "reduced"}
-            onChange={(event: Event) =>
-              update({
-                motion: (event.currentTarget as HTMLInputElement).checked ? "reduced" : "full",
-              })
-            }
-          />
-          Reduced motion
-        </label>
-        <label class="gallery-field">
-          <input
-            type="checkbox"
-            checked={state().chrome}
-            onChange={(event: Event) =>
-              update({ chrome: (event.currentTarget as HTMLInputElement).checked })
-            }
-          />
-          Chrome
-        </label>
-        <a class="gallery-link" href={`${props.path}${queryFor(state())}&ssr=off`}>
-          Client only
-        </a>
-      </header>
+      <RLHeader
+        class="gallery-toolbar"
+        aria-label="Gallery toolbar"
+        leadingSlot={<span>Rimelight gallery</span>}
+        trailingSlot={
+          <div class="gallery-controls">
+            <RLLabel for="gallery-theme">Theme</RLLabel>
+            <RLSelect
+              id="gallery-theme"
+              size="sm"
+              items={[...THEMES]}
+              value={state().theme}
+              onChange={(event) => update({ theme: event.currentTarget.value as Theme })}
+            />
+            <RLLabel for="gallery-locale">Locale</RLLabel>
+            <RLSelect
+              id="gallery-locale"
+              size="sm"
+              items={[...LOCALES]}
+              value={state().locale}
+              onChange={(event) => update({ locale: event.currentTarget.value as Locale })}
+            />
+            <RLLabel for="gallery-viewport">Viewport</RLLabel>
+            <RLSelect
+              id="gallery-viewport"
+              size="sm"
+              items={[...VIEWPORTS]}
+              value={state().viewport}
+              onChange={(event) => update({ viewport: event.currentTarget.value as Viewport })}
+            />
+            <RLLabel>Text scale</RLLabel>
+            <RLSlider
+              aria-label="Text scale"
+              min={100}
+              max={200}
+              step={5}
+              value={state().scale}
+              onUpdateValue={(value) => update({ scale: value })}
+            />
+            <RLBadge variant="outline" size="sm">
+              {state().scale}%
+            </RLBadge>
+            <RLCheckbox
+              size="sm"
+              label="Reduced motion"
+              checked={state().motion === "reduced"}
+              onUpdateChecked={(checked) => update({ motion: checked ? "reduced" : "full" })}
+            />
+            <RLCheckbox
+              size="sm"
+              label="Chrome"
+              checked={state().chrome}
+              onUpdateChecked={(checked) => update({ chrome: checked })}
+            />
+            <RLButton
+              variant="link"
+              size="sm"
+              href={`${props.path}${queryFor(state())}&ssr=off`}
+              localize={false}
+            >
+              Client only
+            </RLButton>
+          </div>
+        }
+      />
 
       <div class="gallery-body">
         <Show when={state().chrome}>
-          <nav class="gallery-sidebar" data-sidebar aria-label="Stories">
+          <RLSidebar logo="Stories" aria-label="Stories">
             <For each={SECTIONS}>
               {(section) => (
-                <section class="gallery-section">
-                  <h2 class="gallery-section-title">{section.title}</h2>
+                <div class="gallery-section">
+                  <RLLabel size="xs">{section.title}</RLLabel>
                   <Show when={section.id === "components"}>
-                    <input
-                      class="gallery-nav-filter"
+                    <RLInput
                       type="search"
+                      size="sm"
                       placeholder="Filter components"
                       value={navQuery()}
-                      onInput={(event: Event) =>
-                        setNavQuery((event.currentTarget as HTMLInputElement).value)
+                      onInput={(event: InputEvent & { currentTarget: HTMLInputElement }) =>
+                        setNavQuery(event.currentTarget.value)
                       }
                     />
-                    <label class="gallery-nav-check">
-                      <input
-                        type="checkbox"
-                        checked={navTodoOnly()}
-                        onChange={(event: Event) =>
-                          setNavTodoOnly((event.currentTarget as HTMLInputElement).checked)
-                        }
-                      />
-                      Not done yet
-                    </label>
+                    <RLCheckbox
+                      size="sm"
+                      label="Not done yet"
+                      checked={navTodoOnly()}
+                      onUpdateChecked={(checked) => setNavTodoOnly(checked)}
+                    />
                   </Show>
                   <For
                     each={navItems(section.id)}
-                    fallback={<p class="gallery-muted">Nothing here yet.</p>}
+                    fallback={<RLLabel size="xs">Nothing here yet.</RLLabel>}
                   >
                     {(item) => (
-                      <button
-                        type="button"
-                        class="gallery-nav-item"
-                        aria-current={item.id === entry().id ? "page" : undefined}
+                      <RLButton
+                        variant="ghost"
+                        size="sm"
+                        block
+                        justify="start"
+                        active={item.id === entry().id}
+                        activeVariant="solid"
                         onClick={() => selectEntry(item.id)}
+                        trailingSlot={
+                          <Show when={specOf(item)}>
+                            {(spec) => (
+                              <span class="gallery-nav-dots" aria-hidden="true">
+                                <RLBadge
+                                  size="xs"
+                                  shape="pill"
+                                  color={dotColor(spec().platforms.web)}
+                                />
+                                <RLBadge
+                                  size="xs"
+                                  shape="pill"
+                                  color={dotColor(spec().platforms.slint)}
+                                />
+                              </span>
+                            )}
+                          </Show>
+                        }
                       >
                         {item.title}
-                        <Show when={specOf(item)}>
-                          {(spec) => (
-                            <span class="gallery-nav-dots" aria-hidden="true">
-                              <i data-status={spec().platforms.web} />
-                              <i data-status={spec().platforms.slint} />
-                            </span>
-                          )}
-                        </Show>
-                      </button>
+                      </RLButton>
                     )}
                   </For>
-                </section>
+                </div>
               )}
             </For>
-          </nav>
+          </RLSidebar>
         </Show>
 
         <main class="gallery-main">
@@ -247,14 +259,16 @@ export default function App(props: AppProps) {
                       <nav class="gallery-variants" aria-label="Variants" hidden={entry().apiOnly}>
                         <For each={entry().variants}>
                           {(item) => (
-                            <button
-                              type="button"
-                              class="gallery-tab"
-                              aria-pressed={item.id === variant().id ? "true" : "false"}
+                            <RLButton
+                              size="sm"
+                              shape="pill"
+                              variant="outline"
+                              active={item.id === variant().id}
+                              activeVariant="solid"
                               onClick={() => selectVariant(item.id)}
                             >
                               {item.title}
-                            </button>
+                            </RLButton>
                           )}
                         </For>
                       </nav>
