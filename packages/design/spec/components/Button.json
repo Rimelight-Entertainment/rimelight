@@ -2,8 +2,8 @@
   "name": "Button",
   "category": "action",
   "platforms": {
-    "web": "done",
-    "slint": "done"
+    "web": true,
+    "slint": true
   },
   "excluded": null,
   "description": "A clickable control. Renders a `<button>`, or an `<a>` when `href` is set. Icon-only button: `icon` with no `label`, which requires `tooltip` (replaces IconButton, D9). A labelled button uses `leadingIcon` or `trailingIcon`. A corner indicator is not a Button prop; it is Avatar's `indicator`.",
@@ -184,7 +184,7 @@
       },
       "default": "page",
       "description": "Value of `aria-current` when `current` is true.",
-      "slint": "planned"
+      "slint": false
     },
     {
       "name": "localize",

@@ -2,8 +2,8 @@
   "name": "Switch",
   "category": "input",
   "platforms": {
-    "web": "done",
-    "slint": "done"
+    "web": true,
+    "slint": true
   },
   "excluded": null,
   "description": "An on/off toggle with optional label and description.",

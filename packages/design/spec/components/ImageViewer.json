@@ -1,10 +1,9 @@
 {
   "name": "ImageViewer",
   "category": "media",
-  "tier": 6,
   "platforms": {
-    "web": "planned",
-    "slint": "done"
+    "web": false,
+    "slint": true
   },
   "excluded": null,
   "description": "Slint-only lightbox.",

@@ -1,10 +1,9 @@
 {
   "name": "ColorPicker",
   "category": "input",
-  "tier": 6,
   "platforms": {
-    "web": "done",
-    "slint": "done"
+    "web": true,
+    "slint": true
   },
   "excluded": null,
   "description": "Slint ColorPicker and ColorField share color-picker.slint. The colour tools of Media are parts: ColorSwatch and ColorLoupe.",

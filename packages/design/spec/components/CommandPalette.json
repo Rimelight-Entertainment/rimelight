@@ -2,8 +2,8 @@
   "name": "CommandPalette",
   "category": "navigation",
   "platforms": {
-    "web": "in-progress",
-    "slint": "planned"
+    "web": false,
+    "slint": false
   },
   "excluded": null,
   "description": "Searchable command list in a modal popup. The web component is a stub (theme only). This is the proposed API; the Slint CommandPalette named in the seed is not in ui/components (review O-8).",

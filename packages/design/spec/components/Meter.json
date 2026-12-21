@@ -2,8 +2,8 @@
   "name": "Meter",
   "category": "feedback",
   "platforms": {
-    "web": "done",
-    "slint": "done"
+    "web": true,
+    "slint": true
   },
   "excluded": null,
   "description": "A value within a known range (native meter semantics): a measurement such as disk use or a score, not a task in progress.",

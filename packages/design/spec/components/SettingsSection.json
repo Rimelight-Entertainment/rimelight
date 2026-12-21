@@ -1,10 +1,9 @@
 {
   "name": "SettingsSection",
   "category": "layout",
-  "tier": 5,
   "platforms": {
-    "web": "planned",
-    "slint": "planned"
+    "web": false,
+    "slint": false
   },
   "excluded": null,
   "description": "A titled group of settings rows. Folds the Media and Personal settings sections and the settings subheader (2026-12-10).",

@@ -2,8 +2,8 @@
   "name": "Popover",
   "category": "overlay",
   "platforms": {
-    "web": "done",
-    "slint": "in-progress"
+    "web": true,
+    "slint": false
   },
   "excluded": null,
   "description": "Anchored panel with arbitrary content, opened from a trigger. Click by default; hover mode belongs to HoverCard. Anchored overlay (see the overlay rule in the review).",

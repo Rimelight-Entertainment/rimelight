@@ -164,13 +164,13 @@ export interface ModalProps {
   backdrop?: boolean | undefined;
   /**
    * Scrolls the overlay so tall dialogs stay reachable.
-   * Not on Slint yet (planned).
+   * Not on Slint yet.
    * @default false
    */
   scrollable?: boolean | undefined;
   /**
    * Animates opening and closing.
-   * Not on Slint yet (planned).
+   * Not on Slint yet.
    * @default true
    */
   transition?: boolean | undefined;

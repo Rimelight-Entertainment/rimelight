@@ -1,10 +1,9 @@
 {
   "name": "SettingsRow",
   "category": "layout",
-  "tier": 5,
   "platforms": {
-    "web": "planned",
-    "slint": "planned"
+    "web": false,
+    "slint": false
   },
   "excluded": null,
   "description": "One setting: a label and an optional description, with its control as the children (a Switch, Select, Button or Chip). Also covers keyboard shortcut rows (Media KeyRow, Personal ShortcutInfoRow merged here).",

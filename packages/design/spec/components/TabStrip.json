@@ -1,10 +1,9 @@
 {
   "name": "TabStrip",
   "category": "navigation",
-  "tier": 4,
   "platforms": {
-    "web": "planned",
-    "slint": "in-progress"
+    "web": false,
+    "slint": false
   },
   "excluded": null,
   "description": "Browser-style open tabs with drag and pin.",

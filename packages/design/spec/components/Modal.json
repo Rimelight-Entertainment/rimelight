@@ -2,8 +2,8 @@
   "name": "Modal",
   "category": "overlay",
   "platforms": {
-    "web": "done",
-    "slint": "in-progress"
+    "web": true,
+    "slint": false
   },
   "excluded": null,
   "description": "Dialog over the page with a scrim. The popup holds `@children`, and the content is composed from the exported parts ModalHeader (title, description, and trailing actions as children), ModalBody (children) and ModalFooter (children, right-aligned). Confirm is a preset of this component. Slint: components/modal.slint (Modal, ModalHeader, ModalBody, ModalFooter, Confirm).",
@@ -39,14 +39,14 @@
       "type": "bool",
       "default": false,
       "description": "Scrolls the overlay so tall dialogs stay reachable.",
-      "slint": "planned"
+      "slint": false
     },
     {
       "name": "transition",
       "type": "bool",
       "default": true,
       "description": "Animates opening and closing.",
-      "slint": "planned"
+      "slint": false
     },
     {
       "name": "fullscreen",
@@ -304,6 +304,6 @@
       "host-width",
       "host-height"
     ],
-    "notes": "Slint: components/modal.slint. Modal, ModalHeader, ModalBody and ModalFooter are the parts; Confirm is the preset in the same file. The Slint popup is clipped to the window, so it has no scroll or transition yet (see the props marked planned)."
+    "notes": "Slint: components/modal.slint. Modal, ModalHeader, ModalBody and ModalFooter are the parts; Confirm is the preset in the same file. The Slint popup is clipped to the window, so it has no scroll or transition yet (see the props with slint false)."
   }
 }

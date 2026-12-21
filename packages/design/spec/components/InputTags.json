@@ -2,8 +2,8 @@
   "name": "InputTags",
   "category": null,
   "platforms": {
-    "web": "done",
-    "slint": "planned"
+    "web": true,
+    "slint": false
   },
   "excluded": null,
   "description": "A field that turns typed entries into removable tags (folds TagsInput). Each tag is a Chip.",

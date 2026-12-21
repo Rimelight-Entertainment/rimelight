@@ -212,7 +212,7 @@ export interface ButtonProps {
   current?: boolean | undefined;
   /**
    * Value of `aria-current` when `current` is true.
-   * Not on Slint yet (planned).
+   * Not on Slint yet.
    * @default "page"
    */
   currentType?: "page" | "step" | "location" | "date" | "time" | undefined;

@@ -2,8 +2,8 @@
   "name": "Select",
   "category": "input",
   "platforms": {
-    "web": "done",
-    "slint": "done"
+    "web": true,
+    "slint": true
   },
   "excluded": null,
   "description": "A single-choice dropdown. For multiple choices use InputMenu with `multiple`.",

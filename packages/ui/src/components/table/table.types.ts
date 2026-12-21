@@ -562,61 +562,61 @@ export interface TableProps {
   virtualize?: boolean | undefined;
   /**
    * Group by column ids.
-   * Not on Slint yet (planned).
+   * Not on Slint yet.
    * @default []
    */
   grouping?: string[] | undefined;
   /**
    * Pinned columns.
-   * Not on Slint yet (planned).
+   * Not on Slint yet.
    * @default {}
    */
   columnPinning?: object | undefined;
   /**
    * Pinned rows.
-   * Not on Slint yet (planned).
+   * Not on Slint yet.
    * @default {}
    */
   rowPinning?: object | undefined;
   /**
    * Drag column edges.
-   * Not on Slint yet (planned).
+   * Not on Slint yet.
    * @default false
    */
   columnResizing?: boolean | undefined;
   /**
    * Drag columns to reorder.
-   * Not on Slint yet (planned).
+   * Not on Slint yet.
    * @default false
    */
   columnReordering?: boolean | undefined;
   /**
    * Drag rows to reorder.
-   * Not on Slint yet (planned).
+   * Not on Slint yet.
    * @default false
    */
   rowReordering?: boolean | undefined;
   /**
    * Editable cells.
-   * Not on Slint yet (planned).
+   * Not on Slint yet.
    * @default false
    */
   editing?: boolean | undefined;
   /**
    * CSV and JSON export menu.
-   * Not on Slint yet (planned).
+   * Not on Slint yet.
    * @default false
    */
   exportable?: boolean | undefined;
   /**
    * Show or hide columns.
-   * Not on Slint yet (planned).
+   * Not on Slint yet.
    * @default {}
    */
   columnVisibility?: object | undefined;
   /**
    * Page index and size. Use the Pagination component beside the table instead.
-   * Not on Slint yet (planned).
+   * Not on Slint yet.
    * @default {}
    */
   pagination?: object | undefined;

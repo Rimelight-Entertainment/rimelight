@@ -1,10 +1,9 @@
 {
   "name": "Date",
   "category": "input",
-  "tier": 2,
   "platforms": {
-    "web": "done",
-    "slint": "planned"
+    "web": true,
+    "slint": false
   },
   "excluded": null,
   "description": "",

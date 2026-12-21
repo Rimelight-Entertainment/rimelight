@@ -1,10 +1,9 @@
 {
   "name": "RadarChart",
   "category": "data",
-  "tier": 6,
   "platforms": {
-    "web": "planned",
-    "slint": "in-progress"
+    "web": false,
+    "slint": false
   },
   "excluded": null,
   "description": "Slint-only radar (spider) chart with one or more series.",

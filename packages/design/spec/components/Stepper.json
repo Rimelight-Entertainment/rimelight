@@ -2,8 +2,8 @@
   "name": "Stepper",
   "category": "navigation",
   "platforms": {
-    "web": "done",
-    "slint": "done"
+    "web": true,
+    "slint": true
   },
   "excluded": null,
   "description": "Ordered steps with an active step and optional panels. Controlled value. Folds Steps: there is no separate Steps component. Slint: stepper.slint.",

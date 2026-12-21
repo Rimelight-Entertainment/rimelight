@@ -1,10 +1,9 @@
 {
   "name": "User",
   "category": "data",
-  "tier": 6,
   "platforms": {
-    "web": "done",
-    "slint": "planned"
+    "web": true,
+    "slint": false
   },
   "excluded": null,
   "description": "Web-only user identity display; no typed props extracted.",

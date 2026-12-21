@@ -2,8 +2,8 @@
   "name": "Listbox",
   "category": "navigation",
   "platforms": {
-    "web": "in-progress",
-    "slint": "in-progress"
+    "web": false,
+    "slint": false
   },
   "excluded": null,
   "description": "Vertical list of selectable rows that scrolls. Web: a stub (theme only). Slint: list.slint `List` (virtualised, keyboard, multi-select with modifiers). Rename to Listbox on both sides (review O-13).",

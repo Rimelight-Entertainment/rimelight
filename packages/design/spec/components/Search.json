@@ -2,8 +2,8 @@
   "name": "Search",
   "category": "input",
   "platforms": {
-    "web": "done",
-    "slint": "done"
+    "web": true,
+    "slint": true
   },
   "excluded": null,
   "description": "A search trigger that opens a dialog with a query field and result list.",

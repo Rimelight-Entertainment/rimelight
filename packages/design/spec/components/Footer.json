@@ -1,10 +1,9 @@
 {
   "name": "Footer",
   "category": "shell",
-  "tier": 5,
   "platforms": {
-    "web": "done",
-    "slint": "planned"
+    "web": true,
+    "slint": false
   },
   "excluded": null,
   "description": "Web-only site footer.",

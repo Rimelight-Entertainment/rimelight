@@ -2,8 +2,8 @@
   "name": "DropdownMenu",
   "category": "action",
   "platforms": {
-    "web": "done",
-    "slint": "in-progress"
+    "web": true,
+    "slint": false
   },
   "excluded": null,
   "description": "Menu of actions opened from a trigger. Items come from the `items` model; a caller that needs its own rows composes the exported `DropdownMenuPanel` and `MenuItemRow` parts. Anchored overlay (phase 0 spike).",

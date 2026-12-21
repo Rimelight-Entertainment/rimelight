@@ -189,7 +189,7 @@ holds:
 {
   "name": "Button",                  // PascalCase; web RLButton, Slint Button
   "category": "action",
-  "platforms": { "web": "done", "slint": "done" },     // planned | in-progress | done | excluded
+  "platforms": { "web": true, "slint": true },     // done on the platform, or not (no other state)
   "excluded": null,                  // or { "platform": "slint", "reason": "…" } (D2)
   "description": "…",
   "props": [
@@ -291,7 +291,7 @@ Rules that go with these types:
   `onUpdateOpen` (2026-12-10). `defaultX` props do not exist on the web; the controlled prop's `default` is the initial value.
 - **Avatar objects.** An avatar is the Avatar component's props type: `{ "union": ["string", { "props": "Avatar" }] }`.
 - **Images.** `image` is the type of a picture URL (Avatar `src`, AvatarItem `src`, Badge `avatar`). On the web it is a URL string. On Slint it is an `image` value that the app loads (Slint cannot take a runtime URL as markup), so the story generator writes `@image-url("")` only for the empty value and fails on a non-empty image in markup.
-- **Slint `ui` shape.** A component whose spec has a `theme` and a `ui` prop on Slint (no `platforms` on the prop, or Slint listed) gets a `<Name>Ui` struct in `structs.slint`: one `string` field per theme slot, named after the slot in kebab case (`SkeletonUi` has `root`, `container`, `content`, `overlay`, `shimmer`, `highlight`; `ButtonUi` has `leading-icon`). The generator fails on a `ui` prop on Slint with no theme. `class` is a `string` on Slint. Both are on every Tier 1 component's spec, on both platforms.
+- **Slint `ui` shape.** A component whose spec has a `theme` and a `ui` prop on Slint (no `platforms` on the prop, or Slint listed) gets a `<Name>Ui` struct in `structs.slint`: one `string` field per theme slot, named after the slot in kebab case (`SkeletonUi` has `root`, `container`, `content`, `overlay`, `shimmer`, `highlight`; `ButtonUi` has `leading-icon`). The generator fails on a `ui` prop on Slint with no theme. `class` is a `string` on Slint. Both are on every component's spec, on both platforms.
 - **Web-only slots.** A slot takes `platforms` and `reason` like a prop. A plain slot is never written to Slint, so the field records that it is web-only. A slot with a `context` is a Slint context struct (for example `TooltipTriggerContext`, with `focused` and `hovered`).
 
 ### Defaults
@@ -305,14 +305,14 @@ Every prop has a default in the spec. "Unset" means "the default".
 - **Icons.** `icon` on Button means icon-only: it needs `tooltip` and no `label`. A labelled button uses `leadingIcon` or `trailingIcon`.
 - **Accessible name.** `ariaLabel` is the one accessible-name prop.
 - **Overlays.** `trigger` is a named slot and `open` is the controlled value. `@children` is the only content slot in the popup. Header, body and footer are exported parts (ModalHeader, ModalBody, ModalFooter). Menu rows come from an `items` model, with the DropdownMenuPanel and MenuItemRow parts for custom rows. Web region slots (headerSlot, footerSlot, bodySlot, actionsSlot) and `triggerLabel` are not part of the API.
-- **Slint-pending props.** A prop that is on the web but not yet on Slint is kept in the spec with `"slint": "planned"` on the prop. It is not web-only (D2).
+- **Slint-pending props.** A prop that is on the web but not yet on Slint is kept in the spec with `"slint": false` on the prop. It is not web-only (D2).
 - **Open keys.** A string prop whose values are keys of a user-configured map is marked `"open": true` with a `"reason"`, e.g. Logo's `variant` (keys of the `logos` map). It is typed `string`, its doc gets an `Open key:` line, and the theme-variant conformance check (rule 2) skips it. Only a `string` prop may be open; the generator skips a component with an open prop that is not a string or has no reason.
 - **Checkbox.** `checked` is `unchecked`, `checked` or `indeterminate`.
-- **Status.** Only RouteAnnouncer and ErrorBoundary are excluded. The mockups, chat set and marketing blocks are planned on Slint.
+- **Status.** Only RouteAnnouncer and ErrorBoundary (and Icon, on Slint) are excluded. Everything else in the spec is a component that exists; it is either done on a platform or it is not.
 
 ### Platform status and exclusion
 
-- `platforms.web` and `platforms.slint` take one of `planned`, `in-progress`, `done`, `excluded`.
+- `platforms.web` and `platforms.slint` are booleans: `true` when the component is done on that platform, `false` when it is not. There are no other states. A component being in the spec means it is wanted; not done means it is in progress. A platform an excluded component does not have is `false`.
 - `excluded` is `null`, or `{ "platform": "slint", "reason": "…" }` for a platform-only component (D2).
 - The seed script never sets `excluded`; every seeded file has `null` until the owner review (Phase 1 step 4).
 
@@ -631,8 +631,7 @@ across the cross axis, so the generator wraps each placed node in a layout of th
 - Generator mapping: the web `props` keep camelCase; Slint gets kebab-case (`leading-icon`); enums are
   `<Component><Prop>` (`ButtonVariant.solid`), palettes `UiPalette.<name>`, sizes `Size.<name>`, a `length` gets `px`.
   Enum types must exist in the generated `enums.slint`.
-- Slint markup is written only when every component the story uses has `platforms.slint` not `planned` and no slint
-  exclusion. The other stories still have JSON and TSX examples.
+- Slint markup is written only when every component the story uses has no slint exclusion. The other stories still have JSON and TSX examples.
 
 **Differences from `PreviewNode`** (`apps/rimelight.com/src/components/docs/DocBlocks.tsx`). `PreviewNode` is
 `{ html } | { tag, props, children }`, where `tag` is a registry key. A story node instead names the spec component
@@ -640,10 +639,10 @@ across the cross axis, so the generator wraps each placed node in a layout of th
 `forced` are new; layout nodes are new; `html` is not allowed (raw HTML is not platform-neutral). `children` may be
 text, as in `PreviewNode`.
 
-**Variants and the native registry.** The variant ids of a Tier 1 story are the ids of the native `registry.rs`
+**Variants and the native registry.** The variant ids of a generated story are the ids of the native `registry.rs`
 entry, so the coverage test sees the same ids. Story ids follow the spec name, so the native registry ids
 `components/tag` and `components/avatar-stack` are `components/chip` and `components/avatar-group` here; the native
-entries are renamed when their tier moves (no alias).
+entries are renamed when their component moves to the spec (no alias).
 
 **Generated outputs**
 

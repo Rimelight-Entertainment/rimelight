@@ -2,8 +2,8 @@
   "name": "ContextMenu",
   "category": "action",
   "platforms": {
-    "web": "done",
-    "slint": "in-progress"
+    "web": true,
+    "slint": false
   },
   "excluded": null,
   "description": "Menu opened by the pointer (right click or long press) on a region. The region is the `trigger` slot. Same MenuItem model and rows as DropdownMenu. Slint: menu.slint ContextMenu.",

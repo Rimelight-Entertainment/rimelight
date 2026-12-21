@@ -2,8 +2,8 @@
   "name": "Callout",
   "category": "feedback",
   "platforms": {
-    "web": "done",
-    "slint": "planned"
+    "web": true,
+    "slint": false
   },
   "excluded": null,
   "description": "Inline notice in the flow of content: icon, title, description, optional actions and dismiss. Not a page strip (that is Banner). Slint has no Callout yet; build it from the Banner parts.",

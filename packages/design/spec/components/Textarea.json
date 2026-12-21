@@ -2,8 +2,8 @@
   "name": "Textarea",
   "category": "input",
   "platforms": {
-    "web": "done",
-    "slint": "done"
+    "web": true,
+    "slint": true
   },
   "excluded": null,
   "description": "A multi-line text field, optionally growing with its content.",

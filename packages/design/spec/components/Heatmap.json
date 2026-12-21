@@ -2,8 +2,8 @@
   "name": "Heatmap",
   "category": "data",
   "platforms": {
-    "web": "done",
-    "slint": "done"
+    "web": true,
+    "slint": true
   },
   "excluded": null,
   "description": "A grid of small day cells, one row per week (or per calendar line). A cell is filled when its day is done, and a press on it reports the day's date.",

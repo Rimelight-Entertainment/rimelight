@@ -2,8 +2,8 @@
   "name": "AvatarGroup",
   "category": null,
   "platforms": {
-    "web": "done",
-    "slint": "done"
+    "web": true,
+    "slint": true
   },
   "excluded": null,
   "description": "A row of overlapping avatars with an overflow count.",

@@ -1,10 +1,9 @@
 {
   "name": "Tile",
   "category": "navigation",
-  "tier": 7,
   "platforms": {
-    "web": "planned",
-    "slint": "done"
+    "web": false,
+    "slint": true
   },
   "excluded": null,
   "description": "Launch tile with a keyboard hint.",

@@ -2,8 +2,8 @@
   "name": "Form",
   "category": "input",
   "platforms": {
-    "web": "done",
-    "slint": "in-progress"
+    "web": true,
+    "slint": false
   },
   "excluded": null,
   "description": "A form that collects its controls' values and fires submit.",

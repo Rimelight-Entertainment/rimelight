@@ -39,7 +39,7 @@ Do not edit the generated files. Change `tokens.json` and regenerate.
 
 # Parity plan: `@rimelight/ui` (Solid) and `rimelight_ui` (Slint)
 
-Status: plan, written 2026-12-08; this paragraph updated 2026-12-21. Phases 0 to 3 are done and phase 4 (galleries) is done (two separate galleries, human review for visual parity; see 5.3). Phase 5 is in progress: Tier 1 is done (it passed the retired capture compare); Tiers 2 to 4 are migrated on native in part and still need the side-by-side review; Tiers 5 to 7 are out of scope for now (2026-12-17 owner decision: done means Space, Media and Personal run on the shared framework with no regressions, plus a working comparison gallery; ports for components no app uses follow gradually). Phase 6 has not started. Branches (neither merged to `main`, nothing deployed): web `parity-app-gaps` in `rimelight`, native `parity-apps-tier1` in `rimelight-native`; the old `parity-phase0` branch name in the phase entries below is the same line of work. The three apps compile and run on the shared library, and the owner has seen them look right. The 2026-12-21 entry in the phase 5 section below lists what is left. It extends the token work above (audit.md, SCHEMA.md,
+Status: plan, written 2026-12-08; this paragraph updated 2026-12-21. Phases 0 to 3 are done and phase 4 (galleries) is done (two separate galleries, human review for visual parity; see 5.3). Phase 5 is in progress: the basics (Button through Label) are done (they passed the retired capture compare); the inputs, overlays and data components are migrated on native in part and still need the side-by-side review; the rest is out of scope for now (2026-12-17 owner decision: done means Space, Media and Personal run on the shared framework with no regressions, plus a working comparison gallery; ports for components no app uses follow gradually). Phase 6 has not started. Branches (neither merged to `main`, nothing deployed): web `parity-app-gaps` in `rimelight`, native `parity-apps-tier1` in `rimelight-native`; the old `parity-phase0` branch name in the phase entries below is the same line of work. The three apps compile and run on the shared library, and the owner has seen them look right. The 2026-12-21 entry in the phase 5 section below lists what is left. It extends the token work above (audit.md, SCHEMA.md,
 rules.md) from colours and sizes to the components themselves: their API, their look and their behaviour.
 
 ## 1. Goal
@@ -86,9 +86,9 @@ the usage and the result match.
 - **Arrays.** SCHEMA.md gains a `[string]` array value type. `multiple` is on InputMenu, not Select.
 - **Slideover** absorbs Drawer through `side` (left, right, top, bottom). Sheet is gone.
 - **Table.** The web-only props stay in the spec with Slint status planned, and "deferred" is no longer used.
-- **Chat set and marketing blocks** are not excluded (Slint planned). Dashboard shell parts stay library parts (tier 5).
+- **Chat set and marketing blocks** are not excluded (Slint planned). Dashboard shell parts stay library parts.
 - **State vocabulary (utilities).** One closed set of named states (`spec/utilities.json` `states`) replaces the web-only pseudo-classes, `data-[state=...]`, `aria-*` and `peer-`/`has-`/`not-` selectors in theme strings. Each state is a `state:` variant and a `group-state:` variant on the web, and a `UiState` field in Slint. `aria-disabled` is `disabled` and `aria-selected` is `selected`. Descendant selectors become theme slots. Viewports are min-width only. Owner ruling 2026-12-10.
-- **Promoted:** Settings set (SettingsModal, SettingsSection, SettingsRow; tier 5), Handle (tier 4), ColorPicker parts (tier 6), FileUpload (tier 6, Slint planned), Editor Slint twin (tier 6). Shell parts (WorkspaceSwitchRow, FocusOverlay, UpdateWindow, SetupWindow, Tray) are platform-only and have no spec file.
+- **Promoted:** Settings set (SettingsModal, SettingsSection, SettingsRow), Handle, ColorPicker parts, FileUpload (Slint planned), Editor Slint twin. Shell parts (WorkspaceSwitchRow, FocusOverlay, UpdateWindow, SetupWindow, Tray) are platform-only and have no spec file.
 
 ## 2. Where things stand
 
@@ -211,7 +211,7 @@ One JSON file per component in `spec/components/`. JSON, so `generate.ts` keeps 
 {
   "name": "Button",                  // PascalCase; web RLButton, Slint Button
   "category": "action",
-  "platforms": { "web": "done", "slint": "done" },     // planned | in-progress | done | excluded
+  "platforms": { "web": true, "slint": true },     // done on the platform, or not (no other state)
   "excluded": null,                  // or { "platform": "slint", "reason": "…" } (D2)
   "description": "…",
   "props": [
@@ -619,7 +619,7 @@ to `rimelight_ui`; AccountMenu, MoreDrawer, SignInScreen, StatusBar, ActionRow a
 to `rimelight_shell`.
 
 Visual parity is a human review: someone looks at both galleries and the look must match. There is no screenshot capture
-and no pixel or geometry comparison; they were built, run for Tier 1 and retired on 2026-12-21 (flaky, slow, and the
+and no pixel or geometry comparison; they were built, run for the first components and retired on 2026-12-21 (flaky, slow, and the
 review is the real check).
 
 ### 5.4 Automated checks (no rendering)
@@ -714,12 +714,12 @@ gallery stories `components/spike-button-card` (variants `text`, `stress`) and `
 2. Seed one spec file per component: web props, slots and emits from the meta extractor; Slint props from the
    interpreter's `ComponentDefinition`; status and notes from `components.yaml`.
 3. Reconcile names (section 7) and APIs per component, web vocabulary first. Collect the decisions that need the
-   owner into grouped review lists (one list per tier), not one question at a time.
+   owner into grouped review lists (one list per area), not one question at a time.
 4. Mark platform-only components with reasons (D2).
 5. Remove `components.yaml`; the gallery test reads the spec.
 6. App audit (4.11): list every component defined in Space, Media, Personal, the `*_ui` packages and rimelight.com,
    with what it renders and where it is used; classify each as Replace, Promote, Shell or Domain; add the Promote ones
-   to the spec (and to the tier table below); put the list in the review lists.
+   to the spec; put the list in the review lists.
 
 Exit: every library component and every promoted app pattern has a spec file; every app component is classified; the
 owner has approved the review lists.
@@ -742,7 +742,7 @@ spikes draw entirely from `Ui`.
 
 1. Generate web prop types, Slint enums/structs/interfaces/globals, icon tables, locale tables.
 2. Conformance tests on both sides (4.9), starting in report mode, so they list every mismatch without failing.
-3. Switch each tier's components to failing mode as the tier is migrated (phase 5).
+3. Switch each component to strict mode as it is migrated (phase 5).
 4. Icons (4.5): build the Rimelight Iconify collection from the 15 non-Lucide icons and the brand logos, pin one
    Lucide version, rename the native Lucide copies to their current Lucide names in every consumer, and generate the
    Slint `Icons` global and SVGs from the JSON.
@@ -767,86 +767,73 @@ page.
 
 1. Story data format and generator; move the existing native stories to it.
 2. `apps/gallery` on the web, with Foundations from tokens.
-3. Coverage and API pages from the spec.
+3. Coverage and API pages from the spec. The Coverage page is one table in both galleries, drawn from the `coverage` list of `generated/api.json`: a row per component, a check for done on Web and on Slint, and a check for each section its page has (Story, Props, Slots, Events, Controlled, Parts, Usage, Theme).
 
 Exit: any story can be opened in both galleries, and the coverage page lists what is not done.
 
-**Status (2026-12-21): done.** The web gallery (`apps/gallery`: Solid 2 server rendering with hydration, static prerender, URL state, props panel from the spec, Foundations from `tokens.json` and `icons.json`, Coverage, API pages) and the native gallery (`rimelight_gallery`) read the same stories. Two things built for this phase were retired on 2026-12-21: the wasm build of the native gallery and the screenshot capture-and-compare pipeline with its Parity view (see 5.3). The pipeline ran end to end for Tier 1 (14 of 14 stories compared passed, 2026-12-13).
+**Status (2026-12-21): done.** The web gallery (`apps/gallery`: Solid 2 server rendering with hydration, static prerender, URL state, props panel from the spec, Foundations from `tokens.json` and `icons.json`, Coverage, API pages) and the native gallery (`rimelight_gallery`) read the same stories. Two things built for this phase were retired on 2026-12-21: the wasm build of the native gallery and the screenshot capture-and-compare pipeline with its Parity view (see 5.3). The pipeline ran end to end for the first components (14 of 14 stories compared passed, 2026-12-13).
 
-### Phase 5: migrate components, tier by tier
+### Phase 5: migrate components, as needed
 
-**Status (2026-12-12): Tier 1 done on native, partly verified on web.** Native: Button (IconButton, ButtonGroup and SegmentedControl folded; FieldGroup built), Link, Icon (function), Badge, Chip (was Tag), Kbd, Avatar, AvatarGroup (was AvatarStack), Separator, Spinner, Skeleton, Progress, Meter, Tooltip, Label follow the spec; `class` and `ui` are public on both platforms with generated `<Name>Ui` structs; internals are private; Tier 1 is in failing mode in `slint_conformance_report` (no mismatches). Popover, Menu and Tooltip own a typed `trigger` slot whose generated context is {focused, hovered, pressed, restoreFocus(), activated()}; overlays open on the press edge and on Enter/Space. Space, Media and Personal compile with Tier 1 and no warnings; `rimelight_ui` UI tests 27 of 27; clippy `-D warnings` clean on rimelight_ui, rimelight_ui_kit, rimelight_gallery, rimelight_shell. Web: Tier 1 spec quirks fixed, `data-part` emitted, Chip is a removable tag on RLButton, Meter implemented, Tooltip has `triggerSlot` and `contentSlot`; `packages/ui` `vp test` has 54 failures, all old conformance debt (rule 8: 45, rule 11: 9) and `vp check` is clean there. Open: native forced states (the gallery cannot force hover or active yet), ContextMenu trigger, Dialog footer `color`, Tier 1 stories for Icon, Meter and Label, native web-conformance failing mode for Tier 1, `apps/rimelight.com` has 3 type errors (Link `localize`, Carousel `items` and `children`).
+**Status (2026-12-12): the basics done on native, partly verified on web.** Native: Button (IconButton, ButtonGroup and SegmentedControl folded; FieldGroup built), Link, Icon (function), Badge, Chip (was Tag), Kbd, Avatar, AvatarGroup (was AvatarStack), Separator, Spinner, Skeleton, Progress, Meter, Tooltip, Label follow the spec; `class` and `ui` are public on both platforms with generated `<Name>Ui` structs; internals are private; they are in strict mode in `slint_conformance_report` (no mismatches). Popover, Menu and Tooltip own a typed `trigger` slot whose generated context is {focused, hovered, pressed, restoreFocus(), activated()}; overlays open on the press edge and on Enter/Space. Space, Media and Personal compile with them and no warnings; `rimelight_ui` UI tests 27 of 27; clippy `-D warnings` clean on rimelight_ui, rimelight_ui_kit, rimelight_gallery, rimelight_shell. Web: spec quirks of the first components fixed, `data-part` emitted, Chip is a removable tag on RLButton, Meter implemented, Tooltip has `triggerSlot` and `contentSlot`; `packages/ui` `vp test` has 54 failures, all old conformance debt (rule 8: 45, rule 11: 9) and `vp check` is clean there. Open: native forced states (the gallery cannot force hover or active yet), ContextMenu trigger, Dialog footer `color`, stories for Icon, Meter and Label, native web-conformance strict mode for them, `apps/rimelight.com` has 3 type errors (Link `localize`, Carousel `items` and `children`).
 
 **Status (2026-12-21).** Work since the 2026-12-13 entry, on the two branches named at the top:
 
-- Done on native and in use by the three apps: Tier 2 Input, Textarea, Select (SelectItem, Slint-only avatar), Checkbox, Switch, Search (a dialog trigger; inline filters are Input with a leading search icon), FormField (was Field); Tier 3 Modal with ModalHeader/Body/Footer, Confirm, Banner, Tree with avatar and detail; Tier 4 Card, Pagination, Breadcrumb, ScrollArea, Empty, Table (TableRow/TableCell parts), DescriptionList parts, List; AvatarGroup tint, active, select. Shared window crates: `rimelight_update_slint`, the shell focus overlay. Media, Space and Personal record lists, role, category, finance and housing tables moved onto the shared List and Table.
+- Done on native and in use by the three apps: Input, Textarea, Select (SelectItem, Slint-only avatar), Checkbox, Switch, Search (a dialog trigger; inline filters are Input with a leading search icon), FormField (was Field); Modal with ModalHeader/Body/Footer, Confirm, Banner, Tree with avatar and detail; Card, Pagination, Breadcrumb, ScrollArea, Empty, Table (TableRow/TableCell parts), DescriptionList parts, List; AvatarGroup tint, active, select. Shared window crates: `rimelight_update_slint`, the shell focus overlay. Media, Space and Personal record lists, role, category, finance and housing tables moved onto the shared List and Table.
 - Web side of the same: Button neutral default, Heatmap, file-kind tile tokens, Tree avatar and detail, multiple selection and trailing action.
-- Galleries: the web gallery has Foundations, Coverage, API pages and Coverage and API pages; the native gallery has 98 registry entries (the Phase 0 overlay spike story and `rimelight_ui/ui/spike/` were removed today). The rimelight.com `/dev/components` and `/dev/user-interface` pages, `ComponentAuditShell` and the 149 `*.audit.tsx` files were removed today; the gallery is the only place components are exercised, and the public docs stay on the website.
-- Spec statuses (181 components): web done 152; Slint done 56, in-progress 28, planned 94, excluded 3. The 28 in-progress and the sample of "done" entries were not re-checked against the code.
+- Galleries: the web gallery has Foundations, Coverage and API pages; the native gallery has 98 registry entries (the Phase 0 overlay spike story and `rimelight_ui/ui/spike/` were removed today). The rimelight.com `/dev/components` and `/dev/user-interface` pages, `ComponentAuditShell` and the 149 `*.audit.tsx` files were removed today; the gallery is the only place components are exercised, and the public docs stay on the website.
+- Spec status (175 components): web done 152; Slint done 51 (3 more have no Slint twin by design). A platform is done or it is not; the spec has no planned or in-progress state.
 
-Left, in order of the 2026-12-17 scope: (1) native stragglers: Media Files list (`files_page.slint` ColumnTitle and rows), Media `EmptyState` (extend the shared Empty or keep it, owner decision), `FilesDialog`, Personal and Media `SetupWindow`, `#d14343` in the update and setup windows, Table cell slot, Tabs, PageState, the drive grid scroll event; (2) the overlays (Popover, DropdownMenu, Slideover, Toast) still have large conformance mismatch lists; InputMenu, MultiSelect, DatePicker, Slider, ColorPicker and InputNumber still use the old accessible-name and `changed` names; (3) put each tier's conformance in failing mode and review Tiers 2 to 4 side by side in the two galleries; (4) re-verify the Slint spec statuses; (5) docs live examples (see the 2026-12-13 docs entry); (6) the owner decisions listed in section 9; (7) phase 6.
+Left, in order of the 2026-12-17 scope: (1) native stragglers: Media Files list (`files_page.slint` ColumnTitle and rows), Media `EmptyState` (extend the shared Empty or keep it, owner decision), `FilesDialog`, Personal and Media `SetupWindow`, `#d14343` in the update and setup windows, Table cell slot, Tabs, PageState, the drive grid scroll event; (2) the overlays (Popover, DropdownMenu, Slideover, Toast) still have large conformance mismatch lists; InputMenu, MultiSelect, DatePicker, Slider, ColorPicker and InputNumber still use the old accessible-name and `changed` names; (3) put each component's conformance in strict mode and review them side by side in the two galleries; (4) re-verify the Slint spec statuses; (5) docs live examples (see the 2026-12-13 docs entry); (6) the owner decisions listed in section 9; (7) phase 6.
 
-Per tier: spec → web change → Slint change → every consumer fixed (rimelight.com, Space, Media, Personal, the `*_ui`
-packages) → the app components classified Replace for this tier's components deleted and their uses switched →
-stories on both sides → conformance switched to failing for the tier. Promoted app patterns join the tier
-of the library component closest to them (the Settings set with tier 5, Handle and DescriptionList with tier 4, the
-colour tools and media controls with tier 6). The Shell group (SetupWindow, UpdateWindow, FocusOverlay,
-WorkspaceSwitchRow, Tray) moves into `rimelight_shell` with tier 5.
+Per component: spec → web change → Slint change → every consumer fixed (rimelight.com, Space, Media, Personal, the `*_ui`
+packages) → the app components classified Replace for the component deleted and their uses switched →
+stories on both sides → conformance switched to strict for the component. Components are migrated as needed or as requested, in no fixed
+order. The Shell group (SetupWindow, UpdateWindow, FocusOverlay, WorkspaceSwitchRow, Tray) moves into `rimelight_shell`.
 
-| Tier | Components                                                                                                                                                                                                                                                          |
-| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1    | Button, Icon, Link, Badge, Chip, Kbd, Avatar, AvatarGroup, Separator, Spinner, Skeleton, Progress, Meter, Tooltip, Label                                                                                                                                            |
-| 2    | Input, Textarea, InputNumber, InputPin, InputTags, InputDate, InputTime, Select, InputMenu, Checkbox, CheckboxGroup, RadioGroup, Switch, Slider, FormField, Fieldset, FieldGroup, Form, Search                                                                      |
-| 3    | Popover, HoverCard, DropdownMenu, ContextMenu, Modal, Confirm, Slideover, Toast/Toaster, Banner, Callout, CommandPalette                                                                                                                                            |
-| 4    | Handle, Card, Accordion, Collapsible, Tabs, Table, Tree, Listbox, Pagination, Breadcrumb, NavigationMenu, Stepper, Timeline, Calendar, Empty, Error, ScrollArea, Splitter                                                                                           |
-| 5    | Settings set (SettingsModal, SettingsSection, SettingsRow), Layout: Container, Main, Page and its parts, Header, Footer, Sidebar, Dashboard parts, the Slint shell parts (Rail, StatusBar, TabBar, SplitPane, Tray)                                                 |
-| 6    | Remaining shared components: charts, colour picker set, file upload, image/video/audio, carousel, marquee, tour, chat set, editor, prose, rating, knob, gamepad, keyboard, QR code, share, user, …                                                                  |
-| 7    | Slint-only to web (IconButton, ButtonGroup and SegmentedControl are folded under D9, not tiered): Stat, ActivityFeed, Tile, RecentList, FilterBar, DescriptionList, ViewSwitcher, AttachmentTile, PresenceDot, StatusDot (or merged into a web concept by the spec) |
-
-### Baseline quirks to fix in their tier
+### Baseline quirks to fix when the component is migrated
 
 In the shipped web, the intended class for each option below never wins. The web resolver and UnoCSS order
 same-family utilities by value, so a utility that loses the cascade stays dead, and the baseline looks as recorded.
-The shared merge now resolves by later-wins, so each tier must decide the intended look. Tier numbers come from the
-table above. "Intended" is the option's own declared class; a tier may instead choose a different look and record it
+The shared merge now resolves by later-wins, so each migration must decide the intended look. "Intended" is the option's own declared class; a migration may instead choose a different look and record it
 in the spec.
 
-- Sidebar (tier 5), `collapsible="icon"`: width stays `w-64`, so it never collapses. Intended: collapses to the icon width.
-- Image (tier 6), default `fit="cover"`: renders `object-contain`; `cover` and `outside` are dead. Intended: default covers the box; `outside` applies.
-- Sidebar (tier 5), `layout="floating"`: height stays `100%` and shadow stays `shadow-sm`. Intended: the floating height and shadow apply.
-- Header (tier 5), `fixed`: renders `sticky`. Banner (tier 3), `fixed`: renders `relative`. Intended: `fixed` positions as named.
-- Input and Textarea (tier 2), `invalid`: the primary focus ring beats the error ring. Intended: the error ring shows when invalid.
-- Input (tier 2), `ghost`: `shadow-none` and `ring-0` are dead. Intended: ghost removes the shadow and ring.
-- Empty (tier 4), `ghost`: keeps `p-6`. Intended: ghost drops the padding.
-- Empty (tier 4), `xl` title: `font-bold` is dead. Intended: bold title at xl.
-- Empty (tier 4), `xl` description: `text-base` is dead. Intended: base text at xl.
-- Empty (tier 4), `xs`, `sm`, `xl` padding and gap: dead. Intended: each size's padding and gap apply.
-- Stepper (tier 4), `vertical` item: stays a centred column with `gap-3`. Intended: vertical items lay out as declared.
-- Stepper (tier 4), `xs` icon: `size-4`. Intended: the xs icon size applies.
-- Stepper (tier 4), `xs` and `sm` wrapper margins: dead. Intended: the margins apply.
-- Stepper (tier 4), `lg` and `xl` text: stays `text-xs`. Intended: the size's text applies.
-- Audio (tier 6), container padding and gap: always `p-5` and `gap-4` for `xs`, `sm`, `md`. Intended: each size's padding and gap.
-- Audio (tier 6), `xs` and `sm` `playIcon`: dead. Intended: the play icon size applies.
-- Audio (tier 6), vertical artwork: width `100%`, height `auto`. Intended: the vertical artwork size applies.
-- BrowserMockup (tier 6), header, controls, dots, navButton, urlIcon sizes below base: dead. Intended: the sizes apply.
-- BrowserMockup (tier 6), `urlBar` `lg` and `xl` font sizes: dead. Intended: the font sizes apply.
-- Carousel (tier 6), `controls="inside"` offsets: dead. Intended: inside offsets apply.
-- Select (tier 2), `ghost` and `link`: `shadow-none` is dead. Intended: ghost and link drop the shadow.
-- Select (tier 2), `layout="icon"`: width stays `100%`, radius stays `md`. Intended: icon layout is its own width and radius.
-- NavigationMenu (tier 4), `vertical` `text-lg`: dead. Intended: vertical items use `text-lg`.
-- NavigationMenu (tier 4), panel padding: stays `p-4`. Intended: the panel padding for each layout applies.
-- Compare (tier 6), `solid` and `ghost` `shadow-lg`: dead. Intended: the shadow applies.
-- Breadcrumb (tier 4), `active`: `cursor-pointer` beats the state cursor. Intended: the active state's cursor.
-- InputRating (tier 6), `readonly`: `cursor-pointer` beats the state cursor. Intended: the readonly cursor.
-- Splitter (tier 4), `disabled`: `col-resize` beats the state cursor. Intended: the disabled cursor.
-- CheckboxGroup (tier 2), `layout="table"`: `gap-0` is dead. Intended: the table layout's gap.
-- PageSection (tier 5), `hasTitle` and `hasDescription`: body margin stays `mt-8`. Intended: the margin for each option.
-- Calendar (tier 4), `xs` body spacing: dead. Intended: the spacing applies.
-- DropdownMenu (tier 3), `sm` and `xs` sizes: dead. Intended: the sizes apply.
-- ContextMenu (tier 3), `sm` and `xs` sizes: dead. Intended: the sizes apply.
-- Tabs (tier 4), list `p-0`: dead. Intended: the list padding applies. Vertical trigger stays centred; intended: vertical triggers align to the start.
-- DashboardPanel (tier 5), `shrink-0` beats `flex-1`, so it never shrinks. Possibly intended; decide in tier 5.
-- ChatMessage (tier 6), `from` string options: never applied. Intended: each `from` value applies its look.
+- Sidebar, `collapsible="icon"`: width stays `w-64`, so it never collapses. Intended: collapses to the icon width.
+- Image, default `fit="cover"`: renders `object-contain`; `cover` and `outside` are dead. Intended: default covers the box; `outside` applies.
+- Sidebar, `layout="floating"`: height stays `100%` and shadow stays `shadow-sm`. Intended: the floating height and shadow apply.
+- Header, `fixed`: renders `sticky`. Banner, `fixed`: renders `relative`. Intended: `fixed` positions as named.
+- Input and Textarea, `invalid`: the primary focus ring beats the error ring. Intended: the error ring shows when invalid.
+- Input, `ghost`: `shadow-none` and `ring-0` are dead. Intended: ghost removes the shadow and ring.
+- Empty, `ghost`: keeps `p-6`. Intended: ghost drops the padding.
+- Empty, `xl` title: `font-bold` is dead. Intended: bold title at xl.
+- Empty, `xl` description: `text-base` is dead. Intended: base text at xl.
+- Empty, `xs`, `sm`, `xl` padding and gap: dead. Intended: each size's padding and gap apply.
+- Stepper, `vertical` item: stays a centred column with `gap-3`. Intended: vertical items lay out as declared.
+- Stepper, `xs` icon: `size-4`. Intended: the xs icon size applies.
+- Stepper, `xs` and `sm` wrapper margins: dead. Intended: the margins apply.
+- Stepper, `lg` and `xl` text: stays `text-xs`. Intended: the size's text applies.
+- Audio, container padding and gap: always `p-5` and `gap-4` for `xs`, `sm`, `md`. Intended: each size's padding and gap.
+- Audio, `xs` and `sm` `playIcon`: dead. Intended: the play icon size applies.
+- Audio, vertical artwork: width `100%`, height `auto`. Intended: the vertical artwork size applies.
+- BrowserMockup, header, controls, dots, navButton, urlIcon sizes below base: dead. Intended: the sizes apply.
+- BrowserMockup, `urlBar` `lg` and `xl` font sizes: dead. Intended: the font sizes apply.
+- Carousel, `controls="inside"` offsets: dead. Intended: inside offsets apply.
+- Select, `ghost` and `link`: `shadow-none` is dead. Intended: ghost and link drop the shadow.
+- Select, `layout="icon"`: width stays `100%`, radius stays `md`. Intended: icon layout is its own width and radius.
+- NavigationMenu, `vertical` `text-lg`: dead. Intended: vertical items use `text-lg`.
+- NavigationMenu, panel padding: stays `p-4`. Intended: the panel padding for each layout applies.
+- Compare, `solid` and `ghost` `shadow-lg`: dead. Intended: the shadow applies.
+- Breadcrumb, `active`: `cursor-pointer` beats the state cursor. Intended: the active state's cursor.
+- InputRating, `readonly`: `cursor-pointer` beats the state cursor. Intended: the readonly cursor.
+- Splitter, `disabled`: `col-resize` beats the state cursor. Intended: the disabled cursor.
+- CheckboxGroup, `layout="table"`: `gap-0` is dead. Intended: the table layout's gap.
+- PageSection, `hasTitle` and `hasDescription`: body margin stays `mt-8`. Intended: the margin for each option.
+- Calendar, `xs` body spacing: dead. Intended: the spacing applies.
+- DropdownMenu, `sm` and `xs` sizes: dead. Intended: the sizes apply.
+- ContextMenu, `sm` and `xs` sizes: dead. Intended: the sizes apply.
+- Tabs, list `p-0`: dead. Intended: the list padding applies. Vertical trigger stays centred; intended: vertical triggers align to the start.
+- DashboardPanel, `shrink-0` beats `flex-1`, so it never shrinks. Possibly intended; decide when it is migrated.
+- ChatMessage, `from` string options: never applied. Intended: each `from` value applies its look.
 
 Definition of done for one component:
 
@@ -899,8 +886,8 @@ Web names win (D1) unless noted. Slint components are renamed and consumers fixe
 | Search             | Search                         | SearchField                                           | Search                                                                                                          |
 | Scroll area        | ScrollArea                     | ScrollView (scroll-area.slint)                        | ScrollArea                                                                                                      |
 | Resizable panels   | Splitter                       | ResizablePanel, SplitPane                             | Splitter                                                                                                        |
-| Drag grip          | (Splitter handle)              | Handle, TrimHandle, CanvasHandle                      | Handle (tier 4)                                                                                                 |
-| Settings           | (none)                         | SettingsModal, KeyRow, SettingsSection                | SettingsModal, SettingsSection, SettingsRow (tier 5)                                                            |
+| Drag grip          | (Splitter handle)              | Handle, TrimHandle, CanvasHandle                      | Handle                                                                                                          |
+| Settings           | (none)                         | SettingsModal, KeyRow, SettingsSection                | SettingsModal, SettingsSection, SettingsRow                                                                     |
 | Accessible name    | `aria-label`                   | `accessible-name`                                     | `ariaLabel` (2026-12-10)                                                                                        |
 
 ## 8. Risks
@@ -911,7 +898,7 @@ Web names win (D1) unless noted. Slint components are renamed and consumers fixe
 | Runtime utility resolution is too slow on Android         | Measured in phase 0; fallback is build-time generated style functions from the same data                       |
 | Text renders differently (line height, hinting)           | Human review of the two galleries; text metrics checked in phase 0                                             |
 | The web theme uses CSS features with no Slint equivalent  | Each one becomes a named state or is marked web-only in `utilities.json`, reviewed per component               |
-| Large consumer churn across four apps and six UI packages | One tier at a time; each tier's commit fixes all consumers (D6)                                                |
+| Large consumer churn across four apps and six UI packages | One component at a time; each commit fixes all consumers (D6)                                                  |
 | Spec and native drift between `rev` bumps                 | Conformance runs against the pinned spec; a bump fails CI until the Slint side matches                         |
 | Accessibility gaps in Slint (no link or dialog role)      | Documented per component in the spec; revisited on each Slint upgrade                                          |
 
@@ -934,4 +921,4 @@ Pending owner decisions on the state vocabulary (to ask one at a time): `danger`
 
 Q1 and Q2 were answered on 2026-12-10: the overlay rule and the item-overlay rule are in the owner decisions above.
 
-Earlier questions were answered on 2026-12-08 (D8 to D15). The tier review lists (phase 1) are collected separately.
+Earlier questions were answered on 2026-12-08 (D8 to D15). The review lists (phase 1) are collected separately.

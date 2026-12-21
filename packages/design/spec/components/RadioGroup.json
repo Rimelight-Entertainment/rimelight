@@ -2,8 +2,8 @@
   "name": "RadioGroup",
   "category": "input",
   "platforms": {
-    "web": "done",
-    "slint": "done"
+    "web": true,
+    "slint": true
   },
   "excluded": null,
   "description": "A set of mutually exclusive options.",

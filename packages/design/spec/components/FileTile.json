@@ -1,10 +1,9 @@
 {
   "name": "FileTile",
   "category": "data",
-  "tier": 7,
   "platforms": {
-    "web": "planned",
-    "slint": "in-progress"
+    "web": false,
+    "slint": false
   },
   "excluded": null,
   "description": "Slint AttachmentTile and Media FileKindTile are file tiles; Slint also has a grid (see AttachmentGrid).",

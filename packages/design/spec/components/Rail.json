@@ -1,10 +1,9 @@
 {
   "name": "Rail",
   "category": "shell",
-  "tier": 5,
   "platforms": {
-    "web": "planned",
-    "slint": "done"
+    "web": false,
+    "slint": true
   },
   "excluded": null,
   "description": "Slint-only icon rail for app sections.",

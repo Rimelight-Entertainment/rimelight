@@ -1,10 +1,9 @@
 {
   "name": "Section",
   "category": "layout",
-  "tier": 5,
   "platforms": {
-    "web": "done",
-    "slint": "done"
+    "web": true,
+    "slint": true
   },
   "excluded": null,
   "description": "Slint Section has no surface.",

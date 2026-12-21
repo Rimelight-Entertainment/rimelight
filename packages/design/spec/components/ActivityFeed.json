@@ -1,10 +1,9 @@
 {
   "name": "ActivityFeed",
   "category": "data",
-  "tier": 7,
   "platforms": {
-    "web": "planned",
-    "slint": "done"
+    "web": false,
+    "slint": true
   },
   "excluded": null,
   "description": "Slint-only activity list with Load more.",

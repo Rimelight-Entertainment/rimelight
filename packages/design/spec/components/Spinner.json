@@ -2,8 +2,8 @@
   "name": "Spinner",
   "category": "feedback",
   "platforms": {
-    "web": "done",
-    "slint": "done"
+    "web": true,
+    "slint": true
   },
   "excluded": null,
   "description": "An indeterminate loading indicator.",

@@ -1,10 +1,9 @@
 {
   "name": "Share",
   "category": "action",
-  "tier": 6,
   "platforms": {
-    "web": "done",
-    "slint": "planned"
+    "web": true,
+    "slint": false
   },
   "excluded": null,
   "description": "Web share button; no typed props in the types file.",

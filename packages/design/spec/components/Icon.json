@@ -2,8 +2,8 @@
   "name": "Icon",
   "category": "data",
   "platforms": {
-    "web": "done",
-    "slint": "excluded"
+    "web": true,
+    "slint": false
   },
   "excluded": {
     "platform": "slint",

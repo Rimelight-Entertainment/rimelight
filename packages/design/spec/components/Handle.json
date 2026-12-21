@@ -1,10 +1,9 @@
 {
   "name": "Handle",
   "category": "layout",
-  "tier": 4,
   "platforms": {
-    "web": "planned",
-    "slint": "planned"
+    "web": false,
+    "slint": false
   },
   "excluded": null,
   "description": "A drag grip between two resizable regions. Splitter uses it as its handle part. Folds the Media resize handles (Handle, TrimHandle, CanvasHandle) into one library part.",

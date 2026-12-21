@@ -1,10 +1,9 @@
 {
   "name": "SettingsModal",
   "category": "overlay",
-  "tier": 5,
   "platforms": {
-    "web": "planned",
-    "slint": "planned"
+    "web": false,
+    "slint": false
   },
   "excluded": null,
   "description": "Settings dialog: a Modal preset with a title and the SettingsSection parts as its content. Folds the Media and Personal SettingsModal (2026-12-10). Same overlay rules as Modal.",

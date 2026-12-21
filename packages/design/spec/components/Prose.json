@@ -1,10 +1,9 @@
 {
   "name": "Prose",
   "category": "marketing",
-  "tier": 6,
   "platforms": {
-    "web": "done",
-    "slint": "planned"
+    "web": true,
+    "slint": false
   },
   "excluded": null,
   "description": "Web-only typography wrapper.",

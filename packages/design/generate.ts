@@ -1993,7 +1993,8 @@ interface SpecProp {
   description?: string;
   platforms?: string[];
   reason?: string;
-  slint?: string;
+  // `false`: the prop is not on Slint yet. Absent: it is.
+  slint?: boolean;
   // A string prop whose values are open keys (a user-configured map), not a closed set. `reason` says what the keys are.
   open?: boolean;
 }
@@ -2011,7 +2012,8 @@ interface SpecField {
 
 interface SpecComponent {
   name: string;
-  platforms: Record<string, string>;
+  // Done on each platform: `true` or `false`. A platform an `excluded` component does not have is `false`.
+  platforms: Record<string, boolean>;
   excluded: null | { platform: string; reason: string };
   description?: string;
   props: SpecProp[];
@@ -2214,7 +2216,7 @@ function specPropDoc(p: SpecProp): string[] {
   if (p.open) doc.push(`Open key: ${p.reason}`);
   if (p.platforms && !p.platforms.includes("slint"))
     doc.push(p.reason ? `Web only: ${p.reason}` : "Web only.");
-  else if (p.slint === "planned") doc.push("Not on Slint yet (planned).");
+  else if (p.slint === false) doc.push("Not on Slint yet.");
   doc.push(`@default ${JSON.stringify(p.default)}`);
   return doc;
 }
@@ -2358,7 +2360,7 @@ function specWebFiles(
 ): Map<string, string> {
   const files = new Map<string, string>();
   for (const c of comps) {
-    if (c.platforms["web"] === "excluded" || c.excluded?.platform === "web") continue;
+    if (c.excluded?.platform === "web") continue;
     const dir = kebab(c.name);
     const abs = join(uiDir, "src", "components", dir, `${dir}.types.ts`);
     // A component with no hand-written types file gets one, holding only its generated block.
@@ -2480,7 +2482,7 @@ function specSlintFiles(
   const slotEnumImports = new Set<string>();
 
   for (const c of comps) {
-    if (c.excluded?.platform === "slint" || c.platforms["slint"] === "excluded") continue;
+    if (c.excluded?.platform === "slint") continue;
     const names: string[] = [];
     const enums: string[] = [];
     const structs: string[] = [];
@@ -3455,7 +3457,7 @@ function docsSlintSnippet(c: SpecComponent): string {
 
 // The docs bundle text. `icons` and `tokens` are the parsed generated/icons.json and generated/tokens.json.
 // A component's `snippets` are the first variant of its first story (stories, 5.1). A component without a story keeps
-// the prop-based snippets until its tier moves to stories.
+// the prop-based snippets until it has a story.
 // Every route of the two galleries that belongs to the component library (README 5.3): the overview pages, the foundations
 // pages and one page per spec component. Both galleries list exactly these ids; native adds its own shell and template
 // stories outside this list.
@@ -3588,10 +3590,35 @@ export function apiOutput(docsText: string): string {
     controlled: (c.controlled ?? []).map((p: any) => `${p.prop} is set from ${p.event}`),
     parts: c.parts ?? [],
     tsx: c.snippets?.tsx ?? "",
-    slintCode: c.platforms["slint"] !== "excluded" ? (c.snippets?.slint ?? "") : "",
+    slintCode: c.excluded?.platform !== "slint" ? (c.snippets?.slint ?? "") : "",
     theme: apiThemeOutput(c.theme, c.name),
   }));
-  return `${JSON.stringify({ $generated: HEADER, schema: 1, pages }, null, 2)}\n`;
+  // The coverage table: one row per component, sorted by name. A column is a section of the component's route
+  // (the story, then each section of its API page); a cell is done when the route has that section. Both galleries draw
+  // this list as it is, so the web and native tables cannot differ.
+  const coverage = docs.components
+    .map((c, i) => {
+      const page = pages[i]!;
+      return {
+        id: page.id,
+        name: c.name,
+        category: c.category as string,
+        web: c.platforms["web"] === true,
+        slint: c.platforms["slint"] === true,
+        // The platform that has no such component (see `excluded` in the spec), or "".
+        na: (c.excluded?.platform ?? "") as string,
+        story: (c.stories ?? []).length > 0,
+        props: page.props.length > 0,
+        slots: page.slots.length > 0,
+        events: page.events.length > 0,
+        controlled: page.controlled.length > 0,
+        parts: page.parts.length > 0,
+        usage: page.tsx !== "" || page.slintCode !== "",
+        theme: page.theme.slots.length > 0,
+      };
+    })
+    .sort((a, b) => a.name.localeCompare(b.name));
+  return `${JSON.stringify({ $generated: HEADER, schema: 1, pages, coverage }, null, 2)}\n`;
 }
 
 export function docsOutput(
@@ -3652,7 +3679,7 @@ export function docsOutput(
 //   generated/docs.json                       stories and the TSX and Slint code of every variant (docs examples)
 //   crate/ui/generated/stories/<name>.slint   Slint story markup, one exported component per story (native gallery)
 //   crate/src/stories_data.rs                 story ids, titles, variants and after-render actions (native gallery)
-// Slint markup is written only for stories whose components are on Slint (not planned, not excluded).
+// Slint markup is written only for stories whose components are on Slint (not excluded).
 // ---------------------------------------------------------------------------
 
 const STORY_HEADER = "generated by packages/design/generate.ts from spec/stories, do not edit";
@@ -4025,7 +4052,6 @@ function storyComponents(nodes: StoryNode[], out: Set<string> = new Set()): Set<
 
 function slintReady(c: SpecComponent | undefined): boolean {
   if (!c) return false;
-  if (c.platforms["slint"] === "planned") return false;
   return !(c.excluded && c.excluded.platform === "slint");
 }
 

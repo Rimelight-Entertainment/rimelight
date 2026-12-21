@@ -2,8 +2,8 @@
   "name": "Empty",
   "category": "feedback",
   "platforms": {
-    "web": "done",
-    "slint": "in-progress"
+    "web": true,
+    "slint": false
   },
   "excluded": null,
   "description": "Placeholder for a view with nothing to show: icon or avatar, title, description, body, actions. Slint: empty.slint `Empty`.",

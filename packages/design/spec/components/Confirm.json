@@ -2,8 +2,8 @@
   "name": "Confirm",
   "category": "overlay",
   "platforms": {
-    "web": "done",
-    "slint": "in-progress"
+    "web": true,
+    "slint": false
   },
   "excluded": null,
   "description": "Preset of Modal for a yes or no question. Its text is fixed anatomy (title and description in the ModalHeader, and two buttons in the ModalFooter), so it takes string props; a custom body is a Modal composed from the parts. Slint: components/modal.slint Confirm.",
@@ -63,7 +63,7 @@
       "type": "bool",
       "default": true,
       "description": "Animates opening and closing.",
-      "slint": "planned"
+      "slint": false
     },
     {
       "name": "ariaLabel",

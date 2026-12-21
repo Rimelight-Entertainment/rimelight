@@ -2,8 +2,8 @@
   "name": "Slideover",
   "category": "overlay",
   "platforms": {
-    "web": "done",
-    "slint": "in-progress"
+    "web": true,
+    "slint": false
   },
   "excluded": null,
   "description": "Edge panel that slides in from one side of the window: `side` is left (default), right, top or bottom. On a phone the bottom side draws a grabber. Folds Drawer (2026-12-10). Modal family; uses the Modal parts for its regions.",

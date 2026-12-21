@@ -2,8 +2,8 @@
   "name": "Checkbox",
   "category": "input",
   "platforms": {
-    "web": "done",
-    "slint": "done"
+    "web": true,
+    "slint": true
   },
   "excluded": null,
   "description": "A checkbox with optional label and description. `checked` is one controlled value: unchecked, checked or indeterminate.",
@@ -446,6 +446,6 @@
   },
   "seed": {
     "slintProps": ["text", "check-state", "size", "invalid", "enabled"],
-    "notes": "Slint indeterminate is check-state mixed. The three-state `checked` enum is pending its tier; the theme keeps the boolean form until then."
+    "notes": "Slint indeterminate is check-state mixed. The three-state `checked` enum is pending; the theme keeps the boolean form until then."
   }
 }

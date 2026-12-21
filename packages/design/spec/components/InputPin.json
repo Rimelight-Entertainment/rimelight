@@ -2,8 +2,8 @@
   "name": "InputPin",
   "category": null,
   "platforms": {
-    "web": "done",
-    "slint": "planned"
+    "web": true,
+    "slint": false
   },
   "excluded": null,
   "description": "A row of single-character cells for codes (one-time codes, PINs). Folds PinInput.",

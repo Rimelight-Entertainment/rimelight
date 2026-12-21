@@ -1,10 +1,9 @@
 {
   "name": "Stat",
   "category": "data",
-  "tier": 7,
   "platforms": {
-    "web": "planned",
-    "slint": "done"
+    "web": false,
+    "slint": true
   },
   "excluded": null,
   "description": "Slint-only KPI tile.",

@@ -2,11 +2,11 @@
   "name": "Tabs",
   "category": "navigation",
   "platforms": {
-    "web": "done",
-    "slint": "in-progress"
+    "web": true,
+    "slint": false
   },
   "excluded": null,
-  "description": "Row of tabs with one active panel. Items from the `items` model; panels are the item content or the caller's children. Slint: content-tabs.slint exports Tabs, tabs.slint has TabStrip (closable, draggable, pinned tabs are native tab-bar features and move to the tier 5 TabBar, review O-11).",
+  "description": "Row of tabs with one active panel. Items from the `items` model; panels are the item content or the caller's children. Slint: content-tabs.slint exports Tabs, tabs.slint has TabStrip (closable, draggable, pinned tabs are native tab-bar features and move to TabBar, review O-11).",
   "props": [
     {
       "name": "items",

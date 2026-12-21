@@ -1,13 +1,12 @@
 {
   "name": "Editor",
   "category": "input",
-  "tier": 6,
   "platforms": {
-    "web": "done",
-    "slint": "planned"
+    "web": true,
+    "slint": false
   },
   "excluded": null,
-  "description": "Rich text editor. Web is done; a Slint twin is planned (tier 6).",
+  "description": "Rich text editor. Web is done; a Slint twin is not done.",
   "props": [],
   "slots": [],
   "events": [],

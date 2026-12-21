@@ -387,14 +387,6 @@ body {
 /* ---------- API pages, coverage and the sidebar's component filter ---------- */
 
 /* The slider is full width by default (w-full); in the toolbar it takes a fixed width so the row stays on one line. */
-.gallery-chip[data-status]::before {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--rl-color-text-muted, #5c5c66);
-}
-
 .gallery-chip {
   display: inline-flex;
   align-items: center;
@@ -404,18 +396,6 @@ body {
   border-radius: 999px;
   border: 1px solid var(--rl-color-border-subtle, #d9d9de);
   white-space: nowrap;
-}
-
-.gallery-chip[data-status="done"]::before {
-  background: var(--rl-color-success-fill, #1a7f37);
-}
-
-.gallery-chip[data-status="in-progress"]::before {
-  background: var(--rl-color-warning-fill, #b8860b);
-}
-
-.gallery-chip[data-status="planned"]::before {
-  background: var(--rl-color-error-fill, #cf222e);
 }
 
 .gallery-api,
@@ -497,6 +477,10 @@ body {
   align-items: center;
   gap: 16px;
   margin-bottom: 12px;
+}
+
+.gallery-check {
+  text-align: center;
 }
 
 .gallery-link-button {

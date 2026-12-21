@@ -1,10 +1,9 @@
 {
   "name": "Chart",
   "category": "data",
-  "tier": 6,
   "platforms": {
-    "web": "done",
-    "slint": "in-progress"
+    "web": true,
+    "slint": false
   },
   "excluded": null,
   "description": "Slint: LineChart, BarChart and DonutChart (chart.slint, with ChartPoint, ChartSlice and ChartPalette).",

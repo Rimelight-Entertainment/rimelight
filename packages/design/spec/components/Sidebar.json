@@ -1,10 +1,9 @@
 {
   "name": "Sidebar",
   "category": "shell",
-  "tier": 5,
   "platforms": {
-    "web": "done",
-    "slint": "done"
+    "web": true,
+    "slint": true
   },
   "excluded": null,
   "description": "Web dashboard sidebar and its toggle and group parts are merged here.",

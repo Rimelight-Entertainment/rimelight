@@ -2,8 +2,8 @@
   "name": "FormField",
   "category": "input",
   "platforms": {
-    "web": "done",
-    "slint": "in-progress"
+    "web": true,
+    "slint": false
   },
   "excluded": null,
   "description": "Wraps one control with its label, description, error and hint text.",

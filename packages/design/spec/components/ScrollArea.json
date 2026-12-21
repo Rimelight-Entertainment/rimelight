@@ -2,8 +2,8 @@
   "name": "ScrollArea",
   "category": "layout",
   "platforms": {
-    "web": "done",
-    "slint": "done"
+    "web": true,
+    "slint": true
   },
   "excluded": null,
   "description": "Scrolling region with overlay scrollbars. Slint: scroll-area.slint ScrollArea over the shared ScrollView (the compile check enforces it).",

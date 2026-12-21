@@ -1,10 +1,9 @@
 {
   "name": "ChatTool",
   "category": "chat",
-  "tier": 6,
   "platforms": {
-    "web": "done",
-    "slint": "planned"
+    "web": true,
+    "slint": false
   },
   "excluded": null,
   "description": "Web-only tool-call display.",

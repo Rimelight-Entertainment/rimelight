@@ -1,10 +1,9 @@
 {
   "name": "LinkGroup",
   "category": "navigation",
-  "tier": 4,
   "platforms": {
-    "web": "done",
-    "slint": "planned"
+    "web": true,
+    "slint": false
   },
   "excluded": null,
   "description": "Web-only group of links.",

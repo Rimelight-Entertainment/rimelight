@@ -8,8 +8,8 @@
       "name": "Accordion",
       "category": "layout",
       "platforms": {
-        "web": "done",
-        "slint": "in-progress"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Stacked sections that open one at a time or several at once. Items from the `items` model; the open values are a controlled list. Slint: accordion.slint (uses open-index today; moves to `value`).",
@@ -191,10 +191,9 @@
     {
       "name": "ActivityFeed",
       "category": "data",
-      "tier": 7,
       "platforms": {
-        "web": "planned",
-        "slint": "done"
+        "web": false,
+        "slint": true
       },
       "excluded": null,
       "description": "Slint-only activity list with Load more.",
@@ -217,10 +216,9 @@
     {
       "name": "AspectRatio",
       "category": "layout",
-      "tier": 5,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Web-only.",
@@ -261,10 +259,9 @@
     {
       "name": "AttachmentGrid",
       "category": "input",
-      "tier": 6,
       "platforms": {
-        "web": "planned",
-        "slint": "in-progress"
+        "web": false,
+        "slint": false
       },
       "excluded": null,
       "description": "Slint-only grid of AttachmentTile (same file).",
@@ -287,10 +284,9 @@
     {
       "name": "Audio",
       "category": "media",
-      "tier": 6,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Web-only audio player.",
@@ -988,8 +984,8 @@
       "name": "Avatar",
       "category": "data",
       "platforms": {
-        "web": "done",
-        "slint": "done"
+        "web": true,
+        "slint": true
       },
       "excluded": null,
       "description": "A user picture, or initials or an icon when there is no picture. Corner overlays: `badge` marks the corner with a count or status; `indicator` shows a short text bubble on a corner (the old web Chip overlay).",
@@ -1327,8 +1323,8 @@
       "name": "AvatarGroup",
       "category": null,
       "platforms": {
-        "web": "done",
-        "slint": "done"
+        "web": true,
+        "slint": true
       },
       "excluded": null,
       "description": "A row of overlapping avatars with an overflow count.",
@@ -1518,8 +1514,8 @@
       "name": "Badge",
       "category": "feedback",
       "platforms": {
-        "web": "done",
-        "slint": "done"
+        "web": true,
+        "slint": true
       },
       "excluded": null,
       "description": "A short static label or count shown inside another element or on its own. Static only; a status dot is StatusDot.",
@@ -1837,8 +1833,8 @@
       "name": "Banner",
       "category": "feedback",
       "platforms": {
-        "web": "done",
-        "slint": "done"
+        "web": true,
+        "slint": true
       },
       "excluded": null,
       "description": "Full-width strip with a message and optional actions, dismissible. Inline in the page; placement (sticky, fixed, hide on scroll) belongs to the app shell. Slint: banner.slint.",
@@ -2152,8 +2148,8 @@
       "name": "Breadcrumb",
       "category": "navigation",
       "platforms": {
-        "web": "done",
-        "slint": "done"
+        "web": true,
+        "slint": true
       },
       "excluded": null,
       "description": "Trail of links showing where the current page sits. Items from a model. Slint: breadcrumbs.slint `Breadcrumbs`, renamed to Breadcrumb.",
@@ -2414,10 +2410,9 @@
     {
       "name": "BrowserMockup",
       "category": "marketing",
-      "tier": 6,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Web-only device frame.",
@@ -2720,8 +2715,8 @@
       "name": "Button",
       "category": "action",
       "platforms": {
-        "web": "done",
-        "slint": "done"
+        "web": true,
+        "slint": true
       },
       "excluded": null,
       "description": "A clickable control. Renders a `<button>`, or an `<a>` when `href` is set. Icon-only button: `icon` with no `label`, which requires `tooltip` (replaces IconButton, D9). A labelled button uses `leadingIcon` or `trailingIcon`. A corner indicator is not a Button prop; it is Avatar's `indicator`.",
@@ -2909,7 +2904,7 @@
           },
           "default": "page",
           "description": "Value of `aria-current` when `current` is true.",
-          "slint": "planned"
+          "slint": false
         },
         {
           "name": "localize",
@@ -3333,8 +3328,8 @@
       "name": "Calendar",
       "category": "input",
       "platforms": {
-        "web": "done",
-        "slint": "in-progress"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Month grid for choosing dates, with a day, month and year view. The shared core is listed; the web has about 30 more props (render maps, function-based availability, page navigation). Those are web only until decided (review O-16). Slint: calendar-grid.slint `CalendarGrid`, renamed to Calendar.",
@@ -3905,8 +3900,8 @@
       "name": "Callout",
       "category": "feedback",
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Inline notice in the flow of content: icon, title, description, optional actions and dismiss. Not a page strip (that is Banner). Slint has no Callout yet; build it from the Banner parts.",
@@ -4134,8 +4129,8 @@
       "name": "Card",
       "category": "layout",
       "platforms": {
-        "web": "done",
-        "slint": "in-progress"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Surface that groups a header, media, body and footer. Non-overlay: named slots are allowed. Slint: card.slint has title and body only today.",
@@ -4297,10 +4292,9 @@
     {
       "name": "Carousel",
       "category": "media",
-      "tier": 6,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Web-only slide carousel.",
@@ -4587,10 +4581,9 @@
     {
       "name": "Chart",
       "category": "data",
-      "tier": 6,
       "platforms": {
-        "web": "done",
-        "slint": "in-progress"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Slint: LineChart, BarChart and DonutChart (chart.slint, with ChartPoint, ChartSlice and ChartPalette).",
@@ -4733,10 +4726,9 @@
     {
       "name": "Chat",
       "category": "chat",
-      "tier": 6,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "",
@@ -4782,10 +4774,9 @@
     {
       "name": "ChatMessage",
       "category": "chat",
-      "tier": 6,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Web chat, chat-message and chat-messages folders are merged here.",
@@ -4827,10 +4818,9 @@
     {
       "name": "ChatMessages",
       "category": "chat",
-      "tier": 6,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "",
@@ -4869,10 +4859,9 @@
     {
       "name": "ChatPalette",
       "category": "chat",
-      "tier": 6,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Web-only chat palette.",
@@ -4911,10 +4900,9 @@
     {
       "name": "ChatPrompt",
       "category": "chat",
-      "tier": 6,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Web submit button is merged here.",
@@ -5006,10 +4994,9 @@
     {
       "name": "ChatPromptSubmit",
       "category": "chat",
-      "tier": 6,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "",
@@ -5067,10 +5054,9 @@
     {
       "name": "ChatReasoning",
       "category": "chat",
-      "tier": 6,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Web-only collapsible reasoning trace.",
@@ -5134,10 +5120,9 @@
     {
       "name": "ChatShimmer",
       "category": "chat",
-      "tier": 6,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Web-only streaming placeholder.",
@@ -5168,10 +5153,9 @@
     {
       "name": "ChatTool",
       "category": "chat",
-      "tier": 6,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Web-only tool-call display.",
@@ -5239,8 +5223,8 @@
       "name": "Checkbox",
       "category": "input",
       "platforms": {
-        "web": "done",
-        "slint": "done"
+        "web": true,
+        "slint": true
       },
       "excluded": null,
       "description": "A checkbox with optional label and description. `checked` is one controlled value: unchecked, checked or indeterminate.",
@@ -5683,7 +5667,7 @@
       },
       "seed": {
         "slintProps": ["text", "check-state", "size", "invalid", "enabled"],
-        "notes": "Slint indeterminate is check-state mixed. The three-state `checked` enum is pending its tier; the theme keeps the boolean form until then."
+        "notes": "Slint indeterminate is check-state mixed. The three-state `checked` enum is pending; the theme keeps the boolean form until then."
       },
       "snippets": {
         "tsx": "<Checkbox\n  checked=\"unchecked\"\n  color=\"primary\"\n  size=\"md\"\n  layout=\"list\"\n  side=\"start\"\n/>",
@@ -5696,8 +5680,8 @@
       "name": "CheckboxGroup",
       "category": "input",
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "A set of checkboxes sharing a value list, laid out as a list, card grid or table.",
@@ -5994,10 +5978,9 @@
     {
       "name": "Chip",
       "category": "action",
-      "tier": 1,
       "platforms": {
-        "web": "done",
-        "slint": "done"
+        "web": true,
+        "slint": true
       },
       "excluded": null,
       "description": "A removable tag: a short label the user can remove, such as a selected filter or an entry in InputTags. Slint Tag is renamed to Chip. A static label is Badge; a corner overlay on an Avatar is Avatar's `indicator`.",
@@ -6196,8 +6179,8 @@
       "name": "Collapsible",
       "category": "layout",
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Single section that shows or hides its content from a trigger. Same behaviour as one Accordion item; Slint has no implementation yet (review O-10: keep or fold into Accordion).",
@@ -6279,10 +6262,9 @@
     {
       "name": "ColorArea",
       "category": "input",
-      "tier": 6,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Web-only two-axis colour pad.",
@@ -6418,10 +6400,9 @@
     {
       "name": "ColorField",
       "category": "input",
-      "tier": 6,
       "platforms": {
-        "web": "done",
-        "slint": "in-progress"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Hex text field on the Slint side; web also takes a channel.",
@@ -6553,10 +6534,9 @@
     {
       "name": "ColorPicker",
       "category": "input",
-      "tier": 6,
       "platforms": {
-        "web": "done",
-        "slint": "done"
+        "web": true,
+        "slint": true
       },
       "excluded": null,
       "description": "Slint ColorPicker and ColorField share color-picker.slint. The colour tools of Media are parts: ColorSwatch and ColorLoupe.",
@@ -6631,10 +6611,9 @@
     {
       "name": "ColorSlider",
       "category": "input",
-      "tier": 6,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Web-only channel slider.",
@@ -6772,8 +6751,8 @@
       "name": "CommandPalette",
       "category": "navigation",
       "platforms": {
-        "web": "in-progress",
-        "slint": "planned"
+        "web": false,
+        "slint": false
       },
       "excluded": null,
       "description": "Searchable command list in a modal popup. The web component is a stub (theme only). This is the proposed API; the Slint CommandPalette named in the seed is not in ui/components (review O-8).",
@@ -6895,10 +6874,9 @@
     {
       "name": "Compare",
       "category": "media",
-      "tier": 6,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Web-only before and after slider.",
@@ -7265,8 +7243,8 @@
       "name": "Confirm",
       "category": "overlay",
       "platforms": {
-        "web": "done",
-        "slint": "in-progress"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Preset of Modal for a yes or no question. Its text is fixed anatomy (title and description in the ModalHeader, and two buttons in the ModalFooter), so it takes string props; a custom body is a Modal composed from the parts. Slint: components/modal.slint Confirm.",
@@ -7326,7 +7304,7 @@
           "type": "bool",
           "default": true,
           "description": "Animates opening and closing.",
-          "slint": "planned"
+          "slint": false
         },
         {
           "name": "ariaLabel",
@@ -7480,10 +7458,9 @@
     {
       "name": "Container",
       "category": "layout",
-      "tier": 5,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Web-only width container.",
@@ -7515,8 +7492,8 @@
       "name": "ContextMenu",
       "category": "action",
       "platforms": {
-        "web": "done",
-        "slint": "in-progress"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Menu opened by the pointer (right click or long press) on a region. The region is the `trigger` slot. Same MenuItem model and rows as DropdownMenu. Slint: menu.slint ContextMenu.",
@@ -7818,10 +7795,9 @@
     {
       "name": "CopyMarkdown",
       "category": "action",
-      "tier": 1,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Web-only copy-to-clipboard control for markdown content.",
@@ -7882,10 +7858,9 @@
     {
       "name": "DashboardGroup",
       "category": "layout",
-      "tier": 5,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "",
@@ -7916,10 +7891,9 @@
     {
       "name": "DashboardNavbar",
       "category": "shell",
-      "tier": 5,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "",
@@ -8004,10 +7978,9 @@
     {
       "name": "DashboardPanel",
       "category": "layout",
-      "tier": 5,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "",
@@ -8067,10 +8040,9 @@
     {
       "name": "DashboardResizeHandle",
       "category": "layout",
-      "tier": 5,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "",
@@ -8102,10 +8074,9 @@
     {
       "name": "DashboardSearch",
       "category": "shell",
-      "tier": 5,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "",
@@ -8181,10 +8152,9 @@
     {
       "name": "DashboardSearchButton",
       "category": "shell",
-      "tier": 5,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "",
@@ -8263,10 +8233,9 @@
     {
       "name": "DashboardSidebar",
       "category": "shell",
-      "tier": 5,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "",
@@ -8397,10 +8366,9 @@
     {
       "name": "DashboardSidebarCollapse",
       "category": "shell",
-      "tier": 5,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "",
@@ -8440,10 +8408,9 @@
     {
       "name": "DashboardSidebarToggle",
       "category": "shell",
-      "tier": 5,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "",
@@ -8482,10 +8449,9 @@
     {
       "name": "DashboardToolbar",
       "category": "shell",
-      "tier": 5,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "",
@@ -8527,10 +8493,9 @@
     {
       "name": "Date",
       "category": "input",
-      "tier": 2,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "",
@@ -8580,10 +8545,9 @@
     {
       "name": "DescriptionList",
       "category": "data",
-      "tier": 7,
       "platforms": {
-        "web": "done",
-        "slint": "done"
+        "web": true,
+        "slint": true
       },
       "excluded": null,
       "description": "A list of terms, each with its value. DescriptionList is the container; each DescriptionItem gives one term (`term`) and its value as children, so a value can be any content: text, a coloured text, a Button, chips or a link. Web: `dl` with a `div` group per item holding `dt` (term) and `dd` (value). Slint: description-list.slint, one column, term caption above the value.",
@@ -8670,10 +8634,9 @@
     {
       "name": "Dock",
       "category": "navigation",
-      "tier": 4,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Web-only macOS-style dock.",
@@ -8703,8 +8666,8 @@
       "name": "DropdownMenu",
       "category": "action",
       "platforms": {
-        "web": "done",
-        "slint": "in-progress"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Menu of actions opened from a trigger. Items come from the `items` model; a caller that needs its own rows composes the exported `DropdownMenuPanel` and `MenuItemRow` parts. Anchored overlay (phase 0 spike).",
@@ -9100,13 +9063,12 @@
     {
       "name": "Editor",
       "category": "input",
-      "tier": 6,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
-      "description": "Rich text editor. Web is done; a Slint twin is planned (tier 6).",
+      "description": "Rich text editor. Web is done; a Slint twin is not done.",
       "props": [],
       "slots": [],
       "events": [],
@@ -9133,8 +9095,8 @@
       "name": "Empty",
       "category": "feedback",
       "platforms": {
-        "web": "done",
-        "slint": "in-progress"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Placeholder for a view with nothing to show: icon or avatar, title, description, body, actions. Slint: empty.slint `Empty`.",
@@ -9364,8 +9326,8 @@
       "name": "Error",
       "category": "feedback",
       "platforms": {
-        "web": "done",
-        "slint": "in-progress"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Error page or panel: status, icon, title, description, details and actions. The web reads the thrown error for status and details; Slint takes them as values. Slint: error-state.slint `ErrorState`, renamed to Error.",
@@ -9513,10 +9475,9 @@
     {
       "name": "ErrorBoundary",
       "category": "feedback",
-      "tier": 4,
       "platforms": {
-        "web": "done",
-        "slint": "excluded"
+        "web": true,
+        "slint": false
       },
       "excluded": {
         "platform": "slint",
@@ -9606,8 +9567,8 @@
       "name": "FieldGroup",
       "category": "input",
       "platforms": {
-        "web": "done",
-        "slint": "done"
+        "web": true,
+        "slint": true
       },
       "excluded": null,
       "description": "A row or column of attached controls with shared borders (folds ButtonGroup and SegmentedControl, D9). Buttons inside show the selection with `active`.",
@@ -9697,8 +9658,8 @@
       "name": "Fieldset",
       "category": "input",
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Groups related controls under one legend.",
@@ -9748,10 +9709,9 @@
     {
       "name": "FileTile",
       "category": "data",
-      "tier": 7,
       "platforms": {
-        "web": "planned",
-        "slint": "in-progress"
+        "web": false,
+        "slint": false
       },
       "excluded": null,
       "description": "Slint AttachmentTile and Media FileKindTile are file tiles; Slint also has a grid (see AttachmentGrid).",
@@ -9774,10 +9734,9 @@
     {
       "name": "FileUpload",
       "category": "input",
-      "tier": 6,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Web-only dropzone.",
@@ -9899,10 +9858,9 @@
     {
       "name": "FilterBar",
       "category": "data",
-      "tier": 7,
       "platforms": {
-        "web": "planned",
-        "slint": "done"
+        "web": false,
+        "slint": true
       },
       "excluded": null,
       "description": "Slint-only search with removable filter chips.",
@@ -9925,10 +9883,9 @@
     {
       "name": "FloatingAction",
       "category": "action",
-      "tier": 1,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Web-only floating action button.",
@@ -9974,10 +9931,9 @@
     {
       "name": "Footer",
       "category": "shell",
-      "tier": 5,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Web-only site footer.",
@@ -10044,8 +10000,8 @@
       "name": "Form",
       "category": "input",
       "platforms": {
-        "web": "done",
-        "slint": "in-progress"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "A form that collects its controls' values and fires submit.",
@@ -10107,8 +10063,8 @@
       "name": "FormField",
       "category": "input",
       "platforms": {
-        "web": "done",
-        "slint": "in-progress"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Wraps one control with its label, description, error and hint text.",
@@ -10242,10 +10198,9 @@
     {
       "name": "Gallery",
       "category": "media",
-      "tier": 6,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Web-only image grid.",
@@ -10274,10 +10229,9 @@
     {
       "name": "Gamepad",
       "category": "marketing",
-      "tier": 6,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Web-only controller diagram.",
@@ -10395,10 +10349,9 @@
     {
       "name": "Grid",
       "category": "layout",
-      "tier": 5,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Web grid folder is merged here.",
@@ -10502,10 +10455,9 @@
     {
       "name": "Handle",
       "category": "layout",
-      "tier": 4,
       "platforms": {
-        "web": "planned",
-        "slint": "planned"
+        "web": false,
+        "slint": false
       },
       "excluded": null,
       "description": "A drag grip between two resizable regions. Splitter uses it as its handle part. Folds the Media resize handles (Handle, TrimHandle, CanvasHandle) into one library part.",
@@ -10573,10 +10525,9 @@
     {
       "name": "Header",
       "category": "shell",
-      "tier": 5,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Web dashboard-navbar is merged here.",
@@ -10688,8 +10639,8 @@
       "name": "Heatmap",
       "category": "data",
       "platforms": {
-        "web": "done",
-        "slint": "done"
+        "web": true,
+        "slint": true
       },
       "excluded": null,
       "description": "A grid of small day cells, one row per week (or per calendar line). A cell is filled when its day is done, and a press on it reports the day's date.",
@@ -10802,8 +10753,8 @@
       "name": "HoverCard",
       "category": "overlay",
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Card that opens while the trigger is hovered or focused. Anchored overlay; Slint has no implementation yet and would be built on the Popover panel.",
@@ -10904,8 +10855,8 @@
       "name": "Icon",
       "category": "data",
       "platforms": {
-        "web": "done",
-        "slint": "excluded"
+        "web": true,
+        "slint": false
       },
       "excluded": {
         "platform": "slint",
@@ -10990,10 +10941,9 @@
     {
       "name": "Image",
       "category": "media",
-      "tier": 6,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Web-only responsive image.",
@@ -11363,10 +11313,9 @@
     {
       "name": "ImageViewer",
       "category": "media",
-      "tier": 6,
       "platforms": {
-        "web": "planned",
-        "slint": "done"
+        "web": false,
+        "slint": true
       },
       "excluded": null,
       "description": "Slint-only lightbox.",
@@ -11405,8 +11354,8 @@
       "name": "Input",
       "category": "input",
       "platforms": {
-        "web": "done",
-        "slint": "done"
+        "web": true,
+        "slint": true
       },
       "excluded": null,
       "description": "A single-line text field. `type` covers text, email, number, search, tel, url and password (folds Password). `revealable` shows the reveal toggle for password. Dates have InputDate and times InputTime.",
@@ -11669,8 +11618,8 @@
       "name": "InputDate",
       "category": null,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "A date field. With `range`, picks a start and an end date (folds DatePicker and DateRangePicker). The calendar popup comes from Calendar.",
@@ -11822,8 +11771,8 @@
       "name": "InputMenu",
       "category": "input",
       "platforms": {
-        "web": "done",
-        "slint": "done"
+        "web": true,
+        "slint": true
       },
       "excluded": null,
       "description": "A combobox: a text field with a filterable list. `multiple` picks several items (folds Multiselect).",
@@ -12021,8 +11970,8 @@
       "name": "InputNumber",
       "category": "input",
       "platforms": {
-        "web": "done",
-        "slint": "done"
+        "web": true,
+        "slint": true
       },
       "excluded": null,
       "description": "A numeric field with optional stepper buttons and min/max clamping.",
@@ -12185,8 +12134,8 @@
       "name": "InputPin",
       "category": null,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "A row of single-character cells for codes (one-time codes, PINs). Folds PinInput.",
@@ -12308,10 +12257,9 @@
     {
       "name": "InputRating",
       "category": "input",
-      "tier": 6,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "",
@@ -12508,8 +12456,8 @@
       "name": "InputTags",
       "category": null,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "A field that turns typed entries into removable tags (folds TagsInput). Each tag is a Chip.",
@@ -12683,8 +12631,8 @@
       "name": "InputTime",
       "category": null,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "A time-of-day field (HH:MM, 24-hour). Folds TimePicker.",
@@ -12817,8 +12765,8 @@
       "name": "Kbd",
       "category": "data",
       "platforms": {
-        "web": "done",
-        "slint": "done"
+        "web": true,
+        "slint": true
       },
       "excluded": null,
       "description": "A keyboard key or shortcut. Content is the key text, for example \"Ctrl\" then \"K\" as separate Kbd elements.",
@@ -12972,10 +12920,9 @@
     {
       "name": "Keyboard",
       "category": "marketing",
-      "tier": 6,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Web-only on-screen keyboard diagram.",
@@ -13125,10 +13072,9 @@
     {
       "name": "Knob",
       "category": "input",
-      "tier": 6,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Web-only rotary control.",
@@ -13158,8 +13104,8 @@
       "name": "Label",
       "category": "input",
       "platforms": {
-        "web": "done",
-        "slint": "done"
+        "web": true,
+        "slint": true
       },
       "excluded": null,
       "description": "A text label bound to a form control by id.",
@@ -13184,7 +13130,7 @@
           "type": "bool",
           "default": false,
           "description": "Dims the label to match a disabled control.",
-          "slint": "planned"
+          "slint": false
         },
         {
           "name": "class",
@@ -13268,10 +13214,9 @@
     {
       "name": "LayoutGrid",
       "category": "layout",
-      "tier": 5,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "",
@@ -13482,8 +13427,8 @@
       "name": "Link",
       "category": "navigation",
       "platforms": {
-        "web": "done",
-        "slint": "done"
+        "web": true,
+        "slint": true
       },
       "excluded": null,
       "description": "Text-styled navigation to a URL or a click action. Use Button with `href` for a button-shaped link.",
@@ -13707,10 +13652,9 @@
     {
       "name": "LinkGroup",
       "category": "navigation",
-      "tier": 4,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Web-only group of links.",
@@ -13778,10 +13722,9 @@
     {
       "name": "List",
       "category": "data",
-      "tier": 4,
       "platforms": {
-        "web": "done",
-        "slint": "done"
+        "web": true,
+        "slint": true
       },
       "excluded": null,
       "description": "Web listbox props not extracted from types.",
@@ -13805,8 +13748,8 @@
       "name": "Listbox",
       "category": "navigation",
       "platforms": {
-        "web": "in-progress",
-        "slint": "in-progress"
+        "web": false,
+        "slint": false
       },
       "excluded": null,
       "description": "Vertical list of selectable rows that scrolls. Web: a stub (theme only). Slint: list.slint `List` (virtualised, keyboard, multi-select with modifiers). Rename to Listbox on both sides (review O-13).",
@@ -13907,10 +13850,9 @@
     {
       "name": "LocaleSelector",
       "category": "navigation",
-      "tier": 2,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Web-only.",
@@ -14057,10 +13999,9 @@
     {
       "name": "Logo",
       "category": "marketing",
-      "tier": 6,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Web-only brand logo.",
@@ -14128,10 +14069,9 @@
     {
       "name": "Main",
       "category": "layout",
-      "tier": 5,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Web-only landmark.",
@@ -14162,10 +14102,9 @@
     {
       "name": "Marquee",
       "category": "layout",
-      "tier": 6,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Web-only scrolling ticker.",
@@ -14288,8 +14227,8 @@
       "name": "Meter",
       "category": "feedback",
       "platforms": {
-        "web": "done",
-        "slint": "done"
+        "web": true,
+        "slint": true
       },
       "excluded": null,
       "description": "A value within a known range (native meter semantics): a measurement such as disk use or a score, not a task in progress.",
@@ -14394,8 +14333,8 @@
       "name": "Modal",
       "category": "overlay",
       "platforms": {
-        "web": "done",
-        "slint": "in-progress"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Dialog over the page with a scrim. The popup holds `@children`, and the content is composed from the exported parts ModalHeader (title, description, and trailing actions as children), ModalBody (children) and ModalFooter (children, right-aligned). Confirm is a preset of this component. Slint: components/modal.slint (Modal, ModalHeader, ModalBody, ModalFooter, Confirm).",
@@ -14431,14 +14370,14 @@
           "type": "bool",
           "default": false,
           "description": "Scrolls the overlay so tall dialogs stay reachable.",
-          "slint": "planned"
+          "slint": false
         },
         {
           "name": "transition",
           "type": "bool",
           "default": true,
           "description": "Animates opening and closing.",
-          "slint": "planned"
+          "slint": false
         },
         {
           "name": "fullscreen",
@@ -14696,7 +14635,7 @@
           "host-width",
           "host-height"
         ],
-        "notes": "Slint: components/modal.slint. Modal, ModalHeader, ModalBody and ModalFooter are the parts; Confirm is the preset in the same file. The Slint popup is clipped to the window, so it has no scroll or transition yet (see the props marked planned)."
+        "notes": "Slint: components/modal.slint. Modal, ModalHeader, ModalBody and ModalFooter are the parts; Confirm is the preset in the same file. The Slint popup is clipped to the window, so it has no scroll or transition yet (see the props with slint false)."
       },
       "snippets": {
         "tsx": "<Modal\n  size=\"md\"\n  role=\"dialog\"\n/>",
@@ -14709,8 +14648,8 @@
       "name": "NavigationMenu",
       "category": "navigation",
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Site navigation with links and optional mega-menu panels. Slint has no implementation yet. Replaces the web `panels` render map with one `panel` slot (review O-14).",
@@ -14897,10 +14836,9 @@
     {
       "name": "PackageManagers",
       "category": "marketing",
-      "tier": 6,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Web-only install command tabs.",
@@ -14988,10 +14926,9 @@
     {
       "name": "Page",
       "category": "layout",
-      "tier": 5,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Web page folder and its sub-parts (aside, body, header) are merged here.",
@@ -15068,10 +15005,9 @@
     {
       "name": "PageAside",
       "category": "layout",
-      "tier": 5,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "",
@@ -15100,10 +15036,9 @@
     {
       "name": "PageBody",
       "category": "layout",
-      "tier": 5,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "",
@@ -15132,10 +15067,9 @@
     {
       "name": "PageHeader",
       "category": "layout",
-      "tier": 5,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "",
@@ -15164,10 +15098,9 @@
     {
       "name": "PageSection",
       "category": "layout",
-      "tier": 5,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "",
@@ -15482,10 +15415,9 @@
     {
       "name": "PageState",
       "category": "feedback",
-      "tier": 4,
       "platforms": {
-        "web": "planned",
-        "slint": "done"
+        "web": false,
+        "slint": true
       },
       "excluded": null,
       "description": "Slint-only switch between loading, empty and error.",
@@ -15519,8 +15451,8 @@
       "name": "Pagination",
       "category": "navigation",
       "platforms": {
-        "web": "done",
-        "slint": "done"
+        "web": true,
+        "slint": true
       },
       "excluded": null,
       "description": "Page controls for a numbered list of pages. Controlled page. Slint: pagination.slint (renames `total` to `totalPages`, `page-changed` to `onUpdatePage`).",
@@ -15597,10 +15529,9 @@
     {
       "name": "PhoneMockup",
       "category": "marketing",
-      "tier": 6,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Web-only phone frame.",
@@ -15629,10 +15560,9 @@
     {
       "name": "Placeholder",
       "category": "feedback",
-      "tier": 4,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Web-only placeholder block for missing content.",
@@ -15665,8 +15595,8 @@
       "name": "Popover",
       "category": "overlay",
       "platforms": {
-        "web": "done",
-        "slint": "in-progress"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Anchored panel with arbitrary content, opened from a trigger. Click by default; hover mode belongs to HoverCard. Anchored overlay (see the overlay rule in the review).",
@@ -15815,10 +15745,9 @@
     {
       "name": "Post",
       "category": "marketing",
-      "tier": 6,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Web-only blog card.",
@@ -15984,10 +15913,9 @@
     {
       "name": "PresenceDot",
       "category": "data",
-      "tier": 7,
       "platforms": {
-        "web": "planned",
-        "slint": "done"
+        "web": false,
+        "slint": true
       },
       "excluded": null,
       "description": "Slint-only.",
@@ -16010,10 +15938,9 @@
     {
       "name": "PrevNext",
       "category": "navigation",
-      "tier": 4,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Web-only previous and next pager.",
@@ -16036,10 +15963,9 @@
     {
       "name": "PricingPlan",
       "category": "marketing",
-      "tier": 6,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Web-only single plan card.",
@@ -16068,10 +15994,9 @@
     {
       "name": "PricingTable",
       "category": "marketing",
-      "tier": 6,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Web-only plan comparison.",
@@ -16101,8 +16026,8 @@
       "name": "Progress",
       "category": "feedback",
       "platforms": {
-        "web": "done",
-        "slint": "done"
+        "web": true,
+        "slint": true
       },
       "excluded": null,
       "description": "A determinate or indeterminate progress bar.",
@@ -16223,10 +16148,9 @@
     {
       "name": "ProgressRing",
       "category": "data",
-      "tier": 1,
       "platforms": {
-        "web": "planned",
-        "slint": "in-progress"
+        "web": false,
+        "slint": false
       },
       "excluded": null,
       "description": "Slint-only: a ring with an arc from the top, for one fraction of a goal.",
@@ -16266,10 +16190,9 @@
     {
       "name": "Prose",
       "category": "marketing",
-      "tier": 6,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Web-only typography wrapper.",
@@ -16298,10 +16221,9 @@
     {
       "name": "QrCode",
       "category": "data",
-      "tier": 6,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Web-only QR renderer.",
@@ -16330,10 +16252,9 @@
     {
       "name": "QuickAction",
       "category": "action",
-      "tier": 7,
       "platforms": {
-        "web": "planned",
-        "slint": "done"
+        "web": false,
+        "slint": true
       },
       "excluded": null,
       "description": "Slint-only quick-action launcher for Space.",
@@ -16356,10 +16277,9 @@
     {
       "name": "Quote",
       "category": "marketing",
-      "tier": 6,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Web-only testimonial.",
@@ -16402,10 +16322,9 @@
     {
       "name": "RadarChart",
       "category": "data",
-      "tier": 6,
       "platforms": {
-        "web": "planned",
-        "slint": "in-progress"
+        "web": false,
+        "slint": false
       },
       "excluded": null,
       "description": "Slint-only radar (spider) chart with one or more series.",
@@ -16429,8 +16348,8 @@
       "name": "RadioGroup",
       "category": "input",
       "platforms": {
-        "web": "done",
-        "slint": "done"
+        "web": true,
+        "slint": true
       },
       "excluded": null,
       "description": "A set of mutually exclusive options.",
@@ -16582,10 +16501,9 @@
     {
       "name": "Rail",
       "category": "shell",
-      "tier": 5,
       "platforms": {
-        "web": "planned",
-        "slint": "done"
+        "web": false,
+        "slint": true
       },
       "excluded": null,
       "description": "Slint-only icon rail for app sections.",
@@ -16608,10 +16526,9 @@
     {
       "name": "Rating",
       "category": "input",
-      "tier": 6,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Web merges the rating folder and input-rating.",
@@ -16640,10 +16557,9 @@
     {
       "name": "RouteAnnouncer",
       "category": "feedback",
-      "tier": 6,
       "platforms": {
-        "web": "done",
-        "slint": "excluded"
+        "web": true,
+        "slint": false
       },
       "excluded": {
         "platform": "slint",
@@ -16722,8 +16638,8 @@
       "name": "ScrollArea",
       "category": "layout",
       "platforms": {
-        "web": "done",
-        "slint": "done"
+        "web": true,
+        "slint": true
       },
       "excluded": null,
       "description": "Scrolling region with overlay scrollbars. Slint: scroll-area.slint ScrollArea over the shared ScrollView (the compile check enforces it).",
@@ -16808,10 +16724,9 @@
     {
       "name": "ScrollToTop",
       "category": "action",
-      "tier": 1,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Web-only; shows once the page is scrolled past a threshold.",
@@ -16888,8 +16803,8 @@
       "name": "Search",
       "category": "input",
       "platforms": {
-        "web": "done",
-        "slint": "done"
+        "web": true,
+        "slint": true
       },
       "excluded": null,
       "description": "A search trigger that opens a dialog with a query field and result list.",
@@ -17069,10 +16984,9 @@
     {
       "name": "SearchDialog",
       "category": "overlay",
-      "tier": 3,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Web-only search dialog with results and an endpoint.",
@@ -17130,10 +17044,9 @@
     {
       "name": "Section",
       "category": "layout",
-      "tier": 5,
       "platforms": {
-        "web": "done",
-        "slint": "done"
+        "web": true,
+        "slint": true
       },
       "excluded": null,
       "description": "Slint Section has no surface.",
@@ -17157,8 +17070,8 @@
       "name": "Select",
       "category": "input",
       "platforms": {
-        "web": "done",
-        "slint": "done"
+        "web": true,
+        "slint": true
       },
       "excluded": null,
       "description": "A single-choice dropdown. For multiple choices use InputMenu with `multiple`.",
@@ -17551,8 +17464,8 @@
       "name": "Separator",
       "category": "layout",
       "platforms": {
-        "web": "done",
-        "slint": "done"
+        "web": true,
+        "slint": true
       },
       "excluded": null,
       "description": "A rule between content, optionally with a label, icon or avatar in the middle. Decorative by default.",
@@ -17856,10 +17769,9 @@
     {
       "name": "SettingsModal",
       "category": "overlay",
-      "tier": 5,
       "platforms": {
-        "web": "planned",
-        "slint": "planned"
+        "web": false,
+        "slint": false
       },
       "excluded": null,
       "description": "Settings dialog: a Modal preset with a title and the SettingsSection parts as its content. Folds the Media and Personal SettingsModal (2026-12-10). Same overlay rules as Modal.",
@@ -17945,10 +17857,9 @@
     {
       "name": "SettingsRow",
       "category": "layout",
-      "tier": 5,
       "platforms": {
-        "web": "planned",
-        "slint": "planned"
+        "web": false,
+        "slint": false
       },
       "excluded": null,
       "description": "One setting: a label and an optional description, with its control as the children (a Switch, Select, Button or Chip). Also covers keyboard shortcut rows (Media KeyRow, Personal ShortcutInfoRow merged here).",
@@ -17997,10 +17908,9 @@
     {
       "name": "SettingsSection",
       "category": "layout",
-      "tier": 5,
       "platforms": {
-        "web": "planned",
-        "slint": "planned"
+        "web": false,
+        "slint": false
       },
       "excluded": null,
       "description": "A titled group of settings rows. Folds the Media and Personal settings sections and the settings subheader (2026-12-10).",
@@ -18043,10 +17953,9 @@
     {
       "name": "Share",
       "category": "action",
-      "tier": 6,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Web share button; no typed props in the types file.",
@@ -18075,10 +17984,9 @@
     {
       "name": "Shortcuts",
       "category": "action",
-      "tier": 1,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "",
@@ -18197,10 +18105,9 @@
     {
       "name": "ShortcutsDialog",
       "category": "overlay",
-      "tier": 3,
       "platforms": {
-        "web": "done",
-        "slint": "done"
+        "web": true,
+        "slint": true
       },
       "excluded": null,
       "description": "Media ShortcutsCtl is a global helper for this dialog, not a component.",
@@ -18223,10 +18130,9 @@
     {
       "name": "Sidebar",
       "category": "shell",
-      "tier": 5,
       "platforms": {
-        "web": "done",
-        "slint": "done"
+        "web": true,
+        "slint": true
       },
       "excluded": null,
       "description": "Web dashboard sidebar and its toggle and group parts are merged here.",
@@ -18474,8 +18380,8 @@
       "name": "Skeleton",
       "category": "feedback",
       "platforms": {
-        "web": "done",
-        "slint": "done"
+        "web": true,
+        "slint": true
       },
       "excluded": null,
       "description": "A placeholder block shown while content loads. With children, it masks them until `loading` is false.",
@@ -18585,8 +18491,8 @@
       "name": "Slideover",
       "category": "overlay",
       "platforms": {
-        "web": "done",
-        "slint": "in-progress"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Edge panel that slides in from one side of the window: `side` is left (default), right, top or bottom. On a phone the bottom side draws a grabber. Folds Drawer (2026-12-10). Modal family; uses the Modal parts for its regions.",
@@ -18742,8 +18648,8 @@
       "name": "Slider",
       "category": "input",
       "platforms": {
-        "web": "done",
-        "slint": "done"
+        "web": true,
+        "slint": true
       },
       "excluded": null,
       "description": "A single-thumb range input.",
@@ -18903,10 +18809,9 @@
     {
       "name": "SpeedDial",
       "category": "action",
-      "tier": 1,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Web-only floating action fan-out.",
@@ -18953,8 +18858,8 @@
       "name": "Spinner",
       "category": "feedback",
       "platforms": {
-        "web": "done",
-        "slint": "done"
+        "web": true,
+        "slint": true
       },
       "excluded": null,
       "description": "An indeterminate loading indicator.",
@@ -19051,11 +18956,11 @@
       "name": "Splitter",
       "category": "layout",
       "platforms": {
-        "web": "done",
-        "slint": "in-progress"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
-      "description": "Resizable panels separated by drag handles, with min and max sizes, collapsible panels and keyboard resizing. Slint: ResizablePanel covers one edge; the two-pane SplitPane in the shell is the same feature and merges into Splitter (tier 5 owns the shell).",
+      "description": "Resizable panels separated by drag handles, with min and max sizes, collapsible panels and keyboard resizing. Slint: ResizablePanel covers one edge; the two-pane SplitPane in the shell is the same feature and merges into Splitter.",
       "props": [
         {
           "name": "panels",
@@ -19267,10 +19172,9 @@
     {
       "name": "Spoiler",
       "category": "navigation",
-      "tier": 4,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Web-only show-more reveal.",
@@ -19299,10 +19203,9 @@
     {
       "name": "Stat",
       "category": "data",
-      "tier": 7,
       "platforms": {
-        "web": "planned",
-        "slint": "done"
+        "web": false,
+        "slint": true
       },
       "excluded": null,
       "description": "Slint-only KPI tile.",
@@ -19325,10 +19228,9 @@
     {
       "name": "StatusDot",
       "category": "data",
-      "tier": 7,
       "platforms": {
-        "web": "planned",
-        "slint": "done"
+        "web": false,
+        "slint": true
       },
       "excluded": null,
       "description": "Slint-only read-only status indicator.",
@@ -19352,8 +19254,8 @@
       "name": "Stepper",
       "category": "navigation",
       "platforms": {
-        "web": "done",
-        "slint": "done"
+        "web": true,
+        "slint": true
       },
       "excluded": null,
       "description": "Ordered steps with an active step and optional panels. Controlled value. Folds Steps: there is no separate Steps component. Slint: stepper.slint.",
@@ -19650,10 +19552,9 @@
     {
       "name": "StickySurface",
       "category": "layout",
-      "tier": 5,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Web-only sticky container.",
@@ -19718,10 +19619,9 @@
     {
       "name": "Surround",
       "category": "layout",
-      "tier": 5,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "",
@@ -19790,8 +19690,8 @@
       "name": "Switch",
       "category": "input",
       "platforms": {
-        "web": "done",
-        "slint": "done"
+        "web": true,
+        "slint": true
       },
       "excluded": null,
       "description": "An on/off toggle with optional label and description.",
@@ -19955,10 +19855,9 @@
     {
       "name": "TabBar",
       "category": "shell",
-      "tier": 5,
       "platforms": {
-        "web": "planned",
-        "slint": "done"
+        "web": false,
+        "slint": true
       },
       "excluded": null,
       "description": "Slint-only bar of tabs.",
@@ -19981,10 +19880,9 @@
     {
       "name": "TabStrip",
       "category": "navigation",
-      "tier": 4,
       "platforms": {
-        "web": "planned",
-        "slint": "in-progress"
+        "web": false,
+        "slint": false
       },
       "excluded": null,
       "description": "Browser-style open tabs with drag and pin.",
@@ -20015,11 +19913,11 @@
       "name": "Table",
       "category": "data",
       "platforms": {
-        "web": "done",
-        "slint": "in-progress"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
-      "description": "Rows and columns with sorting, selection, empty and loading states. The web table's further props (grouping, pinning, resizing, reordering, editing, export, column visibility, pagination, imperative API) stay in this spec with Slint status planned until parity (review O-12). Slint: table.slint.",
+      "description": "Rows and columns with sorting, selection, empty and loading states. The web table's further props (grouping, pinning, resizing, reordering, editing, export, column visibility, pagination, imperative API) stay in this spec, not done on Slint, until parity (review O-12). Slint: table.slint.",
       "props": [
         {
           "name": "caption",
@@ -20106,70 +20004,70 @@
           "type": "[string]",
           "default": [],
           "description": "Group by column ids.",
-          "slint": "planned"
+          "slint": false
         },
         {
           "name": "columnPinning",
           "type": "object",
           "default": {},
           "description": "Pinned columns.",
-          "slint": "planned"
+          "slint": false
         },
         {
           "name": "rowPinning",
           "type": "object",
           "default": {},
           "description": "Pinned rows.",
-          "slint": "planned"
+          "slint": false
         },
         {
           "name": "columnResizing",
           "type": "bool",
           "default": false,
           "description": "Drag column edges.",
-          "slint": "planned"
+          "slint": false
         },
         {
           "name": "columnReordering",
           "type": "bool",
           "default": false,
           "description": "Drag columns to reorder.",
-          "slint": "planned"
+          "slint": false
         },
         {
           "name": "rowReordering",
           "type": "bool",
           "default": false,
           "description": "Drag rows to reorder.",
-          "slint": "planned"
+          "slint": false
         },
         {
           "name": "editing",
           "type": "bool",
           "default": false,
           "description": "Editable cells.",
-          "slint": "planned"
+          "slint": false
         },
         {
           "name": "exportable",
           "type": "bool",
           "default": false,
           "description": "CSV and JSON export menu.",
-          "slint": "planned"
+          "slint": false
         },
         {
           "name": "columnVisibility",
           "type": "object",
           "default": {},
           "description": "Show or hide columns.",
-          "slint": "planned"
+          "slint": false
         },
         {
           "name": "pagination",
           "type": "object",
           "default": {},
           "description": "Page index and size. Use the Pagination component beside the table instead.",
-          "slint": "planned"
+          "slint": false
         },
         {
           "name": "onApi",
@@ -20605,7 +20503,7 @@
           "forced-state",
           "accessible-name"
         ],
-        "notes": "Web is headless (TanStack-style column definitions). Slint is row data with sort and selection in Rust. Slint status planned for every prop past the shared core: grouping, columnPinning, rowPinning, columnResizing, columnReordering, rowReordering, editing, exportable, columnVisibility, pagination, onApi. Gap: the meta extractor returns no props for Table, so the web-only props still need re-extraction into this file."
+        "notes": "Web is headless (TanStack-style column definitions). Slint is row data with sort and selection in Rust. Not done on Slint: every prop past the shared core: grouping, columnPinning, rowPinning, columnResizing, columnReordering, rowReordering, editing, exportable, columnVisibility, pagination, onApi. Gap: the meta extractor returns no props for Table, so the web-only props still need re-extraction into this file."
       },
       "snippets": {
         "tsx": "<Table\n  sticky=\"none\"\n/>",
@@ -20617,10 +20515,9 @@
     {
       "name": "TableOfContents",
       "category": "navigation",
-      "tier": 4,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Web-only heading index.",
@@ -20739,11 +20636,11 @@
       "name": "Tabs",
       "category": "navigation",
       "platforms": {
-        "web": "done",
-        "slint": "in-progress"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
-      "description": "Row of tabs with one active panel. Items from the `items` model; panels are the item content or the caller's children. Slint: content-tabs.slint exports Tabs, tabs.slint has TabStrip (closable, draggable, pinned tabs are native tab-bar features and move to the tier 5 TabBar, review O-11).",
+      "description": "Row of tabs with one active panel. Items from the `items` model; panels are the item content or the caller's children. Slint: content-tabs.slint exports Tabs, tabs.slint has TabStrip (closable, draggable, pinned tabs are native tab-bar features and move to TabBar, review O-11).",
       "props": [
         {
           "name": "items",
@@ -20992,8 +20889,8 @@
       "name": "Textarea",
       "category": "input",
       "platforms": {
-        "web": "done",
-        "slint": "done"
+        "web": true,
+        "slint": true
       },
       "excluded": null,
       "description": "A multi-line text field, optionally growing with its content.",
@@ -21206,10 +21103,9 @@
     {
       "name": "ThemeSelector",
       "category": "action",
-      "tier": 2,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Web-only.",
@@ -21303,10 +21199,9 @@
     {
       "name": "Tile",
       "category": "navigation",
-      "tier": 7,
       "platforms": {
-        "web": "planned",
-        "slint": "done"
+        "web": false,
+        "slint": true
       },
       "excluded": null,
       "description": "Launch tile with a keyboard hint.",
@@ -21330,8 +21225,8 @@
       "name": "Timeline",
       "category": "data",
       "platforms": {
-        "web": "done",
-        "slint": "done"
+        "web": true,
+        "slint": true
       },
       "excluded": null,
       "description": "Dated entries in order, with an active entry; entries before it show as complete. Items from a model. Slint: timeline.slint.",
@@ -21618,8 +21513,8 @@
       "name": "Toast",
       "category": "feedback",
       "platforms": {
-        "web": "done",
-        "slint": "in-progress"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "One notification. Data-driven: its text is the toast record (title, description), so it takes string props like Confirm. Shown by Toaster. Slint: ToastItem in toast.slint, exported as Toast.",
@@ -21812,8 +21707,8 @@
       "name": "Toaster",
       "category": "feedback",
       "platforms": {
-        "web": "done",
-        "slint": "in-progress"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Region that shows the toasts of an app. Web: reads the toast store (addToast/removeToast). Slint: ToastStack, fed a ToastItem model. Owner decision O-7 on whether the web takes a `toasts` prop as well.",
@@ -21870,10 +21765,9 @@
     {
       "name": "Toolbar",
       "category": "shell",
-      "tier": 5,
       "platforms": {
-        "web": "done",
-        "slint": "done"
+        "web": true,
+        "slint": true
       },
       "excluded": null,
       "description": "Web is a slot container; Slint is roving-focus items with icon labels.",
@@ -21897,8 +21791,8 @@
       "name": "Tooltip",
       "category": "feedback",
       "platforms": {
-        "web": "done",
-        "slint": "done"
+        "web": true,
+        "slint": true
       },
       "excluded": null,
       "description": "Short text shown on hover or focus of its trigger.",
@@ -22065,10 +21959,9 @@
     {
       "name": "Tour",
       "category": "feedback",
-      "tier": 6,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Web-only guided onboarding.",
@@ -22098,8 +21991,8 @@
       "name": "Tree",
       "category": "navigation",
       "platforms": {
-        "web": "done",
-        "slint": "in-progress"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Nested list with expand and collapse and single selection. Items come as a nested model; Slint flattens them into rows with a depth. Slint: tree.slint (flat rows today).",
@@ -22376,10 +22269,9 @@
     {
       "name": "User",
       "category": "data",
-      "tier": 6,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Web-only user identity display; no typed props extracted.",
@@ -22408,10 +22300,9 @@
     {
       "name": "Video",
       "category": "media",
-      "tier": 6,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Web-only video player.",
@@ -22481,10 +22372,9 @@
     {
       "name": "ViewSwitcher",
       "category": "navigation",
-      "tier": 7,
       "platforms": {
-        "web": "planned",
-        "slint": "done"
+        "web": false,
+        "slint": true
       },
       "excluded": null,
       "description": "Slint-only view picker.",
@@ -22507,10 +22397,9 @@
     {
       "name": "Watermark",
       "category": "marketing",
-      "tier": 6,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Web-only.",
@@ -22539,10 +22428,9 @@
     {
       "name": "WindowMockup",
       "category": "marketing",
-      "tier": 6,
       "platforms": {
-        "web": "done",
-        "slint": "planned"
+        "web": true,
+        "slint": false
       },
       "excluded": null,
       "description": "Web-only window frame.",

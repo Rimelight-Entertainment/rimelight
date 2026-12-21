@@ -1,10 +1,9 @@
 {
   "name": "Page",
   "category": "layout",
-  "tier": 5,
   "platforms": {
-    "web": "done",
-    "slint": "planned"
+    "web": true,
+    "slint": false
   },
   "excluded": null,
   "description": "Web page folder and its sub-parts (aside, body, header) are merged here.",

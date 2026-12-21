@@ -1,10 +1,9 @@
 {
   "name": "DescriptionList",
   "category": "data",
-  "tier": 7,
   "platforms": {
-    "web": "done",
-    "slint": "done"
+    "web": true,
+    "slint": true
   },
   "excluded": null,
   "description": "A list of terms, each with its value. DescriptionList is the container; each DescriptionItem gives one term (`term`) and its value as children, so a value can be any content: text, a coloured text, a Button, chips or a link. Web: `dl` with a `div` group per item holding `dt` (term) and `dd` (value). Slint: description-list.slint, one column, term caption above the value.",

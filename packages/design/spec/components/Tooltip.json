@@ -2,8 +2,8 @@
   "name": "Tooltip",
   "category": "feedback",
   "platforms": {
-    "web": "done",
-    "slint": "done"
+    "web": true,
+    "slint": true
   },
   "excluded": null,
   "description": "Short text shown on hover or focus of its trigger.",

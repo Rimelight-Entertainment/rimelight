@@ -2,8 +2,8 @@
   "name": "HoverCard",
   "category": "overlay",
   "platforms": {
-    "web": "done",
-    "slint": "planned"
+    "web": true,
+    "slint": false
   },
   "excluded": null,
   "description": "Card that opens while the trigger is hovered or focused. Anchored overlay; Slint has no implementation yet and would be built on the Popover panel.",

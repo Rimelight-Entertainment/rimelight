@@ -1,10 +1,9 @@
 {
   "name": "PageBody",
   "category": "layout",
-  "tier": 5,
   "platforms": {
-    "web": "done",
-    "slint": "planned"
+    "web": true,
+    "slint": false
   },
   "excluded": null,
   "description": "",

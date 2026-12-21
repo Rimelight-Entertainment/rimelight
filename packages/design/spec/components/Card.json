@@ -2,8 +2,8 @@
   "name": "Card",
   "category": "layout",
   "platforms": {
-    "web": "done",
-    "slint": "in-progress"
+    "web": true,
+    "slint": false
   },
   "excluded": null,
   "description": "Surface that groups a header, media, body and footer. Non-overlay: named slots are allowed. Slint: card.slint has title and body only today.",

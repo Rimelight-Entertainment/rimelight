@@ -1,10 +1,9 @@
 {
   "name": "Toolbar",
   "category": "shell",
-  "tier": 5,
   "platforms": {
-    "web": "done",
-    "slint": "done"
+    "web": true,
+    "slint": true
   },
   "excluded": null,
   "description": "Web is a slot container; Slint is roving-focus items with icon labels.",

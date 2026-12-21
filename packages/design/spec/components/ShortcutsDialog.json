@@ -1,10 +1,9 @@
 {
   "name": "ShortcutsDialog",
   "category": "overlay",
-  "tier": 3,
   "platforms": {
-    "web": "done",
-    "slint": "done"
+    "web": true,
+    "slint": true
   },
   "excluded": null,
   "description": "Media ShortcutsCtl is a global helper for this dialog, not a component.",

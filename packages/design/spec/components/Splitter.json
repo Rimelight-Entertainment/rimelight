@@ -2,11 +2,11 @@
   "name": "Splitter",
   "category": "layout",
   "platforms": {
-    "web": "done",
-    "slint": "in-progress"
+    "web": true,
+    "slint": false
   },
   "excluded": null,
-  "description": "Resizable panels separated by drag handles, with min and max sizes, collapsible panels and keyboard resizing. Slint: ResizablePanel covers one edge; the two-pane SplitPane in the shell is the same feature and merges into Splitter (tier 5 owns the shell).",
+  "description": "Resizable panels separated by drag handles, with min and max sizes, collapsible panels and keyboard resizing. Slint: ResizablePanel covers one edge; the two-pane SplitPane in the shell is the same feature and merges into Splitter.",
   "props": [
     {
       "name": "panels",

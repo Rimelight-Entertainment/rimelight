@@ -2,8 +2,8 @@
   "name": "InputTime",
   "category": null,
   "platforms": {
-    "web": "done",
-    "slint": "planned"
+    "web": true,
+    "slint": false
   },
   "excluded": null,
   "description": "A time-of-day field (HH:MM, 24-hour). Folds TimePicker.",

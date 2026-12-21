@@ -2,8 +2,8 @@
   "name": "Badge",
   "category": "feedback",
   "platforms": {
-    "web": "done",
-    "slint": "done"
+    "web": true,
+    "slint": true
   },
   "excluded": null,
   "description": "A short static label or count shown inside another element or on its own. Static only; a status dot is StatusDot.",

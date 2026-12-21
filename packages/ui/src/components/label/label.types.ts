@@ -33,7 +33,7 @@ export interface LabelProps {
   size?: "xs" | "sm" | "md" | "lg" | "xl" | undefined;
   /**
    * Dims the label to match a disabled control.
-   * Not on Slint yet (planned).
+   * Not on Slint yet.
    * @default false
    */
   disabled?: boolean | undefined;

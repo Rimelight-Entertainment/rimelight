@@ -2,8 +2,8 @@
   "name": "InputMenu",
   "category": "input",
   "platforms": {
-    "web": "done",
-    "slint": "done"
+    "web": true,
+    "slint": true
   },
   "excluded": null,
   "description": "A combobox: a text field with a filterable list. `multiple` picks several items (folds Multiselect).",

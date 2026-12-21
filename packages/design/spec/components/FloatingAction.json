@@ -1,10 +1,9 @@
 {
   "name": "FloatingAction",
   "category": "action",
-  "tier": 1,
   "platforms": {
-    "web": "done",
-    "slint": "planned"
+    "web": true,
+    "slint": false
   },
   "excluded": null,
   "description": "Web-only floating action button.",

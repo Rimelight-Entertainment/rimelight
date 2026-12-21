@@ -2,8 +2,8 @@
   "name": "Collapsible",
   "category": "layout",
   "platforms": {
-    "web": "done",
-    "slint": "planned"
+    "web": true,
+    "slint": false
   },
   "excluded": null,
   "description": "Single section that shows or hides its content from a trigger. Same behaviour as one Accordion item; Slint has no implementation yet (review O-10: keep or fold into Accordion).",

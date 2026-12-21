@@ -2,8 +2,8 @@
   "name": "InputDate",
   "category": null,
   "platforms": {
-    "web": "done",
-    "slint": "planned"
+    "web": true,
+    "slint": false
   },
   "excluded": null,
   "description": "A date field. With `range`, picks a start and an end date (folds DatePicker and DateRangePicker). The calendar popup comes from Calendar.",

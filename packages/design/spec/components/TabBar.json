@@ -1,10 +1,9 @@
 {
   "name": "TabBar",
   "category": "shell",
-  "tier": 5,
   "platforms": {
-    "web": "planned",
-    "slint": "done"
+    "web": false,
+    "slint": true
   },
   "excluded": null,
   "description": "Slint-only bar of tabs.",

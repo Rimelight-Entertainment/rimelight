@@ -1,10 +1,9 @@
 {
   "name": "RouteAnnouncer",
   "category": "feedback",
-  "tier": 6,
   "platforms": {
-    "web": "done",
-    "slint": "excluded"
+    "web": true,
+    "slint": false
   },
   "excluded": {
     "platform": "slint",

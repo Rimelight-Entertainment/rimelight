@@ -1,10 +1,9 @@
 {
   "name": "List",
   "category": "data",
-  "tier": 4,
   "platforms": {
-    "web": "done",
-    "slint": "done"
+    "web": true,
+    "slint": true
   },
   "excluded": null,
   "description": "Web listbox props not extracted from types.",

@@ -2,8 +2,8 @@
   "name": "Tree",
   "category": "navigation",
   "platforms": {
-    "web": "done",
-    "slint": "in-progress"
+    "web": true,
+    "slint": false
   },
   "excluded": null,
   "description": "Nested list with expand and collapse and single selection. Items come as a nested model; Slint flattens them into rows with a depth. Slint: tree.slint (flat rows today).",

@@ -83,8 +83,8 @@ export interface ComponentSpec {
   name: string;
   category: string;
   description: string;
-  platforms: { web: string; slint: string };
-  tier?: number;
+  /** Done on each platform. */
+  platforms: { web: boolean; slint: boolean };
   excluded?: string | null;
   props: SpecProp[];
   slots?: SpecSlot[];
@@ -94,9 +94,6 @@ export interface ComponentSpec {
   snippets?: { tsx?: string; slint?: string };
   seed?: { notes?: string };
 }
-
-/** Where a component is on one platform: the spec's status words. */
-export type Status = "done" | "in-progress" | "planned" | "excluded";
 
 /** The story layout table (generate.ts STORY_LAYOUT): lengths in px, the caption's type style and colour token. */
 export interface StoryLayout {
@@ -185,14 +182,6 @@ export const ENTRIES: Entry[] = DOCS.routes.map((route): Entry => {
   if (route.section === "components") entry.apiOnly = true;
   return entry;
 });
-
-/** Every spec component, in spec order. */
-export const COMPONENT_LIST: ComponentSpec[] = DOCS.components;
-
-/** The ids of the stories each component has, by component name. */
-export const STORIES_BY_COMPONENT = new Map<string, StorySpec>(
-  DOCS.stories.map((story) => [story.component, story]),
-);
 
 export const DEFAULT_ENTRY_ID = "overview/coverage";
 

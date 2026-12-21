@@ -181,7 +181,7 @@ export interface ConfirmProps {
   dismissible?: boolean | undefined;
   /**
    * Animates opening and closing.
-   * Not on Slint yet (planned).
+   * Not on Slint yet.
    * @default true
    */
   transition?: boolean | undefined;

@@ -2,8 +2,8 @@
   "name": "Separator",
   "category": "layout",
   "platforms": {
-    "web": "done",
-    "slint": "done"
+    "web": true,
+    "slint": true
   },
   "excluded": null,
   "description": "A rule between content, optionally with a label, icon or avatar in the middle. Decorative by default.",

@@ -1,10 +1,9 @@
 {
   "name": "QuickAction",
   "category": "action",
-  "tier": 7,
   "platforms": {
-    "web": "planned",
-    "slint": "done"
+    "web": false,
+    "slint": true
   },
   "excluded": null,
   "description": "Slint-only quick-action launcher for Space.",
