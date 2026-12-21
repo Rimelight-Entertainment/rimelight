@@ -594,10 +594,10 @@ pub const THEMES: &[Theme] = &[
     Theme {
         name: "handle",
         slots: &["root"],
-        base: &[],
-        variants: &[],
+        base: &[("root", "shrink-0 rounded-full bg-muted")],
+        variants: &[("size", &[("xs", &[("root", "size-1")]), ("sm", &[("root", "size-1.5")]), ("md", &[("root", "size-2")]), ("lg", &[("root", "size-3")]), ("xl", &[("root", "size-4")])])],
         compound: &[],
-        defaults: &[],
+        defaults: &[("size", "md")],
     },
     Theme {
         name: "header",
@@ -1114,10 +1114,10 @@ pub const THEMES: &[Theme] = &[
     Theme {
         name: "settings-modal",
         slots: &["root"],
-        base: &[],
-        variants: &[],
+        base: &[("root", "w-full")],
+        variants: &[("size", &[("sm", &[("root", "max-w-sm")]), ("md", &[("root", "max-w-md")]), ("lg", &[("root", "max-w-lg")]), ("xl", &[("root", "max-w-xl")])])],
         compound: &[],
-        defaults: &[],
+        defaults: &[("size", "lg")],
     },
     Theme {
         name: "settings-row",
@@ -2489,6 +2489,8 @@ pub const UI_STRINGS: &[(&str, &str, &str)] = &[
     ("compare.beforeAlt", "Before", "Antes"),
     ("compare.afterAlt", "After", "Depois"),
     ("banner.close", "Dismiss banner", "Dispensar banner"),
+    ("heatmap.done", "Completed", "Concluído"),
+    ("heatmap.notDone", "Not completed", "Não concluído"),
     ("callout.close", "Dismiss callout", "Dispensar aviso"),
     ("confirm.cancel", "Cancel", "Cancelar"),
     ("confirm.confirm", "Confirm", "Confirmar"),

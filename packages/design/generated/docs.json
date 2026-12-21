@@ -12174,7 +12174,33 @@
       "controlled": [],
       "parts": [],
       "theme": {
-        "slots": ["root"]
+        "slots": ["root"],
+        "base": {
+          "root": "shrink-0 rounded-full bg-muted"
+        },
+        "variants": {
+          "size": {
+            "xs": {
+              "root": "size-1"
+            },
+            "sm": {
+              "root": "size-1.5"
+            },
+            "md": {
+              "root": "size-2"
+            },
+            "lg": {
+              "root": "size-3"
+            },
+            "xl": {
+              "root": "size-4"
+            }
+          }
+        },
+        "compoundVariants": [],
+        "defaultVariants": {
+          "size": "md"
+        }
       },
       "seed": {
         "slintProps": [],
@@ -12417,18 +12443,7 @@
         "state": ""
       },
       "keyboard": [],
-      "strings": [
-        {
-          "name": "done",
-          "default": "Completed",
-          "description": "Accessible state of a filled cell."
-        },
-        {
-          "name": "notDone",
-          "default": "Not completed",
-          "description": "Accessible state of an empty cell."
-        }
-      ],
+      "strings": ["heatmap.done", "heatmap.notDone"],
       "theme": {
         "slots": ["root", "row", "cell", "cellDone"],
         "base": {
@@ -21329,7 +21344,30 @@
       ],
       "parts": ["SettingsSection", "SettingsRow"],
       "theme": {
-        "slots": ["root"]
+        "slots": ["root"],
+        "base": {
+          "root": "w-full"
+        },
+        "variants": {
+          "size": {
+            "sm": {
+              "root": "max-w-sm"
+            },
+            "md": {
+              "root": "max-w-md"
+            },
+            "lg": {
+              "root": "max-w-lg"
+            },
+            "xl": {
+              "root": "max-w-xl"
+            }
+          }
+        },
+        "compoundVariants": [],
+        "defaultVariants": {
+          "size": "lg"
+        }
       },
       "seed": {
         "slintProps": [],
@@ -23093,7 +23131,7 @@
       "description": "Slint-only KPI tile.",
       "types": [
         {
-          "name": "DeltaDirection",
+          "name": "DeltaTrend",
           "enum": ["up", "down", "flat"]
         }
       ],
@@ -23115,8 +23153,8 @@
           "description": "Empty hides the delta row."
         },
         {
-          "name": "direction",
-          "type": "DeltaDirection",
+          "name": "trend",
+          "type": "DeltaTrend",
           "default": "flat"
         },
         {
@@ -23135,7 +23173,7 @@
         "slots": ["root"]
       },
       "seed": {
-        "slintProps": ["label", "value", "delta", "direction", "caption"],
+        "slintProps": ["label", "value", "delta", "trend", "caption"],
         "notes": "Slint-only KPI tile. Web Chart and Meter do not cover it."
       },
       "snippets": {

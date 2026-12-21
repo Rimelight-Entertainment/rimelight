@@ -11845,10 +11845,51 @@
       "slintCode": "Handle {\n    orientation: HandleOrientation.vertical;\n    size: Size.md;\n}",
       "theme": {
         "slots": ["root"],
-        "base": [],
-        "variants": [],
+        "base": [
+          {
+            "slot": "root",
+            "classes": "shrink-0 rounded-full bg-muted"
+          }
+        ],
+        "variants": [
+          {
+            "name": "size",
+            "values": [
+              {
+                "value": "xs",
+                "slot": "root",
+                "classes": "size-1"
+              },
+              {
+                "value": "sm",
+                "slot": "root",
+                "classes": "size-1.5"
+              },
+              {
+                "value": "md",
+                "slot": "root",
+                "classes": "size-2"
+              },
+              {
+                "value": "lg",
+                "slot": "root",
+                "classes": "size-3"
+              },
+              {
+                "value": "xl",
+                "slot": "root",
+                "classes": "size-4"
+              }
+            ]
+          }
+        ],
         "compound": [],
-        "defaults": []
+        "defaults": [
+          {
+            "name": "size",
+            "value": "md"
+          }
+        ]
       }
     },
     {
@@ -19972,10 +20013,46 @@
       "slintCode": "SettingsModal {\n    size: SettingsModalSize.lg;\n}",
       "theme": {
         "slots": ["root"],
-        "base": [],
-        "variants": [],
+        "base": [
+          {
+            "slot": "root",
+            "classes": "w-full"
+          }
+        ],
+        "variants": [
+          {
+            "name": "size",
+            "values": [
+              {
+                "value": "sm",
+                "slot": "root",
+                "classes": "max-w-sm"
+              },
+              {
+                "value": "md",
+                "slot": "root",
+                "classes": "max-w-md"
+              },
+              {
+                "value": "lg",
+                "slot": "root",
+                "classes": "max-w-lg"
+              },
+              {
+                "value": "xl",
+                "slot": "root",
+                "classes": "max-w-xl"
+              }
+            ]
+          }
+        ],
         "compound": [],
-        "defaults": []
+        "defaults": [
+          {
+            "name": "size",
+            "value": "lg"
+          }
+        ]
       }
     },
     {
@@ -21491,8 +21568,8 @@
           "description": "Empty hides the delta row."
         },
         {
-          "name": "direction",
-          "type": "DeltaDirection",
+          "name": "trend",
+          "type": "DeltaTrend",
           "default": "flat",
           "description": ""
         },
