@@ -109,11 +109,20 @@ interface ApiRow {
   description: string;
 }
 
+interface ApiTheme {
+  slots: string[];
+  base: { slot: string; classes: string }[];
+  variants: { name: string; values: { value: string; slot: string; classes: string }[] }[];
+  compound: { when: string; slot: string; classes: string }[];
+  defaults: { name: string; value: string }[];
+}
+
 interface ApiPage {
   name: string;
   props: ApiRow[];
   slots: ApiRow[];
   events: ApiRow[];
+  theme: ApiTheme;
 }
 
 /** The display-ready API pages (packages/design generated/api.json), the data both galleries render. */
@@ -136,31 +145,79 @@ const ApiRows: Component<{ rows: ApiRow[]; columns: ("type" | "default")[] }> = 
   />
 );
 
-/** The component's whole theme object (slots, base, variants, compound variants, defaults), collapsed past a height. */
-const ThemeConfig: Component<{ component: DocsComponent }> = (props) => {
+/** The component's theme (slots, base, variants, compound variants, defaults) as tables, collapsed past a height. */
+const ThemeConfig: Component<{ theme: ApiTheme | undefined }> = (props) => {
   const [expanded, setExpanded] = createSignal(false);
-  const code = () => JSON.stringify(props.component.theme ?? {}, null, 2);
   return (
     <Show
-      when={props.component.theme}
+      when={props.theme && props.theme.slots.length > 0 ? props.theme : undefined}
       fallback={<p class={missingClass}>No theme data available.</p>}
     >
-      <div class="relative border border-default rounded-lg overflow-hidden">
-        <div class={expanded() ? "" : "max-h-60 overflow-hidden"}>
-          <pre class="overflow-x-auto m-0 bg-muted p-4">
-            <code class="text-sm font-mono">{code()}</code>
-          </pre>
+      {(theme) => (
+        <div class="relative border border-default rounded-lg overflow-hidden">
+          <div class={expanded() ? "p-4" : "max-h-60 overflow-hidden p-4"}>
+            <div class="mb-4">
+              <h4 class="mb-2 font-semibold">Slots</h4>
+              <p class="font-mono text-sm">{theme().slots.join(", ")}</p>
+            </div>
+            <Show when={theme().base.length > 0}>
+              <h4 class="mb-2 font-semibold">Base classes</h4>
+              <RLTable
+                data={theme().base}
+                columns={[
+                  { accessorKey: "slot", header: "Slot" },
+                  { accessorKey: "classes", header: "Classes" },
+                ]}
+              />
+            </Show>
+            <For each={theme().variants}>
+              {(variant) => (
+                <div class="mt-4">
+                  <h4 class="mb-2 font-semibold">{variant.name}</h4>
+                  <RLTable
+                    data={variant.values}
+                    columns={[
+                      { accessorKey: "value", header: "Value" },
+                      { accessorKey: "slot", header: "Slot" },
+                      { accessorKey: "classes", header: "Classes" },
+                    ]}
+                  />
+                </div>
+              )}
+            </For>
+            <Show when={theme().compound.length > 0}>
+              <h4 class="mb-2 mt-4 font-semibold">Compound variants</h4>
+              <RLTable
+                data={theme().compound}
+                columns={[
+                  { accessorKey: "when", header: "When" },
+                  { accessorKey: "slot", header: "Slot" },
+                  { accessorKey: "classes", header: "Classes" },
+                ]}
+              />
+            </Show>
+            <Show when={theme().defaults.length > 0}>
+              <h4 class="mb-2 mt-4 font-semibold">Defaults</h4>
+              <RLTable
+                data={theme().defaults}
+                columns={[
+                  { accessorKey: "name", header: "Variant" },
+                  { accessorKey: "value", header: "Value" },
+                ]}
+              />
+            </Show>
+          </div>
+          <div class="flex justify-center border-t border-default py-2">
+            <button
+              type="button"
+              class="cursor-pointer rounded-md border border-default px-3 py-1 text-xs font-semibold"
+              onClick={() => setExpanded(!expanded())}
+            >
+              {expanded() ? "Hide theme config" : "Show theme config"}
+            </button>
+          </div>
         </div>
-        <div class="flex justify-center border-t border-default py-2">
-          <button
-            type="button"
-            class="cursor-pointer rounded-md border border-default px-3 py-1 text-xs font-semibold"
-            onClick={() => setExpanded(!expanded())}
-          >
-            {expanded() ? "Hide theme config" : "Show theme config"}
-          </button>
-        </div>
-      </div>
+      )}
     </Show>
   );
 };
@@ -292,7 +349,7 @@ export const ComponentApiBlock: Component<ReferenceBlockProps> = (props) => {
             <Show when={asked("theme")}>
               <div class="mb-6">
                 <h3 class={sectionTitle}>Theme</h3>
-                <ThemeConfig component={c} />
+                <ThemeConfig theme={api()?.theme} />
               </div>
             </Show>
             <Show when={asked("changelog")}>

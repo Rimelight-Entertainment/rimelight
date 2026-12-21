@@ -322,6 +322,15 @@ interface ApiPage {
   parts: string[];
   tsx: string;
   slintCode: string;
+  theme: ApiTheme;
+}
+
+interface ApiTheme {
+  slots: string[];
+  base: { slot: string; classes: string }[];
+  variants: { name: string; values: { value: string; slot: string; classes: string }[] }[];
+  compound: { when: string; slot: string; classes: string }[];
+  defaults: { name: string; value: string }[];
 }
 
 const API_PAGES = new Map<string, ApiPage>(
@@ -360,6 +369,53 @@ function ApiSection(props: { title: string; rows: ApiRow[]; columns: ("type" | "
         </tbody>
       </table>
     </Show>
+  );
+}
+
+/** The theme of one component as tables: slots, base classes, variants, compound variants and defaults. */
+function ThemeSection(props: { theme: ApiTheme }) {
+  const row = (name: string, type: string, description: string): ApiRow => ({
+    name,
+    note: "",
+    type,
+    default: "",
+    description,
+  });
+  return (
+    <>
+      <h3 class="gallery-api-sub">Theme</h3>
+      <Show when={props.theme.slots.length > 0} fallback={<p class="gallery-muted">No theme.</p>}>
+        <p>
+          <For each={props.theme.slots}>
+            {(slot) => <code class="gallery-api-part">{slot}</code>}
+          </For>
+        </p>
+        <ApiSection
+          title="Base classes"
+          rows={props.theme.base.map((b) => row(b.slot, "", b.classes))}
+          columns={[]}
+        />
+        <For each={props.theme.variants}>
+          {(variant) => (
+            <ApiSection
+              title={variant.name}
+              rows={variant.values.map((v) => row(v.value, v.slot, v.classes))}
+              columns={["type"]}
+            />
+          )}
+        </For>
+        <ApiSection
+          title="Compound variants"
+          rows={props.theme.compound.map((c) => row(c.when, c.slot, c.classes))}
+          columns={["type"]}
+        />
+        <ApiSection
+          title="Defaults"
+          rows={props.theme.defaults.map((d) => row(d.name, "", d.value))}
+          columns={[]}
+        />
+      </Show>
+    </>
   );
 }
 
@@ -424,6 +480,8 @@ export function ApiDocs(props: { name: () => string | undefined }) {
               </Show>
             </div>
           </Show>
+
+          <ThemeSection theme={api.theme} />
         </section>
       )}
     </Show>

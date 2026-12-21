@@ -3524,6 +3524,48 @@ function apiPlatformsNote(platforms: string[] | undefined): string {
   return platforms && platforms.length > 0 ? `${platforms.join(", ")} only` : "";
 }
 
+/**
+ * A component's theme as display rows (the shape every API consumer renders): the slots, the base classes per
+ * slot, the variant tables per value and slot, the compound variants per slot, and the default variant values.
+ * Scalar variants (`color: "auto"`) are props the component maps itself, so they are left out, as in the Rust theme.
+ */
+function apiThemeOutput(theme: any, where: string) {
+  const t = theme ?? {};
+  const base = Object.entries<any>(t.base ?? {}).map(([slot, classes]) => ({
+    slot,
+    classes: classText(classes, `${where} base.${slot}`),
+  }));
+  const variants = Object.entries<any>(t.variants ?? {})
+    .filter(([, values]) => typeof values === "object" && values !== null && !Array.isArray(values))
+    .map(([name, values]) => ({
+      name,
+      values: Object.entries<any>(values).flatMap(([value, slots]) =>
+        Object.entries<any>(slots ?? {}).map(([slot, classes]) => ({
+          value,
+          slot,
+          classes: classText(classes, `${where} ${name}.${value}.${slot}`),
+        })),
+      ),
+    }))
+    .filter((variant) => variant.values.length > 0);
+  const compound = (t.compoundVariants ?? []).flatMap((c: any) => {
+    const { class: classes, ...when } = c;
+    const text = Object.entries<any>(when)
+      .map(([k, v]) => `${k}: ${Array.isArray(v) ? v.map(String).join(" | ") : String(v)}`)
+      .join(", ");
+    return Object.entries<any>(classes ?? {}).map(([slot, cls]) => ({
+      when: text,
+      slot,
+      classes: classText(cls, `${where} compound.${slot}`),
+    }));
+  });
+  const defaults = Object.entries<any>(t.defaultVariants ?? {}).map(([name, value]) => ({
+    name,
+    value: String(value),
+  }));
+  return { slots: [...(t.slots ?? [])] as string[], base, variants, compound, defaults };
+}
+
 export function apiOutput(docsText: string): string {
   const docs = JSON.parse(docsText) as { components: any[] };
   const pages = docs.components.map((c) => {
@@ -3573,6 +3615,7 @@ export function apiOutput(docsText: string): string {
       parts: c.parts ?? [],
       tsx: c.snippets?.tsx ?? "",
       slintCode: slint !== "excluded" ? (c.snippets?.slint ?? "") : "",
+      theme: apiThemeOutput(c.theme, c.name),
     };
   });
   return `${JSON.stringify({ $generated: HEADER, schema: 1, pages }, null, 2)}\n`;
