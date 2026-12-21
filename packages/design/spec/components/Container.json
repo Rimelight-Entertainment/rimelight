@@ -6,11 +6,15 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/container/RLContainer.tsx",
+      "packages/ui/src/components/container/container.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/container.slint"]
+  },
+  "story": "components/container",
   "description": "Web-only width container.",
-  "props": [],
-  "slots": [],
-  "events": [],
-  "controlled": [],
   "theme": {
     "slots": ["root"],
     "base": {

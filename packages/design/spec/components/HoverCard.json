@@ -6,6 +6,14 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/hover-card/RLHoverCard.tsx",
+      "packages/ui/src/components/hover-card/hover-card.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/hover-card.slint"]
+  },
+  "story": "components/hover-card",
   "description": "Card that opens while the trigger is hovered or focused. Anchored overlay; Slint has no implementation yet and would be built on the Popover panel.",
   "props": [
     {
@@ -31,7 +39,6 @@
       "description": "Alignment of the card to the trigger."
     }
   ],
-  "model": [],
   "slots": [
     {
       "name": "trigger",
@@ -48,7 +55,6 @@
       "description": "Card content, placed inside the popup."
     }
   ],
-  "events": [],
   "controlled": [
     {
       "prop": "open",
@@ -56,7 +62,6 @@
       "default": false
     }
   ],
-  "parts": [],
   "theme": {
     "slots": ["root", "trigger", "label", "body"],
     "base": {

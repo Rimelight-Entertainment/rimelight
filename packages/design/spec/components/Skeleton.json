@@ -6,6 +6,14 @@
     "slint": true
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/skeleton/RLSkeleton.tsx",
+      "packages/ui/src/components/skeleton/skeleton.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/skeleton.slint"]
+  },
+  "story": "components/skeleton",
   "description": "A placeholder block shown while content loads. With children, it masks them until `loading` is false.",
   "guidance": "Use Skeleton to hold the shape of content that is still loading, so the layout does not jump when it arrives. Match the placeholder to the final content's size and shape. With children, set `loading` to false when the content is ready. Mark the loading region with aria-busy and announce the result in text where it matters.",
   "props": [
@@ -42,16 +50,15 @@
       "description": "Per-slot class overrides, merged over the theme. On Slint, the `SkeletonUi` struct of strings, one per theme slot."
     }
   ],
-  "model": [],
   "slots": [
     {
       "name": "children",
       "description": "The content being loaded; masked while `loading`."
     }
   ],
-  "events": [],
-  "controlled": [],
-  "parts": [],
+  "events": null,
+  "controlled": null,
+  "parts": null,
   "a11y": {
     "role": "none; the placeholder is decorative",
     "label": "The masked children stay in the accessibility tree only when loading is false. While loading, the region is busy: the caller sets aria-busy.",

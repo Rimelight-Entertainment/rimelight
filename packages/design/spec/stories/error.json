@@ -1,0 +1,19 @@
+{
+  "id": "components/error",
+  "title": "Error",
+  "component": "Error",
+  "slintMarkup": "hand-written",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        {
+          "layout": "column",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

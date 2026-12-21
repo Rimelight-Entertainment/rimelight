@@ -1,0 +1,18 @@
+{
+  "id": "components/phone-mockup",
+  "title": "PhoneMockup",
+  "component": "PhoneMockup",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        {
+          "layout": "column",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

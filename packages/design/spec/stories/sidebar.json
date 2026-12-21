@@ -1,0 +1,18 @@
+{
+  "id": "components/sidebar",
+  "title": "Sidebar",
+  "component": "Sidebar",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        {
+          "layout": "column",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

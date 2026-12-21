@@ -6,6 +6,14 @@
     "slint": true
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/progress/RLProgress.tsx",
+      "packages/ui/src/components/progress/progress.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/progress.slint"]
+  },
+  "story": "components/progress",
   "description": "A determinate or indeterminate progress bar.",
   "guidance": "Use Progress for a task with a known length, such as an upload or an import. Set `indeterminate` when the length is unknown. Use Spinner for a small inline wait. Name the bar with visible text beside it, such as \"Uploading, 40%\".",
   "props": [
@@ -58,11 +66,10 @@
       "description": "Per-slot class overrides, merged over the theme. On Slint, the `ProgressUi` struct of strings, one per theme slot."
     }
   ],
-  "model": [],
-  "slots": [],
-  "events": [],
-  "controlled": [],
-  "parts": [],
+  "slots": null,
+  "events": null,
+  "controlled": null,
+  "parts": null,
   "a11y": {
     "role": "progressbar",
     "label": "Visible text next to the bar names the task. The bar exposes aria-valuemin, aria-valuemax and aria-valuenow; aria-valuenow is absent when indeterminate.",

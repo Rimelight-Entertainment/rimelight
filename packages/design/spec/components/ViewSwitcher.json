@@ -6,12 +6,15 @@
     "slint": true
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/view-switcher/RLViewSwitcher.tsx",
+      "packages/ui/src/components/view-switcher/view-switcher.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/view-switcher.slint"]
+  },
+  "story": "components/view-switcher",
   "description": "Slint-only view picker.",
-  "props": [],
-  "slots": [],
-  "events": [],
-  "controlled": [],
-  "theme": null,
   "seed": {
     "slintProps": ["options", "active", "trigger-height", "accessible-name"],
     "notes": "Slint-only view picker."

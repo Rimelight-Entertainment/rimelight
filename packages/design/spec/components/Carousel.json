@@ -6,6 +6,14 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/carousel/RLCarousel.tsx",
+      "packages/ui/src/components/carousel/carousel.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/carousel.slint"]
+  },
+  "story": "components/carousel",
   "description": "Web-only slide carousel.",
   "generics": [
     {
@@ -17,7 +25,9 @@
   "props": [
     {
       "name": "items",
-      "type": { "list": "T" },
+      "type": {
+        "list": "T"
+      },
       "default": null,
       "description": "Items, one per slide. A string item is an image URL; the item slot draws any item."
     },
@@ -185,7 +195,8 @@
       "description": "Called with the selected index whenever the selected slide changes."
     }
   ],
-  "controlled": [],
+  "controlled": null,
+  "parts": null,
   "theme": {
     "slots": [
       "root",

@@ -6,8 +6,15 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/form/RLForm.tsx",
+      "packages/ui/src/components/form/form.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/form.slint"]
+  },
+  "story": "components/form",
   "description": "A form that collects its controls' values and fires submit.",
-  "props": [],
   "model": [
     {
       "name": "FormValue",
@@ -38,8 +45,6 @@
       "description": "Fires on submit with each named control's value."
     }
   ],
-  "controlled": [],
-  "parts": [],
   "strings": [],
   "theme": {
     "slots": ["root"],

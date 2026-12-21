@@ -6,6 +6,14 @@
     "slint": true
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/breadcrumb/RLBreadcrumb.tsx",
+      "packages/ui/src/components/breadcrumb/breadcrumb.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/breadcrumb.slint"]
+  },
+  "story": "components/breadcrumb",
   "description": "Trail of links showing where the current page sits. Items from a model. Slint: breadcrumbs.slint `Breadcrumbs`, renamed to Breadcrumb.",
   "props": [
     {
@@ -176,8 +184,7 @@
       "description": "A non-link item was chosen."
     }
   ],
-  "controlled": [],
-  "parts": [],
+  "controlled": null,
   "theme": {
     "slots": [
       "root",

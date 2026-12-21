@@ -1,0 +1,18 @@
+{
+  "id": "components/handle",
+  "title": "Handle",
+  "component": "Handle",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        {
+          "layout": "column",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

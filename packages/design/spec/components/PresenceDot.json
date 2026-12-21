@@ -6,12 +6,15 @@
     "slint": true
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/presence-dot/RLPresenceDot.tsx",
+      "packages/ui/src/components/presence-dot/presence-dot.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/presence-dot.slint"]
+  },
+  "story": "components/presence-dot",
   "description": "Slint-only.",
-  "props": [],
-  "slots": [],
-  "events": [],
-  "controlled": [],
-  "theme": null,
   "seed": {
     "slintProps": ["presence", "accessible-name"],
     "notes": "Slint-only. Same presence states as Avatar."

@@ -6,12 +6,15 @@
     "slint": true
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/quick-action/RLQuickAction.tsx",
+      "packages/ui/src/components/quick-action/quick-action.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/quick-action.slint"]
+  },
+  "story": "components/quick-action",
   "description": "Slint-only quick-action launcher for Space.",
-  "props": [],
-  "slots": [],
-  "events": [],
-  "controlled": [],
-  "theme": null,
   "seed": {
     "slintProps": ["categories", "item-count", "open-request"],
     "notes": "Slint-only quick-action launcher for Space."

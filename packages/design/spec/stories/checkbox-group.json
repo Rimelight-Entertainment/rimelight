@@ -1,0 +1,18 @@
+{
+  "id": "components/checkbox-group",
+  "title": "CheckboxGroup",
+  "component": "CheckboxGroup",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        {
+          "layout": "column",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

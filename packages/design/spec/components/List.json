@@ -6,12 +6,15 @@
     "slint": true
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/list/RLList.tsx",
+      "packages/ui/src/components/list/list.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/list.slint"]
+  },
+  "story": "components/list",
   "description": "Web listbox props not extracted from types.",
-  "props": [],
-  "slots": [],
-  "events": [],
-  "controlled": [],
-  "theme": null,
   "seed": {
     "slintProps": ["rows", "focus-row", "accessible-name", "forced-state"],
     "notes": "Web listbox props not extracted from types. Slint List emits picked(row)."

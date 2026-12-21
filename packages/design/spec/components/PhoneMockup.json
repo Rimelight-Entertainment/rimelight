@@ -6,11 +6,15 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/phone-mockup/RLPhoneMockup.tsx",
+      "packages/ui/src/components/phone-mockup/phone-mockup.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/phone-mockup.slint"]
+  },
+  "story": "components/phone-mockup",
   "description": "Web-only phone frame.",
-  "props": [],
-  "slots": [],
-  "events": [],
-  "controlled": [],
   "theme": {
     "slots": ["root"],
     "base": {},

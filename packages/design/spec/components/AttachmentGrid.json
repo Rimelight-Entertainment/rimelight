@@ -6,12 +6,15 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/attachment-grid/RLAttachmentGrid.tsx",
+      "packages/ui/src/components/attachment-grid/attachment-grid.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/attachment-tile.slint"]
+  },
+  "story": "components/attachment-grid",
   "description": "Slint-only grid of AttachmentTile (same file).",
-  "props": [],
-  "slots": [],
-  "events": [],
-  "controlled": [],
-  "theme": null,
   "seed": {
     "slintProps": ["items", "columns", "tile-width"],
     "notes": "Slint-only grid of AttachmentTile (same file). Callbacks: open(index) for images, download(index) for other files, delete(index). Web has only the dropzone."

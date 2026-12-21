@@ -1,0 +1,18 @@
+{
+  "id": "components/page-body",
+  "title": "PageBody",
+  "component": "PageBody",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        {
+          "layout": "column",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

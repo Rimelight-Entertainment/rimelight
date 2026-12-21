@@ -6,6 +6,14 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/settings-row/RLSettingsRow.tsx",
+      "packages/ui/src/components/settings-row/settings-row.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/settings-row.slint"]
+  },
+  "story": "components/settings-row",
   "description": "One setting: a label and an optional description, with its control as the children (a Switch, Select, Button or Chip). Also covers keyboard shortcut rows (Media KeyRow, Personal ShortcutInfoRow merged here).",
   "props": [
     {
@@ -27,17 +35,15 @@
       "description": "Keyboard keys shown in a key column, for shortcut rows."
     }
   ],
-  "model": [],
   "slots": [
     {
       "name": "children",
       "description": "The control of the setting."
     }
   ],
-  "events": [],
-  "controlled": [],
-  "parts": [],
-  "theme": null,
+  "events": null,
+  "controlled": null,
+  "parts": null,
   "seed": {
     "slintProps": [],
     "notes": "New in 2026-12-10 (settings set, P1). Merges Media KeyRow with Personal ShortcutInfoRow."

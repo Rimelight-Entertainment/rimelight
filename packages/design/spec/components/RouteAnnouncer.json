@@ -9,6 +9,14 @@
     "platform": "slint",
     "reason": "Announces client-side (SPA) route changes to screen readers. Native apps have no client-side routes; window titles and focus handle this."
   },
+  "files": {
+    "web": [
+      "packages/ui/src/components/route-announcer/RLRouteAnnouncer.tsx",
+      "packages/ui/src/components/route-announcer/route-announcer.types.ts"
+    ],
+    "slint": null
+  },
+  "story": "components/route-announcer",
   "description": "Web-only screen-reader route announcement.",
   "props": [
     {
@@ -31,9 +39,10 @@
       "description": ""
     }
   ],
-  "slots": [],
-  "events": [],
-  "controlled": [],
+  "slots": null,
+  "events": null,
+  "controlled": null,
+  "parts": null,
   "theme": {
     "slots": ["root", "announcer", "progressBar", "progressIndicator"],
     "base": {

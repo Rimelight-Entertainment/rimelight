@@ -6,6 +6,14 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/command-palette/RLCommandPalette.tsx",
+      "packages/ui/src/components/command-palette/command-palette.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/command-palette.slint"]
+  },
+  "story": "components/command-palette",
   "description": "Searchable command list in a modal popup. The web component is a stub (theme only). This is the proposed API; the Slint CommandPalette named in the seed is not in ui/components (review O-8).",
   "props": [
     {

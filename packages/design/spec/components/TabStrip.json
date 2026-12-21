@@ -6,12 +6,15 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/tab-strip/RLTabStrip.tsx",
+      "packages/ui/src/components/tab-strip/tab-strip.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/tabs.slint"]
+  },
+  "story": "components/tab-strip",
   "description": "Browser-style open tabs with drag and pin.",
-  "props": [],
-  "slots": [],
-  "events": [],
-  "controlled": [],
-  "theme": null,
   "seed": {
     "slintProps": [
       "tabs",

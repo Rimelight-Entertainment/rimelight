@@ -1,0 +1,18 @@
+{
+  "id": "components/route-announcer",
+  "title": "RouteAnnouncer",
+  "component": "RouteAnnouncer",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        {
+          "layout": "column",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

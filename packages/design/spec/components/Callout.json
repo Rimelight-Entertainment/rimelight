@@ -6,6 +6,14 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/callout/RLCallout.tsx",
+      "packages/ui/src/components/callout/callout.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/callout.slint"]
+  },
+  "story": "components/callout",
   "description": "Inline notice in the flow of content: icon, title, description, optional actions and dismiss. Not a page strip (that is Banner). Slint has no Callout yet; build it from the Banner parts.",
   "props": [
     {
@@ -81,7 +89,6 @@
       "reason": "DOM id reference; Slint uses the description."
     }
   ],
-  "model": [],
   "slots": [
     {
       "name": "icon",
@@ -124,7 +131,7 @@
       "default": true
     }
   ],
-  "parts": [],
+  "parts": null,
   "theme": {
     "slots": [
       "root",

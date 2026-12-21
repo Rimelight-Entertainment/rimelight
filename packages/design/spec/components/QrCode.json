@@ -6,11 +6,15 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/qr-code/RLQrCode.tsx",
+      "packages/ui/src/components/qr-code/qr-code.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/qr-code.slint"]
+  },
+  "story": "components/qr-code",
   "description": "Web-only QR renderer.",
-  "props": [],
-  "slots": [],
-  "events": [],
-  "controlled": [],
   "theme": {
     "slots": ["root"],
     "base": {},

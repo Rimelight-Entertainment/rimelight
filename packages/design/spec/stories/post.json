@@ -1,0 +1,18 @@
+{
+  "id": "components/post",
+  "title": "Post",
+  "component": "Post",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        {
+          "layout": "column",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

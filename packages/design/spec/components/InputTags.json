@@ -6,6 +6,14 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/input-tags/RLInputTags.tsx",
+      "packages/ui/src/components/input-tags/input-tags.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/input-tags.slint"]
+  },
+  "story": "components/input-tags",
   "description": "A field that turns typed entries into removable tags (folds TagsInput). Each tag is a Chip.",
   "props": [
     {
@@ -81,7 +89,7 @@
       ]
     }
   ],
-  "slots": [],
+  "slots": null,
   "events": [
     {
       "name": "add",
@@ -101,7 +109,7 @@
       "default": []
     }
   ],
-  "parts": [],
+  "parts": null,
   "strings": ["input-tags.placeholder"],
   "theme": {
     "slots": ["root", "tag", "tagLabel", "more", "input", "placeholder"],

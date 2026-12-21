@@ -6,6 +6,14 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/chat-reasoning/RLChatReasoning.tsx",
+      "packages/ui/src/components/chat-reasoning/chat-reasoning.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/chat-reasoning.slint"]
+  },
+  "story": "components/chat-reasoning",
   "description": "Web-only collapsible reasoning trace.",
   "props": [
     {
@@ -27,7 +35,6 @@
       "description": "Whether the section is expanded. Controlled with `onUpdateOpen`."
     }
   ],
-  "slots": [],
   "events": [
     {
       "name": "updateOpen",
@@ -42,6 +49,7 @@
       "default": false
     }
   ],
+  "parts": null,
   "theme": {
     "slots": ["root", "trigger", "body"],
     "base": {

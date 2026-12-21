@@ -6,6 +6,14 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/progress-ring/RLProgressRing.tsx",
+      "packages/ui/src/components/progress-ring/progress-ring.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/chart.slint"]
+  },
+  "story": "components/progress-ring",
   "description": "Slint-only: a ring with an arc from the top, for one fraction of a goal.",
   "props": [
     {
@@ -25,10 +33,10 @@
       "reason": "CSS class; DOM only."
     }
   ],
-  "slots": [],
-  "events": [],
-  "controlled": [],
-  "theme": null,
+  "slots": null,
+  "events": null,
+  "controlled": null,
+  "parts": null,
   "seed": {
     "slintProps": ["value", "colour", "centre-text", "thickness"],
     "notes": "Slint-only: a ring with an arc from the top, for one fraction of a goal. Lives in chart.slint with the other charts."

@@ -6,12 +6,15 @@
     "slint": true
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/rail/RLRail.tsx",
+      "packages/ui/src/components/rail/rail.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/rail.slint"]
+  },
+  "story": "components/rail",
   "description": "Slint-only icon rail for app sections.",
-  "props": [],
-  "slots": [],
-  "events": [],
-  "controlled": [],
-  "theme": null,
   "seed": {
     "slintProps": ["items", "selected", "badges"],
     "notes": "Slint-only icon rail for app sections."

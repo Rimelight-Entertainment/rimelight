@@ -6,6 +6,14 @@
     "slint": true
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/pagination/RLPagination.tsx",
+      "packages/ui/src/components/pagination/pagination.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/pagination.slint"]
+  },
+  "story": "components/pagination",
   "description": "Page controls for a numbered list of pages. Controlled page. Slint: pagination.slint (renames `total` to `totalPages`, `page-changed` to `onUpdatePage`).",
   "props": [
     {
@@ -21,8 +29,7 @@
       "description": "Number of pages."
     }
   ],
-  "model": [],
-  "slots": [],
+  "slots": null,
   "events": [
     {
       "name": "updatePage",
@@ -42,7 +49,7 @@
       "default": 1
     }
   ],
-  "parts": [],
+  "parts": null,
   "theme": {
     "slots": ["root", "list", "item", "link", "ellipsis"],
     "base": {

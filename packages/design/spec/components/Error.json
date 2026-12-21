@@ -6,6 +6,14 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/error/RLError.tsx",
+      "packages/ui/src/components/error/error.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/error.slint"]
+  },
+  "story": "components/error",
   "description": "Error page or panel: status, icon, title, description, details and actions. The web reads the thrown error for status and details; Slint takes them as values. Slint: error-state.slint `ErrorState`, renamed to Error.",
   "props": [
     {
@@ -59,7 +67,6 @@
       "reason": "Not serialisable; the web reads status and details from it. Slint takes `details`."
     }
   ],
-  "model": [],
   "slots": [
     {
       "name": "icon",
@@ -82,8 +89,8 @@
       "description": "An action button was pressed."
     }
   ],
-  "controlled": [],
-  "parts": [],
+  "controlled": null,
+  "parts": null,
   "theme": {
     "slots": [
       "root",

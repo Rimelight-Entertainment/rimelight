@@ -6,11 +6,15 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/prose/RLProse.tsx",
+      "packages/ui/src/components/prose/prose.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/prose.slint"]
+  },
+  "story": "components/prose",
   "description": "Web-only typography wrapper.",
-  "props": [],
-  "slots": [],
-  "events": [],
-  "controlled": [],
   "theme": {
     "slots": ["root"],
     "base": {},

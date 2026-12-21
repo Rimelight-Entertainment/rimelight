@@ -6,12 +6,15 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/radar-chart/RLRadarChart.tsx",
+      "packages/ui/src/components/radar-chart/radar-chart.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/chart.slint"]
+  },
+  "story": "components/radar-chart",
   "description": "Slint-only radar (spider) chart with one or more series.",
-  "props": [],
-  "slots": [],
-  "events": [],
-  "controlled": [],
-  "theme": null,
   "seed": {
     "slintProps": ["axes", "steps", "series", "empty-text", "accessible-name"],
     "notes": "Slint-only radar (spider) chart with one or more series. Web Chart has line, bar and donut only."

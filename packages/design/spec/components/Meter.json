@@ -6,6 +6,14 @@
     "slint": true
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/meter/RLMeter.tsx",
+      "packages/ui/src/components/meter/meter.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/meter.slint"]
+  },
+  "story": "components/meter",
   "description": "A value within a known range (native meter semantics): a measurement such as disk use or a score, not a task in progress.",
   "guidance": "Use Meter for a measurement inside a known range, such as disk use out of its capacity or a score out of five. A meter shows a current state, not a task in progress; use Progress for tasks. Put a visible label with the unit next to the meter.",
   "props": [
@@ -52,11 +60,10 @@
       "description": "Per-slot class overrides, merged over the theme. On Slint, the `MeterUi` struct of strings, one per theme slot."
     }
   ],
-  "model": [],
-  "slots": [],
-  "events": [],
-  "controlled": [],
-  "parts": [],
+  "slots": null,
+  "events": null,
+  "controlled": null,
+  "parts": null,
   "a11y": {
     "role": "meter",
     "label": "A visible label names the measurement. The meter exposes value, min and max.",

@@ -6,6 +6,14 @@
     "slint": true
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/heatmap/RLHeatmap.tsx",
+      "packages/ui/src/components/heatmap/heatmap.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/heatmap.slint"]
+  },
+  "story": "components/heatmap",
   "description": "A grid of small day cells, one row per week (or per calendar line). A cell is filled when its day is done, and a press on it reports the day's date.",
   "guidance": "Use Heatmap for a year of day-by-day state, such as habits done or not done. Each cell is a button named by its date and whether it is done, and keyboard users reach the cells in reading order.",
   "props": [
@@ -60,7 +68,7 @@
       ]
     }
   ],
-  "slots": [],
+  "slots": null,
   "events": [
     {
       "name": "picked",
@@ -73,8 +81,8 @@
       "description": "A cell was pressed. The caller toggles that day."
     }
   ],
-  "controlled": [],
-  "parts": [],
+  "controlled": null,
+  "parts": null,
   "a11y": {
     "role": "group",
     "label": "Each cell is a button named by its date and whether it is done. The grid has no accessible name of its own; put a visible heading above it.",

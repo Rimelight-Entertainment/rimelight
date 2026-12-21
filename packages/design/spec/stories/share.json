@@ -1,0 +1,18 @@
+{
+  "id": "components/share",
+  "title": "Share",
+  "component": "Share",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        {
+          "layout": "column",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

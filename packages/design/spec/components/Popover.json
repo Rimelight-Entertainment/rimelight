@@ -6,6 +6,14 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/popover/RLPopover.tsx",
+      "packages/ui/src/components/popover/popover.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/popover.slint"]
+  },
+  "story": "components/popover",
   "description": "Anchored panel with arbitrary content, opened from a trigger. Click by default; hover mode belongs to HoverCard. Anchored overlay (see the overlay rule in the review).",
   "props": [
     {
@@ -51,7 +59,6 @@
       "description": "Accessible name of the panel when it has no visible heading."
     }
   ],
-  "model": [],
   "slots": [
     {
       "name": "trigger",
@@ -69,7 +76,6 @@
       "description": "Panel content, placed inside the popup (`@children`)."
     }
   ],
-  "events": [],
   "controlled": [
     {
       "prop": "open",
@@ -77,7 +83,6 @@
       "default": false
     }
   ],
-  "parts": [],
   "theme": {
     "slots": ["root", "trigger", "content"],
     "base": {

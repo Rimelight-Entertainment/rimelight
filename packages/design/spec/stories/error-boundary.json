@@ -1,0 +1,18 @@
+{
+  "id": "components/error-boundary",
+  "title": "ErrorBoundary",
+  "component": "ErrorBoundary",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        {
+          "layout": "column",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

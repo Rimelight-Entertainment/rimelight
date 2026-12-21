@@ -6,6 +6,14 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/dashboard-sidebar-toggle/RLDashboardSidebarToggle.tsx",
+      "packages/ui/src/components/dashboard-sidebar-toggle/dashboard-sidebar-toggle.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/dashboard-sidebar-toggle.slint"]
+  },
+  "story": "components/dashboard-sidebar-toggle",
   "description": "",
   "props": [
     {
@@ -15,9 +23,9 @@
       "description": "Icon name shown on the toggle button."
     }
   ],
-  "slots": [],
-  "events": [],
-  "controlled": [],
+  "events": null,
+  "controlled": null,
+  "parts": null,
   "theme": {
     "slots": ["root", "icon"],
     "base": {

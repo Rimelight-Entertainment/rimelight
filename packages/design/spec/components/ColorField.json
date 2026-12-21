@@ -6,6 +6,14 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/color-field/RLColorField.tsx",
+      "packages/ui/src/components/color-field/color-field.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/color-picker.slint"]
+  },
+  "story": "components/color-field",
   "description": "Hex text field on the Slint side; web also takes a channel.",
   "props": [
     {
@@ -85,7 +93,7 @@
       "tsType": "string | undefined"
     }
   ],
-  "slots": [],
+  "slots": null,
   "events": [
     {
       "name": "updateValue",
@@ -105,6 +113,7 @@
       "default": null
     }
   ],
+  "parts": null,
   "theme": {
     "slots": ["root", "swatch", "input", "placeholder"],
     "base": {

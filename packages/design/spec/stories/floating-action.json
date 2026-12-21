@@ -1,0 +1,18 @@
+{
+  "id": "components/floating-action",
+  "title": "FloatingAction",
+  "component": "FloatingAction",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        {
+          "layout": "column",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

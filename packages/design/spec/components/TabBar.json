@@ -6,12 +6,15 @@
     "slint": true
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/tab-bar/RLTabBar.tsx",
+      "packages/ui/src/components/tab-bar/tab-bar.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/tab-bar.slint"]
+  },
+  "story": "components/tab-bar",
   "description": "Slint-only bar of tabs.",
-  "props": [],
-  "slots": [],
-  "events": [],
-  "controlled": [],
-  "theme": null,
   "seed": {
     "slintProps": ["items", "selected"],
     "notes": "Slint-only bar of tabs."

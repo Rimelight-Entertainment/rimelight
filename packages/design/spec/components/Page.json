@@ -6,8 +6,15 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/page/RLPage.tsx",
+      "packages/ui/src/components/page/page.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/page.slint"]
+  },
+  "story": "components/page",
   "description": "Web page folder and its sub-parts (aside, body, header) are merged here.",
-  "props": [],
   "slots": [
     {
       "name": "leading",
@@ -18,8 +25,6 @@
       "description": "Content rendered in the trailing column. The column is only rendered when provided."
     }
   ],
-  "events": [],
-  "controlled": [],
   "theme": {
     "slots": ["root", "leading", "center", "trailing"],
     "base": {

@@ -6,7 +6,22 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/dropdown-menu/RLDropdownMenu.tsx",
+      "packages/ui/src/components/dropdown-menu/dropdown-menu.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/dropdown-menu.slint"]
+  },
+  "story": "components/dropdown-menu",
   "description": "Menu of actions opened from a trigger. Items come from the `items` model; a caller that needs its own rows composes the exported `DropdownMenuPanel` and `MenuItemRow` parts. Anchored overlay (phase 0 spike).",
+  "types": [
+    {
+      "name": "CheckState",
+      "enum": ["unchecked", "checked", "indeterminate"],
+      "description": "Check state of a checkbox row. Shared with Checkbox and ContextMenu."
+    }
+  ],
   "props": [
     {
       "name": "items",
@@ -238,13 +253,6 @@
           "description": "Link target attribute."
         }
       ]
-    }
-  ],
-  "types": [
-    {
-      "name": "CheckState",
-      "enum": ["unchecked", "checked", "indeterminate"],
-      "description": "Check state of a checkbox row. Shared with Checkbox and ContextMenu."
     }
   ],
   "slots": [

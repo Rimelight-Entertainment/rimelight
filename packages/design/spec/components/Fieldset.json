@@ -6,6 +6,14 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/fieldset/RLFieldset.tsx",
+      "packages/ui/src/components/fieldset/fieldset.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/fieldset.slint"]
+  },
+  "story": "components/fieldset",
   "description": "Groups related controls under one legend.",
   "props": [
     {
@@ -21,16 +29,14 @@
       "description": "Disables every control inside."
     }
   ],
-  "model": [],
   "slots": [
     {
       "name": "children",
       "description": "The grouped controls."
     }
   ],
-  "events": [],
-  "controlled": [],
-  "parts": [],
+  "controlled": null,
+  "parts": null,
   "strings": [],
   "theme": {
     "slots": ["root"],

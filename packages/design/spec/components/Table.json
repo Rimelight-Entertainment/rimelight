@@ -6,6 +6,14 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/table/RLTable.tsx",
+      "packages/ui/src/components/table/table.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/table.slint"]
+  },
+  "story": "components/table",
   "description": "Rows and columns with sorting, selection, empty and loading states. The web table's further props (grouping, pinning, resizing, reordering, editing, export, column visibility, pagination, imperative API) stay in this spec, not done on Slint, until parity (review O-12). Slint: table.slint.",
   "props": [
     {

@@ -6,6 +6,14 @@
     "slint": true
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/field-group/RLFieldGroup.tsx",
+      "packages/ui/src/components/field-group/field-group.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/field-group.slint"]
+  },
+  "story": "components/field-group",
   "description": "A row or column of attached controls with shared borders (folds ButtonGroup and SegmentedControl, D9). Buttons inside show the selection with `active`.",
   "props": [
     {
@@ -23,7 +31,6 @@
       "description": "Size passed to children that do not set their own."
     }
   ],
-  "model": [],
   "slots": [
     {
       "name": "children",
@@ -38,9 +45,9 @@
       "description": "Content after the group."
     }
   ],
-  "events": [],
-  "controlled": [],
-  "parts": [],
+  "events": null,
+  "controlled": null,
+  "parts": null,
   "strings": [],
   "theme": {
     "slots": ["root", "leading", "trailing"],

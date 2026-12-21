@@ -6,6 +6,14 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/settings-modal/RLSettingsModal.tsx",
+      "packages/ui/src/components/settings-modal/settings-modal.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_shell/ui/app-shell.slint"]
+  },
+  "story": "components/settings-modal",
   "description": "Settings dialog: a Modal preset with a title and the SettingsSection parts as its content. Folds the Media and Personal SettingsModal (2026-12-10). Same overlay rules as Modal.",
   "props": [
     {
@@ -41,7 +49,6 @@
       "description": "Accessible name of the dialog."
     }
   ],
-  "model": [],
   "slots": [
     {
       "name": "trigger",
@@ -74,7 +81,6 @@
     }
   ],
   "parts": ["SettingsSection", "SettingsRow"],
-  "theme": null,
   "seed": {
     "slintProps": [],
     "notes": "New in 2026-12-10 (settings set, P1). Media SettingsModal and Personal SettingsModal merge here."

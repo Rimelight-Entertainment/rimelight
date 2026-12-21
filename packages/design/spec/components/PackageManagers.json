@@ -6,7 +6,21 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/package-managers/RLPackageManagers.tsx",
+      "packages/ui/src/components/package-managers/package-managers.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/package-managers.slint"]
+  },
+  "story": "components/package-managers",
   "description": "Web-only install command tabs.",
+  "types": [
+    {
+      "name": "Manager",
+      "enum": ["npm", "pnpm", "yarn", "deno", "bun", "vp"]
+    }
+  ],
   "props": [
     {
       "name": "pkg",
@@ -54,9 +68,10 @@
       "description": "Managers to show, in order."
     }
   ],
-  "slots": [],
-  "events": [],
-  "controlled": [],
+  "slots": null,
+  "events": null,
+  "controlled": null,
+  "parts": null,
   "theme": {
     "slots": ["root", "list", "trigger", "content", "codeBlock", "copyButton"],
     "base": {
@@ -74,11 +89,5 @@
   "seed": {
     "slintProps": [],
     "notes": "Web-only install command tabs."
-  },
-  "types": [
-    {
-      "name": "Manager",
-      "enum": ["npm", "pnpm", "yarn", "deno", "bun", "vp"]
-    }
-  ]
+  }
 }

@@ -1,0 +1,19 @@
+{
+  "id": "components/checkbox",
+  "title": "Checkbox",
+  "component": "Checkbox",
+  "slintMarkup": "hand-written",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        {
+          "layout": "column",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

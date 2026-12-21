@@ -197,7 +197,7 @@ export default function App(props: AppProps) {
                   <header class="gallery-story-head">
                     <h1 class="gallery-foundation-title">{entry().title}</h1>
                     <code class="gallery-muted">{entry().id}</code>
-                    <nav class="gallery-variants" aria-label="Variants" hidden={entry().apiOnly}>
+                    <nav class="gallery-variants" aria-label="Variants">
                       <For each={entry().variants}>
                         {(item) => (
                           <RLButton
@@ -215,34 +215,32 @@ export default function App(props: AppProps) {
                     </nav>
                   </header>
 
-                  <Show when={!entry().apiOnly}>
-                    <div class="gallery-stage-row">
-                      <div class="gallery-stage-frame">
-                        <Show when={stageKey()} keyed>
-                          {(_key) => (
-                            <Stage
-                              story={() => entry()}
-                              variant={() => variant()}
-                              options={options}
-                              overrides={overrides}
-                            />
-                          )}
-                        </Show>
-                      </div>
-                      <Show when={entry().component}>
-                        <PropsPanel
-                          component={() => entry().component}
-                          variant={variant}
-                          overrides={overrides}
-                          onOverride={(name, value) =>
-                            setOverrides((current) => ({ ...current, [name]: value }))
-                          }
-                          onReset={(name) => setOverrides((current) => omitKey(current, name))}
-                          onResetAll={() => setOverrides({})}
-                        />
+                  <div class="gallery-stage-row">
+                    <div class="gallery-stage-frame">
+                      <Show when={stageKey()} keyed>
+                        {(_key) => (
+                          <Stage
+                            story={() => entry()}
+                            variant={() => variant()}
+                            options={options}
+                            overrides={overrides}
+                          />
+                        )}
                       </Show>
                     </div>
-                  </Show>
+                    <Show when={entry().component}>
+                      <PropsPanel
+                        component={() => entry().component}
+                        variant={variant}
+                        overrides={overrides}
+                        onOverride={(name, value) =>
+                          setOverrides((current) => ({ ...current, [name]: value }))
+                        }
+                        onReset={(name) => setOverrides((current) => omitKey(current, name))}
+                        onResetAll={() => setOverrides({})}
+                      />
+                    </Show>
+                  </div>
                   <Show when={entry().component}>
                     <ApiDocs name={() => entry().component} />
                   </Show>

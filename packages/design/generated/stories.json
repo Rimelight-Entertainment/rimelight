@@ -15,6 +15,109 @@
   },
   "stories": [
     {
+      "id": "components/accordion",
+      "title": "Accordion",
+      "component": "Accordion",
+      "slintMarkup": "hand-written",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/activity-feed",
+      "title": "ActivityFeed",
+      "component": "ActivityFeed",
+      "slintMarkup": "hand-written",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/aspect-ratio",
+      "title": "AspectRatio",
+      "component": "AspectRatio",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/attachment-grid",
+      "title": "AttachmentGrid",
+      "component": "AttachmentGrid",
+      "slintMarkup": "hand-written",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/audio",
+      "title": "Audio",
+      "component": "Audio",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "components/avatar-group",
       "title": "Avatar group",
       "component": "AvatarGroup",
@@ -1134,6 +1237,68 @@
       ]
     },
     {
+      "id": "components/banner",
+      "title": "Banner",
+      "component": "Banner",
+      "slintMarkup": "hand-written",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/breadcrumb",
+      "title": "Breadcrumb",
+      "component": "Breadcrumb",
+      "slintMarkup": "hand-written",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/browser-mockup",
+      "title": "BrowserMockup",
+      "component": "BrowserMockup",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "components/button",
       "title": "Button",
       "component": "Button",
@@ -1522,6 +1687,330 @@
       ]
     },
     {
+      "id": "components/calendar",
+      "title": "Calendar",
+      "component": "Calendar",
+      "slintMarkup": "hand-written",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/callout",
+      "title": "Callout",
+      "component": "Callout",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/card",
+      "title": "Card",
+      "component": "Card",
+      "slintMarkup": "hand-written",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/carousel",
+      "title": "Carousel",
+      "component": "Carousel",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/chart",
+      "title": "Chart",
+      "component": "Chart",
+      "slintMarkup": "hand-written",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/chat-message",
+      "title": "ChatMessage",
+      "component": "ChatMessage",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/chat-messages",
+      "title": "ChatMessages",
+      "component": "ChatMessages",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/chat-palette",
+      "title": "ChatPalette",
+      "component": "ChatPalette",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/chat-prompt-submit",
+      "title": "ChatPromptSubmit",
+      "component": "ChatPromptSubmit",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/chat-prompt",
+      "title": "ChatPrompt",
+      "component": "ChatPrompt",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/chat-reasoning",
+      "title": "ChatReasoning",
+      "component": "ChatReasoning",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/chat-shimmer",
+      "title": "ChatShimmer",
+      "component": "ChatShimmer",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/chat-tool",
+      "title": "ChatTool",
+      "component": "ChatTool",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/chat",
+      "title": "Chat",
+      "component": "Chat",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/checkbox-group",
+      "title": "CheckboxGroup",
+      "component": "CheckboxGroup",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/checkbox",
+      "title": "Checkbox",
+      "component": "Checkbox",
+      "slintMarkup": "hand-written",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "components/chip",
       "title": "Chip",
       "component": "Chip",
@@ -1756,6 +2245,532 @@
       ]
     },
     {
+      "id": "components/collapsible",
+      "title": "Collapsible",
+      "component": "Collapsible",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/color-area",
+      "title": "ColorArea",
+      "component": "ColorArea",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/color-field",
+      "title": "ColorField",
+      "component": "ColorField",
+      "slintMarkup": "hand-written",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/color-picker",
+      "title": "ColorPicker",
+      "component": "ColorPicker",
+      "slintMarkup": "hand-written",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/color-slider",
+      "title": "ColorSlider",
+      "component": "ColorSlider",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/command-palette",
+      "title": "CommandPalette",
+      "component": "CommandPalette",
+      "slintMarkup": "hand-written",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/compare",
+      "title": "Compare",
+      "component": "Compare",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/confirm",
+      "title": "Confirm",
+      "component": "Confirm",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/container",
+      "title": "Container",
+      "component": "Container",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/context-menu",
+      "title": "ContextMenu",
+      "component": "ContextMenu",
+      "slintMarkup": "hand-written",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/copy-markdown",
+      "title": "CopyMarkdown",
+      "component": "CopyMarkdown",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/dashboard-group",
+      "title": "DashboardGroup",
+      "component": "DashboardGroup",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/dashboard-navbar",
+      "title": "DashboardNavbar",
+      "component": "DashboardNavbar",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/dashboard-panel",
+      "title": "DashboardPanel",
+      "component": "DashboardPanel",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/dashboard-resize-handle",
+      "title": "DashboardResizeHandle",
+      "component": "DashboardResizeHandle",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/dashboard-search-button",
+      "title": "DashboardSearchButton",
+      "component": "DashboardSearchButton",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/dashboard-search",
+      "title": "DashboardSearch",
+      "component": "DashboardSearch",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/dashboard-sidebar-collapse",
+      "title": "DashboardSidebarCollapse",
+      "component": "DashboardSidebarCollapse",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/dashboard-sidebar-toggle",
+      "title": "DashboardSidebarToggle",
+      "component": "DashboardSidebarToggle",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/dashboard-sidebar",
+      "title": "DashboardSidebar",
+      "component": "DashboardSidebar",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/dashboard-toolbar",
+      "title": "DashboardToolbar",
+      "component": "DashboardToolbar",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/date",
+      "title": "Date",
+      "component": "Date",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/description-list",
+      "title": "DescriptionList",
+      "component": "DescriptionList",
+      "slintMarkup": "hand-written",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/dock",
+      "title": "Dock",
+      "component": "Dock",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/dropdown-menu",
+      "title": "DropdownMenu",
+      "component": "DropdownMenu",
+      "slintMarkup": "hand-written",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/editor",
+      "title": "Editor",
+      "component": "Editor",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "components/empty",
       "title": "Empty",
       "component": "Empty",
@@ -1956,6 +2971,372 @@
       ]
     },
     {
+      "id": "components/error-boundary",
+      "title": "ErrorBoundary",
+      "component": "ErrorBoundary",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/error",
+      "title": "Error",
+      "component": "Error",
+      "slintMarkup": "hand-written",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/field-group",
+      "title": "FieldGroup",
+      "component": "FieldGroup",
+      "slintMarkup": "hand-written",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/fieldset",
+      "title": "Fieldset",
+      "component": "Fieldset",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/file-tile",
+      "title": "FileTile",
+      "component": "FileTile",
+      "slintMarkup": "hand-written",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/file-upload",
+      "title": "FileUpload",
+      "component": "FileUpload",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/filter-bar",
+      "title": "FilterBar",
+      "component": "FilterBar",
+      "slintMarkup": "hand-written",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/floating-action",
+      "title": "FloatingAction",
+      "component": "FloatingAction",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/footer",
+      "title": "Footer",
+      "component": "Footer",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/form-field",
+      "title": "FormField",
+      "component": "FormField",
+      "slintMarkup": "hand-written",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/form",
+      "title": "Form",
+      "component": "Form",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/gallery",
+      "title": "Gallery",
+      "component": "Gallery",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/gamepad",
+      "title": "Gamepad",
+      "component": "Gamepad",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/grid",
+      "title": "Grid",
+      "component": "Grid",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/handle",
+      "title": "Handle",
+      "component": "Handle",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/header",
+      "title": "Header",
+      "component": "Header",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/heatmap",
+      "title": "Heatmap",
+      "component": "Heatmap",
+      "slintMarkup": "hand-written",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/hover-card",
+      "title": "HoverCard",
+      "component": "HoverCard",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "components/icon",
       "title": "Icon",
       "component": "Icon",
@@ -2074,6 +3455,212 @@
                   "children": []
                 }
               ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/image-viewer",
+      "title": "ImageViewer",
+      "component": "ImageViewer",
+      "slintMarkup": "hand-written",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/image",
+      "title": "Image",
+      "component": "Image",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/input-date",
+      "title": "InputDate",
+      "component": "InputDate",
+      "slintMarkup": "hand-written",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/input-menu",
+      "title": "InputMenu",
+      "component": "InputMenu",
+      "slintMarkup": "hand-written",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/input-number",
+      "title": "InputNumber",
+      "component": "InputNumber",
+      "slintMarkup": "hand-written",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/input-pin",
+      "title": "InputPin",
+      "component": "InputPin",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/input-rating",
+      "title": "InputRating",
+      "component": "InputRating",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/input-tags",
+      "title": "InputTags",
+      "component": "InputTags",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/input-time",
+      "title": "InputTime",
+      "component": "InputTime",
+      "slintMarkup": "hand-written",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/input",
+      "title": "Input",
+      "component": "Input",
+      "slintMarkup": "hand-written",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
             }
           ]
         }
@@ -2308,6 +3895,46 @@
       ]
     },
     {
+      "id": "components/keyboard",
+      "title": "Keyboard",
+      "component": "Keyboard",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/knob",
+      "title": "Knob",
+      "component": "Knob",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "components/label",
       "title": "Label",
       "component": "Label",
@@ -2397,6 +4024,46 @@
                   "children": "Label xl"
                 }
               ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/layout-grid",
+      "title": "LayoutGrid",
+      "component": "LayoutGrid",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/link-group",
+      "title": "LinkGroup",
+      "component": "LinkGroup",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
             }
           ]
         }
@@ -2545,6 +4212,127 @@
       ]
     },
     {
+      "id": "components/list",
+      "title": "List",
+      "component": "List",
+      "slintMarkup": "hand-written",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/listbox",
+      "title": "Listbox",
+      "component": "Listbox",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/locale-selector",
+      "title": "LocaleSelector",
+      "component": "LocaleSelector",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/logo",
+      "title": "Logo",
+      "component": "Logo",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/main",
+      "title": "Main",
+      "component": "Main",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/marquee",
+      "title": "Marquee",
+      "component": "Marquee",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "components/meter",
       "title": "Meter",
       "component": "Meter",
@@ -2620,6 +4408,392 @@
                   "children": []
                 }
               ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/modal",
+      "title": "Modal",
+      "component": "Modal",
+      "slintMarkup": "hand-written",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/navigation-menu",
+      "title": "NavigationMenu",
+      "component": "NavigationMenu",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/package-managers",
+      "title": "PackageManagers",
+      "component": "PackageManagers",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/page-aside",
+      "title": "PageAside",
+      "component": "PageAside",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/page-body",
+      "title": "PageBody",
+      "component": "PageBody",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/page-header",
+      "title": "PageHeader",
+      "component": "PageHeader",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/page-section",
+      "title": "PageSection",
+      "component": "PageSection",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/page-state",
+      "title": "PageState",
+      "component": "PageState",
+      "slintMarkup": "hand-written",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/page",
+      "title": "Page",
+      "component": "Page",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/pagination",
+      "title": "Pagination",
+      "component": "Pagination",
+      "slintMarkup": "hand-written",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/phone-mockup",
+      "title": "PhoneMockup",
+      "component": "PhoneMockup",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/placeholder",
+      "title": "Placeholder",
+      "component": "Placeholder",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/popover",
+      "title": "Popover",
+      "component": "Popover",
+      "slintMarkup": "hand-written",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/post",
+      "title": "Post",
+      "component": "Post",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/presence-dot",
+      "title": "PresenceDot",
+      "component": "PresenceDot",
+      "slintMarkup": "hand-written",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/prev-next",
+      "title": "PrevNext",
+      "component": "PrevNext",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/pricing-plan",
+      "title": "PricingPlan",
+      "component": "PricingPlan",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/pricing-table",
+      "title": "PricingTable",
+      "component": "PricingTable",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/progress-ring",
+      "title": "ProgressRing",
+      "component": "ProgressRing",
+      "slintMarkup": "hand-written",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
             }
           ]
         }
@@ -2847,6 +5021,314 @@
       ]
     },
     {
+      "id": "components/prose",
+      "title": "Prose",
+      "component": "Prose",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/qr-code",
+      "title": "QrCode",
+      "component": "QrCode",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/quick-action",
+      "title": "QuickAction",
+      "component": "QuickAction",
+      "slintMarkup": "hand-written",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/quote",
+      "title": "Quote",
+      "component": "Quote",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/radar-chart",
+      "title": "RadarChart",
+      "component": "RadarChart",
+      "slintMarkup": "hand-written",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/radio-group",
+      "title": "RadioGroup",
+      "component": "RadioGroup",
+      "slintMarkup": "hand-written",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/rail",
+      "title": "Rail",
+      "component": "Rail",
+      "slintMarkup": "hand-written",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/rating",
+      "title": "Rating",
+      "component": "Rating",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/route-announcer",
+      "title": "RouteAnnouncer",
+      "component": "RouteAnnouncer",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/scroll-area",
+      "title": "ScrollArea",
+      "component": "ScrollArea",
+      "slintMarkup": "hand-written",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/scroll-to-top",
+      "title": "ScrollToTop",
+      "component": "ScrollToTop",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/search-dialog",
+      "title": "SearchDialog",
+      "component": "SearchDialog",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/search",
+      "title": "Search",
+      "component": "Search",
+      "slintMarkup": "hand-written",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/section",
+      "title": "Section",
+      "component": "Section",
+      "slintMarkup": "hand-written",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/select",
+      "title": "Select",
+      "component": "Select",
+      "slintMarkup": "hand-written",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "components/separator",
       "title": "Separator",
       "component": "Separator",
@@ -2962,6 +5444,147 @@
       ]
     },
     {
+      "id": "components/settings-modal",
+      "title": "SettingsModal",
+      "component": "SettingsModal",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/settings-row",
+      "title": "SettingsRow",
+      "component": "SettingsRow",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/settings-section",
+      "title": "SettingsSection",
+      "component": "SettingsSection",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/share",
+      "title": "Share",
+      "component": "Share",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/shortcuts-dialog",
+      "title": "ShortcutsDialog",
+      "component": "ShortcutsDialog",
+      "slintMarkup": "hand-written",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/shortcuts",
+      "title": "Shortcuts",
+      "component": "Shortcuts",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/sidebar",
+      "title": "Sidebar",
+      "component": "Sidebar",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "components/skeleton",
       "title": "Skeleton",
       "component": "Skeleton",
@@ -3026,6 +5649,68 @@
                   "children": "Loaded content"
                 }
               ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/slideover",
+      "title": "Slideover",
+      "component": "Slideover",
+      "slintMarkup": "hand-written",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/slider",
+      "title": "Slider",
+      "component": "Slider",
+      "slintMarkup": "hand-written",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/speed-dial",
+      "title": "SpeedDial",
+      "component": "SpeedDial",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
             }
           ]
         }
@@ -3155,6 +5840,419 @@
                   "children": []
                 }
               ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/splitter",
+      "title": "Splitter",
+      "component": "Splitter",
+      "slintMarkup": "hand-written",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/spoiler",
+      "title": "Spoiler",
+      "component": "Spoiler",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/stat",
+      "title": "Stat",
+      "component": "Stat",
+      "slintMarkup": "hand-written",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/status-dot",
+      "title": "StatusDot",
+      "component": "StatusDot",
+      "slintMarkup": "hand-written",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/stepper",
+      "title": "Stepper",
+      "component": "Stepper",
+      "slintMarkup": "hand-written",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/sticky-surface",
+      "title": "StickySurface",
+      "component": "StickySurface",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/surround",
+      "title": "Surround",
+      "component": "Surround",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/switch",
+      "title": "Switch",
+      "component": "Switch",
+      "slintMarkup": "hand-written",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/tab-bar",
+      "title": "TabBar",
+      "component": "TabBar",
+      "slintMarkup": "hand-written",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/tab-strip",
+      "title": "TabStrip",
+      "component": "TabStrip",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/table-of-contents",
+      "title": "TableOfContents",
+      "component": "TableOfContents",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/table",
+      "title": "Table",
+      "component": "Table",
+      "slintMarkup": "hand-written",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/tabs",
+      "title": "Tabs",
+      "component": "Tabs",
+      "slintMarkup": "hand-written",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/textarea",
+      "title": "Textarea",
+      "component": "Textarea",
+      "slintMarkup": "hand-written",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/theme-selector",
+      "title": "ThemeSelector",
+      "component": "ThemeSelector",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/tile",
+      "title": "Tile",
+      "component": "Tile",
+      "slintMarkup": "hand-written",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/timeline",
+      "title": "Timeline",
+      "component": "Timeline",
+      "slintMarkup": "hand-written",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/toast",
+      "title": "Toast",
+      "component": "Toast",
+      "slintMarkup": "hand-written",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/toaster",
+      "title": "Toaster",
+      "component": "Toaster",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/toolbar",
+      "title": "Toolbar",
+      "component": "Toolbar",
+      "slintMarkup": "hand-written",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
             }
           ]
         }
@@ -3393,6 +6491,148 @@
                   "children": []
                 }
               ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/tour",
+      "title": "Tour",
+      "component": "Tour",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/tree",
+      "title": "Tree",
+      "component": "Tree",
+      "slintMarkup": "hand-written",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/user",
+      "title": "User",
+      "component": "User",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/video",
+      "title": "Video",
+      "component": "Video",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/view-switcher",
+      "title": "ViewSwitcher",
+      "component": "ViewSwitcher",
+      "slintMarkup": "hand-written",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/watermark",
+      "title": "Watermark",
+      "component": "Watermark",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "components/window-mockup",
+      "title": "WindowMockup",
+      "component": "WindowMockup",
+      "variants": [
+        {
+          "id": "default",
+          "title": "Default",
+          "afterRender": "none",
+          "steps": [],
+          "tree": [
+            {
+              "kind": "layout",
+              "layout": "column",
+              "children": []
             }
           ]
         }

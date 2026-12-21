@@ -1,0 +1,18 @@
+{
+  "id": "components/qr-code",
+  "title": "QrCode",
+  "component": "QrCode",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        {
+          "layout": "column",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

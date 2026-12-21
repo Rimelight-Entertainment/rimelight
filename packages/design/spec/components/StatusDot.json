@@ -6,12 +6,15 @@
     "slint": true
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/status-dot/RLStatusDot.tsx",
+      "packages/ui/src/components/status-dot/status-dot.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/status-dot.slint"]
+  },
+  "story": "components/status-dot",
   "description": "Slint-only read-only status indicator.",
-  "props": [],
-  "slots": [],
-  "events": [],
-  "controlled": [],
-  "theme": null,
   "seed": {
     "slintProps": ["label", "tone", "accessible-name"],
     "notes": "Slint-only read-only status indicator."

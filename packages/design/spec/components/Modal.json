@@ -6,6 +6,14 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/modal/RLModal.tsx",
+      "packages/ui/src/components/modal/modal.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/modal.slint"]
+  },
+  "story": "components/modal",
   "description": "Dialog over the page with a scrim. The popup holds `@children`, and the content is composed from the exported parts ModalHeader (title, description, and trailing actions as children), ModalBody (children) and ModalFooter (children, right-aligned). Confirm is a preset of this component. Slint: components/modal.slint (Modal, ModalHeader, ModalBody, ModalFooter, Confirm).",
   "props": [
     {
@@ -135,7 +143,6 @@
       "reason": "Native popups are clipped to the window; the web covers the viewport."
     }
   ],
-  "model": [],
   "slots": [
     {
       "name": "trigger",

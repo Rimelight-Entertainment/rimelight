@@ -1,0 +1,18 @@
+{
+  "id": "components/date",
+  "title": "Date",
+  "component": "Date",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        {
+          "layout": "column",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

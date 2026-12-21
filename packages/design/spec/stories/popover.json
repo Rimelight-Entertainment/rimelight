@@ -1,0 +1,19 @@
+{
+  "id": "components/popover",
+  "title": "Popover",
+  "component": "Popover",
+  "slintMarkup": "hand-written",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        {
+          "layout": "column",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

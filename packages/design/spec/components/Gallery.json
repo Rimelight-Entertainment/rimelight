@@ -6,11 +6,15 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/gallery/RLGallery.tsx",
+      "packages/ui/src/components/gallery/gallery.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/gallery.slint"]
+  },
+  "story": "components/gallery",
   "description": "Web-only image grid.",
-  "props": [],
-  "slots": [],
-  "events": [],
-  "controlled": [],
   "theme": {
     "slots": ["root"],
     "base": {},

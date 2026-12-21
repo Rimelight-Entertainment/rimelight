@@ -6,6 +6,14 @@
     "slint": true
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/chip/RLChip.tsx",
+      "packages/ui/src/components/chip/chip.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/chip.slint"]
+  },
+  "story": "components/chip",
   "description": "A removable tag: a short label the user can remove, such as a selected filter or an entry in InputTags. Slint Tag is renamed to Chip. A static label is Badge; a corner overlay on an Avatar is Avatar's `indicator`.",
   "guidance": "Use Chip for a value the user added or can remove: a filter, a recipient, a tag. Handle `remove` by taking the item out of the list; the chip does not remove itself. Use Badge for a count or status that cannot be removed. Keep chip labels short; a long label truncates.",
   "props": [
@@ -66,8 +74,7 @@
       "description": "Extra classes on the root element."
     }
   ],
-  "model": [],
-  "slots": [],
+  "slots": null,
   "events": [
     {
       "name": "remove",
@@ -75,8 +82,8 @@
       "description": "Fires when the remove button is activated."
     }
   ],
-  "controlled": [],
-  "parts": [],
+  "controlled": null,
+  "parts": null,
   "a11y": {
     "role": "none for the chip; the remove button is a button named by removeLabel",
     "label": "label is the chip's text. The remove button needs removeLabel or the locale string.",

@@ -6,6 +6,14 @@
     "slint": true
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/stepper/RLStepper.tsx",
+      "packages/ui/src/components/stepper/stepper.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/stepper.slint"]
+  },
+  "story": "components/stepper",
   "description": "Ordered steps with an active step and optional panels. Controlled value. Folds Steps: there is no separate Steps component. Slint: stepper.slint.",
   "props": [
     {
@@ -121,7 +129,6 @@
       "default": ""
     }
   ],
-  "parts": [],
   "theme": {
     "slots": [
       "root",

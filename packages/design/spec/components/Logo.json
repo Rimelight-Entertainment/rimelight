@@ -6,6 +6,14 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/logo/RLLogo.tsx",
+      "packages/ui/src/components/logo/logo.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/logo.slint"]
+  },
+  "story": "components/logo",
   "description": "Web-only brand logo.",
   "props": [
     {
@@ -41,9 +49,9 @@
       "description": "Link target of the root element. Localized by the link."
     }
   ],
-  "slots": [],
-  "events": [],
-  "controlled": [],
+  "slots": null,
+  "controlled": null,
+  "parts": null,
   "theme": {
     "slots": ["root", "image", "lightImage", "darkImage", "icon"],
     "base": {

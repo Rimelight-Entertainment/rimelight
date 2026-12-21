@@ -6,6 +6,14 @@
     "slint": true
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/avatar-group/RLAvatarGroup.tsx",
+      "packages/ui/src/components/avatar-group/avatar-group.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/avatar-group.slint"]
+  },
+  "story": "components/avatar-group",
   "description": "A row of overlapping avatars with an overflow count.",
   "guidance": "Use AvatarGroup to show a set of people in a small space, such as the members of a project. Set `max` to show an overflow count (+N) for the rest; use the `more` slot for a custom overflow. Each avatar needs its own `alt`. The overflow count is read by screen readers, so do not hide it.",
   "props": [
@@ -104,8 +112,8 @@
       "description": "Called with the index in `items` of the avatar that was activated (click, Enter or Space). Setting it makes each avatar a focusable button."
     }
   ],
-  "controlled": [],
-  "parts": [],
+  "controlled": null,
+  "parts": null,
   "a11y": {
     "role": "none for the group; without select each avatar carries its own name; with select each avatar is a button",
     "label": "Each item's alt names its avatar, and is the button's name when select is set. The overflow count is text (+N) and is read in order.",

@@ -1,0 +1,18 @@
+{
+  "id": "components/form",
+  "title": "Form",
+  "component": "Form",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        {
+          "layout": "column",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

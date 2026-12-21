@@ -6,6 +6,14 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/post/RLPost.tsx",
+      "packages/ui/src/components/post/post.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/post.slint"]
+  },
+  "story": "components/post",
   "description": "Web-only blog card.",
   "props": [
     {
@@ -103,8 +111,8 @@
       "description": "Content rendered in the footer below the post body."
     }
   ],
-  "events": [],
-  "controlled": [],
+  "controlled": null,
+  "parts": null,
   "theme": {
     "slots": [
       "root",

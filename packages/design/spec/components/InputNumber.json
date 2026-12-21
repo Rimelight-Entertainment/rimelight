@@ -6,6 +6,14 @@
     "slint": true
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/input-number/RLInputNumber.tsx",
+      "packages/ui/src/components/input-number/input-number.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/input-number.slint"]
+  },
+  "story": "components/input-number",
   "description": "A numeric field with optional stepper buttons and min/max clamping.",
   "props": [
     {
@@ -81,8 +89,7 @@
       "description": "Accessible name."
     }
   ],
-  "model": [],
-  "slots": [],
+  "slots": null,
   "events": [
     {
       "name": "updateValue",
@@ -107,7 +114,7 @@
       "default": 0
     }
   ],
-  "parts": [],
+  "parts": null,
   "strings": ["input-number.increment", "input-number.decrement"],
   "theme": {
     "slots": ["root", "wrapper", "input", "stepper", "increment", "decrement"],

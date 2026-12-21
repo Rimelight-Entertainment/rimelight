@@ -6,6 +6,14 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/chat-message/RLChatMessage.tsx",
+      "packages/ui/src/components/chat-message/chat-message.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/chat-message.slint"]
+  },
+  "story": "components/chat-message",
   "description": "Web chat, chat-message and chat-messages folders are merged here.",
   "props": [
     {
@@ -17,9 +25,9 @@
       "description": "Speaker of the message. Drives alignment and styling."
     }
   ],
-  "slots": [],
-  "events": [],
-  "controlled": [],
+  "events": null,
+  "controlled": null,
+  "parts": null,
   "theme": {
     "slots": ["root"],
     "base": {

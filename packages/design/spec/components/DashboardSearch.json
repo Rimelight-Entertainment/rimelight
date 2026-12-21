@@ -6,6 +6,14 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/dashboard-search/RLDashboardSearch.tsx",
+      "packages/ui/src/components/dashboard-search/dashboard-search.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/dashboard-search.slint"]
+  },
+  "story": "components/dashboard-search",
   "description": "",
   "props": [
     {
@@ -15,7 +23,6 @@
       "description": "Controlled open state of the search dialog. Omit to let the component manage it."
     }
   ],
-  "slots": [],
   "events": [
     {
       "name": "updateOpen",
@@ -35,6 +42,7 @@
       "default": false
     }
   ],
+  "parts": null,
   "theme": {
     "slots": [
       "root",

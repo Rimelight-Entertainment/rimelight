@@ -1,0 +1,19 @@
+{
+  "id": "components/page-state",
+  "title": "PageState",
+  "component": "PageState",
+  "slintMarkup": "hand-written",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        {
+          "layout": "column",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

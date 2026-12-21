@@ -33,6 +33,24 @@ pub struct Story {
 
 pub const STORIES: &[Story] = &[
     Story {
+        id: "components/aspect-ratio",
+        title: "AspectRatio",
+        component: "AspectRatio",
+        slint_component: "AspectRatioStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/audio",
+        title: "Audio",
+        component: "Audio",
+        slint_component: "AudioStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
         id: "components/avatar-group",
         title: "Avatar group",
         component: "AvatarGroup",
@@ -61,10 +79,127 @@ pub const STORIES: &[Story] = &[
         ],
     },
     Story {
+        id: "components/browser-mockup",
+        title: "BrowserMockup",
+        component: "BrowserMockup",
+        slint_component: "BrowserMockupStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
         id: "components/button",
         title: "Button",
         component: "Button",
         slint_component: "ButtonStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/callout",
+        title: "Callout",
+        component: "Callout",
+        slint_component: "CalloutStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/carousel",
+        title: "Carousel",
+        component: "Carousel",
+        slint_component: "CarouselStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/chat-message",
+        title: "ChatMessage",
+        component: "ChatMessage",
+        slint_component: "ChatMessageStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/chat-messages",
+        title: "ChatMessages",
+        component: "ChatMessages",
+        slint_component: "ChatMessagesStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/chat-palette",
+        title: "ChatPalette",
+        component: "ChatPalette",
+        slint_component: "ChatPaletteStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/chat-prompt-submit",
+        title: "ChatPromptSubmit",
+        component: "ChatPromptSubmit",
+        slint_component: "ChatPromptSubmitStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/chat-prompt",
+        title: "ChatPrompt",
+        component: "ChatPrompt",
+        slint_component: "ChatPromptStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/chat-reasoning",
+        title: "ChatReasoning",
+        component: "ChatReasoning",
+        slint_component: "ChatReasoningStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/chat-shimmer",
+        title: "ChatShimmer",
+        component: "ChatShimmer",
+        slint_component: "ChatShimmerStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/chat-tool",
+        title: "ChatTool",
+        component: "ChatTool",
+        slint_component: "ChatToolStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/chat",
+        title: "Chat",
+        component: "Chat",
+        slint_component: "ChatStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/checkbox-group",
+        title: "CheckboxGroup",
+        component: "CheckboxGroup",
+        slint_component: "CheckboxGroupStory",
         variants: &[
             Variant { id: "default", title: "Default", after_render: AfterRender::None },
         ],
@@ -79,10 +214,334 @@ pub const STORIES: &[Story] = &[
         ],
     },
     Story {
+        id: "components/collapsible",
+        title: "Collapsible",
+        component: "Collapsible",
+        slint_component: "CollapsibleStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/color-area",
+        title: "ColorArea",
+        component: "ColorArea",
+        slint_component: "ColorAreaStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/color-slider",
+        title: "ColorSlider",
+        component: "ColorSlider",
+        slint_component: "ColorSliderStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/compare",
+        title: "Compare",
+        component: "Compare",
+        slint_component: "CompareStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/confirm",
+        title: "Confirm",
+        component: "Confirm",
+        slint_component: "ConfirmStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/container",
+        title: "Container",
+        component: "Container",
+        slint_component: "ContainerStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/copy-markdown",
+        title: "CopyMarkdown",
+        component: "CopyMarkdown",
+        slint_component: "CopyMarkdownStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/dashboard-group",
+        title: "DashboardGroup",
+        component: "DashboardGroup",
+        slint_component: "DashboardGroupStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/dashboard-navbar",
+        title: "DashboardNavbar",
+        component: "DashboardNavbar",
+        slint_component: "DashboardNavbarStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/dashboard-panel",
+        title: "DashboardPanel",
+        component: "DashboardPanel",
+        slint_component: "DashboardPanelStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/dashboard-resize-handle",
+        title: "DashboardResizeHandle",
+        component: "DashboardResizeHandle",
+        slint_component: "DashboardResizeHandleStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/dashboard-search-button",
+        title: "DashboardSearchButton",
+        component: "DashboardSearchButton",
+        slint_component: "DashboardSearchButtonStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/dashboard-search",
+        title: "DashboardSearch",
+        component: "DashboardSearch",
+        slint_component: "DashboardSearchStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/dashboard-sidebar-collapse",
+        title: "DashboardSidebarCollapse",
+        component: "DashboardSidebarCollapse",
+        slint_component: "DashboardSidebarCollapseStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/dashboard-sidebar-toggle",
+        title: "DashboardSidebarToggle",
+        component: "DashboardSidebarToggle",
+        slint_component: "DashboardSidebarToggleStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/dashboard-sidebar",
+        title: "DashboardSidebar",
+        component: "DashboardSidebar",
+        slint_component: "DashboardSidebarStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/dashboard-toolbar",
+        title: "DashboardToolbar",
+        component: "DashboardToolbar",
+        slint_component: "DashboardToolbarStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/date",
+        title: "Date",
+        component: "Date",
+        slint_component: "DateStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/dock",
+        title: "Dock",
+        component: "Dock",
+        slint_component: "DockStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/editor",
+        title: "Editor",
+        component: "Editor",
+        slint_component: "EditorStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
         id: "components/empty",
         title: "Empty",
         component: "Empty",
         slint_component: "EmptyStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/error-boundary",
+        title: "ErrorBoundary",
+        component: "ErrorBoundary",
+        slint_component: "ErrorBoundaryStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/fieldset",
+        title: "Fieldset",
+        component: "Fieldset",
+        slint_component: "FieldsetStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/file-upload",
+        title: "FileUpload",
+        component: "FileUpload",
+        slint_component: "FileUploadStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/floating-action",
+        title: "FloatingAction",
+        component: "FloatingAction",
+        slint_component: "FloatingActionStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/footer",
+        title: "Footer",
+        component: "Footer",
+        slint_component: "FooterStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/form",
+        title: "Form",
+        component: "Form",
+        slint_component: "FormStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/gallery",
+        title: "Gallery",
+        component: "Gallery",
+        slint_component: "GalleryStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/gamepad",
+        title: "Gamepad",
+        component: "Gamepad",
+        slint_component: "GamepadStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/grid",
+        title: "Grid",
+        component: "Grid",
+        slint_component: "GridStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/handle",
+        title: "Handle",
+        component: "Handle",
+        slint_component: "HandleStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/header",
+        title: "Header",
+        component: "Header",
+        slint_component: "HeaderStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/hover-card",
+        title: "HoverCard",
+        component: "HoverCard",
+        slint_component: "HoverCardStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/image",
+        title: "Image",
+        component: "Image",
+        slint_component: "ImageStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/input-pin",
+        title: "InputPin",
+        component: "InputPin",
+        slint_component: "InputPinStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/input-rating",
+        title: "InputRating",
+        component: "InputRating",
+        slint_component: "InputRatingStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/input-tags",
+        title: "InputTags",
+        component: "InputTags",
+        slint_component: "InputTagsStory",
         variants: &[
             Variant { id: "default", title: "Default", after_render: AfterRender::None },
         ],
@@ -97,10 +556,46 @@ pub const STORIES: &[Story] = &[
         ],
     },
     Story {
+        id: "components/keyboard",
+        title: "Keyboard",
+        component: "Keyboard",
+        slint_component: "KeyboardStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/knob",
+        title: "Knob",
+        component: "Knob",
+        slint_component: "KnobStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
         id: "components/label",
         title: "Label",
         component: "Label",
         slint_component: "LabelStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/layout-grid",
+        title: "LayoutGrid",
+        component: "LayoutGrid",
+        slint_component: "LayoutGridStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/link-group",
+        title: "LinkGroup",
+        component: "LinkGroup",
+        slint_component: "LinkGroupStory",
         variants: &[
             Variant { id: "default", title: "Default", after_render: AfterRender::None },
         ],
@@ -115,10 +610,172 @@ pub const STORIES: &[Story] = &[
         ],
     },
     Story {
+        id: "components/listbox",
+        title: "Listbox",
+        component: "Listbox",
+        slint_component: "ListboxStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/locale-selector",
+        title: "LocaleSelector",
+        component: "LocaleSelector",
+        slint_component: "LocaleSelectorStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/logo",
+        title: "Logo",
+        component: "Logo",
+        slint_component: "LogoStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/main",
+        title: "Main",
+        component: "Main",
+        slint_component: "MainStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/marquee",
+        title: "Marquee",
+        component: "Marquee",
+        slint_component: "MarqueeStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
         id: "components/meter",
         title: "Meter",
         component: "Meter",
         slint_component: "MeterStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/navigation-menu",
+        title: "NavigationMenu",
+        component: "NavigationMenu",
+        slint_component: "NavigationMenuStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/package-managers",
+        title: "PackageManagers",
+        component: "PackageManagers",
+        slint_component: "PackageManagersStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/page-aside",
+        title: "PageAside",
+        component: "PageAside",
+        slint_component: "PageAsideStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/page-body",
+        title: "PageBody",
+        component: "PageBody",
+        slint_component: "PageBodyStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/page-header",
+        title: "PageHeader",
+        component: "PageHeader",
+        slint_component: "PageHeaderStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/page-section",
+        title: "PageSection",
+        component: "PageSection",
+        slint_component: "PageSectionStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/page",
+        title: "Page",
+        component: "Page",
+        slint_component: "PageStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/phone-mockup",
+        title: "PhoneMockup",
+        component: "PhoneMockup",
+        slint_component: "PhoneMockupStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/placeholder",
+        title: "Placeholder",
+        component: "Placeholder",
+        slint_component: "PlaceholderStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/post",
+        title: "Post",
+        component: "Post",
+        slint_component: "PostStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/prev-next",
+        title: "PrevNext",
+        component: "PrevNext",
+        slint_component: "PrevNextStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/pricing-plan",
+        title: "PricingPlan",
+        component: "PricingPlan",
+        slint_component: "PricingPlanStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/pricing-table",
+        title: "PricingTable",
+        component: "PricingTable",
+        slint_component: "PricingTableStory",
         variants: &[
             Variant { id: "default", title: "Default", after_render: AfterRender::None },
         ],
@@ -133,10 +790,127 @@ pub const STORIES: &[Story] = &[
         ],
     },
     Story {
+        id: "components/prose",
+        title: "Prose",
+        component: "Prose",
+        slint_component: "ProseStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/qr-code",
+        title: "QrCode",
+        component: "QrCode",
+        slint_component: "QrCodeStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/quote",
+        title: "Quote",
+        component: "Quote",
+        slint_component: "QuoteStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/rating",
+        title: "Rating",
+        component: "Rating",
+        slint_component: "RatingStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/route-announcer",
+        title: "RouteAnnouncer",
+        component: "RouteAnnouncer",
+        slint_component: "RouteAnnouncerStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/scroll-to-top",
+        title: "ScrollToTop",
+        component: "ScrollToTop",
+        slint_component: "ScrollToTopStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/search-dialog",
+        title: "SearchDialog",
+        component: "SearchDialog",
+        slint_component: "SearchDialogStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
         id: "components/separator",
         title: "Separator",
         component: "Separator",
         slint_component: "SeparatorStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/settings-modal",
+        title: "SettingsModal",
+        component: "SettingsModal",
+        slint_component: "SettingsModalStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/settings-row",
+        title: "SettingsRow",
+        component: "SettingsRow",
+        slint_component: "SettingsRowStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/settings-section",
+        title: "SettingsSection",
+        component: "SettingsSection",
+        slint_component: "SettingsSectionStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/share",
+        title: "Share",
+        component: "Share",
+        slint_component: "ShareStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/shortcuts",
+        title: "Shortcuts",
+        component: "Shortcuts",
+        slint_component: "ShortcutsStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/sidebar",
+        title: "Sidebar",
+        component: "Sidebar",
+        slint_component: "SidebarStory",
         variants: &[
             Variant { id: "default", title: "Default", after_render: AfterRender::None },
         ],
@@ -151,10 +925,82 @@ pub const STORIES: &[Story] = &[
         ],
     },
     Story {
+        id: "components/speed-dial",
+        title: "SpeedDial",
+        component: "SpeedDial",
+        slint_component: "SpeedDialStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
         id: "components/spinner",
         title: "Spinner",
         component: "Spinner",
         slint_component: "SpinnerStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/spoiler",
+        title: "Spoiler",
+        component: "Spoiler",
+        slint_component: "SpoilerStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/sticky-surface",
+        title: "StickySurface",
+        component: "StickySurface",
+        slint_component: "StickySurfaceStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/surround",
+        title: "Surround",
+        component: "Surround",
+        slint_component: "SurroundStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/tab-strip",
+        title: "TabStrip",
+        component: "TabStrip",
+        slint_component: "TabStripStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/table-of-contents",
+        title: "TableOfContents",
+        component: "TableOfContents",
+        slint_component: "TableOfContentsStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/theme-selector",
+        title: "ThemeSelector",
+        component: "ThemeSelector",
+        slint_component: "ThemeSelectorStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/toaster",
+        title: "Toaster",
+        component: "Toaster",
+        slint_component: "ToasterStory",
         variants: &[
             Variant { id: "default", title: "Default", after_render: AfterRender::None },
         ],
@@ -168,6 +1014,51 @@ pub const STORIES: &[Story] = &[
             Variant { id: "default", title: "Default", after_render: AfterRender::None },
             Variant { id: "focus", title: "Focus", after_render: AfterRender::None },
             Variant { id: "bottom", title: "Bottom", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/tour",
+        title: "Tour",
+        component: "Tour",
+        slint_component: "TourStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/user",
+        title: "User",
+        component: "User",
+        slint_component: "UserStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/video",
+        title: "Video",
+        component: "Video",
+        slint_component: "VideoStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/watermark",
+        title: "Watermark",
+        component: "Watermark",
+        slint_component: "WatermarkStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
+        ],
+    },
+    Story {
+        id: "components/window-mockup",
+        title: "WindowMockup",
+        component: "WindowMockup",
+        slint_component: "WindowMockupStory",
+        variants: &[
+            Variant { id: "default", title: "Default", after_render: AfterRender::None },
         ],
     },
 ];

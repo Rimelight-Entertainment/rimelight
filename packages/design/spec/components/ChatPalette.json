@@ -6,6 +6,14 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/chat-palette/RLChatPalette.tsx",
+      "packages/ui/src/components/chat-palette/chat-palette.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/chat-palette.slint"]
+  },
+  "story": "components/chat-palette",
   "description": "Web-only chat palette.",
   "props": [
     {
@@ -16,9 +24,9 @@
       "tsType": "string | undefined"
     }
   ],
-  "slots": [],
-  "events": [],
-  "controlled": [],
+  "events": null,
+  "controlled": null,
+  "parts": null,
   "theme": {
     "slots": ["root"],
     "base": {

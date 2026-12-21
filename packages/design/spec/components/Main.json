@@ -6,11 +6,15 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/main/RLMain.tsx",
+      "packages/ui/src/components/main/main.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/main.slint"]
+  },
+  "story": "components/main",
   "description": "Web-only landmark.",
-  "props": [],
-  "slots": [],
-  "events": [],
-  "controlled": [],
   "theme": {
     "slots": ["root"],
     "base": {

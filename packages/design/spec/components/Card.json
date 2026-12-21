@@ -6,6 +6,14 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/card/RLCard.tsx",
+      "packages/ui/src/components/card/card.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/card.slint"]
+  },
+  "story": "components/card",
   "description": "Surface that groups a header, media, body and footer. Non-overlay: named slots are allowed. Slint: card.slint has title and body only today.",
   "props": [
     {
@@ -79,7 +87,6 @@
       "reason": "DOM id reference."
     }
   ],
-  "model": [],
   "slots": [
     {
       "name": "header",
@@ -102,9 +109,8 @@
       "description": "Covers the card in place of the other regions."
     }
   ],
-  "events": [],
-  "controlled": [],
-  "parts": [],
+  "controlled": null,
+  "parts": null,
   "theme": {
     "slots": [
       "root",

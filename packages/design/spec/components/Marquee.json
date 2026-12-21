@@ -6,6 +6,14 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/marquee/RLMarquee.tsx",
+      "packages/ui/src/components/marquee/marquee.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/marquee.slint"]
+  },
+  "story": "components/marquee",
   "description": "Web-only scrolling ticker.",
   "props": [
     {
@@ -49,9 +57,9 @@
       "tsType": "never"
     }
   ],
-  "slots": [],
-  "events": [],
-  "controlled": [],
+  "events": null,
+  "controlled": null,
+  "parts": null,
   "theme": {
     "slots": ["root", "track"],
     "base": {

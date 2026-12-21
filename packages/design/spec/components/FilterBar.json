@@ -6,12 +6,15 @@
     "slint": true
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/filter-bar/RLFilterBar.tsx",
+      "packages/ui/src/components/filter-bar/filter-bar.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/filter-bar.slint"]
+  },
+  "story": "components/filter-bar",
   "description": "Slint-only search with removable filter chips.",
-  "props": [],
-  "slots": [],
-  "events": [],
-  "controlled": [],
-  "theme": null,
   "seed": {
     "slintProps": ["query", "chips", "placeholder", "search-label", "clear-all-label"],
     "notes": "Slint-only search with removable filter chips."

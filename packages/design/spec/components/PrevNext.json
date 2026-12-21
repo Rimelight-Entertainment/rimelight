@@ -6,12 +6,15 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/prev-next/RLPrevNext.tsx",
+      "packages/ui/src/components/prev-next/prev-next.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/prev-next.slint"]
+  },
+  "story": "components/prev-next",
   "description": "Web-only previous and next pager.",
-  "props": [],
-  "slots": [],
-  "events": [],
-  "controlled": [],
-  "theme": null,
   "seed": {
     "slintProps": [],
     "notes": "Web-only previous and next pager."

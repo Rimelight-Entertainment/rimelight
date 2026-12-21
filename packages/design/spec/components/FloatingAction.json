@@ -6,6 +6,14 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/floating-action/RLFloatingAction.tsx",
+      "packages/ui/src/components/floating-action/floating-action.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/floating-action.slint"]
+  },
+  "story": "components/floating-action",
   "description": "Web-only floating action button.",
   "props": [
     {
@@ -25,9 +33,10 @@
       "reason": "CSS class; DOM only."
     }
   ],
-  "slots": [],
-  "events": [],
-  "controlled": [],
+  "slots": null,
+  "events": null,
+  "controlled": null,
+  "parts": null,
   "theme": {
     "slots": ["root"],
     "base": {},

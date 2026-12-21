@@ -607,8 +607,8 @@ runs in a browser, and nothing renders one gallery inside the other.
 the foundations pages (`ramps`, `roles`, `contrast`, `type`, `spacing`, `radius`, `shadows`, `motion`,
 `icons`) and `components/<spec-slug>` for every spec component. It is in `generated/docs.json` (`routes`, read by the web
 gallery) and `crate/src/stories_data.rs` (`ROUTES`, read by the native gallery, which fills every route that has no story
-yet with an empty page). Both galleries must list exactly these ids; a registry test on the native side checks it. A page may
-be empty until its story is written. The native gallery also has `shell/` and `templates/` stories (`rimelight_shell`:
+yet with a placeholder page). Both galleries must list exactly these ids; a registry test on the native side checks it. A page may
+be blank until its story is written. The native gallery also has `shell/` and `templates/` stories (`rimelight_shell`:
 account menu, more drawer, sign-in screen, status bar, action row, recent list, the page templates); they are native-only,
 outside the route list, and have no spec file.
 
@@ -632,12 +632,32 @@ Tests cover what can be verified without looking:
 
 - **API parity:** the conformance rules compare each spec file with the web props and the Slint properties (names,
   types, defaults, events, slots), on both sides.
-- **Story coverage:** both galleries have every story id (the coverage test in `packages/gallery/tests/catalogue.rs`
-  and the web gallery's Coverage page).
+- **Claims:** the spec claims what exists for each component (`files`, `story`; SCHEMA.md "Files and story claims"). The web
+  test (`packages/design/scripts/spec-claims.test.ts`) checks the web paths, the story file and the route; the native test
+  (`spec_claims_exist_on_slint` in `packages/gallery/tests/catalogue.rs`) checks the Slint paths, the registry entry and the
+  story markup. Each lists every missing thing. `generate.ts` does not read the other repository.
+- **Order:** the keys of every spec file are in one order (SCHEMA.md "Key order"); `generate.ts` fails when a file is out of order.
+- **Coverage table:** one list, `coverage` in `generated/api.json`, drawn as it is by both galleries (below).
 - **Tokens and themes:** both sides are generated from `tokens.json` and the spec themes; `node generate.ts --check`
   fails on drift, and the contrast checks run on the tokens.
 - **Web-only:** the web gallery prerenders every story, so a hydration error shows in the dev console; the component
   package's own tests run in the browser.
+
+**The Coverage table.** One row per spec component, from `coverage` in `generated/api.json`; both galleries draw its
+`columns`, `marks`, `filters`, `cards` and `rows` without formatting anything, so they show the same table. The columns
+after Component and Category, in this order: Route (Web, Slint), File (Web, Slint), Story (Web, Slint), Props, Slots,
+Events, Controlled, Parts, Usage, Theme. Each cell has three states: a check (present), a cross (missing) and blank (not
+applicable by design). The platform flags `platforms.web` and `platforms.slint` are not columns.
+
+- Route: the component's route is in the route list (always, for a spec component; a platform the component is excluded
+  from is blank).
+- File and Story: what the spec claims (`files`, `story`); the tests check the claims. A platform the component is excluded
+  from is blank.
+- Props, Slots, Events, Controlled, Parts, Theme: the spec key is a non-empty list (check), missing (cross) or `null`
+  (blank, none by design).
+- Usage: a check when the component page has a usage snippet.
+- The filters are All, Missing a route, Missing a file, Missing a story and Missing a section (a row with a cross in that group of
+  columns); the summary cards count the same.
 
 ### 5.5 Running and hosting
 
@@ -767,7 +787,7 @@ page.
 
 1. Story data format and generator; move the existing native stories to it.
 2. `apps/gallery` on the web, with Foundations from tokens.
-3. Coverage and API pages from the spec. The Coverage page is one table in both galleries, drawn from the `coverage` list of `generated/api.json`: a row per component, a check for done on Web and on Slint, and a check for each section its page has (Story, Props, Slots, Events, Controlled, Parts, Usage, Theme).
+3. Coverage and API pages from the spec. The Coverage page is one table in both galleries, drawn from the `coverage` list of `generated/api.json`: a row per component, and a check, a cross or a blank cell for its route, file and story on each platform and for each section its page has (5.4).
 
 Exit: any story can be opened in both galleries, and the coverage page lists what is not done.
 
@@ -781,7 +801,7 @@ Exit: any story can be opened in both galleries, and the coverage page lists wha
 
 - Done on native and in use by the three apps: Input, Textarea, Select (SelectItem, Slint-only avatar), Checkbox, Switch, Search (a dialog trigger; inline filters are Input with a leading search icon), FormField (was Field); Modal with ModalHeader/Body/Footer, Confirm, Banner, Tree with avatar and detail; Card, Pagination, Breadcrumb, ScrollArea, Empty, Table (TableRow/TableCell parts), DescriptionList parts, List; AvatarGroup tint, active, select. Shared window crates: `rimelight_update_slint`, the shell focus overlay. Media, Space and Personal record lists, role, category, finance and housing tables moved onto the shared List and Table.
 - Web side of the same: Button neutral default, Heatmap, file-kind tile tokens, Tree avatar and detail, multiple selection and trailing action.
-- Galleries: the web gallery has Foundations, Coverage and API pages; the native gallery has 98 registry entries (the Phase 0 overlay spike story and `rimelight_ui/ui/spike/` were removed today). The rimelight.com `/dev/components` and `/dev/user-interface` pages, `ComponentAuditShell` and the 149 `*.audit.tsx` files were removed today; the gallery is the only place components are exercised, and the public docs stay on the website.
+- Galleries: the web gallery has Foundations, Coverage and API pages; the native gallery has a registry entry for every route and Slint markup for every component story (the Phase 0 overlay spike story and `rimelight_ui/ui/spike/` were removed today). The rimelight.com `/dev/components` and `/dev/user-interface` pages, `ComponentAuditShell` and the 149 `*.audit.tsx` files were removed today; the gallery is the only place components are exercised, and the public docs stay on the website.
 - Spec status (175 components): web done 152; Slint done 51 (3 more have no Slint twin by design). A platform is done or it is not; the spec has no planned or in-progress state.
 
 Left, in order of the 2026-12-17 scope: (1) native stragglers: Media Files list (`files_page.slint` ColumnTitle and rows), Media `EmptyState` (extend the shared Empty or keep it, owner decision), `FilesDialog`, Personal and Media `SetupWindow`, `#d14343` in the update and setup windows, Table cell slot, Tabs, PageState, the drive grid scroll event; (2) the overlays (Popover, DropdownMenu, Slideover, Toast) still have large conformance mismatch lists; InputMenu, MultiSelect, DatePicker, Slider, ColorPicker and InputNumber still use the old accessible-name and `changed` names; (3) put each component's conformance in strict mode and review them side by side in the two galleries; (4) re-verify the Slint spec statuses; (5) docs live examples (see the 2026-12-13 docs entry); (6) the owner decisions listed in section 9; (7) phase 6.

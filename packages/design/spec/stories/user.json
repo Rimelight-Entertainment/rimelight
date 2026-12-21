@@ -1,0 +1,18 @@
+{
+  "id": "components/user",
+  "title": "User",
+  "component": "User",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        {
+          "layout": "column",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

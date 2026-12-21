@@ -6,6 +6,14 @@
     "slint": true
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/separator/RLSeparator.tsx",
+      "packages/ui/src/components/separator/separator.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/separator.slint"]
+  },
+  "story": "components/separator",
   "description": "A rule between content, optionally with a label, icon or avatar in the middle. Decorative by default.",
   "guidance": "Use Separator to divide regions of content. It is decorative by default, so screen readers skip it; set `decorative` false only when the rule divides two regions a user must tell apart. A label or icon in the middle names the section that follows. For a menu divider inside a dropdown, use the menu's own separator row instead.",
   "props": [
@@ -82,11 +90,9 @@
       "description": "Per-slot class overrides, merged over the theme. On Slint, the `SeparatorUi` struct of strings, one per theme slot."
     }
   ],
-  "model": [],
-  "slots": [],
-  "events": [],
-  "controlled": [],
-  "parts": [],
+  "events": null,
+  "controlled": null,
+  "parts": null,
   "a11y": {
     "role": "separator when not decorative (aria-orientation set); none when decorative",
     "label": "The label text names the rule when it is not decorative.",

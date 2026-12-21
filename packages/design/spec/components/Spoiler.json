@@ -6,11 +6,15 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/spoiler/RLSpoiler.tsx",
+      "packages/ui/src/components/spoiler/spoiler.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/spoiler.slint"]
+  },
+  "story": "components/spoiler",
   "description": "Web-only show-more reveal.",
-  "props": [],
-  "slots": [],
-  "events": [],
-  "controlled": [],
   "theme": {
     "slots": ["root"],
     "base": {},

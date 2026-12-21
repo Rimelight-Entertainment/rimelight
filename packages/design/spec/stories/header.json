@@ -1,0 +1,18 @@
+{
+  "id": "components/header",
+  "title": "Header",
+  "component": "Header",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        {
+          "layout": "column",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

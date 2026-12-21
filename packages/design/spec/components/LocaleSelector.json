@@ -6,6 +6,14 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/locale-selector/RLLocaleSelector.tsx",
+      "packages/ui/src/components/locale-selector/locale-selector.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/locale-selector.slint"]
+  },
+  "story": "components/locale-selector",
   "description": "Web-only.",
   "props": [
     {
@@ -50,6 +58,30 @@
       "description": "Visual style, forwarded to the select. `icon` mode defaults to `ghost`."
     }
   ],
+  "model": [
+    {
+      "name": "LocaleItem",
+      "fields": [
+        {
+          "name": "code",
+          "type": "string",
+          "description": "Locale code.",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Label shown for the locale.",
+          "required": true
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "description": "URL to navigate to when this locale is selected. When omitted, the current page in this locale."
+        }
+      ]
+    }
+  ],
   "slots": [
     {
       "name": "leading",
@@ -72,7 +104,7 @@
       "description": "Called with the selected item before navigation."
     }
   ],
-  "controlled": [],
+  "parts": null,
   "theme": {
     "slots": ["root", "wrapper", "select"],
     "base": {
@@ -115,29 +147,5 @@
   "seed": {
     "slintProps": [],
     "notes": "Web-only. Slint language pick lives inside the status bar and more drawer, not as a component."
-  },
-  "model": [
-    {
-      "name": "LocaleItem",
-      "fields": [
-        {
-          "name": "code",
-          "type": "string",
-          "description": "Locale code.",
-          "required": true
-        },
-        {
-          "name": "label",
-          "type": "string",
-          "description": "Label shown for the locale.",
-          "required": true
-        },
-        {
-          "name": "href",
-          "type": "string",
-          "description": "URL to navigate to when this locale is selected. When omitted, the current page in this locale."
-        }
-      ]
-    }
-  ]
+  }
 }

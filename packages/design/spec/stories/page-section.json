@@ -1,0 +1,18 @@
+{
+  "id": "components/page-section",
+  "title": "PageSection",
+  "component": "PageSection",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        {
+          "layout": "column",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "components/activity-feed",
+  "title": "ActivityFeed",
+  "component": "ActivityFeed",
+  "slintMarkup": "hand-written",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        {
+          "layout": "column",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

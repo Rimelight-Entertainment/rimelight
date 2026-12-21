@@ -6,6 +6,14 @@
     "slint": true
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/input/RLInput.tsx",
+      "packages/ui/src/components/input/input.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/input.slint"]
+  },
+  "story": "components/input",
   "description": "A single-line text field. `type` covers text, email, number, search, tel, url and password (folds Password). `revealable` shows the reveal toggle for password. Dates have InputDate and times InputTime.",
   "props": [
     {
@@ -123,7 +131,6 @@
       "description": "Per-slot class overrides, merged over the theme. On Slint, the `InputUi` struct of strings, one per theme slot."
     }
   ],
-  "model": [],
   "slots": [
     {
       "name": "leading",
@@ -164,7 +171,7 @@
       "default": ""
     }
   ],
-  "parts": [],
+  "parts": null,
   "strings": ["input.clear", "input.show-password", "input.hide-password"],
   "theme": {
     "slots": ["root", "input", "placeholder", "leading", "trailing"],

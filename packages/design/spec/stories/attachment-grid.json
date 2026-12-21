@@ -1,0 +1,19 @@
+{
+  "id": "components/attachment-grid",
+  "title": "AttachmentGrid",
+  "component": "AttachmentGrid",
+  "slintMarkup": "hand-written",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        {
+          "layout": "column",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

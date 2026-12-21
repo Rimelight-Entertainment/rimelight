@@ -1,0 +1,18 @@
+{
+  "id": "components/callout",
+  "title": "Callout",
+  "component": "Callout",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        {
+          "layout": "column",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

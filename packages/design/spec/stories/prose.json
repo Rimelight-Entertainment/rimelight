@@ -1,0 +1,18 @@
+{
+  "id": "components/prose",
+  "title": "Prose",
+  "component": "Prose",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        {
+          "layout": "column",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

@@ -6,6 +6,14 @@
     "slint": true
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/textarea/RLTextarea.tsx",
+      "packages/ui/src/components/textarea/textarea.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/textarea.slint"]
+  },
+  "story": "components/textarea",
   "description": "A multi-line text field, optionally growing with its content.",
   "props": [
     {
@@ -115,8 +123,7 @@
       "reason": "Read with cursorOffset by the mail composer's format buttons."
     }
   ],
-  "model": [],
-  "slots": [],
+  "slots": null,
   "events": [
     {
       "name": "updateValue",
@@ -141,7 +148,7 @@
       "default": ""
     }
   ],
-  "parts": [],
+  "parts": null,
   "strings": [],
   "theme": {
     "slots": ["root", "textarea", "placeholder"],

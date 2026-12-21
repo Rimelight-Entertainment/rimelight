@@ -6,11 +6,15 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/tour/RLTour.tsx",
+      "packages/ui/src/components/tour/tour.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/tour.slint"]
+  },
+  "story": "components/tour",
   "description": "Web-only guided onboarding.",
-  "props": [],
-  "slots": [],
-  "events": [],
-  "controlled": [],
   "theme": {
     "slots": ["root"],
     "base": {},

@@ -6,12 +6,15 @@
     "slint": true
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/activity-feed/RLActivityFeed.tsx",
+      "packages/ui/src/components/activity-feed/activity-feed.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/activity-feed.slint"]
+  },
+  "story": "components/activity-feed",
   "description": "Slint-only activity list with Load more.",
-  "props": [],
-  "slots": [],
-  "events": [],
-  "controlled": [],
-  "theme": null,
   "seed": {
     "slintProps": ["items", "has-more"],
     "notes": "Slint-only activity list with Load more."

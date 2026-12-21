@@ -6,6 +6,14 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/tree/RLTree.tsx",
+      "packages/ui/src/components/tree/tree.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/tree.slint"]
+  },
+  "story": "components/tree",
   "description": "Nested list with expand and collapse and single selection. Items come as a nested model; Slint flattens them into rows with a depth. Slint: tree.slint (flat rows today).",
   "props": [
     {

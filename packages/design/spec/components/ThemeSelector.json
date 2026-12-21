@@ -6,7 +6,21 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/theme-selector/RLThemeSelector.tsx",
+      "packages/ui/src/components/theme-selector/theme-selector.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/theme-selector.slint"]
+  },
+  "story": "components/theme-selector",
   "description": "Web-only.",
+  "types": [
+    {
+      "name": "ThemePreference",
+      "enum": ["light", "dark", "system"]
+    }
+  ],
   "props": [
     {
       "name": "mode",
@@ -48,7 +62,8 @@
       "description": "Called with the new preference after it is applied."
     }
   ],
-  "controlled": [],
+  "controlled": null,
+  "parts": null,
   "theme": {
     "slots": ["root", "wrapper"],
     "base": {
@@ -80,11 +95,5 @@
   "seed": {
     "slintProps": [],
     "notes": "Web-only. Slint theme pick lives inside the status bar and more drawer."
-  },
-  "types": [
-    {
-      "name": "ThemePreference",
-      "enum": ["light", "dark", "system"]
-    }
-  ]
+  }
 }

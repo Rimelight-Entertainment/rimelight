@@ -6,12 +6,15 @@
     "slint": true
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/section/RLSection.tsx",
+      "packages/ui/src/components/section/section.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/section.slint"]
+  },
+  "story": "components/section",
   "description": "Slint Section has no surface.",
-  "props": [],
-  "slots": [],
-  "events": [],
-  "controlled": [],
-  "theme": null,
   "seed": {
     "slintProps": ["title", "description"],
     "notes": "Slint Section has no surface. Web page-section is a marketing section."

@@ -1,0 +1,18 @@
+{
+  "id": "components/input-rating",
+  "title": "InputRating",
+  "component": "InputRating",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        {
+          "layout": "column",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

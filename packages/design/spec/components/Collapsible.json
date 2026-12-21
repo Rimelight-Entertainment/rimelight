@@ -6,6 +6,14 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/collapsible/RLCollapsible.tsx",
+      "packages/ui/src/components/collapsible/collapsible.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/collapsible.slint"]
+  },
+  "story": "components/collapsible",
   "description": "Single section that shows or hides its content from a trigger. Same behaviour as one Accordion item; Slint has no implementation yet (review O-10: keep or fold into Accordion).",
   "props": [
     {
@@ -29,7 +37,6 @@
       "reason": "DOM detail."
     }
   ],
-  "model": [],
   "slots": [
     {
       "name": "trigger",
@@ -43,7 +50,6 @@
       "description": "Content shown while open."
     }
   ],
-  "events": [],
   "controlled": [
     {
       "prop": "open",
@@ -51,7 +57,7 @@
       "default": false
     }
   ],
-  "parts": [],
+  "parts": null,
   "theme": {
     "slots": ["root", "trigger", "body"],
     "base": {

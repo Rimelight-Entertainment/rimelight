@@ -6,6 +6,14 @@
     "slint": true
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/color-picker/RLColorPicker.tsx",
+      "packages/ui/src/components/color-picker/color-picker.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/color-picker.slint"]
+  },
+  "story": "components/color-picker",
   "description": "Slint ColorPicker and ColorField share color-picker.slint. The colour tools of Media are parts: ColorSwatch and ColorLoupe.",
   "props": [
     {
@@ -28,7 +36,7 @@
       "tsType": "string | undefined"
     }
   ],
-  "slots": [],
+  "slots": null,
   "events": [
     {
       "name": "updateValue",
@@ -48,6 +56,10 @@
       "default": "#ff0000"
     }
   ],
+  "parts": [
+    "ColorSwatch: one preset colour cell (Media Swatch). Props: color (string), selected (bool), ariaLabel.",
+    "ColorLoupe: magnifier readout of the colour under the pointer (Media ColourLoupe). Props: color (string)."
+  ],
   "theme": {
     "slots": ["root", "area", "hue", "field"],
     "base": {
@@ -63,9 +75,5 @@
   "seed": {
     "slintProps": ["color", "presets", "selected", "label", "accessible-name"],
     "notes": "Slint ColorPicker and ColorField share color-picker.slint."
-  },
-  "parts": [
-    "ColorSwatch: one preset colour cell (Media Swatch). Props: color (string), selected (bool), ariaLabel.",
-    "ColorLoupe: magnifier readout of the colour under the pointer (Media ColourLoupe). Props: color (string)."
-  ]
+  }
 }

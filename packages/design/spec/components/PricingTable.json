@@ -6,11 +6,15 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/pricing-table/RLPricingTable.tsx",
+      "packages/ui/src/components/pricing-table/pricing-table.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/pricing-table.slint"]
+  },
+  "story": "components/pricing-table",
   "description": "Web-only plan comparison.",
-  "props": [],
-  "slots": [],
-  "events": [],
-  "controlled": [],
   "theme": {
     "slots": ["root"],
     "base": {},

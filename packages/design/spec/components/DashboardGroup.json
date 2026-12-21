@@ -6,11 +6,15 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/dashboard-group/RLDashboardGroup.tsx",
+      "packages/ui/src/components/dashboard-group/dashboard-group.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/dashboard-group.slint"]
+  },
+  "story": "components/dashboard-group",
   "description": "",
-  "props": [],
-  "slots": [],
-  "events": [],
-  "controlled": [],
   "theme": {
     "slots": ["root"],
     "base": {

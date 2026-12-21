@@ -6,11 +6,15 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/window-mockup/RLWindowMockup.tsx",
+      "packages/ui/src/components/window-mockup/window-mockup.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/window-mockup.slint"]
+  },
+  "story": "components/window-mockup",
   "description": "Web-only window frame.",
-  "props": [],
-  "slots": [],
-  "events": [],
-  "controlled": [],
   "theme": {
     "slots": ["root"],
     "base": {},

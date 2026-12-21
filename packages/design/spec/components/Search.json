@@ -6,6 +6,14 @@
     "slint": true
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/search/RLSearch.tsx",
+      "packages/ui/src/components/search/search.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/search.slint"]
+  },
+  "story": "components/search",
   "description": "A search trigger that opens a dialog with a query field and result list.",
   "props": [
     {
@@ -118,7 +126,7 @@
       "default": false
     }
   ],
-  "parts": [],
+  "parts": null,
   "strings": ["search.placeholder", "search.no-results", "search.esc", "search.site-search"],
   "theme": {
     "slots": [

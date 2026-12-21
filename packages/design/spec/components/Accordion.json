@@ -6,6 +6,14 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/accordion/RLAccordion.tsx",
+      "packages/ui/src/components/accordion/accordion.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/accordion.slint"]
+  },
+  "story": "components/accordion",
   "description": "Stacked sections that open one at a time or several at once. Items from the `items` model; the open values are a controlled list. Slint: accordion.slint (uses open-index today; moves to `value`).",
   "props": [
     {
@@ -149,7 +157,6 @@
       "default": []
     }
   ],
-  "parts": [],
   "theme": {
     "slots": ["root", "item", "trigger", "body", "leadingIcon", "trailingIcon", "label"],
     "base": {

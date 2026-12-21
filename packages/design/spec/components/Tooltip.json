@@ -6,6 +6,14 @@
     "slint": true
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/tooltip/RLTooltip.tsx",
+      "packages/ui/src/components/tooltip/tooltip.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/tooltip.slint"]
+  },
+  "story": "components/tooltip",
   "description": "Short text shown on hover or focus of its trigger.",
   "guidance": "Use Tooltip for a short hint about an icon or control, such as the name of an icon-only button. A tooltip is not the control's only name and is not read until the user hovers or focuses. Do not put links, forms or essential information in a tooltip; use Popover for content the user must read or act on.",
   "props": [
@@ -48,7 +56,6 @@
       "description": "Per-slot class overrides, merged over the theme. On Slint, the `TooltipUi` struct of strings, one per theme slot."
     }
   ],
-  "model": [],
   "slots": [
     {
       "name": "trigger",
@@ -81,7 +88,7 @@
       "default": false
     }
   ],
-  "parts": [],
+  "parts": null,
   "a11y": {
     "role": "tooltip on the content element",
     "label": "The trigger is described by the tooltip text while it is open. The trigger must still have its own accessible name.",

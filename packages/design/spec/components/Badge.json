@@ -6,6 +6,14 @@
     "slint": true
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/badge/RLBadge.tsx",
+      "packages/ui/src/components/badge/badge.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/badge.slint"]
+  },
+  "story": "components/badge",
   "description": "A short static label or count shown inside another element or on its own. Static only; a status dot is StatusDot.",
   "guidance": "Use Badge for a short static label or count next to content, such as a count of unread items or a status word. Badge is not interactive. Use Chip for a value the user can remove, StatusDot for presence, and the Avatar badge for a count on a picture.",
   "props": [
@@ -74,7 +82,6 @@
       "description": "Per-slot class overrides, merged over the theme. On Slint, the `BadgeUi` struct of strings, one per theme slot."
     }
   ],
-  "model": [],
   "slots": [
     {
       "name": "leading",
@@ -85,9 +92,9 @@
       "description": "Custom content after the label."
     }
   ],
-  "events": [],
-  "controlled": [],
-  "parts": [],
+  "events": null,
+  "controlled": null,
+  "parts": null,
   "a11y": {
     "role": "none; the text is read in place",
     "label": "A bare number needs a word nearby (for example \"3 unread\") when the number alone is not clear.",

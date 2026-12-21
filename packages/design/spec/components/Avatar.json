@@ -6,6 +6,14 @@
     "slint": true
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/avatar/RLAvatar.tsx",
+      "packages/ui/src/components/avatar/avatar.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/avatar.slint"]
+  },
+  "story": "components/avatar",
   "description": "A user picture, or initials or an icon when there is no picture. Corner overlays: `badge` marks the corner with a count or status; `indicator` shows a short text bubble on a corner (the old web Chip overlay).",
   "guidance": "Use Avatar for a person or account. Pass `src` for a picture; without one it shows `text` initials, then `icon`, then a generic user icon. `badge` is a count or status on the bottom-right corner; `indicator` is a short text bubble on a chosen corner. Use Badge for static labels and StatusDot for presence. Give the avatar an `alt` (the person's name) so the picture has an accessible name.",
   "props": [
@@ -224,9 +232,9 @@
       "reason": "Visual part: Slint draws the indicator from the `indicator` prop, with no slot."
     }
   ],
-  "events": [],
-  "controlled": [],
-  "parts": [],
+  "events": null,
+  "controlled": null,
+  "parts": null,
   "a11y": {
     "role": "img when it has a title, an alt or a fallback name; otherwise none (decorative)",
     "label": "title, else alt. Decorative avatars next to a visible name pass alt empty.",

@@ -6,11 +6,15 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/dashboard-resize-handle/RLDashboardResizeHandle.tsx",
+      "packages/ui/src/components/dashboard-resize-handle/dashboard-resize-handle.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/dashboard-resize-handle.slint"]
+  },
+  "story": "components/dashboard-resize-handle",
   "description": "",
-  "props": [],
-  "slots": [],
-  "events": [],
-  "controlled": [],
   "theme": {
     "slots": ["root", "grip"],
     "base": {

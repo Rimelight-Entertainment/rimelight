@@ -6,11 +6,15 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/user/RLUser.tsx",
+      "packages/ui/src/components/user/user.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/user.slint"]
+  },
+  "story": "components/user",
   "description": "Web-only user identity display; no typed props extracted.",
-  "props": [],
-  "slots": [],
-  "events": [],
-  "controlled": [],
   "theme": {
     "slots": ["root"],
     "base": {},

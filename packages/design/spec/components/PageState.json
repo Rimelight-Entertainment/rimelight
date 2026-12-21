@@ -6,12 +6,15 @@
     "slint": true
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/page-state/RLPageState.tsx",
+      "packages/ui/src/components/page-state/page-state.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/page-state.slint"]
+  },
+  "story": "components/page-state",
   "description": "Slint-only switch between loading, empty and error.",
-  "props": [],
-  "slots": [],
-  "events": [],
-  "controlled": [],
-  "theme": null,
   "seed": {
     "slintProps": [
       "state",

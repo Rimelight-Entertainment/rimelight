@@ -6,6 +6,14 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/search-dialog/RLSearchDialog.tsx",
+      "packages/ui/src/components/search-dialog/search-dialog.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/search-dialog.slint"]
+  },
+  "story": "components/search-dialog",
   "description": "Web-only search dialog with results and an endpoint.",
   "props": [
     {
@@ -46,7 +54,6 @@
       "default": false
     }
   ],
-  "theme": null,
   "seed": {
     "slintProps": [],
     "notes": "Web-only search dialog with results and an endpoint."

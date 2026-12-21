@@ -6,11 +6,15 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/placeholder/RLPlaceholder.tsx",
+      "packages/ui/src/components/placeholder/placeholder.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/placeholder.slint"]
+  },
+  "story": "components/placeholder",
   "description": "Web-only placeholder block for missing content.",
-  "props": [],
-  "slots": [],
-  "events": [],
-  "controlled": [],
   "theme": {
     "slots": ["root", "svg"],
     "base": {

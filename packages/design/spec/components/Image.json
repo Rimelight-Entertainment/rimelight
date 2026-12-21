@@ -6,6 +6,14 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/image/RLImage.tsx",
+      "packages/ui/src/components/image/image.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/image.slint"]
+  },
+  "story": "components/image",
   "description": "Web-only responsive image.",
   "props": [
     {
@@ -236,6 +244,7 @@
       "default": false
     }
   ],
+  "parts": null,
   "theme": {
     "slots": [
       "root",

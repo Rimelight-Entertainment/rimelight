@@ -6,6 +6,14 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/date/RLDate.tsx",
+      "packages/ui/src/components/date/date.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/date.slint"]
+  },
+  "story": "components/date",
   "description": "",
   "props": [
     {
@@ -29,9 +37,10 @@
       "tsType": "Intl.DateTimeFormatOptions"
     }
   ],
-  "slots": [],
-  "events": [],
-  "controlled": [],
+  "slots": null,
+  "events": null,
+  "controlled": null,
+  "parts": null,
   "theme": {
     "slots": ["root"],
     "base": {},

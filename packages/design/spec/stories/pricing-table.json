@@ -1,0 +1,18 @@
+{
+  "id": "components/pricing-table",
+  "title": "PricingTable",
+  "component": "PricingTable",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        {
+          "layout": "column",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

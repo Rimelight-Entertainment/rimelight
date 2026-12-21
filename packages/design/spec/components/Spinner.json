@@ -6,6 +6,14 @@
     "slint": true
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/spinner/RLSpinner.tsx",
+      "packages/ui/src/components/spinner/spinner.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/spinner.slint"]
+  },
+  "story": "components/spinner",
   "description": "An indeterminate loading indicator.",
   "guidance": "Use Spinner for work with no known length, next to the thing that is loading. Show a text status beside it so the wait has a name. Use Progress when the length is known. Do not use a Spinner as the only loading sign for a whole page; use Skeleton for content areas.",
   "props": [
@@ -34,11 +42,10 @@
       "description": "Per-slot class overrides, merged over the theme. On Slint, the `SpinnerUi` struct of strings, one per theme slot."
     }
   ],
-  "model": [],
-  "slots": [],
-  "events": [],
-  "controlled": [],
-  "parts": [],
+  "slots": null,
+  "events": null,
+  "controlled": null,
+  "parts": null,
   "a11y": {
     "role": "none; the spinner is decorative",
     "label": "The caller names the wait in visible text or a status region.",

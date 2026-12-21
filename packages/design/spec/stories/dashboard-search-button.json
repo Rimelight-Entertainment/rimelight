@@ -1,0 +1,18 @@
+{
+  "id": "components/dashboard-search-button",
+  "title": "DashboardSearchButton",
+  "component": "DashboardSearchButton",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        {
+          "layout": "column",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

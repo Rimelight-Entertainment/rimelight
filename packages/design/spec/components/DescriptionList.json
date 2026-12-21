@@ -6,6 +6,14 @@
     "slint": true
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/description-list/RLDescriptionList.tsx",
+      "packages/ui/src/components/description-list/description-list.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/description-list.slint"]
+  },
+  "story": "components/description-list",
   "description": "A list of terms, each with its value. DescriptionList is the container; each DescriptionItem gives one term (`term`) and its value as children, so a value can be any content: text, a coloured text, a Button, chips or a link. Web: `dl` with a `div` group per item holding `dt` (term) and `dd` (value). Slint: description-list.slint, one column, term caption above the value.",
   "props": [
     {
@@ -21,15 +29,14 @@
       "description": "Slot class overrides, merged over the component theme."
     }
   ],
-  "model": [],
   "slots": [
     {
       "name": "children",
       "description": "The DescriptionItem parts of the list."
     }
   ],
-  "events": [],
-  "controlled": [],
+  "events": null,
+  "controlled": null,
   "parts": ["DescriptionItem"],
   "partProps": {
     "DescriptionItem": [

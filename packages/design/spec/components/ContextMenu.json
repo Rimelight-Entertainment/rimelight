@@ -6,6 +6,14 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/context-menu/RLContextMenu.tsx",
+      "packages/ui/src/components/context-menu/context-menu.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/menu.slint"]
+  },
+  "story": "components/context-menu",
   "description": "Menu opened by the pointer (right click or long press) on a region. The region is the `trigger` slot. Same MenuItem model and rows as DropdownMenu. Slint: menu.slint ContextMenu.",
   "props": [
     {
@@ -129,7 +137,6 @@
       "reason": "DOM tag; no meaning outside the DOM."
     }
   ],
-  "model": [],
   "slots": [
     {
       "name": "trigger",

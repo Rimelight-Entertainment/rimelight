@@ -1,0 +1,18 @@
+{
+  "id": "components/chat-shimmer",
+  "title": "ChatShimmer",
+  "component": "ChatShimmer",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        {
+          "layout": "column",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

@@ -6,6 +6,14 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/handle/RLHandle.tsx",
+      "packages/ui/src/components/handle/handle.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/handle.slint"]
+  },
+  "story": "components/handle",
   "description": "A drag grip between two resizable regions. Splitter uses it as its handle part. Folds the Media resize handles (Handle, TrimHandle, CanvasHandle) into one library part.",
   "props": [
     {
@@ -35,8 +43,6 @@
       "description": "Accessible name, for example 'Resize panels'."
     }
   ],
-  "model": [],
-  "slots": [],
   "events": [
     {
       "name": "dragStart",
@@ -54,9 +60,8 @@
       "description": "Fires when dragging or keyboard resizing ends."
     }
   ],
-  "controlled": [],
-  "parts": [],
-  "theme": null,
+  "controlled": null,
+  "parts": null,
   "seed": {
     "slintProps": [],
     "notes": "New in 2026-12-10 (app audit P2). Slint: Splitter's handle is one Tab stop; Media's handles merge here."

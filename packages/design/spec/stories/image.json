@@ -1,0 +1,18 @@
+{
+  "id": "components/image",
+  "title": "Image",
+  "component": "Image",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        {
+          "layout": "column",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

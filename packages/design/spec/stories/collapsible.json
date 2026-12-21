@@ -1,0 +1,18 @@
+{
+  "id": "components/collapsible",
+  "title": "Collapsible",
+  "component": "Collapsible",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        {
+          "layout": "column",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

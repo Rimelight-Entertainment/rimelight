@@ -1,0 +1,18 @@
+{
+  "id": "components/table-of-contents",
+  "title": "TableOfContents",
+  "component": "TableOfContents",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        {
+          "layout": "column",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

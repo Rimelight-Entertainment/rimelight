@@ -1,0 +1,18 @@
+{
+  "id": "components/compare",
+  "title": "Compare",
+  "component": "Compare",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        {
+          "layout": "column",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

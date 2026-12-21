@@ -6,6 +6,14 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/input-pin/RLInputPin.tsx",
+      "packages/ui/src/components/input-pin/input-pin.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/input-pin.slint"]
+  },
+  "story": "components/input-pin",
   "description": "A row of single-character cells for codes (one-time codes, PINs). Folds PinInput.",
   "props": [
     {
@@ -59,8 +67,7 @@
       "description": "Accessible group name."
     }
   ],
-  "model": [],
-  "slots": [],
+  "slots": null,
   "events": [
     {
       "name": "updateValue",
@@ -80,7 +87,7 @@
       "default": ""
     }
   ],
-  "parts": [],
+  "parts": null,
   "strings": ["input-pin.label"],
   "theme": {
     "slots": ["root", "group", "cell", "input"],

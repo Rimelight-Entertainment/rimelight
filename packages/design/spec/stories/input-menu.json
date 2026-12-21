@@ -1,0 +1,19 @@
+{
+  "id": "components/input-menu",
+  "title": "InputMenu",
+  "component": "InputMenu",
+  "slintMarkup": "hand-written",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        {
+          "layout": "column",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

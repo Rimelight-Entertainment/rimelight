@@ -1,0 +1,19 @@
+{
+  "id": "components/textarea",
+  "title": "Textarea",
+  "component": "Textarea",
+  "slintMarkup": "hand-written",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        {
+          "layout": "column",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

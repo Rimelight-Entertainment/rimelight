@@ -1,0 +1,18 @@
+{
+  "id": "components/input-pin",
+  "title": "InputPin",
+  "component": "InputPin",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        {
+          "layout": "column",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

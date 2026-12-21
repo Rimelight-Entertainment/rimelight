@@ -6,6 +6,14 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/dashboard-search-button/RLDashboardSearchButton.tsx",
+      "packages/ui/src/components/dashboard-search-button/dashboard-search-button.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/dashboard-search-button.slint"]
+  },
+  "story": "components/dashboard-search-button",
   "description": "",
   "props": [
     {
@@ -43,8 +51,7 @@
       "description": "Replaces the default keyboard shortcut hints."
     }
   ],
-  "events": [],
-  "controlled": [],
+  "parts": null,
   "theme": {
     "slots": ["root", "icon", "label", "trailing", "kbds", "kbd"],
     "base": {

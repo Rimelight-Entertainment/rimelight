@@ -6,6 +6,14 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/toast/RLToast.tsx",
+      "packages/ui/src/components/toast/toast.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/toast.slint"]
+  },
+  "story": "components/toast",
   "description": "One notification. Data-driven: its text is the toast record (title, description), so it takes string props like Confirm. Shown by Toaster. Slint: ToastItem in toast.slint, exported as Toast.",
   "props": [
     {
@@ -45,7 +53,6 @@
       "description": "Accessible name of the close control. Empty uses the built-in `toast.close` string."
     }
   ],
-  "strings": ["toast.close"],
   "model": [
     {
       "name": "ToastItem",
@@ -105,8 +112,9 @@
       "description": "Dismissed by the close control or the timeout (web onDismiss)."
     }
   ],
-  "controlled": [],
-  "parts": [],
+  "controlled": null,
+  "parts": null,
+  "strings": ["toast.close"],
   "theme": {
     "slots": ["root", "icon", "body", "title", "description", "actions", "close"],
     "base": {

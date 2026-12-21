@@ -1,0 +1,18 @@
+{
+  "id": "components/dashboard-toolbar",
+  "title": "DashboardToolbar",
+  "component": "DashboardToolbar",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        {
+          "layout": "column",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

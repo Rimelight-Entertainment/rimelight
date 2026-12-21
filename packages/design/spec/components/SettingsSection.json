@@ -6,6 +6,14 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/settings-section/RLSettingsSection.tsx",
+      "packages/ui/src/components/settings-section/settings-section.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/settings-section.slint"]
+  },
+  "story": "components/settings-section",
   "description": "A titled group of settings rows. Folds the Media and Personal settings sections and the settings subheader (2026-12-10).",
   "props": [
     {
@@ -21,17 +29,15 @@
       "description": "Text under the heading."
     }
   ],
-  "model": [],
   "slots": [
     {
       "name": "children",
       "description": "The SettingsRow parts of the section."
     }
   ],
-  "events": [],
-  "controlled": [],
+  "events": null,
+  "controlled": null,
   "parts": ["SettingsRow"],
-  "theme": null,
   "seed": {
     "slintProps": [],
     "notes": "New in 2026-12-10 (settings set, P1). Media SettingsSection look: title in the heading type, detail in caption."

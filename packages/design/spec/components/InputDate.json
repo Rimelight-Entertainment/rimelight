@@ -6,6 +6,14 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/input-date/RLInputDate.tsx",
+      "packages/ui/src/components/input-date/input-date.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/input-date.slint"]
+  },
+  "story": "components/input-date",
   "description": "A date field. With `range`, picks a start and an end date (folds DatePicker and DateRangePicker). The calendar popup comes from Calendar.",
   "props": [
     {
@@ -87,8 +95,7 @@
       "description": "Accessible name."
     }
   ],
-  "model": [],
-  "slots": [],
+  "slots": null,
   "events": [
     {
       "name": "updateValue",
@@ -113,7 +120,7 @@
       "default": ""
     }
   ],
-  "parts": [],
+  "parts": null,
   "strings": [],
   "theme": {
     "slots": ["root", "input"],

@@ -6,6 +6,14 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/sticky-surface/RLStickySurface.tsx",
+      "packages/ui/src/components/sticky-surface/sticky-surface.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/sticky-surface.slint"]
+  },
+  "story": "components/sticky-surface",
   "description": "Web-only sticky container.",
   "props": [
     {
@@ -34,9 +42,9 @@
       "tsType": "never"
     }
   ],
-  "slots": [],
-  "events": [],
-  "controlled": [],
+  "events": null,
+  "controlled": null,
+  "parts": null,
   "theme": {
     "slots": ["root"],
     "base": {

@@ -1,0 +1,18 @@
+{
+  "id": "components/chat-reasoning",
+  "title": "ChatReasoning",
+  "component": "ChatReasoning",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        {
+          "layout": "column",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

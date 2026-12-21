@@ -6,6 +6,14 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/scroll-to-top/RLScrollToTop.tsx",
+      "packages/ui/src/components/scroll-to-top/scroll-to-top.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/scroll-to-top.slint"]
+  },
+  "story": "components/scroll-to-top",
   "description": "Web-only; shows once the page is scrolled past a threshold.",
   "props": [
     {
@@ -43,9 +51,10 @@
       "reason": "CSS class; DOM only."
     }
   ],
-  "slots": [],
-  "events": [],
-  "controlled": [],
+  "slots": null,
+  "events": null,
+  "controlled": null,
+  "parts": null,
   "theme": {
     "slots": ["root", "button", "progressBase", "track", "progress", "iconContainer", "icon"],
     "base": {

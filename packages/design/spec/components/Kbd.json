@@ -6,6 +6,14 @@
     "slint": true
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/kbd/RLKbd.tsx",
+      "packages/ui/src/components/kbd/kbd.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/kbd.slint"]
+  },
+  "story": "components/kbd",
   "description": "A keyboard key or shortcut. Content is the key text, for example \"Ctrl\" then \"K\" as separate Kbd elements.",
   "guidance": "Use Kbd to show a keyboard key or shortcut, one Kbd per key, for example Ctrl then K. Write key names as the platform shows them (Ctrl, Cmd, Shift, Esc). Kbd is display only; it does not bind a key. Bind shortcuts in the app and show them with Kbd.",
   "props": [
@@ -42,7 +50,6 @@
       "description": "Per-slot class overrides, merged over the theme. On Slint, the `KbdUi` struct of strings, one per theme slot."
     }
   ],
-  "model": [],
   "slots": [
     {
       "name": "children",
@@ -50,9 +57,9 @@
       "slintProp": "text"
     }
   ],
-  "events": [],
-  "controlled": [],
-  "parts": [],
+  "events": null,
+  "controlled": null,
+  "parts": null,
   "a11y": {
     "role": "none; the kbd element is read as its key name",
     "label": "The text is the key name.",

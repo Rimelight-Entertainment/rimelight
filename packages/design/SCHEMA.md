@@ -191,6 +191,11 @@ holds:
   "category": "action",
   "platforms": { "web": true, "slint": true },     // done on the platform, or not (no other state)
   "excluded": null,                  // or { "platform": "slint", "reason": "…" } (D2)
+  "files": {                         // what exists, per platform, as paths in that platform's repository
+    "web": ["packages/ui/src/components/button/RLButton.tsx", "packages/ui/src/components/button/button.types.ts"],
+    "slint": ["packages/ui/rimelight_ui/ui/components/button.slint"]   // null for a platform the component is excluded from
+  },
+  "story": "components/button",      // the component's story (spec/stories/button.json)
   "description": "…",
   "props": [
     { "name": "variant", "type": { "enum": ["solid", "outline", "soft", "subtle", "ghost", "link"] }, "default": "solid", "description": "…" },
@@ -211,12 +216,52 @@ holds:
   "events": [ { "name": "click", "args": [] } ],
   "controlled": [ { "prop": "open", "event": "updateOpen", "default": false } ],
   "parts": ["ButtonLabel"],          // exported sub-components
-  "theme": { "slots": [ … ], "base": { … }, "variants": { … }, "compoundVariants": [ … ], "defaultVariants": { … } },
-  "keyboard": [ { "keys": "Enter Space", "action": "click" } ],
   "a11y": { "role": "button", "label": "label or ariaLabel" },
-  "strings": ["close"]               // built-in texts, keys of the shared locale table
+  "keyboard": [ { "keys": "Enter Space", "action": "click" } ],
+  "strings": ["close"],              // built-in texts, keys of the shared locale table
+  "theme": { "slots": [ … ], "base": { … }, "variants": { … }, "compoundVariants": [ … ], "defaultVariants": { … } }
 }
 ```
+
+### Key order
+
+The keys of every file are in one order, and `generate.ts` fails when a file is out of order or has an unknown key:
+`name`, `category`, `aliases`, `platforms`, `excluded`, `files`, `story`, `description`, `guidance`, `generics`, `types`,
+`props`, `model`, `slots`, `events`, `controlled`, `parts`, `partProps`, `a11y`, `keyboard`, `strings`, `theme`, `seed`.
+The same order is used wherever the parts of a component are listed: the coverage table, the API pages, the generated
+`api.json` and `docs.json`, and a component page (description, Story, Props, Slots, Events, Controlled, Parts, Usage,
+Theme).
+
+### Sections: present, missing, none by design
+
+`props`, `slots`, `events`, `controlled`, `parts` and `theme` have three states, and the Coverage table draws them as
+a check, a cross or a blank cell:
+
+| In the spec file                                   | Meaning         | Cell  |
+| -------------------------------------------------- | --------------- | ----- |
+| a non-empty list (`theme`: an object with `slots`) | present         | check |
+| the key is missing                                 | not written yet | cross |
+| `null` (`"parts": null`)                           | none, by design | blank |
+
+An empty list (`[]`, or a `theme` with no `slots`) is a generator error, so "not written yet" and "none" cannot be
+confused. `null` is written only when the component really has none of that section. Usage is generated: a story's code,
+or the snippets built from the props when the story has no code yet; its cell is a check when there is a snippet.
+
+### Files and story claims
+
+`files` and `story` are what the spec says exists; the tests of each repository check the claim.
+
+- `files.web` lists the component file and its types file (`packages/ui/src/components/<kebab>/RL<Name>.tsx` and
+  `<kebab>.types.ts`), relative to the web repository. The web test (`scripts/spec-claims.test.ts`) fails when a path does
+  not exist.
+- `files.slint` lists the Slint file that exports the component, relative to the native repository (usually
+  `packages/ui/rimelight_ui/ui/components/<kebab>.slint`). The native test (`tests/catalogue.rs`,
+  `spec_claims_exist_on_slint`) fails when a path does not exist. A file may be a stub (an empty component).
+- A platform the component is excluded from has `null` there, and its Route, File and Story cells are blank.
+- `story` is `components/<kebab name>`, and `spec/stories/<kebab name>.json` exists with that id. A story may be blank (one
+  default variant with an empty layout). `generate.ts` fails when the claim and the story file disagree.
+- `generate.ts` does not read the other repository: it only checks that a claim is well formed.
+- A missing `files` or `story` key is a claim not written yet: its cells are crosses.
 
 ### Naming rules
 
@@ -569,7 +614,7 @@ Not expressible as tables (left to the resolver, for the owner to decide): the g
 
 ## Stories (`spec/stories/<name>.json`, README 5.1)
 
-One file per component that has stories, named after the component in kebab case (`Button` is `button.json`,
+One file per spec component (every component has one), named after the component in kebab case (`Button` is `button.json`,
 `AvatarGroup` is `avatar-group.json`). `generate.ts` checks every file against `spec/components/` and fails on any
 unknown key, prop, slot, enum value or palette and size name. It writes `generated/stories.json`, the `stories` and the
 per-component `examples` of `generated/docs.json`, `crate/ui/generated/stories/<name>.slint` and
@@ -580,6 +625,7 @@ per-component `examples` of `generated/docs.json`, `crate/ui/generated/stories/<
   "id": "components/button",          // components/<kebab component>, unique
   "title": "Button",
   "component": "Button",              // a spec component name
+  "slintMarkup": "hand-written",      // optional: the Slint markup of the story is written by hand in the native gallery
   "samples": {                        // optional named data, used through { "$sample": "name" }
     "team": [ { "alt": "Ana Souza", "text": "AS" } ]
   },
@@ -631,6 +677,12 @@ across the cross axis, so the generator wraps each placed node in a layout of th
 - Generator mapping: the web `props` keep camelCase; Slint gets kebab-case (`leading-icon`); enums are
   `<Component><Prop>` (`ButtonVariant.solid`), palettes `UiPalette.<name>`, sizes `Size.<name>`, a `length` gets `px`.
   Enum types must exist in the generated `enums.slint`.
+- A **blank story** is one default variant whose tree is an empty layout: `"tree": [{ "layout": "column", "children": [] }]`. It has
+  no code, so the component's page shows the usage built from its props. A blank story is a story: it is what a component
+  has until its variants are written.
+- `slintMarkup: "hand-written"` marks a story whose Slint markup is written by hand in the native gallery (`ui/*-stories.slint`,
+  registered in `registry.rs`). The generator writes no markup and no `stories_data` entry for it; the native test checks that the
+  story is a registry story with markup.
 - Slint markup is written only when every component the story uses has no slint exclusion. The other stories still have JSON and TSX examples.
 
 **Differences from `PreviewNode`** (`apps/rimelight.com/src/components/docs/DocBlocks.tsx`). `PreviewNode` is

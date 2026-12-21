@@ -1,0 +1,18 @@
+{
+  "id": "components/theme-selector",
+  "title": "ThemeSelector",
+  "component": "ThemeSelector",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        {
+          "layout": "column",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

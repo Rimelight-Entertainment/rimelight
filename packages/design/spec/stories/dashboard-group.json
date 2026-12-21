@@ -1,0 +1,18 @@
+{
+  "id": "components/dashboard-group",
+  "title": "DashboardGroup",
+  "component": "DashboardGroup",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        {
+          "layout": "column",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

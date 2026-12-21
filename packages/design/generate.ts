@@ -2015,6 +2015,12 @@ interface SpecComponent {
   // Done on each platform: `true` or `false`. A platform an `excluded` component does not have is `false`.
   platforms: Record<string, boolean>;
   excluded: null | { platform: string; reason: string };
+  // The files of the component per platform, relative to the repository of that platform: a list of paths, or `null`
+  // for a platform the component is excluded from. A missing key is a claim not written yet. The tests of each repo
+  // check that the claimed paths exist.
+  files?: { web: string[] | null; slint: string[] | null };
+  // The id of the component's gallery story (`components/<kebab name>`). A missing key is a claim not written yet.
+  story?: string;
   description?: string;
   props: SpecProp[];
   // Type parameters of the web props type (`CarouselProps<T = string>`). `default` is a spec type: it is the web default of
@@ -2704,10 +2710,7 @@ function uiStringsRust(): string {
 // Every output of the spec, keyed by its path relative to packages/design.
 function specFiles(root: any, specDir: string): Map<string, string> {
   const skipped: string[] = [];
-  const comps: SpecComponent[] = readdirSync(join(specDir, "components"))
-    .filter((f) => f.endsWith(".json"))
-    .sort()
-    .map((f) => JSON.parse(readFileSync(join(specDir, "components", f), "utf8")));
+  const comps = readSpecComponents(specDir);
   // Every model is defined by exactly one component. A model name defined twice is an error.
   const models = new Set<string>();
   const enums = new Set<string>();
@@ -3563,7 +3566,7 @@ function apiThemeOutput(theme: any, where: string) {
   return { slots: [...(t.slots ?? [])] as string[], base, variants, compound, defaults };
 }
 
-export function apiOutput(docsText: string): string {
+export function apiOutput(docsText: string, specDir: string): string {
   const docs = JSON.parse(docsText) as { components: any[] };
   const pages = docs.components.map((c) => ({
     id: `components/${kebab(c.name)}`,
@@ -3593,32 +3596,101 @@ export function apiOutput(docsText: string): string {
     slintCode: c.excluded?.platform !== "slint" ? (c.snippets?.slint ?? "") : "",
     theme: apiThemeOutput(c.theme, c.name),
   }));
-  // The coverage table: one row per component, sorted by name. A column is a section of the component's route
-  // (the story, then each section of its API page); a cell is done when the route has that section. Both galleries draw
-  // this list as it is, so the web and native tables cannot differ.
-  const coverage = docs.components
+  const coverage = coverageOutput(docs.components, pages, specDir);
+  return `${JSON.stringify({ $generated: HEADER, schema: 1, pages, coverage }, null, 2)}\n`;
+}
+
+// The coverage table (README 5.5): one row per component, sorted by name; both galleries draw this list as it is, so the
+// web and native tables cannot differ. A cell is "yes" (a check: present), "no" (a cross: missing) or "na" (blank: not
+// applicable by design). The columns after Component and Category are, in this order: the route, the file and the story
+// on each platform, then the sections of the component page. Route, file and story come from what the spec claims (the
+// tests of each repo check the claims); the sections come from the spec keys, and Usage from the generated snippets.
+const COVERAGE_COLUMNS: { id: string; label: string; group: string }[] = [
+  { id: "route-web", label: "Route Web", group: "route" },
+  { id: "route-slint", label: "Route Slint", group: "route" },
+  { id: "file-web", label: "File Web", group: "file" },
+  { id: "file-slint", label: "File Slint", group: "file" },
+  { id: "story-web", label: "Story Web", group: "story" },
+  { id: "story-slint", label: "Story Slint", group: "story" },
+  { id: "props", label: "Props", group: "section" },
+  { id: "slots", label: "Slots", group: "section" },
+  { id: "events", label: "Events", group: "section" },
+  { id: "controlled", label: "Controlled", group: "section" },
+  { id: "parts", label: "Parts", group: "section" },
+  { id: "usage", label: "Usage", group: "section" },
+  { id: "theme", label: "Theme", group: "section" },
+];
+
+// The filters of the table: all rows, or the rows with a cross in one group of columns.
+const COVERAGE_FILTERS: { id: string; label: string; group: string }[] = [
+  { id: "all", label: "All", group: "" },
+  { id: "missing-route", label: "Missing a route", group: "route" },
+  { id: "missing-file", label: "Missing a file", group: "file" },
+  { id: "missing-story", label: "Missing a story", group: "story" },
+  { id: "missing-section", label: "Missing a section", group: "section" },
+];
+
+// The mark drawn for each cell state.
+const COVERAGE_MARKS = { yes: "\u2713", no: "\u00d7", na: "" };
+
+function coverageOutput(components: any[], pages: any[], specDir: string) {
+  const raws = new Map(
+    readSpecFiles(specDir).map(({ raw }) => [String(raw["name"]), raw] as const),
+  );
+  const rows = components
     .map((c, i) => {
       const page = pages[i]!;
+      const raw = raws.get(c.name) ?? fail(`coverage: no spec file for ${c.name}`);
+      const excluded = isObject(raw["excluded"]) ? String(raw["excluded"]["platform"]) : "";
+      const files = isObject(raw["files"]) ? raw["files"] : undefined;
+      const platform = (name: "web" | "slint"): CoverageCell => (excluded === name ? "na" : "yes");
+      const file = (name: "web" | "slint"): CoverageCell =>
+        files === undefined ? "no" : files[name] === null ? "na" : "yes";
+      const story = (name: "web" | "slint"): CoverageCell =>
+        excluded === name ? "na" : raw["story"] === undefined ? "no" : "yes";
+      const cells: Record<string, CoverageCell> = {
+        "route-web": platform("web"),
+        "route-slint": platform("slint"),
+        "file-web": file("web"),
+        "file-slint": file("slint"),
+        "story-web": story("web"),
+        "story-slint": story("slint"),
+        props: specSectionState(raw, "props"),
+        slots: specSectionState(raw, "slots"),
+        events: specSectionState(raw, "events"),
+        controlled: specSectionState(raw, "controlled"),
+        parts: specSectionState(raw, "parts"),
+        usage: page.tsx !== "" || page.slintCode !== "" ? "yes" : "no",
+        theme: specSectionState(raw, "theme"),
+      };
+      const values = COVERAGE_COLUMNS.map(
+        (column) => cells[column.id] ?? fail(`coverage: no cell ${column.id}`),
+      );
+      const missing = [
+        ...new Set(
+          COVERAGE_COLUMNS.filter((_, at) => values[at] === "no").map((column) => column.group),
+        ),
+      ];
       return {
-        id: page.id,
-        name: c.name,
+        id: page.id as string,
+        name: c.name as string,
         category: c.category as string,
-        web: c.platforms["web"] === true,
-        slint: c.platforms["slint"] === true,
-        // The platform that has no such component (see `excluded` in the spec), or "".
-        na: (c.excluded?.platform ?? "") as string,
-        story: (c.stories ?? []).length > 0,
-        props: page.props.length > 0,
-        slots: page.slots.length > 0,
-        events: page.events.length > 0,
-        controlled: page.controlled.length > 0,
-        parts: page.parts.length > 0,
-        usage: page.tsx !== "" || page.slintCode !== "",
-        theme: page.theme.slots.length > 0,
+        cells: values,
+        missing,
       };
     })
     .sort((a, b) => a.name.localeCompare(b.name));
-  return `${JSON.stringify({ $generated: HEADER, schema: 1, pages, coverage }, null, 2)}\n`;
+  const cards = COVERAGE_FILTERS.map((filter) => ({
+    label: filter.group === "" ? "Components in the spec" : filter.label,
+    value: rows.filter((row) => filter.group === "" || row.missing.includes(filter.group)).length,
+  }));
+  return {
+    columns: COVERAGE_COLUMNS.map(({ id, label }) => ({ id, label })),
+    marks: COVERAGE_MARKS,
+    filters: COVERAGE_FILTERS,
+    cards,
+    rows,
+  };
 }
 
 export function docsOutput(
@@ -3640,7 +3712,7 @@ export function docsOutput(
         slint: code.get(s.id)?.get(v.id)?.slint ?? "",
       })),
     );
-    const first = examples[0];
+    const first = examples.find((e) => e.tsx !== "" || e.slint !== "");
     return {
       ...c,
       snippets: first
@@ -3749,6 +3821,8 @@ export interface ResolvedStory {
   id: string;
   title: string;
   component: string;
+  // "hand-written": the Slint markup of the story is written by hand in the native gallery, so none is generated.
+  slintMarkup?: "hand-written";
   variants: StoryVariant[];
 }
 
@@ -4008,7 +4082,9 @@ function storyDoc(
     ramps,
     sizes,
   };
-  storyKeys(env, "story", raw, ["id", "title", "component", "variants", "samples"]);
+  storyKeys(env, "story", raw, ["id", "title", "component", "slintMarkup", "variants", "samples"]);
+  if (raw["slintMarkup"] !== undefined && raw["slintMarkup"] !== "hand-written")
+    storyFail(env, "slintMarkup", 'slintMarkup is "hand-written" or absent');
   const compName = raw["component"];
   const comp = typeof compName === "string" ? byName.get(compName) : undefined;
   if (!comp)
@@ -4031,7 +4107,13 @@ function storyDoc(
     seen.add(v.id);
   }
   if (variants[0]?.id !== "default") storyFail(env, "variants", "the first variant is default");
-  return { id: String(raw["id"]), title: String(raw["title"]), component: comp.name, variants };
+  return {
+    id: String(raw["id"]),
+    title: String(raw["title"]),
+    component: comp.name,
+    ...(raw["slintMarkup"] === "hand-written" ? { slintMarkup: "hand-written" as const } : {}),
+    variants,
+  };
 }
 
 // Every component a story tree uses, including those in slots.
@@ -4444,6 +4526,8 @@ function storyCode(
     enums: new Set(),
     placed: false,
   };
+  // A blank variant (no component in it) has no code: the page falls back to the snippets built from the props.
+  if (storyComponents(v.tree).size === 0) return { tsx: "", slint: "" };
   return {
     tsx: storyTsxNodes(v.tree, "").join("\n"),
     slint: storySlintNodes(ctx, v.tree, "").join("\n"),
@@ -4535,11 +4619,136 @@ function storyComponentsAvailable(byName: Map<string, SpecComponent>, s: Resolve
   return true;
 }
 
-function readSpecComponents(specDir: string): SpecComponent[] {
+// The keys of a component spec file, in the one order every file uses (SCHEMA.md "Component spec").
+const SPEC_KEY_ORDER = [
+  "name",
+  "category",
+  "aliases",
+  "platforms",
+  "excluded",
+  "files",
+  "story",
+  "description",
+  "guidance",
+  "generics",
+  "types",
+  "props",
+  "model",
+  "slots",
+  "events",
+  "controlled",
+  "parts",
+  "partProps",
+  "a11y",
+  "keyboard",
+  "strings",
+  "theme",
+  "seed",
+];
+
+// The sections of a component's page that the coverage table shows from the spec. For each: `null` means none by design
+// (a blank cell), a missing key means not written yet (a cross), a non-empty list (the theme: a non-empty `slots`) is
+// present (a check). An empty list is an error, so the two meanings cannot be confused.
+const SPEC_SECTIONS = ["props", "slots", "events", "controlled", "parts", "theme"] as const;
+type SpecSection = (typeof SPEC_SECTIONS)[number];
+
+// A cell of the coverage table: present (a check), missing (a cross) or not applicable by design (blank).
+type CoverageCell = "yes" | "no" | "na";
+
+interface SpecFile {
+  file: string;
+  raw: Record<string, unknown>;
+}
+
+// Every component spec file, parsed, in file-name order. Checks what must hold of every file before anything is generated:
+// the keys are known and in the standard order, a section is not an empty list, the file claims are well formed.
+function readSpecFiles(specDir: string): SpecFile[] {
   return readdirSync(join(specDir, "components"))
     .filter((f) => f.endsWith(".json"))
     .sort()
-    .map((f) => JSON.parse(readFileSync(join(specDir, "components", f), "utf8")) as SpecComponent);
+    .map((file) => {
+      const where = `spec/components/${file}`;
+      const raw: unknown = JSON.parse(readFileSync(join(specDir, "components", file), "utf8"));
+      if (!isObject(raw)) return fail(`${where}: a component spec is an object`);
+      const keys = Object.keys(raw);
+      let last = -1;
+      for (const key of keys) {
+        const at = SPEC_KEY_ORDER.indexOf(key);
+        if (at < 0) fail(`${where}: unknown key ${key}`);
+        if (at < last)
+          fail(`${where}: key ${key} is out of order (the order is ${SPEC_KEY_ORDER.join(", ")})`);
+        last = at;
+      }
+      for (const section of SPEC_SECTIONS) {
+        const value = raw[section];
+        if (value === undefined || value === null) continue;
+        const empty =
+          section === "theme"
+            ? !isObject(value) || !Array.isArray(value["slots"]) || value["slots"].length === 0
+            : !Array.isArray(value) || value.length === 0;
+        if (empty)
+          fail(
+            `${where}: ${section} is empty. Use null when the component has none by design, or leave the key out when it is not written yet`,
+          );
+      }
+      specFileClaims(where, raw);
+      return { file, raw };
+    });
+}
+
+// `files` and `story` of a component spec: a path is a non-empty string under packages/ui, a platform the component is
+// excluded from is `null`, and the story id is the component's route.
+function specFileClaims(where: string, raw: Record<string, unknown>): void {
+  const excluded = isObject(raw["excluded"]) ? raw["excluded"]["platform"] : undefined;
+  const files = raw["files"];
+  if (files !== undefined) {
+    if (!isObject(files)) fail(`${where}: files is an object with web and slint`);
+    if (Object.keys(files).join() !== "web,slint") fail(`${where}: files has the keys web, slint`);
+    for (const platform of ["web", "slint"]) {
+      const list = files[platform];
+      if (list === null) {
+        if (excluded !== platform)
+          fail(
+            `${where}: files.${platform} is null but the component is not excluded from ${platform}`,
+          );
+        continue;
+      }
+      if (excluded === platform)
+        fail(`${where}: files.${platform} is null (excluded from ${platform})`);
+      if (
+        !Array.isArray(list) ||
+        list.length === 0 ||
+        list.some((p) => typeof p !== "string" || !p.startsWith("packages/ui/") || p.includes("\\"))
+      )
+        fail(
+          `${where}: files.${platform} is a non-empty list of paths under packages/ui, with / separators`,
+        );
+    }
+  }
+  const story = raw["story"];
+  if (story !== undefined && story !== `components/${kebab(String(raw["name"]))}`)
+    fail(`${where}: story is components/${kebab(String(raw["name"]))}`);
+}
+
+// The state of one section of a spec file: a check, a cross or blank.
+function specSectionState(raw: Record<string, unknown>, section: SpecSection): CoverageCell {
+  const value = raw[section];
+  if (value === undefined) return "no";
+  return value === null ? "na" : "yes";
+}
+
+// The components, ready to generate from: a section that is `null` or missing is an empty list, as the generators expect.
+function readSpecComponents(specDir: string): SpecComponent[] {
+  return readSpecFiles(specDir).map(({ raw }) => {
+    const out: Record<string, unknown> = {};
+    for (const key of SPEC_KEY_ORDER) {
+      if (key === "theme") out[key] = raw[key] ?? null;
+      else if (key === "model" || (SPEC_SECTIONS as readonly string[]).includes(key))
+        out[key] = raw[key] ?? [];
+      else if (key in raw) out[key] = raw[key];
+    }
+    return out as unknown as SpecComponent;
+  });
 }
 
 export interface StoriesOutput {
@@ -4578,13 +4787,25 @@ export function storiesOutput(specDir: string, root: any, enumsText: string): St
     ids.add(story.id);
     stories.push(story);
   }
+  // The story claim of a component and its story file agree.
+  for (const c of comps) {
+    const id = `components/${kebab(c.name)}`;
+    if (c.story !== undefined && !ids.has(id))
+      fail(
+        `${c.name}: the spec claims the story ${id} but spec/stories/${kebab(c.name)}.json does not exist`,
+      );
+    if (c.story === undefined && ids.has(id))
+      fail(
+        `${c.name}: spec/stories/${kebab(c.name)}.json exists but the spec does not claim the story`,
+      );
+  }
   const files = new Map<string, string>();
   const code = new Map<string, Map<string, StoryCode>>();
   const slintStories: ResolvedStory[] = [];
   for (const s of stories) {
     const base = { comps: byName, models, enumNames };
     code.set(s.id, new Map(s.variants.map((v) => [v.id, storyCode(base, v)])));
-    if (!storyComponentsAvailable(byName, s)) continue;
+    if (s.slintMarkup === "hand-written" || !storyComponentsAvailable(byName, s)) continue;
     const ctx: StoryCtx = {
       comps: byName,
       models,
@@ -4697,7 +4918,10 @@ function main(): void {
       stories.code,
     ),
   );
-  files.set("generated/api.json", apiOutput(files.get("generated/docs.json") ?? fail("no docs")));
+  files.set(
+    "generated/api.json",
+    apiOutput(files.get("generated/docs.json") ?? fail("no docs"), join(HERE, "spec")),
+  );
   const failing = checks.filter((c) => c.status === "FAIL");
   const summary = `contrast: ${checks.length} checks, ${checks.filter((c) => c.status === "PASS").length} PASS, ${failing.length} FAIL, ${checks.filter((c) => c.status === "EXEMPT").length} EXEMPT`;
 

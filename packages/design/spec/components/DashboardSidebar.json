@@ -6,6 +6,14 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/dashboard-sidebar/RLDashboardSidebar.tsx",
+      "packages/ui/src/components/dashboard-sidebar/dashboard-sidebar.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/dashboard-sidebar.slint"]
+  },
+  "story": "components/dashboard-sidebar",
   "description": "",
   "props": [
     {
@@ -85,6 +93,7 @@
       "default": false
     }
   ],
+  "parts": null,
   "theme": {
     "slots": ["root", "header", "body", "footer", "overlay"],
     "base": {

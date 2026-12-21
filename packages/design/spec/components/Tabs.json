@@ -6,6 +6,14 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/tabs/RLTabs.tsx",
+      "packages/ui/src/components/tabs/tabs.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/tabs.slint"]
+  },
+  "story": "components/tabs",
   "description": "Row of tabs with one active panel. Items from the `items` model; panels are the item content or the caller's children. Slint: content-tabs.slint exports Tabs, tabs.slint has TabStrip (closable, draggable, pinned tabs are native tab-bar features and move to TabBar, review O-11).",
   "props": [
     {
@@ -145,7 +153,6 @@
       "default": ""
     }
   ],
-  "parts": [],
   "theme": {
     "slots": [
       "root",

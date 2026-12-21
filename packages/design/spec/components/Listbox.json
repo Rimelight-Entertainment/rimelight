@@ -6,6 +6,14 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/listbox/RLListbox.tsx",
+      "packages/ui/src/components/listbox/listbox.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/listbox.slint"]
+  },
+  "story": "components/listbox",
   "description": "Vertical list of selectable rows that scrolls. Web: a stub (theme only). Slint: list.slint `List` (virtualised, keyboard, multi-select with modifiers). Rename to Listbox on both sides (review O-13).",
   "props": [
     {

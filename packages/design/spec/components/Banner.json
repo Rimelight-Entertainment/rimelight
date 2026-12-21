@@ -6,6 +6,14 @@
     "slint": true
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/banner/RLBanner.tsx",
+      "packages/ui/src/components/banner/banner.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/banner.slint"]
+  },
+  "story": "components/banner",
   "description": "Full-width strip with a message and optional actions, dismissible. Inline in the page; placement (sticky, fixed, hide on scroll) belongs to the app shell. Slint: banner.slint.",
   "props": [
     {
@@ -208,8 +216,8 @@
       "description": "An action button was pressed."
     }
   ],
-  "controlled": [],
-  "parts": [],
+  "controlled": null,
+  "parts": null,
   "strings": ["banner.close"],
   "theme": {
     "slots": [

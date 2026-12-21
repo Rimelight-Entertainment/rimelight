@@ -6,6 +6,14 @@
     "slint": true
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/scroll-area/RLScrollArea.tsx",
+      "packages/ui/src/components/scroll-area/scroll-area.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/scroll-area.slint"]
+  },
+  "story": "components/scroll-area",
   "description": "Scrolling region with overlay scrollbars. Slint: scroll-area.slint ScrollArea over the shared ScrollView (the compile check enforces it).",
   "props": [
     {
@@ -35,16 +43,15 @@
       "description": "Accessible name of the region."
     }
   ],
-  "model": [],
   "slots": [
     {
       "name": "children",
       "description": "Scrolled content."
     }
   ],
-  "events": [],
-  "controlled": [],
-  "parts": [],
+  "events": null,
+  "controlled": null,
+  "parts": null,
   "theme": {
     "slots": ["root", "viewport", "scrollbar", "thumb"],
     "base": {

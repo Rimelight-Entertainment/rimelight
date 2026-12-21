@@ -6,6 +6,14 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/gamepad/RLGamepad.tsx",
+      "packages/ui/src/components/gamepad/gamepad.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/gamepad.slint"]
+  },
+  "story": "components/gamepad",
   "description": "Web-only controller diagram.",
   "props": [
     {
@@ -37,9 +45,36 @@
       "description": "Background color rendered behind the gamepad body."
     }
   ],
-  "slots": [],
-  "events": [],
-  "controlled": [],
+  "model": [
+    {
+      "name": "GamepadHighlightGroup",
+      "fields": [
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Legend text for the group. Omit to colour the buttons without adding a legend item."
+        },
+        {
+          "name": "buttons",
+          "type": {
+            "list": "string"
+          },
+          "description": "Button ids in the group (e.g. \"A\", \"DPadUp\").",
+          "required": true
+        },
+        {
+          "name": "color",
+          "type": "string",
+          "description": "Fill colour for the group's buttons and its legend dot.",
+          "required": true
+        }
+      ]
+    }
+  ],
+  "slots": null,
+  "events": null,
+  "controlled": null,
+  "parts": null,
   "theme": {
     "slots": [
       "root",
@@ -84,31 +119,5 @@
   "seed": {
     "slintProps": [],
     "notes": "Web-only controller diagram."
-  },
-  "model": [
-    {
-      "name": "GamepadHighlightGroup",
-      "fields": [
-        {
-          "name": "label",
-          "type": "string",
-          "description": "Legend text for the group. Omit to colour the buttons without adding a legend item."
-        },
-        {
-          "name": "buttons",
-          "type": {
-            "list": "string"
-          },
-          "description": "Button ids in the group (e.g. \"A\", \"DPadUp\").",
-          "required": true
-        },
-        {
-          "name": "color",
-          "type": "string",
-          "description": "Fill colour for the group's buttons and its legend dot.",
-          "required": true
-        }
-      ]
-    }
-  ]
+  }
 }

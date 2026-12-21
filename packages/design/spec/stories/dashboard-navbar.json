@@ -1,0 +1,18 @@
+{
+  "id": "components/dashboard-navbar",
+  "title": "DashboardNavbar",
+  "component": "DashboardNavbar",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        {
+          "layout": "column",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

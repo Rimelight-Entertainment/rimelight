@@ -6,6 +6,14 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/color-slider/RLColorSlider.tsx",
+      "packages/ui/src/components/color-slider/color-slider.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/color-slider.slint"]
+  },
+  "story": "components/color-slider",
   "description": "Web-only channel slider.",
   "props": [
     {
@@ -75,7 +83,7 @@
       "tsType": "string | undefined"
     }
   ],
-  "slots": [],
+  "slots": null,
   "events": [
     {
       "name": "updateValue",
@@ -105,6 +113,7 @@
       "default": null
     }
   ],
+  "parts": null,
   "theme": {
     "slots": ["root", "track", "thumb"],
     "base": {

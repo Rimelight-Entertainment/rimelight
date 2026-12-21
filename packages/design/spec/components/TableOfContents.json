@@ -6,6 +6,14 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/table-of-contents/RLTableOfContents.tsx",
+      "packages/ui/src/components/table-of-contents/table-of-contents.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/table-of-contents.slint"]
+  },
+  "story": "components/table-of-contents",
   "description": "Web-only heading index.",
   "props": [
     {
@@ -30,9 +38,34 @@
       "description": "Render as a collapsible dropdown (`<details>`/`<summary>`) with a scrollable list and a built-in bottom gap. Intended for small-screen / mobile contexts."
     }
   ],
-  "slots": [],
-  "events": [],
-  "controlled": [],
+  "model": [
+    {
+      "name": "TableOfContentsHeading",
+      "fields": [
+        {
+          "name": "depth",
+          "type": "int",
+          "description": "Heading level, 1 to 6.",
+          "required": true
+        },
+        {
+          "name": "slug",
+          "type": "string",
+          "description": "Anchor id of the heading.",
+          "required": true
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "description": "Heading text.",
+          "required": true
+        }
+      ]
+    }
+  ],
+  "slots": null,
+  "controlled": null,
+  "parts": null,
   "theme": {
     "slots": [
       "root",
@@ -85,30 +118,5 @@
   "seed": {
     "slintProps": [],
     "notes": "Web-only heading index."
-  },
-  "model": [
-    {
-      "name": "TableOfContentsHeading",
-      "fields": [
-        {
-          "name": "depth",
-          "type": "int",
-          "description": "Heading level, 1 to 6.",
-          "required": true
-        },
-        {
-          "name": "slug",
-          "type": "string",
-          "description": "Anchor id of the heading.",
-          "required": true
-        },
-        {
-          "name": "text",
-          "type": "string",
-          "description": "Heading text.",
-          "required": true
-        }
-      ]
-    }
-  ]
+  }
 }

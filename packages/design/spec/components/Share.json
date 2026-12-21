@@ -6,11 +6,15 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/share/RLShare.tsx",
+      "packages/ui/src/components/share/share.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/share.slint"]
+  },
+  "story": "components/share",
   "description": "Web share button; no typed props in the types file.",
-  "props": [],
-  "slots": [],
-  "events": [],
-  "controlled": [],
   "theme": {
     "slots": ["root"],
     "base": {},

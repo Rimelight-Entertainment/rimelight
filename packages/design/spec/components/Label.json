@@ -6,6 +6,14 @@
     "slint": true
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/label/RLLabel.tsx",
+      "packages/ui/src/components/label/label.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/label.slint"]
+  },
+  "story": "components/label",
   "description": "A text label bound to a form control by id.",
   "guidance": "Use Label for text that names a form control. Set `for` to the control's id so the name reaches assistive tech. A field with its own label should use FormField or the control's label prop instead of a bare Label.",
   "props": [
@@ -43,7 +51,6 @@
       "description": "Per-slot class overrides, merged over the theme. On Slint, the `LabelUi` struct of strings, one per theme slot."
     }
   ],
-  "model": [],
   "slots": [
     {
       "name": "children",
@@ -51,9 +58,9 @@
       "slintProp": "text"
     }
   ],
-  "events": [],
-  "controlled": [],
-  "parts": [],
+  "events": null,
+  "controlled": null,
+  "parts": null,
   "a11y": {
     "role": "none; the native label element names its control",
     "label": "The label text is the control's accessible name, linked by `for`.",

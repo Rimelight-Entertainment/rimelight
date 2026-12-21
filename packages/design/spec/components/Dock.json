@@ -6,11 +6,15 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/dock/RLDock.tsx",
+      "packages/ui/src/components/dock/dock.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/dock.slint"]
+  },
+  "story": "components/dock",
   "description": "Web-only macOS-style dock.",
-  "props": [],
-  "slots": [],
-  "events": [],
-  "controlled": [],
   "theme": {
     "slots": ["root"],
     "base": {},

@@ -6,6 +6,14 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/footer/RLFooter.tsx",
+      "packages/ui/src/components/footer/footer.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/footer.slint"]
+  },
+  "story": "components/footer",
   "description": "Web-only site footer.",
   "props": [
     {
@@ -29,8 +37,9 @@
       "description": "Content rendered in the trailing area."
     }
   ],
-  "events": [],
-  "controlled": [],
+  "events": null,
+  "controlled": null,
+  "parts": null,
   "theme": {
     "slots": ["root", "container", "leading", "center", "trailing"],
     "base": {

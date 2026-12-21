@@ -6,6 +6,14 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/file-upload/RLFileUpload.tsx",
+      "packages/ui/src/components/file-upload/file-upload.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/file-upload.slint"]
+  },
+  "story": "components/file-upload",
   "description": "Web-only dropzone.",
   "props": [
     {
@@ -69,7 +77,8 @@
       "description": "Called with the selected or dropped files whenever the selection changes."
     }
   ],
-  "controlled": [],
+  "controlled": null,
+  "parts": null,
   "theme": {
     "slots": [
       "root",

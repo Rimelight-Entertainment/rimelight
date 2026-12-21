@@ -6,8 +6,15 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/quote/RLQuote.tsx",
+      "packages/ui/src/components/quote/quote.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/quote.slint"]
+  },
+  "story": "components/quote",
   "description": "Web-only testimonial.",
-  "props": [],
   "slots": [
     {
       "name": "quote",
@@ -18,8 +25,6 @@
       "description": "Attribution rendered below the quote as a `figcaption`. Not rendered when omitted."
     }
   ],
-  "events": [],
-  "controlled": [],
   "theme": {
     "slots": ["root", "icon", "quote", "caption"],
     "base": {

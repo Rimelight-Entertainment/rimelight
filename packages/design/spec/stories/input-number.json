@@ -1,0 +1,19 @@
+{
+  "id": "components/input-number",
+  "title": "InputNumber",
+  "component": "InputNumber",
+  "slintMarkup": "hand-written",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        {
+          "layout": "column",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

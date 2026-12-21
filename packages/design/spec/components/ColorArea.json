@@ -6,6 +6,14 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/color-area/RLColorArea.tsx",
+      "packages/ui/src/components/color-area/color-area.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/color-area.slint"]
+  },
+  "story": "components/color-area",
   "description": "Web-only two-axis colour pad.",
   "props": [
     {
@@ -74,7 +82,7 @@
       "tsType": "string | undefined"
     }
   ],
-  "slots": [],
+  "slots": null,
   "events": [
     {
       "name": "updateValue",
@@ -104,6 +112,7 @@
       "default": null
     }
   ],
+  "parts": null,
   "theme": {
     "slots": ["root", "area", "thumb"],
     "base": {

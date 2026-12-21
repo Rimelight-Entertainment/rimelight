@@ -6,6 +6,14 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/dashboard-sidebar-collapse/RLDashboardSidebarCollapse.tsx",
+      "packages/ui/src/components/dashboard-sidebar-collapse/dashboard-sidebar-collapse.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/dashboard-sidebar-collapse.slint"]
+  },
+  "story": "components/dashboard-sidebar-collapse",
   "description": "",
   "props": [
     {
@@ -15,9 +23,9 @@
       "description": "Icon name shown on the collapse button."
     }
   ],
-  "slots": [],
-  "events": [],
-  "controlled": [],
+  "events": null,
+  "controlled": null,
+  "parts": null,
   "theme": {
     "slots": ["root", "icon", "collapsedIcon"],
     "base": {

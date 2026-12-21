@@ -6,6 +6,14 @@
     "slint": true
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/checkbox/RLCheckbox.tsx",
+      "packages/ui/src/components/checkbox/checkbox.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/checkbox.slint"]
+  },
+  "story": "components/checkbox",
   "description": "A checkbox with optional label and description. `checked` is one controlled value: unchecked, checked or indeterminate.",
   "props": [
     {
@@ -129,7 +137,6 @@
       "description": "Per-slot class overrides, merged over the theme. On Slint, the `CheckboxUi` struct of strings, one per theme slot."
     }
   ],
-  "model": [],
   "slots": [
     {
       "name": "label",
@@ -154,7 +161,7 @@
       "default": "unchecked"
     }
   ],
-  "parts": [],
+  "parts": null,
   "strings": [],
   "theme": {
     "slots": [

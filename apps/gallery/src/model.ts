@@ -135,8 +135,6 @@ export interface Entry {
   section: string;
   component?: string;
   variants: VariantSpec[];
-  /** True when the component has no story yet: the page shows its API and status only. */
-  apiOnly?: boolean;
 }
 
 const FOUNDATION_VARIANT: VariantSpec = {
@@ -179,7 +177,6 @@ export const ENTRIES: Entry[] = DOCS.routes.map((route): Entry => {
     variants: [FOUNDATION_VARIANT],
   };
   if (component) entry.component = component.name;
-  if (route.section === "components") entry.apiOnly = true;
   return entry;
 });
 

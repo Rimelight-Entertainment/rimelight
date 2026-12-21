@@ -1,0 +1,18 @@
+{
+  "id": "components/prev-next",
+  "title": "PrevNext",
+  "component": "PrevNext",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        {
+          "layout": "column",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "components/chat-prompt-submit",
+  "title": "ChatPromptSubmit",
+  "component": "ChatPromptSubmit",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        {
+          "layout": "column",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

@@ -6,6 +6,14 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/input-time/RLInputTime.tsx",
+      "packages/ui/src/components/input-time/input-time.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/input-time.slint"]
+  },
+  "story": "components/input-time",
   "description": "A time-of-day field (HH:MM, 24-hour). Folds TimePicker.",
   "props": [
     {
@@ -75,8 +83,7 @@
       "description": "Accessible name."
     }
   ],
-  "model": [],
-  "slots": [],
+  "slots": null,
   "events": [
     {
       "name": "updateValue",
@@ -91,7 +98,7 @@
       "default": ""
     }
   ],
-  "parts": [],
+  "parts": null,
   "strings": [],
   "theme": {
     "slots": ["root", "input"],

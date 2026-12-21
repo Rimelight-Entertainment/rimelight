@@ -6,6 +6,14 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/navigation-menu/RLNavigationMenu.tsx",
+      "packages/ui/src/components/navigation-menu/navigation-menu.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/navigation-menu.slint"]
+  },
+  "story": "components/navigation-menu",
   "description": "Site navigation with links and optional mega-menu panels. Slint has no implementation yet. Replaces the web `panels` render map with one `panel` slot (review O-14).",
   "props": [
     {
@@ -108,8 +116,7 @@
       "description": "A link was chosen."
     }
   ],
-  "controlled": [],
-  "parts": [],
+  "controlled": null,
   "theme": {
     "slots": [
       "root",

@@ -1,0 +1,18 @@
+{
+  "id": "components/layout-grid",
+  "title": "LayoutGrid",
+  "component": "LayoutGrid",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        {
+          "layout": "column",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

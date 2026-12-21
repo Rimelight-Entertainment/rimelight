@@ -6,6 +6,14 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/browser-mockup/RLBrowserMockup.tsx",
+      "packages/ui/src/components/browser-mockup/browser-mockup.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/browser-mockup.slint"]
+  },
+  "story": "components/browser-mockup",
   "description": "Web-only device frame.",
   "props": [
     {
@@ -111,8 +119,9 @@
       "description": "Custom content rendered at the end of the header."
     }
   ],
-  "events": [],
-  "controlled": [],
+  "events": null,
+  "controlled": null,
+  "parts": null,
   "theme": {
     "slots": [
       "root",

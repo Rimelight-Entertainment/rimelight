@@ -6,12 +6,15 @@
     "slint": true
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/shortcuts-dialog/RLShortcutsDialog.tsx",
+      "packages/ui/src/components/shortcuts-dialog/shortcuts-dialog.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/shortcuts-dialog.slint"]
+  },
+  "story": "components/shortcuts-dialog",
   "description": "Media ShortcutsCtl is a global helper for this dialog, not a component.",
-  "props": [],
-  "slots": [],
-  "events": [],
-  "controlled": [],
-  "theme": null,
   "seed": {
     "slintProps": ["title", "label", "keys", "mac-keys", "other-keys", "has-other", "planned"],
     "notes": "Media ShortcutsCtl is a global helper for this dialog, not a component."

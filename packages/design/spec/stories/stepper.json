@@ -1,0 +1,19 @@
+{
+  "id": "components/stepper",
+  "title": "Stepper",
+  "component": "Stepper",
+  "slintMarkup": "hand-written",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        {
+          "layout": "column",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "components/field-group",
+  "title": "FieldGroup",
+  "component": "FieldGroup",
+  "slintMarkup": "hand-written",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        {
+          "layout": "column",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

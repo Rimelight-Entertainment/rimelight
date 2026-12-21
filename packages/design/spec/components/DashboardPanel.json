@@ -6,6 +6,14 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/dashboard-panel/RLDashboardPanel.tsx",
+      "packages/ui/src/components/dashboard-panel/dashboard-panel.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/dashboard-panel.slint"]
+  },
+  "story": "components/dashboard-panel",
   "description": "",
   "props": [
     {
@@ -33,8 +41,8 @@
       "description": "Replaces the default drag handle. Only rendered when `resizable` is set."
     }
   ],
-  "events": [],
-  "controlled": [],
+  "controlled": null,
+  "parts": null,
   "theme": {
     "slots": ["root", "header", "body", "footer", "handle", "grip"],
     "base": {

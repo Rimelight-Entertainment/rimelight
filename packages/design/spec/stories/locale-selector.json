@@ -1,0 +1,18 @@
+{
+  "id": "components/locale-selector",
+  "title": "LocaleSelector",
+  "component": "LocaleSelector",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        {
+          "layout": "column",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

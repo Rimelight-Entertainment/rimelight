@@ -1,0 +1,19 @@
+{
+  "id": "components/status-dot",
+  "title": "StatusDot",
+  "component": "StatusDot",
+  "slintMarkup": "hand-written",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        {
+          "layout": "column",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

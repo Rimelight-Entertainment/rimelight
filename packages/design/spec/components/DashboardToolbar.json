@@ -6,8 +6,15 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/dashboard-toolbar/RLDashboardToolbar.tsx",
+      "packages/ui/src/components/dashboard-toolbar/dashboard-toolbar.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/dashboard-toolbar.slint"]
+  },
+  "story": "components/dashboard-toolbar",
   "description": "",
-  "props": [],
   "slots": [
     {
       "name": "leading",
@@ -18,8 +25,6 @@
       "description": "Content of the trailing region (end edge). Used when `children` is not provided."
     }
   ],
-  "events": [],
-  "controlled": [],
   "theme": {
     "slots": ["root", "leading", "trailing"],
     "base": {

@@ -1,0 +1,19 @@
+{
+  "id": "components/breadcrumb",
+  "title": "Breadcrumb",
+  "component": "Breadcrumb",
+  "slintMarkup": "hand-written",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        {
+          "layout": "column",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

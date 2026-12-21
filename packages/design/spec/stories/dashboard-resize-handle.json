@@ -1,0 +1,18 @@
+{
+  "id": "components/dashboard-resize-handle",
+  "title": "DashboardResizeHandle",
+  "component": "DashboardResizeHandle",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        {
+          "layout": "column",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

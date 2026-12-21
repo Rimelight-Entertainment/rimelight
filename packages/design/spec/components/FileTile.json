@@ -6,12 +6,15 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/file-tile/RLFileTile.tsx",
+      "packages/ui/src/components/file-tile/file-tile.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/file-tile.slint"]
+  },
+  "story": "components/file-tile",
   "description": "Slint AttachmentTile and Media FileKindTile are file tiles; Slint also has a grid (see AttachmentGrid).",
-  "props": [],
-  "slots": [],
-  "events": [],
-  "controlled": [],
-  "theme": null,
   "seed": {
     "slintProps": ["item", "tile-width"],
     "notes": "Slint AttachmentTile and Media FileKindTile are file tiles; Slint also has a grid (see AttachmentGrid). The Slint FileKindTile (WS4 ST4.2) is in tile.slint, with top-colour and bottom-colour overridable (defaults from the extension-file-kind tokens and palette ramps)."

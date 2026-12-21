@@ -6,6 +6,14 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/splitter/RLSplitter.tsx",
+      "packages/ui/src/components/splitter/splitter.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/splitter.slint"]
+  },
+  "story": "components/splitter",
   "description": "Resizable panels separated by drag handles, with min and max sizes, collapsible panels and keyboard resizing. Slint: ResizablePanel covers one edge; the two-pane SplitPane in the shell is the same feature and merges into Splitter.",
   "props": [
     {

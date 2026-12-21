@@ -6,6 +6,14 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/video/RLVideo.tsx",
+      "packages/ui/src/components/video/video.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/video.slint"]
+  },
+  "story": "components/video",
   "description": "Web-only video player.",
   "props": [
     {
@@ -43,8 +51,9 @@
       "description": "Custom transcript content. Rendered below the player. Takes precedence over `children`."
     }
   ],
-  "events": [],
-  "controlled": [],
+  "events": null,
+  "controlled": null,
+  "parts": null,
   "theme": {
     "slots": ["root", "trigger", "image", "icon", "iframe", "transcript"],
     "base": {

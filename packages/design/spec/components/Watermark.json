@@ -6,11 +6,15 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/watermark/RLWatermark.tsx",
+      "packages/ui/src/components/watermark/watermark.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/watermark.slint"]
+  },
+  "story": "components/watermark",
   "description": "Web-only.",
-  "props": [],
-  "slots": [],
-  "events": [],
-  "controlled": [],
   "theme": {
     "slots": ["root"],
     "base": {},

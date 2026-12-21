@@ -1,0 +1,18 @@
+{
+  "id": "components/settings-row",
+  "title": "SettingsRow",
+  "component": "SettingsRow",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        {
+          "layout": "column",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

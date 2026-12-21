@@ -6,6 +6,14 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/grid/RLGrid.tsx",
+      "packages/ui/src/components/grid/grid.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/grid.slint"]
+  },
+  "story": "components/grid",
   "description": "Web grid folder is merged here.",
   "props": [
     {
@@ -30,9 +38,9 @@
       "description": ""
     }
   ],
-  "slots": [],
-  "events": [],
-  "controlled": [],
+  "events": null,
+  "controlled": null,
+  "parts": null,
   "theme": {
     "slots": ["root", "cell"],
     "base": {

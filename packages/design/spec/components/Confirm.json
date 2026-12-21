@@ -6,6 +6,14 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/confirm/RLConfirm.tsx",
+      "packages/ui/src/components/confirm/confirm.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/modal.slint"]
+  },
+  "story": "components/confirm",
   "description": "Preset of Modal for a yes or no question. Its text is fixed anatomy (title and description in the ModalHeader, and two buttons in the ModalFooter), so it takes string props; a custom body is a Modal composed from the parts. Slint: components/modal.slint Confirm.",
   "props": [
     {
@@ -122,7 +130,6 @@
       "reason": "Native popups are clipped to the window; the web covers the viewport."
     }
   ],
-  "model": [],
   "slots": [
     {
       "name": "trigger",
@@ -163,7 +170,6 @@
       "default": false
     }
   ],
-  "parts": [],
   "theme": {
     "slots": ["root", "actions", "cancelButton", "actionButton"],
     "base": {

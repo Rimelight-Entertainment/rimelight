@@ -6,6 +6,14 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/compare/RLCompare.tsx",
+      "packages/ui/src/components/compare/compare.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/compare.slint"]
+  },
+  "story": "components/compare",
   "description": "Web-only before and after slider.",
   "props": [
     {
@@ -195,6 +203,7 @@
       "default": 50
     }
   ],
+  "parts": null,
   "theme": {
     "slots": [
       "root",

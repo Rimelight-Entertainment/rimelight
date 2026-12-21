@@ -6,11 +6,15 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/page-body/RLPageBody.tsx",
+      "packages/ui/src/components/page-body/page-body.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/page-body.slint"]
+  },
+  "story": "components/page-body",
   "description": "",
-  "props": [],
-  "slots": [],
-  "events": [],
-  "controlled": [],
   "theme": {
     "slots": ["root"],
     "base": {},

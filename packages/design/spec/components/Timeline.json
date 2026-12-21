@@ -6,6 +6,14 @@
     "slint": true
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/timeline/RLTimeline.tsx",
+      "packages/ui/src/components/timeline/timeline.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/timeline.slint"]
+  },
+  "story": "components/timeline",
   "description": "Dated entries in order, with an active entry; entries before it show as complete. Items from a model. Slint: timeline.slint.",
   "props": [
     {
@@ -114,9 +122,6 @@
       "part": "TimelineItem"
     }
   ],
-  "events": [],
-  "controlled": [],
-  "parts": [],
   "theme": {
     "slots": [
       "root",

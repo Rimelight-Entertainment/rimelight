@@ -6,6 +6,14 @@
     "slint": true
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/switch/RLSwitch.tsx",
+      "packages/ui/src/components/switch/switch.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/switch.slint"]
+  },
+  "story": "components/switch",
   "description": "An on/off toggle with optional label and description.",
   "props": [
     {
@@ -77,8 +85,7 @@
       "description": "Per-slot class overrides, merged over the theme. On Slint, the `SwitchUi` struct of strings, one per theme slot."
     }
   ],
-  "model": [],
-  "slots": [],
+  "slots": null,
   "events": [
     {
       "name": "updateChecked",
@@ -93,7 +100,7 @@
       "default": false
     }
   ],
-  "parts": [],
+  "parts": null,
   "strings": [],
   "theme": {
     "slots": ["root", "input", "track", "thumb", "label"],

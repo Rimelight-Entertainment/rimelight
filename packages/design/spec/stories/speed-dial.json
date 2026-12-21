@@ -1,0 +1,18 @@
+{
+  "id": "components/speed-dial",
+  "title": "SpeedDial",
+  "component": "SpeedDial",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        {
+          "layout": "column",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

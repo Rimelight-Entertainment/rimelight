@@ -6,12 +6,15 @@
     "slint": true
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/toolbar/RLToolbar.tsx",
+      "packages/ui/src/components/toolbar/toolbar.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/toolbar.slint"]
+  },
+  "story": "components/toolbar",
   "description": "Web is a slot container; Slint is roving-focus items with icon labels.",
-  "props": [],
-  "slots": [],
-  "events": [],
-  "controlled": [],
-  "theme": null,
   "seed": {
     "slintProps": ["items", "focus-index", "accessible-name", "forced-state"],
     "notes": "Web is a slot container; Slint is roving-focus items with icon labels. The children-based bar (left and right split with a spacer) is ToolbarRow in the same Slint file; Media uses ToolbarRow from rimelight_ui."

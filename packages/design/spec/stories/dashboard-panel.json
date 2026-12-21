@@ -1,0 +1,18 @@
+{
+  "id": "components/dashboard-panel",
+  "title": "DashboardPanel",
+  "component": "DashboardPanel",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        {
+          "layout": "column",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

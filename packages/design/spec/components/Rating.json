@@ -6,11 +6,15 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/rating/RLRating.tsx",
+      "packages/ui/src/components/rating/rating.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/rating.slint"]
+  },
+  "story": "components/rating",
   "description": "Web merges the rating folder and input-rating.",
-  "props": [],
-  "slots": [],
-  "events": [],
-  "controlled": [],
   "theme": {
     "slots": ["root"],
     "base": {},

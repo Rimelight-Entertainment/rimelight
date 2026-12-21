@@ -6,6 +6,14 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/keyboard/RLKeyboard.tsx",
+      "packages/ui/src/components/keyboard/keyboard.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/keyboard.slint"]
+  },
+  "story": "components/keyboard",
   "description": "Web-only on-screen keyboard diagram.",
   "props": [
     {
@@ -71,9 +79,35 @@
       "description": "Fill color of the diagram background. `transparent` hides it."
     }
   ],
-  "slots": [],
-  "events": [],
-  "controlled": [],
+  "model": [
+    {
+      "name": "KeyboardHighlightGroup",
+      "fields": [
+        {
+          "name": "keys",
+          "type": {
+            "list": "string"
+          },
+          "description": "Key ids in the group.",
+          "required": true
+        },
+        {
+          "name": "color",
+          "type": "string",
+          "description": "Fill colour for the group's keys."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Legend text for the group."
+        }
+      ]
+    }
+  ],
+  "slots": null,
+  "events": null,
+  "controlled": null,
+  "parts": null,
   "theme": {
     "slots": [
       "root",
@@ -117,30 +151,5 @@
   "seed": {
     "slintProps": [],
     "notes": "Web-only on-screen keyboard diagram."
-  },
-  "model": [
-    {
-      "name": "KeyboardHighlightGroup",
-      "fields": [
-        {
-          "name": "keys",
-          "type": {
-            "list": "string"
-          },
-          "description": "Key ids in the group.",
-          "required": true
-        },
-        {
-          "name": "color",
-          "type": "string",
-          "description": "Fill colour for the group's keys."
-        },
-        {
-          "name": "label",
-          "type": "string",
-          "description": "Legend text for the group."
-        }
-      ]
-    }
-  ]
+  }
 }

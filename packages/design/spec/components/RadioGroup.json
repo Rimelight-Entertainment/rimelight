@@ -6,6 +6,14 @@
     "slint": true
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/radio-group/RLRadioGroup.tsx",
+      "packages/ui/src/components/radio-group/radio-group.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/radio-group.slint"]
+  },
+  "story": "components/radio-group",
   "description": "A set of mutually exclusive options.",
   "props": [
     {
@@ -86,7 +94,7 @@
       ]
     }
   ],
-  "slots": [],
+  "slots": null,
   "events": [
     {
       "name": "updateValue",
@@ -101,7 +109,7 @@
       "default": ""
     }
   ],
-  "parts": [],
+  "parts": null,
   "strings": [],
   "theme": {
     "slots": ["root", "item", "input", "control", "indicator", "body", "label", "description"],

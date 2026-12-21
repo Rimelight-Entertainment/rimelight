@@ -1,0 +1,18 @@
+{
+  "id": "components/dashboard-sidebar-toggle",
+  "title": "DashboardSidebarToggle",
+  "component": "DashboardSidebarToggle",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        {
+          "layout": "column",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

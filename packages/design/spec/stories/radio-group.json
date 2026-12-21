@@ -1,0 +1,19 @@
+{
+  "id": "components/radio-group",
+  "title": "RadioGroup",
+  "component": "RadioGroup",
+  "slintMarkup": "hand-written",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        {
+          "layout": "column",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

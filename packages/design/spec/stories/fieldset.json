@@ -1,0 +1,18 @@
+{
+  "id": "components/fieldset",
+  "title": "Fieldset",
+  "component": "Fieldset",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        {
+          "layout": "column",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

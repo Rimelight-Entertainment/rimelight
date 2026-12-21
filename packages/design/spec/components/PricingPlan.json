@@ -6,11 +6,15 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/pricing-plan/RLPricingPlan.tsx",
+      "packages/ui/src/components/pricing-plan/pricing-plan.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/pricing-plan.slint"]
+  },
+  "story": "components/pricing-plan",
   "description": "Web-only single plan card.",
-  "props": [],
-  "slots": [],
-  "events": [],
-  "controlled": [],
   "theme": {
     "slots": ["root"],
     "base": {},

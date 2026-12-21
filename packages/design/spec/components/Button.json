@@ -6,6 +6,14 @@
     "slint": true
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/button/RLButton.tsx",
+      "packages/ui/src/components/button/button.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/button.slint"]
+  },
+  "story": "components/button",
   "description": "A clickable control. Renders a `<button>`, or an `<a>` when `href` is set. Icon-only button: `icon` with no `label`, which requires `tooltip` (replaces IconButton, D9). A labelled button uses `leadingIcon` or `trailingIcon`. A corner indicator is not a Button prop; it is Avatar's `indicator`.",
   "guidance": "Use Button for an action (save, submit, open a dialog) and Link for navigation inside text. A button with `href` renders a link in button shape. Use one `solid` button per group as the primary action. An icon-only button needs `tooltip` so its purpose is visible on hover and focus. Do not put a Button inside another interactive element.",
   "props": [
@@ -77,7 +85,14 @@
     },
     {
       "name": "avatar",
-      "type": { "union": ["string", { "props": "Avatar" }] },
+      "type": {
+        "union": [
+          "string",
+          {
+            "props": "Avatar"
+          }
+        ]
+      },
       "default": "",
       "description": "Image URL shown before the label, or an Avatar object on the web. Slint takes the image URL."
     },
@@ -188,7 +203,9 @@
     },
     {
       "name": "localize",
-      "type": { "union": ["bool", "string"] },
+      "type": {
+        "union": ["bool", "string"]
+      },
       "default": true,
       "description": "Prefixes internal hrefs with the current locale. Pass a locale code to link to that locale instead, or false to leave the href as-is.",
       "platforms": ["web"],
@@ -277,7 +294,6 @@
       "reason": "DOM tag; no meaning outside the DOM."
     }
   ],
-  "model": [],
   "slots": [
     {
       "name": "children",
@@ -299,8 +315,8 @@
       "description": "Fires when the button is activated (not while disabled or loading)."
     }
   ],
-  "controlled": [],
-  "parts": [],
+  "controlled": null,
+  "parts": null,
   "a11y": {
     "role": "button, or link when href is set",
     "label": "label, children, or ariaLabel. An icon-only button needs ariaLabel or tooltip.",

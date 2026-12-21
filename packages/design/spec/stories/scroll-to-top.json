@@ -1,0 +1,18 @@
+{
+  "id": "components/scroll-to-top",
+  "title": "ScrollToTop",
+  "component": "ScrollToTop",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        {
+          "layout": "column",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

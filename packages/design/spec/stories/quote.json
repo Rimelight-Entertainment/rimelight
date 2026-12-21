@@ -1,0 +1,18 @@
+{
+  "id": "components/quote",
+  "title": "Quote",
+  "component": "Quote",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        {
+          "layout": "column",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

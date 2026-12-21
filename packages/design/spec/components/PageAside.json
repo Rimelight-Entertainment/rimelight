@@ -6,11 +6,15 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/page-aside/RLPageAside.tsx",
+      "packages/ui/src/components/page-aside/page-aside.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/page-aside.slint"]
+  },
+  "story": "components/page-aside",
   "description": "",
-  "props": [],
-  "slots": [],
-  "events": [],
-  "controlled": [],
   "theme": {
     "slots": ["root"],
     "base": {},

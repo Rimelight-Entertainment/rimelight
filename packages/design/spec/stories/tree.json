@@ -1,0 +1,19 @@
+{
+  "id": "components/tree",
+  "title": "Tree",
+  "component": "Tree",
+  "slintMarkup": "hand-written",
+  "variants": [
+    {
+      "id": "default",
+      "title": "Default",
+      "afterRender": "none",
+      "tree": [
+        {
+          "layout": "column",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

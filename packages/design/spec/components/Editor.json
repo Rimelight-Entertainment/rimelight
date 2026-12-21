@@ -6,11 +6,15 @@
     "slint": false
   },
   "excluded": null,
+  "files": {
+    "web": [
+      "packages/ui/src/components/editor/RLEditor.tsx",
+      "packages/ui/src/components/editor/editor.types.ts"
+    ],
+    "slint": ["packages/ui/rimelight_ui/ui/components/editor.slint"]
+  },
+  "story": "components/editor",
   "description": "Rich text editor. Web is done; a Slint twin is not done.",
-  "props": [],
-  "slots": [],
-  "events": [],
-  "controlled": [],
   "theme": {
     "slots": ["root"],
     "base": {},
