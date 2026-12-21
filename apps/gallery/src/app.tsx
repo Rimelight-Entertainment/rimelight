@@ -5,6 +5,7 @@ import { RLCheckbox } from "@rimelight/ui/components/checkbox/RLCheckbox.tsx";
 import { RLHeader } from "@rimelight/ui/components/header/RLHeader.tsx";
 import { RLInput } from "@rimelight/ui/components/input/RLInput.tsx";
 import { RLLabel } from "@rimelight/ui/components/label/RLLabel.tsx";
+import { RLModal } from "@rimelight/ui/components/modal/RLModal.tsx";
 import { RLSelect } from "@rimelight/ui/components/select/RLSelect.tsx";
 import { RLSidebar } from "@rimelight/ui/components/sidebar/RLSidebar.tsx";
 import { RLSlider } from "@rimelight/ui/components/slider/RLSlider.tsx";
@@ -94,6 +95,8 @@ export default function App(props: AppProps) {
 
   const foundationSlug = () => entry().id.split("/")[1] ?? "";
 
+  const [aboutOpen, setAboutOpen] = createSignal(false);
+
   return (
     <div class="gallery">
       <RLHeader
@@ -145,8 +148,19 @@ export default function App(props: AppProps) {
               checked={state().motion === "reduced"}
               onUpdateChecked={(checked) => update({ motion: checked ? "reduced" : "full" })}
             />
+            <RLButton size="sm" variant="outline" onClick={() => setAboutOpen(true)}>
+              About
+            </RLButton>
           </div>
         }
+      />
+
+      <RLModal
+        title="Rimelight"
+        description="Version 0.1.0"
+        size="sm"
+        open={aboutOpen()}
+        onUpdateOpen={setAboutOpen}
       />
 
       <div class="gallery-body">

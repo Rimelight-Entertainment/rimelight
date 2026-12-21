@@ -604,7 +604,7 @@ same URL-state names (5.2), so the same story can be opened in each, next to eac
 runs in a browser, and nothing renders one gallery inside the other.
 
 **Routes (2026-12-21).** The library's routes are one list, written by `generate.ts` from the spec: `overview/coverage`,
-`overview/about`, the foundations pages (`ramps`, `roles`, `contrast`, `type`, `spacing`, `radius`, `shadows`, `motion`,
+the foundations pages (`ramps`, `roles`, `contrast`, `type`, `spacing`, `radius`, `shadows`, `motion`,
 `icons`) and `components/<spec-slug>` for every spec component. It is in `generated/docs.json` (`routes`, read by the web
 gallery) and `crate/src/stories_data.rs` (`ROUTES`, read by the native gallery, which fills every route that has no story
 yet with an empty page). Both galleries must list exactly these ids; a registry test on the native side checks it. A page may

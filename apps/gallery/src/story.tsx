@@ -298,7 +298,6 @@ export function StatusChip(props: { platform: keyof typeof PLATFORM_NAMES; statu
 
 interface ApiRow {
   name: string;
-  note: string;
   type: string;
   default: string;
   description: string;
@@ -307,13 +306,7 @@ interface ApiRow {
 interface ApiPage {
   id: string;
   name: string;
-  category: string;
-  tier: string;
-  web: string;
-  slint: string;
   description: string;
-  excluded: string;
-  notDone: string;
   props: ApiRow[];
   slots: ApiRow[];
   events: ApiRow[];
@@ -347,9 +340,6 @@ function ApiSection(props: { title: string; rows: ApiRow[]; columns: ("type" | "
               <tr>
                 <td>
                   <code>{row.name}</code>
-                  <Show when={row.note}>
-                    <div class="gallery-muted">{row.note}</div>
-                  </Show>
                 </td>
                 <Show when={props.columns.includes("type")}>
                   <td>
@@ -375,7 +365,6 @@ function ApiSection(props: { title: string; rows: ApiRow[]; columns: ("type" | "
 function ThemeSection(props: { theme: ApiTheme }) {
   const row = (name: string, type: string, description: string): ApiRow => ({
     name,
-    note: "",
     type,
     default: "",
     description,
@@ -427,20 +416,8 @@ export function ApiDocs(props: { name: () => string | undefined }) {
         <section class="gallery-api" aria-label={`${api.name} API`}>
           <header class="gallery-api-head">
             <h2 class="gallery-api-title">{api.name}</h2>
-            <StatusChip platform="web" status={api.web} />
-            <StatusChip platform="slint" status={api.slint} />
-            <Show when={api.tier}>
-              <span class="gallery-chip">{api.tier}</span>
-            </Show>
-            <span class="gallery-chip">{api.category}</span>
           </header>
           <p class="gallery-api-text">{api.description}</p>
-          <Show when={api.excluded}>
-            <p class="gallery-api-note">Excluded: {api.excluded}</p>
-          </Show>
-          <Show when={api.notDone}>
-            <p class="gallery-api-note">{api.notDone}</p>
-          </Show>
 
           <Show when={api.props.length > 0} fallback={<p class="gallery-muted">No props.</p>}>
             <ApiSection title="Props" rows={api.props} columns={["type", "default"]} />

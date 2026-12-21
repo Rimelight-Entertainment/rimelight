@@ -3467,7 +3467,6 @@ export interface GalleryRoute {
 
 const PAGE_ROUTES: GalleryRoute[] = [
   { id: "overview/coverage", title: "Coverage", section: "overview" },
-  { id: "overview/about", title: "About", section: "overview" },
   { id: "foundations/ramps", title: "Ramps", section: "foundations" },
   { id: "foundations/roles", title: "Roles", section: "foundations" },
   { id: "foundations/contrast", title: "Contrast", section: "foundations" },
@@ -3520,10 +3519,6 @@ function apiValueLabel(value: unknown): string {
   return typeof value === "string" ? value : JSON.stringify(value);
 }
 
-function apiPlatformsNote(platforms: string[] | undefined): string {
-  return platforms && platforms.length > 0 ? `${platforms.join(", ")} only` : "";
-}
-
 /**
  * A component's theme as display rows (the shape every API consumer renders): the slots, the base classes per
  * slot, the variant tables per value and slot, the compound variants per slot, and the default variant values.
@@ -3568,56 +3563,34 @@ function apiThemeOutput(theme: any, where: string) {
 
 export function apiOutput(docsText: string): string {
   const docs = JSON.parse(docsText) as { components: any[] };
-  const pages = docs.components.map((c) => {
-    const web: string = c.platforms.web;
-    const slint: string = c.platforms.slint;
-    const open = (p: string) => p !== "done" && p !== "excluded";
-    const notDone = [open(web) ? `web is ${web}` : "", open(slint) ? `Slint is ${slint}` : ""]
-      .filter(Boolean)
-      .join(", ");
-    return {
-      id: `components/${kebab(c.name)}`,
-      name: c.name,
-      category: c.category ?? "",
-      tier: c.tier === undefined || c.tier === null ? "" : `Tier ${c.tier}`,
-      web,
-      slint,
-      description: c.description ?? "",
-      excluded: c.excluded ? String(c.excluded) : "",
-      notDone:
-        web !== "done" || slint !== "done"
-          ? notDone
-            ? `Not done yet: ${notDone}.`
-            : "Not done yet: excluded on one platform."
-          : "",
-      props: (c.props ?? []).map((p: any) => ({
-        name: p.name,
-        note: apiPlatformsNote(p.platforms),
-        type: apiTypeLabel(p.type),
-        default: apiValueLabel(p.default),
-        description: p.description ?? "",
-      })),
-      slots: (c.slots ?? []).map((p: any) => ({
-        name: p.name,
-        note: apiPlatformsNote(p.platforms),
-        type: "",
-        default: "",
-        description: [p.description ?? "", p.reason ?? ""].filter(Boolean).join(" "),
-      })),
-      events: (c.events ?? []).map((p: any) => ({
-        name: p.name,
-        note: apiPlatformsNote(p.platforms),
-        type: `(${(p.args ?? []).map(apiArgLabel).join(", ")})`,
-        default: "",
-        description: p.description ?? "",
-      })),
-      controlled: (c.controlled ?? []).map((p: any) => `${p.prop} is set from ${p.event}`),
-      parts: c.parts ?? [],
-      tsx: c.snippets?.tsx ?? "",
-      slintCode: slint !== "excluded" ? (c.snippets?.slint ?? "") : "",
-      theme: apiThemeOutput(c.theme, c.name),
-    };
-  });
+  const pages = docs.components.map((c) => ({
+    id: `components/${kebab(c.name)}`,
+    name: c.name,
+    description: c.description ?? "",
+    props: (c.props ?? []).map((p: any) => ({
+      name: p.name,
+      type: apiTypeLabel(p.type),
+      default: apiValueLabel(p.default),
+      description: p.description ?? "",
+    })),
+    slots: (c.slots ?? []).map((p: any) => ({
+      name: p.name,
+      type: "",
+      default: "",
+      description: [p.description ?? "", p.reason ?? ""].filter(Boolean).join(" "),
+    })),
+    events: (c.events ?? []).map((p: any) => ({
+      name: p.name,
+      type: `(${(p.args ?? []).map(apiArgLabel).join(", ")})`,
+      default: "",
+      description: p.description ?? "",
+    })),
+    controlled: (c.controlled ?? []).map((p: any) => `${p.prop} is set from ${p.event}`),
+    parts: c.parts ?? [],
+    tsx: c.snippets?.tsx ?? "",
+    slintCode: c.platforms["slint"] !== "excluded" ? (c.snippets?.slint ?? "") : "",
+    theme: apiThemeOutput(c.theme, c.name),
+  }));
   return `${JSON.stringify({ $generated: HEADER, schema: 1, pages }, null, 2)}\n`;
 }
 

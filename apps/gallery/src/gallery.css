@@ -434,13 +434,6 @@ body {
   max-width: 80ch;
 }
 
-.gallery-api-note {
-  margin: 8px 0;
-  padding: 6px 10px;
-  border-left: 3px solid var(--rl-color-warning-fill, #b8860b);
-  background: var(--rl-color-surface-subtle, rgba(128, 128, 128, 0.08));
-}
-
 .gallery-api-table td,
 .gallery-api-table th {
   vertical-align: top;

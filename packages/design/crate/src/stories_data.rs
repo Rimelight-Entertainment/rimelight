@@ -183,7 +183,6 @@ pub struct Route {
 
 pub const ROUTES: &[Route] = &[
     Route { id: "overview/coverage", title: "Coverage", section: "overview" },
-    Route { id: "overview/about", title: "About", section: "overview" },
     Route { id: "foundations/ramps", title: "Ramps", section: "foundations" },
     Route { id: "foundations/roles", title: "Roles", section: "foundations" },
     Route { id: "foundations/contrast", title: "Contrast", section: "foundations" },

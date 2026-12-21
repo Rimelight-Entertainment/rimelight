@@ -118,26 +118,6 @@ function Motion() {
   );
 }
 
-function About() {
-  let dialog: HTMLDialogElement | undefined;
-  return (
-    <Page title="About">
-      <button type="button" class="gallery-chip" onClick={() => dialog?.showModal()}>
-        Open About
-      </button>
-      <dialog ref={(el: HTMLDialogElement) => (dialog = el)}>
-        <h2>Rimelight</h2>
-        <p class="gallery-muted">Version 0.1.0</p>
-        <form method="dialog">
-          <button type="submit" class="gallery-chip">
-            Close
-          </button>
-        </form>
-      </dialog>
-    </Page>
-  );
-}
-
 function Page(props: { title: string; note?: string; children: JSX.Element }) {
   let section: HTMLElement | undefined;
   onSettled(() => {
@@ -479,7 +459,6 @@ export const FOUNDATION_VIEWS: Record<string, Component> = {
   shadows: Shadows,
   icons: Icons,
   motion: Motion,
-  about: About,
 };
 
 /** One foundations page; `slug` is the part after `foundations/`. */

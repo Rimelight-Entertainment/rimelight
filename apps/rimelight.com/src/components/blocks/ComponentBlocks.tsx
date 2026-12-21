@@ -103,7 +103,6 @@ export const ComponentHeaderBlock: Component<ReferenceBlockProps> = (props) => (
 
 interface ApiRow {
   name: string;
-  note: string;
   type: string;
   default: string;
   description: string;
@@ -132,10 +131,7 @@ const API_PAGES = new Map<string, ApiPage>(
 
 const ApiRows: Component<{ rows: ApiRow[]; columns: ("type" | "default")[] }> = (p) => (
   <RLTable
-    data={p.rows.map((row) => ({
-      ...row,
-      description: row.note ? `${row.description} (${row.note})`.trim() : row.description,
-    }))}
+    data={p.rows}
     columns={[
       { accessorKey: "name", header: "Name" },
       ...(p.columns.includes("type") ? [{ accessorKey: "type", header: "Type" }] : []),
