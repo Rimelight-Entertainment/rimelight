@@ -20352,7 +20352,14 @@
           "description": "The rows, by group. The app fills them from its keymap; empty until it does."
         }
       ],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "type": "",
+          "default": "",
+          "description": "Extra content shown below the shortcut groups."
+        }
+      ],
       "events": [
         {
           "name": "closed",
@@ -22256,7 +22263,14 @@
           "description": "Per-slot class overrides, merged over the theme. On Slint, the `SwitchUi` struct of strings, one per theme slot."
         }
       ],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "type": "",
+          "default": "",
+          "description": "Label text, used when `label` is omitted."
+        }
+      ],
       "events": [
         {
           "name": "updateChecked",
@@ -24626,7 +24640,14 @@
           "description": "The item that holds the roving focus, two-way."
         }
       ],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "type": "",
+          "default": "",
+          "description": "The toolbar's items, in order."
+        }
+      ],
       "events": [
         {
           "name": "activated",
@@ -25373,7 +25394,7 @@
       },
       {
         "label": "Missing a section",
-        "value": 2
+        "value": 59
       }
     ],
     "rows": [
@@ -25410,14 +25431,14 @@
           "yes",
           "yes",
           "yes",
-          "na",
+          "no",
           "yes",
           "na",
           "na",
           "yes",
           "yes"
         ],
-        "missing": []
+        "missing": ["section"]
       },
       {
         "id": "components/aspect-ratio",
@@ -25452,14 +25473,14 @@
           "yes",
           "yes",
           "yes",
-          "na",
+          "no",
           "yes",
           "na",
           "yes",
           "yes",
           "yes"
         ],
-        "missing": []
+        "missing": ["section"]
       },
       {
         "id": "components/audio",
@@ -25725,14 +25746,14 @@
           "yes",
           "yes",
           "yes",
-          "na",
+          "no",
           "na",
           "na",
           "na",
           "yes",
           "yes"
         ],
-        "missing": []
+        "missing": ["section"]
       },
       {
         "id": "components/chat",
@@ -25851,14 +25872,14 @@
           "yes",
           "yes",
           "yes",
-          "na",
+          "no",
           "yes",
           "na",
           "na",
           "yes",
           "yes"
         ],
-        "missing": []
+        "missing": ["section"]
       },
       {
         "id": "components/chat-reasoning",
@@ -25977,14 +25998,14 @@
           "yes",
           "yes",
           "yes",
-          "na",
+          "no",
           "yes",
           "na",
           "na",
           "yes",
           "yes"
         ],
-        "missing": []
+        "missing": ["section"]
       },
       {
         "id": "components/collapsible",
@@ -26019,14 +26040,14 @@
           "yes",
           "yes",
           "yes",
-          "na",
+          "no",
           "yes",
           "yes",
           "na",
           "yes",
           "yes"
         ],
-        "missing": []
+        "missing": ["section"]
       },
       {
         "id": "components/color-field",
@@ -26040,14 +26061,14 @@
           "yes",
           "yes",
           "yes",
-          "na",
+          "no",
           "yes",
           "yes",
           "na",
           "yes",
           "yes"
         ],
-        "missing": []
+        "missing": ["section"]
       },
       {
         "id": "components/color-picker",
@@ -26061,14 +26082,14 @@
           "yes",
           "yes",
           "yes",
-          "na",
+          "no",
           "yes",
           "yes",
           "yes",
           "yes",
           "yes"
         ],
-        "missing": []
+        "missing": ["section"]
       },
       {
         "id": "components/color-slider",
@@ -26082,14 +26103,14 @@
           "yes",
           "yes",
           "yes",
-          "na",
+          "no",
           "yes",
           "yes",
           "na",
           "yes",
           "yes"
         ],
-        "missing": []
+        "missing": ["section"]
       },
       {
         "id": "components/command-palette",
@@ -26208,14 +26229,14 @@
           "yes",
           "yes",
           "yes",
-          "na",
+          "no",
           "na",
           "na",
           "na",
           "yes",
           "yes"
         ],
-        "missing": []
+        "missing": ["section"]
       },
       {
         "id": "components/dashboard-group",
@@ -26439,14 +26460,14 @@
           "yes",
           "yes",
           "yes",
-          "na",
+          "no",
           "na",
           "na",
           "na",
           "yes",
           "yes"
         ],
-        "missing": []
+        "missing": ["section"]
       },
       {
         "id": "components/description-list",
@@ -26691,14 +26712,14 @@
           "yes",
           "yes",
           "yes",
-          "na",
+          "no",
           "yes",
           "yes",
           "na",
           "yes",
           "yes"
         ],
-        "missing": []
+        "missing": ["section"]
       },
       {
         "id": "components/floating-action",
@@ -26712,14 +26733,14 @@
           "yes",
           "yes",
           "yes",
-          "na",
+          "no",
           "na",
           "na",
           "na",
           "yes",
           "yes"
         ],
-        "missing": []
+        "missing": ["section"]
       },
       {
         "id": "components/footer",
@@ -26817,14 +26838,14 @@
           "yes",
           "yes",
           "yes",
-          "na",
+          "no",
           "na",
           "na",
           "na",
           "yes",
           "yes"
         ],
-        "missing": []
+        "missing": ["section"]
       },
       {
         "id": "components/grid",
@@ -26859,14 +26880,14 @@
           "yes",
           "yes",
           "yes",
-          "na",
+          "no",
           "yes",
           "na",
           "na",
           "yes",
           "yes"
         ],
-        "missing": []
+        "missing": ["section"]
       },
       {
         "id": "components/header",
@@ -26901,14 +26922,14 @@
           "yes",
           "yes",
           "yes",
-          "na",
+          "no",
           "yes",
           "na",
           "na",
           "yes",
           "yes"
         ],
-        "missing": []
+        "missing": ["section"]
       },
       {
         "id": "components/hover-card",
@@ -26943,14 +26964,14 @@
           "yes",
           "na",
           "yes",
-          "na",
+          "no",
           "na",
           "na",
           "na",
           "yes",
           "yes"
         ],
-        "missing": []
+        "missing": ["section"]
       },
       {
         "id": "components/image",
@@ -26985,14 +27006,14 @@
           "yes",
           "yes",
           "yes",
-          "na",
+          "no",
           "na",
           "na",
           "na",
           "yes",
           "yes"
         ],
-        "missing": []
+        "missing": ["section"]
       },
       {
         "id": "components/input",
@@ -27027,14 +27048,14 @@
           "yes",
           "yes",
           "yes",
-          "na",
+          "no",
           "yes",
           "yes",
           "na",
           "yes",
           "yes"
         ],
-        "missing": []
+        "missing": ["section"]
       },
       {
         "id": "components/input-menu",
@@ -27048,14 +27069,14 @@
           "yes",
           "yes",
           "yes",
-          "na",
+          "no",
           "yes",
           "yes",
           "na",
           "yes",
           "yes"
         ],
-        "missing": []
+        "missing": ["section"]
       },
       {
         "id": "components/input-number",
@@ -27069,14 +27090,14 @@
           "yes",
           "yes",
           "yes",
-          "na",
+          "no",
           "yes",
           "yes",
           "na",
           "yes",
           "yes"
         ],
-        "missing": []
+        "missing": ["section"]
       },
       {
         "id": "components/input-pin",
@@ -27090,14 +27111,14 @@
           "yes",
           "yes",
           "yes",
-          "na",
+          "no",
           "yes",
           "yes",
           "na",
           "yes",
           "yes"
         ],
-        "missing": []
+        "missing": ["section"]
       },
       {
         "id": "components/input-rating",
@@ -27111,14 +27132,14 @@
           "yes",
           "yes",
           "yes",
-          "na",
+          "no",
           "yes",
           "yes",
           "na",
           "yes",
           "yes"
         ],
-        "missing": []
+        "missing": ["section"]
       },
       {
         "id": "components/input-tags",
@@ -27132,14 +27153,14 @@
           "yes",
           "yes",
           "yes",
-          "na",
+          "no",
           "yes",
           "yes",
           "na",
           "yes",
           "yes"
         ],
-        "missing": []
+        "missing": ["section"]
       },
       {
         "id": "components/input-time",
@@ -27153,14 +27174,14 @@
           "yes",
           "yes",
           "yes",
-          "na",
+          "no",
           "yes",
           "yes",
           "na",
           "yes",
           "yes"
         ],
-        "missing": []
+        "missing": ["section"]
       },
       {
         "id": "components/kbd",
@@ -27195,14 +27216,14 @@
           "yes",
           "yes",
           "yes",
-          "na",
+          "no",
           "na",
           "na",
           "na",
           "yes",
           "yes"
         ],
-        "missing": []
+        "missing": ["section"]
       },
       {
         "id": "components/knob",
@@ -27258,14 +27279,14 @@
           "yes",
           "yes",
           "yes",
-          "na",
+          "no",
           "na",
           "na",
           "na",
           "yes",
           "yes"
         ],
-        "missing": []
+        "missing": ["section"]
       },
       {
         "id": "components/link",
@@ -27300,14 +27321,14 @@
           "yes",
           "yes",
           "yes",
-          "na",
+          "no",
           "na",
           "na",
           "na",
           "yes",
           "yes"
         ],
-        "missing": []
+        "missing": ["section"]
       },
       {
         "id": "components/list",
@@ -27321,14 +27342,14 @@
           "yes",
           "yes",
           "yes",
-          "na",
+          "no",
           "yes",
           "yes",
           "na",
           "yes",
           "yes"
         ],
-        "missing": []
+        "missing": ["section"]
       },
       {
         "id": "components/listbox",
@@ -27384,14 +27405,14 @@
           "yes",
           "yes",
           "yes",
-          "na",
+          "no",
           "na",
           "na",
           "na",
           "yes",
           "yes"
         ],
-        "missing": []
+        "missing": ["section"]
       },
       {
         "id": "components/main",
@@ -27447,14 +27468,14 @@
           "yes",
           "yes",
           "yes",
-          "na",
+          "no",
           "na",
           "na",
           "na",
           "yes",
           "yes"
         ],
-        "missing": []
+        "missing": ["section"]
       },
       {
         "id": "components/modal",
@@ -27510,14 +27531,14 @@
           "yes",
           "yes",
           "yes",
-          "na",
+          "no",
           "na",
           "na",
           "na",
           "yes",
           "yes"
         ],
-        "missing": []
+        "missing": ["section"]
       },
       {
         "id": "components/page",
@@ -27636,14 +27657,14 @@
           "yes",
           "yes",
           "yes",
-          "na",
+          "no",
           "yes",
           "na",
           "na",
           "yes",
           "yes"
         ],
-        "missing": []
+        "missing": ["section"]
       },
       {
         "id": "components/pagination",
@@ -27657,14 +27678,14 @@
           "yes",
           "yes",
           "yes",
-          "na",
+          "no",
           "yes",
           "yes",
           "na",
           "yes",
           "yes"
         ],
-        "missing": []
+        "missing": ["section"]
       },
       {
         "id": "components/phone-mockup",
@@ -27762,14 +27783,14 @@
           "yes",
           "yes",
           "yes",
-          "na",
+          "no",
           "na",
           "na",
           "na",
           "yes",
           "yes"
         ],
-        "missing": []
+        "missing": ["section"]
       },
       {
         "id": "components/prev-next",
@@ -27846,14 +27867,14 @@
           "yes",
           "yes",
           "yes",
-          "na",
+          "no",
           "na",
           "na",
           "na",
           "yes",
           "yes"
         ],
-        "missing": []
+        "missing": ["section"]
       },
       {
         "id": "components/progress-ring",
@@ -27867,14 +27888,14 @@
           "yes",
           "yes",
           "yes",
-          "na",
+          "no",
           "na",
           "na",
           "na",
           "yes",
           "yes"
         ],
-        "missing": []
+        "missing": ["section"]
       },
       {
         "id": "components/prose",
@@ -27930,14 +27951,14 @@
           "yes",
           "yes",
           "yes",
-          "na",
+          "no",
           "yes",
           "na",
           "na",
           "yes",
           "yes"
         ],
-        "missing": []
+        "missing": ["section"]
       },
       {
         "id": "components/quote",
@@ -27972,14 +27993,14 @@
           "yes",
           "yes",
           "yes",
-          "na",
+          "no",
           "na",
           "na",
           "na",
           "yes",
           "yes"
         ],
-        "missing": []
+        "missing": ["section"]
       },
       {
         "id": "components/radio-group",
@@ -27993,14 +28014,14 @@
           "yes",
           "yes",
           "yes",
-          "na",
+          "no",
           "yes",
           "yes",
           "na",
           "yes",
           "yes"
         ],
-        "missing": []
+        "missing": ["section"]
       },
       {
         "id": "components/rail",
@@ -28014,14 +28035,14 @@
           "yes",
           "yes",
           "yes",
-          "na",
+          "no",
           "yes",
           "yes",
           "na",
           "yes",
           "yes"
         ],
-        "missing": []
+        "missing": ["section"]
       },
       {
         "id": "components/rating",
@@ -28056,14 +28077,14 @@
           "yes",
           "na",
           "yes",
-          "na",
+          "no",
           "na",
           "na",
           "na",
           "yes",
           "yes"
         ],
-        "missing": []
+        "missing": ["section"]
       },
       {
         "id": "components/scroll-area",
@@ -28098,14 +28119,14 @@
           "yes",
           "yes",
           "yes",
-          "na",
+          "no",
           "na",
           "na",
           "na",
           "yes",
           "yes"
         ],
-        "missing": []
+        "missing": ["section"]
       },
       {
         "id": "components/search",
@@ -28308,14 +28329,14 @@
           "yes",
           "yes",
           "yes",
-          "na",
+          "no",
           "yes",
           "yes",
           "na",
           "yes",
           "yes"
         ],
-        "missing": []
+        "missing": ["section"]
       },
       {
         "id": "components/shortcuts-dialog",
@@ -28329,7 +28350,7 @@
           "yes",
           "yes",
           "yes",
-          "na",
+          "yes",
           "yes",
           "na",
           "na",
@@ -28413,14 +28434,14 @@
           "yes",
           "yes",
           "yes",
-          "na",
+          "no",
           "yes",
           "yes",
           "na",
           "yes",
           "yes"
         ],
-        "missing": []
+        "missing": ["section"]
       },
       {
         "id": "components/speed-dial",
@@ -28434,14 +28455,14 @@
           "yes",
           "yes",
           "yes",
-          "na",
+          "no",
           "na",
           "na",
           "na",
           "yes",
           "yes"
         ],
-        "missing": []
+        "missing": ["section"]
       },
       {
         "id": "components/spinner",
@@ -28455,14 +28476,14 @@
           "yes",
           "yes",
           "yes",
-          "na",
+          "no",
           "na",
           "na",
           "na",
           "yes",
           "yes"
         ],
-        "missing": []
+        "missing": ["section"]
       },
       {
         "id": "components/splitter",
@@ -28518,14 +28539,14 @@
           "yes",
           "yes",
           "yes",
-          "na",
+          "no",
           "na",
           "na",
           "na",
           "yes",
           "yes"
         ],
-        "missing": []
+        "missing": ["section"]
       },
       {
         "id": "components/status-dot",
@@ -28539,14 +28560,14 @@
           "yes",
           "yes",
           "yes",
-          "na",
+          "no",
           "na",
           "na",
           "na",
           "yes",
           "yes"
         ],
-        "missing": []
+        "missing": ["section"]
       },
       {
         "id": "components/stepper",
@@ -28602,14 +28623,14 @@
           "yes",
           "yes",
           "yes",
-          "na",
+          "no",
           "na",
           "na",
           "na",
           "yes",
           "yes"
         ],
-        "missing": []
+        "missing": ["section"]
       },
       {
         "id": "components/switch",
@@ -28623,7 +28644,7 @@
           "yes",
           "yes",
           "yes",
-          "na",
+          "yes",
           "yes",
           "yes",
           "na",
@@ -28644,14 +28665,14 @@
           "yes",
           "yes",
           "yes",
-          "na",
+          "no",
           "yes",
           "na",
           "na",
           "yes",
           "yes"
         ],
-        "missing": []
+        "missing": ["section"]
       },
       {
         "id": "components/table",
@@ -28686,14 +28707,14 @@
           "yes",
           "yes",
           "yes",
-          "na",
+          "no",
           "na",
           "na",
           "na",
           "yes",
           "yes"
         ],
-        "missing": []
+        "missing": ["section"]
       },
       {
         "id": "components/tabs",
@@ -28728,14 +28749,14 @@
           "yes",
           "yes",
           "yes",
-          "na",
+          "no",
           "yes",
           "yes",
           "na",
           "yes",
           "yes"
         ],
-        "missing": []
+        "missing": ["section"]
       },
       {
         "id": "components/textarea",
@@ -28749,14 +28770,14 @@
           "yes",
           "yes",
           "yes",
-          "na",
+          "no",
           "yes",
           "yes",
           "na",
           "yes",
           "yes"
         ],
-        "missing": []
+        "missing": ["section"]
       },
       {
         "id": "components/theme-selector",
@@ -28791,14 +28812,14 @@
           "yes",
           "yes",
           "yes",
-          "na",
+          "no",
           "yes",
           "na",
           "yes",
           "yes",
           "yes"
         ],
-        "missing": []
+        "missing": ["section"]
       },
       {
         "id": "components/timeline",
@@ -28854,14 +28875,14 @@
           "yes",
           "yes",
           "yes",
-          "na",
+          "no",
           "yes",
           "na",
           "na",
           "yes",
           "yes"
         ],
-        "missing": []
+        "missing": ["section"]
       },
       {
         "id": "components/toolbar",
@@ -28875,7 +28896,7 @@
           "yes",
           "yes",
           "yes",
-          "na",
+          "yes",
           "yes",
           "yes",
           "yes",
@@ -29001,14 +29022,14 @@
           "yes",
           "yes",
           "yes",
-          "na",
+          "no",
           "yes",
           "yes",
           "na",
           "yes",
           "yes"
         ],
-        "missing": []
+        "missing": ["section"]
       },
       {
         "id": "components/watermark",

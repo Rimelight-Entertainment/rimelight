@@ -112,6 +112,10 @@ export interface SwitchProps {
    */
   ui?: import("../../types").ThemeUI | undefined;
   /**
+   * Label text, used when `label` is omitted.
+   */
+  children?: import("@solidjs/web").JSX.Element | undefined;
+  /**
    * Fires when the user toggles the switch.
    */
   onUpdateChecked?: ((checked: boolean) => void) | undefined;

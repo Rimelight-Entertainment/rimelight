@@ -15381,7 +15381,13 @@ export const componentMeta: ComponentMetaMap = {
           'Told once the dialog closes, by any means (Escape, "?", its close button or a click outside).',
       },
     ],
-    slots: [],
+    slots: [
+      {
+        name: "default",
+        bindings: {},
+        description: "Extra content shown below the shortcut groups.",
+      },
+    ],
     emits: [],
     theme: {
       slots: ["root"],
@@ -18384,7 +18390,13 @@ export const componentMeta: ComponentMetaMap = {
         description: "",
       },
     ],
-    slots: [],
+    slots: [
+      {
+        name: "default",
+        bindings: {},
+        description: "The toolbar's items, in order.",
+      },
+    ],
     emits: [],
     theme: {
       slots: ["root"],

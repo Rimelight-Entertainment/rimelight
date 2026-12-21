@@ -18,6 +18,10 @@ export interface ToolbarProps {
    * @default 0
    */
   focusIndex?: number | undefined;
+  /**
+   * The toolbar's items, in order.
+   */
+  children?: import("@solidjs/web").JSX.Element | undefined;
   onActivated?: ((index: number) => void) | undefined;
 }
 

@@ -19,6 +19,10 @@ export interface ShortcutsDialogProps {
    */
   sections?: ShortcutSection[] | undefined;
   /**
+   * Extra content shown below the shortcut groups.
+   */
+  children?: import("@solidjs/web").JSX.Element | undefined;
+  /**
    * Told once the dialog closes, by any means (Escape, "?", its close button or a click outside).
    */
   onClosed?: (() => void) | undefined;
