@@ -1,9 +1,7 @@
 import { For, Show, createMemo, createSignal } from "solid-js";
-import { RLBadge } from "@rimelight/ui/components/badge/RLBadge.tsx";
 import { RLButton } from "@rimelight/ui/components/button/RLButton.tsx";
 import { RLCheckbox } from "@rimelight/ui/components/checkbox/RLCheckbox.tsx";
 import { RLHeader } from "@rimelight/ui/components/header/RLHeader.tsx";
-import { RLInput } from "@rimelight/ui/components/input/RLInput.tsx";
 import { RLLabel } from "@rimelight/ui/components/label/RLLabel.tsx";
 import { RLModal } from "@rimelight/ui/components/modal/RLModal.tsx";
 import { RLSelect } from "@rimelight/ui/components/select/RLSelect.tsx";
@@ -50,14 +48,17 @@ export default function App(props: AppProps) {
   const [state, setState] = createSignal<GalleryState>(props.initial);
   // Prop overrides from the panel. They are not part of the URL and reset when the story or variant changes.
   const [overrides, setOverrides] = createSignal<PropValues>({});
-  // The sidebar's component filter: matches the title text.
-  const [navQuery, setNavQuery] = createSignal("");
-  const navItems = (section: string) => {
-    const q = navQuery().trim().toLowerCase();
-    return ENTRIES.filter((item) => item.section === section).filter(
-      (item) => q === "" || item.title.toLowerCase().includes(q),
-    );
-  };
+  // The sidebar: one open, collapsible group per section; each entry links to its story in the URL.
+  const sidebarItems = () =>
+    SECTIONS.map((section) => ({
+      label: section.title,
+      open: true,
+      children: ENTRIES.filter((item) => item.section === section.id).map((item) => ({
+        label: item.title,
+        href: `${props.path}${queryFor({ ...state(), story: item.id, variant: item.variants[0]?.id ?? "default" })}`,
+        active: item.id === entry().id,
+      })),
+    }));
 
   // Writes happen in event handlers only (Solid 2 forbids writes in owned scopes).
   const update = (patch: Partial<GalleryState>) => {
@@ -102,53 +103,62 @@ export default function App(props: AppProps) {
       <RLHeader
         class="gallery-toolbar"
         aria-label="Gallery toolbar"
-        leadingSlot={<span>Rimelight gallery</span>}
+        leadingSlot={<RLLabel size="lg">Rimelight gallery</RLLabel>}
         trailingSlot={
           <div class="gallery-controls">
-            <RLLabel for="gallery-theme">Theme</RLLabel>
-            <RLSelect
-              id="gallery-theme"
-              size="sm"
-              items={[...THEMES]}
-              value={state().theme}
-              onChange={(event) => update({ theme: event.currentTarget.value as Theme })}
-            />
-            <RLLabel for="gallery-locale">Locale</RLLabel>
-            <RLSelect
-              id="gallery-locale"
-              size="sm"
-              items={[...LOCALES]}
-              value={state().locale}
-              onChange={(event) => update({ locale: event.currentTarget.value as Locale })}
-            />
-            <RLLabel for="gallery-viewport">Viewport</RLLabel>
-            <RLSelect
-              id="gallery-viewport"
-              size="sm"
-              items={[...VIEWPORTS]}
-              value={state().viewport}
-              onChange={(event) => update({ viewport: event.currentTarget.value as Viewport })}
-            />
-            <RLLabel>Text scale</RLLabel>
-            <RLSlider
-              class="gallery-scale"
-              aria-label="Text scale"
-              min={100}
-              max={200}
-              step={5}
-              value={state().scale}
-              onUpdateValue={(value) => update({ scale: value })}
-            />
-            <RLBadge variant="outline" size="sm">
-              {state().scale}%
-            </RLBadge>
-            <RLCheckbox
-              size="sm"
-              label="Reduced motion"
-              checked={state().motion === "reduced"}
-              onUpdateChecked={(checked) => update({ motion: checked ? "reduced" : "full" })}
-            />
-            <RLButton size="sm" variant="outline" onClick={() => setAboutOpen(true)}>
+            <div class="gallery-control">
+              <RLLabel for="gallery-theme">Theme</RLLabel>
+              <RLSelect
+                id="gallery-theme"
+                size="sm"
+                items={[...THEMES]}
+                value={state().theme}
+                onChange={(event) => update({ theme: event.currentTarget.value as Theme })}
+              />
+            </div>
+            <div class="gallery-control">
+              <RLLabel for="gallery-locale">Locale</RLLabel>
+              <RLSelect
+                id="gallery-locale"
+                size="sm"
+                items={[...LOCALES]}
+                value={state().locale}
+                onChange={(event) => update({ locale: event.currentTarget.value as Locale })}
+              />
+            </div>
+            <div class="gallery-control">
+              <RLLabel for="gallery-viewport">Viewport</RLLabel>
+              <RLSelect
+                id="gallery-viewport"
+                size="sm"
+                items={[...VIEWPORTS]}
+                value={state().viewport}
+                onChange={(event) => update({ viewport: event.currentTarget.value as Viewport })}
+              />
+            </div>
+            <div class="gallery-control">
+              <RLLabel>Text scale {state().scale}%</RLLabel>
+              <RLSlider
+                class="gallery-scale"
+                aria-label="Text scale"
+                min={100}
+                max={200}
+                step={5}
+                value={state().scale}
+                onUpdateValue={(value) => update({ scale: value })}
+              />
+            </div>
+            <div class="gallery-control">
+              <RLLabel>Reduced motion</RLLabel>
+              <RLCheckbox
+                class="gallery-check"
+                size="sm"
+                aria-label="Reduced motion"
+                checked={state().motion === "reduced"}
+                onUpdateChecked={(checked) => update({ motion: checked ? "reduced" : "full" })}
+              />
+            </div>
+            <RLButton size="sm" variant="ghost" onClick={() => setAboutOpen(true)}>
               About
             </RLButton>
           </div>
@@ -164,45 +174,19 @@ export default function App(props: AppProps) {
       />
 
       <div class="gallery-body">
-        <RLSidebar logo="Stories" aria-label="Stories">
-          <For each={SECTIONS}>
-            {(section) => (
-              <div class="gallery-section">
-                <RLLabel size="xs">{section.title}</RLLabel>
-                <Show when={section.id === "components"}>
-                  <RLInput
-                    type="search"
-                    size="sm"
-                    placeholder="Filter components"
-                    value={navQuery()}
-                    onInput={(event: InputEvent & { currentTarget: HTMLInputElement }) =>
-                      setNavQuery(event.currentTarget.value)
-                    }
-                  />
-                </Show>
-                <For
-                  each={navItems(section.id)}
-                  fallback={<RLLabel size="xs">Nothing here yet.</RLLabel>}
-                >
-                  {(item) => (
-                    <RLButton
-                      class="gallery-nav-item"
-                      variant="ghost"
-                      size="sm"
-                      block
-                      justify="start"
-                      active={item.id === entry().id}
-                      activeVariant="solid"
-                      onClick={() => selectEntry(item.id)}
-                    >
-                      {item.title}
-                    </RLButton>
-                  )}
-                </For>
-              </div>
-            )}
-          </For>
-        </RLSidebar>
+        <RLSidebar
+          logo="Gallery"
+          aria-label="Gallery"
+          items={sidebarItems()}
+          onClick={(event: MouseEvent) => {
+            // The gallery keeps its state in the URL and does not reload: a click on an entry selects it in place.
+            const anchor = (event.target as Element).closest("a");
+            const id = anchor ? new URL(anchor.href).searchParams.get("story") : null;
+            if (!id) return;
+            event.preventDefault();
+            selectEntry(id);
+          }}
+        />
 
         <main class="gallery-main">
           <Show when={entry().id !== COVERAGE_ID} fallback={<Coverage onOpen={selectEntry} />}>

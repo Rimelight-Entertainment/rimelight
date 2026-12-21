@@ -171,5 +171,9 @@ export interface SidebarItem {
    * Child items.
    */
   children?: SidebarItem[] | undefined;
+  /**
+   * A row with children: open when first shown. Defaults to open when the row or a child is active.
+   */
+  open?: boolean | undefined;
 }
 // END GENERATED from spec/components/Sidebar.json

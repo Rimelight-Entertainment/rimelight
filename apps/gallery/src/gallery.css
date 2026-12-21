@@ -21,9 +21,30 @@ body {
 /* The toolbar is an RLHeader; its controls sit in one wrapping row. */
 .gallery-controls {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
-  gap: 8px 12px;
+  justify-content: flex-end;
+  gap: 16px;
+}
+
+.gallery-control {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+}
+
+.gallery-control > :not(label) {
+  width: 120px;
+  flex: none;
+}
+
+.gallery-control > .gallery-scale {
+  width: 140px;
+}
+
+.gallery-control > .gallery-check {
+  width: auto;
 }
 
 /* The Coverage page (story.tsx) still uses these native controls. */
@@ -366,16 +387,6 @@ body {
 /* ---------- API pages, coverage and the sidebar's component filter ---------- */
 
 /* The slider is full width by default (w-full); in the toolbar it takes a fixed width so the row stays on one line. */
-.gallery-controls .gallery-scale {
-  width: 160px;
-}
-
-/* RLButton's block variant centres its label; a sidebar item is left aligned instead. */
-.gallery-section .gallery-nav-item {
-  justify-content: flex-start;
-  text-align: left;
-}
-
 .gallery-chip[data-status]::before {
   display: inline-block;
   width: 8px;

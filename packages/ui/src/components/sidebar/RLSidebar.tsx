@@ -38,7 +38,7 @@ const SidebarItemList = (props: SidebarItemListProps): JSX.Element => {
           const hasChildren = () => (item.children?.length ?? 0) > 0;
           const isActive = () => item.active || hasActiveChild(item);
           const [toggled, setToggled] = createSignal<boolean | undefined>(undefined);
-          const detailsOpen = () => toggled() ?? isActive();
+          const detailsOpen = () => toggled() ?? item.open ?? isActive();
           const badge = () => normalizeBadge(item.badge);
 
           return (
@@ -90,7 +90,7 @@ const SidebarItemList = (props: SidebarItemListProps): JSX.Element => {
                 }
               >
                 <details
-                  open={isActive()}
+                  open={item.open ?? isActive()}
                   class={props.itemClasses.itemDetails}
                   onToggle={(e) => {
                     const open = e.currentTarget.open;

@@ -18454,6 +18454,11 @@
                 "list": "SidebarItem"
               },
               "description": "Child items."
+            },
+            {
+              "name": "open",
+              "type": "bool",
+              "description": "A row with children: open when first shown. Defaults to open when the row or a child is active."
             }
           ]
         }
@@ -29855,7 +29860,7 @@
     },
     "size.sidebar.width": {
       "$type": "dimension",
-      "$value": "240px"
+      "$value": "256px"
     },
     "size.skeleton.line": {
       "$type": "dimension",

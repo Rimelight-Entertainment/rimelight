@@ -777,7 +777,7 @@ pub mod tokens {
         pub const DIALOG_SM: f32 = 384.0;
         pub const DIALOG_MD: f32 = 480.0;
         pub const DIALOG_LG: f32 = 640.0;
-        pub const SIDEBAR_WIDTH: f32 = 240.0;
+        pub const SIDEBAR_WIDTH: f32 = 256.0;
         pub const SIDEBAR_ROW_HEIGHT: f32 = 36.0;
         pub const RAIL_WIDTH: f32 = 48.0;
         pub const TAB_BAR_HEIGHT: f32 = 56.0;
