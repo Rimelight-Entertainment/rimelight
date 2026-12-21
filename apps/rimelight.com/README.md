@@ -11,7 +11,7 @@ The company website for Rimelight Entertainment. It hosts company pages, the doc
 - **Store**: product catalog and orders.
 - **Authentication**: sign-in, sign-up, and sign-out through Auth0.
 - **Localization**: English, Portuguese, and Spanish.
-- **Developer showcase**: component, localization, security, and SEO demos under `/dev`.
+- **Developer showcase**: localization, security, and SEO pages under `/dev`.
 - **CMS blocks**: screenplay blocks are built into `@rimelight/cms`; `cms.config.ts` supplies the site renderers for the API documentation and live preview blocks.
 
 ## Stack

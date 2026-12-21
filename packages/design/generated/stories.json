@@ -2423,7 +2423,7 @@
                   "component": "Link",
                   "props": {
                     "label": "Read the design notes",
-                    "href": "/dev/components"
+                    "href": "/"
                   },
                   "forced": [],
                   "slots": {},
@@ -2453,7 +2453,7 @@
                   "component": "Link",
                   "props": {
                     "label": "Leading icon",
-                    "href": "/dev/components",
+                    "href": "/",
                     "leadingIcon": "book-open"
                   },
                   "forced": [],
@@ -2465,7 +2465,7 @@
                   "component": "Link",
                   "props": {
                     "label": "Trailing icon",
-                    "href": "/dev/components",
+                    "href": "/",
                     "trailingIcon": "arrow-right"
                   },
                   "forced": [],
@@ -2484,7 +2484,7 @@
                   "component": "Link",
                   "props": {
                     "label": "Active",
-                    "href": "/dev/components",
+                    "href": "/",
                     "active": true
                   },
                   "forced": [],
@@ -2496,7 +2496,7 @@
                   "component": "Link",
                   "props": {
                     "label": "Current step",
-                    "href": "/dev/components",
+                    "href": "/",
                     "current": true,
                     "currentType": "step"
                   },
@@ -2509,7 +2509,7 @@
                   "component": "Link",
                   "props": {
                     "label": "Disabled",
-                    "href": "/dev/components",
+                    "href": "/",
                     "disabled": true
                   },
                   "forced": [],
@@ -2521,7 +2521,7 @@
                   "component": "Link",
                   "props": {
                     "label": "Hover",
-                    "href": "/dev/components"
+                    "href": "/"
                   },
                   "forced": ["hover"],
                   "slots": {},
@@ -2532,7 +2532,7 @@
                   "component": "Link",
                   "props": {
                     "label": "Focus",
-                    "href": "/dev/components"
+                    "href": "/"
                   },
                   "forced": ["focus"],
                   "slots": {},

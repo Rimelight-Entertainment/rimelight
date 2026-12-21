@@ -13742,8 +13742,8 @@
         "notes": "Slint Link has role button (no link role in Slint)."
       },
       "snippets": {
-        "tsx": "<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLLink label={\"Read the design notes\"} href={\"/dev/components\"} />\n  <RLLink label={\"Source on GitHub\"} href={\"https://github.com\"} external />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLLink label={\"Leading icon\"} href={\"/dev/components\"} leadingIcon={\"book-open\"} />\n  <RLLink label={\"Trailing icon\"} href={\"/dev/components\"} trailingIcon={\"arrow-right\"} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLLink label={\"Active\"} href={\"/dev/components\"} active />\n  <RLLink label={\"Current step\"} href={\"/dev/components\"} current currentType={\"step\"} />\n  <RLLink label={\"Disabled\"} href={\"/dev/components\"} disabled />\n  <RLLink label={\"Hover\"} href={\"/dev/components\"} />\n  <RLLink label={\"Focus\"} href={\"/dev/components\"} />\n</div>",
-        "slint": "VerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"content\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Link {\n            label: \"Read the design notes\";\n            href: \"/dev/components\";\n        }\n        Link {\n            label: \"Source on GitHub\";\n            href: \"https://github.com\";\n            external: true;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"icons\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Link {\n            label: \"Leading icon\";\n            href: \"/dev/components\";\n            leading-icon: \"book-open\";\n        }\n        Link {\n            label: \"Trailing icon\";\n            href: \"/dev/components\";\n            trailing-icon: \"arrow-right\";\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"states\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Link {\n            label: \"Active\";\n            href: \"/dev/components\";\n            active: true;\n        }\n        Link {\n            label: \"Current step\";\n            href: \"/dev/components\";\n            current: true;\n            current-type: LinkCurrentType.step;\n        }\n        Link {\n            label: \"Disabled\";\n            href: \"/dev/components\";\n            disabled: true;\n        }\n        Link {\n            label: \"Hover\";\n            href: \"/dev/components\";\n        }\n        Link {\n            label: \"Focus\";\n            href: \"/dev/components\";\n        }\n    }\n}"
+        "tsx": "<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLLink label={\"Read the design notes\"} href={\"/\"} />\n  <RLLink label={\"Source on GitHub\"} href={\"https://github.com\"} external />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLLink label={\"Leading icon\"} href={\"/\"} leadingIcon={\"book-open\"} />\n  <RLLink label={\"Trailing icon\"} href={\"/\"} trailingIcon={\"arrow-right\"} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLLink label={\"Active\"} href={\"/\"} active />\n  <RLLink label={\"Current step\"} href={\"/\"} current currentType={\"step\"} />\n  <RLLink label={\"Disabled\"} href={\"/\"} disabled />\n  <RLLink label={\"Hover\"} href={\"/\"} />\n  <RLLink label={\"Focus\"} href={\"/\"} />\n</div>",
+        "slint": "VerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"content\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Link {\n            label: \"Read the design notes\";\n            href: \"/\";\n        }\n        Link {\n            label: \"Source on GitHub\";\n            href: \"https://github.com\";\n            external: true;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"icons\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Link {\n            label: \"Leading icon\";\n            href: \"/\";\n            leading-icon: \"book-open\";\n        }\n        Link {\n            label: \"Trailing icon\";\n            href: \"/\";\n            trailing-icon: \"arrow-right\";\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"states\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Link {\n            label: \"Active\";\n            href: \"/\";\n            active: true;\n        }\n        Link {\n            label: \"Current step\";\n            href: \"/\";\n            current: true;\n            current-type: LinkCurrentType.step;\n        }\n        Link {\n            label: \"Disabled\";\n            href: \"/\";\n            disabled: true;\n        }\n        Link {\n            label: \"Hover\";\n            href: \"/\";\n        }\n        Link {\n            label: \"Focus\";\n            href: \"/\";\n        }\n    }\n}"
       },
       "stories": ["components/link"],
       "examples": [
@@ -13751,8 +13751,8 @@
           "story": "components/link",
           "variant": "default",
           "title": "Link: Default",
-          "tsx": "<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLLink label={\"Read the design notes\"} href={\"/dev/components\"} />\n  <RLLink label={\"Source on GitHub\"} href={\"https://github.com\"} external />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLLink label={\"Leading icon\"} href={\"/dev/components\"} leadingIcon={\"book-open\"} />\n  <RLLink label={\"Trailing icon\"} href={\"/dev/components\"} trailingIcon={\"arrow-right\"} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLLink label={\"Active\"} href={\"/dev/components\"} active />\n  <RLLink label={\"Current step\"} href={\"/dev/components\"} current currentType={\"step\"} />\n  <RLLink label={\"Disabled\"} href={\"/dev/components\"} disabled />\n  <RLLink label={\"Hover\"} href={\"/dev/components\"} />\n  <RLLink label={\"Focus\"} href={\"/dev/components\"} />\n</div>",
-          "slint": "VerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"content\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Link {\n            label: \"Read the design notes\";\n            href: \"/dev/components\";\n        }\n        Link {\n            label: \"Source on GitHub\";\n            href: \"https://github.com\";\n            external: true;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"icons\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Link {\n            label: \"Leading icon\";\n            href: \"/dev/components\";\n            leading-icon: \"book-open\";\n        }\n        Link {\n            label: \"Trailing icon\";\n            href: \"/dev/components\";\n            trailing-icon: \"arrow-right\";\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"states\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Link {\n            label: \"Active\";\n            href: \"/dev/components\";\n            active: true;\n        }\n        Link {\n            label: \"Current step\";\n            href: \"/dev/components\";\n            current: true;\n            current-type: LinkCurrentType.step;\n        }\n        Link {\n            label: \"Disabled\";\n            href: \"/dev/components\";\n            disabled: true;\n        }\n        Link {\n            label: \"Hover\";\n            href: \"/dev/components\";\n        }\n        Link {\n            label: \"Focus\";\n            href: \"/dev/components\";\n        }\n    }\n}"
+          "tsx": "<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLLink label={\"Read the design notes\"} href={\"/\"} />\n  <RLLink label={\"Source on GitHub\"} href={\"https://github.com\"} external />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLLink label={\"Leading icon\"} href={\"/\"} leadingIcon={\"book-open\"} />\n  <RLLink label={\"Trailing icon\"} href={\"/\"} trailingIcon={\"arrow-right\"} />\n</div>\n<div class=\"flex flex-row flex-wrap items-center gap-3\">\n  <RLLink label={\"Active\"} href={\"/\"} active />\n  <RLLink label={\"Current step\"} href={\"/\"} current currentType={\"step\"} />\n  <RLLink label={\"Disabled\"} href={\"/\"} disabled />\n  <RLLink label={\"Hover\"} href={\"/\"} />\n  <RLLink label={\"Focus\"} href={\"/\"} />\n</div>",
+          "slint": "VerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"content\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Link {\n            label: \"Read the design notes\";\n            href: \"/\";\n        }\n        Link {\n            label: \"Source on GitHub\";\n            href: \"https://github.com\";\n            external: true;\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"icons\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Link {\n            label: \"Leading icon\";\n            href: \"/\";\n            leading-icon: \"book-open\";\n        }\n        Link {\n            label: \"Trailing icon\";\n            href: \"/\";\n            trailing-icon: \"arrow-right\";\n        }\n    }\n}\nVerticalLayout {\n    spacing: 6px;\n    alignment: start;\n    Text { text: \"states\"; }\n    HorizontalLayout {\n        spacing: 12px;\n        alignment: start;\n        Link {\n            label: \"Active\";\n            href: \"/\";\n            active: true;\n        }\n        Link {\n            label: \"Current step\";\n            href: \"/\";\n            current: true;\n            current-type: LinkCurrentType.step;\n        }\n        Link {\n            label: \"Disabled\";\n            href: \"/\";\n            disabled: true;\n        }\n        Link {\n            label: \"Hover\";\n            href: \"/\";\n        }\n        Link {\n            label: \"Focus\";\n            href: \"/\";\n        }\n    }\n}"
         }
       ]
     },
@@ -25161,7 +25161,7 @@
                   "component": "Link",
                   "props": {
                     "label": "Read the design notes",
-                    "href": "/dev/components"
+                    "href": "/"
                   },
                   "forced": [],
                   "slots": {},
@@ -25191,7 +25191,7 @@
                   "component": "Link",
                   "props": {
                     "label": "Leading icon",
-                    "href": "/dev/components",
+                    "href": "/",
                     "leadingIcon": "book-open"
                   },
                   "forced": [],
@@ -25203,7 +25203,7 @@
                   "component": "Link",
                   "props": {
                     "label": "Trailing icon",
-                    "href": "/dev/components",
+                    "href": "/",
                     "trailingIcon": "arrow-right"
                   },
                   "forced": [],
@@ -25222,7 +25222,7 @@
                   "component": "Link",
                   "props": {
                     "label": "Active",
-                    "href": "/dev/components",
+                    "href": "/",
                     "active": true
                   },
                   "forced": [],
@@ -25234,7 +25234,7 @@
                   "component": "Link",
                   "props": {
                     "label": "Current step",
-                    "href": "/dev/components",
+                    "href": "/",
                     "current": true,
                     "currentType": "step"
                   },
@@ -25247,7 +25247,7 @@
                   "component": "Link",
                   "props": {
                     "label": "Disabled",
-                    "href": "/dev/components",
+                    "href": "/",
                     "disabled": true
                   },
                   "forced": [],
@@ -25259,7 +25259,7 @@
                   "component": "Link",
                   "props": {
                     "label": "Hover",
-                    "href": "/dev/components"
+                    "href": "/"
                   },
                   "forced": ["hover"],
                   "slots": {},
@@ -25270,7 +25270,7 @@
                   "component": "Link",
                   "props": {
                     "label": "Focus",
-                    "href": "/dev/components"
+                    "href": "/"
                   },
                   "forced": ["focus"],
                   "slots": {},

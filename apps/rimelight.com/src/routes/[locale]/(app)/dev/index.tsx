@@ -6,16 +6,6 @@ import { getLocaleUrl, t } from "@rimelight/i18n";
 
 const dashboardCards = [
   {
-    href: "/dev/user-interface",
-    titleKey: "page.dev.index.card.user.interface.title",
-    descriptionKey: "page.dev.index.card.user.interface.description",
-  },
-  {
-    href: "/dev/components",
-    titleKey: "page.dev.index.card.components.title",
-    descriptionKey: "page.dev.index.card.components.description",
-  },
-  {
     href: "/dev/localization",
     titleKey: "page.dev.index.card.localization.title",
     descriptionKey: "page.dev.index.card.localization.description",

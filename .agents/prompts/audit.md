@@ -31,7 +31,7 @@ Audit a component file to ensure strict adherence to our design patterns and fun
 
 ### In scope
 
-- The component file, its theme entries, its tests, and its audit page entry.
+- The component file, its theme entries, its tests, and its gallery story (`packages/design/spec/stories`).
 
 ### Out of scope
 
@@ -91,8 +91,8 @@ Audit a component file to ensure strict adherence to our design patterns and fun
     - Slot names follow the vocabulary below. Banned: `content` (use `body`), `closeButton` (use `close`), `leftSlot`/`rightSlot` (use `leading`/`trailing`), `textSlot` (use `label`), and any `*Slot` prop that duplicates another slot.
     - Never `props.slots` record bags or dynamic string lookups.
 - Audit & Test Coverage:
-  - Do not surround the component in any wrapper on the audit page.
-  - The audit page must include a test scenario where every slot of the component is passed children (a single dedicated example per slot, including the default slot).
+  - Do not surround the component in any wrapper in the gallery story.
+  - The gallery story must include a scenario where every slot of the component is passed children (a single dedicated example per slot, including the default slot).
   - Create a robust test suite for the component in question to avoid regressions.
   - If you notice another component with the same issue, always fix it alongside.
   - If you have suggestions or remarks, say them.
@@ -104,9 +104,9 @@ Audit a component file to ensure strict adherence to our design patterns and fun
   - `<name>.types.ts` — props interface extending the base component props, JSDoc on every prop.
   - `<name>.theme.ts` — the only place classes/Uno utilities live; the component reads them from the theme.
   - `<name>.helpers.ts` — non-rendering logic, only when it is worth splitting out.
-- Audit page: `apps/rimelight.com/src/components/dev/audits/<name>.audit.tsx`, importing the component from `@rimelight/ui/components/<name>/RL<Name>.tsx` and following an existing audit as the pattern reference.
+- Gallery story: `packages/design/spec/stories/<name>.json` (shared by the web and native galleries), following an existing story as the pattern reference.
 - Tests: `packages/ui/test/<name>.test.tsx` (plus `<name>.helpers.test.ts` / `<name>.browser.test.tsx` when applicable). Mirror an existing component's test file for setup and conventions.
-- Read one healthy existing component end to end (component, theme, tests, audit page) before writing anything; conform to it rather than inventing structure.
+- Read one healthy existing component end to end (component, theme, tests, gallery story) before writing anything; conform to it rather than inventing structure.
 
 ## Tokens, data attributes, and API vocabulary
 
@@ -142,7 +142,7 @@ Audit a component file to ensure strict adherence to our design patterns and fun
 
 - Updated component (`RL<Name>.tsx`), props (`<name>.types.ts`), theme (`<name>.theme.ts`), helpers (`<name>.helpers.ts`).
 - Test suite covering the component's props, states, slots, and interaction behavior.
-- Audit page entry exercising every prop, variant, and state.
+- Gallery story exercising every prop, variant, and state.
 - Completion report in the structure below.
 - Ensure you follow current package standards, and not mocking of nuxt ui/vue patterns just because they are the reference.
 
@@ -152,11 +152,11 @@ Report in this exact structure, omitting nothing:
 
 1. **Status** — `awaiting manual verification` unless I have explicitly said otherwise. Never self-declare a pass.
 2. **Component** — the audited component and whether it was already functional or built from placeholder.
-3. **Files changed** — every file touched, grouped as component / theme / tests / audit page / drive-by fixes.
+3. **Files changed** — every file touched, grouped as component / theme / tests / gallery story / drive-by fixes.
 4. **Validation** — the exact `vpr check` and `vpr test` results (zero errors, zero warnings) and when they were last run.
 5. **API parity** — differences from the reference: missing features, added features, and renamed or restructured props. Empty only if truly identical.
 6. **Tests** — test file path, number of tests, and what is covered (props, states, slots, keyboard/interaction, edge cases).
 7. **Drive-by fixes** — other components fixed alongside, with the shared issue that was corrected.
-8. **Manual verification needed** — exactly what to check in the browser: hydration warnings, console warnings, and the audit page behaviors to click through.
+8. **Manual verification needed** — exactly what to check in the browser: hydration warnings, console warnings, and the gallery story behaviors to click through.
 9. **Suggestions and remarks** — anything you would do differently or that needs a decision from me.
 10. **Follow-up work** — anything intentionally left undone and why.

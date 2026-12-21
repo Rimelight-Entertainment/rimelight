@@ -11,7 +11,7 @@ import { Stage } from "./story.tsx";
 
 /**
  * The Slint side is the native gallery's own capture of the story (README 5.5): `rimelight_gallery --capture-all` writes
- * `parity-out/slint/<story>/<variant>.<theme>.<viewport>.png`. A live wasm gallery is not used: the interpreter in the browser has no
+ * `parity-out/slint/<story>/<variant>.<theme>.<viewport>.png`. The live wasm gallery is not used yet: its build bundles the .slint sources but not the
  * fonts or icon files.
  */
 const SLINT_DIR = "/parity-out/slint";
