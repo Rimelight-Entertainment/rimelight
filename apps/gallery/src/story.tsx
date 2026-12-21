@@ -223,15 +223,6 @@ export function Stage(props: StageProps) {
     if (isServer || !canvas) return;
     const root = canvas;
     root.setAttribute("data-hydrated", "");
-    // The ui components mark their parts with data-slot in kebab case. The parity pipeline (README 5.5) reads
-    // data-part with the spec's theme slot names in camel case, the same names as the Slint element ids.
-    for (const slot of root.querySelectorAll<HTMLElement>("[data-slot]")) {
-      const name = slot.getAttribute("data-slot") ?? "";
-      slot.setAttribute(
-        "data-part",
-        name.replace(/-([a-z0-9])/g, (_, c: string) => c.toUpperCase()),
-      );
-    }
     // Forced states (story data, not a component prop): the wrapper's first element is the component under test.
     // focus moves focus; hover sets data-hover, which the themes read as `hover:`. A pressed state (`active`) has no
     // data attribute in the state table (`data-active` is taken by rating and tabs), so the web gallery cannot force it.

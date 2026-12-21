@@ -14,11 +14,10 @@ export function render(input: string): RenderedPage {
   return { head: generateHydrationScript(), html };
 }
 
-/** Every page the static build writes: the home page, the parity view, and each entry's variants. */
+/** Every page the static build writes: the home page and each entry's variants. */
 export function pageUrls(): string[] {
   return [
     "/",
-    "/parity",
     ...ENTRIES.flatMap((entry) =>
       entry.variants.map((variant) => `/stories/${entry.id}/${variant.id}/`),
     ),

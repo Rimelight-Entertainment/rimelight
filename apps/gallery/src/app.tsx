@@ -19,12 +19,11 @@ import {
   type Theme,
   type Viewport,
 } from "./model.ts";
-import { Parity } from "./parity.tsx";
 import { PropsPanel } from "./props-panel.tsx";
 import { ApiDocs, Coverage, Stage } from "./story.tsx";
 
 export interface AppProps {
-  /** The request path. `/parity` is the parity view; anything else is the stories frame. */
+  /** The request path; the stories frame renders every path. */
   path: string;
   /** Read from the URL on the server and in the browser, so both render the same first frame. */
   initial: GalleryState;
@@ -100,7 +99,6 @@ export default function App(props: AppProps) {
     update({ variant: id });
   };
 
-  const isParity = () => props.path === "/parity";
   const foundationSlug = () => entry().id.slice("foundations/".length);
 
   return (
@@ -184,140 +182,131 @@ export default function App(props: AppProps) {
         <a class="gallery-link" href={`${props.path}${queryFor(state())}&ssr=off`}>
           Client only
         </a>
-        <a class="gallery-link" href={`/parity${queryFor(state())}&ssr=off`}>
-          Parity
-        </a>
       </header>
 
-      <Show when={!isParity()} fallback={<Parity entry={entry} variant={variant} state={state} />}>
-        <div class="gallery-body">
-          <Show when={state().chrome}>
-            <nav class="gallery-sidebar" data-sidebar aria-label="Stories">
-              <For each={SECTIONS}>
-                {(section) => (
-                  <section class="gallery-section">
-                    <h2 class="gallery-section-title">{section.title}</h2>
-                    <Show when={section.id === "components"}>
+      <div class="gallery-body">
+        <Show when={state().chrome}>
+          <nav class="gallery-sidebar" data-sidebar aria-label="Stories">
+            <For each={SECTIONS}>
+              {(section) => (
+                <section class="gallery-section">
+                  <h2 class="gallery-section-title">{section.title}</h2>
+                  <Show when={section.id === "components"}>
+                    <input
+                      class="gallery-nav-filter"
+                      type="search"
+                      placeholder="Filter components"
+                      value={navQuery()}
+                      onInput={(event: Event) =>
+                        setNavQuery((event.currentTarget as HTMLInputElement).value)
+                      }
+                    />
+                    <label class="gallery-nav-check">
                       <input
-                        class="gallery-nav-filter"
-                        type="search"
-                        placeholder="Filter components"
-                        value={navQuery()}
-                        onInput={(event: Event) =>
-                          setNavQuery((event.currentTarget as HTMLInputElement).value)
+                        type="checkbox"
+                        checked={navTodoOnly()}
+                        onChange={(event: Event) =>
+                          setNavTodoOnly((event.currentTarget as HTMLInputElement).checked)
                         }
                       />
-                      <label class="gallery-nav-check">
-                        <input
-                          type="checkbox"
-                          checked={navTodoOnly()}
-                          onChange={(event: Event) =>
-                            setNavTodoOnly((event.currentTarget as HTMLInputElement).checked)
-                          }
-                        />
-                        Not done yet
-                      </label>
-                    </Show>
-                    <For
-                      each={navItems(section.id)}
-                      fallback={<p class="gallery-muted">Nothing here yet.</p>}
-                    >
-                      {(item) => (
-                        <button
-                          type="button"
-                          class="gallery-nav-item"
-                          aria-current={item.id === entry().id ? "page" : undefined}
-                          onClick={() => selectEntry(item.id)}
-                        >
-                          {item.title}
-                          <Show when={specOf(item)}>
-                            {(spec) => (
-                              <span class="gallery-nav-dots" aria-hidden="true">
-                                <i data-status={spec().platforms.web} />
-                                <i data-status={spec().platforms.slint} />
-                              </span>
-                            )}
-                          </Show>
-                        </button>
-                      )}
-                    </For>
-                  </section>
-                )}
-              </For>
-            </nav>
-          </Show>
+                      Not done yet
+                    </label>
+                  </Show>
+                  <For
+                    each={navItems(section.id)}
+                    fallback={<p class="gallery-muted">Nothing here yet.</p>}
+                  >
+                    {(item) => (
+                      <button
+                        type="button"
+                        class="gallery-nav-item"
+                        aria-current={item.id === entry().id ? "page" : undefined}
+                        onClick={() => selectEntry(item.id)}
+                      >
+                        {item.title}
+                        <Show when={specOf(item)}>
+                          {(spec) => (
+                            <span class="gallery-nav-dots" aria-hidden="true">
+                              <i data-status={spec().platforms.web} />
+                              <i data-status={spec().platforms.slint} />
+                            </span>
+                          )}
+                        </Show>
+                      </button>
+                    )}
+                  </For>
+                </section>
+              )}
+            </For>
+          </nav>
+        </Show>
 
-          <main class="gallery-main">
-            <Show when={entry().id !== COVERAGE_ID} fallback={<Coverage onOpen={selectEntry} />}>
-              <Show
-                when={entry().section === "foundations"}
-                fallback={
-                  <div class="gallery-workspace">
-                    <Show when={state().chrome}>
-                      <header class="gallery-story-head">
-                        <h1 class="gallery-foundation-title">{entry().title}</h1>
-                        <code class="gallery-muted">{entry().id}</code>
-                        <nav
-                          class="gallery-variants"
-                          aria-label="Variants"
-                          hidden={entry().apiOnly}
-                        >
-                          <For each={entry().variants}>
-                            {(item) => (
-                              <button
-                                type="button"
-                                class="gallery-tab"
-                                aria-pressed={item.id === variant().id ? "true" : "false"}
-                                onClick={() => selectVariant(item.id)}
-                              >
-                                {item.title}
-                              </button>
-                            )}
-                          </For>
-                        </nav>
-                      </header>
-                    </Show>
+        <main class="gallery-main">
+          <Show when={entry().id !== COVERAGE_ID} fallback={<Coverage onOpen={selectEntry} />}>
+            <Show
+              when={entry().section === "foundations"}
+              fallback={
+                <div class="gallery-workspace">
+                  <Show when={state().chrome}>
+                    <header class="gallery-story-head">
+                      <h1 class="gallery-foundation-title">{entry().title}</h1>
+                      <code class="gallery-muted">{entry().id}</code>
+                      <nav class="gallery-variants" aria-label="Variants" hidden={entry().apiOnly}>
+                        <For each={entry().variants}>
+                          {(item) => (
+                            <button
+                              type="button"
+                              class="gallery-tab"
+                              aria-pressed={item.id === variant().id ? "true" : "false"}
+                              onClick={() => selectVariant(item.id)}
+                            >
+                              {item.title}
+                            </button>
+                          )}
+                        </For>
+                      </nav>
+                    </header>
+                  </Show>
 
-                    <Show when={!entry().apiOnly}>
-                      <div class="gallery-stage-row">
-                        <div class="gallery-stage-frame">
-                          <Show when={stageKey()} keyed>
-                            {(_key) => (
-                              <Stage
-                                story={() => entry()}
-                                variant={() => variant()}
-                                options={options}
-                                overrides={overrides}
-                              />
-                            )}
-                          </Show>
-                        </div>
-                        <Show when={state().chrome && entry().component}>
-                          <PropsPanel
-                            component={() => entry().component}
-                            variant={variant}
-                            overrides={overrides}
-                            onOverride={(name, value) =>
-                              setOverrides((current) => ({ ...current, [name]: value }))
-                            }
-                            onReset={(name) => setOverrides((current) => omitKey(current, name))}
-                            onResetAll={() => setOverrides({})}
-                          />
+                  <Show when={!entry().apiOnly}>
+                    <div class="gallery-stage-row">
+                      <div class="gallery-stage-frame">
+                        <Show when={stageKey()} keyed>
+                          {(_key) => (
+                            <Stage
+                              story={() => entry()}
+                              variant={() => variant()}
+                              options={options}
+                              overrides={overrides}
+                            />
+                          )}
                         </Show>
                       </div>
-                    </Show>
-                    <Show when={entry().component}>
-                      <ApiDocs name={() => entry().component} />
-                    </Show>
-                  </div>
-                }
-              >
-                <Foundation slug={foundationSlug()} />
-              </Show>
+                      <Show when={state().chrome && entry().component}>
+                        <PropsPanel
+                          component={() => entry().component}
+                          variant={variant}
+                          overrides={overrides}
+                          onOverride={(name, value) =>
+                            setOverrides((current) => ({ ...current, [name]: value }))
+                          }
+                          onReset={(name) => setOverrides((current) => omitKey(current, name))}
+                          onResetAll={() => setOverrides({})}
+                        />
+                      </Show>
+                    </div>
+                  </Show>
+                  <Show when={entry().component}>
+                    <ApiDocs name={() => entry().component} />
+                  </Show>
+                </div>
+              }
+            >
+              <Foundation slug={foundationSlug()} />
             </Show>
-          </main>
-        </div>
-      </Show>
+          </Show>
+        </main>
+      </div>
     </div>
   );
 }

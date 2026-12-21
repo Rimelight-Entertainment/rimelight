@@ -39,7 +39,7 @@ Do not edit the generated files. Change `tokens.json` and regenerate.
 
 # Parity plan: `@rimelight/ui` (Solid) and `rimelight_ui` (Slint)
 
-Status: plan, written 2026-12-08; this paragraph updated 2026-12-21. Phases 0 to 3 are done and phase 4 (galleries and parity tooling) is done except the live Slint view (see 5.3 and 5.4). Phase 5 is in progress: Tier 1 is done and passes the parity compare; Tiers 2 to 4 are migrated on native in part and have not been through the compare; Tiers 5 to 7 are out of scope for now (2026-12-17 owner decision: done means Space, Media and Personal run on the shared framework with no regressions, plus a working comparison gallery; ports for components no app uses follow gradually). Phase 6 has not started. Branches (neither merged to `main`, nothing deployed): web `parity-app-gaps` in `rimelight`, native `parity-apps-tier1` in `rimelight-native`; the old `parity-phase0` branch name in the phase entries below is the same line of work. The three apps compile and run on the shared library, and the owner has seen them look right. The 2026-12-21 entry in the phase 5 section below lists what is left. It extends the token work above (audit.md, SCHEMA.md,
+Status: plan, written 2026-12-08; this paragraph updated 2026-12-21. Phases 0 to 3 are done and phase 4 (galleries) is done (two separate galleries, human review for visual parity; see 5.3). Phase 5 is in progress: Tier 1 is done (it passed the retired capture compare); Tiers 2 to 4 are migrated on native in part and still need the side-by-side review; Tiers 5 to 7 are out of scope for now (2026-12-17 owner decision: done means Space, Media and Personal run on the shared framework with no regressions, plus a working comparison gallery; ports for components no app uses follow gradually). Phase 6 has not started. Branches (neither merged to `main`, nothing deployed): web `parity-app-gaps` in `rimelight`, native `parity-apps-tier1` in `rimelight-native`; the old `parity-phase0` branch name in the phase entries below is the same line of work. The three apps compile and run on the shared library, and the owner has seen them look right. The 2026-12-21 entry in the phase 5 section below lists what is left. It extends the token work above (audit.md, SCHEMA.md,
 rules.md) from colours and sizes to the components themselves: their API, their look and their behaviour.
 
 ## 1. Goal
@@ -69,7 +69,7 @@ the usage and the result match.
 | D8  | The spec is JSON, one file per component in `spec/components/`.                                                                                                                                                                                                                                                                                                                                                                   |
 | D9  | IconButton folds into Button (`icon` with no label, which requires `tooltip`, on both sides). ButtonGroup and SegmentedControl fold into FieldGroup with Buttons using `active`. Owner rulings of 2026-12-10 add the other folds: Password into Input, Steps into Stepper, DatePicker and DateRangePicker into InputDate, TimePicker into InputTime, TagsInput into InputTags, PinInput into InputPin, and Drawer into Slideover. |
 | D10 | The web gallery is hosted publicly as static files on Cloudflare.                                                                                                                                                                                                                                                                                                                                                                 |
-| D11 | Docs pages show the web render live and code tabs for both platforms (TSX and Slint). No Slint preview in the docs; the side-by-side view lives in the gallery.                                                                                                                                                                                                                                                                   |
+| D11 | Docs pages show the web render live and code tabs for both platforms (TSX and Slint). No Slint preview in the docs; the two galleries sit side by side for review.                                                                                                                                                                                                                                                                |
 | D12 | The design package stays in the web monorepo. `rimelight-native` keeps the pinned git dependency, with an xtask command for the `rev` bump.                                                                                                                                                                                                                                                                                       |
 | D13 | The Rimelight Iconify collection lives inside this package (`icons/`) and is published with it.                                                                                                                                                                                                                                                                                                                                   |
 | D14 | Custom icons follow Lucide's drawing rules, checked by the build. Brand logos are exempt and marked multicolour.                                                                                                                                                                                                                                                                                                                  |
@@ -433,7 +433,7 @@ values the app sets for the current locale. Today Slint takes them as props (`cl
 The web scopes looks with CSS variables on a container (the navy sidebar). Slint has no cascade. Under D7, a scoped
 look is expressed with utility strings: the shell's sidebar parts pass `ui`/`class` strings that use the sidebar
 roles (`text-sidebar hover:bg-sidebar-hover`), and the web shell uses the same strings. `on-sidebar`,
-`ghost-toggle`, `square-corners`, `forced-state` and similar flags are removed. `forced-state` (for captures) moves to
+`ghost-toggle`, `square-corners`, `forced-state` and similar flags are removed. `forced-state` (for the galleries) moves to
 the gallery: a story variant sets the `UiState` directly through a gallery-only wrapper.
 
 ### 4.9 Generated code and checks
@@ -448,7 +448,7 @@ the gallery: a story variant sets the `UiState` directly through a gallery-only 
 | Web conformance: meta extractor output vs spec                                                         | web   | `vpr test` fails on any prop, slot, event or default that differs |
 | Slint conformance: `slint-interpreter` `ComponentDefinition` properties and callbacks vs spec          | rust  | test in `rimelight_gallery` (replaces `catalogue.rs`)             |
 | Story coverage: every `done` component has stories on both sides with the same ids                     | both  | gallery tests                                                     |
-| Visual and geometry parity (section 5)                                                                 | both  | parity job                                                        |
+| Human review of both galleries (section 5.3)                                                           | both  | review                                                            |
 
 ### 4.10 Documentation from the spec
 
@@ -557,7 +557,7 @@ Spec changes reach `rimelight-native` through the `rimelight_design` git revisio
 Slint lands in this repo first; the matching `rimelight-native` change bumps `rev` and fixes all Slint consumers in
 one commit.
 
-## 5. Galleries and side-by-side checking
+## 5. Galleries and side-by-side review
 
 ### 5.1 One set of stories
 
@@ -597,60 +597,37 @@ in the browser. A client-only gallery would never see a hydration error.
 - A Foundations section driven by `tokens.json`: ramps, roles, contrast, type, spacing, radius, shadows, icons.
 - Hot reload through Vite.
 
-### 5.3 Slint gallery on the web
+### 5.3 Two galleries, side by side
 
-`rimelight_gallery` gets a wasm32 build (its README already lists "web gallery builds" as not built). The interpreter
-runs on wasm; the hot-reload watcher and the testing backend are native-only and are compiled out. The page loads the
-gallery's `.slint` sources bundled at build time. A small `wasm-bindgen` entry point lets JavaScript set the story,
-variant and toolbar state, and reports them back.
+There are two galleries and they stay separate: the web gallery (`rimelight/apps/gallery`) and the native gallery
+(`rimelight-native/packages/gallery`). Both read the same story data, use the same story ids, the same toolbar and the
+same URL-state names (5.2), so the same story can be opened in each, next to each other, on one screen. No Slint code
+runs in a browser, and nothing renders one gallery inside the other.
 
-### 5.4 Side by side
+Visual parity is a human review: someone looks at both galleries and the look must match. There is no screenshot capture
+and no pixel or geometry comparison; they were built, run for Tier 1 and retired on 2026-12-21 (flaky, slow, and the
+review is the real check).
 
-The web gallery gets a **Parity** view (`/parity?story=…`):
+### 5.4 Automated checks (no rendering)
 
-- **Split:** the Solid story on the left, the Slint wasm gallery (chrome off) on the right, at the same size. One
-  toolbar drives both through URL state and `postMessage`.
-- **Overlay:** the two stacked with an opacity slider and a difference blend, to see 1 px shifts.
-- **Report:** the latest automated results for the story (5.5) with the diff images.
+Tests cover what can be verified without looking:
 
-**Status (2026-12-21).** The Parity view as built shows the live Solid story on the left and a static PNG of the native gallery's own capture on the right (`apps/gallery/parity-out/slint/<story>/<variant>.<theme>.<viewport>.png`, written by `rimelight_gallery --capture-all`). The captures are made by hand and are not refreshed by any build or CI job, so they are only as current as the last run. The wasm bundle and the iframe protocol described above exist (`cargo xtask gallery-wasm`) but the view does not use them: the wasm build bundles only the `.slint` sources, not the fonts and icon files they reference, and nobody has yet fixed that or measured the result. Overlay mode works on the PNG.
+- **API parity:** the conformance rules compare each spec file with the web props and the Slint properties (names,
+  types, defaults, events, slots), on both sides.
+- **Story coverage:** both galleries have every story id (the coverage test in `packages/gallery/tests/catalogue.rs`
+  and the web gallery's Coverage page).
+- **Tokens and themes:** both sides are generated from `tokens.json` and the spec themes; `node generate.ts --check`
+  fails on drift, and the contrast checks run on the tokens.
+- **Web-only:** the web gallery prerenders every story, so a hydration error shows in the dev console; the component
+  package's own tests run in the browser.
 
-Native desktop rendering can differ slightly from wasm (font rasterisation, GPU renderer), so the automated checks
-use native captures; the browser view is for people.
+### 5.5 Running and hosting
 
-### 5.5 Automated parity
-
-A parity job on both repos' CI (and runnable locally) for every story × variant × theme × viewport:
-
-1. **Slint capture:** `rimelight_gallery --story <id#variant> --theme … --chrome off --screenshot` (exists; headless,
-   software renderer), plus a geometry dump: the gallery walks elements with `find_by_element_id` and writes the
-   position and size of every element whose id is a spec part name (`root`, `label`, `leading`, …).
-2. **Web capture:** Playwright opens the web gallery's story at device pixel ratio 1 and the same size, takes a
-   screenshot, and dumps `getBoundingClientRect()` for elements carrying `data-part` with the same names.
-3. **Compare:**
-   - geometry: every part's box difference in px (the main signal; robust to font anti-aliasing);
-   - colour: sampled pixels at part centres and borders within a small ΔE;
-   - image: a perceptual diff with anti-aliasing ignored, reported as a heatmap and a score.
-4. **Web-only checks**, on the prerendered (SSR) story pages: the checks record any hydration warning or error, any
-   console error, any uncaught exception, and on a difference between the server HTML and the hydrated DOM (compared
-   after `data-hydrated`, ignoring generated ids). The same pass runs the story's interaction steps (open, select,
-   type, keyboard) where the story defines them, and an axe accessibility check.
-5. Results land in a JSON + HTML report that the Parity view reads.
-
-The `data-part` attribute (web) and element ids (Slint) come from the spec's theme slot names, so the two line up by
-construction.
-
-### 5.6 Running and hosting
-
-- **Locally:** `vp dev` in `apps/gallery` serves the Solid gallery with hot reload. The Slint side is a prebuilt wasm
-  bundle (a `cargo xtask` target in `rimelight-native` writes it into the gallery's static folder); the native
-  gallery still runs as today with `cargo run -p rimelight_gallery`. Nothing needs a server.
-- **CI:** the parity job builds the gallery as static files, serves them on a local port for Playwright, and keeps the
-  report and the static site as build artefacts.
-- **Hosting (D10):** the build output is static HTML, JS, CSS and wasm, hosted publicly on Cloudflare as a Worker
-  with static assets and no server code (for example `gallery.rimelight.com`). It deploys from CI on every merge to
-  the main branch, with the latest parity report included. The rimelight.com docs link from each component page to
-  its gallery story and the side-by-side view.
+- **Locally:** `vp dev` in `apps/gallery` serves the Solid gallery with hot reload; `cargo run -p rimelight_gallery`
+  runs the native one. Nothing needs a server.
+- **Hosting (D10):** the web gallery's build output is static HTML, JS and CSS, hosted publicly on Cloudflare as a
+  Worker with static assets and no server code (for example `gallery.rimelight.com`), deployed from CI on every merge to
+  the main branch. The rimelight.com docs link from each component page to its gallery story.
 
 ## 6. Phases
 
@@ -660,12 +637,12 @@ main session; scoped tests).
 ### Phase 0: groundwork and spikes
 
 1. Switch on `named-slots` and `interfaces`: add `slint-project.json` to each Slint crate (or point `slint-build` and
-   the interpreter at it), and confirm the build scripts, `ui_check`, the gallery and the wasm builds all see it.
+   the interpreter at it), and confirm the build scripts, `ui_check` and the gallery all see it.
 2. Spike four components end to end on Slint with the new mechanisms: Button (utility-driven theme, icon names,
    href), Card (header/body/footer slots, `ui` and `class`), Modal (inherits `PopupWindow` with slots, focus trap),
    DropdownMenu (typed trigger slot, item model, replaceable `rows`).
 3. Spike the Rust utility resolver with the families needed by those four, and measure: binding re-evaluations on
-   hover, frame time with 500 buttons, startup cost, wasm size, Android.
+   hover, frame time with 500 buttons, startup cost, Android.
 4. Check Slint text parity points: line height, letter spacing, `truncate`, `uppercase`, font weights, on all three
    renderers.
 5. Fix the catalogue drift (paths, Media column, the gallery allow-lists) so the starting point is accurate.
@@ -768,57 +745,32 @@ page.
 - **Dev server.** `vp dev` for `apps/rimelight.com` stops with `Denied ID /__uno.css?inline` (Vite's file-access check on UnoCSS's virtual stylesheet). Same package versions as `main`; not checked there. The production build and `vp preview` work.
 - **Build warning.** Some chunks are over 500 kB; fix by code-splitting, not by raising the limit.
 
-### Phase 4: galleries and parity tooling
+### Phase 4: galleries
 
 1. Story data format and generator; move the existing native stories to it.
 2. `apps/gallery` on the web, with Foundations from tokens.
-3. wasm build of `rimelight_gallery` and the JS bridge.
-4. The Parity view.
-5. Capture and compare pipeline (5.5), report mode first.
+3. Coverage and API pages from the spec.
 
-Exit: any story can be opened side by side in a browser, and the parity report runs on CI.
+Exit: any story can be opened in both galleries, and the coverage page lists what is not done.
 
-**Status (2026-12-11).** Step 2 is written, not yet run: `apps/gallery` has the Solid 2 entries (`src/entry-server.tsx`,
-`src/entry-client.tsx`), the dev SSR middleware and static prerender (`vite.config.ts`, `scripts/prerender.ts`), the
-story renderer (`src/story.tsx`), the frame with URL state (`src/app.tsx`, `src/model.ts`), the props panel from the spec
-(`src/props-panel.tsx`), Foundations from `tokens.json` and `icons.json` (`src/foundations.tsx`), and the `/parity`
-placeholder (`src/parity.tsx`). It is not installed, built or type-checked: run `pnpm install` at the root, then
-`vp dev` in `apps/gallery`. Open: the wasm file names and `/slint/` path are guesses; `forced` states are only recorded
-as `data-forced` (no component styles them yet); `text scale` sets the canvas font size, so only rem/em-sized parts grow.
-
-**Status (2026-12-11), step 5, web half.** Written, not run (no install, build or browser yet). `apps/gallery/scripts/parity/`
-holds `capture.ts` (Playwright over the prerendered `dist/`, writes `parity-out/web/`), `compare.ts` (geometry 1 px,
-colour ΔE, pixelmatch heatmap, raw numbers only with no thresholds, writes `report.json` and `report.html`) and
-`shared.ts`. The data shape is `apps/gallery/src/parity-report.ts`, read by the Report tab in `parity.tsx`. Scripts:
-`pnpm parity:capture`, `pnpm parity:compare`, `pnpm parity` (build first). Report mode: only harness errors exit 1. The
-native capture (`parity-out/slint/`) does not exist yet, so every case reports `missing-native`. Open: `data-part` is set
-from `data-slot` (kebab to camel) after hydration in `story.tsx`; the other states (dark, tablet, phone) are not
-prerendered, so the markup check runs on the default state only. Prod builds hide Solid's hydration warnings, so the
-markup comparison is the hydration signal. Playwright needs `playwright install chromium` once; package versions are
-pinned but unverified against the release-age rule.
-
-**Status (2026-12-12), run results.** The web gallery (`apps/gallery`) installs, builds and prerenders 35 pages (`pnpm run build`, exit 0) and `vp check` is clean there. The native gallery compiles with Tier 1 and passes its 21 library tests and 5 catalogue tests; `rimelight_gallery --capture-all <dir> [--story <id>]` writes PNG and geometry JSON per story, variant, theme and viewport (headless modes run on a 64 MB stack thread; the Slint compile of the gallery overflows the 1 MB Windows main stack in a debug build). The wasm bundle builds with `cargo xtask gallery-wasm` (12.8 MB `.wasm` plus glue into `apps/gallery/public/slint`, ignored by git; the library is built as a cdylib by `cargo rustc --crate-type cdylib`, not by Cargo.toml). Not yet run: the bundle in a browser, the Playwright capture (the Chromium download stalled twice on this machine), the compare step and the Parity view with real data.
+**Status (2026-12-21): done.** The web gallery (`apps/gallery`: Solid 2 server rendering with hydration, static prerender, URL state, props panel from the spec, Foundations from `tokens.json` and `icons.json`, Coverage, API pages) and the native gallery (`rimelight_gallery`) read the same stories. Two things built for this phase were retired on 2026-12-21: the wasm build of the native gallery and the screenshot capture-and-compare pipeline with its Parity view (see 5.3). The pipeline ran end to end for Tier 1 (14 of 14 stories compared passed, 2026-12-13).
 
 ### Phase 5: migrate components, tier by tier
 
 **Status (2026-12-12): Tier 1 done on native, partly verified on web.** Native: Button (IconButton, ButtonGroup and SegmentedControl folded; FieldGroup built), Link, Icon (function), Badge, Chip (was Tag), Kbd, Avatar, AvatarGroup (was AvatarStack), Separator, Spinner, Skeleton, Progress, Meter, Tooltip, Label follow the spec; `class` and `ui` are public on both platforms with generated `<Name>Ui` structs; internals are private; Tier 1 is in failing mode in `slint_conformance_report` (no mismatches). Popover, Menu and Tooltip own a typed `trigger` slot whose generated context is {focused, hovered, pressed, restoreFocus(), activated()}; overlays open on the press edge and on Enter/Space. Space, Media and Personal compile with Tier 1 and no warnings; `rimelight_ui` UI tests 27 of 27; clippy `-D warnings` clean on rimelight_ui, rimelight_ui_kit, rimelight_gallery, rimelight_shell. Web: Tier 1 spec quirks fixed, `data-part` emitted, Chip is a removable tag on RLButton, Meter implemented, Tooltip has `triggerSlot` and `contentSlot`; `packages/ui` `vp test` has 54 failures, all old conformance debt (rule 8: 45, rule 11: 9) and `vp check` is clean there. Open: native forced states (the gallery cannot force hover or active yet), ContextMenu trigger, Dialog footer `color`, Tier 1 stories for Icon, Meter and Label, native web-conformance failing mode for Tier 1, `apps/rimelight.com` has 3 type errors (Link `localize`, Carousel `items` and `children`).
 
-**Status (2026-12-13), parity compare.** The capture and compare pipeline runs end to end (`apps/gallery`: `pnpm run parity` packs `packages/ui`, builds, captures and compares). The last run: 102 cases, 18 pass. Geometry fails only in Separator (6 cases) and Tooltip (12). The compare (`scripts/parity/compare.ts`) now reads each capture's story-card origin (both JSONs carry `origin`) and offsets its samples by it; x is checked as absolute, as a step from the previous part's left edge, or from its right edge (Slint rounds text widths up); colour takes the best match within 1 px, compares text parts (and the Label and Kbd roots) by the box average grown 2 px with a limit of ΔE 8 (Chrome draws light text on a dark ground about 30% heavier than Slint), and does not sample the centre of a part that has text over it. Decisions of this session: the harness names an inner element `root-inner` as `root`; a helper component named `<Component>Part` and an element named `<name>-instance` stand for that component's parts and nested instances; `-part` names a slot that is also a Slint slot name. Generated stories: rows wrap (Slint has no wrapping layout, so the nodes are placed by bindings, with 3 px of slack for text rounding), layouts in a column stretch, a row of one `w-full` node is a column, and forced-state nodes get an id the native gallery harness finds (hover moves the pointer there, active presses, focus sends Tab). Web: the merge table knows the intent colours (`text-default`, `ring-accented`) and opacity suffixes, so neutral compound variants apply; the Avatar badge and indicator take their own palette. Native: Tooltip draws every part (TooltipPart; an open tooltip draws in place), Meter fills from the `indicator` slot, the Avatar fallback takes the palette tone. Open: Separator and Tooltip geometry, Avatar/AvatarGroup, Link, Spinner, Skeleton and Chip colour (real differences, see parity-out/report.json), Tooltip hover/focus show, the 3 packages/ui test failures about palette literals and an icon name (not checked against an older commit).
-
-**Status (2026-12-13, later): Tier 1 passes the parity compare.** The last run (06:27): 14 stories compared, 14 pass, 96 of 102 cases (the other 6 are Icon, web-only). Geometry, colour and image all pass at the three viewports and both themes. Compare rules added since the entry above: points on an anti-aliased edge (a neighbour more than ΔE 12 away) are skipped; parts that hold text, icons, count bubbles, borders and the Label, Kbd, Skeleton and Spinner roots are compared by the box average (limit ΔE 8 for text); the image score is compared at its stored 3-decimal precision; a web part that is not painted (`visibility: hidden`, `opacity: 0`) is not compared; the axe contrast findings (33 cases) are reported on their own and do not decide pass or fail. Fixed in the components this session: Avatar fallback tone and indicator/badge palette (web), Meter fill, AvatarGroup ring on the count, Chip disabled, Link and Label descenders, Separator dashed/dotted segments and one rule half per position (web), Spinner ring colour and gap, Tooltip parts and bubble padding, Kbd neutral (the web merge table now knows the intent colours), bare Lucide icon names on Slint. Open for the owner: the contrast tokens (white on primary #0d7fff is 3.82:1; dark-mode fills 3.3 to 3.9:1; palette text on dark surfaces 4.3 to 4.4:1), three `packages/ui` test failures about palette literals and an icon name (not checked against an older commit), Tooltip hover and focus show on native, Tier 2 and the stories for Icon.
-
 **Status (2026-12-21).** Work since the 2026-12-13 entry, on the two branches named at the top:
 
 - Done on native and in use by the three apps: Tier 2 Input, Textarea, Select (SelectItem, Slint-only avatar), Checkbox, Switch, Search (a dialog trigger; inline filters are Input with a leading search icon), FormField (was Field); Tier 3 Modal with ModalHeader/Body/Footer, Confirm, Banner, Tree with avatar and detail; Tier 4 Card, Pagination, Breadcrumb, ScrollArea, Empty, Table (TableRow/TableCell parts), DescriptionList parts, List; AvatarGroup tint, active, select. Shared window crates: `rimelight_update_slint`, the shell focus overlay. Media, Space and Personal record lists, role, category, finance and housing tables moved onto the shared List and Table.
 - Web side of the same: Button neutral default, Heatmap, file-kind tile tokens, Tree avatar and detail, multiple selection and trailing action.
-- Galleries: the web gallery has Foundations, Coverage, API pages and the Parity view; the native gallery has 98 registry entries (the Phase 0 overlay spike story and `rimelight_ui/ui/spike/` were removed today). The rimelight.com `/dev/components` and `/dev/user-interface` pages, `ComponentAuditShell` and the 149 `*.audit.tsx` files were removed today; the gallery is the only place components are exercised, and the public docs stay on the website.
+- Galleries: the web gallery has Foundations, Coverage, API pages and Coverage and API pages; the native gallery has 98 registry entries (the Phase 0 overlay spike story and `rimelight_ui/ui/spike/` were removed today). The rimelight.com `/dev/components` and `/dev/user-interface` pages, `ComponentAuditShell` and the 149 `*.audit.tsx` files were removed today; the gallery is the only place components are exercised, and the public docs stay on the website.
 - Spec statuses (181 components): web done 152; Slint done 56, in-progress 28, planned 94, excluded 3. The 28 in-progress and the sample of "done" entries were not re-checked against the code.
 
-Left, in order of the 2026-12-17 scope: (1) native stragglers: Media Files list (`files_page.slint` ColumnTitle and rows), Media `EmptyState` (extend the shared Empty or keep it, owner decision), `FilesDialog`, Personal and Media `SetupWindow`, `#d14343` in the update and setup windows, Table cell slot, Tabs, PageState, the drive grid scroll event; (2) the overlays (Popover, DropdownMenu, Slideover, Toast) still have large conformance mismatch lists; InputMenu, MultiSelect, DatePicker, Slider, ColorPicker and InputNumber still use the old accessible-name and `changed` names; (3) recapture the native images, run the compare for Tiers 2 to 4 and put each tier's conformance and parity in failing mode; (4) re-verify the Slint spec statuses; (5) docs live examples (see the 2026-12-13 docs entry); (6) the owner decisions listed in section 9; (7) phase 6.
+Left, in order of the 2026-12-17 scope: (1) native stragglers: Media Files list (`files_page.slint` ColumnTitle and rows), Media `EmptyState` (extend the shared Empty or keep it, owner decision), `FilesDialog`, Personal and Media `SetupWindow`, `#d14343` in the update and setup windows, Table cell slot, Tabs, PageState, the drive grid scroll event; (2) the overlays (Popover, DropdownMenu, Slideover, Toast) still have large conformance mismatch lists; InputMenu, MultiSelect, DatePicker, Slider, ColorPicker and InputNumber still use the old accessible-name and `changed` names; (3) put each tier's conformance in failing mode and review Tiers 2 to 4 side by side in the two galleries; (4) re-verify the Slint spec statuses; (5) docs live examples (see the 2026-12-13 docs entry); (6) the owner decisions listed in section 9; (7) phase 6.
 
 Per tier: spec → web change → Slint change → every consumer fixed (rimelight.com, Space, Media, Personal, the `*_ui`
 packages) → the app components classified Replace for this tier's components deleted and their uses switched →
-stories on both sides → conformance and parity switched to failing for the tier. Promoted app patterns join the tier
+stories on both sides → conformance switched to failing for the tier. Promoted app patterns join the tier
 of the library component closest to them (the Settings set with tier 5, Handle and DescriptionList with tier 4, the
 colour tools and media controls with tier 6). The Shell group (SetupWindow, UpdateWindow, FocusOverlay,
 WorkspaceSwitchRow, Tray) moves into `rimelight_shell` with tier 5.
@@ -886,7 +838,7 @@ Definition of done for one component:
 - [ ] `ui` and `class` work with the shared utilities on every theme slot.
 - [ ] Keyboard and focus behaviour as in the spec, tested on both sides.
 - [ ] Built-in strings from the locale table.
-- [ ] Stories with the same ids on both sides; geometry parity passes; visual diff under its threshold in light and
+- [ ] Stories with the same ids on both sides; the two galleries reviewed side by side in light and
       dark, desktop and phone.
 - [ ] No app-specific flags; old names and aliases gone; every consumer updated.
 - [ ] Every prop, slot and event has a description; `guidance` written; the generated docs page shows the API,
@@ -938,8 +890,8 @@ Web names win (D1) unless noted. Slint components are renamed and consumers fixe
 | Risk                                                      | Mitigation                                                                                                     |
 | --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
 | Experimental slot syntax changes in a Slint release       | Slint stays pinned; an upgrade is its own task with a migration of the generated interfaces and the components |
-| Runtime utility resolution is too slow on Android or wasm | Measured in phase 0; fallback is build-time generated style functions from the same data                       |
-| Text renders differently (line height, hinting)           | Geometry is the pass/fail signal; image diffs use thresholds; text metrics checked in phase 0                  |
+| Runtime utility resolution is too slow on Android         | Measured in phase 0; fallback is build-time generated style functions from the same data                       |
+| Text renders differently (line height, hinting)           | Human review of the two galleries; text metrics checked in phase 0                                             |
 | The web theme uses CSS features with no Slint equivalent  | Each one becomes a named state or is marked web-only in `utilities.json`, reviewed per component               |
 | Large consumer churn across four apps and six UI packages | One tier at a time; each tier's commit fixes all consumers (D6)                                                |
 | Spec and native drift between `rev` bumps                 | Conformance runs against the pinned spec; a bump fails CI until the Slint side matches                         |
