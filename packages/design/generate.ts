@@ -3490,6 +3490,92 @@ export function galleryRoutes(specDir: string): GalleryRoute[] {
   ];
 }
 
+// The API pages (README 5.4): one display-ready record per spec component, the same text in both galleries. The web gallery
+// and the native gallery render this file and format nothing themselves.
+function apiTypeLabel(type: unknown): string {
+  if (typeof type === "string") return type;
+  if (type && typeof type === "object") {
+    const t = type as Record<string, unknown>;
+    if (Array.isArray(t["enum"])) return (t["enum"] as unknown[]).map((v) => String(v)).join(" | ");
+    if (Array.isArray(t["union"])) return (t["union"] as unknown[]).map(apiTypeLabel).join(" | ");
+    if ("list" in t) return `[${apiTypeLabel(t["list"])}]`;
+    if (typeof t["props"] === "string") return t["props"];
+    if ("fn" in t) return "function";
+  }
+  return JSON.stringify(type);
+}
+
+function apiArgLabel(arg: unknown): string {
+  if (arg && typeof arg === "object") {
+    const a = arg as { name?: string; type?: unknown };
+    return a.name ? `${a.name}: ${apiTypeLabel(a.type)}` : apiTypeLabel(a.type);
+  }
+  return apiTypeLabel(arg);
+}
+
+function apiValueLabel(value: unknown): string {
+  if (value === undefined || value === null) return "";
+  return typeof value === "string" ? value : JSON.stringify(value);
+}
+
+function apiPlatformsNote(platforms: string[] | undefined): string {
+  return platforms && platforms.length > 0 ? `${platforms.join(", ")} only` : "";
+}
+
+export function apiOutput(docsText: string): string {
+  const docs = JSON.parse(docsText) as { components: any[] };
+  const pages = docs.components.map((c) => {
+    const web: string = c.platforms.web;
+    const slint: string = c.platforms.slint;
+    const open = (p: string) => p !== "done" && p !== "excluded";
+    const notDone = [open(web) ? `web is ${web}` : "", open(slint) ? `Slint is ${slint}` : ""]
+      .filter(Boolean)
+      .join(", ");
+    return {
+      id: `components/${kebab(c.name)}`,
+      name: c.name,
+      category: c.category ?? "",
+      tier: c.tier === undefined || c.tier === null ? "" : `Tier ${c.tier}`,
+      web,
+      slint,
+      description: c.description ?? "",
+      excluded: c.excluded ? String(c.excluded) : "",
+      notDone:
+        web !== "done" || slint !== "done"
+          ? notDone
+            ? `Not done yet: ${notDone}.`
+            : "Not done yet: excluded on one platform."
+          : "",
+      props: (c.props ?? []).map((p: any) => ({
+        name: p.name,
+        note: apiPlatformsNote(p.platforms),
+        type: apiTypeLabel(p.type),
+        default: apiValueLabel(p.default),
+        description: p.description ?? "",
+      })),
+      slots: (c.slots ?? []).map((p: any) => ({
+        name: p.name,
+        note: apiPlatformsNote(p.platforms),
+        type: "",
+        default: "",
+        description: [p.description ?? "", p.reason ?? ""].filter(Boolean).join(" "),
+      })),
+      events: (c.events ?? []).map((p: any) => ({
+        name: p.name,
+        note: apiPlatformsNote(p.platforms),
+        type: `(${(p.args ?? []).map(apiArgLabel).join(", ")})`,
+        default: "",
+        description: p.description ?? "",
+      })),
+      controlled: (c.controlled ?? []).map((p: any) => `${p.prop} is set from ${p.event}`),
+      parts: c.parts ?? [],
+      tsx: c.snippets?.tsx ?? "",
+      slintCode: slint !== "excluded" ? (c.snippets?.slint ?? "") : "",
+    };
+  });
+  return `${JSON.stringify({ $generated: HEADER, schema: 1, pages }, null, 2)}\n`;
+}
+
 export function docsOutput(
   specDir: string,
   icons: any,
@@ -4567,6 +4653,7 @@ function main(): void {
       stories.code,
     ),
   );
+  files.set("generated/api.json", apiOutput(files.get("generated/docs.json") ?? fail("no docs")));
   const failing = checks.filter((c) => c.status === "FAIL");
   const summary = `contrast: ${checks.length} checks, ${checks.filter((c) => c.status === "PASS").length} PASS, ${failing.length} FAIL, ${checks.filter((c) => c.status === "EXEMPT").length} EXEMPT`;
 

@@ -54,3 +54,7 @@ mod tests {
         );
     }
 }
+
+/// The API pages of every spec component, as JSON (`generated/api.json`): display-ready text, rendered the same way by the
+/// web gallery and the native gallery.
+pub const API_JSON: &str = include_str!("../../generated/api.json");

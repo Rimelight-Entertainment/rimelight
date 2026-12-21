@@ -1,6 +1,7 @@
 import type { Component } from "solid-js";
 import { For, Show, createMemo, createSignal, onSettled } from "solid-js";
 import { Dynamic, isServer, type JSX } from "@solidjs/web";
+import apiData from "@rimelight/design/api.json" with { type: "json" };
 import { setCurrentLocale } from "@rimelight/i18n";
 import { RLAvatar } from "@rimelight/ui/components/avatar/RLAvatar.tsx";
 import { RLAvatarGroup } from "@rimelight/ui/components/avatar-group/RLAvatarGroup.tsx";
@@ -19,7 +20,6 @@ import { RLSpinner } from "@rimelight/ui/components/spinner/RLSpinner.tsx";
 import { RLTooltip } from "@rimelight/ui/components/tooltip/RLTooltip.tsx";
 import {
   COMPONENT_LIST,
-  SPECS,
   STORIES_BY_COMPONENT,
   findRootPath,
   slugOf,
@@ -286,32 +286,6 @@ export function Stage(props: StageProps) {
 
 // ---------- API pages and the coverage view ----------
 
-function typeLabel(type: unknown): string {
-  if (typeof type === "string") return type;
-  if (type && typeof type === "object") {
-    const t = type as Record<string, unknown>;
-    if (Array.isArray(t["enum"])) return (t["enum"] as unknown[]).map((v) => String(v)).join(" | ");
-    if (Array.isArray(t["union"])) return (t["union"] as unknown[]).map(typeLabel).join(" | ");
-    if ("list" in t) return `[${typeLabel(t["list"])}]`;
-    if (typeof t["props"] === "string") return t["props"];
-    if ("fn" in t) return "function";
-  }
-  return JSON.stringify(type);
-}
-
-function argLabel(arg: unknown): string {
-  if (arg && typeof arg === "object") {
-    const a = arg as { name?: string; type?: unknown };
-    return a.name ? `${a.name}: ${typeLabel(a.type)}` : typeLabel(a.type);
-  }
-  return typeLabel(arg);
-}
-
-function valueLabel(value: unknown): string {
-  if (value === undefined || value === null) return "";
-  return typeof value === "string" ? value : JSON.stringify(value);
-}
-
 const PLATFORM_NAMES = { web: "Web", slint: "Slint" } as const;
 
 /** A status chip: `Web done`, `Slint planned`. The colour follows the status. */
@@ -323,167 +297,129 @@ export function StatusChip(props: { platform: keyof typeof PLATFORM_NAMES; statu
   );
 }
 
-function platformsText(platforms: string[] | undefined): string {
-  return platforms && platforms.length > 0 ? platforms.join(", ") + " only" : "";
+interface ApiRow {
+  name: string;
+  note: string;
+  type: string;
+  default: string;
+  description: string;
 }
 
-/** The API of one component, from the spec: status, props, slots, events, controlled props, parts and snippets. */
-export function ApiDocs(props: { name: () => string | undefined }) {
-  const spec = createMemo(() => SPECS.get(props.name() ?? ""));
+interface ApiPage {
+  id: string;
+  name: string;
+  category: string;
+  tier: string;
+  web: string;
+  slint: string;
+  description: string;
+  excluded: string;
+  notDone: string;
+  props: ApiRow[];
+  slots: ApiRow[];
+  events: ApiRow[];
+  controlled: string[];
+  parts: string[];
+  tsx: string;
+  slintCode: string;
+}
+
+const API_PAGES = new Map<string, ApiPage>(
+  (apiData as unknown as { pages: ApiPage[] }).pages.map((page) => [page.name, page] as const),
+);
+
+function ApiSection(props: { title: string; rows: ApiRow[]; columns: ("type" | "default")[] }) {
   return (
-    <Show when={spec()} keyed>
-      {(component) => (
-        <section class="gallery-api" aria-label={`${component.name} API`}>
+    <Show when={props.rows.length > 0}>
+      <h3 class="gallery-api-sub">{props.title}</h3>
+      <table class="gallery-table gallery-api-table">
+        <tbody>
+          <For each={props.rows}>
+            {(row) => (
+              <tr>
+                <td>
+                  <code>{row.name}</code>
+                  <Show when={row.note}>
+                    <div class="gallery-muted">{row.note}</div>
+                  </Show>
+                </td>
+                <Show when={props.columns.includes("type")}>
+                  <td>
+                    <code>{row.type}</code>
+                  </td>
+                </Show>
+                <Show when={props.columns.includes("default")}>
+                  <td>
+                    <code>{row.default}</code>
+                  </td>
+                </Show>
+                <td>{row.description}</td>
+              </tr>
+            )}
+          </For>
+        </tbody>
+      </table>
+    </Show>
+  );
+}
+
+/** The API of one component, from the generated API page (the native gallery renders the same data). */
+export function ApiDocs(props: { name: () => string | undefined }) {
+  const page = createMemo(() => API_PAGES.get(props.name() ?? ""));
+  return (
+    <Show when={page()} keyed>
+      {(api) => (
+        <section class="gallery-api" aria-label={`${api.name} API`}>
           <header class="gallery-api-head">
-            <h2 class="gallery-api-title">{component.name}</h2>
-            <StatusChip platform="web" status={component.platforms.web} />
-            <StatusChip platform="slint" status={component.platforms.slint} />
-            <Show when={component.tier !== undefined}>
-              <span class="gallery-chip">Tier {component.tier}</span>
+            <h2 class="gallery-api-title">{api.name}</h2>
+            <StatusChip platform="web" status={api.web} />
+            <StatusChip platform="slint" status={api.slint} />
+            <Show when={api.tier}>
+              <span class="gallery-chip">{api.tier}</span>
             </Show>
-            <span class="gallery-chip">{component.category}</span>
+            <span class="gallery-chip">{api.category}</span>
           </header>
-          <p class="gallery-api-text">{component.description}</p>
-          <Show when={component.excluded}>
-            <p class="gallery-api-note">Excluded: {component.excluded}</p>
+          <p class="gallery-api-text">{api.description}</p>
+          <Show when={api.excluded}>
+            <p class="gallery-api-note">Excluded: {api.excluded}</p>
           </Show>
-          <Show when={component.platforms.web !== "done" || component.platforms.slint !== "done"}>
-            <p class="gallery-api-note">
-              Not done yet:{" "}
-              {[
-                component.platforms.web !== "done" && component.platforms.web !== "excluded"
-                  ? `web is ${component.platforms.web}`
-                  : "",
-                component.platforms.slint !== "done" && component.platforms.slint !== "excluded"
-                  ? `Slint is ${component.platforms.slint}`
-                  : "",
-              ]
-                .filter(Boolean)
-                .join(", ") || "excluded on one platform"}
-              .
-            </p>
+          <Show when={api.notDone}>
+            <p class="gallery-api-note">{api.notDone}</p>
           </Show>
 
-          <h3 class="gallery-api-sub">Props</h3>
-          <Show when={component.props.length > 0} fallback={<p class="gallery-muted">No props.</p>}>
-            <table class="gallery-table gallery-api-table">
-              <thead>
-                <tr>
-                  <th>Name</th>
-                  <th>Type</th>
-                  <th>Default</th>
-                  <th>Description</th>
-                </tr>
-              </thead>
-              <tbody>
-                <For each={component.props}>
-                  {(prop) => (
-                    <tr>
-                      <td>
-                        <code>{prop.name}</code>
-                        <Show when={platformsText(prop.platforms)}>
-                          <div class="gallery-muted">{platformsText(prop.platforms)}</div>
-                        </Show>
-                      </td>
-                      <td>
-                        <code>{typeLabel(prop.type)}</code>
-                      </td>
-                      <td>
-                        <code>{valueLabel(prop.default)}</code>
-                      </td>
-                      <td>{prop.description ?? ""}</td>
-                    </tr>
-                  )}
-                </For>
-              </tbody>
-            </table>
+          <Show when={api.props.length > 0} fallback={<p class="gallery-muted">No props.</p>}>
+            <ApiSection title="Props" rows={api.props} columns={["type", "default"]} />
           </Show>
+          <ApiSection title="Slots" rows={api.slots} columns={[]} />
+          <ApiSection title="Events" rows={api.events} columns={["type"]} />
 
-          <Show when={(component.slots ?? []).length > 0}>
-            <h3 class="gallery-api-sub">Slots</h3>
-            <table class="gallery-table gallery-api-table">
-              <tbody>
-                <For each={component.slots}>
-                  {(slot) => (
-                    <tr>
-                      <td>
-                        <code>{slot.name}</code>
-                        <Show when={platformsText(slot.platforms)}>
-                          <div class="gallery-muted">{platformsText(slot.platforms)}</div>
-                        </Show>
-                      </td>
-                      <td>
-                        {slot.description ?? ""}
-                        <Show when={slot.reason}>
-                          <div class="gallery-muted">{slot.reason}</div>
-                        </Show>
-                      </td>
-                    </tr>
-                  )}
-                </For>
-              </tbody>
-            </table>
-          </Show>
-
-          <Show when={(component.events ?? []).length > 0}>
-            <h3 class="gallery-api-sub">Events</h3>
-            <table class="gallery-table gallery-api-table">
-              <tbody>
-                <For each={component.events}>
-                  {(event) => (
-                    <tr>
-                      <td>
-                        <code>{event.name}</code>
-                        <Show when={platformsText(event.platforms)}>
-                          <div class="gallery-muted">{platformsText(event.platforms)}</div>
-                        </Show>
-                      </td>
-                      <td>
-                        <code>({(event.args ?? []).map((a) => argLabel(a)).join(", ")})</code>
-                      </td>
-                      <td>{event.description ?? ""}</td>
-                    </tr>
-                  )}
-                </For>
-              </tbody>
-            </table>
-          </Show>
-
-          <Show when={(component.controlled ?? []).length > 0}>
+          <Show when={api.controlled.length > 0}>
             <h3 class="gallery-api-sub">Controlled</h3>
             <ul class="gallery-api-list">
-              <For each={component.controlled}>
-                {(pair) => (
-                  <li>
-                    <code>{pair.prop}</code> is set from <code>{pair.event}</code>
-                  </li>
-                )}
-              </For>
+              <For each={api.controlled}>{(line) => <li>{line}</li>}</For>
             </ul>
           </Show>
 
-          <Show when={(component.parts ?? []).length > 0}>
+          <Show when={api.parts.length > 0}>
             <h3 class="gallery-api-sub">Parts</h3>
             <p>
-              <For each={component.parts}>
-                {(part) => <code class="gallery-api-part">{part}</code>}
-              </For>
+              <For each={api.parts}>{(part) => <code class="gallery-api-part">{part}</code>}</For>
             </p>
           </Show>
 
-          <Show when={component.snippets?.tsx || component.snippets?.slint}>
+          <Show when={api.tsx || api.slintCode}>
             <h3 class="gallery-api-sub">Usage</h3>
             <div class="gallery-api-code">
-              <Show when={component.snippets?.tsx}>
+              <Show when={api.tsx}>
                 <div>
                   <div class="gallery-muted">Solid</div>
-                  <pre>{component.snippets?.tsx}</pre>
+                  <pre>{api.tsx}</pre>
                 </div>
               </Show>
-              <Show when={component.snippets?.slint && component.platforms.slint !== "excluded"}>
+              <Show when={api.slintCode}>
                 <div>
                   <div class="gallery-muted">Slint</div>
-                  <pre>{component.snippets?.slint}</pre>
+                  <pre>{api.slintCode}</pre>
                 </div>
               </Show>
             </div>

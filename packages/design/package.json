@@ -26,7 +26,8 @@
     "./tokens.css": "./generated/tokens.css",
     "./tokens.json": "./generated/tokens.json",
     "./icons.json": "./generated/icons.json",
-    "./docs.json": "./generated/docs.json"
+    "./docs.json": "./generated/docs.json",
+    "./api.json": "./generated/api.json"
   },
   "publishConfig": {
     "access": "public"
