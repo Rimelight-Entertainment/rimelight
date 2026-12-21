@@ -22,5 +22,9 @@ export interface DashboardSidebarToggleProps {
    * @default "menu"
    */
   icon?: string | undefined;
+  /**
+   * Content of the component.
+   */
+  children?: import("@solidjs/web").JSX.Element | undefined;
 }
 // END GENERATED from spec/components/DashboardSidebarToggle.json

@@ -22,6 +22,7 @@ export const RLAccordionTheme = defineTheme("accordion", {
   compoundVariants: [],
   defaultVariants: {},
 });
+export const RLActivityFeedTheme = defineTheme("activity-feed", { slots: ["root"] });
 export const RLAspectRatioTheme = defineTheme("aspect-ratio", {
   slots: ["root", "spacer", "content", "media"],
   base: {
@@ -34,6 +35,7 @@ export const RLAspectRatioTheme = defineTheme("aspect-ratio", {
   compoundVariants: [],
   defaultVariants: {},
 });
+export const RLAttachmentGridTheme = defineTheme("attachment-grid", { slots: ["root"] });
 export const RLAudioTheme = defineTheme("audio", {
   slots: [
     "root",
@@ -2285,6 +2287,7 @@ export const RLFieldsetTheme = defineTheme("fieldset", {
   compoundVariants: [],
   defaultVariants: {},
 });
+export const RLFileTileTheme = defineTheme("file-tile", { slots: ["root"] });
 export const RLFileUploadTheme = defineTheme("file-upload", {
   slots: [
     "root",
@@ -2315,6 +2318,7 @@ export const RLFileUploadTheme = defineTheme("file-upload", {
   compoundVariants: [],
   defaultVariants: { disabled: false, dragging: false },
 });
+export const RLFilterBarTheme = defineTheme("filter-bar", { slots: ["root"] });
 export const RLFloatingActionTheme = defineTheme("floating-action", {
   slots: ["root"],
   base: {},
@@ -2450,6 +2454,7 @@ export const RLGridTheme = defineTheme("grid", {
   compoundVariants: [],
   defaultVariants: { cols: 2, gap: "md", stagger: false },
 });
+export const RLHandleTheme = defineTheme("handle", { slots: ["root"] });
 export const RLHeaderTheme = defineTheme("header", {
   slots: ["root", "content", "container", "leading", "center", "trailing"],
   base: {
@@ -2621,6 +2626,7 @@ export const RLImageTheme = defineTheme("image", {
   compoundVariants: [],
   defaultVariants: { fit: "cover", colorLayer: "none", modalZoom: "off" },
 });
+export const RLImageViewerTheme = defineTheme("image-viewer", { slots: ["root"] });
 export const RLInputTheme = defineTheme("input", {
   slots: ["root", "input", "placeholder", "leading", "trailing"],
   base: {
@@ -3058,6 +3064,7 @@ export const RLLinkGroupTheme = defineTheme("link-group", {
   compoundVariants: [],
   defaultVariants: {},
 });
+export const RLListTheme = defineTheme("list", { slots: ["root"] });
 export const RLListboxTheme = defineTheme("listbox", {
   slots: ["root"],
   base: {},
@@ -3424,6 +3431,7 @@ export const RLPageSectionTheme = defineTheme("page-section", {
   ],
   defaultVariants: { layout: "default", orientation: "vertical" },
 });
+export const RLPageStateTheme = defineTheme("page-state", { slots: ["root"] });
 export const RLPaginationTheme = defineTheme("pagination", {
   slots: ["root", "list", "item", "link", "ellipsis"],
   base: {
@@ -3531,6 +3539,8 @@ export const RLPostTheme = defineTheme("post", {
   compoundVariants: [],
   defaultVariants: { orientation: "vertical", variant: "soft" },
 });
+export const RLPresenceDotTheme = defineTheme("presence-dot", { slots: ["root"] });
+export const RLPrevNextTheme = defineTheme("prev-next", { slots: ["root"] });
 export const RLPricingPlanTheme = defineTheme("pricing-plan", {
   slots: ["root"],
   base: {},
@@ -3565,6 +3575,7 @@ export const RLProgressTheme = defineTheme("progress", {
   compoundVariants: [],
   defaultVariants: { color: "primary", size: "md" },
 });
+export const RLProgressRingTheme = defineTheme("progress-ring", { slots: ["root"] });
 export const RLProseTheme = defineTheme("prose", {
   slots: ["root"],
   base: {},
@@ -3579,6 +3590,7 @@ export const RLQrCodeTheme = defineTheme("qr-code", {
   compoundVariants: [],
   defaultVariants: {},
 });
+export const RLQuickActionTheme = defineTheme("quick-action", { slots: ["root"] });
 export const RLQuoteTheme = defineTheme("quote", {
   slots: ["root", "icon", "quote", "caption"],
   base: {
@@ -3591,6 +3603,7 @@ export const RLQuoteTheme = defineTheme("quote", {
   compoundVariants: [],
   defaultVariants: {},
 });
+export const RLRadarChartTheme = defineTheme("radar-chart", { slots: ["root"] });
 export const RLRadioGroupTheme = defineTheme("radio-group", {
   slots: ["root", "item", "input", "control", "indicator", "body", "label", "description"],
   base: {
@@ -3615,6 +3628,7 @@ export const RLRadioGroupTheme = defineTheme("radio-group", {
   compoundVariants: [],
   defaultVariants: { orientation: "vertical", color: "primary" },
 });
+export const RLRailTheme = defineTheme("rail", { slots: ["root"] });
 export const RLRatingTheme = defineTheme("rating", {
   slots: ["root"],
   base: {},
@@ -3731,6 +3745,8 @@ export const RLSearchTheme = defineTheme("search", {
   compoundVariants: [],
   defaultVariants: {},
 });
+export const RLSearchDialogTheme = defineTheme("search-dialog", { slots: ["root"] });
+export const RLSectionTheme = defineTheme("section", { slots: ["root"] });
 export const RLSelectTheme = defineTheme("select", {
   slots: ["root", "select", "trigger", "leading", "icon", "label", "option", "chevron"],
   base: {
@@ -3880,6 +3896,9 @@ export const RLSeparatorTheme = defineTheme("separator", {
     position: "center",
   },
 });
+export const RLSettingsModalTheme = defineTheme("settings-modal", { slots: ["root"] });
+export const RLSettingsRowTheme = defineTheme("settings-row", { slots: ["root"] });
+export const RLSettingsSectionTheme = defineTheme("settings-section", { slots: ["root"] });
 export const RLShareTheme = defineTheme("share", {
   slots: ["root"],
   base: {},
@@ -3933,6 +3952,7 @@ export const RLShortcutsTheme = defineTheme("shortcuts", {
   compoundVariants: [],
   defaultVariants: {},
 });
+export const RLShortcutsDialogTheme = defineTheme("shortcuts-dialog", { slots: ["root"] });
 export const RLSidebarTheme = defineTheme("sidebar", {
   slots: [
     "root",
@@ -4187,6 +4207,8 @@ export const RLSpoilerTheme = defineTheme("spoiler", {
   compoundVariants: [],
   defaultVariants: {},
 });
+export const RLStatTheme = defineTheme("stat", { slots: ["root"] });
+export const RLStatusDotTheme = defineTheme("status-dot", { slots: ["root"] });
 export const RLStepperTheme = defineTheme("stepper", {
   slots: [
     "root",
@@ -4345,6 +4367,7 @@ export const RLSwitchTheme = defineTheme("switch", {
   compoundVariants: [],
   defaultVariants: { color: "primary", size: "md", checked: false },
 });
+export const RLTabBarTheme = defineTheme("tab-bar", { slots: ["root"] });
 export const RLTableTheme = defineTheme("table", {
   slots: [
     "root",
@@ -4660,6 +4683,7 @@ export const RLTabsTheme = defineTheme("tabs", {
   compoundVariants: [],
   defaultVariants: { variant: "solid", orientation: "horizontal", size: "md" },
 });
+export const RLTabStripTheme = defineTheme("tab-strip", { slots: ["root"] });
 export const RLTextareaTheme = defineTheme("textarea", {
   slots: ["root", "textarea", "placeholder"],
   base: {
@@ -4697,6 +4721,7 @@ export const RLThemeSelectorTheme = defineTheme("theme-selector", {
   compoundVariants: [],
   defaultVariants: {},
 });
+export const RLTileTheme = defineTheme("tile", { slots: ["root"] });
 export const RLTimelineTheme = defineTheme("timeline", {
   slots: [
     "root",
@@ -4794,6 +4819,7 @@ export const RLToasterTheme = defineTheme("toaster", {
   compoundVariants: [],
   defaultVariants: {},
 });
+export const RLToolbarTheme = defineTheme("toolbar", { slots: ["root"] });
 export const RLTooltipTheme = defineTheme("tooltip", {
   slots: ["root", "trigger", "content", "body", "shortcut", "shortcutKey"],
   base: {
@@ -4882,6 +4908,7 @@ export const RLVideoTheme = defineTheme("video", {
   compoundVariants: [],
   defaultVariants: {},
 });
+export const RLViewSwitcherTheme = defineTheme("view-switcher", { slots: ["root"] });
 export const RLWatermarkTheme = defineTheme("watermark", {
   slots: ["root"],
   base: {},

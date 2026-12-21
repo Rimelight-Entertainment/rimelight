@@ -17,6 +17,9 @@ export interface AttachmentGridProps {
    * @default 160
    */
   tileWidth?: number | undefined;
+  onOpen?: ((index: number) => void) | undefined;
+  onDownload?: ((index: number) => void) | undefined;
+  onDelete?: ((index: number) => void) | undefined;
 }
 
 export interface AttachmentItem {

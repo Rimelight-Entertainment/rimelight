@@ -13,6 +13,10 @@ export interface ActivityFeedProps {
    * @default false
    */
   hasMore?: boolean | undefined;
+  /**
+   * Asks the caller for the next page. Fires on a click, Enter or Space on the button.
+   */
+  onLoadMore?: (() => void) | undefined;
 }
 
 export interface ActivityItem {

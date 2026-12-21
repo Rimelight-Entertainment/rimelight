@@ -12,5 +12,6 @@ export interface TabBarProps {
    * @default -1
    */
   selected?: number | undefined;
+  onActivated?: ((index: number) => void) | undefined;
 }
 // END GENERATED from spec/components/TabBar.json

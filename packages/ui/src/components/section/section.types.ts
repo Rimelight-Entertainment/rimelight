@@ -12,5 +12,9 @@ export interface SectionProps {
    * @default ""
    */
   description?: string | undefined;
+  /**
+   * Content of the component.
+   */
+  children?: import("@solidjs/web").JSX.Element | undefined;
 }
 // END GENERATED from spec/components/Section.json

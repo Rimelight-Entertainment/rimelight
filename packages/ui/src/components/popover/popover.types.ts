@@ -82,5 +82,7 @@ export interface PopoverProps {
    * Panel content, placed inside the popup (`@children`).
    */
   children?: import("@solidjs/web").JSX.Element | undefined;
+  onOpened?: (() => void) | undefined;
+  onClosed?: (() => void) | undefined;
 }
 // END GENERATED from spec/components/Popover.json

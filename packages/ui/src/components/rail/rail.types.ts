@@ -17,6 +17,7 @@ export interface RailProps {
    * @default 0
    */
   selected?: number | undefined;
+  onActivated?: ((index: number) => void) | undefined;
 }
 
 export interface RailItem {

@@ -117,6 +117,20 @@ export interface SidebarProps {
    * Custom footer content. @default undefined
    */
   footerSlot?: import("@solidjs/web").JSX.Element | undefined;
+  onBackClicked?: (() => void) | undefined;
+  onProjectFilterChanged?: ((value: string) => void) | undefined;
+  onProjectPicked?: ((value: string) => void) | undefined;
+  onProjectCreateRequested?: (() => void) | undefined;
+  onActivated?: ((index: number) => void) | undefined;
+  /**
+   * A page or conversation row was asked to open in a new tab: Ctrl+click (Cmd+click on macOS) or a middle-button click.
+   */
+  onOpenedInNewTab?: ((index: number) => void) | undefined;
+  onCollapseClicked?: (() => void) | undefined;
+  /**
+   * A collapsible row (heading, pinned or group) was clicked: the Rust side flips its expanded state and rebuilds the rows.
+   */
+  onToggled?: ((index: number) => void) | undefined;
 }
 
 export interface SidebarBadge {

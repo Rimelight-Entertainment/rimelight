@@ -24,6 +24,10 @@ export interface DashboardSearchProps {
    */
   open?: boolean | undefined;
   /**
+   * Content of the component.
+   */
+  children?: import("@solidjs/web").JSX.Element | undefined;
+  /**
    * Called when the dialog should open or close.
    */
   onUpdateOpen?: ((open: boolean) => void) | undefined;

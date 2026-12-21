@@ -75,5 +75,9 @@ export interface MarqueeProps {
    * @default null
    */
   style?: string | undefined;
+  /**
+   * Content of the component.
+   */
+  children?: import("@solidjs/web").JSX.Element | undefined;
 }
 // END GENERATED from spec/components/Marquee.json

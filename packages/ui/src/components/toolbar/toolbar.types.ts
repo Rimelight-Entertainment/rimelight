@@ -18,6 +18,7 @@ export interface ToolbarProps {
    * @default 0
    */
   focusIndex?: number | undefined;
+  onActivated?: ((index: number) => void) | undefined;
 }
 
 export interface ToolbarItem {

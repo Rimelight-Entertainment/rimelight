@@ -45,6 +45,10 @@ export interface ChatToolProps {
    */
   open?: boolean | undefined;
   /**
+   * Content of the component.
+   */
+  children?: import("@solidjs/web").JSX.Element | undefined;
+  /**
    * Fires when the section opens or closes.
    */
   onUpdateOpen?: ((open: boolean) => void) | undefined;

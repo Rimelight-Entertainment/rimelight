@@ -18,6 +18,10 @@ export interface QuickActionProps {
    * @default 0
    */
   openRequest?: number | undefined;
+  /**
+   * Fired when an item is picked. The menu closes in the markup.
+   */
+  onItemPicked?: ((value: string) => void) | undefined;
 }
 
 export interface QuickItem {

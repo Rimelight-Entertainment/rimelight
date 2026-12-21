@@ -25,5 +25,9 @@ export interface MainProps {
    * @default ""
    */
   ui?: import("../../types").ThemeUI | undefined;
+  /**
+   * Content of the component.
+   */
+  children?: import("@solidjs/web").JSX.Element | undefined;
 }
 // END GENERATED from spec/components/Main.json

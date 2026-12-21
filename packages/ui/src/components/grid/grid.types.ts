@@ -29,5 +29,9 @@ export interface GridProps {
    * @default false
    */
   stagger?: boolean | undefined;
+  /**
+   * Content of the component.
+   */
+  children?: import("@solidjs/web").JSX.Element | undefined;
 }
 // END GENERATED from spec/components/Grid.json

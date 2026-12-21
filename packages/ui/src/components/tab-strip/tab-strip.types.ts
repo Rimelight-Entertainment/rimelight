@@ -56,5 +56,31 @@ export interface TabStripProps {
    * @default 0
    */
   refocusTick?: number | undefined;
+  onActivated?: ((index: number) => void) | undefined;
+  onClosed?: ((index: number) => void) | undefined;
+  onDragMoved?: ((index: number, value: number, value2: number) => void) | undefined;
+  onDragDropped?: ((index: number, value: number, value2: number) => void) | undefined;
+  onContextRequested?: ((index: number, value: number, value2: number) => void) | undefined;
+  /**
+   * Escape on the strip: the owner moves the keyboard focus back to the content.
+   */
+  onLeaveRequested?: (() => void) | undefined;
+  /**
+   * The strip's keyboard focus: whether it has it, and the focused tab (-1 when it has none).
+   */
+  onFocusChanged?: ((value: boolean, index: number) => void) | undefined;
+  /**
+   * The pinned tooltip to show (false to hide), its text and the tab's window rectangle in px.
+   */
+  onTipChanged?:
+    | ((
+        value: boolean,
+        value2: string,
+        value3: number,
+        value4: number,
+        value5: number,
+        value6: number,
+      ) => void)
+    | undefined;
 }
 // END GENERATED from spec/components/TabStrip.json

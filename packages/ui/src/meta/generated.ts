@@ -140,10 +140,23 @@ export const componentMeta: ComponentMetaMap = {
         description: 'True shows the "Load more" button at the end of the rows.',
         default: "false",
       },
+      {
+        name: "onLoadMore",
+        type: "(() => void) | undefined",
+        required: false,
+        description:
+          "Asks the caller for the next page. Fires on a click, Enter or Space on the button.",
+      },
     ],
     slots: [],
     emits: [],
-    theme: null,
+    theme: {
+      slots: ["root"],
+      base: {},
+      variants: {},
+      compoundVariants: [],
+      defaultVariants: {},
+    },
   },
   "aspect-ratio": {
     name: "AspectRatio",
@@ -200,10 +213,34 @@ export const componentMeta: ComponentMetaMap = {
         description: "",
         default: "160",
       },
+      {
+        name: "onOpen",
+        type: "((index: number) => void) | undefined",
+        required: false,
+        description: "",
+      },
+      {
+        name: "onDownload",
+        type: "((index: number) => void) | undefined",
+        required: false,
+        description: "",
+      },
+      {
+        name: "onDelete",
+        type: "((index: number) => void) | undefined",
+        required: false,
+        description: "",
+      },
     ],
     slots: [],
     emits: [],
-    theme: null,
+    theme: {
+      slots: ["root"],
+      base: {},
+      variants: {},
+      compoundVariants: [],
+      defaultVariants: {},
+    },
   },
   audio: {
     name: "Audio",
@@ -4267,7 +4304,13 @@ export const componentMeta: ComponentMetaMap = {
         default: '""',
       },
     ],
-    slots: [],
+    slots: [
+      {
+        name: "default",
+        bindings: {},
+        description: "Content of the component.",
+      },
+    ],
     emits: [],
     theme: {
       slots: ["root"],
@@ -6327,7 +6370,13 @@ export const componentMeta: ComponentMetaMap = {
         default: '""',
       },
     ],
-    slots: [],
+    slots: [
+      {
+        name: "default",
+        bindings: {},
+        description: "Content of the component.",
+      },
+    ],
     emits: [],
     theme: {
       slots: ["root"],
@@ -6696,7 +6745,13 @@ export const componentMeta: ComponentMetaMap = {
         default: '""',
       },
     ],
-    slots: [],
+    slots: [
+      {
+        name: "default",
+        bindings: {},
+        description: "Content of the component.",
+      },
+    ],
     emits: [],
     theme: {
       slots: ["root"],
@@ -6865,7 +6920,13 @@ export const componentMeta: ComponentMetaMap = {
         default: '""',
       },
     ],
-    slots: [],
+    slots: [
+      {
+        name: "default",
+        bindings: {},
+        description: "Content of the component.",
+      },
+    ],
     emits: [],
     theme: {
       slots: ["root", "grip"],
@@ -7282,7 +7343,13 @@ export const componentMeta: ComponentMetaMap = {
         default: '""',
       },
     ],
-    slots: [],
+    slots: [
+      {
+        name: "default",
+        bindings: {},
+        description: "Content of the component.",
+      },
+    ],
     emits: [],
     theme: {
       slots: ["root"],
@@ -7584,7 +7651,13 @@ export const componentMeta: ComponentMetaMap = {
         default: '""',
       },
     ],
-    slots: [],
+    slots: [
+      {
+        name: "default",
+        bindings: {},
+        description: "Content of the component.",
+      },
+    ],
     emits: [],
     theme: {
       slots: ["root"],
@@ -8087,7 +8160,13 @@ export const componentMeta: ComponentMetaMap = {
     ],
     slots: [],
     emits: [],
-    theme: null,
+    theme: {
+      slots: ["root"],
+      base: {},
+      variants: {},
+      compoundVariants: [],
+      defaultVariants: {},
+    },
   },
   "file-upload": {
     name: "FileUpload",
@@ -8226,10 +8305,34 @@ export const componentMeta: ComponentMetaMap = {
         description: "",
         default: '"Clear all"',
       },
+      {
+        name: "onQueryChanged",
+        type: "((value: string) => void) | undefined",
+        required: false,
+        description: "",
+      },
+      {
+        name: "onChipRemoved",
+        type: "((value: string) => void) | undefined",
+        required: false,
+        description: "",
+      },
+      {
+        name: "onCleared",
+        type: "(() => void) | undefined",
+        required: false,
+        description: "",
+      },
     ],
     slots: [],
     emits: [],
-    theme: null,
+    theme: {
+      slots: ["root"],
+      base: {},
+      variants: {},
+      compoundVariants: [],
+      defaultVariants: {},
+    },
   },
   "floating-action": {
     name: "FloatingAction",
@@ -8502,7 +8605,13 @@ export const componentMeta: ComponentMetaMap = {
         default: '""',
       },
     ],
-    slots: [],
+    slots: [
+      {
+        name: "default",
+        bindings: {},
+        description: "Content of the component.",
+      },
+    ],
     emits: [],
     theme: {
       slots: ["root"],
@@ -8720,7 +8829,13 @@ export const componentMeta: ComponentMetaMap = {
     ],
     slots: [],
     emits: [],
-    theme: null,
+    theme: {
+      slots: ["root"],
+      base: {},
+      variants: {},
+      compoundVariants: [],
+      defaultVariants: {},
+    },
   },
   header: {
     name: "Header",
@@ -9338,7 +9453,13 @@ export const componentMeta: ComponentMetaMap = {
     ],
     slots: [],
     emits: [],
-    theme: null,
+    theme: {
+      slots: ["root"],
+      base: {},
+      variants: {},
+      compoundVariants: [],
+      defaultVariants: {},
+    },
   },
   input: {
     name: "Input",
@@ -10865,7 +10986,13 @@ export const componentMeta: ComponentMetaMap = {
         default: '""',
       },
     ],
-    slots: [],
+    slots: [
+      {
+        name: "default",
+        bindings: {},
+        description: "Content of the component.",
+      },
+    ],
     emits: [],
     theme: {
       slots: ["root"],
@@ -11430,10 +11557,23 @@ export const componentMeta: ComponentMetaMap = {
         description: "The row with the keyboard focus. Two-way, so the caller can read or move it.",
         default: "0",
       },
+      {
+        name: "onPicked",
+        type: "((index: number, value: boolean, value2: boolean) => void) | undefined",
+        required: false,
+        description:
+          "Row index, shift, ctrl. Ctrl stands for a toggle (Space). See the header comment.",
+      },
     ],
     slots: [],
     emits: [],
-    theme: null,
+    theme: {
+      slots: ["root"],
+      base: {},
+      variants: {},
+      compoundVariants: [],
+      defaultVariants: {},
+    },
   },
   listbox: {
     name: "Listbox",
@@ -11663,7 +11803,13 @@ export const componentMeta: ComponentMetaMap = {
         default: '""',
       },
     ],
-    slots: [],
+    slots: [
+      {
+        name: "default",
+        bindings: {},
+        description: "Content of the component.",
+      },
+    ],
     emits: [],
     theme: {
       slots: ["root"],
@@ -12444,7 +12590,13 @@ export const componentMeta: ComponentMetaMap = {
         default: '""',
       },
     ],
-    slots: [],
+    slots: [
+      {
+        name: "default",
+        bindings: {},
+        description: "Content of the component.",
+      },
+    ],
     emits: [],
     theme: {
       slots: ["root"],
@@ -12482,7 +12634,13 @@ export const componentMeta: ComponentMetaMap = {
         default: '""',
       },
     ],
-    slots: [],
+    slots: [
+      {
+        name: "default",
+        bindings: {},
+        description: "Content of the component.",
+      },
+    ],
     emits: [],
     theme: {
       slots: ["root"],
@@ -12520,7 +12678,13 @@ export const componentMeta: ComponentMetaMap = {
         default: '""',
       },
     ],
-    slots: [],
+    slots: [
+      {
+        name: "default",
+        bindings: {},
+        description: "Content of the component.",
+      },
+    ],
     emits: [],
     theme: {
       slots: ["root"],
@@ -12887,10 +13051,22 @@ export const componentMeta: ComponentMetaMap = {
         description: "",
         default: '"Try again"',
       },
+      {
+        name: "onRetry",
+        type: "(() => void) | undefined",
+        required: false,
+        description: "",
+      },
     ],
     slots: [],
     emits: [],
-    theme: null,
+    theme: {
+      slots: ["root"],
+      base: {},
+      variants: {},
+      compoundVariants: [],
+      defaultVariants: {},
+    },
   },
   pagination: {
     name: "Pagination",
@@ -12980,7 +13156,13 @@ export const componentMeta: ComponentMetaMap = {
         default: '""',
       },
     ],
-    slots: [],
+    slots: [
+      {
+        name: "default",
+        bindings: {},
+        description: "Content of the component.",
+      },
+    ],
     emits: [],
     theme: {
       slots: ["root"],
@@ -13018,7 +13200,13 @@ export const componentMeta: ComponentMetaMap = {
         default: '""',
       },
     ],
-    slots: [],
+    slots: [
+      {
+        name: "default",
+        bindings: {},
+        description: "Content of the component.",
+      },
+    ],
     emits: [],
     theme: {
       slots: ["root", "svg"],
@@ -13306,7 +13494,13 @@ export const componentMeta: ComponentMetaMap = {
     ],
     slots: [],
     emits: [],
-    theme: null,
+    theme: {
+      slots: ["root"],
+      base: {},
+      variants: {},
+      compoundVariants: [],
+      defaultVariants: {},
+    },
   },
   "prev-next": {
     name: "PrevNext",
@@ -13323,7 +13517,13 @@ export const componentMeta: ComponentMetaMap = {
     ],
     slots: [],
     emits: [],
-    theme: null,
+    theme: {
+      slots: ["root"],
+      base: {},
+      variants: {},
+      compoundVariants: [],
+      defaultVariants: {},
+    },
   },
   "pricing-plan": {
     name: "PricingPlan",
@@ -13353,7 +13553,13 @@ export const componentMeta: ComponentMetaMap = {
         default: '""',
       },
     ],
-    slots: [],
+    slots: [
+      {
+        name: "default",
+        bindings: {},
+        description: "Content of the component.",
+      },
+    ],
     emits: [],
     theme: {
       slots: ["root"],
@@ -13391,7 +13597,13 @@ export const componentMeta: ComponentMetaMap = {
         default: '""',
       },
     ],
-    slots: [],
+    slots: [
+      {
+        name: "default",
+        bindings: {},
+        description: "Content of the component.",
+      },
+    ],
     emits: [],
     theme: {
       slots: ["root"],
@@ -13522,7 +13734,13 @@ export const componentMeta: ComponentMetaMap = {
     ],
     slots: [],
     emits: [],
-    theme: null,
+    theme: {
+      slots: ["root"],
+      base: {},
+      variants: {},
+      compoundVariants: [],
+      defaultVariants: {},
+    },
   },
   prose: {
     name: "Prose",
@@ -13552,7 +13770,13 @@ export const componentMeta: ComponentMetaMap = {
         default: '""',
       },
     ],
-    slots: [],
+    slots: [
+      {
+        name: "default",
+        bindings: {},
+        description: "Content of the component.",
+      },
+    ],
     emits: [],
     theme: {
       slots: ["root"],
@@ -13590,7 +13814,13 @@ export const componentMeta: ComponentMetaMap = {
         default: '""',
       },
     ],
-    slots: [],
+    slots: [
+      {
+        name: "default",
+        bindings: {},
+        description: "Content of the component.",
+      },
+    ],
     emits: [],
     theme: {
       slots: ["root"],
@@ -13628,10 +13858,22 @@ export const componentMeta: ComponentMetaMap = {
           "Each change opens the menu (AppShell raises it for the Ctrl+Alt+N shortcut). Opening an open menu changes nothing.",
         default: "0",
       },
+      {
+        name: "onItemPicked",
+        type: "((value: string) => void) | undefined",
+        required: false,
+        description: "Fired when an item is picked. The menu closes in the markup.",
+      },
     ],
     slots: [],
     emits: [],
-    theme: null,
+    theme: {
+      slots: ["root"],
+      base: {},
+      variants: {},
+      compoundVariants: [],
+      defaultVariants: {},
+    },
   },
   quote: {
     name: "Quote",
@@ -13708,7 +13950,13 @@ export const componentMeta: ComponentMetaMap = {
     ],
     slots: [],
     emits: [],
-    theme: null,
+    theme: {
+      slots: ["root"],
+      base: {},
+      variants: {},
+      compoundVariants: [],
+      defaultVariants: {},
+    },
   },
   "radio-group": {
     name: "RadioGroup",
@@ -13839,10 +14087,22 @@ export const componentMeta: ComponentMetaMap = {
         description: "",
         default: "0",
       },
+      {
+        name: "onActivated",
+        type: "((index: number) => void) | undefined",
+        required: false,
+        description: "",
+      },
     ],
     slots: [],
     emits: [],
-    theme: null,
+    theme: {
+      slots: ["root"],
+      base: {},
+      variants: {},
+      compoundVariants: [],
+      defaultVariants: {},
+    },
   },
   rating: {
     name: "Rating",
@@ -13872,7 +14132,13 @@ export const componentMeta: ComponentMetaMap = {
         default: '""',
       },
     ],
-    slots: [],
+    slots: [
+      {
+        name: "default",
+        bindings: {},
+        description: "Content of the component.",
+      },
+    ],
     emits: [],
     theme: {
       slots: ["root"],
@@ -14192,7 +14458,13 @@ export const componentMeta: ComponentMetaMap = {
       },
     ],
     emits: [],
-    theme: null,
+    theme: {
+      slots: ["root"],
+      base: {},
+      variants: {},
+      compoundVariants: [],
+      defaultVariants: {},
+    },
   },
   section: {
     name: "Section",
@@ -14214,9 +14486,21 @@ export const componentMeta: ComponentMetaMap = {
         default: '""',
       },
     ],
-    slots: [],
+    slots: [
+      {
+        name: "default",
+        bindings: {},
+        description: "Content of the component.",
+      },
+    ],
     emits: [],
-    theme: null,
+    theme: {
+      slots: ["root"],
+      base: {},
+      variants: {},
+      compoundVariants: [],
+      defaultVariants: {},
+    },
   },
   select: {
     name: "Select",
@@ -14806,7 +15090,13 @@ export const componentMeta: ComponentMetaMap = {
       },
     ],
     emits: [],
-    theme: null,
+    theme: {
+      slots: ["root"],
+      base: {},
+      variants: {},
+      compoundVariants: [],
+      defaultVariants: {},
+    },
   },
   "settings-row": {
     name: "SettingsRow",
@@ -14843,7 +15133,13 @@ export const componentMeta: ComponentMetaMap = {
       },
     ],
     emits: [],
-    theme: null,
+    theme: {
+      slots: ["root"],
+      base: {},
+      variants: {},
+      compoundVariants: [],
+      defaultVariants: {},
+    },
   },
   "settings-section": {
     name: "SettingsSection",
@@ -14873,7 +15169,13 @@ export const componentMeta: ComponentMetaMap = {
       },
     ],
     emits: [],
-    theme: null,
+    theme: {
+      slots: ["root"],
+      base: {},
+      variants: {},
+      compoundVariants: [],
+      defaultVariants: {},
+    },
   },
   share: {
     name: "Share",
@@ -14903,7 +15205,13 @@ export const componentMeta: ComponentMetaMap = {
         default: '""',
       },
     ],
-    slots: [],
+    slots: [
+      {
+        name: "default",
+        bindings: {},
+        description: "Content of the component.",
+      },
+    ],
     emits: [],
     theme: {
       slots: ["root"],
@@ -15024,10 +15332,23 @@ export const componentMeta: ComponentMetaMap = {
         description: "The rows, by group. The app fills them from its keymap; empty until it does.",
         default: "[]",
       },
+      {
+        name: "onClosed",
+        type: "(() => void) | undefined",
+        required: false,
+        description:
+          'Told once the dialog closes, by any means (Escape, "?", its close button or a click outside).',
+      },
     ],
     slots: [],
     emits: [],
-    theme: null,
+    theme: {
+      slots: ["root"],
+      base: {},
+      variants: {},
+      compoundVariants: [],
+      defaultVariants: {},
+    },
   },
   sidebar: {
     name: "Sidebar",
@@ -15756,7 +16077,13 @@ export const componentMeta: ComponentMetaMap = {
         default: '""',
       },
     ],
-    slots: [],
+    slots: [
+      {
+        name: "default",
+        bindings: {},
+        description: "Content of the component.",
+      },
+    ],
     emits: [],
     theme: {
       slots: ["root"],
@@ -15809,7 +16136,13 @@ export const componentMeta: ComponentMetaMap = {
     ],
     slots: [],
     emits: [],
-    theme: null,
+    theme: {
+      slots: ["root"],
+      base: {},
+      variants: {},
+      compoundVariants: [],
+      defaultVariants: {},
+    },
   },
   "status-dot": {
     name: "StatusDot",
@@ -15840,7 +16173,13 @@ export const componentMeta: ComponentMetaMap = {
     ],
     slots: [],
     emits: [],
-    theme: null,
+    theme: {
+      slots: ["root"],
+      base: {},
+      variants: {},
+      compoundVariants: [],
+      defaultVariants: {},
+    },
   },
   stepper: {
     name: "Stepper",
@@ -16323,10 +16662,22 @@ export const componentMeta: ComponentMetaMap = {
         description: "",
         default: "-1",
       },
+      {
+        name: "onActivated",
+        type: "((index: number) => void) | undefined",
+        required: false,
+        description: "",
+      },
     ],
     slots: [],
     emits: [],
-    theme: null,
+    theme: {
+      slots: ["root"],
+      base: {},
+      variants: {},
+      compoundVariants: [],
+      defaultVariants: {},
+    },
   },
   "tab-strip": {
     name: "TabStrip",
@@ -16417,10 +16768,66 @@ export const componentMeta: ComponentMetaMap = {
         description: "",
         default: "0",
       },
+      {
+        name: "onActivated",
+        type: "((index: number) => void) | undefined",
+        required: false,
+        description: "",
+      },
+      {
+        name: "onClosed",
+        type: "((index: number) => void) | undefined",
+        required: false,
+        description: "",
+      },
+      {
+        name: "onDragMoved",
+        type: "((index: number, value: number, value2: number) => void) | undefined",
+        required: false,
+        description: "",
+      },
+      {
+        name: "onDragDropped",
+        type: "((index: number, value: number, value2: number) => void) | undefined",
+        required: false,
+        description: "",
+      },
+      {
+        name: "onContextRequested",
+        type: "((index: number, value: number, value2: number) => void) | undefined",
+        required: false,
+        description: "",
+      },
+      {
+        name: "onLeaveRequested",
+        type: "(() => void) | undefined",
+        required: false,
+        description: "Escape on the strip: the owner moves the keyboard focus back to the content.",
+      },
+      {
+        name: "onFocusChanged",
+        type: "((value: boolean, index: number) => void) | undefined",
+        required: false,
+        description:
+          "The strip's keyboard focus: whether it has it, and the focused tab (-1 when it has none).",
+      },
+      {
+        name: "onTipChanged",
+        type: "(( value: boolean, value2: string, value3: number, value4: number, value5: number, value6: number, ) => void) | undefined",
+        required: false,
+        description:
+          "The pinned tooltip to show (false to hide), its text and the tab's window rectangle in px.",
+      },
     ],
     slots: [],
     emits: [],
-    theme: null,
+    theme: {
+      slots: ["root"],
+      base: {},
+      variants: {},
+      compoundVariants: [],
+      defaultVariants: {},
+    },
   },
   table: {
     name: "Table",
@@ -17469,10 +17876,22 @@ export const componentMeta: ComponentMetaMap = {
         description: "",
         default: '""',
       },
+      {
+        name: "onClicked",
+        type: "(() => void) | undefined",
+        required: false,
+        description: "",
+      },
     ],
     slots: [],
     emits: [],
-    theme: null,
+    theme: {
+      slots: ["root"],
+      base: {},
+      variants: {},
+      compoundVariants: [],
+      defaultVariants: {},
+    },
   },
   timeline: {
     name: "Timeline",
@@ -17917,10 +18336,22 @@ export const componentMeta: ComponentMetaMap = {
         description: "The item that holds the roving focus, two-way.",
         default: "0",
       },
+      {
+        name: "onActivated",
+        type: "((index: number) => void) | undefined",
+        required: false,
+        description: "",
+      },
     ],
     slots: [],
     emits: [],
-    theme: null,
+    theme: {
+      slots: ["root"],
+      base: {},
+      variants: {},
+      compoundVariants: [],
+      defaultVariants: {},
+    },
   },
   tooltip: {
     name: "Tooltip",
@@ -18046,7 +18477,13 @@ export const componentMeta: ComponentMetaMap = {
         default: '""',
       },
     ],
-    slots: [],
+    slots: [
+      {
+        name: "default",
+        bindings: {},
+        description: "Content of the component.",
+      },
+    ],
     emits: [],
     theme: {
       slots: ["root"],
@@ -18234,7 +18671,13 @@ export const componentMeta: ComponentMetaMap = {
         default: '""',
       },
     ],
-    slots: [],
+    slots: [
+      {
+        name: "default",
+        bindings: {},
+        description: "Content of the component.",
+      },
+    ],
     emits: [],
     theme: {
       slots: ["root"],
@@ -18339,10 +18782,22 @@ export const componentMeta: ComponentMetaMap = {
           "The trigger's height. A caller that sits beside a row of small controls passes the small height so the two line up.",
         default: "0",
       },
+      {
+        name: "onPicked",
+        type: "((index: number) => void) | undefined",
+        required: false,
+        description: "",
+      },
     ],
     slots: [],
     emits: [],
-    theme: null,
+    theme: {
+      slots: ["root"],
+      base: {},
+      variants: {},
+      compoundVariants: [],
+      defaultVariants: {},
+    },
   },
   watermark: {
     name: "Watermark",
@@ -18372,7 +18827,13 @@ export const componentMeta: ComponentMetaMap = {
         default: '""',
       },
     ],
-    slots: [],
+    slots: [
+      {
+        name: "default",
+        bindings: {},
+        description: "Content of the component.",
+      },
+    ],
     emits: [],
     theme: {
       slots: ["root"],
@@ -18410,7 +18871,13 @@ export const componentMeta: ComponentMetaMap = {
         default: '""',
       },
     ],
-    slots: [],
+    slots: [
+      {
+        name: "default",
+        bindings: {},
+        description: "Content of the component.",
+      },
+    ],
     emits: [],
     theme: {
       slots: ["root"],

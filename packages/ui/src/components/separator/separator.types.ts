@@ -117,5 +117,17 @@ export interface SeparatorProps {
    * @default ""
    */
   ui?: import("../../types").ThemeUI | undefined;
+  /**
+   * Content of the component.
+   */
+  children?: import("@solidjs/web").JSX.Element | undefined;
+  /**
+   * Visual divider, optionally carrying a label, icon, or avatar. / export type RLSeparatorProps = InferThemeProps<typeof RLSeparatorTheme> & { /** Whether to treat as purely decorative (hides from accessibility tree). / decorative?: boolean | undefined; /** Text rendered in the middle of the separator. / label?: string | undefined; /** Icon name rendered in the middle of the separator. / icon?: string | undefined; /** Avatar props, or an image URL, rendered in the middle of the separator. / avatar?: RLAvatarProps | string | undefined; /** Replaces the avatar with custom JSX.
+   */
+  avatarSlot?: import("@solidjs/web").JSX.Element | undefined;
+  /**
+   * Visual divider, optionally carrying a label, icon, or avatar. / export type RLSeparatorProps = InferThemeProps<typeof RLSeparatorTheme> & { /** Whether to treat as purely decorative (hides from accessibility tree). / decorative?: boolean | undefined; /** Text rendered in the middle of the separator. / label?: string | undefined; /** Icon name rendered in the middle of the separator. / icon?: string | undefined; /** Avatar props, or an image URL, rendered in the middle of the separator. / avatar?: RLAvatarProps | string | undefined; /** Replaces the avatar with custom JSX. / avatarSlot?: SlotRenderer; /** Replaces the icon with custom JSX.
+   */
+  iconSlot?: import("@solidjs/web").JSX.Element | undefined;
 }
 // END GENERATED from spec/components/Separator.json

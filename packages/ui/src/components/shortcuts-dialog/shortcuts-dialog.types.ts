@@ -18,6 +18,10 @@ export interface ShortcutsDialogProps {
    * @default []
    */
   sections?: ShortcutSection[] | undefined;
+  /**
+   * Told once the dialog closes, by any means (Escape, "?", its close button or a click outside).
+   */
+  onClosed?: (() => void) | undefined;
 }
 
 export interface ShortcutItem {

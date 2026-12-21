@@ -23,5 +23,9 @@ export interface ChatMessageProps {
    * @default "assistant"
    */
   from?: "user" | "assistant" | "system" | undefined;
+  /**
+   * Content of the component.
+   */
+  children?: import("@solidjs/web").JSX.Element | undefined;
 }
 // END GENERATED from spec/components/ChatMessage.json

@@ -21,6 +21,7 @@ export interface ViewSwitcherProps {
    * @default 0
    */
   triggerHeight?: number | undefined;
+  onPicked?: ((index: number) => void) | undefined;
 }
 
 export interface ViewOption {

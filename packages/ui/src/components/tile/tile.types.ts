@@ -25,5 +25,6 @@ export interface TileProps {
    * @default ""
    */
   accent?: string | undefined;
+  onClicked?: (() => void) | undefined;
 }
 // END GENERATED from spec/components/Tile.json

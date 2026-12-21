@@ -74,6 +74,10 @@ export interface ChatPromptProps {
    */
   ariaLabel?: string | undefined;
   /**
+   * Content of the component.
+   */
+  children?: import("@solidjs/web").JSX.Element | undefined;
+  /**
    * Called with the new text on every edit, including the clear after a submit.
    */
   onUpdateValue?: ((value: string) => void) | undefined;

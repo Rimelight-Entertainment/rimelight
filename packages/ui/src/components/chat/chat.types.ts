@@ -38,5 +38,9 @@ export interface ChatProps {
    * @default "Conversation"
    */
   ariaLabel?: string | undefined;
+  /**
+   * Content of the component.
+   */
+  children?: import("@solidjs/web").JSX.Element | undefined;
 }
 // END GENERATED from spec/components/Chat.json

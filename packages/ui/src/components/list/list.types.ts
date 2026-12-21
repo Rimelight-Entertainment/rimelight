@@ -18,6 +18,10 @@ export interface ListProps {
    * @default 0
    */
   focusRow?: number | undefined;
+  /**
+   * Row index, shift, ctrl. Ctrl stands for a toggle (Space). See the header comment.
+   */
+  onPicked?: ((index: number, value: boolean, value2: boolean) => void) | undefined;
 }
 
 export interface ListRow {

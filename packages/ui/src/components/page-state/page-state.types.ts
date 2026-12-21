@@ -46,5 +46,6 @@ export interface PageStateProps {
    * @default "Try again"
    */
   retryLabel?: string | undefined;
+  onRetry?: (() => void) | undefined;
 }
 // END GENERATED from spec/components/PageState.json
