@@ -625,6 +625,10 @@ review is the real check).
 
 ### 5.4 Automated checks (no rendering)
 
+One rule for both galleries: every library page exists in both, with the same title and the same sidebar order (both follow
+`generated/docs.json` `routes`; only the native-only `shell` and `templates` sections differ), and every component page
+shows its API from `generated/api.json`. The docs site `ComponentApi` block reads the same file, so the API has one data path.
+
 Tests cover what can be verified without looking:
 
 - **API parity:** the conformance rules compare each spec file with the web props and the Slint properties (names,
