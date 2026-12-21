@@ -1,5 +1,5 @@
 import type { Component } from "solid-js";
-import { For, Show, onSettled } from "solid-js";
+import { For, Show, createSignal, onSettled } from "solid-js";
 import { Dynamic, isServer, type JSX } from "@solidjs/web";
 import tokens from "@rimelight/design/tokens.json" with { type: "json" };
 import icons from "@rimelight/design/icons.json" with { type: "json" };
@@ -82,11 +82,60 @@ const CONTRAST_PAIRS: [string, string][] = [
 // ---------- pages ----------
 
 function Motion() {
-  return <Page title="Motion" note="Not built yet." children={null} />;
+  const [atEnd, setAtEnd] = createSignal(false);
+  const duration = (name: string) =>
+    Number(String(TOKENS[`motion.${name}`]?.$value ?? "0").replace(/ms$/, ""));
+  return (
+    <Page title="Motion">
+      <p class="gallery-muted">
+        Fast {duration("fast")} ms, base {duration("base")} ms, slow {duration("slow")} ms.
+      </p>
+      <div
+        style={{
+          position: "relative",
+          height: "48px",
+          background: "var(--rl-color-surface-sunken)",
+          "border-radius": "var(--rl-radius-surface)",
+        }}
+      >
+        <div
+          style={{
+            position: "absolute",
+            top: "8px",
+            left: atEnd() ? "calc(100% - 40px)" : "8px",
+            width: "32px",
+            height: "32px",
+            background: "var(--rl-color-accent-fill)",
+            "border-radius": "var(--rl-radius-control)",
+            transition: "left var(--rl-motion-base) var(--rl-motion-ease-in-out)",
+          }}
+        />
+      </div>
+      <button type="button" class="gallery-chip" onClick={() => setAtEnd(!atEnd())}>
+        Play
+      </button>
+    </Page>
+  );
 }
 
 function About() {
-  return <Page title="About" note="Not built yet." children={null} />;
+  let dialog: HTMLDialogElement | undefined;
+  return (
+    <Page title="About">
+      <button type="button" class="gallery-chip" onClick={() => dialog?.showModal()}>
+        Open About
+      </button>
+      <dialog ref={(el: HTMLDialogElement) => (dialog = el)}>
+        <h2>Rimelight</h2>
+        <p class="gallery-muted">Version 0.1.0</p>
+        <form method="dialog">
+          <button type="submit" class="gallery-chip">
+            Close
+          </button>
+        </form>
+      </dialog>
+    </Page>
+  );
 }
 
 function Page(props: { title: string; note?: string; children: JSX.Element }) {

@@ -23401,11 +23401,6 @@
       "section": "components"
     },
     {
-      "id": "components/tab-strip",
-      "title": "TabStrip",
-      "section": "components"
-    },
-    {
       "id": "components/table",
       "title": "Table",
       "section": "components"
@@ -23418,6 +23413,11 @@
     {
       "id": "components/tabs",
       "title": "Tabs",
+      "section": "components"
+    },
+    {
+      "id": "components/tab-strip",
+      "title": "TabStrip",
       "section": "components"
     },
     {

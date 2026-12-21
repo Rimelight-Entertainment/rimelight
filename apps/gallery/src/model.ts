@@ -168,7 +168,7 @@ export const ENTRIES: Entry[] = DOCS.routes.map((route): Entry => {
   if (story) {
     return {
       id: story.id,
-      title: story.title,
+      title: route.title,
       section: route.section,
       component: story.component,
       variants: story.variants,

@@ -6,11 +6,10 @@ import {
   componentSlug,
   findComponent,
   loadDocsBundle,
-  typeText,
   type DocsBundle,
   type DocsComponent,
-  type DocsProp,
 } from "#docs/bundle";
+import apiData from "@rimelight/design/api.json";
 
 /**
  * The component reference blocks (packages/design README 4.10). Each stores only a component name
@@ -25,9 +24,6 @@ interface ReferenceBlockProps {
 
 const optionList = (value: unknown): string[] =>
   Array.isArray(value) ? value.map(String).filter((v) => v.length > 0) : [];
-
-const kebabName = (name: string): string =>
-  name.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
 
 const sectionTitle = "text-lg font-semibold text-highlighted mb-3";
 const tableClass = "w-full text-sm border-collapse";
@@ -104,38 +100,50 @@ export const ComponentHeaderBlock: Component<ReferenceBlockProps> = (props) => (
   />
 );
 
-const PropsTable: Component<{ props: DocsProp[] }> = (p) => (
+interface ApiRow {
+  name: string;
+  note: string;
+  type: string;
+  default: string;
+  description: string;
+}
+
+interface ApiPage {
+  name: string;
+  props: ApiRow[];
+  slots: ApiRow[];
+  events: ApiRow[];
+}
+
+/** The display-ready API pages (packages/design generated/api.json), the data both galleries render. */
+const API_PAGES = new Map<string, ApiPage>(
+  (apiData as unknown as { pages: ApiPage[] }).pages.map((page) => [page.name, page] as const),
+);
+
+const ApiRows: Component<{ rows: ApiRow[]; columns: ("type" | "default")[] }> = (p) => (
   <div class="overflow-x-auto">
     <table class={tableClass}>
-      <thead>
-        <tr class="border-b border-default">
-          <th class={headClass}>Name</th>
-          <th class={headClass}>Type</th>
-          <th class={headClass}>Default</th>
-          <th class={headClass}>Platforms</th>
-          <th class={headClass}>Description</th>
-        </tr>
-      </thead>
       <tbody>
-        <For each={p.props}>
-          {(prop) => (
+        <For each={p.rows}>
+          {(row) => (
             <tr class="border-b border-default/50">
               <td class={cellClass}>
-                <span class="font-mono text-sm">{prop.name}</span>
-                <div class="font-mono text-xs text-muted">{kebabName(prop.name)}</div>
+                <span class="font-mono text-sm">{row.name}</span>
+                <Show when={row.note}>
+                  <div class="text-xs text-muted">{row.note}</div>
+                </Show>
               </td>
-              <td class={cellClass}>
-                <span class="font-mono text-xs text-muted">{typeText(prop.type)}</span>
-              </td>
-              <td class={cellClass}>
-                <span class="font-mono text-xs text-muted">
-                  {prop.default === undefined ? "—" : JSON.stringify(prop.default)}
-                </span>
-              </td>
-              <td class={cellClass}>
-                <span class="text-xs text-muted">{(prop.platforms ?? []).join(", ") || "all"}</span>
-              </td>
-              <td class={cellClass}>{prop.description || "—"}</td>
+              <Show when={p.columns.includes("type")}>
+                <td class={cellClass}>
+                  <span class="font-mono text-xs text-muted">{row.type}</span>
+                </td>
+              </Show>
+              <Show when={p.columns.includes("default")}>
+                <td class={cellClass}>
+                  <span class="font-mono text-xs text-muted">{row.default}</span>
+                </td>
+              </Show>
+              <td class={cellClass}>{row.description || "—"}</td>
             </tr>
           )}
         </For>
@@ -252,75 +260,42 @@ export const ComponentApiBlock: Component<ReferenceBlockProps> = (props) => {
     <ComponentRef
       block={props.block}
       render={(c) => {
-        const visibleProps = () =>
-          c.props.filter((p) => {
-            if (show().length > 0) return show().includes(p.name);
-            return !hide().includes(p.name);
+        const api = () => API_PAGES.get(c.name);
+        const visibleRows = (rows: ApiRow[]) =>
+          rows.filter((r) => {
+            if (show().length > 0) return show().includes(r.name);
+            return !hide().includes(r.name);
           });
         return (
           <div class="component-api">
-            <Show when={wants("props")}>
-              <div class="mb-6">
-                <h3 class={sectionTitle}>Props</h3>
-                <Show
-                  when={visibleProps().length > 0}
-                  fallback={<p class={missingClass}>No props to display.</p>}
-                >
-                  <PropsTable props={visibleProps()} />
-                </Show>
-              </div>
-            </Show>
-            <Show when={wants("slots") && (c.slots ?? []).length > 0}>
-              <div class="mb-6">
-                <h3 class={sectionTitle}>Slots</h3>
-                <table class={tableClass}>
-                  <thead>
-                    <tr class="border-b border-default">
-                      <th class={headClass}>Slot</th>
-                      <th class={headClass}>Part</th>
-                      <th class={headClass}>Description</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <For each={c.slots ?? []}>
-                      {(slot) => (
-                        <tr class="border-b border-default/50">
-                          <td class={cellClass}>
-                            <span class="font-mono text-sm">{slot.name}</span>
-                          </td>
-                          <td class={cellClass}>{slot.part ?? "—"}</td>
-                          <td class={cellClass}>{slot.description || "—"}</td>
-                        </tr>
-                      )}
-                    </For>
-                  </tbody>
-                </table>
-              </div>
-            </Show>
-            <Show when={wants("events") && (c.events ?? []).length > 0}>
-              <div class="mb-6">
-                <h3 class={sectionTitle}>Events</h3>
-                <table class={tableClass}>
-                  <thead>
-                    <tr class="border-b border-default">
-                      <th class={headClass}>Event</th>
-                      <th class={headClass}>Description</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <For each={c.events ?? []}>
-                      {(ev) => (
-                        <tr class="border-b border-default/50">
-                          <td class={cellClass}>
-                            <span class="font-mono text-sm">{ev.name}</span>
-                          </td>
-                          <td class={cellClass}>{ev.description || "—"}</td>
-                        </tr>
-                      )}
-                    </For>
-                  </tbody>
-                </table>
-              </div>
+            <Show when={api()}>
+              {(page) => (
+                <>
+                  <Show when={wants("props")}>
+                    <div class="mb-6">
+                      <h3 class={sectionTitle}>Props</h3>
+                      <Show
+                        when={visibleRows(page().props).length > 0}
+                        fallback={<p class={missingClass}>No props to display.</p>}
+                      >
+                        <ApiRows rows={visibleRows(page().props)} columns={["type", "default"]} />
+                      </Show>
+                    </div>
+                  </Show>
+                  <Show when={wants("slots") && page().slots.length > 0}>
+                    <div class="mb-6">
+                      <h3 class={sectionTitle}>Slots</h3>
+                      <ApiRows rows={page().slots} columns={[]} />
+                    </div>
+                  </Show>
+                  <Show when={wants("events") && page().events.length > 0}>
+                    <div class="mb-6">
+                      <h3 class={sectionTitle}>Events</h3>
+                      <ApiRows rows={page().events} columns={["type"]} />
+                    </div>
+                  </Show>
+                </>
+              )}
             </Show>
             <Show when={wants("model") && (c.model ?? []).length > 0}>
               <div class="mb-6">

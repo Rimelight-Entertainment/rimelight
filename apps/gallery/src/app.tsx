@@ -48,20 +48,13 @@ export default function App(props: AppProps) {
   const [navTodoOnly, setNavTodoOnly] = createSignal(false);
   const navItems = (section: string) => {
     const q = navQuery().trim().toLowerCase();
-    return ENTRIES.filter((item) => item.section === section)
-      .filter((item) => {
-        if (section !== "components") return true;
-        const spec = item.component ? SPECS.get(item.component) : undefined;
-        if (
-          navTodoOnly() &&
-          spec &&
-          spec.platforms.web === "done" &&
-          spec.platforms.slint === "done"
-        )
-          return false;
-        return q === "" || item.title.toLowerCase().includes(q);
-      })
-      .sort((x, y) => (section === "components" ? x.title.localeCompare(y.title) : 0));
+    return ENTRIES.filter((item) => item.section === section).filter((item) => {
+      if (section !== "components") return true;
+      const spec = item.component ? SPECS.get(item.component) : undefined;
+      if (navTodoOnly() && spec && spec.platforms.web === "done" && spec.platforms.slint === "done")
+        return false;
+      return q === "" || item.title.toLowerCase().includes(q);
+    });
   };
 
   // Writes happen in event handlers only (Solid 2 forbids writes in owned scopes).

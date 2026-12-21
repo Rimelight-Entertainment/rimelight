@@ -3482,11 +3482,13 @@ const PAGE_ROUTES: GalleryRoute[] = [
 export function galleryRoutes(specDir: string): GalleryRoute[] {
   return [
     ...PAGE_ROUTES,
-    ...readSpecComponents(specDir).map((c) => ({
-      id: `components/${kebab(c.name)}`,
-      title: c.name,
-      section: "components" as const,
-    })),
+    ...readSpecComponents(specDir)
+      .map((c) => ({
+        id: `components/${kebab(c.name)}`,
+        title: c.name,
+        section: "components" as const,
+      }))
+      .sort((a, b) => (a.title.toLowerCase() < b.title.toLowerCase() ? -1 : 1)),
   ];
 }
 
@@ -4102,7 +4104,7 @@ function storySlintTyped(
     if (t === "string" || t === "class" || t === "icon" || t === "date" || t === "time")
       return slString(String(v));
     if (t === "bool" || t === "int" || t === "float") return String(v);
-    if (t === "length") return `${v}px`;
+    if (t === "length") return `${String(v)}px`;
     if (t.startsWith("[")) {
       const inner = t.slice(1, -1);
       const list = v as unknown[];
