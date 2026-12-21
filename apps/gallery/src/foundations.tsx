@@ -84,7 +84,7 @@ const CONTRAST_PAIRS: [string, string][] = [
 function Motion() {
   const [atEnd, setAtEnd] = createSignal(false);
   const duration = (name: string) =>
-    Number(String(TOKENS[`motion.${name}`]?.$value ?? "0").replace(/ms$/, ""));
+    Number.parseInt(`${TOKENS[`motion.${name}`]?.$value as string}`, 10);
   return (
     <Page title="Motion">
       <p class="gallery-muted">

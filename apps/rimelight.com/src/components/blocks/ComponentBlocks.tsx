@@ -9,6 +9,7 @@ import {
   type DocsBundle,
   type DocsComponent,
 } from "#docs/bundle";
+import { RLTable } from "@rimelight/ui/components/table/RLTable.tsx";
 import apiData from "@rimelight/design/api.json";
 
 /**
@@ -121,35 +122,18 @@ const API_PAGES = new Map<string, ApiPage>(
 );
 
 const ApiRows: Component<{ rows: ApiRow[]; columns: ("type" | "default")[] }> = (p) => (
-  <div class="overflow-x-auto">
-    <table class={tableClass}>
-      <tbody>
-        <For each={p.rows}>
-          {(row) => (
-            <tr class="border-b border-default/50">
-              <td class={cellClass}>
-                <span class="font-mono text-sm">{row.name}</span>
-                <Show when={row.note}>
-                  <div class="text-xs text-muted">{row.note}</div>
-                </Show>
-              </td>
-              <Show when={p.columns.includes("type")}>
-                <td class={cellClass}>
-                  <span class="font-mono text-xs text-muted">{row.type}</span>
-                </td>
-              </Show>
-              <Show when={p.columns.includes("default")}>
-                <td class={cellClass}>
-                  <span class="font-mono text-xs text-muted">{row.default}</span>
-                </td>
-              </Show>
-              <td class={cellClass}>{row.description || "—"}</td>
-            </tr>
-          )}
-        </For>
-      </tbody>
-    </table>
-  </div>
+  <RLTable
+    data={p.rows.map((row) => ({
+      ...row,
+      description: row.note ? `${row.description} (${row.note})`.trim() : row.description,
+    }))}
+    columns={[
+      { accessorKey: "name", header: "Name" },
+      ...(p.columns.includes("type") ? [{ accessorKey: "type", header: "Type" }] : []),
+      ...(p.columns.includes("default") ? [{ accessorKey: "default", header: "Default" }] : []),
+      { accessorKey: "description", header: "Description" },
+    ]}
+  />
 );
 
 /** The component's whole theme object (slots, base, variants, compound variants, defaults), collapsed past a height. */
