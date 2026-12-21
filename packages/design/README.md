@@ -604,6 +604,21 @@ There are two galleries and they stay separate: the web gallery (`rimelight/apps
 same URL-state names (5.2), so the same story can be opened in each, next to each other, on one screen. No Slint code
 runs in a browser, and nothing renders one gallery inside the other.
 
+**Routes (2026-12-21).** The library's routes are one list, written by `generate.ts` from the spec: `overview/coverage`,
+`overview/about`, the foundations pages (`ramps`, `roles`, `contrast`, `type`, `spacing`, `radius`, `shadows`, `motion`,
+`icons`) and `components/<spec-slug>` for every spec component. It is in `generated/docs.json` (`routes`, read by the web
+gallery) and `crate/src/stories_data.rs` (`ROUTES`, read by the native gallery, which fills every route that has no story
+yet with an empty page). Both galleries must list exactly these ids; a registry test on the native side checks it. A page may
+be empty until its story is written. The native gallery also has `shell/` and `templates/` stories (`rimelight_shell`:
+account menu, more drawer, sign-in screen, status bar, action row, recent list, the page templates); they are native-only,
+outside the route list, and have no spec file.
+
+**What is a library component.** A component belongs to the spec and `rimelight_ui` when it is generic: any app, or a web
+dashboard, could use it with its own data. App chrome that is tied to Rimelight's own flows is shell and lives in
+`rimelight_shell` with no spec. Moved on 2026-12-21: Rail, Sidebar, TabBar, CommandPalette, ShortcutsDialog and QuickAction
+to `rimelight_ui`; AccountMenu, MoreDrawer, SignInScreen, StatusBar, ActionRow and RecentList left the spec and stay (or went)
+to `rimelight_shell`.
+
 Visual parity is a human review: someone looks at both galleries and the look must match. There is no screenshot capture
 and no pixel or geometry comparison; they were built, run for Tier 1 and retired on 2026-12-21 (flaky, slow, and the
 review is the real check).
