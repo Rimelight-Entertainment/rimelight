@@ -265,10 +265,18 @@
         }
       ],
       "slots": [],
-      "events": [],
+      "events": [
+        {
+          "name": "loadMore",
+          "args": [],
+          "description": "Asks the caller for the next page. Fires on a click, Enter or Space on the button."
+        }
+      ],
       "controlled": [],
       "parts": [],
-      "theme": null,
+      "theme": {
+        "slots": ["root"]
+      },
       "seed": {
         "slintProps": ["items", "has-more"],
         "notes": "Slint-only activity list with Load more."
@@ -314,7 +322,12 @@
         }
       ],
       "model": [],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -417,10 +430,40 @@
         }
       ],
       "slots": [],
-      "events": [],
+      "events": [
+        {
+          "name": "open",
+          "args": [
+            {
+              "name": "index",
+              "type": "int"
+            }
+          ]
+        },
+        {
+          "name": "download",
+          "args": [
+            {
+              "name": "index",
+              "type": "int"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "args": [
+            {
+              "name": "index",
+              "type": "int"
+            }
+          ]
+        }
+      ],
       "controlled": [],
-      "parts": [],
-      "theme": null,
+      "parts": ["AttachmentTile"],
+      "theme": {
+        "slots": ["root"]
+      },
       "seed": {
         "slintProps": ["items", "columns", "tile-width"],
         "notes": "Slint-only grid of AttachmentTile (same file). Callbacks: open(index) for images, download(index) for other files, delete(index). Web has only the dropzone."
@@ -2548,7 +2591,7 @@
         }
       ],
       "controlled": [],
-      "parts": [],
+      "parts": ["BreadcrumbSegment"],
       "theme": {
         "slots": [
           "root",
@@ -5099,7 +5142,12 @@
         }
       ],
       "model": [],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -5159,7 +5207,12 @@
         }
       ],
       "model": [],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -5220,7 +5273,12 @@
         }
       ],
       "model": [],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -5279,7 +5337,12 @@
         }
       ],
       "model": [],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -5362,7 +5425,12 @@
         }
       ],
       "model": [],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "description": "Content of the component."
+        }
+      ],
       "events": [
         {
           "name": "updateValue",
@@ -5539,7 +5607,12 @@
         }
       ],
       "model": [],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "description": "Content of the component."
+        }
+      ],
       "events": [
         {
           "name": "updateOpen",
@@ -5625,7 +5698,12 @@
         }
       ],
       "model": [],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -5696,7 +5774,12 @@
         }
       ],
       "model": [],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "description": "Content of the component."
+        }
+      ],
       "events": [
         {
           "name": "updateOpen",
@@ -8197,7 +8280,12 @@
         }
       ],
       "model": [],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -8670,7 +8758,12 @@
         }
       ],
       "model": [],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -8927,7 +9020,12 @@
         }
       ],
       "model": [],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -8986,7 +9084,12 @@
         }
       ],
       "model": [],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "description": "Content of the component."
+        }
+      ],
       "events": [
         {
           "name": "updateOpen",
@@ -9332,7 +9435,12 @@
         }
       ],
       "model": [],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -9392,7 +9500,12 @@
         }
       ],
       "model": [],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -9723,7 +9836,12 @@
         }
       ],
       "model": [],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -10207,7 +10325,12 @@
         }
       ],
       "model": [],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -10956,7 +11079,9 @@
       "events": [],
       "controlled": [],
       "parts": [],
-      "theme": null,
+      "theme": {
+        "slots": ["root"]
+      },
       "seed": {
         "slintProps": ["item", "tile-width"],
         "notes": "Slint AttachmentTile and Media FileKindTile are file tiles; Slint also has a grid (see AttachmentGrid). The Slint FileKindTile (WS4 ST4.2) is in tile.slint, with top-colour and bottom-colour overridable (defaults from the extension-file-kind tokens and palette ramps)."
@@ -11183,10 +11308,41 @@
         }
       ],
       "slots": [],
-      "events": [],
-      "controlled": [],
+      "events": [
+        {
+          "name": "queryChanged",
+          "args": [
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "name": "chipRemoved",
+          "args": [
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "name": "cleared",
+          "args": []
+        }
+      ],
+      "controlled": [
+        {
+          "prop": "query",
+          "event": "updateQuery",
+          "default": ""
+        }
+      ],
       "parts": [],
-      "theme": null,
+      "theme": {
+        "slots": ["root"]
+      },
       "seed": {
         "slintProps": ["query", "chips", "placeholder", "search-label", "clear-all-label"],
         "notes": "Slint-only search with removable filter chips."
@@ -11650,7 +11806,12 @@
         }
       ],
       "model": [],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -11858,7 +12019,12 @@
         }
       ],
       "model": [],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -12007,7 +12173,9 @@
       ],
       "controlled": [],
       "parts": [],
-      "theme": null,
+      "theme": {
+        "slots": ["root"]
+      },
       "seed": {
         "slintProps": [],
         "notes": "New in 2026-12-10 (app audit P2). Slint: Splitter's handle is one Tab stop; Media's handles merge here."
@@ -12922,7 +13090,9 @@
       "controlled": [],
       "parts": [],
       "strings": ["image-viewer.close"],
-      "theme": null,
+      "theme": {
+        "slots": ["root"]
+      },
       "seed": {
         "slintProps": [
           "images",
@@ -14863,7 +15033,12 @@
         }
       ],
       "model": [],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -15618,10 +15793,37 @@
         }
       ],
       "slots": [],
-      "events": [],
-      "controlled": [],
+      "events": [
+        {
+          "name": "picked",
+          "args": [
+            {
+              "name": "index",
+              "type": "int"
+            },
+            {
+              "name": "value",
+              "type": "bool"
+            },
+            {
+              "name": "value2",
+              "type": "bool"
+            }
+          ],
+          "description": "Row index, shift, ctrl. Ctrl stands for a toggle (Space). See the header comment."
+        }
+      ],
+      "controlled": [
+        {
+          "prop": "focusRow",
+          "event": "updateFocusRow",
+          "default": 0
+        }
+      ],
       "parts": [],
-      "theme": null,
+      "theme": {
+        "slots": ["root"]
+      },
       "seed": {
         "slintProps": ["rows", "focus-row", "accessible-name", "forced-state"],
         "notes": "Web listbox props not extracted from types. Slint List emits picked(row)."
@@ -15866,7 +16068,13 @@
           "description": "Called with the selected item before navigation."
         }
       ],
-      "controlled": [],
+      "controlled": [
+        {
+          "prop": "currentLocale",
+          "event": "updateValue",
+          "default": null
+        }
+      ],
       "parts": [],
       "theme": {
         "slots": ["root", "wrapper", "select"],
@@ -16054,7 +16262,12 @@
         }
       ],
       "model": [],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -16146,7 +16359,12 @@
         }
       ],
       "model": [],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -17144,7 +17362,12 @@
         }
       ],
       "model": [],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -17214,7 +17437,12 @@
         }
       ],
       "model": [],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -17284,7 +17512,12 @@
         }
       ],
       "model": [],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -17723,10 +17956,17 @@
       ],
       "model": [],
       "slots": [],
-      "events": [],
+      "events": [
+        {
+          "name": "retry",
+          "args": []
+        }
+      ],
       "controlled": [],
       "parts": [],
-      "theme": null,
+      "theme": {
+        "slots": ["root"]
+      },
       "seed": {
         "slintProps": [
           "state",
@@ -17891,7 +18131,12 @@
         }
       ],
       "model": [],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -17961,7 +18206,12 @@
         }
       ],
       "model": [],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -18073,7 +18323,16 @@
           "description": "Panel content, placed inside the popup (`@children`)."
         }
       ],
-      "events": [],
+      "events": [
+        {
+          "name": "opened",
+          "args": []
+        },
+        {
+          "name": "closed",
+          "args": []
+        }
+      ],
       "controlled": [
         {
           "prop": "open",
@@ -18081,7 +18340,7 @@
           "default": false
         }
       ],
-      "parts": [],
+      "parts": ["PopoverTrigger"],
       "theme": {
         "slots": ["root", "trigger", "content"],
         "base": {
@@ -18387,7 +18646,9 @@
       "events": [],
       "controlled": [],
       "parts": [],
-      "theme": null,
+      "theme": {
+        "slots": ["root"]
+      },
       "seed": {
         "slintProps": ["presence", "accessible-name"],
         "notes": "Slint-only. Same presence states as Avatar."
@@ -18437,7 +18698,9 @@
       "events": [],
       "controlled": [],
       "parts": [],
-      "theme": null,
+      "theme": {
+        "slots": ["root"]
+      },
       "seed": {
         "slintProps": [],
         "notes": "Web-only previous and next pager."
@@ -18497,7 +18760,12 @@
         }
       ],
       "model": [],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -18567,7 +18835,12 @@
         }
       ],
       "model": [],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -18768,7 +19041,9 @@
       "events": [],
       "controlled": [],
       "parts": [],
-      "theme": null,
+      "theme": {
+        "slots": ["root"]
+      },
       "seed": {
         "slintProps": ["value", "colour", "centre-text", "thickness"],
         "notes": "Slint-only: a ring with an arc from the top, for one fraction of a goal. Lives in chart.slint with the other charts."
@@ -18828,7 +19103,12 @@
         }
       ],
       "model": [],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -18898,7 +19178,12 @@
         }
       ],
       "model": [],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -19014,10 +19299,23 @@
         }
       ],
       "slots": [],
-      "events": [],
+      "events": [
+        {
+          "name": "itemPicked",
+          "args": [
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "description": "Fired when an item is picked. The menu closes in the markup."
+        }
+      ],
       "controlled": [],
       "parts": [],
-      "theme": null,
+      "theme": {
+        "slots": ["root"]
+      },
       "seed": {
         "slintProps": ["categories", "item-count", "open-request"],
         "notes": "Slint-only quick-action launcher for Space."
@@ -19192,7 +19490,9 @@
       "events": [],
       "controlled": [],
       "parts": [],
-      "theme": null,
+      "theme": {
+        "slots": ["root"]
+      },
       "seed": {
         "slintProps": ["axes", "steps", "series", "empty-text", "accessible-name"],
         "notes": "Slint-only radar (spider) chart with one or more series. Web Chart has line, bar and donut only."
@@ -19455,10 +19755,28 @@
         }
       ],
       "slots": [],
-      "events": [],
-      "controlled": [],
+      "events": [
+        {
+          "name": "activated",
+          "args": [
+            {
+              "name": "index",
+              "type": "int"
+            }
+          ]
+        }
+      ],
+      "controlled": [
+        {
+          "prop": "selected",
+          "event": "updateSelected",
+          "default": 0
+        }
+      ],
       "parts": [],
-      "theme": null,
+      "theme": {
+        "slots": ["root"]
+      },
       "seed": {
         "slintProps": ["items", "selected", "badges"],
         "notes": "Slint-only icon rail for app sections."
@@ -19518,7 +19836,12 @@
         }
       ],
       "model": [],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -20101,7 +20424,9 @@
         }
       ],
       "parts": [],
-      "theme": null,
+      "theme": {
+        "slots": ["root"]
+      },
       "seed": {
         "slintProps": [],
         "notes": "Web-only search dialog with results and an endpoint."
@@ -20151,11 +20476,18 @@
         }
       ],
       "model": [],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
-      "theme": null,
+      "theme": {
+        "slots": ["root"]
+      },
       "seed": {
         "slintProps": ["title", "description"],
         "notes": "Slint Section has no surface. Web page-section is a marketing section."
@@ -20678,7 +21010,20 @@
         }
       ],
       "model": [],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "description": "Content of the component."
+        },
+        {
+          "name": "avatar",
+          "description": "Visual divider, optionally carrying a label, icon, or avatar. / export type RLSeparatorProps = InferThemeProps<typeof RLSeparatorTheme> & { /** Whether to treat as purely decorative (hides from accessibility tree). / decorative?: boolean | undefined; /** Text rendered in the middle of the separator. / label?: string | undefined; /** Icon name rendered in the middle of the separator. / icon?: string | undefined; /** Avatar props, or an image URL, rendered in the middle of the separator. / avatar?: RLAvatarProps | string | undefined; /** Replaces the avatar with custom JSX."
+        },
+        {
+          "name": "icon",
+          "description": "Visual divider, optionally carrying a label, icon, or avatar. / export type RLSeparatorProps = InferThemeProps<typeof RLSeparatorTheme> & { /** Whether to treat as purely decorative (hides from accessibility tree). / decorative?: boolean | undefined; /** Text rendered in the middle of the separator. / label?: string | undefined; /** Icon name rendered in the middle of the separator. / icon?: string | undefined; /** Avatar props, or an image URL, rendered in the middle of the separator. / avatar?: RLAvatarProps | string | undefined; /** Replaces the avatar with custom JSX. / avatarSlot?: SlotRenderer; /** Replaces the icon with custom JSX."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -20983,7 +21328,9 @@
         }
       ],
       "parts": ["SettingsSection", "SettingsRow"],
-      "theme": null,
+      "theme": {
+        "slots": ["root"]
+      },
       "seed": {
         "slintProps": [],
         "notes": "New in 2026-12-10 (settings set, P1). Media SettingsModal and Personal SettingsModal merge here."
@@ -21050,7 +21397,9 @@
       "events": [],
       "controlled": [],
       "parts": [],
-      "theme": null,
+      "theme": {
+        "slots": ["root"]
+      },
       "seed": {
         "slintProps": [],
         "notes": "New in 2026-12-10 (settings set, P1). Merges Media KeyRow with Personal ShortcutInfoRow."
@@ -21111,7 +21460,9 @@
       "events": [],
       "controlled": [],
       "parts": ["SettingsRow"],
-      "theme": null,
+      "theme": {
+        "slots": ["root"]
+      },
       "seed": {
         "slintProps": [],
         "notes": "New in 2026-12-10 (settings set, P1). Media SettingsSection look: title in the heading type, detail in caption."
@@ -21171,7 +21522,12 @@
         }
       ],
       "model": [],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -21411,10 +21767,18 @@
         }
       ],
       "slots": [],
-      "events": [],
+      "events": [
+        {
+          "name": "closed",
+          "args": [],
+          "description": "Told once the dialog closes, by any means (Escape, \"?\", its close button or a click outside)."
+        }
+      ],
       "controlled": [],
       "parts": [],
-      "theme": null,
+      "theme": {
+        "slots": ["root"]
+      },
       "seed": {
         "slintProps": ["title", "label", "keys", "mac-keys", "other-keys", "has-other", "planned"],
         "notes": "Media ShortcutsCtl is a global helper for this dialog, not a component."
@@ -21584,7 +21948,67 @@
           "description": "Custom footer content. @default undefined"
         }
       ],
-      "events": [],
+      "events": [
+        {
+          "name": "backClicked",
+          "args": []
+        },
+        {
+          "name": "projectFilterChanged",
+          "args": [
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "name": "projectPicked",
+          "args": [
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "name": "projectCreateRequested",
+          "args": []
+        },
+        {
+          "name": "activated",
+          "args": [
+            {
+              "name": "index",
+              "type": "int"
+            }
+          ]
+        },
+        {
+          "name": "openedInNewTab",
+          "args": [
+            {
+              "name": "index",
+              "type": "int"
+            }
+          ],
+          "description": "A page or conversation row was asked to open in a new tab: Ctrl+click (Cmd+click on macOS) or a middle-button click."
+        },
+        {
+          "name": "collapseClicked",
+          "args": []
+        },
+        {
+          "name": "toggled",
+          "args": [
+            {
+              "name": "index",
+              "type": "int"
+            }
+          ],
+          "description": "A collapsible row (heading, pinned or group) was clicked: the Rust side flips its expanded state and rebuilds the rows."
+        }
+      ],
       "controlled": [],
       "parts": [],
       "theme": {
@@ -22615,7 +23039,12 @@
         }
       ],
       "model": [],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -22702,7 +23131,9 @@
       "events": [],
       "controlled": [],
       "parts": [],
-      "theme": null,
+      "theme": {
+        "slots": ["root"]
+      },
       "seed": {
         "slintProps": ["label", "value", "delta", "direction", "caption"],
         "notes": "Slint-only KPI tile. Web Chart and Meter do not cover it."
@@ -22761,7 +23192,9 @@
       "events": [],
       "controlled": [],
       "parts": [],
-      "theme": null,
+      "theme": {
+        "slots": ["root"]
+      },
       "seed": {
         "slintProps": ["label", "tone", "accessible-name"],
         "notes": "Slint-only read-only status indicator."
@@ -23141,7 +23574,12 @@
         }
       ],
       "model": [],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -23482,10 +23920,22 @@
       ],
       "model": [],
       "slots": [],
-      "events": [],
+      "events": [
+        {
+          "name": "activated",
+          "args": [
+            {
+              "name": "index",
+              "type": "int"
+            }
+          ]
+        }
+      ],
       "controlled": [],
       "parts": [],
-      "theme": null,
+      "theme": {
+        "slots": ["root"]
+      },
       "seed": {
         "slintProps": ["items", "selected"],
         "notes": "Slint-only bar of tabs."
@@ -23589,10 +24039,142 @@
       ],
       "model": [],
       "slots": [],
-      "events": [],
-      "controlled": [],
+      "events": [
+        {
+          "name": "activated",
+          "args": [
+            {
+              "name": "index",
+              "type": "int"
+            }
+          ]
+        },
+        {
+          "name": "closed",
+          "args": [
+            {
+              "name": "index",
+              "type": "int"
+            }
+          ]
+        },
+        {
+          "name": "dragMoved",
+          "args": [
+            {
+              "name": "index",
+              "type": "int"
+            },
+            {
+              "name": "value",
+              "type": "float"
+            },
+            {
+              "name": "value2",
+              "type": "float"
+            }
+          ]
+        },
+        {
+          "name": "dragDropped",
+          "args": [
+            {
+              "name": "index",
+              "type": "int"
+            },
+            {
+              "name": "value",
+              "type": "float"
+            },
+            {
+              "name": "value2",
+              "type": "float"
+            }
+          ]
+        },
+        {
+          "name": "contextRequested",
+          "args": [
+            {
+              "name": "index",
+              "type": "int"
+            },
+            {
+              "name": "value",
+              "type": "float"
+            },
+            {
+              "name": "value2",
+              "type": "float"
+            }
+          ]
+        },
+        {
+          "name": "leaveRequested",
+          "args": [],
+          "description": "Escape on the strip: the owner moves the keyboard focus back to the content."
+        },
+        {
+          "name": "focusChanged",
+          "args": [
+            {
+              "name": "value",
+              "type": "bool"
+            },
+            {
+              "name": "index",
+              "type": "int"
+            }
+          ],
+          "description": "The strip's keyboard focus: whether it has it, and the focused tab (-1 when it has none)."
+        },
+        {
+          "name": "tipChanged",
+          "args": [
+            {
+              "name": "value",
+              "type": "bool"
+            },
+            {
+              "name": "value2",
+              "type": "string"
+            },
+            {
+              "name": "value3",
+              "type": "float"
+            },
+            {
+              "name": "value4",
+              "type": "float"
+            },
+            {
+              "name": "value5",
+              "type": "float"
+            },
+            {
+              "name": "value6",
+              "type": "float"
+            }
+          ],
+          "description": "The pinned tooltip to show (false to hide), its text and the tab's window rectangle in px."
+        }
+      ],
+      "controlled": [
+        {
+          "prop": "active",
+          "event": "updateActive",
+          "default": 0
+        },
+        {
+          "prop": "focusIndex",
+          "event": "updateFocusIndex",
+          "default": 0
+        }
+      ],
       "parts": [],
-      "theme": null,
+      "theme": {
+        "slots": ["root"]
+      },
       "seed": {
         "slintProps": [
           "tabs",
@@ -25036,10 +25618,17 @@
       ],
       "model": [],
       "slots": [],
-      "events": [],
+      "events": [
+        {
+          "name": "clicked",
+          "args": []
+        }
+      ],
       "controlled": [],
-      "parts": [],
-      "theme": null,
+      "parts": ["FileKindTile"],
+      "theme": {
+        "slots": ["root"]
+      },
       "seed": {
         "slintProps": ["icon", "title", "detail", "keys", "accent"],
         "notes": "Launch tile with a keyboard hint. Shared in rimelight_ui (WS4 ST4.2); Media uses this one."
@@ -25714,10 +26303,28 @@
         }
       ],
       "slots": [],
-      "events": [],
-      "controlled": [],
-      "parts": [],
-      "theme": null,
+      "events": [
+        {
+          "name": "activated",
+          "args": [
+            {
+              "name": "index",
+              "type": "int"
+            }
+          ]
+        }
+      ],
+      "controlled": [
+        {
+          "prop": "focusIndex",
+          "event": "updateFocusIndex",
+          "default": 0
+        }
+      ],
+      "parts": ["ToolbarRow", "ToolDivider"],
+      "theme": {
+        "slots": ["root"]
+      },
       "seed": {
         "slintProps": ["items", "focus-index", "accessible-name", "forced-state"],
         "notes": "Web is a slot container; Slint is roving-focus items with icon labels. The children-based bar (left and right split with a spacer) is ToolbarRow in the same Slint file; Media uses ToolbarRow from rimelight_ui."
@@ -25954,7 +26561,12 @@
         }
       ],
       "model": [],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -26319,7 +26931,12 @@
         }
       ],
       "model": [],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -26497,10 +27114,28 @@
         }
       ],
       "slots": [],
-      "events": [],
-      "controlled": [],
+      "events": [
+        {
+          "name": "picked",
+          "args": [
+            {
+              "name": "index",
+              "type": "int"
+            }
+          ]
+        }
+      ],
+      "controlled": [
+        {
+          "prop": "active",
+          "event": "updateActive",
+          "default": 0
+        }
+      ],
       "parts": [],
-      "theme": null,
+      "theme": {
+        "slots": ["root"]
+      },
       "seed": {
         "slintProps": ["options", "active", "trigger-height", "accessible-name"],
         "notes": "Slint-only view picker."
@@ -26560,7 +27195,12 @@
         }
       ],
       "model": [],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -26630,7 +27270,12 @@
         }
       ],
       "model": [],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],

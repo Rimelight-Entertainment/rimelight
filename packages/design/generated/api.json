@@ -155,13 +155,20 @@
         }
       ],
       "slots": [],
-      "events": [],
+      "events": [
+        {
+          "name": "loadMore",
+          "type": "()",
+          "default": "",
+          "description": "Asks the caller for the next page. Fires on a click, Enter or Space on the button."
+        }
+      ],
       "controlled": [],
       "parts": [],
       "tsx": "<ActivityFeed />",
       "slintCode": "ActivityFeed { }",
       "theme": {
-        "slots": [],
+        "slots": ["root"],
         "base": [],
         "variants": [],
         "compound": [],
@@ -180,7 +187,14 @@
           "description": "The aspect ratio fraction/decimal (e.g. 16/9, 4/3, 1). Non-finite or non-positive values fall back to 1 (square)."
         }
       ],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "type": "",
+          "default": "",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -236,13 +250,32 @@
         }
       ],
       "slots": [],
-      "events": [],
+      "events": [
+        {
+          "name": "open",
+          "type": "(index: int)",
+          "default": "",
+          "description": ""
+        },
+        {
+          "name": "download",
+          "type": "(index: int)",
+          "default": "",
+          "description": ""
+        },
+        {
+          "name": "delete",
+          "type": "(index: int)",
+          "default": "",
+          "description": ""
+        }
+      ],
       "controlled": [],
-      "parts": [],
+      "parts": ["AttachmentTile"],
       "tsx": "<AttachmentGrid />",
       "slintCode": "AttachmentGrid { }",
       "theme": {
-        "slots": [],
+        "slots": ["root"],
         "base": [],
         "variants": [],
         "compound": [],
@@ -2339,7 +2372,7 @@
         }
       ],
       "controlled": [],
-      "parts": [],
+      "parts": ["BreadcrumbSegment"],
       "tsx": "<Breadcrumb />",
       "slintCode": "Breadcrumb { }",
       "theme": {
@@ -5337,7 +5370,14 @@
           "description": "Accessible name for the conversation region."
         }
       ],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "type": "",
+          "default": "",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -5368,7 +5408,14 @@
           "description": "Speaker of the message. Drives alignment and styling."
         }
       ],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "type": "",
+          "default": "",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -5404,7 +5451,14 @@
           "description": "Accessible name for the message log."
         }
       ],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "type": "",
+          "default": "",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -5435,7 +5489,14 @@
           "description": "Accessible name for the palette group."
         }
       ],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "type": "",
+          "default": "",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -5490,7 +5551,14 @@
           "description": "Accessible name for the text field."
         }
       ],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "type": "",
+          "default": "",
+          "description": "Content of the component."
+        }
+      ],
       "events": [
         {
           "name": "updateValue",
@@ -5604,7 +5672,14 @@
           "description": "Whether the section is expanded. Controlled with `onUpdateOpen`."
         }
       ],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "type": "",
+          "default": "",
+          "description": "Content of the component."
+        }
+      ],
       "events": [
         {
           "name": "updateOpen",
@@ -5662,7 +5737,14 @@
           "description": "Per-slot class overrides, merged over the theme. On Slint, the `ChatShimmerUi` struct of strings, one per theme slot."
         }
       ],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "type": "",
+          "default": "",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -5705,7 +5787,14 @@
           "description": "Whether the section is expanded. Controlled with `onUpdateOpen`."
         }
       ],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "type": "",
+          "default": "",
+          "description": "Content of the component."
+        }
+      ],
       "events": [
         {
           "name": "updateOpen",
@@ -8221,7 +8310,14 @@
           "description": "Per-slot class overrides, merged over the theme. On Slint, the `ContainerUi` struct of strings, one per theme slot."
         }
       ],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "type": "",
+          "default": "",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -8770,7 +8866,14 @@
           "description": "Per-slot class overrides, merged over the theme. On Slint, the `DashboardGroupUi` struct of strings, one per theme slot."
         }
       ],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "type": "",
+          "default": "",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -8993,7 +9096,14 @@
           "description": "Per-slot class overrides, merged over the theme. On Slint, the `DashboardResizeHandleUi` struct of strings, one per theme slot."
         }
       ],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "type": "",
+          "default": "",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -9028,7 +9138,14 @@
           "description": "Controlled open state of the search dialog. Omit to let the component manage it."
         }
       ],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "type": "",
+          "default": "",
+          "description": "Content of the component."
+        }
+      ],
       "events": [
         {
           "name": "updateOpen",
@@ -9352,7 +9469,14 @@
           "description": "Icon name shown on the collapse button."
         }
       ],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "type": "",
+          "default": "",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -9391,7 +9515,14 @@
           "description": "Icon name shown on the toggle button."
         }
       ],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "type": "",
+          "default": "",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -9596,7 +9727,14 @@
           "description": "Per-slot class overrides, merged over the theme. On Slint, the `DockUi` struct of strings, one per theme slot."
         }
       ],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "type": "",
+          "default": "",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -9900,7 +10038,14 @@
           "description": "Per-slot class overrides, merged over the theme. On Slint, the `EditorUi` struct of strings, one per theme slot."
         }
       ],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "type": "",
+          "default": "",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -10711,7 +10856,7 @@
       "tsx": "<FileTile />",
       "slintCode": "FileTile { }",
       "theme": {
-        "slots": [],
+        "slots": ["root"],
         "base": [],
         "variants": [],
         "compound": [],
@@ -10908,13 +11053,32 @@
         }
       ],
       "slots": [],
-      "events": [],
-      "controlled": [],
+      "events": [
+        {
+          "name": "queryChanged",
+          "type": "(value: string)",
+          "default": "",
+          "description": ""
+        },
+        {
+          "name": "chipRemoved",
+          "type": "(value: string)",
+          "default": "",
+          "description": ""
+        },
+        {
+          "name": "cleared",
+          "type": "()",
+          "default": "",
+          "description": ""
+        }
+      ],
+      "controlled": ["query is set from updateQuery"],
       "parts": [],
       "tsx": "<FilterBar />",
       "slintCode": "FilterBar { }",
       "theme": {
-        "slots": [],
+        "slots": ["root"],
         "base": [],
         "variants": [],
         "compound": [],
@@ -11329,7 +11493,14 @@
           "description": "Per-slot class overrides, merged over the theme. On Slint, the `GalleryUi` struct of strings, one per theme slot."
         }
       ],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "type": "",
+          "default": "",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -11493,7 +11664,14 @@
           "description": ""
         }
       ],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "type": "",
+          "default": "",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -11666,7 +11844,7 @@
       "tsx": "<Handle\n  orientation=\"vertical\"\n  size=\"md\"\n/>",
       "slintCode": "Handle {\n    orientation: HandleOrientation.vertical;\n    size: Size.md;\n}",
       "theme": {
-        "slots": [],
+        "slots": ["root"],
         "base": [],
         "variants": [],
         "compound": [],
@@ -12561,7 +12739,7 @@
       "tsx": "<ImageViewer />",
       "slintCode": "ImageViewer { }",
       "theme": {
-        "slots": [],
+        "slots": ["root"],
         "base": [],
         "variants": [],
         "compound": [],
@@ -14437,7 +14615,14 @@
           "description": "Per-slot class overrides, merged over the theme. On Slint, the `KnobUi` struct of strings, one per theme slot."
         }
       ],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "type": "",
+          "default": "",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -15071,13 +15256,20 @@
         }
       ],
       "slots": [],
-      "events": [],
-      "controlled": [],
+      "events": [
+        {
+          "name": "picked",
+          "type": "(index: int, value: bool, value2: bool)",
+          "default": "",
+          "description": "Row index, shift, ctrl. Ctrl stands for a toggle (Space). See the header comment."
+        }
+      ],
+      "controlled": ["focusRow is set from updateFocusRow"],
       "parts": [],
       "tsx": "<List />",
       "slintCode": "List { }",
       "theme": {
-        "slots": [],
+        "slots": ["root"],
         "base": [],
         "variants": [],
         "compound": [],
@@ -15212,7 +15404,7 @@
           "description": "Called with the selected item before navigation."
         }
       ],
-      "controlled": [],
+      "controlled": ["currentLocale is set from updateValue"],
       "parts": [],
       "tsx": "<LocaleSelector\n  mode=\"select\"\n  size=\"md\"\n  variant=\"solid\"\n/>",
       "slintCode": "LocaleSelector {\n    mode: LocaleSelectorMode.select;\n    size: Size.md;\n    variant: LocaleSelectorVariant.solid;\n}",
@@ -15379,7 +15571,14 @@
           "description": "Per-slot class overrides, merged over the theme. On Slint, the `MainUi` struct of strings, one per theme slot."
         }
       ],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "type": "",
+          "default": "",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -15440,7 +15639,14 @@
           "description": "The root element owns its styling; `style` is not accepted."
         }
       ],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "type": "",
+          "default": "",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -16383,7 +16589,14 @@
           "description": "Per-slot class overrides, merged over the theme. On Slint, the `PageAsideUi` struct of strings, one per theme slot."
         }
       ],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "type": "",
+          "default": "",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -16421,7 +16634,14 @@
           "description": "Per-slot class overrides, merged over the theme. On Slint, the `PageBodyUi` struct of strings, one per theme slot."
         }
       ],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "type": "",
+          "default": "",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -16459,7 +16679,14 @@
           "description": "Per-slot class overrides, merged over the theme. On Slint, the `PageHeaderUi` struct of strings, one per theme slot."
         }
       ],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "type": "",
+          "default": "",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -17021,13 +17248,20 @@
         }
       ],
       "slots": [],
-      "events": [],
+      "events": [
+        {
+          "name": "retry",
+          "type": "()",
+          "default": "",
+          "description": ""
+        }
+      ],
       "controlled": [],
       "parts": [],
       "tsx": "<PageState />",
       "slintCode": "PageState { }",
       "theme": {
-        "slots": [],
+        "slots": ["root"],
         "base": [],
         "variants": [],
         "compound": [],
@@ -17130,7 +17364,14 @@
           "description": "Per-slot class overrides, merged over the theme. On Slint, the `PhoneMockupUi` struct of strings, one per theme slot."
         }
       ],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "type": "",
+          "default": "",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -17168,7 +17409,14 @@
           "description": "Per-slot class overrides, merged over the theme. On Slint, the `PlaceholderUi` struct of strings, one per theme slot."
         }
       ],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "type": "",
+          "default": "",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -17247,9 +17495,22 @@
           "description": "Panel content, placed inside the popup (`@children`)."
         }
       ],
-      "events": [],
+      "events": [
+        {
+          "name": "opened",
+          "type": "()",
+          "default": "",
+          "description": ""
+        },
+        {
+          "name": "closed",
+          "type": "()",
+          "default": "",
+          "description": ""
+        }
+      ],
       "controlled": ["open is set from updateOpen"],
-      "parts": [],
+      "parts": ["PopoverTrigger"],
       "tsx": "<Popover\n  mode=\"both\"\n  align=\"start\"\n  side=\"bottom\"\n/>",
       "slintCode": "Popover {\n    mode: PopoverMode.both;\n    align: PopoverAlign.start;\n    side: PopoverSide.bottom;\n}",
       "theme": {
@@ -17602,7 +17863,7 @@
       "tsx": "<PresenceDot />",
       "slintCode": "PresenceDot { }",
       "theme": {
-        "slots": [],
+        "slots": ["root"],
         "base": [],
         "variants": [],
         "compound": [],
@@ -17628,7 +17889,7 @@
       "tsx": "<PrevNext />",
       "slintCode": "PrevNext { }",
       "theme": {
-        "slots": [],
+        "slots": ["root"],
         "base": [],
         "variants": [],
         "compound": [],
@@ -17659,7 +17920,14 @@
           "description": "Per-slot class overrides, merged over the theme. On Slint, the `PricingPlanUi` struct of strings, one per theme slot."
         }
       ],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "type": "",
+          "default": "",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -17697,7 +17965,14 @@
           "description": "Per-slot class overrides, merged over the theme. On Slint, the `PricingTableUi` struct of strings, one per theme slot."
         }
       ],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "type": "",
+          "default": "",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -17853,7 +18128,7 @@
       "tsx": "<ProgressRing />",
       "slintCode": "ProgressRing { }",
       "theme": {
-        "slots": [],
+        "slots": ["root"],
         "base": [],
         "variants": [],
         "compound": [],
@@ -17884,7 +18159,14 @@
           "description": "Per-slot class overrides, merged over the theme. On Slint, the `ProseUi` struct of strings, one per theme slot."
         }
       ],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "type": "",
+          "default": "",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -17922,7 +18204,14 @@
           "description": "Per-slot class overrides, merged over the theme. On Slint, the `QrCodeUi` struct of strings, one per theme slot."
         }
       ],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "type": "",
+          "default": "",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -17961,13 +18250,20 @@
         }
       ],
       "slots": [],
-      "events": [],
+      "events": [
+        {
+          "name": "itemPicked",
+          "type": "(value: string)",
+          "default": "",
+          "description": "Fired when an item is picked. The menu closes in the markup."
+        }
+      ],
       "controlled": [],
       "parts": [],
       "tsx": "<QuickAction />",
       "slintCode": "QuickAction { }",
       "theme": {
-        "slots": [],
+        "slots": ["root"],
         "base": [],
         "variants": [],
         "compound": [],
@@ -18085,7 +18381,7 @@
       "tsx": "<RadarChart />",
       "slintCode": "RadarChart { }",
       "theme": {
-        "slots": [],
+        "slots": ["root"],
         "base": [],
         "variants": [],
         "compound": [],
@@ -18250,13 +18546,20 @@
         }
       ],
       "slots": [],
-      "events": [],
-      "controlled": [],
+      "events": [
+        {
+          "name": "activated",
+          "type": "(index: int)",
+          "default": "",
+          "description": ""
+        }
+      ],
+      "controlled": ["selected is set from updateSelected"],
       "parts": [],
       "tsx": "<Rail />",
       "slintCode": "Rail { }",
       "theme": {
-        "slots": [],
+        "slots": ["root"],
         "base": [],
         "variants": [],
         "compound": [],
@@ -18287,7 +18590,14 @@
           "description": "Per-slot class overrides, merged over the theme. On Slint, the `RatingUi` struct of strings, one per theme slot."
         }
       ],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "type": "",
+          "default": "",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -18814,7 +19124,7 @@
       "tsx": "<SearchDialog />",
       "slintCode": "SearchDialog { }",
       "theme": {
-        "slots": [],
+        "slots": ["root"],
         "base": [],
         "variants": [],
         "compound": [],
@@ -18839,14 +19149,21 @@
           "description": ""
         }
       ],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "type": "",
+          "default": "",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
       "tsx": "<Section />",
       "slintCode": "Section { }",
       "theme": {
-        "slots": [],
+        "slots": ["root"],
         "base": [],
         "variants": [],
         "compound": [],
@@ -19325,7 +19642,26 @@
           "description": "Per-slot class overrides, merged over the theme. On Slint, the `SeparatorUi` struct of strings, one per theme slot."
         }
       ],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "type": "",
+          "default": "",
+          "description": "Content of the component."
+        },
+        {
+          "name": "avatar",
+          "type": "",
+          "default": "",
+          "description": "Visual divider, optionally carrying a label, icon, or avatar. / export type RLSeparatorProps = InferThemeProps<typeof RLSeparatorTheme> & { /** Whether to treat as purely decorative (hides from accessibility tree). / decorative?: boolean | undefined; /** Text rendered in the middle of the separator. / label?: string | undefined; /** Icon name rendered in the middle of the separator. / icon?: string | undefined; /** Avatar props, or an image URL, rendered in the middle of the separator. / avatar?: RLAvatarProps | string | undefined; /** Replaces the avatar with custom JSX."
+        },
+        {
+          "name": "icon",
+          "type": "",
+          "default": "",
+          "description": "Visual divider, optionally carrying a label, icon, or avatar. / export type RLSeparatorProps = InferThemeProps<typeof RLSeparatorTheme> & { /** Whether to treat as purely decorative (hides from accessibility tree). / decorative?: boolean | undefined; /** Text rendered in the middle of the separator. / label?: string | undefined; /** Icon name rendered in the middle of the separator. / icon?: string | undefined; /** Avatar props, or an image URL, rendered in the middle of the separator. / avatar?: RLAvatarProps | string | undefined; /** Replaces the avatar with custom JSX. / avatarSlot?: SlotRenderer; /** Replaces the icon with custom JSX."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -19635,7 +19971,7 @@
       "tsx": "<SettingsModal\n  size=\"lg\"\n/>",
       "slintCode": "SettingsModal {\n    size: SettingsModalSize.lg;\n}",
       "theme": {
-        "slots": [],
+        "slots": ["root"],
         "base": [],
         "variants": [],
         "compound": [],
@@ -19680,7 +20016,7 @@
       "tsx": "<SettingsRow />",
       "slintCode": "SettingsRow { }",
       "theme": {
-        "slots": [],
+        "slots": ["root"],
         "base": [],
         "variants": [],
         "compound": [],
@@ -19719,7 +20055,7 @@
       "tsx": "<SettingsSection />",
       "slintCode": "SettingsSection { }",
       "theme": {
-        "slots": [],
+        "slots": ["root"],
         "base": [],
         "variants": [],
         "compound": [],
@@ -19750,7 +20086,14 @@
           "description": "Per-slot class overrides, merged over the theme. On Slint, the `ShareUi` struct of strings, one per theme slot."
         }
       ],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "type": "",
+          "default": "",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -19933,13 +20276,20 @@
         }
       ],
       "slots": [],
-      "events": [],
+      "events": [
+        {
+          "name": "closed",
+          "type": "()",
+          "default": "",
+          "description": "Told once the dialog closes, by any means (Escape, \"?\", its close button or a click outside)."
+        }
+      ],
       "controlled": [],
       "parts": [],
       "tsx": "<ShortcutsDialog />",
       "slintCode": "ShortcutsDialog { }",
       "theme": {
-        "slots": [],
+        "slots": ["root"],
         "base": [],
         "variants": [],
         "compound": [],
@@ -20008,7 +20358,56 @@
           "description": "Custom footer content. @default undefined"
         }
       ],
-      "events": [],
+      "events": [
+        {
+          "name": "backClicked",
+          "type": "()",
+          "default": "",
+          "description": ""
+        },
+        {
+          "name": "projectFilterChanged",
+          "type": "(value: string)",
+          "default": "",
+          "description": ""
+        },
+        {
+          "name": "projectPicked",
+          "type": "(value: string)",
+          "default": "",
+          "description": ""
+        },
+        {
+          "name": "projectCreateRequested",
+          "type": "()",
+          "default": "",
+          "description": ""
+        },
+        {
+          "name": "activated",
+          "type": "(index: int)",
+          "default": "",
+          "description": ""
+        },
+        {
+          "name": "openedInNewTab",
+          "type": "(index: int)",
+          "default": "",
+          "description": "A page or conversation row was asked to open in a new tab: Ctrl+click (Cmd+click on macOS) or a middle-button click."
+        },
+        {
+          "name": "collapseClicked",
+          "type": "()",
+          "default": "",
+          "description": ""
+        },
+        {
+          "name": "toggled",
+          "type": "(index: int)",
+          "default": "",
+          "description": "A collapsible row (heading, pinned or group) was clicked: the Rust side flips its expanded state and rebuilds the rows."
+        }
+      ],
       "controlled": [],
       "parts": [],
       "tsx": "<Sidebar\n  side=\"left\"\n  collapsible=\"none\"\n  layout=\"sidebar\"\n/>",
@@ -21047,7 +21446,14 @@
           "description": "Per-slot class overrides, merged over the theme. On Slint, the `SpoilerUi` struct of strings, one per theme slot."
         }
       ],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "type": "",
+          "default": "",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -21104,7 +21510,7 @@
       "tsx": "<Stat />",
       "slintCode": "Stat { }",
       "theme": {
-        "slots": [],
+        "slots": ["root"],
         "base": [],
         "variants": [],
         "compound": [],
@@ -21142,7 +21548,7 @@
       "tsx": "<StatusDot\n  tone=\"neutral\"\n/>",
       "slintCode": "StatusDot {\n    tone: UiPalette.neutral;\n}",
       "theme": {
-        "slots": [],
+        "slots": ["root"],
         "base": [],
         "variants": [],
         "compound": [],
@@ -21579,7 +21985,14 @@
           "description": "The root element owns its styling; `style` is not accepted."
         }
       ],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "type": "",
+          "default": "",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -21936,13 +22349,20 @@
         }
       ],
       "slots": [],
-      "events": [],
+      "events": [
+        {
+          "name": "activated",
+          "type": "(index: int)",
+          "default": "",
+          "description": ""
+        }
+      ],
       "controlled": [],
       "parts": [],
       "tsx": "<TabBar />",
       "slintCode": "TabBar { }",
       "theme": {
-        "slots": [],
+        "slots": ["root"],
         "base": [],
         "variants": [],
         "compound": [],
@@ -22022,13 +22442,62 @@
         }
       ],
       "slots": [],
-      "events": [],
-      "controlled": [],
+      "events": [
+        {
+          "name": "activated",
+          "type": "(index: int)",
+          "default": "",
+          "description": ""
+        },
+        {
+          "name": "closed",
+          "type": "(index: int)",
+          "default": "",
+          "description": ""
+        },
+        {
+          "name": "dragMoved",
+          "type": "(index: int, value: float, value2: float)",
+          "default": "",
+          "description": ""
+        },
+        {
+          "name": "dragDropped",
+          "type": "(index: int, value: float, value2: float)",
+          "default": "",
+          "description": ""
+        },
+        {
+          "name": "contextRequested",
+          "type": "(index: int, value: float, value2: float)",
+          "default": "",
+          "description": ""
+        },
+        {
+          "name": "leaveRequested",
+          "type": "()",
+          "default": "",
+          "description": "Escape on the strip: the owner moves the keyboard focus back to the content."
+        },
+        {
+          "name": "focusChanged",
+          "type": "(value: bool, index: int)",
+          "default": "",
+          "description": "The strip's keyboard focus: whether it has it, and the focused tab (-1 when it has none)."
+        },
+        {
+          "name": "tipChanged",
+          "type": "(value: bool, value2: string, value3: float, value4: float, value5: float, value6: float)",
+          "default": "",
+          "description": "The pinned tooltip to show (false to hide), its text and the tab's window rectangle in px."
+        }
+      ],
+      "controlled": ["active is set from updateActive", "focusIndex is set from updateFocusIndex"],
       "parts": [],
       "tsx": "<TabStrip />",
       "slintCode": "TabStrip { }",
       "theme": {
-        "slots": [],
+        "slots": ["root"],
         "base": [],
         "variants": [],
         "compound": [],
@@ -23513,13 +23982,20 @@
         }
       ],
       "slots": [],
-      "events": [],
+      "events": [
+        {
+          "name": "clicked",
+          "type": "()",
+          "default": "",
+          "description": ""
+        }
+      ],
       "controlled": [],
-      "parts": [],
+      "parts": ["FileKindTile"],
       "tsx": "<Tile />",
       "slintCode": "Tile { }",
       "theme": {
-        "slots": [],
+        "slots": ["root"],
         "base": [],
         "variants": [],
         "compound": [],
@@ -24074,13 +24550,20 @@
         }
       ],
       "slots": [],
-      "events": [],
-      "controlled": [],
-      "parts": [],
+      "events": [
+        {
+          "name": "activated",
+          "type": "(index: int)",
+          "default": "",
+          "description": ""
+        }
+      ],
+      "controlled": ["focusIndex is set from updateFocusIndex"],
+      "parts": ["ToolbarRow", "ToolDivider"],
       "tsx": "<Toolbar />",
       "slintCode": "Toolbar { }",
       "theme": {
-        "slots": [],
+        "slots": ["root"],
         "base": [],
         "variants": [],
         "compound": [],
@@ -24239,7 +24722,14 @@
           "description": "Per-slot class overrides, merged over the theme. On Slint, the `TourUi` struct of strings, one per theme slot."
         }
       ],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "type": "",
+          "default": "",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -24455,7 +24945,14 @@
           "description": "Per-slot class overrides, merged over the theme. On Slint, the `UserUi` struct of strings, one per theme slot."
         }
       ],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "type": "",
+          "default": "",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -24582,13 +25079,20 @@
         }
       ],
       "slots": [],
-      "events": [],
-      "controlled": [],
+      "events": [
+        {
+          "name": "picked",
+          "type": "(index: int)",
+          "default": "",
+          "description": ""
+        }
+      ],
+      "controlled": ["active is set from updateActive"],
       "parts": [],
       "tsx": "<ViewSwitcher />",
       "slintCode": "ViewSwitcher { }",
       "theme": {
-        "slots": [],
+        "slots": ["root"],
         "base": [],
         "variants": [],
         "compound": [],
@@ -24619,7 +25123,14 @@
           "description": "Per-slot class overrides, merged over the theme. On Slint, the `WatermarkUi` struct of strings, one per theme slot."
         }
       ],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "type": "",
+          "default": "",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -24657,7 +25168,14 @@
           "description": "Per-slot class overrides, merged over the theme. On Slint, the `WindowMockupUi` struct of strings, one per theme slot."
         }
       ],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "type": "",
+          "default": "",
+          "description": "Content of the component."
+        }
+      ],
       "events": [],
       "controlled": [],
       "parts": [],
@@ -24778,7 +25296,7 @@
       },
       {
         "label": "Missing a section",
-        "value": 96
+        "value": 2
       }
     ],
     "rows": [
@@ -24797,11 +25315,11 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/activity-feed",
@@ -24815,14 +25333,14 @@
           "yes",
           "yes",
           "yes",
-          "no",
-          "no",
-          "no",
-          "no",
+          "na",
           "yes",
-          "no"
+          "na",
+          "na",
+          "yes",
+          "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/aspect-ratio",
@@ -24836,14 +25354,14 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "na",
           "na",
           "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/attachment-grid",
@@ -24857,14 +25375,14 @@
           "yes",
           "yes",
           "yes",
-          "no",
-          "no",
-          "no",
-          "no",
+          "na",
           "yes",
-          "no"
+          "na",
+          "yes",
+          "yes",
+          "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/audio",
@@ -24986,11 +25504,11 @@
           "yes",
           "yes",
           "na",
-          "no",
+          "yes",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/browser-mockup",
@@ -25049,11 +25567,11 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/callout",
@@ -25089,13 +25607,13 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "na",
           "na",
           "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/carousel",
@@ -25151,14 +25669,14 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "na",
           "na",
           "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/chat-message",
@@ -25172,14 +25690,14 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "na",
           "na",
           "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/chat-messages",
@@ -25193,14 +25711,14 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "na",
           "na",
           "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/chat-palette",
@@ -25214,14 +25732,14 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "na",
           "na",
           "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/chat-prompt",
@@ -25235,14 +25753,14 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "yes",
           "yes",
           "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/chat-prompt-submit",
@@ -25256,14 +25774,14 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "na",
           "yes",
           "na",
           "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/chat-reasoning",
@@ -25277,14 +25795,14 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "yes",
           "yes",
           "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/chat-shimmer",
@@ -25298,14 +25816,14 @@
           "yes",
           "yes",
           "yes",
-          "no",
-          "no",
-          "no",
-          "no",
+          "yes",
+          "na",
+          "na",
+          "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/chat-tool",
@@ -25319,14 +25837,14 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "yes",
           "yes",
           "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/checkbox",
@@ -25404,13 +25922,13 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "na",
           "yes",
           "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/color-area",
@@ -25553,11 +26071,11 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/container",
@@ -25571,14 +26089,14 @@
           "yes",
           "yes",
           "yes",
-          "no",
-          "no",
-          "no",
-          "no",
+          "yes",
+          "na",
+          "na",
+          "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/context-menu",
@@ -25634,14 +26152,14 @@
           "yes",
           "yes",
           "yes",
-          "no",
-          "no",
-          "no",
-          "no",
+          "yes",
+          "na",
+          "na",
+          "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/dashboard-navbar",
@@ -25656,13 +26174,13 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "na",
           "na",
           "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/dashboard-panel",
@@ -25677,13 +26195,13 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "na",
           "na",
           "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/dashboard-resize-handle",
@@ -25697,14 +26215,14 @@
           "yes",
           "yes",
           "yes",
-          "no",
-          "no",
-          "no",
-          "no",
+          "yes",
+          "na",
+          "na",
+          "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/dashboard-search",
@@ -25718,14 +26236,14 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "yes",
           "yes",
           "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/dashboard-search-button",
@@ -25740,13 +26258,13 @@
           "yes",
           "yes",
           "yes",
-          "no",
-          "no",
+          "na",
+          "na",
           "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/dashboard-sidebar",
@@ -25781,14 +26299,14 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "na",
           "na",
           "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/dashboard-sidebar-toggle",
@@ -25802,14 +26320,14 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "na",
           "na",
           "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/dashboard-toolbar",
@@ -25824,13 +26342,13 @@
           "yes",
           "yes",
           "yes",
-          "no",
-          "no",
-          "no",
+          "na",
+          "na",
+          "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/date",
@@ -25886,14 +26404,14 @@
           "yes",
           "yes",
           "yes",
-          "no",
-          "no",
-          "no",
-          "no",
+          "yes",
+          "na",
+          "na",
+          "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/dropdown-menu",
@@ -25928,14 +26446,14 @@
           "yes",
           "yes",
           "yes",
-          "no",
-          "no",
-          "no",
-          "no",
+          "yes",
+          "na",
+          "na",
+          "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/empty",
@@ -26034,13 +26552,13 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "na",
           "na",
           "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/file-tile",
@@ -26059,7 +26577,7 @@
           "no",
           "no",
           "yes",
-          "no"
+          "yes"
         ],
         "missing": ["section"]
       },
@@ -26096,14 +26614,14 @@
           "yes",
           "yes",
           "yes",
-          "no",
-          "no",
-          "no",
-          "no",
+          "na",
           "yes",
-          "no"
+          "yes",
+          "na",
+          "yes",
+          "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/floating-action",
@@ -26161,12 +26679,12 @@
           "yes",
           "yes",
           "yes",
-          "no",
-          "no",
+          "na",
+          "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/form-field",
@@ -26201,14 +26719,14 @@
           "yes",
           "yes",
           "yes",
-          "no",
-          "no",
-          "no",
-          "no",
+          "yes",
+          "na",
+          "na",
+          "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/gamepad",
@@ -26243,14 +26761,14 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "na",
           "na",
           "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/handle",
@@ -26264,14 +26782,14 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "na",
           "yes",
           "na",
           "na",
           "yes",
-          "no"
+          "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/header",
@@ -26328,13 +26846,13 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "na",
           "yes",
-          "no",
+          "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/icon",
@@ -26395,9 +26913,9 @@
           "na",
           "na",
           "yes",
-          "no"
+          "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/input",
@@ -26621,14 +27139,14 @@
           "yes",
           "yes",
           "yes",
-          "no",
-          "no",
-          "no",
-          "no",
+          "yes",
+          "na",
+          "na",
+          "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/label",
@@ -26663,14 +27181,14 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "na",
           "na",
           "na",
           "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/link",
@@ -26706,13 +27224,13 @@
           "yes",
           "yes",
           "na",
-          "no",
+          "na",
           "na",
           "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/list",
@@ -26726,14 +27244,14 @@
           "yes",
           "yes",
           "yes",
-          "no",
-          "no",
-          "no",
-          "no",
+          "na",
           "yes",
-          "no"
+          "yes",
+          "na",
+          "yes",
+          "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/listbox",
@@ -26770,12 +27288,12 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/logo",
@@ -26790,13 +27308,13 @@
           "yes",
           "yes",
           "na",
-          "no",
+          "na",
           "na",
           "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/main",
@@ -26810,14 +27328,14 @@
           "yes",
           "yes",
           "yes",
-          "no",
-          "no",
-          "no",
-          "no",
+          "yes",
+          "na",
+          "na",
+          "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/marquee",
@@ -26831,14 +27349,14 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "na",
           "na",
           "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/meter",
@@ -26897,11 +27415,11 @@
           "yes",
           "yes",
           "na",
-          "no",
+          "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/package-managers",
@@ -26937,13 +27455,13 @@
           "yes",
           "yes",
           "yes",
-          "no",
-          "no",
-          "no",
+          "na",
+          "na",
+          "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/page-aside",
@@ -26957,14 +27475,14 @@
           "yes",
           "yes",
           "yes",
-          "no",
-          "no",
-          "no",
-          "no",
+          "yes",
+          "na",
+          "na",
+          "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/page-body",
@@ -26978,14 +27496,14 @@
           "yes",
           "yes",
           "yes",
-          "no",
-          "no",
-          "no",
-          "no",
+          "yes",
+          "na",
+          "na",
+          "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/page-header",
@@ -26999,14 +27517,14 @@
           "yes",
           "yes",
           "yes",
-          "no",
-          "no",
-          "no",
-          "no",
+          "yes",
+          "na",
+          "na",
+          "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/page-section",
@@ -27041,14 +27559,14 @@
           "yes",
           "yes",
           "yes",
-          "no",
-          "no",
-          "no",
-          "no",
+          "na",
           "yes",
-          "no"
+          "na",
+          "na",
+          "yes",
+          "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/pagination",
@@ -27083,14 +27601,14 @@
           "yes",
           "yes",
           "yes",
-          "no",
-          "no",
-          "no",
-          "no",
+          "yes",
+          "na",
+          "na",
+          "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/placeholder",
@@ -27104,14 +27622,14 @@
           "yes",
           "yes",
           "yes",
-          "no",
-          "no",
-          "no",
-          "no",
+          "yes",
+          "na",
+          "na",
+          "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/popover",
@@ -27126,13 +27644,13 @@
           "yes",
           "yes",
           "yes",
-          "no",
           "yes",
-          "no",
+          "yes",
+          "yes",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/post",
@@ -27147,13 +27665,13 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "na",
           "na",
           "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/presence-dot",
@@ -27167,14 +27685,14 @@
           "yes",
           "yes",
           "yes",
-          "no",
-          "no",
-          "no",
-          "no",
+          "na",
+          "na",
+          "na",
+          "na",
           "yes",
-          "no"
+          "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/prev-next",
@@ -27193,7 +27711,7 @@
           "no",
           "no",
           "yes",
-          "no"
+          "yes"
         ],
         "missing": ["section"]
       },
@@ -27209,14 +27727,14 @@
           "yes",
           "yes",
           "yes",
-          "no",
-          "no",
-          "no",
-          "no",
+          "yes",
+          "na",
+          "na",
+          "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/pricing-table",
@@ -27230,14 +27748,14 @@
           "yes",
           "yes",
           "yes",
-          "no",
-          "no",
-          "no",
-          "no",
+          "yes",
+          "na",
+          "na",
+          "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/progress",
@@ -27277,9 +27795,9 @@
           "na",
           "na",
           "yes",
-          "no"
+          "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/prose",
@@ -27293,14 +27811,14 @@
           "yes",
           "yes",
           "yes",
-          "no",
-          "no",
-          "no",
-          "no",
+          "yes",
+          "na",
+          "na",
+          "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/qr-code",
@@ -27314,14 +27832,14 @@
           "yes",
           "yes",
           "yes",
-          "no",
-          "no",
-          "no",
-          "no",
+          "yes",
+          "na",
+          "na",
+          "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/quick-action",
@@ -27335,14 +27853,14 @@
           "yes",
           "yes",
           "yes",
-          "no",
-          "no",
-          "no",
-          "no",
+          "na",
           "yes",
-          "no"
+          "na",
+          "na",
+          "yes",
+          "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/quote",
@@ -27357,13 +27875,13 @@
           "yes",
           "yes",
           "yes",
-          "no",
-          "no",
-          "no",
+          "na",
+          "na",
+          "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/radar-chart",
@@ -27377,14 +27895,14 @@
           "yes",
           "yes",
           "yes",
-          "no",
-          "no",
-          "no",
-          "no",
+          "na",
+          "na",
+          "na",
+          "na",
           "yes",
-          "no"
+          "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/radio-group",
@@ -27419,14 +27937,14 @@
           "yes",
           "yes",
           "yes",
-          "no",
-          "no",
-          "no",
-          "no",
+          "na",
           "yes",
-          "no"
+          "yes",
+          "na",
+          "yes",
+          "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/rating",
@@ -27440,14 +27958,14 @@
           "yes",
           "yes",
           "yes",
-          "no",
-          "no",
-          "no",
-          "no",
+          "yes",
+          "na",
+          "na",
+          "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/route-announcer",
@@ -27548,11 +28066,11 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "na",
           "yes",
-          "no"
+          "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/section",
@@ -27566,14 +28084,14 @@
           "yes",
           "yes",
           "yes",
-          "no",
-          "no",
-          "no",
-          "no",
           "yes",
-          "no"
+          "na",
+          "na",
+          "na",
+          "yes",
+          "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/select",
@@ -27608,14 +28126,14 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "na",
           "na",
           "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/settings-modal",
@@ -27634,9 +28152,9 @@
           "yes",
           "yes",
           "yes",
-          "no"
+          "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/settings-row",
@@ -27655,9 +28173,9 @@
           "na",
           "na",
           "yes",
-          "no"
+          "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/settings-section",
@@ -27676,9 +28194,9 @@
           "na",
           "yes",
           "yes",
-          "no"
+          "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/share",
@@ -27692,14 +28210,14 @@
           "yes",
           "yes",
           "yes",
-          "no",
-          "no",
-          "no",
-          "no",
+          "yes",
+          "na",
+          "na",
+          "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/shortcuts",
@@ -27734,14 +28252,14 @@
           "yes",
           "yes",
           "yes",
-          "no",
-          "no",
-          "no",
-          "no",
+          "na",
           "yes",
-          "no"
+          "na",
+          "na",
+          "yes",
+          "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/sidebar",
@@ -27756,13 +28274,13 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "na",
           "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/skeleton",
@@ -27902,14 +28420,14 @@
           "yes",
           "yes",
           "yes",
-          "no",
-          "no",
-          "no",
-          "no",
+          "yes",
+          "na",
+          "na",
+          "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/stat",
@@ -27923,14 +28441,14 @@
           "yes",
           "yes",
           "yes",
-          "no",
-          "no",
-          "no",
-          "no",
+          "na",
+          "na",
+          "na",
+          "na",
           "yes",
-          "no"
+          "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/status-dot",
@@ -27944,14 +28462,14 @@
           "yes",
           "yes",
           "yes",
-          "no",
-          "no",
-          "no",
-          "no",
+          "na",
+          "na",
+          "na",
+          "na",
           "yes",
-          "no"
+          "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/stepper",
@@ -27968,11 +28486,11 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/sticky-surface",
@@ -27986,14 +28504,14 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "na",
           "na",
           "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/surround",
@@ -28007,14 +28525,14 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "na",
           "na",
           "na",
           "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/switch",
@@ -28049,14 +28567,14 @@
           "yes",
           "yes",
           "yes",
-          "no",
-          "no",
-          "no",
-          "no",
+          "na",
           "yes",
-          "no"
+          "na",
+          "na",
+          "yes",
+          "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/table",
@@ -28092,13 +28610,13 @@
           "yes",
           "yes",
           "na",
-          "no",
+          "na",
           "na",
           "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/tabs",
@@ -28115,11 +28633,11 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/tab-strip",
@@ -28133,14 +28651,14 @@
           "yes",
           "yes",
           "yes",
-          "no",
-          "no",
-          "no",
-          "no",
+          "na",
           "yes",
-          "no"
+          "yes",
+          "na",
+          "yes",
+          "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/textarea",
@@ -28196,14 +28714,14 @@
           "yes",
           "yes",
           "yes",
-          "no",
-          "no",
-          "no",
-          "no",
+          "na",
           "yes",
-          "no"
+          "na",
+          "yes",
+          "yes",
+          "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/timeline",
@@ -28218,13 +28736,13 @@
           "yes",
           "yes",
           "yes",
-          "no",
-          "no",
-          "no",
+          "na",
+          "na",
+          "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/toast",
@@ -28280,14 +28798,14 @@
           "yes",
           "yes",
           "yes",
-          "no",
-          "no",
-          "no",
-          "no",
+          "na",
           "yes",
-          "no"
+          "yes",
+          "yes",
+          "yes",
+          "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/tooltip",
@@ -28322,14 +28840,14 @@
           "yes",
           "yes",
           "yes",
-          "no",
-          "no",
-          "no",
-          "no",
+          "yes",
+          "na",
+          "na",
+          "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/tree",
@@ -28364,14 +28882,14 @@
           "yes",
           "yes",
           "yes",
-          "no",
-          "no",
-          "no",
-          "no",
+          "yes",
+          "na",
+          "na",
+          "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/video",
@@ -28406,14 +28924,14 @@
           "yes",
           "yes",
           "yes",
-          "no",
-          "no",
-          "no",
-          "no",
+          "na",
           "yes",
-          "no"
+          "yes",
+          "na",
+          "yes",
+          "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/watermark",
@@ -28427,14 +28945,14 @@
           "yes",
           "yes",
           "yes",
-          "no",
-          "no",
-          "no",
-          "no",
+          "yes",
+          "na",
+          "na",
+          "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       },
       {
         "id": "components/window-mockup",
@@ -28448,14 +28966,14 @@
           "yes",
           "yes",
           "yes",
-          "no",
-          "no",
-          "no",
-          "no",
+          "yes",
+          "na",
+          "na",
+          "na",
           "yes",
           "yes"
         ],
-        "missing": ["section"]
+        "missing": []
       }
     ]
   }
