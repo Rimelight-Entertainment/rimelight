@@ -26,5 +26,22 @@ export type RLShareProps = Omit<
  * Props of `Share`, generated from spec/components/Share.json.
  * Every prop is optional. An unset prop takes its `@default`.
  */
-export interface ShareProps {}
+export interface ShareProps {
+  /**
+   * Element the root renders as.
+   * Web only: DOM tag; no meaning outside the DOM.
+   * @default "div"
+   */
+  as?: import("@solidjs/web").ValidComponent | undefined;
+  /**
+   * Extra classes on the root element.
+   * @default ""
+   */
+  class?: import("../../types").ClassValue | undefined;
+  /**
+   * Per-slot class overrides, merged over the theme. On Slint, the `ShareUi` struct of strings, one per theme slot.
+   * @default ""
+   */
+  ui?: import("../../types").ThemeUI | undefined;
+}
 // END GENERATED from spec/components/Share.json

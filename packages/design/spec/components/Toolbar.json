@@ -15,6 +15,54 @@
   },
   "story": "components/toolbar",
   "description": "Web is a slot container; Slint is roving-focus items with icon labels.",
+  "props": [
+    {
+      "name": "items",
+      "type": "[ToolbarItem]",
+      "default": []
+    },
+    {
+      "name": "accessibleName",
+      "type": "string",
+      "default": "",
+      "description": "Accessible name of the toolbar as a whole."
+    },
+    {
+      "name": "focusIndex",
+      "type": "int",
+      "default": 0,
+      "description": "The item that holds the roving focus, two-way."
+    }
+  ],
+  "model": [
+    {
+      "name": "ToolbarItem",
+      "fields": [
+        {
+          "name": "label",
+          "type": "string",
+          "default": "",
+          "description": "The accessible name of the button. Ignored for a separator."
+        },
+        {
+          "name": "icon",
+          "type": "image",
+          "default": ""
+        },
+        {
+          "name": "enabled",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "separator",
+          "type": "bool",
+          "default": false,
+          "description": "true draws a separator at this position. Separators take no focus."
+        }
+      ]
+    }
+  ],
   "seed": {
     "slintProps": ["items", "focus-index", "accessible-name", "forced-state"],
     "notes": "Web is a slot container; Slint is roving-focus items with icon labels. The children-based bar (left and right split with a spacer) is ToolbarRow in the same Slint file; Media uses ToolbarRow from rimelight_ui."

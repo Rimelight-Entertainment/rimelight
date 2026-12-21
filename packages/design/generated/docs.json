@@ -221,8 +221,49 @@
       },
       "story": "components/activity-feed",
       "description": "Slint-only activity list with Load more.",
-      "props": [],
-      "model": [],
+      "props": [
+        {
+          "name": "items",
+          "type": "[ActivityItem]",
+          "default": []
+        },
+        {
+          "name": "hasMore",
+          "type": "bool",
+          "default": false,
+          "description": "True shows the \"Load more\" button at the end of the rows."
+        }
+      ],
+      "model": [
+        {
+          "name": "ActivityItem",
+          "fields": [
+            {
+              "name": "actor",
+              "type": "string",
+              "default": ""
+            },
+            {
+              "name": "initials",
+              "type": "string",
+              "default": "",
+              "description": "The actor's initials, shown in the avatar."
+            },
+            {
+              "name": "action",
+              "type": "string",
+              "default": "",
+              "description": "What the actor did, for example \"moved DOC-12 to Done\". The feed shows the actor's name before it."
+            },
+            {
+              "name": "when",
+              "type": "string",
+              "default": "",
+              "description": "The time, already formatted relative to now."
+            }
+          ]
+        }
+      ],
       "slots": [],
       "events": [],
       "controlled": [],
@@ -325,8 +366,56 @@
       },
       "story": "components/attachment-grid",
       "description": "Slint-only grid of AttachmentTile (same file).",
-      "props": [],
-      "model": [],
+      "props": [
+        {
+          "name": "items",
+          "type": "[AttachmentItem]",
+          "default": []
+        },
+        {
+          "name": "columns",
+          "type": "int",
+          "default": 3,
+          "description": "Columns of tiles. Rows wrap after this many."
+        },
+        {
+          "name": "tileWidth",
+          "type": "length",
+          "default": 160
+        }
+      ],
+      "model": [
+        {
+          "name": "AttachmentItem",
+          "fields": [
+            {
+              "name": "name",
+              "type": "string",
+              "default": ""
+            },
+            {
+              "name": "size",
+              "type": "string",
+              "default": ""
+            },
+            {
+              "name": "isImage",
+              "type": "bool",
+              "default": false
+            },
+            {
+              "name": "thumbnail",
+              "type": "image",
+              "default": ""
+            },
+            {
+              "name": "changeable",
+              "type": "bool",
+              "default": false
+            }
+          ]
+        }
+      ],
       "slots": [],
       "events": [],
       "controlled": [],
@@ -5513,7 +5602,28 @@
       },
       "story": "components/chat-shimmer",
       "description": "Web-only streaming placeholder.",
-      "props": [],
+      "props": [
+        {
+          "name": "as",
+          "type": "tag",
+          "default": "span",
+          "description": "Element the root renders as.",
+          "platforms": ["web"],
+          "reason": "DOM tag; no meaning outside the DOM."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `ChatShimmerUi` struct of strings, one per theme slot."
+        }
+      ],
       "model": [],
       "slots": [],
       "events": [],
@@ -8064,7 +8174,28 @@
       },
       "story": "components/container",
       "description": "Web-only width container.",
-      "props": [],
+      "props": [
+        {
+          "name": "as",
+          "type": "tag",
+          "default": "div",
+          "description": "Element the root renders as.",
+          "platforms": ["web"],
+          "reason": "DOM tag; no meaning outside the DOM."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `ContainerUi` struct of strings, one per theme slot."
+        }
+      ],
       "model": [],
       "slots": [],
       "events": [],
@@ -8516,7 +8647,28 @@
       },
       "story": "components/dashboard-group",
       "description": "",
-      "props": [],
+      "props": [
+        {
+          "name": "as",
+          "type": "tag",
+          "default": "div",
+          "description": "Element the root renders as.",
+          "platforms": ["web"],
+          "reason": "DOM tag; no meaning outside the DOM."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `DashboardGroupUi` struct of strings, one per theme slot."
+        }
+      ],
       "model": [],
       "slots": [],
       "events": [],
@@ -8752,7 +8904,28 @@
       },
       "story": "components/dashboard-resize-handle",
       "description": "",
-      "props": [],
+      "props": [
+        {
+          "name": "as",
+          "type": "tag",
+          "default": "div",
+          "description": "Element the root renders as.",
+          "platforms": ["web"],
+          "reason": "DOM tag; no meaning outside the DOM."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `DashboardResizeHandleUi` struct of strings, one per theme slot."
+        }
+      ],
       "model": [],
       "slots": [],
       "events": [],
@@ -9269,7 +9442,28 @@
       },
       "story": "components/dashboard-toolbar",
       "description": "",
-      "props": [],
+      "props": [
+        {
+          "name": "as",
+          "type": "tag",
+          "default": "div",
+          "description": "Element the root renders as.",
+          "platforms": ["web"],
+          "reason": "DOM tag; no meaning outside the DOM."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `DashboardToolbarUi` struct of strings, one per theme slot."
+        }
+      ],
       "model": [],
       "slots": [
         {
@@ -9506,7 +9700,28 @@
       },
       "story": "components/dock",
       "description": "Web-only macOS-style dock.",
-      "props": [],
+      "props": [
+        {
+          "name": "as",
+          "type": "tag",
+          "default": "div",
+          "description": "Element the root renders as.",
+          "platforms": ["web"],
+          "reason": "DOM tag; no meaning outside the DOM."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `DockUi` struct of strings, one per theme slot."
+        }
+      ],
       "model": [],
       "slots": [],
       "events": [],
@@ -9969,7 +10184,28 @@
       },
       "story": "components/editor",
       "description": "Rich text editor. Web is done; a Slint twin is not done.",
-      "props": [],
+      "props": [
+        {
+          "name": "as",
+          "type": "tag",
+          "default": "div",
+          "description": "Element the root renders as.",
+          "platforms": ["web"],
+          "reason": "DOM tag; no meaning outside the DOM."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `EditorUi` struct of strings, one per theme slot."
+        }
+      ],
       "model": [],
       "slots": [],
       "events": [],
@@ -10707,7 +10943,14 @@
       },
       "story": "components/file-tile",
       "description": "Slint AttachmentTile and Media FileKindTile are file tiles; Slint also has a grid (see AttachmentGrid).",
-      "props": [],
+      "props": [
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        }
+      ],
       "model": [],
       "slots": [],
       "events": [],
@@ -10892,8 +11135,53 @@
       },
       "story": "components/filter-bar",
       "description": "Slint-only search with removable filter chips.",
-      "props": [],
-      "model": [],
+      "props": [
+        {
+          "name": "chips",
+          "type": "[FilterChip]",
+          "default": []
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "default": "",
+          "description": "The search text, two-way."
+        },
+        {
+          "name": "searchLabel",
+          "type": "string",
+          "default": "Search"
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "default": "Search"
+        },
+        {
+          "name": "clearAllLabel",
+          "type": "string",
+          "default": "Clear all"
+        }
+      ],
+      "model": [
+        {
+          "name": "FilterChip",
+          "fields": [
+            {
+              "name": "key",
+              "type": "string",
+              "default": "",
+              "description": "The caller's identifier, returned by `chip-removed`."
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "default": "",
+              "description": "The text shown on the tag. The remove button is named \"Remove <label>\"."
+            }
+          ]
+        }
+      ],
       "slots": [],
       "events": [],
       "controlled": [],
@@ -11087,7 +11375,28 @@
       },
       "story": "components/form",
       "description": "A form that collects its controls' values and fires submit.",
-      "props": [],
+      "props": [
+        {
+          "name": "as",
+          "type": "tag",
+          "default": "form",
+          "description": "Element the root renders as.",
+          "platforms": ["web"],
+          "reason": "DOM tag; no meaning outside the DOM."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `FormUi` struct of strings, one per theme slot."
+        }
+      ],
       "model": [
         {
           "name": "FormValue",
@@ -11318,7 +11627,28 @@
       },
       "story": "components/gallery",
       "description": "Web-only image grid.",
-      "props": [],
+      "props": [
+        {
+          "name": "as",
+          "type": "tag",
+          "default": "div",
+          "description": "Element the root renders as.",
+          "platforms": ["web"],
+          "reason": "DOM tag; no meaning outside the DOM."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `GalleryUi` struct of strings, one per theme slot."
+        }
+      ],
       "model": [],
       "slots": [],
       "events": [],
@@ -14510,7 +14840,28 @@
       },
       "story": "components/knob",
       "description": "Web-only rotary control.",
-      "props": [],
+      "props": [
+        {
+          "name": "as",
+          "type": "tag",
+          "default": "div",
+          "description": "Element the root renders as.",
+          "platforms": ["web"],
+          "reason": "DOM tag; no meaning outside the DOM."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `KnobUi` struct of strings, one per theme slot."
+        }
+      ],
       "model": [],
       "slots": [],
       "events": [],
@@ -15230,8 +15581,42 @@
       },
       "story": "components/list",
       "description": "Web listbox props not extracted from types.",
-      "props": [],
-      "model": [],
+      "props": [
+        {
+          "name": "rows",
+          "type": "[ListRow]",
+          "default": []
+        },
+        {
+          "name": "accessibleName",
+          "type": "string",
+          "default": "",
+          "description": "Accessible name of the list."
+        },
+        {
+          "name": "focusRow",
+          "type": "int",
+          "default": 0,
+          "description": "The row with the keyboard focus. Two-way, so the caller can read or move it."
+        }
+      ],
+      "model": [
+        {
+          "name": "ListRow",
+          "fields": [
+            {
+              "name": "label",
+              "type": "string",
+              "default": ""
+            },
+            {
+              "name": "selected",
+              "type": "bool",
+              "default": false
+            }
+          ]
+        }
+      ],
       "slots": [],
       "events": [],
       "controlled": [],
@@ -15646,7 +16031,28 @@
       },
       "story": "components/main",
       "description": "Web-only landmark.",
-      "props": [],
+      "props": [
+        {
+          "name": "as",
+          "type": "tag",
+          "default": "main",
+          "description": "Element the root renders as.",
+          "platforms": ["web"],
+          "reason": "DOM tag; no meaning outside the DOM."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `MainUi` struct of strings, one per theme slot."
+        }
+      ],
       "model": [],
       "slots": [],
       "events": [],
@@ -16597,7 +17003,28 @@
       },
       "story": "components/page",
       "description": "Web page folder and its sub-parts (aside, body, header) are merged here.",
-      "props": [],
+      "props": [
+        {
+          "name": "as",
+          "type": "tag",
+          "default": "div",
+          "description": "Element the root renders as.",
+          "platforms": ["web"],
+          "reason": "DOM tag; no meaning outside the DOM."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `PageUi` struct of strings, one per theme slot."
+        }
+      ],
       "model": [],
       "slots": [
         {
@@ -16694,7 +17121,28 @@
       },
       "story": "components/page-aside",
       "description": "",
-      "props": [],
+      "props": [
+        {
+          "name": "as",
+          "type": "tag",
+          "default": "div",
+          "description": "Element the root renders as.",
+          "platforms": ["web"],
+          "reason": "DOM tag; no meaning outside the DOM."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `PageAsideUi` struct of strings, one per theme slot."
+        }
+      ],
       "model": [],
       "slots": [],
       "events": [],
@@ -16743,7 +17191,28 @@
       },
       "story": "components/page-body",
       "description": "",
-      "props": [],
+      "props": [
+        {
+          "name": "as",
+          "type": "tag",
+          "default": "div",
+          "description": "Element the root renders as.",
+          "platforms": ["web"],
+          "reason": "DOM tag; no meaning outside the DOM."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `PageBodyUi` struct of strings, one per theme slot."
+        }
+      ],
       "model": [],
       "slots": [],
       "events": [],
@@ -16792,7 +17261,28 @@
       },
       "story": "components/page-header",
       "description": "",
-      "props": [],
+      "props": [
+        {
+          "name": "as",
+          "type": "tag",
+          "default": "div",
+          "description": "Element the root renders as.",
+          "platforms": ["web"],
+          "reason": "DOM tag; no meaning outside the DOM."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `PageHeaderUi` struct of strings, one per theme slot."
+        }
+      ],
       "model": [],
       "slots": [],
       "events": [],
@@ -17176,7 +17666,61 @@
       },
       "story": "components/page-state",
       "description": "Slint-only switch between loading, empty and error.",
-      "props": [],
+      "types": [
+        {
+          "name": "PageLoadState",
+          "enum": ["loading", "loaded", "empty", "error"]
+        }
+      ],
+      "props": [
+        {
+          "name": "state",
+          "type": "PageLoadState",
+          "default": "loading"
+        },
+        {
+          "name": "icon",
+          "type": "string",
+          "default": "",
+          "description": "The page's icon name, drawn by the empty message (Empty's `icon`)."
+        },
+        {
+          "name": "loadingText",
+          "type": "string",
+          "default": "Loading..."
+        },
+        {
+          "name": "emptyTitle",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "emptyDescription",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "errorTitle",
+          "type": "string",
+          "default": "Could not load"
+        },
+        {
+          "name": "errorDescription",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "errorDetails",
+          "type": "string",
+          "default": "",
+          "description": "The error's own message, in the mono style under the description (empty hides it)."
+        },
+        {
+          "name": "retryLabel",
+          "type": "string",
+          "default": "Try again"
+        }
+      ],
       "model": [],
       "slots": [],
       "events": [],
@@ -17324,7 +17868,28 @@
       },
       "story": "components/phone-mockup",
       "description": "Web-only phone frame.",
-      "props": [],
+      "props": [
+        {
+          "name": "as",
+          "type": "tag",
+          "default": "div",
+          "description": "Element the root renders as.",
+          "platforms": ["web"],
+          "reason": "DOM tag; no meaning outside the DOM."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `PhoneMockupUi` struct of strings, one per theme slot."
+        }
+      ],
       "model": [],
       "slots": [],
       "events": [],
@@ -17373,7 +17938,28 @@
       },
       "story": "components/placeholder",
       "description": "Web-only placeholder block for missing content.",
-      "props": [],
+      "props": [
+        {
+          "name": "as",
+          "type": "tag",
+          "default": "div",
+          "description": "Element the root renders as.",
+          "platforms": ["web"],
+          "reason": "DOM tag; no meaning outside the DOM."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `PlaceholderUi` struct of strings, one per theme slot."
+        }
+      ],
       "model": [],
       "slots": [],
       "events": [],
@@ -17778,7 +18364,24 @@
       },
       "story": "components/presence-dot",
       "description": "Slint-only.",
-      "props": [],
+      "types": [
+        {
+          "name": "Presence",
+          "enum": ["none", "online", "away", "busy", "offline"]
+        }
+      ],
+      "props": [
+        {
+          "name": "presence",
+          "type": "Presence",
+          "default": "online"
+        },
+        {
+          "name": "accessibleName",
+          "type": "string",
+          "default": ""
+        }
+      ],
       "model": [],
       "slots": [],
       "events": [],
@@ -17821,7 +18424,14 @@
       },
       "story": "components/prev-next",
       "description": "Web-only previous and next pager.",
-      "props": [],
+      "props": [
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        }
+      ],
       "model": [],
       "slots": [],
       "events": [],
@@ -17864,7 +18474,28 @@
       },
       "story": "components/pricing-plan",
       "description": "Web-only single plan card.",
-      "props": [],
+      "props": [
+        {
+          "name": "as",
+          "type": "tag",
+          "default": "div",
+          "description": "Element the root renders as.",
+          "platforms": ["web"],
+          "reason": "DOM tag; no meaning outside the DOM."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `PricingPlanUi` struct of strings, one per theme slot."
+        }
+      ],
       "model": [],
       "slots": [],
       "events": [],
@@ -17913,7 +18544,28 @@
       },
       "story": "components/pricing-table",
       "description": "Web-only plan comparison.",
-      "props": [],
+      "props": [
+        {
+          "name": "as",
+          "type": "tag",
+          "default": "div",
+          "description": "Element the root renders as.",
+          "platforms": ["web"],
+          "reason": "DOM tag; no meaning outside the DOM."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `PricingTableUi` struct of strings, one per theme slot."
+        }
+      ],
       "model": [],
       "slots": [],
       "events": [],
@@ -18153,7 +18805,28 @@
       },
       "story": "components/prose",
       "description": "Web-only typography wrapper.",
-      "props": [],
+      "props": [
+        {
+          "name": "as",
+          "type": "tag",
+          "default": "div",
+          "description": "Element the root renders as.",
+          "platforms": ["web"],
+          "reason": "DOM tag; no meaning outside the DOM."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `ProseUi` struct of strings, one per theme slot."
+        }
+      ],
       "model": [],
       "slots": [],
       "events": [],
@@ -18202,7 +18875,28 @@
       },
       "story": "components/qr-code",
       "description": "Web-only QR renderer.",
-      "props": [],
+      "props": [
+        {
+          "name": "as",
+          "type": "tag",
+          "default": "div",
+          "description": "Element the root renders as.",
+          "platforms": ["web"],
+          "reason": "DOM tag; no meaning outside the DOM."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `QrCodeUi` struct of strings, one per theme slot."
+        }
+      ],
       "model": [],
       "slots": [],
       "events": [],
@@ -18251,8 +18945,74 @@
       },
       "story": "components/quick-action",
       "description": "Slint-only quick-action launcher for Space.",
-      "props": [],
-      "model": [],
+      "props": [
+        {
+          "name": "categories",
+          "type": "[QuickCategory]",
+          "default": []
+        },
+        {
+          "name": "itemCount",
+          "type": "int",
+          "default": 0,
+          "description": "Total number of items in all categories (the menu height is computed from it)."
+        },
+        {
+          "name": "openRequest",
+          "type": "int",
+          "default": 0,
+          "description": "Each change opens the menu (AppShell raises it for the Ctrl+Alt+N shortcut). Opening an open menu changes nothing."
+        }
+      ],
+      "model": [
+        {
+          "name": "QuickItem",
+          "fields": [
+            {
+              "name": "id",
+              "type": "string",
+              "default": ""
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "default": ""
+            },
+            {
+              "name": "icon",
+              "type": "string",
+              "default": "",
+              "description": "A Lucide icon name."
+            },
+            {
+              "name": "enabled",
+              "type": "bool",
+              "default": false,
+              "description": "false draws the item disabled; `hint` is its tooltip then (why it cannot be picked)."
+            },
+            {
+              "name": "hint",
+              "type": "string",
+              "default": ""
+            }
+          ]
+        },
+        {
+          "name": "QuickCategory",
+          "fields": [
+            {
+              "name": "title",
+              "type": "string",
+              "default": ""
+            },
+            {
+              "name": "items",
+              "type": "[QuickItem]",
+              "default": []
+            }
+          ]
+        }
+      ],
       "slots": [],
       "events": [],
       "controlled": [],
@@ -18294,7 +19054,28 @@
       },
       "story": "components/quote",
       "description": "Web-only testimonial.",
-      "props": [],
+      "props": [
+        {
+          "name": "as",
+          "type": "tag",
+          "default": "figure",
+          "description": "Element the root renders as.",
+          "platforms": ["web"],
+          "reason": "DOM tag; no meaning outside the DOM."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `QuoteUi` struct of strings, one per theme slot."
+        }
+      ],
       "model": [],
       "slots": [
         {
@@ -18357,8 +19138,56 @@
       },
       "story": "components/radar-chart",
       "description": "Slint-only radar (spider) chart with one or more series.",
-      "props": [],
-      "model": [],
+      "props": [
+        {
+          "name": "axes",
+          "type": "[string]",
+          "default": []
+        },
+        {
+          "name": "steps",
+          "type": "int",
+          "default": 5,
+          "description": "Ring count. Values run from 0 to steps."
+        },
+        {
+          "name": "series",
+          "type": "[RadarSeries]",
+          "default": []
+        },
+        {
+          "name": "emptyText",
+          "type": "string",
+          "default": "No data yet"
+        },
+        {
+          "name": "accessibleName",
+          "type": "string",
+          "default": ""
+        }
+      ],
+      "model": [
+        {
+          "name": "RadarSeries",
+          "fields": [
+            {
+              "name": "name",
+              "type": "string",
+              "default": ""
+            },
+            {
+              "name": "values",
+              "type": "[int]",
+              "default": []
+            },
+            {
+              "name": "colour",
+              "type": "color",
+              "default": ""
+            }
+          ]
+        }
+      ],
       "slots": [],
       "events": [],
       "controlled": [],
@@ -18570,8 +19399,61 @@
       },
       "story": "components/rail",
       "description": "Slint-only icon rail for app sections.",
-      "props": [],
-      "model": [],
+      "props": [
+        {
+          "name": "items",
+          "type": "[RailItem]",
+          "default": []
+        },
+        {
+          "name": "badges",
+          "type": "[RailBadge]",
+          "default": [],
+          "description": "One badge per area, in the same order as `items`. An area past the end of this model, or with a count of 0, has no badge."
+        },
+        {
+          "name": "selected",
+          "type": "int",
+          "default": 0
+        }
+      ],
+      "model": [
+        {
+          "name": "RailItem",
+          "fields": [
+            {
+              "name": "label",
+              "type": "string",
+              "default": ""
+            },
+            {
+              "name": "icon",
+              "type": "image",
+              "default": ""
+            }
+          ]
+        },
+        {
+          "name": "RailBadge",
+          "fields": [
+            {
+              "name": "count",
+              "type": "int",
+              "default": 0
+            },
+            {
+              "name": "text",
+              "type": "string",
+              "default": ""
+            },
+            {
+              "name": "noun",
+              "type": "string",
+              "default": ""
+            }
+          ]
+        }
+      ],
       "slots": [],
       "events": [],
       "controlled": [],
@@ -18613,7 +19495,28 @@
       },
       "story": "components/rating",
       "description": "Web merges the rating folder and input-rating.",
-      "props": [],
+      "props": [
+        {
+          "name": "as",
+          "type": "tag",
+          "default": "div",
+          "description": "Element the root renders as.",
+          "platforms": ["web"],
+          "reason": "DOM tag; no meaning outside the DOM."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `RatingUi` struct of strings, one per theme slot."
+        }
+      ],
       "model": [],
       "slots": [],
       "events": [],
@@ -19235,7 +20138,18 @@
       },
       "story": "components/section",
       "description": "Slint Section has no surface.",
-      "props": [],
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "default": ""
+        }
+      ],
       "model": [],
       "slots": [],
       "events": [],
@@ -20234,7 +21148,28 @@
       },
       "story": "components/share",
       "description": "Web share button; no typed props in the types file.",
-      "props": [],
+      "props": [
+        {
+          "name": "as",
+          "type": "tag",
+          "default": "div",
+          "description": "Element the root renders as.",
+          "platforms": ["web"],
+          "reason": "DOM tag; no meaning outside the DOM."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `ShareUi` struct of strings, one per theme slot."
+        }
+      ],
       "model": [],
       "slots": [],
       "events": [],
@@ -20422,8 +21357,59 @@
       },
       "story": "components/shortcuts-dialog",
       "description": "Media ShortcutsCtl is a global helper for this dialog, not a component.",
-      "props": [],
-      "model": [],
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "Keyboard Shortcuts",
+          "description": "The dialog's heading and its one-line note under it."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "sections",
+          "type": "[ShortcutSection]",
+          "default": [],
+          "description": "The rows, by group. The app fills them from its keymap; empty until it does."
+        }
+      ],
+      "model": [
+        {
+          "name": "ShortcutItem",
+          "fields": [
+            {
+              "name": "label",
+              "type": "string",
+              "default": ""
+            },
+            {
+              "name": "alternatives",
+              "type": "[[string]]",
+              "default": [],
+              "platforms": ["web"],
+              "reason": "The Slint component has the nested list [[string]], which the spec type language cannot write yet."
+            }
+          ]
+        },
+        {
+          "name": "ShortcutSection",
+          "fields": [
+            {
+              "name": "title",
+              "type": "string",
+              "default": ""
+            },
+            {
+              "name": "rows",
+              "type": "[ShortcutItem]",
+              "default": []
+            }
+          ]
+        }
+      ],
       "slots": [],
       "events": [],
       "controlled": [],
@@ -21606,7 +22592,28 @@
       },
       "story": "components/spoiler",
       "description": "Web-only show-more reveal.",
-      "props": [],
+      "props": [
+        {
+          "name": "as",
+          "type": "tag",
+          "default": "div",
+          "description": "Element the root renders as.",
+          "platforms": ["web"],
+          "reason": "DOM tag; no meaning outside the DOM."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `SpoilerUi` struct of strings, one per theme slot."
+        }
+      ],
       "model": [],
       "slots": [],
       "events": [],
@@ -21655,7 +22662,41 @@
       },
       "story": "components/stat",
       "description": "Slint-only KPI tile.",
-      "props": [],
+      "types": [
+        {
+          "name": "DeltaDirection",
+          "enum": ["up", "down", "flat"]
+        }
+      ],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "delta",
+          "type": "string",
+          "default": "",
+          "description": "Empty hides the delta row."
+        },
+        {
+          "name": "direction",
+          "type": "DeltaDirection",
+          "default": "flat"
+        },
+        {
+          "name": "caption",
+          "type": "string",
+          "default": "",
+          "description": "Empty hides the caption."
+        }
+      ],
       "model": [],
       "slots": [],
       "events": [],
@@ -21698,7 +22739,23 @@
       },
       "story": "components/status-dot",
       "description": "Slint-only read-only status indicator.",
-      "props": [],
+      "props": [
+        {
+          "name": "tone",
+          "type": "palette",
+          "default": "neutral"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "accessibleName",
+          "type": "string",
+          "default": ""
+        }
+      ],
       "model": [],
       "slots": [],
       "events": [],
@@ -21710,8 +22767,8 @@
         "notes": "Slint-only read-only status indicator."
       },
       "snippets": {
-        "tsx": "<StatusDot />",
-        "slint": "StatusDot { }"
+        "tsx": "<StatusDot\n  tone=\"neutral\"\n/>",
+        "slint": "StatusDot {\n    tone: UiPalette.neutral;\n}"
       },
       "stories": ["components/status-dot"],
       "examples": [
@@ -22411,7 +23468,18 @@
       },
       "story": "components/tab-bar",
       "description": "Slint-only bar of tabs.",
-      "props": [],
+      "props": [
+        {
+          "name": "items",
+          "type": "[RailItem]",
+          "default": []
+        },
+        {
+          "name": "selected",
+          "type": "int",
+          "default": -1
+        }
+      ],
       "model": [],
       "slots": [],
       "events": [],
@@ -22454,7 +23522,71 @@
       },
       "story": "components/tab-strip",
       "description": "Browser-style open tabs with drag and pin.",
-      "props": [],
+      "props": [
+        {
+          "name": "tabs",
+          "type": "[TabItem]",
+          "default": []
+        },
+        {
+          "name": "active",
+          "type": "int",
+          "default": 0
+        },
+        {
+          "name": "pinnedCount",
+          "type": "int",
+          "default": 0,
+          "description": "How many tabs at the left are pinned. The owner keeps the pinned tabs first in `tabs`."
+        },
+        {
+          "name": "dropMark",
+          "type": "int",
+          "default": -1,
+          "description": "The insertion slot where a drop lands, set by the owner while a drag is over this strip (-1 for none)."
+        },
+        {
+          "name": "stripHeight",
+          "type": "length",
+          "default": 0,
+          "description": "The height of the strip and its tabs. The page-tab strips use the control height; the workspace strip passes the sidebar context-header height so the two rows match."
+        },
+        {
+          "name": "stripBackground",
+          "type": "color",
+          "default": "",
+          "description": "The strip's own fill. The workspace strip uses the base surface, so it reads apart from the page-tab strip below it."
+        },
+        {
+          "name": "accentUnderline",
+          "type": "bool",
+          "default": false,
+          "description": "A 2px accent line along the foot of the active tab (the workspace strip's selected treatment)."
+        },
+        {
+          "name": "accessibleName",
+          "type": "string",
+          "default": "Tabs",
+          "description": "Accessible name of the tab list."
+        },
+        {
+          "name": "focusIndex",
+          "type": "int",
+          "default": 0,
+          "description": "Keyboard: the tab with the roving focus, and the tab under the pointer (-1 for none)."
+        },
+        {
+          "name": "refocus",
+          "type": "bool",
+          "default": false,
+          "description": "A menu this strip opened (Shift+F10, the Menu key or a right press) gives the focus back here when it closes: the menu's own focus restore goes to its target, not to this strip. `refocus` is set by the owner for the strip that opened the menu, and `refocus-tick` changes on each close."
+        },
+        {
+          "name": "refocusTick",
+          "type": "int",
+          "default": 0
+        }
+      ],
       "model": [],
       "slots": [],
       "events": [],
@@ -23874,7 +25006,34 @@
       },
       "story": "components/tile",
       "description": "Launch tile with a keyboard hint.",
-      "props": [],
+      "props": [
+        {
+          "name": "icon",
+          "type": "image",
+          "default": ""
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "detail",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "keys",
+          "type": "string",
+          "default": "",
+          "description": "The keyboard hint under the detail, for example \"Ctrl+O\". Empty hides it."
+        },
+        {
+          "name": "accent",
+          "type": "color",
+          "default": ""
+        }
+      ],
       "model": [],
       "slots": [],
       "events": [],
@@ -24506,8 +25665,54 @@
       },
       "story": "components/toolbar",
       "description": "Web is a slot container; Slint is roving-focus items with icon labels.",
-      "props": [],
-      "model": [],
+      "props": [
+        {
+          "name": "items",
+          "type": "[ToolbarItem]",
+          "default": []
+        },
+        {
+          "name": "accessibleName",
+          "type": "string",
+          "default": "",
+          "description": "Accessible name of the toolbar as a whole."
+        },
+        {
+          "name": "focusIndex",
+          "type": "int",
+          "default": 0,
+          "description": "The item that holds the roving focus, two-way."
+        }
+      ],
+      "model": [
+        {
+          "name": "ToolbarItem",
+          "fields": [
+            {
+              "name": "label",
+              "type": "string",
+              "default": "",
+              "description": "The accessible name of the button. Ignored for a separator."
+            },
+            {
+              "name": "icon",
+              "type": "image",
+              "default": ""
+            },
+            {
+              "name": "enabled",
+              "type": "bool",
+              "default": false
+            },
+            {
+              "name": "separator",
+              "type": "bool",
+              "default": false,
+              "description": "true draws a separator at this position. Separators take no focus."
+            }
+          ]
+        }
+      ],
       "slots": [],
       "events": [],
       "controlled": [],
@@ -24726,7 +25931,28 @@
       },
       "story": "components/tour",
       "description": "Web-only guided onboarding.",
-      "props": [],
+      "props": [
+        {
+          "name": "as",
+          "type": "tag",
+          "default": "div",
+          "description": "Element the root renders as.",
+          "platforms": ["web"],
+          "reason": "DOM tag; no meaning outside the DOM."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `TourUi` struct of strings, one per theme slot."
+        }
+      ],
       "model": [],
       "slots": [],
       "events": [],
@@ -25070,7 +26296,28 @@
       },
       "story": "components/user",
       "description": "Web-only user identity display; no typed props extracted.",
-      "props": [],
+      "props": [
+        {
+          "name": "as",
+          "type": "tag",
+          "default": "div",
+          "description": "Element the root renders as.",
+          "platforms": ["web"],
+          "reason": "DOM tag; no meaning outside the DOM."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `UserUi` struct of strings, one per theme slot."
+        }
+      ],
       "model": [],
       "slots": [],
       "events": [],
@@ -25209,8 +26456,46 @@
       },
       "story": "components/view-switcher",
       "description": "Slint-only view picker.",
-      "props": [],
-      "model": [],
+      "props": [
+        {
+          "name": "options",
+          "type": "[ViewOption]",
+          "default": []
+        },
+        {
+          "name": "active",
+          "type": "int",
+          "default": 0
+        },
+        {
+          "name": "accessibleName",
+          "type": "string",
+          "default": "View"
+        },
+        {
+          "name": "triggerHeight",
+          "type": "length",
+          "default": 0,
+          "description": "The trigger's height. A caller that sits beside a row of small controls passes the small height so the two line up."
+        }
+      ],
+      "model": [
+        {
+          "name": "ViewOption",
+          "fields": [
+            {
+              "name": "label",
+              "type": "string",
+              "default": ""
+            },
+            {
+              "name": "icon",
+              "type": "string",
+              "default": ""
+            }
+          ]
+        }
+      ],
       "slots": [],
       "events": [],
       "controlled": [],
@@ -25252,7 +26537,28 @@
       },
       "story": "components/watermark",
       "description": "Web-only.",
-      "props": [],
+      "props": [
+        {
+          "name": "as",
+          "type": "tag",
+          "default": "div",
+          "description": "Element the root renders as.",
+          "platforms": ["web"],
+          "reason": "DOM tag; no meaning outside the DOM."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `WatermarkUi` struct of strings, one per theme slot."
+        }
+      ],
       "model": [],
       "slots": [],
       "events": [],
@@ -25301,7 +26607,28 @@
       },
       "story": "components/window-mockup",
       "description": "Web-only window frame.",
-      "props": [],
+      "props": [
+        {
+          "name": "as",
+          "type": "tag",
+          "default": "div",
+          "description": "Element the root renders as.",
+          "platforms": ["web"],
+          "reason": "DOM tag; no meaning outside the DOM."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `WindowMockupUi` struct of strings, one per theme slot."
+        }
+      ],
       "model": [],
       "slots": [],
       "events": [],

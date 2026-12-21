@@ -3,5 +3,48 @@
  * Props of `PageState`, generated from spec/components/PageState.json.
  * Every prop is optional. An unset prop takes its `@default`.
  */
-export interface PageStateProps {}
+/**
+ */
+export type PageLoadState = "loading" | "loaded" | "empty" | "error";
+
+export interface PageStateProps {
+  /**
+   * @default "loading"
+   */
+  state?: PageLoadState | undefined;
+  /**
+   * The page's icon name, drawn by the empty message (Empty's `icon`).
+   * @default ""
+   */
+  icon?: string | undefined;
+  /**
+   * @default "Loading..."
+   */
+  loadingText?: string | undefined;
+  /**
+   * @default ""
+   */
+  emptyTitle?: string | undefined;
+  /**
+   * @default ""
+   */
+  emptyDescription?: string | undefined;
+  /**
+   * @default "Could not load"
+   */
+  errorTitle?: string | undefined;
+  /**
+   * @default ""
+   */
+  errorDescription?: string | undefined;
+  /**
+   * The error's own message, in the mono style under the description (empty hides it).
+   * @default ""
+   */
+  errorDetails?: string | undefined;
+  /**
+   * @default "Try again"
+   */
+  retryLabel?: string | undefined;
+}
 // END GENERATED from spec/components/PageState.json

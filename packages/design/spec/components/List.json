@@ -15,6 +15,42 @@
   },
   "story": "components/list",
   "description": "Web listbox props not extracted from types.",
+  "props": [
+    {
+      "name": "rows",
+      "type": "[ListRow]",
+      "default": []
+    },
+    {
+      "name": "accessibleName",
+      "type": "string",
+      "default": "",
+      "description": "Accessible name of the list."
+    },
+    {
+      "name": "focusRow",
+      "type": "int",
+      "default": 0,
+      "description": "The row with the keyboard focus. Two-way, so the caller can read or move it."
+    }
+  ],
+  "model": [
+    {
+      "name": "ListRow",
+      "fields": [
+        {
+          "name": "label",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "selected",
+          "type": "bool",
+          "default": false
+        }
+      ]
+    }
+  ],
   "seed": {
     "slintProps": ["rows", "focus-row", "accessible-name", "forced-state"],
     "notes": "Web listbox props not extracted from types. Slint List emits picked(row)."

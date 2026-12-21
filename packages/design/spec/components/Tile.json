@@ -15,6 +15,34 @@
   },
   "story": "components/tile",
   "description": "Launch tile with a keyboard hint.",
+  "props": [
+    {
+      "name": "icon",
+      "type": "image",
+      "default": ""
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "default": ""
+    },
+    {
+      "name": "detail",
+      "type": "string",
+      "default": ""
+    },
+    {
+      "name": "keys",
+      "type": "string",
+      "default": "",
+      "description": "The keyboard hint under the detail, for example \"Ctrl+O\". Empty hides it."
+    },
+    {
+      "name": "accent",
+      "type": "color",
+      "default": ""
+    }
+  ],
   "seed": {
     "slintProps": ["icon", "title", "detail", "keys", "accent"],
     "notes": "Launch tile with a keyboard hint. Shared in rimelight_ui (WS4 ST4.2); Media uses this one."

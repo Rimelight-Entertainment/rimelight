@@ -3,5 +3,41 @@
  * Props of `Toolbar`, generated from spec/components/Toolbar.json.
  * Every prop is optional. An unset prop takes its `@default`.
  */
-export interface ToolbarProps {}
+export interface ToolbarProps {
+  /**
+   * @default []
+   */
+  items?: ToolbarItem[] | undefined;
+  /**
+   * Accessible name of the toolbar as a whole.
+   * @default ""
+   */
+  accessibleName?: string | undefined;
+  /**
+   * The item that holds the roving focus, two-way.
+   * @default 0
+   */
+  focusIndex?: number | undefined;
+}
+
+export interface ToolbarItem {
+  /**
+   * The accessible name of the button. Ignored for a separator.
+   * @default ""
+   */
+  label?: string | undefined;
+  /**
+   * @default ""
+   */
+  icon?: string | undefined;
+  /**
+   * @default false
+   */
+  enabled?: boolean | undefined;
+  /**
+   * true draws a separator at this position. Separators take no focus.
+   * @default false
+   */
+  separator?: boolean | undefined;
+}
 // END GENERATED from spec/components/Toolbar.json

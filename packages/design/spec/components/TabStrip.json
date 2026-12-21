@@ -15,6 +15,71 @@
   },
   "story": "components/tab-strip",
   "description": "Browser-style open tabs with drag and pin.",
+  "props": [
+    {
+      "name": "tabs",
+      "type": "[TabItem]",
+      "default": []
+    },
+    {
+      "name": "active",
+      "type": "int",
+      "default": 0
+    },
+    {
+      "name": "pinnedCount",
+      "type": "int",
+      "default": 0,
+      "description": "How many tabs at the left are pinned. The owner keeps the pinned tabs first in `tabs`."
+    },
+    {
+      "name": "dropMark",
+      "type": "int",
+      "default": -1,
+      "description": "The insertion slot where a drop lands, set by the owner while a drag is over this strip (-1 for none)."
+    },
+    {
+      "name": "stripHeight",
+      "type": "length",
+      "default": 0,
+      "description": "The height of the strip and its tabs. The page-tab strips use the control height; the workspace strip passes the sidebar context-header height so the two rows match."
+    },
+    {
+      "name": "stripBackground",
+      "type": "color",
+      "default": "",
+      "description": "The strip's own fill. The workspace strip uses the base surface, so it reads apart from the page-tab strip below it."
+    },
+    {
+      "name": "accentUnderline",
+      "type": "bool",
+      "default": false,
+      "description": "A 2px accent line along the foot of the active tab (the workspace strip's selected treatment)."
+    },
+    {
+      "name": "accessibleName",
+      "type": "string",
+      "default": "Tabs",
+      "description": "Accessible name of the tab list."
+    },
+    {
+      "name": "focusIndex",
+      "type": "int",
+      "default": 0,
+      "description": "Keyboard: the tab with the roving focus, and the tab under the pointer (-1 for none)."
+    },
+    {
+      "name": "refocus",
+      "type": "bool",
+      "default": false,
+      "description": "A menu this strip opened (Shift+F10, the Menu key or a right press) gives the focus back here when it closes: the menu's own focus restore goes to its target, not to this strip. `refocus` is set by the owner for the strip that opened the menu, and `refocus-tick` changes on each close."
+    },
+    {
+      "name": "refocusTick",
+      "type": "int",
+      "default": 0
+    }
+  ],
   "seed": {
     "slintProps": [
       "tabs",

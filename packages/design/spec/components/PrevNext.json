@@ -15,6 +15,14 @@
   },
   "story": "components/prev-next",
   "description": "Web-only previous and next pager.",
+  "props": [
+    {
+      "name": "class",
+      "type": "class",
+      "default": "",
+      "description": "Extra classes on the root element."
+    }
+  ],
   "seed": {
     "slintProps": [],
     "notes": "Web-only previous and next pager."

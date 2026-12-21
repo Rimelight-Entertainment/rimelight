@@ -15,6 +15,61 @@
   },
   "story": "components/rail",
   "description": "Slint-only icon rail for app sections.",
+  "props": [
+    {
+      "name": "items",
+      "type": "[RailItem]",
+      "default": []
+    },
+    {
+      "name": "badges",
+      "type": "[RailBadge]",
+      "default": [],
+      "description": "One badge per area, in the same order as `items`. An area past the end of this model, or with a count of 0, has no badge."
+    },
+    {
+      "name": "selected",
+      "type": "int",
+      "default": 0
+    }
+  ],
+  "model": [
+    {
+      "name": "RailItem",
+      "fields": [
+        {
+          "name": "label",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "icon",
+          "type": "image",
+          "default": ""
+        }
+      ]
+    },
+    {
+      "name": "RailBadge",
+      "fields": [
+        {
+          "name": "count",
+          "type": "int",
+          "default": 0
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "noun",
+          "type": "string",
+          "default": ""
+        }
+      ]
+    }
+  ],
   "seed": {
     "slintProps": ["items", "selected", "badges"],
     "notes": "Slint-only icon rail for app sections."

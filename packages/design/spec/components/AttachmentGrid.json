@@ -15,6 +15,56 @@
   },
   "story": "components/attachment-grid",
   "description": "Slint-only grid of AttachmentTile (same file).",
+  "props": [
+    {
+      "name": "items",
+      "type": "[AttachmentItem]",
+      "default": []
+    },
+    {
+      "name": "columns",
+      "type": "int",
+      "default": 3,
+      "description": "Columns of tiles. Rows wrap after this many."
+    },
+    {
+      "name": "tileWidth",
+      "type": "length",
+      "default": 160
+    }
+  ],
+  "model": [
+    {
+      "name": "AttachmentItem",
+      "fields": [
+        {
+          "name": "name",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "size",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "isImage",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "thumbnail",
+          "type": "image",
+          "default": ""
+        },
+        {
+          "name": "changeable",
+          "type": "bool",
+          "default": false
+        }
+      ]
+    }
+  ],
   "seed": {
     "slintProps": ["items", "columns", "tile-width"],
     "notes": "Slint-only grid of AttachmentTile (same file). Callbacks: open(index) for images, download(index) for other files, delete(index). Web has only the dropzone."

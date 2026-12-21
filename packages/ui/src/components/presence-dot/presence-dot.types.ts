@@ -3,5 +3,18 @@
  * Props of `PresenceDot`, generated from spec/components/PresenceDot.json.
  * Every prop is optional. An unset prop takes its `@default`.
  */
-export interface PresenceDotProps {}
+/**
+ */
+export type Presence = "none" | "online" | "away" | "busy" | "offline";
+
+export interface PresenceDotProps {
+  /**
+   * @default "online"
+   */
+  presence?: Presence | undefined;
+  /**
+   * @default ""
+   */
+  accessibleName?: string | undefined;
+}
 // END GENERATED from spec/components/PresenceDot.json

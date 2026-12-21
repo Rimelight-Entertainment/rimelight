@@ -15,6 +15,18 @@
   },
   "story": "components/tab-bar",
   "description": "Slint-only bar of tabs.",
+  "props": [
+    {
+      "name": "items",
+      "type": "[RailItem]",
+      "default": []
+    },
+    {
+      "name": "selected",
+      "type": "int",
+      "default": -1
+    }
+  ],
   "seed": {
     "slintProps": ["items", "selected"],
     "notes": "Slint-only bar of tabs."

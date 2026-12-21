@@ -13,5 +13,22 @@ export type RLProseProps = InferThemeProps<typeof RLProseTheme>;
  * Props of `Prose`, generated from spec/components/Prose.json.
  * Every prop is optional. An unset prop takes its `@default`.
  */
-export interface ProseProps {}
+export interface ProseProps {
+  /**
+   * Element the root renders as.
+   * Web only: DOM tag; no meaning outside the DOM.
+   * @default "div"
+   */
+  as?: import("@solidjs/web").ValidComponent | undefined;
+  /**
+   * Extra classes on the root element.
+   * @default ""
+   */
+  class?: import("../../types").ClassValue | undefined;
+  /**
+   * Per-slot class overrides, merged over the theme. On Slint, the `ProseUi` struct of strings, one per theme slot.
+   * @default ""
+   */
+  ui?: import("../../types").ThemeUI | undefined;
+}
 // END GENERATED from spec/components/Prose.json

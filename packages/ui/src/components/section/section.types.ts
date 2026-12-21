@@ -3,5 +3,14 @@
  * Props of `Section`, generated from spec/components/Section.json.
  * Every prop is optional. An unset prop takes its `@default`.
  */
-export interface SectionProps {}
+export interface SectionProps {
+  /**
+   * @default ""
+   */
+  title?: string | undefined;
+  /**
+   * @default ""
+   */
+  description?: string | undefined;
+}
 // END GENERATED from spec/components/Section.json

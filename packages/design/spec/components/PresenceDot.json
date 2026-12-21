@@ -15,6 +15,24 @@
   },
   "story": "components/presence-dot",
   "description": "Slint-only.",
+  "types": [
+    {
+      "name": "Presence",
+      "enum": ["none", "online", "away", "busy", "offline"]
+    }
+  ],
+  "props": [
+    {
+      "name": "presence",
+      "type": "Presence",
+      "default": "online"
+    },
+    {
+      "name": "accessibleName",
+      "type": "string",
+      "default": ""
+    }
+  ],
   "seed": {
     "slintProps": ["presence", "accessible-name"],
     "notes": "Slint-only. Same presence states as Avatar."

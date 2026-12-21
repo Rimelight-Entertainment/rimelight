@@ -20,6 +20,22 @@ export type RLDashboardToolbarProps = InferThemeProps<typeof RLDashboardToolbarT
  */
 export interface DashboardToolbarProps {
   /**
+   * Element the root renders as.
+   * Web only: DOM tag; no meaning outside the DOM.
+   * @default "div"
+   */
+  as?: import("@solidjs/web").ValidComponent | undefined;
+  /**
+   * Extra classes on the root element.
+   * @default ""
+   */
+  class?: import("../../types").ClassValue | undefined;
+  /**
+   * Per-slot class overrides, merged over the theme. On Slint, the `DashboardToolbarUi` struct of strings, one per theme slot.
+   * @default ""
+   */
+  ui?: import("../../types").ThemeUI | undefined;
+  /**
    * Content of the leading region (start edge). Used when `children` is not provided.
    */
   leadingSlot?: import("@solidjs/web").JSX.Element | undefined;

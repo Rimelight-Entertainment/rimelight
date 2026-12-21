@@ -15,6 +15,74 @@
   },
   "story": "components/quick-action",
   "description": "Slint-only quick-action launcher for Space.",
+  "props": [
+    {
+      "name": "categories",
+      "type": "[QuickCategory]",
+      "default": []
+    },
+    {
+      "name": "itemCount",
+      "type": "int",
+      "default": 0,
+      "description": "Total number of items in all categories (the menu height is computed from it)."
+    },
+    {
+      "name": "openRequest",
+      "type": "int",
+      "default": 0,
+      "description": "Each change opens the menu (AppShell raises it for the Ctrl+Alt+N shortcut). Opening an open menu changes nothing."
+    }
+  ],
+  "model": [
+    {
+      "name": "QuickItem",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "icon",
+          "type": "string",
+          "default": "",
+          "description": "A Lucide icon name."
+        },
+        {
+          "name": "enabled",
+          "type": "bool",
+          "default": false,
+          "description": "false draws the item disabled; `hint` is its tooltip then (why it cannot be picked)."
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "default": ""
+        }
+      ]
+    },
+    {
+      "name": "QuickCategory",
+      "fields": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "items",
+          "type": "[QuickItem]",
+          "default": []
+        }
+      ]
+    }
+  ],
   "seed": {
     "slintProps": ["categories", "item-count", "open-request"],
     "notes": "Slint-only quick-action launcher for Space."

@@ -11,6 +11,21 @@ export struct AccordionItem {
     class: string
 }
 
+export struct ActivityItem {
+    actor: string,
+    initials: string,
+    action: string,
+    when: string
+}
+
+export struct AttachmentItem {
+    name: string,
+    size: string,
+    is-image: bool,
+    thumbnail: image,
+    changeable: bool
+}
+
 export struct AudioSource {
     src: string,
     type: string
@@ -135,6 +150,10 @@ export struct ChartDataPoint {
     color: string
 }
 
+export struct ChatShimmerUi {
+    root: string
+}
+
 export struct CheckboxUi {
     root: string,
     container: string,
@@ -172,11 +191,34 @@ export struct CommandItem {
     disabled: bool
 }
 
+export struct ContainerUi {
+    root: string
+}
+
+export struct DashboardGroupUi {
+    root: string
+}
+
+export struct DashboardResizeHandleUi {
+    root: string,
+    grip: string
+}
+
+export struct DashboardToolbarUi {
+    root: string,
+    leading: string,
+    trailing: string
+}
+
 export struct DescriptionListUi {
     root: string,
     item: string,
     term: string,
     value: string
+}
+
+export struct DockUi {
+    root: string
 }
 
 export struct MenuItem {
@@ -200,6 +242,10 @@ export struct MenuItem {
     target: string
 }
 
+export struct EditorUi {
+    root: string
+}
+
 export struct EmptyUi {
     root: string,
     header: string,
@@ -213,9 +259,18 @@ export struct EmptyUi {
     footer: string
 }
 
+export struct FilterChip {
+    key: string,
+    label: string
+}
+
 export struct FormValue {
     name: string,
     value: string
+}
+
+export struct FormUi {
+    root: string
 }
 
 export struct FormFieldUi {
@@ -228,6 +283,10 @@ export struct FormFieldUi {
     error: string,
     help: string,
     hint: string
+}
+
+export struct GalleryUi {
+    root: string
 }
 
 export struct GamepadHighlightGroup {
@@ -281,6 +340,10 @@ export struct KeyboardHighlightGroup {
     label: string
 }
 
+export struct KnobUi {
+    root: string
+}
+
 export struct LabelUi {
     root: string
 }
@@ -291,6 +354,11 @@ export struct LinkUi {
     leading-icon: string,
     trailing-icon: string,
     external-hint: string
+}
+
+export struct ListRow {
+    label: string,
+    selected: bool
 }
 
 export struct ListItem {
@@ -305,6 +373,10 @@ export struct LocaleItem {
     code: string,
     label: string,
     href: string
+}
+
+export struct MainUi {
+    root: string
 }
 
 export struct MeterUi {
@@ -322,9 +394,79 @@ export struct NavigationMenuItem {
     panel: string
 }
 
+export struct PageUi {
+    root: string,
+    leading: string,
+    center: string,
+    trailing: string
+}
+
+export struct PageAsideUi {
+    root: string
+}
+
+export struct PageBodyUi {
+    root: string
+}
+
+export struct PageHeaderUi {
+    root: string
+}
+
+export struct PhoneMockupUi {
+    root: string
+}
+
+export struct PlaceholderUi {
+    root: string,
+    svg: string
+}
+
+export struct PricingPlanUi {
+    root: string
+}
+
+export struct PricingTableUi {
+    root: string
+}
+
 export struct ProgressUi {
     root: string,
     indicator: string
+}
+
+export struct ProseUi {
+    root: string
+}
+
+export struct QrCodeUi {
+    root: string
+}
+
+export struct QuickItem {
+    id: string,
+    label: string,
+    icon: string,
+    enabled: bool,
+    hint: string
+}
+
+export struct QuickCategory {
+    title: string,
+    items: [QuickItem]
+}
+
+export struct QuoteUi {
+    root: string,
+    icon: string,
+    quote: string,
+    caption: string
+}
+
+export struct RadarSeries {
+    name: string,
+    values: [int],
+    colour: color
 }
 
 export struct RadioItem {
@@ -332,6 +474,21 @@ export struct RadioItem {
     label: string,
     description: string,
     disabled: bool
+}
+
+export struct RailItem {
+    label: string,
+    icon: image
+}
+
+export struct RailBadge {
+    count: int,
+    text: string,
+    noun: string
+}
+
+export struct RatingUi {
+    root: string
 }
 
 export struct SearchResult {
@@ -394,6 +551,19 @@ export struct SeparatorUi {
     label: string
 }
 
+export struct ShareUi {
+    root: string
+}
+
+export struct ShortcutItem {
+    label: string
+}
+
+export struct ShortcutSection {
+    title: string,
+    rows: [ShortcutItem]
+}
+
 export struct SidebarBadge {
     label: string,
     color: UiPalette,
@@ -430,6 +600,10 @@ export struct SplitterPanel {
     collapsible: bool,
     collapsible-min: string,
     collapsed: bool
+}
+
+export struct SpoilerUi {
+    root: string
 }
 
 export struct StepItem {
@@ -511,6 +685,13 @@ export struct ToastItem {
     dismissible: bool
 }
 
+export struct ToolbarItem {
+    label: string,
+    icon: image,
+    enabled: bool,
+    separator: bool
+}
+
 export struct TooltipUi {
     root: string,
     trigger: string,
@@ -518,6 +699,10 @@ export struct TooltipUi {
     body: string,
     shortcut: string,
     shortcut-key: string
+}
+
+export struct TourUi {
+    root: string
 }
 
 export struct TreeItem {
@@ -534,4 +719,21 @@ export struct TreeItem {
     avatar-src: string,
     detail: string,
     depth: int
+}
+
+export struct UserUi {
+    root: string
+}
+
+export struct ViewOption {
+    label: string,
+    icon: string
+}
+
+export struct WatermarkUi {
+    root: string
+}
+
+export struct WindowMockupUi {
+    root: string
 }

@@ -15,6 +15,61 @@
   },
   "story": "components/page-state",
   "description": "Slint-only switch between loading, empty and error.",
+  "types": [
+    {
+      "name": "PageLoadState",
+      "enum": ["loading", "loaded", "empty", "error"]
+    }
+  ],
+  "props": [
+    {
+      "name": "state",
+      "type": "PageLoadState",
+      "default": "loading"
+    },
+    {
+      "name": "icon",
+      "type": "string",
+      "default": "",
+      "description": "The page's icon name, drawn by the empty message (Empty's `icon`)."
+    },
+    {
+      "name": "loadingText",
+      "type": "string",
+      "default": "Loading..."
+    },
+    {
+      "name": "emptyTitle",
+      "type": "string",
+      "default": ""
+    },
+    {
+      "name": "emptyDescription",
+      "type": "string",
+      "default": ""
+    },
+    {
+      "name": "errorTitle",
+      "type": "string",
+      "default": "Could not load"
+    },
+    {
+      "name": "errorDescription",
+      "type": "string",
+      "default": ""
+    },
+    {
+      "name": "errorDetails",
+      "type": "string",
+      "default": "",
+      "description": "The error's own message, in the mono style under the description (empty hides it)."
+    },
+    {
+      "name": "retryLabel",
+      "type": "string",
+      "default": "Try again"
+    }
+  ],
   "seed": {
     "slintProps": [
       "state",

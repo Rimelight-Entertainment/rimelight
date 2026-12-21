@@ -3,5 +3,14 @@
  * Props of `TabBar`, generated from spec/components/TabBar.json.
  * Every prop is optional. An unset prop takes its `@default`.
  */
-export interface TabBarProps {}
+export interface TabBarProps {
+  /**
+   * @default []
+   */
+  items?: import("../rail/rail.types").RailItem[] | undefined;
+  /**
+   * @default -1
+   */
+  selected?: number | undefined;
+}
 // END GENERATED from spec/components/TabBar.json

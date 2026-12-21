@@ -8,5 +8,22 @@ export type RLContainerProps = InferThemeProps<typeof RLContainerTheme>;
  * Props of `Container`, generated from spec/components/Container.json.
  * Every prop is optional. An unset prop takes its `@default`.
  */
-export interface ContainerProps {}
+export interface ContainerProps {
+  /**
+   * Element the root renders as.
+   * Web only: DOM tag; no meaning outside the DOM.
+   * @default "div"
+   */
+  as?: import("@solidjs/web").ValidComponent | undefined;
+  /**
+   * Extra classes on the root element.
+   * @default ""
+   */
+  class?: import("../../types").ClassValue | undefined;
+  /**
+   * Per-slot class overrides, merged over the theme. On Slint, the `ContainerUi` struct of strings, one per theme slot.
+   * @default ""
+   */
+  ui?: import("../../types").ThemeUI | undefined;
+}
 // END GENERATED from spec/components/Container.json

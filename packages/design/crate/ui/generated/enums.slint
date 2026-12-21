@@ -491,6 +491,13 @@ export enum PageSectionContentVisibility {
     auto
 }
 
+export enum PageLoadState {
+    loading,
+    loaded,
+    empty,
+    error
+}
+
 export enum PopoverMode {
     click,
     hover,
@@ -518,6 +525,14 @@ export enum PostOrientation {
 export enum PostVariant {
     soft,
     ghost
+}
+
+export enum Presence {
+    none,
+    online,
+    away,
+    busy,
+    offline
 }
 
 export enum RadioGroupOrientation {
@@ -618,6 +633,12 @@ export enum SplitterOrientation {
 export enum SplitterAction {
     resize,
     collapse
+}
+
+export enum DeltaDirection {
+    up,
+    down,
+    flat
 }
 
 export enum StepperOrientation {

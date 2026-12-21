@@ -11,5 +11,22 @@ export type RLChatShimmerProps = InferThemeProps<typeof RLChatShimmerTheme>;
  * Props of `ChatShimmer`, generated from spec/components/ChatShimmer.json.
  * Every prop is optional. An unset prop takes its `@default`.
  */
-export interface ChatShimmerProps {}
+export interface ChatShimmerProps {
+  /**
+   * Element the root renders as.
+   * Web only: DOM tag; no meaning outside the DOM.
+   * @default "span"
+   */
+  as?: import("@solidjs/web").ValidComponent | undefined;
+  /**
+   * Extra classes on the root element.
+   * @default ""
+   */
+  class?: import("../../types").ClassValue | undefined;
+  /**
+   * Per-slot class overrides, merged over the theme. On Slint, the `ChatShimmerUi` struct of strings, one per theme slot.
+   * @default ""
+   */
+  ui?: import("../../types").ThemeUI | undefined;
+}
 // END GENERATED from spec/components/ChatShimmer.json

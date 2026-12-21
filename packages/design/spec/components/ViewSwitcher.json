@@ -15,6 +15,46 @@
   },
   "story": "components/view-switcher",
   "description": "Slint-only view picker.",
+  "props": [
+    {
+      "name": "options",
+      "type": "[ViewOption]",
+      "default": []
+    },
+    {
+      "name": "active",
+      "type": "int",
+      "default": 0
+    },
+    {
+      "name": "accessibleName",
+      "type": "string",
+      "default": "View"
+    },
+    {
+      "name": "triggerHeight",
+      "type": "length",
+      "default": 0,
+      "description": "The trigger's height. A caller that sits beside a row of small controls passes the small height so the two line up."
+    }
+  ],
+  "model": [
+    {
+      "name": "ViewOption",
+      "fields": [
+        {
+          "name": "label",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "icon",
+          "type": "string",
+          "default": ""
+        }
+      ]
+    }
+  ],
   "seed": {
     "slintProps": ["options", "active", "trigger-height", "accessible-name"],
     "notes": "Slint-only view picker."

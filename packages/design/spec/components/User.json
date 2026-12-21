@@ -15,6 +15,28 @@
   },
   "story": "components/user",
   "description": "Web-only user identity display; no typed props extracted.",
+  "props": [
+    {
+      "name": "as",
+      "type": "tag",
+      "default": "div",
+      "description": "Element the root renders as.",
+      "platforms": ["web"],
+      "reason": "DOM tag; no meaning outside the DOM."
+    },
+    {
+      "name": "class",
+      "type": "class",
+      "default": "",
+      "description": "Extra classes on the root element."
+    },
+    {
+      "name": "ui",
+      "type": "ui",
+      "default": "",
+      "description": "Per-slot class overrides, merged over the theme. On Slint, the `UserUi` struct of strings, one per theme slot."
+    }
+  ],
   "theme": {
     "slots": ["root"],
     "base": {},

@@ -140,7 +140,20 @@
       "id": "components/activity-feed",
       "name": "ActivityFeed",
       "description": "Slint-only activity list with Load more.",
-      "props": [],
+      "props": [
+        {
+          "name": "items",
+          "type": "[ActivityItem]",
+          "default": "[]",
+          "description": ""
+        },
+        {
+          "name": "hasMore",
+          "type": "bool",
+          "default": "false",
+          "description": "True shows the \"Load more\" button at the end of the rows."
+        }
+      ],
       "slots": [],
       "events": [],
       "controlled": [],
@@ -202,7 +215,26 @@
       "id": "components/attachment-grid",
       "name": "AttachmentGrid",
       "description": "Slint-only grid of AttachmentTile (same file).",
-      "props": [],
+      "props": [
+        {
+          "name": "items",
+          "type": "[AttachmentItem]",
+          "default": "[]",
+          "description": ""
+        },
+        {
+          "name": "columns",
+          "type": "int",
+          "default": "3",
+          "description": "Columns of tiles. Rows wrap after this many."
+        },
+        {
+          "name": "tileWidth",
+          "type": "length",
+          "default": "160",
+          "description": ""
+        }
+      ],
       "slots": [],
       "events": [],
       "controlled": [],
@@ -5610,7 +5642,26 @@
       "id": "components/chat-shimmer",
       "name": "ChatShimmer",
       "description": "Web-only streaming placeholder.",
-      "props": [],
+      "props": [
+        {
+          "name": "as",
+          "type": "tag",
+          "default": "span",
+          "description": "Element the root renders as."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `ChatShimmerUi` struct of strings, one per theme slot."
+        }
+      ],
       "slots": [],
       "events": [],
       "controlled": [],
@@ -8150,7 +8201,26 @@
       "id": "components/container",
       "name": "Container",
       "description": "Web-only width container.",
-      "props": [],
+      "props": [
+        {
+          "name": "as",
+          "type": "tag",
+          "default": "div",
+          "description": "Element the root renders as."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `ContainerUi` struct of strings, one per theme slot."
+        }
+      ],
       "slots": [],
       "events": [],
       "controlled": [],
@@ -8680,7 +8750,26 @@
       "id": "components/dashboard-group",
       "name": "DashboardGroup",
       "description": "",
-      "props": [],
+      "props": [
+        {
+          "name": "as",
+          "type": "tag",
+          "default": "div",
+          "description": "Element the root renders as."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `DashboardGroupUi` struct of strings, one per theme slot."
+        }
+      ],
       "slots": [],
       "events": [],
       "controlled": [],
@@ -8884,7 +8973,26 @@
       "id": "components/dashboard-resize-handle",
       "name": "DashboardResizeHandle",
       "description": "",
-      "props": [],
+      "props": [
+        {
+          "name": "as",
+          "type": "tag",
+          "default": "div",
+          "description": "Element the root renders as."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `DashboardResizeHandleUi` struct of strings, one per theme slot."
+        }
+      ],
       "slots": [],
       "events": [],
       "controlled": [],
@@ -9310,7 +9418,26 @@
       "id": "components/dashboard-toolbar",
       "name": "DashboardToolbar",
       "description": "",
-      "props": [],
+      "props": [
+        {
+          "name": "as",
+          "type": "tag",
+          "default": "div",
+          "description": "Element the root renders as."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `DashboardToolbarUi` struct of strings, one per theme slot."
+        }
+      ],
       "slots": [
         {
           "name": "leading",
@@ -9449,7 +9576,26 @@
       "id": "components/dock",
       "name": "Dock",
       "description": "Web-only macOS-style dock.",
-      "props": [],
+      "props": [
+        {
+          "name": "as",
+          "type": "tag",
+          "default": "div",
+          "description": "Element the root renders as."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `DockUi` struct of strings, one per theme slot."
+        }
+      ],
       "slots": [],
       "events": [],
       "controlled": [],
@@ -9734,7 +9880,26 @@
       "id": "components/editor",
       "name": "Editor",
       "description": "Rich text editor. Web is done; a Slint twin is not done.",
-      "props": [],
+      "props": [
+        {
+          "name": "as",
+          "type": "tag",
+          "default": "div",
+          "description": "Element the root renders as."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `EditorUi` struct of strings, one per theme slot."
+        }
+      ],
       "slots": [],
       "events": [],
       "controlled": [],
@@ -10531,7 +10696,14 @@
       "id": "components/file-tile",
       "name": "FileTile",
       "description": "Slint AttachmentTile and Media FileKindTile are file tiles; Slint also has a grid (see AttachmentGrid).",
-      "props": [],
+      "props": [
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        }
+      ],
       "slots": [],
       "events": [],
       "controlled": [],
@@ -10703,7 +10875,38 @@
       "id": "components/filter-bar",
       "name": "FilterBar",
       "description": "Slint-only search with removable filter chips.",
-      "props": [],
+      "props": [
+        {
+          "name": "chips",
+          "type": "[FilterChip]",
+          "default": "[]",
+          "description": ""
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "default": "",
+          "description": "The search text, two-way."
+        },
+        {
+          "name": "searchLabel",
+          "type": "string",
+          "default": "Search",
+          "description": ""
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "default": "Search",
+          "description": ""
+        },
+        {
+          "name": "clearAllLabel",
+          "type": "string",
+          "default": "Clear all",
+          "description": ""
+        }
+      ],
       "slots": [],
       "events": [],
       "controlled": [],
@@ -10841,7 +11044,26 @@
       "id": "components/form",
       "name": "Form",
       "description": "A form that collects its controls' values and fires submit.",
-      "props": [],
+      "props": [
+        {
+          "name": "as",
+          "type": "tag",
+          "default": "form",
+          "description": "Element the root renders as."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `FormUi` struct of strings, one per theme slot."
+        }
+      ],
       "slots": [
         {
           "name": "children",
@@ -11087,7 +11309,26 @@
       "id": "components/gallery",
       "name": "Gallery",
       "description": "Web-only image grid.",
-      "props": [],
+      "props": [
+        {
+          "name": "as",
+          "type": "tag",
+          "default": "div",
+          "description": "Element the root renders as."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `GalleryUi` struct of strings, one per theme slot."
+        }
+      ],
       "slots": [],
       "events": [],
       "controlled": [],
@@ -14176,7 +14417,26 @@
       "id": "components/knob",
       "name": "Knob",
       "description": "Web-only rotary control.",
-      "props": [],
+      "props": [
+        {
+          "name": "as",
+          "type": "tag",
+          "default": "div",
+          "description": "Element the root renders as."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `KnobUi` struct of strings, one per theme slot."
+        }
+      ],
       "slots": [],
       "events": [],
       "controlled": [],
@@ -14790,7 +15050,26 @@
       "id": "components/list",
       "name": "List",
       "description": "Web listbox props not extracted from types.",
-      "props": [],
+      "props": [
+        {
+          "name": "rows",
+          "type": "[ListRow]",
+          "default": "[]",
+          "description": ""
+        },
+        {
+          "name": "accessibleName",
+          "type": "string",
+          "default": "",
+          "description": "Accessible name of the list."
+        },
+        {
+          "name": "focusRow",
+          "type": "int",
+          "default": "0",
+          "description": "The row with the keyboard focus. Two-way, so the caller can read or move it."
+        }
+      ],
       "slots": [],
       "events": [],
       "controlled": [],
@@ -15080,7 +15359,26 @@
       "id": "components/main",
       "name": "Main",
       "description": "Web-only landmark.",
-      "props": [],
+      "props": [
+        {
+          "name": "as",
+          "type": "tag",
+          "default": "main",
+          "description": "Element the root renders as."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `MainUi` struct of strings, one per theme slot."
+        }
+      ],
       "slots": [],
       "events": [],
       "controlled": [],
@@ -15971,7 +16269,26 @@
       "id": "components/page",
       "name": "Page",
       "description": "Web page folder and its sub-parts (aside, body, header) are merged here.",
-      "props": [],
+      "props": [
+        {
+          "name": "as",
+          "type": "tag",
+          "default": "div",
+          "description": "Element the root renders as."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `PageUi` struct of strings, one per theme slot."
+        }
+      ],
       "slots": [
         {
           "name": "leading",
@@ -16046,7 +16363,26 @@
       "id": "components/page-aside",
       "name": "PageAside",
       "description": "",
-      "props": [],
+      "props": [
+        {
+          "name": "as",
+          "type": "tag",
+          "default": "div",
+          "description": "Element the root renders as."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `PageAsideUi` struct of strings, one per theme slot."
+        }
+      ],
       "slots": [],
       "events": [],
       "controlled": [],
@@ -16065,7 +16401,26 @@
       "id": "components/page-body",
       "name": "PageBody",
       "description": "",
-      "props": [],
+      "props": [
+        {
+          "name": "as",
+          "type": "tag",
+          "default": "div",
+          "description": "Element the root renders as."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `PageBodyUi` struct of strings, one per theme slot."
+        }
+      ],
       "slots": [],
       "events": [],
       "controlled": [],
@@ -16084,7 +16439,26 @@
       "id": "components/page-header",
       "name": "PageHeader",
       "description": "",
-      "props": [],
+      "props": [
+        {
+          "name": "as",
+          "type": "tag",
+          "default": "div",
+          "description": "Element the root renders as."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `PageHeaderUi` struct of strings, one per theme slot."
+        }
+      ],
       "slots": [],
       "events": [],
       "controlled": [],
@@ -16590,7 +16964,62 @@
       "id": "components/page-state",
       "name": "PageState",
       "description": "Slint-only switch between loading, empty and error.",
-      "props": [],
+      "props": [
+        {
+          "name": "state",
+          "type": "PageLoadState",
+          "default": "loading",
+          "description": ""
+        },
+        {
+          "name": "icon",
+          "type": "string",
+          "default": "",
+          "description": "The page's icon name, drawn by the empty message (Empty's `icon`)."
+        },
+        {
+          "name": "loadingText",
+          "type": "string",
+          "default": "Loading...",
+          "description": ""
+        },
+        {
+          "name": "emptyTitle",
+          "type": "string",
+          "default": "",
+          "description": ""
+        },
+        {
+          "name": "emptyDescription",
+          "type": "string",
+          "default": "",
+          "description": ""
+        },
+        {
+          "name": "errorTitle",
+          "type": "string",
+          "default": "Could not load",
+          "description": ""
+        },
+        {
+          "name": "errorDescription",
+          "type": "string",
+          "default": "",
+          "description": ""
+        },
+        {
+          "name": "errorDetails",
+          "type": "string",
+          "default": "",
+          "description": "The error's own message, in the mono style under the description (empty hides it)."
+        },
+        {
+          "name": "retryLabel",
+          "type": "string",
+          "default": "Try again",
+          "description": ""
+        }
+      ],
       "slots": [],
       "events": [],
       "controlled": [],
@@ -16681,7 +17110,26 @@
       "id": "components/phone-mockup",
       "name": "PhoneMockup",
       "description": "Web-only phone frame.",
-      "props": [],
+      "props": [
+        {
+          "name": "as",
+          "type": "tag",
+          "default": "div",
+          "description": "Element the root renders as."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `PhoneMockupUi` struct of strings, one per theme slot."
+        }
+      ],
       "slots": [],
       "events": [],
       "controlled": [],
@@ -16700,7 +17148,26 @@
       "id": "components/placeholder",
       "name": "Placeholder",
       "description": "Web-only placeholder block for missing content.",
-      "props": [],
+      "props": [
+        {
+          "name": "as",
+          "type": "tag",
+          "default": "div",
+          "description": "Element the root renders as."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `PlaceholderUi` struct of strings, one per theme slot."
+        }
+      ],
       "slots": [],
       "events": [],
       "controlled": [],
@@ -17114,7 +17581,20 @@
       "id": "components/presence-dot",
       "name": "PresenceDot",
       "description": "Slint-only.",
-      "props": [],
+      "props": [
+        {
+          "name": "presence",
+          "type": "Presence",
+          "default": "online",
+          "description": ""
+        },
+        {
+          "name": "accessibleName",
+          "type": "string",
+          "default": "",
+          "description": ""
+        }
+      ],
       "slots": [],
       "events": [],
       "controlled": [],
@@ -17133,7 +17613,14 @@
       "id": "components/prev-next",
       "name": "PrevNext",
       "description": "Web-only previous and next pager.",
-      "props": [],
+      "props": [
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        }
+      ],
       "slots": [],
       "events": [],
       "controlled": [],
@@ -17152,7 +17639,26 @@
       "id": "components/pricing-plan",
       "name": "PricingPlan",
       "description": "Web-only single plan card.",
-      "props": [],
+      "props": [
+        {
+          "name": "as",
+          "type": "tag",
+          "default": "div",
+          "description": "Element the root renders as."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `PricingPlanUi` struct of strings, one per theme slot."
+        }
+      ],
       "slots": [],
       "events": [],
       "controlled": [],
@@ -17171,7 +17677,26 @@
       "id": "components/pricing-table",
       "name": "PricingTable",
       "description": "Web-only plan comparison.",
-      "props": [],
+      "props": [
+        {
+          "name": "as",
+          "type": "tag",
+          "default": "div",
+          "description": "Element the root renders as."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `PricingTableUi` struct of strings, one per theme slot."
+        }
+      ],
       "slots": [],
       "events": [],
       "controlled": [],
@@ -17339,7 +17864,26 @@
       "id": "components/prose",
       "name": "Prose",
       "description": "Web-only typography wrapper.",
-      "props": [],
+      "props": [
+        {
+          "name": "as",
+          "type": "tag",
+          "default": "div",
+          "description": "Element the root renders as."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `ProseUi` struct of strings, one per theme slot."
+        }
+      ],
       "slots": [],
       "events": [],
       "controlled": [],
@@ -17358,7 +17902,26 @@
       "id": "components/qr-code",
       "name": "QrCode",
       "description": "Web-only QR renderer.",
-      "props": [],
+      "props": [
+        {
+          "name": "as",
+          "type": "tag",
+          "default": "div",
+          "description": "Element the root renders as."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `QrCodeUi` struct of strings, one per theme slot."
+        }
+      ],
       "slots": [],
       "events": [],
       "controlled": [],
@@ -17377,7 +17940,26 @@
       "id": "components/quick-action",
       "name": "QuickAction",
       "description": "Slint-only quick-action launcher for Space.",
-      "props": [],
+      "props": [
+        {
+          "name": "categories",
+          "type": "[QuickCategory]",
+          "default": "[]",
+          "description": ""
+        },
+        {
+          "name": "itemCount",
+          "type": "int",
+          "default": "0",
+          "description": "Total number of items in all categories (the menu height is computed from it)."
+        },
+        {
+          "name": "openRequest",
+          "type": "int",
+          "default": "0",
+          "description": "Each change opens the menu (AppShell raises it for the Ctrl+Alt+N shortcut). Opening an open menu changes nothing."
+        }
+      ],
       "slots": [],
       "events": [],
       "controlled": [],
@@ -17396,7 +17978,26 @@
       "id": "components/quote",
       "name": "Quote",
       "description": "Web-only testimonial.",
-      "props": [],
+      "props": [
+        {
+          "name": "as",
+          "type": "tag",
+          "default": "figure",
+          "description": "Element the root renders as."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `QuoteUi` struct of strings, one per theme slot."
+        }
+      ],
       "slots": [
         {
           "name": "quote",
@@ -17445,7 +18046,38 @@
       "id": "components/radar-chart",
       "name": "RadarChart",
       "description": "Slint-only radar (spider) chart with one or more series.",
-      "props": [],
+      "props": [
+        {
+          "name": "axes",
+          "type": "[string]",
+          "default": "[]",
+          "description": ""
+        },
+        {
+          "name": "steps",
+          "type": "int",
+          "default": "5",
+          "description": "Ring count. Values run from 0 to steps."
+        },
+        {
+          "name": "series",
+          "type": "[RadarSeries]",
+          "default": "[]",
+          "description": ""
+        },
+        {
+          "name": "emptyText",
+          "type": "string",
+          "default": "No data yet",
+          "description": ""
+        },
+        {
+          "name": "accessibleName",
+          "type": "string",
+          "default": "",
+          "description": ""
+        }
+      ],
       "slots": [],
       "events": [],
       "controlled": [],
@@ -17597,7 +18229,26 @@
       "id": "components/rail",
       "name": "Rail",
       "description": "Slint-only icon rail for app sections.",
-      "props": [],
+      "props": [
+        {
+          "name": "items",
+          "type": "[RailItem]",
+          "default": "[]",
+          "description": ""
+        },
+        {
+          "name": "badges",
+          "type": "[RailBadge]",
+          "default": "[]",
+          "description": "One badge per area, in the same order as `items`. An area past the end of this model, or with a count of 0, has no badge."
+        },
+        {
+          "name": "selected",
+          "type": "int",
+          "default": "0",
+          "description": ""
+        }
+      ],
       "slots": [],
       "events": [],
       "controlled": [],
@@ -17616,7 +18267,26 @@
       "id": "components/rating",
       "name": "Rating",
       "description": "Web merges the rating folder and input-rating.",
-      "props": [],
+      "props": [
+        {
+          "name": "as",
+          "type": "tag",
+          "default": "div",
+          "description": "Element the root renders as."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `RatingUi` struct of strings, one per theme slot."
+        }
+      ],
       "slots": [],
       "events": [],
       "controlled": [],
@@ -18155,7 +18825,20 @@
       "id": "components/section",
       "name": "Section",
       "description": "Slint Section has no surface.",
-      "props": [],
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "",
+          "description": ""
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "default": "",
+          "description": ""
+        }
+      ],
       "slots": [],
       "events": [],
       "controlled": [],
@@ -19047,7 +19730,26 @@
       "id": "components/share",
       "name": "Share",
       "description": "Web share button; no typed props in the types file.",
-      "props": [],
+      "props": [
+        {
+          "name": "as",
+          "type": "tag",
+          "default": "div",
+          "description": "Element the root renders as."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `ShareUi` struct of strings, one per theme slot."
+        }
+      ],
       "slots": [],
       "events": [],
       "controlled": [],
@@ -19210,7 +19912,26 @@
       "id": "components/shortcuts-dialog",
       "name": "ShortcutsDialog",
       "description": "Media ShortcutsCtl is a global helper for this dialog, not a component.",
-      "props": [],
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "Keyboard Shortcuts",
+          "description": "The dialog's heading and its one-line note under it."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "default": "",
+          "description": ""
+        },
+        {
+          "name": "sections",
+          "type": "[ShortcutSection]",
+          "default": "[]",
+          "description": "The rows, by group. The app fills them from its keymap; empty until it does."
+        }
+      ],
       "slots": [],
       "events": [],
       "controlled": [],
@@ -20306,7 +21027,26 @@
       "id": "components/spoiler",
       "name": "Spoiler",
       "description": "Web-only show-more reveal.",
-      "props": [],
+      "props": [
+        {
+          "name": "as",
+          "type": "tag",
+          "default": "div",
+          "description": "Element the root renders as."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `SpoilerUi` struct of strings, one per theme slot."
+        }
+      ],
       "slots": [],
       "events": [],
       "controlled": [],
@@ -20325,7 +21065,38 @@
       "id": "components/stat",
       "name": "Stat",
       "description": "Slint-only KPI tile.",
-      "props": [],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "default": "",
+          "description": ""
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "default": "",
+          "description": ""
+        },
+        {
+          "name": "delta",
+          "type": "string",
+          "default": "",
+          "description": "Empty hides the delta row."
+        },
+        {
+          "name": "direction",
+          "type": "DeltaDirection",
+          "default": "flat",
+          "description": ""
+        },
+        {
+          "name": "caption",
+          "type": "string",
+          "default": "",
+          "description": "Empty hides the caption."
+        }
+      ],
       "slots": [],
       "events": [],
       "controlled": [],
@@ -20344,13 +21115,32 @@
       "id": "components/status-dot",
       "name": "StatusDot",
       "description": "Slint-only read-only status indicator.",
-      "props": [],
+      "props": [
+        {
+          "name": "tone",
+          "type": "palette",
+          "default": "neutral",
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": "",
+          "description": ""
+        },
+        {
+          "name": "accessibleName",
+          "type": "string",
+          "default": "",
+          "description": ""
+        }
+      ],
       "slots": [],
       "events": [],
       "controlled": [],
       "parts": [],
-      "tsx": "<StatusDot />",
-      "slintCode": "StatusDot { }",
+      "tsx": "<StatusDot\n  tone=\"neutral\"\n/>",
+      "slintCode": "StatusDot {\n    tone: UiPalette.neutral;\n}",
       "theme": {
         "slots": [],
         "base": [],
@@ -21131,7 +21921,20 @@
       "id": "components/tab-bar",
       "name": "TabBar",
       "description": "Slint-only bar of tabs.",
-      "props": [],
+      "props": [
+        {
+          "name": "items",
+          "type": "[RailItem]",
+          "default": "[]",
+          "description": ""
+        },
+        {
+          "name": "selected",
+          "type": "int",
+          "default": "-1",
+          "description": ""
+        }
+      ],
       "slots": [],
       "events": [],
       "controlled": [],
@@ -21150,7 +21953,74 @@
       "id": "components/tab-strip",
       "name": "TabStrip",
       "description": "Browser-style open tabs with drag and pin.",
-      "props": [],
+      "props": [
+        {
+          "name": "tabs",
+          "type": "[TabItem]",
+          "default": "[]",
+          "description": ""
+        },
+        {
+          "name": "active",
+          "type": "int",
+          "default": "0",
+          "description": ""
+        },
+        {
+          "name": "pinnedCount",
+          "type": "int",
+          "default": "0",
+          "description": "How many tabs at the left are pinned. The owner keeps the pinned tabs first in `tabs`."
+        },
+        {
+          "name": "dropMark",
+          "type": "int",
+          "default": "-1",
+          "description": "The insertion slot where a drop lands, set by the owner while a drag is over this strip (-1 for none)."
+        },
+        {
+          "name": "stripHeight",
+          "type": "length",
+          "default": "0",
+          "description": "The height of the strip and its tabs. The page-tab strips use the control height; the workspace strip passes the sidebar context-header height so the two rows match."
+        },
+        {
+          "name": "stripBackground",
+          "type": "color",
+          "default": "",
+          "description": "The strip's own fill. The workspace strip uses the base surface, so it reads apart from the page-tab strip below it."
+        },
+        {
+          "name": "accentUnderline",
+          "type": "bool",
+          "default": "false",
+          "description": "A 2px accent line along the foot of the active tab (the workspace strip's selected treatment)."
+        },
+        {
+          "name": "accessibleName",
+          "type": "string",
+          "default": "Tabs",
+          "description": "Accessible name of the tab list."
+        },
+        {
+          "name": "focusIndex",
+          "type": "int",
+          "default": "0",
+          "description": "Keyboard: the tab with the roving focus, and the tab under the pointer (-1 for none)."
+        },
+        {
+          "name": "refocus",
+          "type": "bool",
+          "default": "false",
+          "description": "A menu this strip opened (Shift+F10, the Menu key or a right press) gives the focus back here when it closes: the menu's own focus restore goes to its target, not to this strip. `refocus` is set by the owner for the strip that opened the menu, and `refocus-tick` changes on each close."
+        },
+        {
+          "name": "refocusTick",
+          "type": "int",
+          "default": "0",
+          "description": ""
+        }
+      ],
       "slots": [],
       "events": [],
       "controlled": [],
@@ -22610,7 +23480,38 @@
       "id": "components/tile",
       "name": "Tile",
       "description": "Launch tile with a keyboard hint.",
-      "props": [],
+      "props": [
+        {
+          "name": "icon",
+          "type": "image",
+          "default": "",
+          "description": ""
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "default": "",
+          "description": ""
+        },
+        {
+          "name": "detail",
+          "type": "string",
+          "default": "",
+          "description": ""
+        },
+        {
+          "name": "keys",
+          "type": "string",
+          "default": "",
+          "description": "The keyboard hint under the detail, for example \"Ctrl+O\". Empty hides it."
+        },
+        {
+          "name": "accent",
+          "type": "color",
+          "default": "",
+          "description": ""
+        }
+      ],
       "slots": [],
       "events": [],
       "controlled": [],
@@ -23152,7 +24053,26 @@
       "id": "components/toolbar",
       "name": "Toolbar",
       "description": "Web is a slot container; Slint is roving-focus items with icon labels.",
-      "props": [],
+      "props": [
+        {
+          "name": "items",
+          "type": "[ToolbarItem]",
+          "default": "[]",
+          "description": ""
+        },
+        {
+          "name": "accessibleName",
+          "type": "string",
+          "default": "",
+          "description": "Accessible name of the toolbar as a whole."
+        },
+        {
+          "name": "focusIndex",
+          "type": "int",
+          "default": "0",
+          "description": "The item that holds the roving focus, two-way."
+        }
+      ],
       "slots": [],
       "events": [],
       "controlled": [],
@@ -23299,7 +24219,26 @@
       "id": "components/tour",
       "name": "Tour",
       "description": "Web-only guided onboarding.",
-      "props": [],
+      "props": [
+        {
+          "name": "as",
+          "type": "tag",
+          "default": "div",
+          "description": "Element the root renders as."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `TourUi` struct of strings, one per theme slot."
+        }
+      ],
       "slots": [],
       "events": [],
       "controlled": [],
@@ -23496,7 +24435,26 @@
       "id": "components/user",
       "name": "User",
       "description": "Web-only user identity display; no typed props extracted.",
-      "props": [],
+      "props": [
+        {
+          "name": "as",
+          "type": "tag",
+          "default": "div",
+          "description": "Element the root renders as."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `UserUi` struct of strings, one per theme slot."
+        }
+      ],
       "slots": [],
       "events": [],
       "controlled": [],
@@ -23597,7 +24555,32 @@
       "id": "components/view-switcher",
       "name": "ViewSwitcher",
       "description": "Slint-only view picker.",
-      "props": [],
+      "props": [
+        {
+          "name": "options",
+          "type": "[ViewOption]",
+          "default": "[]",
+          "description": ""
+        },
+        {
+          "name": "active",
+          "type": "int",
+          "default": "0",
+          "description": ""
+        },
+        {
+          "name": "accessibleName",
+          "type": "string",
+          "default": "View",
+          "description": ""
+        },
+        {
+          "name": "triggerHeight",
+          "type": "length",
+          "default": "0",
+          "description": "The trigger's height. A caller that sits beside a row of small controls passes the small height so the two line up."
+        }
+      ],
       "slots": [],
       "events": [],
       "controlled": [],
@@ -23616,7 +24599,26 @@
       "id": "components/watermark",
       "name": "Watermark",
       "description": "Web-only.",
-      "props": [],
+      "props": [
+        {
+          "name": "as",
+          "type": "tag",
+          "default": "div",
+          "description": "Element the root renders as."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `WatermarkUi` struct of strings, one per theme slot."
+        }
+      ],
       "slots": [],
       "events": [],
       "controlled": [],
@@ -23635,7 +24637,26 @@
       "id": "components/window-mockup",
       "name": "WindowMockup",
       "description": "Web-only window frame.",
-      "props": [],
+      "props": [
+        {
+          "name": "as",
+          "type": "tag",
+          "default": "div",
+          "description": "Element the root renders as."
+        },
+        {
+          "name": "class",
+          "type": "class",
+          "default": "",
+          "description": "Extra classes on the root element."
+        },
+        {
+          "name": "ui",
+          "type": "ui",
+          "default": "",
+          "description": "Per-slot class overrides, merged over the theme. On Slint, the `WindowMockupUi` struct of strings, one per theme slot."
+        }
+      ],
       "slots": [],
       "events": [],
       "controlled": [],
@@ -23793,7 +24814,7 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "no",
           "no",
           "no",
@@ -23835,7 +24856,7 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "no",
           "no",
           "no",
@@ -24276,7 +25297,7 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "no",
           "no",
           "no",
@@ -24549,7 +25570,7 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "no",
           "no",
           "no",
@@ -24612,7 +25633,7 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "no",
           "no",
           "no",
@@ -24675,7 +25696,7 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "no",
           "no",
           "no",
@@ -24801,7 +25822,7 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "yes",
           "no",
           "no",
@@ -24864,7 +25885,7 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "no",
           "no",
           "no",
@@ -24906,7 +25927,7 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "no",
           "no",
           "no",
@@ -25032,7 +26053,7 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "no",
           "no",
           "no",
@@ -25074,7 +26095,7 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "no",
           "no",
           "no",
@@ -25137,7 +26158,7 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "yes",
           "yes",
           "no",
@@ -25179,7 +26200,7 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "no",
           "no",
           "no",
@@ -25599,7 +26620,7 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "no",
           "no",
           "no",
@@ -25704,7 +26725,7 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "no",
           "no",
           "no",
@@ -25788,7 +26809,7 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "no",
           "no",
           "no",
@@ -25914,7 +26935,7 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "yes",
           "no",
           "no",
@@ -25935,7 +26956,7 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "no",
           "no",
           "no",
@@ -25956,7 +26977,7 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "no",
           "no",
           "no",
@@ -25977,7 +26998,7 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "no",
           "no",
           "no",
@@ -26019,7 +27040,7 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "no",
           "no",
           "no",
@@ -26061,7 +27082,7 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "no",
           "no",
           "no",
@@ -26082,7 +27103,7 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "no",
           "no",
           "no",
@@ -26145,7 +27166,7 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "no",
           "no",
           "no",
@@ -26166,7 +27187,7 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "no",
           "no",
           "no",
@@ -26187,7 +27208,7 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "no",
           "no",
           "no",
@@ -26208,7 +27229,7 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "no",
           "no",
           "no",
@@ -26271,7 +27292,7 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "no",
           "no",
           "no",
@@ -26292,7 +27313,7 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "no",
           "no",
           "no",
@@ -26313,7 +27334,7 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "no",
           "no",
           "no",
@@ -26334,7 +27355,7 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "yes",
           "no",
           "no",
@@ -26355,7 +27376,7 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "no",
           "no",
           "no",
@@ -26397,7 +27418,7 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "no",
           "no",
           "no",
@@ -26418,7 +27439,7 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "no",
           "no",
           "no",
@@ -26544,7 +27565,7 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "no",
           "no",
           "no",
@@ -26670,7 +27691,7 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "no",
           "no",
           "no",
@@ -26712,7 +27733,7 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "no",
           "no",
           "no",
@@ -26880,7 +27901,7 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "no",
           "no",
           "no",
@@ -26901,7 +27922,7 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "no",
           "no",
           "no",
@@ -26922,7 +27943,7 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "no",
           "no",
           "no",
@@ -27027,7 +28048,7 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "no",
           "no",
           "no",
@@ -27111,7 +28132,7 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "no",
           "no",
           "no",
@@ -27174,7 +28195,7 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "no",
           "no",
           "no",
@@ -27258,7 +28279,7 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "no",
           "no",
           "no",
@@ -27300,7 +28321,7 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "no",
           "no",
           "no",
@@ -27342,7 +28363,7 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "no",
           "no",
           "no",
@@ -27384,7 +28405,7 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "no",
           "no",
           "no",
@@ -27405,7 +28426,7 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "no",
           "no",
           "no",
@@ -27426,7 +28447,7 @@
           "yes",
           "yes",
           "yes",
-          "no",
+          "yes",
           "no",
           "no",
           "no",

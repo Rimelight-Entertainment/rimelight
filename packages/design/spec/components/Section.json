@@ -15,6 +15,18 @@
   },
   "story": "components/section",
   "description": "Slint Section has no surface.",
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": ""
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "default": ""
+    }
+  ],
   "seed": {
     "slintProps": ["title", "description"],
     "notes": "Slint Section has no surface. Web page-section is a marketing section."

@@ -15,6 +15,23 @@
   },
   "story": "components/status-dot",
   "description": "Slint-only read-only status indicator.",
+  "props": [
+    {
+      "name": "tone",
+      "type": "palette",
+      "default": "neutral"
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": ""
+    },
+    {
+      "name": "accessibleName",
+      "type": "string",
+      "default": ""
+    }
+  ],
   "seed": {
     "slintProps": ["label", "tone", "accessible-name"],
     "notes": "Slint-only read-only status indicator."

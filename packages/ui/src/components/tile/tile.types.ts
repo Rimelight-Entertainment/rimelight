@@ -3,5 +3,27 @@
  * Props of `Tile`, generated from spec/components/Tile.json.
  * Every prop is optional. An unset prop takes its `@default`.
  */
-export interface TileProps {}
+export interface TileProps {
+  /**
+   * @default ""
+   */
+  icon?: string | undefined;
+  /**
+   * @default ""
+   */
+  title?: string | undefined;
+  /**
+   * @default ""
+   */
+  detail?: string | undefined;
+  /**
+   * The keyboard hint under the detail, for example "Ctrl+O". Empty hides it.
+   * @default ""
+   */
+  keys?: string | undefined;
+  /**
+   * @default ""
+   */
+  accent?: string | undefined;
+}
 // END GENERATED from spec/components/Tile.json

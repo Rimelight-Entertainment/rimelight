@@ -15,6 +15,53 @@
   },
   "story": "components/filter-bar",
   "description": "Slint-only search with removable filter chips.",
+  "props": [
+    {
+      "name": "chips",
+      "type": "[FilterChip]",
+      "default": []
+    },
+    {
+      "name": "query",
+      "type": "string",
+      "default": "",
+      "description": "The search text, two-way."
+    },
+    {
+      "name": "searchLabel",
+      "type": "string",
+      "default": "Search"
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "default": "Search"
+    },
+    {
+      "name": "clearAllLabel",
+      "type": "string",
+      "default": "Clear all"
+    }
+  ],
+  "model": [
+    {
+      "name": "FilterChip",
+      "fields": [
+        {
+          "name": "key",
+          "type": "string",
+          "default": "",
+          "description": "The caller's identifier, returned by `chip-removed`."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": "",
+          "description": "The text shown on the tag. The remove button is named \"Remove <label>\"."
+        }
+      ]
+    }
+  ],
   "seed": {
     "slintProps": ["query", "chips", "placeholder", "search-label", "clear-all-label"],
     "notes": "Slint-only search with removable filter chips."

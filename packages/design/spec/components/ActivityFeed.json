@@ -15,6 +15,49 @@
   },
   "story": "components/activity-feed",
   "description": "Slint-only activity list with Load more.",
+  "props": [
+    {
+      "name": "items",
+      "type": "[ActivityItem]",
+      "default": []
+    },
+    {
+      "name": "hasMore",
+      "type": "bool",
+      "default": false,
+      "description": "True shows the \"Load more\" button at the end of the rows."
+    }
+  ],
+  "model": [
+    {
+      "name": "ActivityItem",
+      "fields": [
+        {
+          "name": "actor",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "initials",
+          "type": "string",
+          "default": "",
+          "description": "The actor's initials, shown in the avatar."
+        },
+        {
+          "name": "action",
+          "type": "string",
+          "default": "",
+          "description": "What the actor did, for example \"moved DOC-12 to Done\". The feed shows the actor's name before it."
+        },
+        {
+          "name": "when",
+          "type": "string",
+          "default": "",
+          "description": "The time, already formatted relative to now."
+        }
+      ]
+    }
+  ],
   "seed": {
     "slintProps": ["items", "has-more"],
     "notes": "Slint-only activity list with Load more."

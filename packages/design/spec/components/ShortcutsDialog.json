@@ -15,6 +15,59 @@
   },
   "story": "components/shortcuts-dialog",
   "description": "Media ShortcutsCtl is a global helper for this dialog, not a component.",
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": "Keyboard Shortcuts",
+      "description": "The dialog's heading and its one-line note under it."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "default": ""
+    },
+    {
+      "name": "sections",
+      "type": "[ShortcutSection]",
+      "default": [],
+      "description": "The rows, by group. The app fills them from its keymap; empty until it does."
+    }
+  ],
+  "model": [
+    {
+      "name": "ShortcutItem",
+      "fields": [
+        {
+          "name": "label",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "alternatives",
+          "type": "[[string]]",
+          "default": [],
+          "platforms": ["web"],
+          "reason": "The Slint component has the nested list [[string]], which the spec type language cannot write yet."
+        }
+      ]
+    },
+    {
+      "name": "ShortcutSection",
+      "fields": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "rows",
+          "type": "[ShortcutItem]",
+          "default": []
+        }
+      ]
+    }
+  ],
   "seed": {
     "slintProps": ["title", "label", "keys", "mac-keys", "other-keys", "has-other", "planned"],
     "notes": "Media ShortcutsCtl is a global helper for this dialog, not a component."
