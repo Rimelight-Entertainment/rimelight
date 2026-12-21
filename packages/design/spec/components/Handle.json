@@ -43,7 +43,6 @@
       "description": "Accessible name, for example 'Resize panels'."
     }
   ],
-  "slots": null,
   "events": [
     {
       "name": "dragStart",

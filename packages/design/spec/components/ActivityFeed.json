@@ -58,7 +58,6 @@
       ]
     }
   ],
-  "slots": null,
   "events": [
     {
       "name": "loadMore",

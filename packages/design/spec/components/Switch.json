@@ -85,7 +85,13 @@
       "description": "Per-slot class overrides, merged over the theme. On Slint, the `SwitchUi` struct of strings, one per theme slot."
     }
   ],
-  "slots": null,
+  "slots": [
+    {
+      "name": "children",
+      "description": "Label text, used when `label` is omitted.",
+      "platforms": ["web"]
+    }
+  ],
   "events": [
     {
       "name": "updateChecked",

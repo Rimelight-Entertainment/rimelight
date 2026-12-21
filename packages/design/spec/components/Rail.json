@@ -70,7 +70,6 @@
       ]
     }
   ],
-  "slots": null,
   "events": [
     {
       "name": "activated",

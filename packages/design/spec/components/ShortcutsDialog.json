@@ -68,7 +68,12 @@
       ]
     }
   ],
-  "slots": null,
+  "slots": [
+    {
+      "name": "children",
+      "description": "Extra content shown below the shortcut groups."
+    }
+  ],
   "events": [
     {
       "name": "closed",

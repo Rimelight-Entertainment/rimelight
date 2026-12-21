@@ -63,7 +63,12 @@
       ]
     }
   ],
-  "slots": null,
+  "slots": [
+    {
+      "name": "children",
+      "description": "The toolbar's items, in order."
+    }
+  ],
   "events": [
     {
       "name": "activated",

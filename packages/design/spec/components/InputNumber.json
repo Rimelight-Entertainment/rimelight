@@ -89,7 +89,6 @@
       "description": "Accessible name."
     }
   ],
-  "slots": null,
   "events": [
     {
       "name": "updateValue",

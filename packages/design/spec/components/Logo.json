@@ -49,7 +49,6 @@
       "description": "Link target of the root element. Localized by the link."
     }
   ],
-  "slots": null,
   "events": null,
   "controlled": null,
   "parts": null,

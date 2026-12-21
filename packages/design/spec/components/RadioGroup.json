@@ -94,7 +94,6 @@
       ]
     }
   ],
-  "slots": null,
   "events": [
     {
       "name": "updateValue",

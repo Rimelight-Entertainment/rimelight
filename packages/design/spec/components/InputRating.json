@@ -97,7 +97,6 @@
       "description": "Previews the value under the pointer on hover."
     }
   ],
-  "slots": null,
   "events": [
     {
       "name": "updateValue",

@@ -175,7 +175,6 @@
       "description": "Render only in development builds."
     }
   ],
-  "slots": null,
   "events": null,
   "controlled": null,
   "parts": null,

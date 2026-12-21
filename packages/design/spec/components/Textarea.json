@@ -123,7 +123,6 @@
       "reason": "Read with cursorOffset by the mail composer's format buttons."
     }
   ],
-  "slots": null,
   "events": [
     {
       "name": "updateValue",

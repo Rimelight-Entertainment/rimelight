@@ -67,7 +67,6 @@
       "description": "Accessible group name."
     }
   ],
-  "slots": null,
   "events": [
     {
       "name": "updateValue",

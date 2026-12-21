@@ -65,7 +65,6 @@
       ]
     }
   ],
-  "slots": null,
   "events": [
     {
       "name": "open",

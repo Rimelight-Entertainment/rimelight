@@ -43,7 +43,6 @@
       "default": ""
     }
   ],
-  "slots": null,
   "events": [
     {
       "name": "clicked",

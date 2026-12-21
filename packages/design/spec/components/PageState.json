@@ -70,7 +70,6 @@
       "default": "Try again"
     }
   ],
-  "slots": null,
   "events": [
     {
       "name": "retry",

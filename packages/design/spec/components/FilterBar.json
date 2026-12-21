@@ -62,7 +62,6 @@
       ]
     }
   ],
-  "slots": null,
   "events": [
     {
       "name": "queryChanged",

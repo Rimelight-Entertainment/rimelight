@@ -23,7 +23,6 @@
       "description": "Accessible name of the close control. Empty uses the built-in `image-viewer.close` string."
     }
   ],
-  "slots": null,
   "events": null,
   "controlled": null,
   "parts": null,

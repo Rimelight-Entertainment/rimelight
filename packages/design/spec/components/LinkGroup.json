@@ -48,7 +48,6 @@
       "tsType": "RLLinkProps | RLLinkProps[] | undefined"
     }
   ],
-  "slots": null,
   "events": null,
   "controlled": null,
   "parts": null,

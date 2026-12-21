@@ -51,7 +51,6 @@
       ]
     }
   ],
-  "slots": null,
   "events": [
     {
       "name": "picked",

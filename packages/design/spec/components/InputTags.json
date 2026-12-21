@@ -89,7 +89,6 @@
       ]
     }
   ],
-  "slots": null,
   "events": [
     {
       "name": "add",

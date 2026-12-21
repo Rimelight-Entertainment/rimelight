@@ -83,7 +83,6 @@
       ]
     }
   ],
-  "slots": null,
   "events": [
     {
       "name": "itemPicked",

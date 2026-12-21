@@ -83,7 +83,6 @@
       "tsType": "string | undefined"
     }
   ],
-  "slots": null,
   "events": [
     {
       "name": "updateValue",

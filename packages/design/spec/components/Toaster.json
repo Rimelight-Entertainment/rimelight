@@ -29,7 +29,6 @@
       "description": "Toasts to show. Slint: required. Web: default source is the store (review O-7)."
     }
   ],
-  "slots": null,
   "events": [
     {
       "name": "dismiss",
