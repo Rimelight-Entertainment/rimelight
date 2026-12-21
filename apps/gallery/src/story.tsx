@@ -246,8 +246,7 @@ export function Stage(props: StageProps) {
       data-motion={props.options().motion}
       data-viewport={props.options().viewport}
       style={{
-        // Chrome off is the capture stage: the page is already the viewport, so the canvas fills it.
-        width: props.options().chrome ? VIEWPORT_WIDTH[props.options().viewport] : "100%",
+        width: VIEWPORT_WIDTH[props.options().viewport],
         "font-size": `${props.options().scale}%`,
         // The story layout table from the bundle (SCHEMA.md Stories), read by gallery.css.
         "--story-page-padding": `${STORY_LAYOUT.pagePadding}px`,

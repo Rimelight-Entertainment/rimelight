@@ -241,13 +241,9 @@ export interface GalleryState {
   /** Text scale in percent, 100 to 200. */
   scale: number;
   motion: Motion;
-  chrome: boolean;
 }
 
-export type StageOptions = Pick<
-  GalleryState,
-  "theme" | "locale" | "viewport" | "scale" | "motion" | "chrome"
->;
+export type StageOptions = Pick<GalleryState, "theme" | "locale" | "viewport" | "scale" | "motion">;
 
 const pick = <T extends string>(
   value: string | null | undefined,
@@ -286,7 +282,6 @@ export function stateFromUrl(url: URL): GalleryState {
     viewport: pick(params.get("viewport"), VIEWPORTS, "desktop"),
     scale: Number.isFinite(scale) ? Math.min(200, Math.max(100, scale)) : 100,
     motion: pick(params.get("motion"), MOTIONS, "full"),
-    chrome: params.get("chrome") !== "off",
   };
 }
 
@@ -300,7 +295,6 @@ export function queryFor(state: GalleryState): string {
     viewport: state.viewport,
     scale: String(state.scale),
     motion: state.motion,
-    chrome: state.chrome ? "on" : "off",
   });
   return `?${params.toString().replace(/%2F/g, "/")}`;
 }

@@ -588,12 +588,11 @@ in the browser. A client-only gallery would never see a hydration error.
   browser console while working, as on rimelight.com.
 - Build: every story × variant is prerendered to static HTML (with the hydration script), so the hosted gallery stays
   static files (D10) and still hydrates real server output.
-- A story can also be opened client-only (`?ssr=off`) to tell a hydration problem from a rendering one.
 - The story page marks itself `data-hydrated` when hydration finishes, so tests know when to check.
 
 - The same frame as the native gallery: sidebar of stories by section (Foundations, Components, Templates, Shell),
-  toolbar with theme, locale, viewport (desktop/tablet/phone), text scale (100–200 %), reduced motion and chrome.
-- The same URL state as the native flags: `?story=components/button&variant=loading&theme=dark&locale=pt&viewport=phone&scale=125&motion=reduced&chrome=off`.
+  toolbar with theme, locale, viewport (desktop/tablet/phone), text scale (100–200 %) and reduced motion.
+- The URL state: `?story=components/button&variant=loading&theme=dark&locale=pt&viewport=phone&scale=125&motion=reduced`.
 - A Foundations section driven by `tokens.json`: ramps, roles, contrast, type, spacing, radius, shadows, icons.
 - Hot reload through Vite.
 

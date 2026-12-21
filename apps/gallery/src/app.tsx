@@ -13,7 +13,6 @@ import {
   COVERAGE_ID,
   DEFAULT_ENTRY_ID,
   ENTRIES,
-  SPECS,
   LOCALES,
   SECTIONS,
   THEMES,
@@ -40,17 +39,6 @@ export interface AppProps {
 
 const FALLBACK_ENTRY = findEntry(DEFAULT_ENTRY_ID) ?? ENTRIES[0];
 
-const specOf = (item: Entry) => (item.component ? SPECS.get(item.component) : undefined);
-
-/** The status dot colour of a platform: done, in progress, planned or excluded. */
-const DOT_COLOR: Record<string, "success" | "warning" | "error" | "neutral"> = {
-  done: "success",
-  "in-progress": "warning",
-  planned: "error",
-  excluded: "neutral",
-};
-const dotColor = (status: string) => DOT_COLOR[status] ?? "neutral";
-
 function omitKey(values: PropValues, name: string): PropValues {
   const next = { ...values };
   delete next[name];
@@ -61,18 +49,13 @@ export default function App(props: AppProps) {
   const [state, setState] = createSignal<GalleryState>(props.initial);
   // Prop overrides from the panel. They are not part of the URL and reset when the story or variant changes.
   const [overrides, setOverrides] = createSignal<PropValues>({});
-  // The sidebar's component filter: text, and only the components that are not done on a platform.
+  // The sidebar's component filter: matches the title text.
   const [navQuery, setNavQuery] = createSignal("");
-  const [navTodoOnly, setNavTodoOnly] = createSignal(false);
   const navItems = (section: string) => {
     const q = navQuery().trim().toLowerCase();
-    return ENTRIES.filter((item) => item.section === section).filter((item) => {
-      if (section !== "components") return true;
-      const spec = item.component ? SPECS.get(item.component) : undefined;
-      if (navTodoOnly() && spec && spec.platforms.web === "done" && spec.platforms.slint === "done")
-        return false;
-      return q === "" || item.title.toLowerCase().includes(q);
-    });
+    return ENTRIES.filter((item) => item.section === section).filter(
+      (item) => q === "" || item.title.toLowerCase().includes(q),
+    );
   };
 
   // Writes happen in event handlers only (Solid 2 forbids writes in owned scopes).
@@ -95,7 +78,6 @@ export default function App(props: AppProps) {
       viewport: s.viewport,
       scale: s.scale,
       motion: s.motion,
-      chrome: s.chrome,
     };
   });
 
@@ -113,7 +95,7 @@ export default function App(props: AppProps) {
   const foundationSlug = () => entry().id.split("/")[1] ?? "";
 
   return (
-    <div class="gallery" data-chrome={state().chrome ? "on" : "off"}>
+    <div class="gallery">
       <RLHeader
         class="gallery-toolbar"
         aria-label="Gallery toolbar"
@@ -146,6 +128,7 @@ export default function App(props: AppProps) {
             />
             <RLLabel>Text scale</RLLabel>
             <RLSlider
+              class="gallery-scale"
               aria-label="Text scale"
               min={100}
               max={200}
@@ -162,89 +145,50 @@ export default function App(props: AppProps) {
               checked={state().motion === "reduced"}
               onUpdateChecked={(checked) => update({ motion: checked ? "reduced" : "full" })}
             />
-            <RLCheckbox
-              size="sm"
-              label="Chrome"
-              checked={state().chrome}
-              onUpdateChecked={(checked) => update({ chrome: checked })}
-            />
-            <RLButton
-              variant="link"
-              size="sm"
-              href={`${props.path}${queryFor(state())}&ssr=off`}
-              localize={false}
-            >
-              Client only
-            </RLButton>
           </div>
         }
       />
 
       <div class="gallery-body">
-        <Show when={state().chrome}>
-          <RLSidebar logo="Stories" aria-label="Stories">
-            <For each={SECTIONS}>
-              {(section) => (
-                <div class="gallery-section">
-                  <RLLabel size="xs">{section.title}</RLLabel>
-                  <Show when={section.id === "components"}>
-                    <RLInput
-                      type="search"
+        <RLSidebar logo="Stories" aria-label="Stories">
+          <For each={SECTIONS}>
+            {(section) => (
+              <div class="gallery-section">
+                <RLLabel size="xs">{section.title}</RLLabel>
+                <Show when={section.id === "components"}>
+                  <RLInput
+                    type="search"
+                    size="sm"
+                    placeholder="Filter components"
+                    value={navQuery()}
+                    onInput={(event: InputEvent & { currentTarget: HTMLInputElement }) =>
+                      setNavQuery(event.currentTarget.value)
+                    }
+                  />
+                </Show>
+                <For
+                  each={navItems(section.id)}
+                  fallback={<RLLabel size="xs">Nothing here yet.</RLLabel>}
+                >
+                  {(item) => (
+                    <RLButton
+                      class="gallery-nav-item"
+                      variant="ghost"
                       size="sm"
-                      placeholder="Filter components"
-                      value={navQuery()}
-                      onInput={(event: InputEvent & { currentTarget: HTMLInputElement }) =>
-                        setNavQuery(event.currentTarget.value)
-                      }
-                    />
-                    <RLCheckbox
-                      size="sm"
-                      label="Not done yet"
-                      checked={navTodoOnly()}
-                      onUpdateChecked={(checked) => setNavTodoOnly(checked)}
-                    />
-                  </Show>
-                  <For
-                    each={navItems(section.id)}
-                    fallback={<RLLabel size="xs">Nothing here yet.</RLLabel>}
-                  >
-                    {(item) => (
-                      <RLButton
-                        variant="ghost"
-                        size="sm"
-                        block
-                        justify="start"
-                        active={item.id === entry().id}
-                        activeVariant="solid"
-                        onClick={() => selectEntry(item.id)}
-                        trailingSlot={
-                          <Show when={specOf(item)}>
-                            {(spec) => (
-                              <span class="gallery-nav-dots" aria-hidden="true">
-                                <RLBadge
-                                  size="xs"
-                                  shape="pill"
-                                  color={dotColor(spec().platforms.web)}
-                                />
-                                <RLBadge
-                                  size="xs"
-                                  shape="pill"
-                                  color={dotColor(spec().platforms.slint)}
-                                />
-                              </span>
-                            )}
-                          </Show>
-                        }
-                      >
-                        {item.title}
-                      </RLButton>
-                    )}
-                  </For>
-                </div>
-              )}
-            </For>
-          </RLSidebar>
-        </Show>
+                      block
+                      justify="start"
+                      active={item.id === entry().id}
+                      activeVariant="solid"
+                      onClick={() => selectEntry(item.id)}
+                    >
+                      {item.title}
+                    </RLButton>
+                  )}
+                </For>
+              </div>
+            )}
+          </For>
+        </RLSidebar>
 
         <main class="gallery-main">
           <Show when={entry().id !== COVERAGE_ID} fallback={<Coverage onOpen={selectEntry} />}>
@@ -252,28 +196,26 @@ export default function App(props: AppProps) {
               when={entry().section === "foundations" || entry().section === "overview"}
               fallback={
                 <div class="gallery-workspace">
-                  <Show when={state().chrome}>
-                    <header class="gallery-story-head">
-                      <h1 class="gallery-foundation-title">{entry().title}</h1>
-                      <code class="gallery-muted">{entry().id}</code>
-                      <nav class="gallery-variants" aria-label="Variants" hidden={entry().apiOnly}>
-                        <For each={entry().variants}>
-                          {(item) => (
-                            <RLButton
-                              size="sm"
-                              shape="pill"
-                              variant="outline"
-                              active={item.id === variant().id}
-                              activeVariant="solid"
-                              onClick={() => selectVariant(item.id)}
-                            >
-                              {item.title}
-                            </RLButton>
-                          )}
-                        </For>
-                      </nav>
-                    </header>
-                  </Show>
+                  <header class="gallery-story-head">
+                    <h1 class="gallery-foundation-title">{entry().title}</h1>
+                    <code class="gallery-muted">{entry().id}</code>
+                    <nav class="gallery-variants" aria-label="Variants" hidden={entry().apiOnly}>
+                      <For each={entry().variants}>
+                        {(item) => (
+                          <RLButton
+                            size="sm"
+                            shape="pill"
+                            variant="outline"
+                            active={item.id === variant().id}
+                            activeVariant="solid"
+                            onClick={() => selectVariant(item.id)}
+                          >
+                            {item.title}
+                          </RLButton>
+                        )}
+                      </For>
+                    </nav>
+                  </header>
 
                   <Show when={!entry().apiOnly}>
                     <div class="gallery-stage-row">
@@ -289,7 +231,7 @@ export default function App(props: AppProps) {
                           )}
                         </Show>
                       </div>
-                      <Show when={state().chrome && entry().component}>
+                      <Show when={entry().component}>
                         <PropsPanel
                           component={() => entry().component}
                           variant={variant}

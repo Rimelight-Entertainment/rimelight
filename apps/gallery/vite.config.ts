@@ -17,7 +17,7 @@ interface EntryServer {
 /**
  * Dev SSR, as rimelight.com does: each HTML request is rendered on the server
  * (src/entry-server.tsx) and hydrated in the browser, so hydration warnings show
- * in the console while working. `?ssr=off` serves the empty shell for client-only rendering.
+ * in the console while working.
  */
 function devSsr(): Plugin {
   return {
@@ -33,9 +33,8 @@ function devSsr(): Plugin {
             url,
             await readFile(resolve(server.config.root, "index.html"), "utf8"),
           );
-          const clientOnly = new URL(url, "http://localhost").searchParams.get("ssr") === "off";
           const entry = (await server.ssrLoadModule("/src/entry-server.tsx")) as EntryServer;
-          const page: RenderedPage = clientOnly ? { head: "", html: "" } : entry.render(url);
+          const page: RenderedPage = entry.render(url);
           res.setHeader("Content-Type", "text/html; charset=utf-8");
           res.end(fillShell(template, page));
         } catch (error) {
