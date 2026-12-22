@@ -67,6 +67,12 @@ export type RLModalProps = Omit<
    */
   unmountOnHide?: boolean | undefined;
   /**
+   * A key that closes a dismissible dialog as well as Escape (for example "?" for a shortcuts list that the same key
+   * opens). Keys typed into an editable field do not close it. Empty means none.
+   * @default ""
+   */
+  toggleKey?: string | undefined;
+  /**
    * Label for the default trigger button. Ignored when `triggerSlot` is set.
    */
   triggerLabel?: string | undefined;
@@ -168,7 +174,6 @@ export interface ModalProps {
   scrollable?: boolean | undefined;
   /**
    * Animates opening and closing.
-   * Web only: A Slint popup is shown and hidden at once; a native window has no enter or leave transition.
    * @default true
    */
   transition?: boolean | undefined;

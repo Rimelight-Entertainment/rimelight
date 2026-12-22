@@ -1,4 +1,4 @@
-import type {
+﻿import type {
   DocsConfig,
   DocsSidebarItem,
   DocsSidebarScope,
@@ -7,14 +7,39 @@ import type {
 } from "./config";
 import { defaultDocsConfig } from "./config";
 
-export interface ResolvedSidebarItem {
+/** A resolved docs navigation node. The docs tree is nested; RLSidebar takes the flat form. */
+export interface DocsSidebarNode {
   label: string;
   href?: string | undefined;
   icon?: string | undefined;
   badge?: string | SidebarBadge | undefined;
   active?: boolean | undefined;
-  children?: ResolvedSidebarItem[] | undefined;
+  children?: DocsSidebarNode[] | undefined;
   collapsed?: boolean | undefined;
+}
+
+/**
+ * Flattens the nested docs tree into the pre-order list RLSidebar takes. Each row carries its
+ * `depth`; top-level nodes with children are headings, nested ones are groups. A group's `open`
+ * follows `collapsed`, and stays open while it holds the active page.
+ */
+export function toSidebarItems(items: DocsSidebarNode[], depth = 1): SidebarItem[] {
+  const rows: SidebarItem[] = [];
+  for (const item of items) {
+    const hasChildren = item.children !== undefined;
+    rows.push({
+      label: item.label,
+      href: item.href,
+      icon: item.icon,
+      badge: item.badge,
+      active: item.active,
+      depth,
+      kind: hasChildren ? (depth === 1 ? "heading" : "group") : "page",
+      open: hasChildren ? !item.collapsed || item.active === true : undefined,
+    });
+    if (item.children) rows.push(...toSidebarItems(item.children, depth + 1));
+  }
+  return rows;
 }
 
 export interface ResolvedScope {
@@ -51,7 +76,7 @@ function formatDocsUrl(
 }
 
 function findFirstHref(
-  items: SidebarItem[],
+  items: DocsSidebarItem[],
   locale: string,
   activeVersion?: string,
   includeVersionInUrl?: boolean,
@@ -75,7 +100,7 @@ function getScopePrefix(
 ): string {
   const allHrefs: string[] = [];
 
-  function collect(item: SidebarItem) {
+  function collect(item: DocsSidebarItem) {
     if (item.href)
       allHrefs.push(formatDocsUrl(item.href, locale, activeVersion, includeVersionInUrl));
     const childItems = item.children;
@@ -98,7 +123,7 @@ function getScopePrefix(
 }
 
 function hasPath(
-  items: SidebarItem[],
+  items: DocsSidebarItem[],
   locale: string,
   normPath: string,
   activeVersion?: string,
@@ -128,7 +153,7 @@ export async function getDocsSidebar(
   activeVersion?: string,
   includeVersionInUrl?: boolean,
 ): Promise<{
-  items: ResolvedSidebarItem[];
+  items: DocsSidebarNode[];
   scopes: ResolvedScope[];
   activeScope?: ResolvedScope | undefined;
 }> {
@@ -204,8 +229,8 @@ export async function getDocsSidebar(
 
   const items = sidebarConfig?.items || [];
 
-  async function resolveItem(item: DocsSidebarItem): Promise<ResolvedSidebarItem[]> {
-    const resolved: ResolvedSidebarItem = {
+  async function resolveItem(item: DocsSidebarItem): Promise<DocsSidebarNode[]> {
+    const resolved: DocsSidebarNode = {
       label: item.label || "",
       href: item.href
         ? formatDocsUrl(item.href, locale, activeVersion, includeVersionInUrl)
@@ -221,7 +246,7 @@ export async function getDocsSidebar(
 
     const childItems = item.children;
     if (childItems) {
-      const children: ResolvedSidebarItem[] = [];
+      const children: DocsSidebarNode[] = [];
       const resolvedChildren = await Promise.all(childItems.map((child) => resolveItem(child)));
       for (const res of resolvedChildren) {
         children.push(...res);
@@ -235,7 +260,7 @@ export async function getDocsSidebar(
     return [resolved];
   }
 
-  const resolvedItems: ResolvedSidebarItem[] = [];
+  const resolvedItems: DocsSidebarNode[] = [];
   const resolvedAllItems = await Promise.all(items.map((item) => resolveItem(item)));
   for (const res of resolvedAllItems) {
     resolvedItems.push(...res);
@@ -249,13 +274,10 @@ export interface SurroundItems {
   next: { label: string; href: string } | null | undefined;
 }
 
-export function getSurroundItems(
-  sidebar: ResolvedSidebarItem[],
-  currentPath: string,
-): SurroundItems {
+export function getSurroundItems(sidebar: DocsSidebarNode[], currentPath: string): SurroundItems {
   const flatItems: { label: string; href: string }[] = [];
 
-  function flatten(items: ResolvedSidebarItem[]) {
+  function flatten(items: DocsSidebarNode[]) {
     for (const item of items) {
       if (item.href) flatItems.push({ label: item.label, href: item.href });
       if (item.children) flatten(item.children);

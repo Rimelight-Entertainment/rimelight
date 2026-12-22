@@ -97,7 +97,7 @@ export interface FormFieldProps {
    */
   ui?: import("../../types").ThemeUI | undefined;
   /**
-   * Slint only, an output. True while `error` is set; the caller ORs it with its own flag for the child control (`invalid: field.invalid || own-flag`).
+   * Output, true while `error` is set. The caller ORs it with its own flag for the child control (`invalid: field.invalid || own-flag`). Web: `useFormFieldInvalid()` gives the same value as an accessor.
    * @default false
    */
   invalid?: boolean | undefined;

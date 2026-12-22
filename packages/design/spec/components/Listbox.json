@@ -46,6 +46,7 @@
       "default": -1,
       "description": "Index of the row with the keyboard focus, -1 when the list has no rows. Read-only.",
       "platforms": ["slint"],
+      "exempt": "readout",
       "reason": "Web rows take focus from the DOM; Slint keeps the keyboard focus row in the list, so a caller that draws its own rows reads it from the Listbox element."
     }
   ],

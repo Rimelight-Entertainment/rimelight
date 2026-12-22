@@ -25,6 +25,7 @@ const OMIT_KEYS = [
   "onAfterEnter",
   "onLeave",
   "onAfterLeave",
+  "toggleKey",
 ] as const;
 
 export const RLModal: Component<RLModalProps> = (props) => {
@@ -84,10 +85,25 @@ export const RLModal: Component<RLModalProps> = (props) => {
     },
   );
 
-  // Escape key listener
+  // Escape key listener, and the `toggleKey` (it closes a dismissible dialog too, as on native). A key typed into an
+  // editable field stays with the field, as it does on native.
   onSettled(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && isOpen()) {
+      if (!isOpen()) return;
+      if (e.key === "Escape") {
+        e.preventDefault();
+        handleDismiss();
+        return;
+      }
+      if (props.toggleKey && e.key === props.toggleKey) {
+        const target = e.target as HTMLElement | null;
+        if (
+          target?.closest(
+            "input, textarea, select, [contenteditable]:not([contenteditable='false'])",
+          )
+        ) {
+          return;
+        }
         e.preventDefault();
         handleDismiss();
       }

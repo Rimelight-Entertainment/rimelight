@@ -83,6 +83,7 @@
       "default": "",
       "description": "Element id that describes the trigger.",
       "platforms": ["web"],
+      "exempt": "dom",
       "reason": "DOM id reference; Slint uses aria-label."
     },
     {
@@ -97,6 +98,7 @@
       "default": -1,
       "description": "Index of the keyboard-highlighted row, or -1. Read-only for tests and hosts.",
       "platforms": ["slint"],
+      "exempt": "readout",
       "reason": "Slint-only read state: the highlighted row is the keyboard position; the web reads it from the DOM focus."
     }
   ],

@@ -116,6 +116,7 @@
       "default": null,
       "description": "True while the component holds keyboard focus.",
       "platforms": ["slint"],
+      "exempt": "readout",
       "reason": "Slint has no element refs or DOM to read this state from; the Slint tests read it."
     },
     {
@@ -124,6 +125,7 @@
       "default": -1,
       "description": "The row the keyboard highlights in the open menu, or -1.",
       "platforms": ["slint"],
+      "exempt": "readout",
       "reason": "Slint has no element refs or DOM to read this state from; the Slint tests read it."
     },
     {
@@ -132,6 +134,7 @@
       "default": false,
       "description": "True while the menu is shown.",
       "platforms": ["slint"],
+      "exempt": "readout",
       "reason": "Slint has no element refs or DOM to read this state from; the Slint tests read it."
     },
     {
@@ -139,6 +142,7 @@
       "type": "int",
       "description": "Number of options that match the filter now.",
       "platforms": ["slint"],
+      "exempt": "readout",
       "reason": "Slint has no element refs or DOM to read this state from; the Slint tests read it."
     }
   ],

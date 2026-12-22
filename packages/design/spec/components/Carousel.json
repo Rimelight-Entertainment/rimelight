@@ -124,6 +124,7 @@
       "description": "Add state classes to slides: `snapped` on the active slide and `inView` on visible slides. Pass an object to rename the classes.",
       "tsType": "boolean | CarouselStateClassesOptions | undefined",
       "platforms": ["web"],
+      "exempt": "dom",
       "reason": "CSS class names on the slides. Slint styles its slides through the theme slots and reports the selected slide through select."
     },
     {

@@ -80,6 +80,10 @@ export interface NavigationMenuProps {
 
 export interface NavigationMenuItem {
   /**
+   * Unique within the list. A child names its group in `parent` by this id.
+   */
+  id?: string | undefined;
+  /**
    * Visible label of the link, or of the group title when the item has children.
    */
   label?: string | undefined;
@@ -108,8 +112,8 @@ export interface NavigationMenuItem {
    */
   panel?: string | undefined;
   /**
-   * Child links. A child that has its own children renders as a titled group.
+   * The `id` of the group this item belongs to, or empty for a top-level item.
    */
-  children?: NavigationMenuItem[] | undefined;
+  parent?: string | undefined;
 }
 // END GENERATED from spec/components/NavigationMenu.json

@@ -22,6 +22,7 @@
       "default": "figure",
       "description": "Element the root renders as.",
       "platforms": ["web"],
+      "exempt": "dom",
       "reason": "DOM tag; no meaning outside the DOM."
     },
     {

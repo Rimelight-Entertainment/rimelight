@@ -25,8 +25,19 @@ export const RLGrid: Component<RLGridProps> = (props) => {
 
   const context = (): RLGridContext => ({ count: props.count ?? 0, cellStyle });
 
+  // `cellHeight` is the row step, the same on both platforms: each row is that tall, and the cells take their
+  // content only when it is 0 (unset).
+  const rowHeight = () => (props.cellHeight ? `${props.cellHeight}px` : "");
+
   return (
-    <Tag data-slot="root" data-theme={theme()} class={classes().root} {...rest}>
+    <Tag
+      data-slot="root"
+      data-theme={theme()}
+      data-fixed-rows={props.cellHeight ? "" : undefined}
+      class={classes().root}
+      style={{ "--rl-grid-row-height": rowHeight() }}
+      {...rest}
+    >
       {typeof children() === "function"
         ? (children() as (ctx: RLGridContext) => JSX.Element)(context())
         : children()}

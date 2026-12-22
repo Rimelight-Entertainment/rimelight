@@ -33,6 +33,15 @@ export type RLSearchProps = InferThemeProps<typeof RLSearchTheme> & {
    */
   placeholder?: string | undefined;
   /**
+   * The text in the search field. Omit for an uncontrolled field; set it to control the field from `onUpdateQuery`.
+   * @default ""
+   */
+  query?: string | undefined;
+  /**
+   * Fires as the query changes.
+   */
+  onUpdateQuery?: ((query: string) => void) | undefined;
+  /**
    * Custom labels. Each entry falls back to a localized default when omitted.
    * @default undefined
    */

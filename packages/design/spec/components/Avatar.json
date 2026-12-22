@@ -111,6 +111,7 @@
       "default": "eager",
       "description": "Image loading strategy: `lazy` or `eager`. Empty uses the browser default.",
       "platforms": ["web"],
+      "exempt": "dom",
       "reason": "Image element attribute; the Slint image has no loading strategy."
     },
     {
@@ -131,6 +132,7 @@
       "default": "",
       "description": "Referrer policy used when fetching the image. Empty uses the browser default.",
       "platforms": ["web"],
+      "exempt": "dom",
       "reason": "Image element attribute; no Slint equivalent."
     },
     {
@@ -141,6 +143,7 @@
       "default": "",
       "description": "CORS setting used when fetching the image. Empty uses the browser default.",
       "platforms": ["web"],
+      "exempt": "dom",
       "reason": "Image element attribute; no Slint equivalent."
     },
     {
@@ -151,6 +154,7 @@
       "default": "",
       "description": "Image decoding hint (`sync`, `async`, `auto`). Empty uses the browser default.",
       "platforms": ["web"],
+      "exempt": "dom",
       "reason": "Image element attribute; no Slint equivalent."
     },
     {
@@ -159,6 +163,7 @@
       "default": "",
       "description": "Image height attribute. Empty uses the size token.",
       "platforms": ["web"],
+      "exempt": "dom",
       "reason": "Image element attribute; the size token sets the Slint size."
     },
     {
@@ -167,6 +172,7 @@
       "default": "",
       "description": "Image width attribute. Empty uses the size token.",
       "platforms": ["web"],
+      "exempt": "dom",
       "reason": "Image element attribute; the size token sets the Slint size."
     },
     {
@@ -175,6 +181,7 @@
       "default": "",
       "description": "Image sizes attribute for responsive sources.",
       "platforms": ["web"],
+      "exempt": "dom",
       "reason": "Image element attribute; no Slint equivalent."
     },
     {
@@ -183,6 +190,7 @@
       "default": "",
       "description": "Image srcset attribute for responsive sources.",
       "platforms": ["web"],
+      "exempt": "dom",
       "reason": "Image element attribute; no Slint equivalent."
     },
     {
@@ -191,6 +199,7 @@
       "default": "",
       "description": "Image usemap attribute.",
       "platforms": ["web"],
+      "exempt": "dom",
       "reason": "Image element attribute; no Slint equivalent."
     },
     {
@@ -209,27 +218,19 @@
   "slots": [
     {
       "name": "icon",
-      "description": "Web only. Custom fallback content in place of `icon`.",
-      "platforms": ["web"],
-      "reason": "Custom DOM content; Slint draws the icon from the `icon` prop, with no slot."
+      "description": "Web only. Custom fallback content in place of `icon`."
     },
     {
       "name": "fallback",
-      "description": "Web only. Custom fallback content (for example initials) in place of the text.",
-      "platforms": ["web"],
-      "reason": "Custom DOM content; Slint draws the initials from the `text` prop, with no slot."
+      "description": "Web only. Custom fallback content (for example initials) in place of the text."
     },
     {
       "name": "badge",
-      "description": "Web only. Custom content in place of the `badge` text.",
-      "platforms": ["web"],
-      "reason": "Visual part: Slint draws the badge from the `badge` prop, with no slot."
+      "description": "Web only. Custom content in place of the `badge` text."
     },
     {
       "name": "indicator",
-      "description": "Web only. Custom content in place of the `indicator` text.",
-      "platforms": ["web"],
-      "reason": "Visual part: Slint draws the indicator from the `indicator` prop, with no slot."
+      "description": "Web only. Custom content in place of the `indicator` text."
     }
   ],
   "events": null,

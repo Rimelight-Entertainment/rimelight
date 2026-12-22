@@ -40,6 +40,7 @@
       "default": true,
       "description": "Removes inactive panels from the DOM.",
       "platforms": ["web"],
+      "exempt": "dom",
       "reason": "DOM detail; Slint builds only the active panel."
     },
     {

@@ -326,6 +326,11 @@ Rules that go with these types:
 - **Models are owned once.** A model (`"model"`) is defined by one component. Another component uses it by name: on the web
   the generator writes an inline `import("../<owner>/<owner>.types").<Name>`, so no import line is needed. Slint has one
   `structs.slint` for all models.
+- **Parity and exemptions.** An entry (prop, slot, event or model field) with a single platform in `platforms` is a parity
+  gap, and the generator reports it and exits 1. It is allowed only when the other platform can never have it: then it
+  carries `reason` and `"exempt"`: `dom` (HTML tags, classes, styles, attributes, portals), `readout` (state Slint
+  callers read from the element, having no element refs) or `window` (native popup and window plumbing). "Not done yet" is
+  never a reason.
 - **Field form.** A model field is `[name, type, default, description]` or an object
   `{ "name", "type", "description", "default", "required", "platforms" }`. `required: true` drops the `?`. An optional web
   field also takes `| undefined`, as the hand-written model types did (exactOptionalPropertyTypes). A field with a fifth

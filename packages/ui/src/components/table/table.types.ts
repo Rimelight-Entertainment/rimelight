@@ -58,6 +58,8 @@ export interface TableRowsContext<T = TableDataRow> {
   visibleRows: TableVisibleRow<T>[];
   /** The visible columns, in display order. */
   columns: TableColumn[];
+  /** The drawn width of each visible column, in px, in display order (see `columns`). */
+  columnWidths: number[];
   /** The imperative API: `selectRow` and `toggleExpand` select and expand rows from a custom row. */
   table: TableApi<T>;
 }
@@ -364,7 +366,7 @@ export interface TableProps {
    */
   visibleColumns?: number[] | undefined;
   /**
-   * Width of each visible column, in display order (see `visibleColumns`). Read-only.
+   * Width of each visible column, in display order (see `visibleColumns`). Read-only. Web: the `rows` slot's `columnWidths` context, measured from the header cells.
    * @default null
    */
   columnWidths?: number[] | undefined;

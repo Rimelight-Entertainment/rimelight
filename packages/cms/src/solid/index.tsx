@@ -20,6 +20,7 @@ export {
   type DocsScope,
   type DocsEntryRef,
 } from "../docs/versions";
+export { toSidebarItems, type DocsSidebarNode } from "../docs/sidebar";
 export {
   extractHeadingsFromBlocks,
   slugifyHeading,

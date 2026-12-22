@@ -55,6 +55,7 @@
       "description": "The root element owns its styling; `style` is not accepted.",
       "tsType": "never",
       "platforms": ["web"],
+      "exempt": "dom",
       "reason": "A CSS style object: the root element is styled by the theme, so Slint has no equivalent."
     },
     {
@@ -63,6 +64,7 @@
       "default": 0,
       "description": "Scroll offset of the items along the axis, from the Marquee element: the caller places each item at its position plus this offset. Read-only.",
       "platforms": ["slint"],
+      "exempt": "readout",
       "reason": "Slint has no render-function slot context: the caller reads the scroll offset from the Marquee element."
     }
   ],

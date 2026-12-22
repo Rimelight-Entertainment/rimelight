@@ -52,9 +52,7 @@
       "name": "urlPrefixVisible",
       "type": "bool",
       "default": true,
-      "description": "Shows the URL prefix. On the web, `urlPrefix={false}` hides it.",
-      "platforms": ["slint"],
-      "reason": "Slint's url-prefix is text, so the web urlPrefix union (text, true or false) splits into text and this flag."
+      "description": "Shows the URL prefix. On the web, `urlPrefix={false}` hides it."
     },
     {
       "name": "variant",

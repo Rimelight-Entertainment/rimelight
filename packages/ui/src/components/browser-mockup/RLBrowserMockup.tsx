@@ -33,7 +33,9 @@ export const RLBrowserMockup: Component<RLBrowserMockupProps> = (props) => {
 
   const showNavigation = () => Boolean(props.navigation);
 
-  const showUrlPrefix = () => props.urlPrefix !== false || Boolean(slots.urlPrefixSlot());
+  const showUrlPrefix = () =>
+    props.urlPrefixVisible !== false &&
+    (props.urlPrefix !== false || Boolean(slots.urlPrefixSlot()));
 
   const showUrlBar = () =>
     props.url !== undefined ||

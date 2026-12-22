@@ -66,6 +66,7 @@
           "default": true,
           "description": "Removes closed content from the DOM.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "DOM detail; Slint builds only open content."
         },
         {
@@ -74,6 +75,7 @@
           "default": "",
           "description": "Native group name for the details elements.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "DOM detail; native has no details element."
         }
       ],
@@ -1424,6 +1426,7 @@
           "default": "eager",
           "description": "Image loading strategy: `lazy` or `eager`. Empty uses the browser default.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "Image element attribute; the Slint image has no loading strategy."
         },
         {
@@ -1444,6 +1447,7 @@
           "default": "",
           "description": "Referrer policy used when fetching the image. Empty uses the browser default.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "Image element attribute; no Slint equivalent."
         },
         {
@@ -1454,6 +1458,7 @@
           "default": "",
           "description": "CORS setting used when fetching the image. Empty uses the browser default.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "Image element attribute; no Slint equivalent."
         },
         {
@@ -1464,6 +1469,7 @@
           "default": "",
           "description": "Image decoding hint (`sync`, `async`, `auto`). Empty uses the browser default.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "Image element attribute; no Slint equivalent."
         },
         {
@@ -1472,6 +1478,7 @@
           "default": "",
           "description": "Image height attribute. Empty uses the size token.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "Image element attribute; the size token sets the Slint size."
         },
         {
@@ -1480,6 +1487,7 @@
           "default": "",
           "description": "Image width attribute. Empty uses the size token.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "Image element attribute; the size token sets the Slint size."
         },
         {
@@ -1488,6 +1496,7 @@
           "default": "",
           "description": "Image sizes attribute for responsive sources.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "Image element attribute; no Slint equivalent."
         },
         {
@@ -1496,6 +1505,7 @@
           "default": "",
           "description": "Image srcset attribute for responsive sources.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "Image element attribute; no Slint equivalent."
         },
         {
@@ -1504,6 +1514,7 @@
           "default": "",
           "description": "Image usemap attribute.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "Image element attribute; no Slint equivalent."
         },
         {
@@ -1523,27 +1534,19 @@
       "slots": [
         {
           "name": "icon",
-          "description": "Web only. Custom fallback content in place of `icon`.",
-          "platforms": ["web"],
-          "reason": "Custom DOM content; Slint draws the icon from the `icon` prop, with no slot."
+          "description": "Web only. Custom fallback content in place of `icon`."
         },
         {
           "name": "fallback",
-          "description": "Web only. Custom fallback content (for example initials) in place of the text.",
-          "platforms": ["web"],
-          "reason": "Custom DOM content; Slint draws the initials from the `text` prop, with no slot."
+          "description": "Web only. Custom fallback content (for example initials) in place of the text."
         },
         {
           "name": "badge",
-          "description": "Web only. Custom content in place of the `badge` text.",
-          "platforms": ["web"],
-          "reason": "Visual part: Slint draws the badge from the `badge` prop, with no slot."
+          "description": "Web only. Custom content in place of the `badge` text."
         },
         {
           "name": "indicator",
-          "description": "Web only. Custom content in place of the `indicator` text.",
-          "platforms": ["web"],
-          "reason": "Visual part: Slint draws the indicator from the `indicator` prop, with no slot."
+          "description": "Web only. Custom content in place of the `indicator` text."
         }
       ],
       "events": [],
@@ -2237,17 +2240,13 @@
           "name": "href",
           "type": "string",
           "default": "",
-          "description": "When set, the banner is a link.",
-          "platforms": ["web"],
-          "reason": "Slint has no link role, so the Slint banner is never a link."
+          "description": "When set, the banner is a link."
         },
         {
           "name": "target",
           "type": "string",
           "default": "",
-          "description": "Link target when href is set.",
-          "platforms": ["web"],
-          "reason": "Slint has no link role, so the Slint banner is never a link."
+          "description": "Link target when href is set."
         },
         {
           "name": "ariaLabel",
@@ -2299,9 +2298,7 @@
           "name": "external",
           "type": "bool",
           "default": false,
-          "description": "Marks the link as external.",
-          "platforms": ["web"],
-          "reason": "Link attributes; Slint has no link role."
+          "description": "Marks the link as external."
         },
         {
           "name": "rel",
@@ -2309,15 +2306,13 @@
           "default": "",
           "description": "Relationship of the link.",
           "platforms": ["web"],
-          "reason": "Link attributes; Slint has no link role."
+          "reason": "Link relationship. Slint opens a link through Platform.open-url, which takes no rel."
         },
         {
           "name": "active",
           "type": "bool",
           "default": false,
-          "description": "Applies active styling to the link.",
-          "platforms": ["web"],
-          "reason": "Link state; Slint has no link role."
+          "description": "Applies active styling to the link."
         },
         {
           "name": "disabled",
@@ -2566,6 +2561,7 @@
           "default": {},
           "description": "Extra attributes per item, such as drag handlers.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "DOM attributes."
         }
       ],
@@ -2625,14 +2621,12 @@
             {
               "name": "external",
               "type": "bool",
-              "description": "Opens the link as external (adds the link attributes resolved by resolveLinkAttrs).",
-              "platforms": ["web"]
+              "description": "Opens the link as external (adds the link attributes resolved by resolveLinkAttrs)."
             },
             {
               "name": "target",
               "type": "string",
-              "description": "Link target attribute.",
-              "platforms": ["web"]
+              "description": "Link target attribute."
             },
             {
               "name": "rel",
@@ -2849,9 +2843,7 @@
           "name": "urlPrefixVisible",
           "type": "bool",
           "default": true,
-          "description": "Shows the URL prefix. On the web, `urlPrefix={false}` hides it.",
-          "platforms": ["slint"],
-          "reason": "Slint's url-prefix is text, so the web urlPrefix union (text, true or false) splits into text and this flag."
+          "description": "Shows the URL prefix. On the web, `urlPrefix={false}` hides it."
         },
         {
           "name": "variant",
@@ -3364,9 +3356,7 @@
           "name": "noExternalIcon",
           "type": "bool",
           "default": false,
-          "description": "Hides the external-link icon of an external `href`.",
-          "platforms": ["web"],
-          "reason": "External link hint is a web convention; native buttons do not open links in a browser."
+          "description": "Hides the external-link icon of an external `href`."
         },
         {
           "name": "noRel",
@@ -3382,6 +3372,7 @@
           "default": "",
           "description": "Extra CSS classes applied while `active`.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "CSS class; native styling comes from the theme."
         },
         {
@@ -3390,6 +3381,7 @@
           "default": "",
           "description": "Extra CSS classes applied while not `active`.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "CSS class; native styling comes from the theme."
         },
         {
@@ -3418,6 +3410,7 @@
           "default": "button",
           "description": "Element the root renders as.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "DOM tag; no meaning outside the DOM."
         }
       ],
@@ -4449,6 +4442,7 @@
           "default": "",
           "description": "Element id that describes the callout.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "DOM id reference; Slint uses the description."
         }
       ],
@@ -4664,9 +4658,7 @@
           "name": "target",
           "type": "string",
           "default": "",
-          "description": "Link target when href is set.",
-          "platforms": ["web"],
-          "reason": "Link attributes; Slint has no link role."
+          "description": "Link target when href is set."
         },
         {
           "name": "rel",
@@ -4674,7 +4666,7 @@
           "default": "",
           "description": "Link relationship when href is set.",
           "platforms": ["web"],
-          "reason": "Link attributes; Slint has no link role."
+          "reason": "Link relationship. Slint opens a link through Platform.open-url, which takes no rel."
         },
         {
           "name": "role",
@@ -4682,6 +4674,7 @@
           "default": "",
           "description": "ARIA role of the root.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "Web ARIA; Slint has no role system."
         },
         {
@@ -4696,6 +4689,7 @@
           "default": "",
           "description": "Element id describing the root.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "DOM id reference."
         }
       ],
@@ -4916,6 +4910,7 @@
           "description": "Add state classes to slides: `snapped` on the active slide and `inView` on visible slides. Pass an object to rename the classes.",
           "tsType": "boolean | CarouselStateClassesOptions | undefined",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "CSS class names on the slides. Slint styles its slides through the theme slots and reports the selected slide through select."
         },
         {
@@ -5220,6 +5215,7 @@
           "description": "The root element owns its styling; `style` is not accepted.",
           "tsType": "never",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "A CSS style object. The root element owns its styling on both platforms, so Slint has no style prop."
         }
       ],
@@ -5921,6 +5917,7 @@
           "default": "span",
           "description": "Element the root renders as.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "DOM tag; no meaning outside the DOM."
         },
         {
@@ -6212,6 +6209,7 @@
           "default": false,
           "description": "True while the component holds keyboard focus.",
           "platforms": ["slint"],
+          "exempt": "readout",
           "reason": "Slint has no element refs or DOM to read this state from; the Slint tests read it."
         }
       ],
@@ -6655,6 +6653,7 @@
           "default": null,
           "description": "True once `max` values are selected.",
           "platforms": ["slint"],
+          "exempt": "readout",
           "reason": "Slint callers read this from the element; the web passes it in the slot context."
         }
       ],
@@ -7127,6 +7126,7 @@
           "default": true,
           "description": "Removes the content from the DOM while closed.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "DOM detail."
         }
       ],
@@ -7920,6 +7920,7 @@
           "default": null,
           "description": "Height of the part of the list that is on screen, px. Read-only.",
           "platforms": ["slint"],
+          "exempt": "readout",
           "reason": "Slint-only read state: the layout tests read the visible list height; Slint has no element refs to measure it from."
         }
       ],
@@ -8504,17 +8505,13 @@
           "name": "transition",
           "type": "bool",
           "default": true,
-          "description": "Animates opening and closing.",
-          "platforms": ["web"],
-          "reason": "A Slint popup is shown and hidden at once; a native window has no enter or leave transition."
+          "description": "Animates opening and closing."
         },
         {
           "name": "ariaLabel",
           "type": "string",
           "default": "",
-          "description": "Accessible name, forwarded to the dialog.",
-          "platforms": ["web"],
-          "reason": "Slint labels the close control and the ModalHeader title carries the name."
+          "description": "Accessible name, forwarded to the dialog."
         },
         {
           "name": "aria-describedby",
@@ -8522,6 +8519,7 @@
           "default": "",
           "description": "Element id that describes the dialog.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "DOM id reference; Slint uses the ModalHeader description."
         },
         {
@@ -8530,6 +8528,7 @@
           "default": true,
           "description": "Renders into a portal.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "DOM portal."
         },
         {
@@ -8538,6 +8537,7 @@
           "default": true,
           "description": "Locks document scrolling.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "DOM scroll lock."
         },
         {
@@ -8546,6 +8546,7 @@
           "default": true,
           "description": "Removes the dialog from the DOM while closed.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "DOM detail."
         },
         {
@@ -8554,6 +8555,7 @@
           "default": 0,
           "description": "Width of the window area the dialog covers. 0 means the window size from TooltipBounds, which the window root sets.",
           "platforms": ["slint"],
+          "exempt": "window",
           "reason": "Native popups are clipped to the window; the web covers the viewport."
         },
         {
@@ -8562,6 +8564,7 @@
           "default": 0,
           "description": "Height of the window area the dialog covers. 0 means the window size from TooltipBounds, which the window root sets.",
           "platforms": ["slint"],
+          "exempt": "window",
           "reason": "Native popups are clipped to the window; the web covers the viewport."
         }
       ],
@@ -8570,21 +8573,19 @@
         {
           "name": "trigger",
           "description": "Element in the page that opens the dialog. Typed read-only state (`focused`, `hovered`, `pressed`); the dialog opens on the press edge.",
+          "platforms": ["web"],
+          "reason": "Not built on Slint: a typed slot there must always be filled, which would break dialogs opened from code.",
           "context": {
             "focused": "bool",
             "hovered": "bool",
             "pressed": "bool",
             "activated": "callback()",
             "restoreFocus": "callback()"
-          },
-          "platforms": ["web"],
-          "reason": "Slint has no trigger slot: the caller focuses the opener and calls open()."
+          }
         },
         {
           "name": "children",
-          "description": "Extra body content between the description and the buttons.",
-          "platforms": ["web"],
-          "reason": "Slint Confirm has fixed anatomy; a custom body is a Modal composed from ModalHeader, ModalBody and ModalFooter."
+          "description": "Extra body content between the description and the buttons."
         }
       ],
       "events": [
@@ -8689,6 +8690,7 @@
           "default": "div",
           "description": "Element the root renders as.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "DOM tag; no meaning outside the DOM."
         },
         {
@@ -8842,6 +8844,7 @@
           "default": -1,
           "description": "Index of the keyboard-highlighted row, or -1. Read-only for tests and hosts.",
           "platforms": ["slint"],
+          "exempt": "readout",
           "reason": "Slint-only read state: the highlighted row is the keyboard position; the web reads it from the DOM focus."
         },
         {
@@ -8850,6 +8853,7 @@
           "default": false,
           "description": "True while the menu is shown. Read-only; open and updateOpen carry the controlled state.",
           "platforms": ["slint"],
+          "exempt": "readout",
           "reason": "Slint-only read state: the host reads whether the popup is shown; the web reads its open state."
         },
         {
@@ -8858,6 +8862,7 @@
           "default": false,
           "description": "True while the trigger region has keyboard focus. Read-only.",
           "platforms": ["slint"],
+          "exempt": "readout",
           "reason": "Slint-only read state: the tests and the host read the trigger's focus; Slint has no element refs to read it from."
         },
         {
@@ -8866,6 +8871,7 @@
           "default": 0,
           "description": "Gap between anchor and menu. Floating-ui positioning detail.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "Floating-ui positioning detail; Slint positions at the pointer."
         },
         {
@@ -8874,6 +8880,7 @@
           "default": 0,
           "description": "Cross-axis offset.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "Floating-ui positioning detail; Slint positions at the pointer."
         },
         {
@@ -8882,6 +8889,7 @@
           "default": 4,
           "description": "Padding inside the viewport when positioning.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "Floating-ui positioning detail; Slint positions at the pointer."
         },
         {
@@ -8890,6 +8898,7 @@
           "default": true,
           "description": "Locks body scroll while open.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "DOM scroll lock; native has no document scroll."
         },
         {
@@ -8898,6 +8907,7 @@
           "default": true,
           "description": "Renders the menu in a portal.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "DOM portal; native menus are always top-level popups."
         },
         {
@@ -8906,6 +8916,7 @@
           "default": true,
           "description": "Removes the content when closed.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "DOM detail; native popups exist only while shown."
         },
         {
@@ -8914,6 +8925,7 @@
           "default": "div",
           "description": "Element the root renders as.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "DOM tag; no meaning outside the DOM."
         }
       ],
@@ -9122,6 +9134,7 @@
           "default": "",
           "description": "Per-slot class overrides, merged over the theme.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "Object of class strings per slot; DOM only."
         },
         {
@@ -9130,6 +9143,7 @@
           "default": "",
           "description": "Extra classes on the root element.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "CSS class; DOM only."
         }
       ],
@@ -9201,6 +9215,7 @@
           "default": "div",
           "description": "Element the root renders as.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "DOM tag; no meaning outside the DOM."
         },
         {
@@ -9469,6 +9484,7 @@
           "default": "div",
           "description": "Element the root renders as.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "DOM tag; no meaning outside the DOM."
         },
         {
@@ -10049,6 +10065,7 @@
           "default": "div",
           "description": "Element the root renders as.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "DOM tag; no meaning outside the DOM."
         },
         {
@@ -10334,6 +10351,7 @@
           "default": "div",
           "description": "Element the root renders as.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "DOM tag; no meaning outside the DOM."
         },
         {
@@ -10470,6 +10488,7 @@
           "default": "",
           "description": "Element id that describes the trigger.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "DOM id reference; Slint uses aria-label."
         },
         {
@@ -10484,6 +10503,7 @@
           "default": -1,
           "description": "Index of the keyboard-highlighted row, or -1. Read-only for tests and hosts.",
           "platforms": ["slint"],
+          "exempt": "readout",
           "reason": "Slint-only read state: the highlighted row is the keyboard position; the web reads it from the DOM focus."
         }
       ],
@@ -10828,6 +10848,7 @@
           "default": "div",
           "description": "Element the root renders as.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "DOM tag; no meaning outside the DOM."
         },
         {
@@ -12084,6 +12105,7 @@
           "default": "",
           "description": "Per-slot class overrides, merged over the theme.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "Object of class strings per slot; DOM only."
         },
         {
@@ -12092,6 +12114,7 @@
           "default": "",
           "description": "Extra classes on the root element.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "CSS class; DOM only."
         }
       ],
@@ -12241,6 +12264,7 @@
           "default": "form",
           "description": "Element the root renders as.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "DOM tag; no meaning outside the DOM."
         },
         {
@@ -12381,9 +12405,7 @@
           "name": "invalid",
           "type": "bool",
           "default": false,
-          "description": "Slint only, an output. True while `error` is set; the caller ORs it with its own flag for the child control (`invalid: field.invalid || own-flag`).",
-          "platforms": ["slint"],
-          "reason": "Slint has no form context that passes the error down to the child control."
+          "description": "Output, true while `error` is set. The caller ORs it with its own flag for the child control (`invalid: field.invalid || own-flag`). Web: `useFormFieldInvalid()` gives the same value as an accessor."
         }
       ],
       "model": [],
@@ -12501,6 +12523,7 @@
           "default": "div",
           "description": "Element the root renders as.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "DOM tag; no meaning outside the DOM."
         },
         {
@@ -12744,9 +12767,7 @@
           "name": "cellHeight",
           "type": "length",
           "default": 0,
-          "description": "Height of one cell: the row step. Slint places cells absolutely, so it needs this; the web sizes rows from the cell content.",
-          "platforms": ["slint"],
-          "reason": "Slint positions cells by row; the web lays rows out in its CSS grid."
+          "description": "Height of one cell: the row step. Slint places cells absolutely, so it needs this; the web sizes rows from the cell content."
         },
         {
           "name": "cellWidth",
@@ -12754,6 +12775,7 @@
           "default": null,
           "description": "Width of one cell, from the Grid element: the width less the padding and the gaps, shared by the columns. Read-only.",
           "platforms": ["slint"],
+          "exempt": "readout",
           "reason": "Slint positions cells absolutely: the caller reads the cell width from the Grid element."
         },
         {
@@ -12762,6 +12784,7 @@
           "default": 0,
           "description": "Number of rows the cells take, from the Grid element. Read-only.",
           "platforms": ["slint"],
+          "exempt": "readout",
           "reason": "Slint positions cells absolutely: the caller reads the row count from the Grid element."
         }
       ],
@@ -14067,6 +14090,7 @@
           "default": "",
           "description": "Browser autofill hint.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "Browser autofill only."
         },
         {
@@ -14589,6 +14613,7 @@
           "default": null,
           "description": "True while the component holds keyboard focus.",
           "platforms": ["slint"],
+          "exempt": "readout",
           "reason": "Slint has no element refs or DOM to read this state from; the Slint tests read it."
         },
         {
@@ -14597,6 +14622,7 @@
           "default": -1,
           "description": "The row the keyboard highlights in the open menu, or -1.",
           "platforms": ["slint"],
+          "exempt": "readout",
           "reason": "Slint has no element refs or DOM to read this state from; the Slint tests read it."
         },
         {
@@ -14605,6 +14631,7 @@
           "default": false,
           "description": "True while the menu is shown.",
           "platforms": ["slint"],
+          "exempt": "readout",
           "reason": "Slint has no element refs or DOM to read this state from; the Slint tests read it."
         },
         {
@@ -14612,6 +14639,7 @@
           "type": "int",
           "description": "Number of options that match the filter now.",
           "platforms": ["slint"],
+          "exempt": "readout",
           "reason": "Slint has no element refs or DOM to read this state from; the Slint tests read it."
         }
       ],
@@ -14901,6 +14929,7 @@
           "default": null,
           "description": "True while the component holds keyboard focus.",
           "platforms": ["slint"],
+          "exempt": "readout",
           "reason": "Slint has no element refs or DOM to read this state from; the Slint tests read it."
         },
         {
@@ -14909,6 +14938,7 @@
           "default": null,
           "description": "The text shown in the field, as the user sees it.",
           "platforms": ["slint"],
+          "exempt": "readout",
           "reason": "Slint has no element refs or DOM to read this state from; the Slint tests read it."
         }
       ],
@@ -16085,6 +16115,7 @@
           "default": "div",
           "description": "Element the root renders as.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "DOM tag; no meaning outside the DOM."
         },
         {
@@ -16161,6 +16192,7 @@
           "default": "",
           "description": "Id of the control this label names.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "`for` is a Slint keyword; Slint labels are props on Field and Input."
         },
         {
@@ -16439,15 +16471,25 @@
           "name": "overlayVisible",
           "type": "bool",
           "default": false,
-          "description": "Whether the overlay is drawn. Starts hidden. Read and set by the app, which keeps the remembered choice.",
-          "platforms": ["slint"],
-          "reason": "Slint has no local storage: the app keeps the remembered visibility and sets it on the LayoutGrid element."
+          "description": "Whether the overlay is drawn. Starts hidden. Set it to hold the visibility in the app (controlled); unset, the component keeps its own state. The shortcut toggles it either way."
         }
       ],
       "model": [],
       "slots": [],
-      "events": [],
-      "controlled": [],
+      "events": [
+        {
+          "name": "updateOverlayVisible",
+          "args": ["visible: bool"],
+          "description": "Fires when the shortcut (or `toggle()` on Slint) shows or hides the overlay, with the new visibility."
+        }
+      ],
+      "controlled": [
+        {
+          "prop": "overlayVisible",
+          "event": "updateOverlayVisible",
+          "default": false
+        }
+      ],
       "parts": [],
       "theme": {
         "slots": [
@@ -16937,6 +16979,7 @@
           "default": false,
           "description": "True while the component holds keyboard focus.",
           "platforms": ["slint"],
+          "exempt": "readout",
           "reason": "Slint has no element refs or DOM to read this state from; the Slint tests read it."
         }
       ],
@@ -17087,6 +17130,7 @@
           "default": -1,
           "description": "Index of the row with the keyboard focus, -1 when the list has no rows. Read-only.",
           "platforms": ["slint"],
+          "exempt": "readout",
           "reason": "Web rows take focus from the DOM; Slint keeps the keyboard focus row in the list, so a caller that draws its own rows reads it from the Listbox element."
         }
       ],
@@ -17492,6 +17536,7 @@
           "default": "main",
           "description": "Element the root renders as.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "DOM tag; no meaning outside the DOM."
         },
         {
@@ -17602,6 +17647,7 @@
           "description": "The root element owns its styling; `style` is not accepted.",
           "tsType": "never",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "A CSS style object: the root element is styled by the theme, so Slint has no equivalent."
         },
         {
@@ -17610,6 +17656,7 @@
           "default": 0,
           "description": "Scroll offset of the items along the axis, from the Marquee element: the caller places each item at its position plus this offset. Read-only.",
           "platforms": ["slint"],
+          "exempt": "readout",
           "reason": "Slint has no render-function slot context: the caller reads the scroll offset from the Marquee element."
         }
       ],
@@ -17833,9 +17880,7 @@
           "name": "transition",
           "type": "bool",
           "default": true,
-          "description": "Animates opening and closing.",
-          "platforms": ["web"],
-          "reason": "A Slint popup is shown and hidden at once; a native window has no enter or leave transition."
+          "description": "Animates opening and closing."
         },
         {
           "name": "fullscreen",
@@ -17851,6 +17896,7 @@
           "default": "dialog",
           "description": "ARIA role. Confirm uses alertdialog.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "Slint 1.18 has no dialog or alertdialog role."
         },
         {
@@ -17865,6 +17911,7 @@
           "default": "",
           "description": "Element id that describes the dialog.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "DOM id reference; Slint uses the ModalHeader description."
         },
         {
@@ -17873,6 +17920,7 @@
           "default": true,
           "description": "Blocks interaction with the page. Non-modal dialogs are not a native popup.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "Native popups are always modal; use Popover or Toast for non-modal content."
         },
         {
@@ -17881,6 +17929,7 @@
           "default": true,
           "description": "Locks document scrolling while open.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "DOM scroll lock; native windows have no document scroll."
         },
         {
@@ -17889,6 +17938,7 @@
           "default": true,
           "description": "Renders into a portal; pass an element to choose the mount target.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "DOM portal; native popups are top-level."
         },
         {
@@ -17897,15 +17947,14 @@
           "default": true,
           "description": "Removes the dialog from the DOM while closed.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "DOM detail; native popups exist only while shown."
         },
         {
           "name": "toggleKey",
           "type": "string",
           "default": "",
-          "description": "A key text that closes a dismissible modal as well as Escape (for example \"?\" for a shortcuts list that the same key opens). Empty means none.",
-          "platforms": ["slint"],
-          "reason": "Slint-only shortcut close; the web has no key-toggled modal."
+          "description": "A key text that closes a dismissible modal as well as Escape (for example \"?\" for a shortcuts list that the same key opens). Empty means none."
         },
         {
           "name": "hostWidth",
@@ -17913,6 +17962,7 @@
           "default": 0,
           "description": "Width of the window area the modal covers. 0 means the window size from TooltipBounds, which the window root sets.",
           "platforms": ["slint"],
+          "exempt": "window",
           "reason": "Native popups are clipped to the window; the web covers the viewport."
         },
         {
@@ -17921,6 +17971,7 @@
           "default": 0,
           "description": "Height of the window area the modal covers. 0 means the window size from TooltipBounds, which the window root sets.",
           "platforms": ["slint"],
+          "exempt": "window",
           "reason": "Native popups are clipped to the window; the web covers the viewport."
         }
       ],
@@ -17929,15 +17980,15 @@
         {
           "name": "trigger",
           "description": "Element in the page that opens the dialog. Typed read-only state (`focused`, `hovered`, `pressed`); the dialog opens on the press edge.",
+          "platforms": ["web"],
+          "reason": "Not built on Slint: a typed slot there must always be filled, which would break dialogs opened from code.",
           "context": {
             "focused": "bool",
             "hovered": "bool",
             "pressed": "bool",
             "activated": "callback()",
             "restoreFocus": "callback()"
-          },
-          "platforms": ["web"],
-          "reason": "Slint has no trigger slot: the caller focuses the opener and calls open()."
+          }
         },
         {
           "name": "children",
@@ -18158,8 +18209,7 @@
             {
               "name": "id",
               "type": "string",
-              "description": "Unique within the list. Slint: a child names its group in `parent` by this id.",
-              "platforms": ["slint"]
+              "description": "Unique within the list. A child names its group in `parent` by this id."
             },
             {
               "name": "label",
@@ -18199,18 +18249,9 @@
               "description": "Key into the menu's panels prop. When set and a matching renderer exists, that renderer replaces the default child list as this item's (mega-menu) panel."
             },
             {
-              "name": "children",
-              "type": {
-                "list": "NavigationMenuItem"
-              },
-              "description": "Child links. A child that has its own children renders as a titled group.",
-              "platforms": ["web"]
-            },
-            {
               "name": "parent",
               "type": "string",
-              "description": "Slint: the `id` of the group this item belongs to, or empty for a top-level item. Web uses `children`.",
-              "platforms": ["slint"]
+              "description": "The `id` of the group this item belongs to, or empty for a top-level item."
             }
           ]
         }
@@ -18477,6 +18518,7 @@
           "default": "div",
           "description": "Element the root renders as.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "DOM tag; no meaning outside the DOM."
         },
         {
@@ -18595,6 +18637,7 @@
           "default": "div",
           "description": "Element the root renders as.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "DOM tag; no meaning outside the DOM."
         },
         {
@@ -18670,6 +18713,7 @@
           "default": "div",
           "description": "Element the root renders as.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "DOM tag; no meaning outside the DOM."
         },
         {
@@ -18745,6 +18789,7 @@
           "default": "div",
           "description": "Element the root renders as.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "DOM tag; no meaning outside the DOM."
         },
         {
@@ -18911,6 +18956,7 @@
           "description": "",
           "tsType": "never",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "A CSS style object: the root element is styled by the theme, so Slint has no equivalent."
         }
       ],
@@ -19378,6 +19424,7 @@
           "default": "div",
           "description": "Element the root renders as.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "DOM tag; no meaning outside the DOM."
         },
         {
@@ -19453,6 +19500,7 @@
           "default": "div",
           "description": "Element the root renders as.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "DOM tag; no meaning outside the DOM."
         },
         {
@@ -19583,17 +19631,13 @@
           "name": "contentPadding",
           "type": "length",
           "default": -1,
-          "description": "Padding of the panel, px. Negative uses the theme's padding for the size.",
-          "platforms": ["slint"],
-          "reason": "Slint-only: a host whose rows bring their own inset overrides the theme padding. The web panel is styled by the theme and class."
+          "description": "Padding of the panel, px. Negative uses the theme's padding for the size."
         },
         {
           "name": "contentSpacing",
           "type": "length",
           "default": -1,
-          "description": "Gap between the panel's children, px. Negative uses the theme's gap for the size.",
-          "platforms": ["slint"],
-          "reason": "Slint-only: a host whose rows bring their own gap overrides the theme gap. The web panel is styled by the theme and class."
+          "description": "Gap between the panel's children, px. Negative uses the theme's gap for the size."
         }
       ],
       "model": [],
@@ -20075,6 +20119,7 @@
           "default": "div",
           "description": "Element the root renders as.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "DOM tag; no meaning outside the DOM."
         },
         {
@@ -20150,6 +20195,7 @@
           "default": "div",
           "description": "Element the root renders as.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "DOM tag; no meaning outside the DOM."
         },
         {
@@ -20385,6 +20431,7 @@
           "default": "",
           "description": "Per-slot class overrides, merged over the theme.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "Object of class strings per slot; DOM only."
         },
         {
@@ -20393,6 +20440,7 @@
           "default": "",
           "description": "Extra classes on the root element.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "CSS class; DOM only."
         }
       ],
@@ -20461,6 +20509,7 @@
           "default": "div",
           "description": "Element the root renders as.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "DOM tag; no meaning outside the DOM."
         },
         {
@@ -20536,6 +20585,7 @@
           "default": "div",
           "description": "Element the root renders as.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "DOM tag; no meaning outside the DOM."
         },
         {
@@ -20628,6 +20678,7 @@
           "default": false,
           "description": "True while the menu is shown. Read-only.",
           "platforms": ["slint"],
+          "exempt": "readout",
           "reason": "Slint-only read state: the shell reads whether the quick menu is open."
         },
         {
@@ -20636,6 +20687,7 @@
           "default": false,
           "description": "True while the tooltip is shown. Read-only.",
           "platforms": ["slint"],
+          "exempt": "readout",
           "reason": "Slint-only read state: the shell and the tests read whether the tooltip is shown; Slint has no DOM to read it from."
         },
         {
@@ -20644,6 +20696,7 @@
           "default": 0,
           "description": "Window x of the trigger, px. Read-only, for the layout tests.",
           "platforms": ["slint"],
+          "exempt": "readout",
           "reason": "Slint-only read state: the layout tests place the menu from the trigger's window position; Slint has no element refs to read it from."
         },
         {
@@ -20652,6 +20705,7 @@
           "default": 0,
           "description": "Window y of the trigger, px. Read-only, for the layout tests.",
           "platforms": ["slint"],
+          "exempt": "readout",
           "reason": "Slint-only read state: the layout tests place the menu from the trigger's window position; Slint has no element refs to read it from."
         },
         {
@@ -20660,6 +20714,7 @@
           "default": null,
           "description": "Width of the trigger, px. Read-only, for the layout tests.",
           "platforms": ["slint"],
+          "exempt": "readout",
           "reason": "Slint-only read state: the layout tests read the trigger's size; Slint has no element refs to read it from."
         },
         {
@@ -20668,6 +20723,7 @@
           "default": null,
           "description": "Height of the trigger, px. Read-only, for the layout tests.",
           "platforms": ["slint"],
+          "exempt": "readout",
           "reason": "Slint-only read state: the layout tests read the trigger's size; Slint has no element refs to read it from."
         }
       ],
@@ -20798,6 +20854,7 @@
           "default": "figure",
           "description": "Element the root renders as.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "DOM tag; no meaning outside the DOM."
         },
         {
@@ -21036,6 +21093,7 @@
           "default": false,
           "description": "True while the component holds keyboard focus.",
           "platforms": ["slint"],
+          "exempt": "readout",
           "reason": "Slint has no element refs or DOM to read this state from; the Slint tests read it."
         }
       ],
@@ -21308,6 +21366,7 @@
           "default": "div",
           "description": "Element the root renders as.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "DOM tag; no meaning outside the DOM."
         },
         {
@@ -21619,6 +21678,7 @@
           "default": "",
           "description": "Per-slot class overrides, merged over the theme.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "Object of class strings per slot; DOM only."
         },
         {
@@ -21627,6 +21687,7 @@
           "default": "",
           "description": "Extra classes on the root element.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "CSS class; DOM only."
         }
       ],
@@ -21744,9 +21805,7 @@
           "name": "query",
           "type": "string",
           "default": "",
-          "description": "The text in the search field. Web reads it from the `updateQuery` event.",
-          "platforms": ["slint"],
-          "reason": "Slint has no event-only controlled state for the query; the field text is an in-out property."
+          "description": "The text in the search field. Web reads it from the `updateQuery` event."
         }
       ],
       "model": [
@@ -22127,24 +22186,18 @@
           "name": "clearable",
           "type": "bool",
           "default": false,
-          "platforms": ["slint"],
-          "reason": "Native trigger clear control; web clears through the form control.",
           "description": "Adds a clear control to the trigger and lets Backspace and Delete clear the value."
         },
         {
           "name": "maxVisible",
           "type": "number",
           "default": 8,
-          "platforms": ["slint"],
-          "reason": "Native menu scrolls after a row count; the web menu sizes itself.",
           "description": "Largest number of rows the menu shows before it scrolls."
         },
         {
           "name": "bottomLimit",
           "type": "number",
           "default": 0,
-          "platforms": ["slint"],
-          "reason": "Native popup has no flip; the menu opens above when there is no room below.",
           "description": "Window y the menu must stay above. 0 disables the flip."
         },
         {
@@ -22165,6 +22218,7 @@
           "default": null,
           "description": "True while the component holds keyboard focus.",
           "platforms": ["slint"],
+          "exempt": "readout",
           "reason": "Slint has no element refs or DOM to read this state from; the Slint tests read it."
         },
         {
@@ -22173,6 +22227,7 @@
           "default": -1,
           "description": "The row the keyboard highlights in the open menu, or -1.",
           "platforms": ["slint"],
+          "exempt": "readout",
           "reason": "Slint has no element refs or DOM to read this state from; the Slint tests read it."
         },
         {
@@ -22181,6 +22236,7 @@
           "default": false,
           "description": "True while the menu is shown.",
           "platforms": ["slint"],
+          "exempt": "readout",
           "reason": "Slint has no element refs or DOM to read this state from; the Slint tests read it."
         },
         {
@@ -22189,6 +22245,7 @@
           "default": null,
           "description": "The index of the chosen item, or -1.",
           "platforms": ["slint"],
+          "exempt": "readout",
           "reason": "Slint has no element refs or DOM to read this state from; the Slint tests read it."
         }
       ],
@@ -22216,30 +22273,22 @@
             {
               "name": "icon",
               "type": "icon",
-              "platforms": ["slint"],
-              "reason": "Native menu shows a per-item icon; the web item has none.",
               "description": "Icon shown before the label. In the trigger, replaces `leadingIcon` when this item is chosen."
             },
             {
               "name": "badge",
               "type": "string",
-              "platforms": ["slint"],
-              "reason": "Native menu draws initials where an icon would be (a project with no picture).",
               "description": "Initials drawn in a square where the icon would be. Empty means none."
             },
             {
               "name": "group",
               "type": "string",
-              "platforms": ["slint"],
-              "reason": "Native menu shows group headings; the web menu has none.",
               "description": "Group heading shown above the first item of each run with the same group."
             },
             {
               "name": "avatar",
               "type": "image",
               "default": "",
-              "platforms": ["slint"],
-              "reason": "Slint shows a runtime picture beside the label; the web item uses its own markup.",
               "description": "Picture shown before the label, round-cropped where it is drawn. Takes precedence over `icon` and `badge` when set. Empty means none."
             }
           ]
@@ -23077,6 +23126,7 @@
           "default": "div",
           "description": "Element the root renders as.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "DOM tag; no meaning outside the DOM."
         },
         {
@@ -23178,6 +23228,7 @@
           "default": [],
           "description": "The rows, by group. The app fills them from its keymap.",
           "platforms": ["slint"],
+          "exempt": "readout",
           "reason": "The web reads the rows from the global shortcuts store; Slint has no store, so the app passes its keymap rows."
         },
         {
@@ -23186,6 +23237,7 @@
           "default": "",
           "description": "Per-slot class overrides, merged over the theme.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "Object of class strings per slot; DOM only."
         },
         {
@@ -23194,6 +23246,7 @@
           "default": "",
           "description": "Extra classes on the root element.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "CSS class; DOM only."
         }
       ],
@@ -23340,6 +23393,7 @@
           "default": false,
           "description": "Whether the dialog is shown. Read-only: show() and close() change it.",
           "platforms": ["slint"],
+          "exempt": "readout",
           "reason": "Slint-only read state: the shell reads whether the dialog is shown to route the \"?\" key."
         },
         {
@@ -23348,6 +23402,7 @@
           "default": 0,
           "description": "Width of the window area the dialog covers. 0 means the window size from TooltipBounds, which the window root sets.",
           "platforms": ["slint"],
+          "exempt": "window",
           "reason": "Native popups are clipped to the window; the web covers the viewport."
         },
         {
@@ -23356,6 +23411,7 @@
           "default": 0,
           "description": "Height of the window area the dialog covers. 0 means the window size from TooltipBounds, which the window root sets.",
           "platforms": ["slint"],
+          "exempt": "window",
           "reason": "Native popups are clipped to the window; the web covers the viewport."
         }
       ],
@@ -23371,9 +23427,7 @@
             {
               "name": "alternatives",
               "type": "[[string]]",
-              "default": [],
-              "platforms": ["web"],
-              "reason": "The Slint component has the nested list [[string]], which the spec type language cannot write yet."
+              "default": []
             }
           ]
         },
@@ -23586,6 +23640,7 @@
           "default": false,
           "description": "True while the project list of the switcher is open. Read-only.",
           "platforms": ["slint"],
+          "exempt": "readout",
           "reason": "Slint-only read state: the shell reads whether the project list is open, so Back closes it first."
         },
         {
@@ -23600,6 +23655,7 @@
           "default": null,
           "description": "The width of a page row in the list.",
           "platforms": ["slint"],
+          "exempt": "readout",
           "reason": "A readout for Slint tests."
         },
         {
@@ -23608,6 +23664,7 @@
           "default": null,
           "description": "How far the list is scrolled, 0 at the top.",
           "platforms": ["slint"],
+          "exempt": "readout",
           "reason": "A readout for Slint callers; the web reads the scrolling element itself."
         },
         {
@@ -23616,6 +23673,7 @@
           "default": null,
           "description": "How far the list can scroll, 0 when every row fits.",
           "platforms": ["slint"],
+          "exempt": "readout",
           "reason": "A readout for Slint callers; the web reads the scrolling element itself."
         }
       ],
@@ -23655,8 +23713,7 @@
             {
               "name": "href",
               "type": "string",
-              "platforms": ["web"],
-              "description": "Link target. Web only: on Slint the app routes from `activated(index)`."
+              "description": "Link target. On Slint the row navigates there before `activated` is reported."
             },
             {
               "name": "icon",
@@ -23674,14 +23731,6 @@
               "name": "active",
               "type": "bool",
               "description": "Marks the item as the current page."
-            },
-            {
-              "name": "children",
-              "type": {
-                "list": "SidebarItem"
-              },
-              "platforms": ["web"],
-              "description": "Child items. Web only: Slint cannot recurse through a struct, so on Slint the children follow the item in the flat list, one `depth` deeper."
             },
             {
               "name": "open",
@@ -24178,6 +24227,7 @@
           "default": 0,
           "description": "Width of the window the panel covers. 0 uses the window size.",
           "platforms": ["slint"],
+          "exempt": "window",
           "reason": "Slint window clipping: the popup covers the window, so it needs its size. The web fills the viewport."
         },
         {
@@ -24186,6 +24236,7 @@
           "default": 0,
           "description": "Height of the window the panel covers. 0 uses the window size.",
           "platforms": ["slint"],
+          "exempt": "window",
           "reason": "Slint window clipping, as hostWidth."
         },
         {
@@ -24194,6 +24245,7 @@
           "default": false,
           "description": "True while an overlay opened over this panel (a row menu) is open. Android Back then goes to that overlay (`backToChild`), not to the panel.",
           "platforms": ["slint"],
+          "exempt": "window",
           "reason": "Android Back is a Slint key. The web closes the topmost overlay on Escape."
         },
         {
@@ -24202,6 +24254,7 @@
           "default": true,
           "description": "Renders into a portal.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "DOM portal."
         },
         {
@@ -24210,6 +24263,7 @@
           "default": true,
           "description": "Removes the panel from the DOM while closed.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "DOM detail."
         }
       ],
@@ -24500,6 +24554,7 @@
           "default": false,
           "description": "True while the component holds keyboard focus.",
           "platforms": ["slint"],
+          "exempt": "readout",
           "reason": "Slint has no element refs or DOM to read this state from; the Slint tests read it."
         }
       ],
@@ -24629,6 +24684,7 @@
           "default": "",
           "description": "Per-slot class overrides, merged over the theme.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "Object of class strings per slot; DOM only."
         },
         {
@@ -24637,6 +24693,7 @@
           "default": "",
           "description": "Extra classes on the root element.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "CSS class; DOM only."
         }
       ],
@@ -24873,6 +24930,7 @@
           "default": null,
           "description": "Panel sizes.",
           "platforms": ["slint"],
+          "exempt": "readout",
           "reason": "Slint callers read this from the element; the web passes it in the slot context."
         },
         {
@@ -24881,6 +24939,7 @@
           "default": null,
           "description": "Panel start positions.",
           "platforms": ["slint"],
+          "exempt": "readout",
           "reason": "Slint callers read this from the element; the web passes it in the slot context."
         },
         {
@@ -24889,6 +24948,7 @@
           "default": null,
           "description": "Panel sizes as percentages.",
           "platforms": ["slint"],
+          "exempt": "readout",
           "reason": "Slint callers read this from the element; the web passes it in the slot context."
         },
         {
@@ -24897,6 +24957,7 @@
           "default": null,
           "description": "Which panels are collapsed.",
           "platforms": ["slint"],
+          "exempt": "readout",
           "reason": "Slint callers read this from the element; the web passes it in the slot context."
         },
         {
@@ -24905,6 +24966,7 @@
           "default": null,
           "description": "True while a handle is dragged.",
           "platforms": ["slint"],
+          "exempt": "readout",
           "reason": "Slint callers read this from the element; the web passes it in the slot context."
         }
       ],
@@ -25089,6 +25151,7 @@
           "default": "div",
           "description": "Element the root renders as.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "DOM tag; no meaning outside the DOM."
         },
         {
@@ -25688,6 +25751,7 @@
           "description": "The root element owns its styling; `style` is not accepted.",
           "tsType": "never",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "A CSS style object: the root element is styled by the theme, so Slint has no equivalent."
         }
       ],
@@ -25935,6 +25999,7 @@
           "default": false,
           "description": "True while the component holds keyboard focus.",
           "platforms": ["slint"],
+          "exempt": "readout",
           "reason": "Slint has no element refs or DOM to read this state from; the Slint tests read it."
         }
       ],
@@ -25942,8 +26007,7 @@
       "slots": [
         {
           "name": "children",
-          "description": "Label text, used when `label` is omitted.",
-          "platforms": ["web"]
+          "description": "Label text, used when `label` is omitted."
         }
       ],
       "events": [
@@ -26230,6 +26294,7 @@
           "default": 0,
           "description": "Width of all the tabs laid end to end, px. Read-only.",
           "platforms": ["slint"],
+          "exempt": "readout",
           "reason": "Slint-only read state: the shell sizes the strip's row from it; Slint has no element refs to measure the tabs from."
         },
         {
@@ -26238,6 +26303,7 @@
           "default": null,
           "description": "Width of an unpinned tab, px (four control heights). Read-only.",
           "platforms": ["slint"],
+          "exempt": "readout",
           "reason": "Slint-only read state: the tests and the tile drop read the tab width; Slint has no element refs to measure it from."
         },
         {
@@ -26246,6 +26312,7 @@
           "default": null,
           "description": "Width of a pinned tab, px (one control height). Read-only.",
           "platforms": ["slint"],
+          "exempt": "readout",
           "reason": "Slint-only read state: the tests and the tile drop read the pinned width; Slint has no element refs to measure it from."
         },
         {
@@ -26254,6 +26321,7 @@
           "default": -1,
           "description": "The tab the pinned tooltip shows for, or -1 for none. Read-only.",
           "platforms": ["slint"],
+          "exempt": "readout",
           "reason": "Slint-only read state: the shell reads which pinned tab shows its tooltip; the web reads it from its tooltip state."
         },
         {
@@ -26262,6 +26330,7 @@
           "default": 0,
           "description": "Test hook: a change makes the strip report the tab 0 tooltip, as a hover over the pinned tab does.",
           "platforms": ["slint"],
+          "exempt": "readout",
           "reason": "Test-only hook that stands in for a pointer hover, which the markup tests cannot send."
         }
       ],
@@ -26706,6 +26775,7 @@
           "default": "",
           "description": "Imperative API.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "Web only: an imperative handle has no Slint equivalent."
         },
         {
@@ -26714,6 +26784,7 @@
           "default": null,
           "description": "The rows in display order, for the `rows` slot: a row's index into `data`, or -2 - n for the group header of `groupValues[n]`. Read-only.",
           "platforms": ["slint"],
+          "exempt": "readout",
           "reason": "Slint has no render-function slot context: the caller reads the rows from the Table element, and the web gives them as the `visibleRows` context of the slot."
         },
         {
@@ -26722,15 +26793,14 @@
           "default": null,
           "description": "The visible columns in display order, as indices into `columns`, for the `rows` slot. Read-only.",
           "platforms": ["slint"],
+          "exempt": "readout",
           "reason": "Slint has no render-function slot context: the caller reads the columns from the Table element (the web gives them as the `columns` context of the slot)."
         },
         {
           "name": "columnWidths",
           "type": "[length]",
           "default": null,
-          "description": "Width of each visible column, in display order (see `visibleColumns`). Read-only.",
-          "platforms": ["slint"],
-          "reason": "Web's HTML table aligns its own columns, so the web has no column widths to give the `rows` slot."
+          "description": "Width of each visible column, in display order (see `visibleColumns`). Read-only. Web: the `rows` slot's `columnWidths` context, measured from the header cells."
         },
         {
           "name": "groupValues",
@@ -26738,6 +26808,7 @@
           "default": null,
           "description": "Value of each group, in the order the group headers are drawn (see `visibleRows`). Read-only.",
           "platforms": ["slint"],
+          "exempt": "readout",
           "reason": "Slint has no render-function slot context: the caller reads the group values from the Table element (the web gives the group in the `visibleRows` context)."
         },
         {
@@ -26746,6 +26817,7 @@
           "default": null,
           "description": "Row count of each group, in the order of `groupValues`. Read-only.",
           "platforms": ["slint"],
+          "exempt": "readout",
           "reason": "Slint has no render-function slot context: the caller reads the group counts from the Table element (the web gives the group in the `visibleRows` context)."
         }
       ],
@@ -27875,6 +27947,7 @@
           "default": true,
           "description": "Removes inactive panels from the DOM.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "DOM detail; Slint builds only the active panel."
         },
         {
@@ -28222,6 +28295,7 @@
           "default": 0,
           "description": "UTF-8 byte offset of the caret. Read-only on Slint, for composer toolbars.",
           "platforms": ["slint"],
+          "exempt": "readout",
           "reason": "The mail composer's format buttons read the caret and the selection; web selection goes through the DOM."
         },
         {
@@ -28230,6 +28304,7 @@
           "default": 0,
           "description": "UTF-8 byte offset of the selection anchor. Read-only on Slint; equal to cursorOffset when nothing is selected.",
           "platforms": ["slint"],
+          "exempt": "readout",
           "reason": "Read with cursorOffset by the mail composer's format buttons."
         },
         {
@@ -28238,6 +28313,7 @@
           "default": null,
           "description": "Number of text rows currently shown.",
           "platforms": ["slint"],
+          "exempt": "readout",
           "reason": "Slint has no DOM to read this state from."
         }
       ],
@@ -28635,6 +28711,7 @@
           "default": null,
           "description": "Index of the active item, -1 for none.",
           "platforms": ["slint"],
+          "exempt": "readout",
           "reason": "Slint callers read this from the element; the web passes it in the slot context."
         }
       ],
@@ -28942,6 +29019,7 @@
           "default": false,
           "description": "Marks the newest toast: focus-newest moves focus to it.",
           "platforms": ["slint"],
+          "exempt": "window",
           "reason": "Set by the Toaster on its newest toast. The web Toaster focuses that toast through the DOM, so the prop has no web meaning."
         },
         {
@@ -28950,6 +29028,7 @@
           "default": 0,
           "description": "Counted up by the Toaster to move focus to this toast.",
           "platforms": ["slint"],
+          "exempt": "window",
           "reason": "Slint has no element refs to call a function on a toast from its Toaster, so the Toaster bumps this counter. The web Toaster uses the DOM."
         }
       ],
@@ -29538,6 +29617,7 @@
           "default": "div",
           "description": "Element the root renders as.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "DOM tag; no meaning outside the DOM."
         },
         {
@@ -29663,6 +29743,7 @@
           "default": {},
           "description": "Extra attributes per row, such as drag handlers.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "DOM attributes; native drag uses the row-drop callbacks in phase 6."
         },
         {
@@ -29930,6 +30011,7 @@
           "default": "div",
           "description": "Element the root renders as.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "DOM tag; no meaning outside the DOM."
         },
         {
@@ -30224,6 +30306,7 @@
           "default": "div",
           "description": "Element the root renders as.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "DOM tag; no meaning outside the DOM."
         },
         {
@@ -30299,6 +30382,7 @@
           "default": "div",
           "description": "Element the root renders as.",
           "platforms": ["web"],
+          "exempt": "dom",
           "reason": "DOM tag; no meaning outside the DOM."
         },
         {

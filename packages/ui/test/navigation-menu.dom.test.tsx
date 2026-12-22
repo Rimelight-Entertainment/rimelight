@@ -29,11 +29,8 @@ afterEach(() => {
 
 const items = [
   { label: "Home", href: "/" },
-  {
-    label: "Docs",
-    panel: "docs",
-    children: [{ label: "Guide", href: "/docs/guide", description: "Read it" }],
-  },
+  { id: "docs", label: "Docs", panel: "docs" },
+  { label: "Guide", href: "/docs/guide", description: "Read it", parent: "docs" },
 ];
 
 describe("RLNavigationMenu", () => {
@@ -63,7 +60,10 @@ describe("RLNavigationMenu", () => {
   it("uses the generic panelSlot for items with children and no keyed panel", () => {
     const root = mount(() => (
       <RLNavigationMenu
-        items={[{ label: "Docs", children: [{ label: "Guide" }] }]}
+        items={[
+          { id: "docs", label: "Docs" },
+          { label: "Guide", parent: "docs" },
+        ]}
         panelSlot={() => <span>Generic panel</span>}
       />
     ));
@@ -72,7 +72,12 @@ describe("RLNavigationMenu", () => {
 
   it("renders the default panel links for children when no panel renderer exists", () => {
     const root = mount(() => (
-      <RLNavigationMenu items={[{ label: "Docs", children: [{ label: "Guide", href: "/g" }] }]} />
+      <RLNavigationMenu
+        items={[
+          { id: "docs", label: "Docs" },
+          { label: "Guide", href: "/g", parent: "docs" },
+        ]}
+      />
     ));
     expect(root.querySelector("[data-slot='panel'] a")?.getAttribute("href")).toBe("/g");
   });

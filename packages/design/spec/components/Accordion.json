@@ -60,6 +60,7 @@
       "default": true,
       "description": "Removes closed content from the DOM.",
       "platforms": ["web"],
+      "exempt": "dom",
       "reason": "DOM detail; Slint builds only open content."
     },
     {
@@ -68,6 +69,7 @@
       "default": "",
       "description": "Native group name for the details elements.",
       "platforms": ["web"],
+      "exempt": "dom",
       "reason": "DOM detail; native has no details element."
     }
   ],

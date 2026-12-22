@@ -157,9 +157,9 @@ describe("RLConfirm", () => {
       expect(attr(content, "aria-describedby")).toBe(descId);
     });
 
-    it("forwards kebab-case aria-label to the dialog", () => {
+    it("forwards ariaLabel to the dialog", () => {
       const html = render(() => (
-        <RLConfirm open portal={false} title="Delete" aria-label="Delete confirmation" />
+        <RLConfirm open portal={false} title="Delete" ariaLabel="Delete confirmation" />
       ));
 
       expect(attr(slotTag(html, "content"), "aria-label")).toBe("Delete confirmation");

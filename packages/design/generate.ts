@@ -1,4 +1,4 @@
-// Design token generator. Reads tokens.json (DTCG format, see SCHEMA.md) and writes the generated outputs.
+﻿// Design token generator. Reads tokens.json (DTCG format, see SCHEMA.md) and writes the generated outputs.
 //
 // Usage:
 //   node generate.ts                       write all outputs next to this file
@@ -2555,7 +2555,7 @@ function specSlintFiles(
         for (const raw of m.fields)
           for (const n of specTypeNames(specField(raw).type))
             for (const dep of models)
-              if (dep !== m && dep.name === n.replace(/[\[\]]/g, "")) visit(dep);
+              if (dep !== m && dep.name === n.replace(/[[\]]/g, "")) visit(dep);
         ordered.push(m);
       };
       for (const m of models) visit(m);
@@ -4922,7 +4922,36 @@ function formatOutputs(files: Map<string, string>): Map<string, string> {
   }
 }
 
+// An entry on one platform only is a parity gap unless it is exempt: `exempt` says why the other platform can never have
+// it, and `reason` gives the detail. Exempt entries are left out of parity counts.
+const EXEMPT = ["dom", "readout", "window"];
+
+function oneSided(specDir: string): string[] {
+  const out: string[] = [];
+  const dir = join(specDir, "components");
+  for (const file of readdirSync(dir)) {
+    const c = JSON.parse(readFileSync(join(dir, file), "utf8"));
+    const fields = (c.model ?? []).flatMap((m: any) =>
+      (m.fields ?? []).map((f: any) =>
+        Array.isArray(f) ? f : { ...f, name: `${m.name}.${f.name}` },
+      ),
+    );
+    for (const e of [...(c.props ?? []), ...(c.slots ?? []), ...(c.events ?? []), ...fields]) {
+      if (e?.platforms?.length === 1 && !(EXEMPT.includes(e.exempt) && e.reason))
+        out.push(`${c.name}.${e.name} (${e.platforms[0]} only)`);
+    }
+  }
+  return out;
+}
+
 function main(): void {
+  const gaps = oneSided(join(HERE, "spec"));
+  if (gaps.length > 0) {
+    console.error(
+      `parity: ${gaps.length} one-sided entries without an exemption:\n  ${gaps.join("\n  ")}`,
+    );
+    process.exitCode = 1;
+  }
   const args = parseArgs(process.argv.slice(2));
   const text = readFileSync(args.source, "utf8");
   const { files, checks } = generate(text, args.source);

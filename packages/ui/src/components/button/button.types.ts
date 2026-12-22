@@ -241,7 +241,6 @@ export interface ButtonProps {
   trailing?: boolean | undefined;
   /**
    * Hides the external-link icon of an external `href`.
-   * Web only: External link hint is a web convention; native buttons do not open links in a browser.
    * @default false
    */
   noExternalIcon?: boolean | undefined;

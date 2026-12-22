@@ -1,4 +1,4 @@
-import type {
+﻿import type {
   RLTableProps,
   TableApi,
   TableColumn,
@@ -49,11 +49,13 @@ function getNestedValue(obj: AnyData, key: string): any {
 }
 
 // Formats a cell value as text. Objects are serialized rather than rendered as "[object Object]".
-function cellText(value: unknown): string {
-  if (value === undefined || value === null) return "";
+/** Text of a cell value: primitives as written, objects serialized, empty for null and undefined. */
+function textOf(value: unknown): string {
   if (typeof value === "string") return value;
-  if (typeof value === "object") return JSON.stringify(value);
-  return String(value);
+  if (typeof value === "number" || typeof value === "boolean" || typeof value === "bigint")
+    return String(value);
+  if (typeof value === "object" && value !== null) return JSON.stringify(value);
+  return "";
 }
 
 function capitalize(text: string): string {
@@ -74,7 +76,7 @@ function compareValues(a: unknown, b: unknown): number {
   if (a instanceof Date && b instanceof Date) return a.getTime() - b.getTime();
   const na = Number(a);
   const nb = Number(b);
-  return !isNaN(na) && !isNaN(nb) ? na - nb : String(a).localeCompare(String(b));
+  return !isNaN(na) && !isNaN(nb) ? na - nb : textOf(a).localeCompare(textOf(b));
 }
 
 /** The numbers of a list of values (numbers and numeric strings). */
@@ -206,7 +208,7 @@ export const RLTable = <T extends object = TableDataRow>(props: RLTableProps<T>)
   let tableElementRef: HTMLTableElement | null = null;
   let containerRef: HTMLDivElement | null = null;
 
-  // ─── State: each value is the prop when set, else the table's own copy ─────
+  // â”€â”€â”€ State: each value is the prop when set, else the table's own copy â”€â”€â”€â”€â”€
   const [sorting, setSortingState] = controlled<TableSort[]>(() => props.sorting, []);
   const [search, setSearchState] = controlled<string>(() => props.search, "");
   const [selected, setSelectedState] = controlled<string[]>(() => props.selected, []);
@@ -255,7 +257,7 @@ export const RLTable = <T extends object = TableDataRow>(props: RLTableProps<T>)
   const [resizingColId, setResizingColId] = createSignal<string | null>(null);
   let anchorRowId: string | null = null;
 
-  // ─── Columns ────────────────────────────────────────────────────────────────
+  // â”€â”€â”€ Columns â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   const colId = (col: TableColumn): string => col.id || col.field || "";
   const colField = (col: TableColumn): string => col.field || col.id || "";
 
@@ -323,7 +325,7 @@ export const RLTable = <T extends object = TableDataRow>(props: RLTableProps<T>)
     return { left, right };
   });
 
-  // ─── Rows ───────────────────────────────────────────────────────────────────
+  // â”€â”€â”€ Rows â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   const rowIdOf = (row: T, index: number): string => {
     const id = (row as TableDataRow).id;
     return id !== undefined && id !== null && id !== "" ? String(id) : String(index);
@@ -356,7 +358,7 @@ export const RLTable = <T extends object = TableDataRow>(props: RLTableProps<T>)
       const col = findColumn(filter.column);
       const field = col ? colField(col) : filter.column;
       list = list.filter((e) =>
-        cellText(getNestedValue(e.row as AnyData, field))
+        textOf(getNestedValue(e.row as AnyData, field))
           .toLowerCase()
           .includes(value),
       );
@@ -388,7 +390,7 @@ export const RLTable = <T extends object = TableDataRow>(props: RLTableProps<T>)
     });
   });
 
-  // ─── Grouping: one level per `grouping` id, nested by depth ─────────────────
+  // â”€â”€â”€ Grouping: one level per `grouping` id, nested by depth â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   // A collapsed group keeps its header (with its full row count) and hides its rows and sub-groups.
   function groupEntries(
     list: Entry<T>[],
@@ -405,7 +407,7 @@ export const RLTable = <T extends object = TableDataRow>(props: RLTableProps<T>)
     const field = col ? colField(col) : colKey;
     const groupMap = new Map<string, Entry<T>[]>();
     for (const entry of list) {
-      const val = cellText(getNestedValue(entry.row as AnyData, field));
+      const val = textOf(getNestedValue(entry.row as AnyData, field));
       const bucket = groupMap.get(val);
       if (bucket) bucket.push(entry);
       else groupMap.set(val, [entry]);
@@ -433,7 +435,7 @@ export const RLTable = <T extends object = TableDataRow>(props: RLTableProps<T>)
     return groupEntries(sorted, grp, collapsedGroups());
   });
 
-  // ─── Row pinning ────────────────────────────────────────────────────────────
+  // â”€â”€â”€ Row pinning â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   const pinnedItems = createMemo<Item<T>[]>(() => {
     const items = groupedItems();
     const pin = rowPinning();
@@ -455,7 +457,7 @@ export const RLTable = <T extends object = TableDataRow>(props: RLTableProps<T>)
     return [...topItems, ...midItems, ...botItems];
   });
 
-  // ─── Pagination: a page size of 0 (or unset) shows every row ────────────────
+  // â”€â”€â”€ Pagination: a page size of 0 (or unset) shows every row â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   const paginatedItems = createMemo<Item<T>[]>(() => {
     const items = pinnedItems();
     const pag = pagination();
@@ -502,7 +504,7 @@ export const RLTable = <T extends object = TableDataRow>(props: RLTableProps<T>)
     ),
   );
 
-  // ─── Virtualization ─────────────────────────────────────────────────────────
+  // â”€â”€â”€ Virtualization â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   const [scrollTop, setScrollTop] = createSignal(0);
 
   const virtualizedView = createMemo(() => {
@@ -531,20 +533,51 @@ export const RLTable = <T extends object = TableDataRow>(props: RLTableProps<T>)
     },
   );
 
+  // The drawn width of each column, by column id, read from the header cells. The web table lays its columns out
+  // itself, so these are measured; a column not measured yet falls back to its declared width.
+  const [measuredWidths, setMeasuredWidths] = createSignal<Record<string, number>>({});
+  const measureColumns = () => {
+    if (!tableElementRef) return;
+    const next: Record<string, number> = {};
+    tableElementRef.querySelectorAll<HTMLElement>("thead th[data-col-id]").forEach((th) => {
+      next[th.dataset["colId"] ?? ""] = th.offsetWidth;
+    });
+    setMeasuredWidths(next);
+  };
+  createEffect(
+    () => orderedColumnIds().join("\u0000") + "|" + hiddenColumns().join("\u0000"),
+    () => queueMicrotask(measureColumns),
+  );
+
+  // The `rows` slot's `columnWidths`: the width of each visible column, in display order (Slint's readout).
+  const columnWidths = createMemo((): number[] => {
+    const measured = measuredWidths();
+    return visibleColumns().map(
+      (col) =>
+        measured[colId(col)] ?? (col.width && col.width > 0 ? col.width : DEFAULT_COLUMN_WIDTH),
+    );
+  });
+
   // Unconditional on purpose. Solid's server onSettled only reserves a hydration child id
   // (it never runs the callback), and the client onSettled also reserves one. Calling it
   // only on the client desyncs ids and causes "Hydration key miss" after the table root.
   onSettled(() => {
-    if (props.virtualize && containerRef) {
-      const scrollEl = containerRef;
-      const handleScroll = () => setScrollTop(scrollEl.scrollTop);
-      scrollEl.addEventListener("scroll", handleScroll, { passive: true });
-      return () => scrollEl.removeEventListener("scroll", handleScroll);
-    }
-    return undefined;
+    measureColumns();
+    const observer = new ResizeObserver(measureColumns);
+    if (tableElementRef) observer.observe(tableElementRef);
+
+    const scrollEl = props.virtualize ? containerRef : undefined;
+    const handleScroll = () => {
+      if (scrollEl) setScrollTop(scrollEl.scrollTop);
+    };
+    scrollEl?.addEventListener("scroll", handleScroll, { passive: true });
+    return () => {
+      observer.disconnect();
+      scrollEl?.removeEventListener("scroll", handleScroll);
+    };
   });
 
-  // ─── Sorting, selection, search, filters ────────────────────────────────────
+  // â”€â”€â”€ Sorting, selection, search, filters â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   // A click on a group header collapses or expands that group (its value is the key), and reports the new list.
   const toggleGroup = (value: string) => {
     const current = collapsedGroups();
@@ -558,7 +591,7 @@ export const RLTable = <T extends object = TableDataRow>(props: RLTableProps<T>)
     props.onUpdateSorting?.(next);
   };
 
-  /** Header click: none → ascending → descending → none. Shift adds or advances a key. */
+  /** Header click: none â†’ ascending â†’ descending â†’ none. Shift adds or advances a key. */
   const toggleSort = (id: string, multi: boolean) => {
     const current = sorting();
     const existing = current.find((s) => s.column === id);
@@ -635,7 +668,7 @@ export const RLTable = <T extends object = TableDataRow>(props: RLTableProps<T>)
     props.onUpdateColumnFilters?.(next);
   };
 
-  // ─── Visibility, pinning, order, sizing, pagination ─────────────────────────
+  // â”€â”€â”€ Visibility, pinning, order, sizing, pagination â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   const setColumnVisibility = (id: string, visible: boolean) => {
     if (findColumn(id)?.hideable === false) return;
     const hidden = new Set(hiddenColumns());
@@ -672,7 +705,7 @@ export const RLTable = <T extends object = TableDataRow>(props: RLTableProps<T>)
     props.onUpdatePagination?.(next ?? { pageIndex: 0, pageSize: 0 });
   };
 
-  // ─── Editing ────────────────────────────────────────────────────────────────
+  // â”€â”€â”€ Editing â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   const editingCell = (): TableEditingCellState => {
     const ref = editingCellRef();
     return ref.rowId ? { rowId: ref.rowId, columnId: ref.columnId ?? "" } : null;
@@ -696,7 +729,7 @@ export const RLTable = <T extends object = TableDataRow>(props: RLTableProps<T>)
     setCellEditing(rowId, columnId, false);
   };
 
-  // ─── Column resizing ────────────────────────────────────────────────────────
+  // â”€â”€â”€ Column resizing â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   const startResize = (e: PointerEvent, col: TableColumn) => {
     e.preventDefault();
     e.stopPropagation();
@@ -722,7 +755,7 @@ export const RLTable = <T extends object = TableDataRow>(props: RLTableProps<T>)
     window.addEventListener("pointerup", onPointerUp);
   };
 
-  // ─── Export ─────────────────────────────────────────────────────────────────
+  // â”€â”€â”€ Export â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   const exportColumns = (options?: TableExportOptions) =>
     visibleColumns().filter((col) => {
       if (options?.columns && options.columns.length > 0)
@@ -751,7 +784,7 @@ export const RLTable = <T extends object = TableDataRow>(props: RLTableProps<T>)
   const exportToCsv = (options?: TableExportOptions): string => {
     const cols = exportColumns(options);
     const escapeCsv = (val: unknown): string => {
-      const str = cellText(val);
+      const str = textOf(val);
       if (str.includes(",") || str.includes('"') || str.includes("\n") || str.includes("\r")) {
         return `"${str.replace(/"/g, '""')}"`;
       }
@@ -795,7 +828,7 @@ export const RLTable = <T extends object = TableDataRow>(props: RLTableProps<T>)
     else exportToJson({ filename });
   };
 
-  // ─── Footer ─────────────────────────────────────────────────────────────────
+  // â”€â”€â”€ Footer â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   const footerValue = (col: TableColumn): string => {
     if (col.footer) return col.footer;
     const kind = col.aggregation ?? "none";
@@ -804,7 +837,7 @@ export const RLTable = <T extends object = TableDataRow>(props: RLTableProps<T>)
     return aggregate(kind, values);
   };
 
-  // ─── Imperative API ─────────────────────────────────────────────────────────
+  // â”€â”€â”€ Imperative API â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   const tableApi: TableApi<T> = {
     get tableRef() {
       return tableElementRef;
@@ -896,7 +929,7 @@ export const RLTable = <T extends object = TableDataRow>(props: RLTableProps<T>)
     props.onApi(tableApi);
   }
 
-  // ─── Theme ──────────────────────────────────────────────────────────────────
+  // â”€â”€â”€ Theme â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   const stickyVariant = (): boolean | "header" | "footer" => {
     switch (props.sticky) {
       case "header":
@@ -1015,7 +1048,7 @@ export const RLTable = <T extends object = TableDataRow>(props: RLTableProps<T>)
       class={classes().search}
       data-slot="editor"
       aria-label={`${uiT("table.edit")} ${id}`}
-      value={cellText(value)}
+      value={textOf(value)}
       ref={(el: HTMLInputElement) => queueMicrotask(() => el.focus())}
       onClick={(e: MouseEvent) => e.stopPropagation()}
       onKeyDown={(e: KeyboardEvent) => {
@@ -1045,8 +1078,8 @@ export const RLTable = <T extends object = TableDataRow>(props: RLTableProps<T>)
       content = renderEditor(entry, id, value);
     } else {
       content = (
-        <Show when={value !== undefined && value !== null} fallback="—">
-          <span class={classes().cellText}>{cellText(value)}</span>
+        <Show when={value !== undefined && value !== null} fallback="â€”">
+          <span class={classes().cellText}>{textOf(value)}</span>
         </Show>
       );
     }
@@ -1314,7 +1347,7 @@ export const RLTable = <T extends object = TableDataRow>(props: RLTableProps<T>)
             </caption>
           </Show>
 
-          {/* ── thead ── */}
+          {/* â”€â”€ thead â”€â”€ */}
           <Show when={visibleColumns().length > 0}>
             <thead class={classes().thead} data-slot="thead">
               <tr class={classes().tr} data-slot="tr">
@@ -1488,7 +1521,7 @@ export const RLTable = <T extends object = TableDataRow>(props: RLTableProps<T>)
             </thead>
           </Show>
 
-          {/* ── tbody ── */}
+          {/* â”€â”€ tbody â”€â”€ */}
           <tbody class={classes().tbody} data-slot="tbody">
             {renderSlot(slots.bodyTopSlot(), { table: tableApi })}
 
@@ -1716,6 +1749,7 @@ export const RLTable = <T extends object = TableDataRow>(props: RLTableProps<T>)
                   {slots.rowsSlot()?.({
                     visibleRows: visibleRows(),
                     columns: visibleColumns(),
+                    columnWidths: columnWidths(),
                     table: tableApi,
                   })}
                 </Show>
@@ -1725,7 +1759,7 @@ export const RLTable = <T extends object = TableDataRow>(props: RLTableProps<T>)
             {renderSlot(slots.bodyBottomSlot(), { table: tableApi })}
           </tbody>
 
-          {/* ── tfoot ── */}
+          {/* â”€â”€ tfoot â”€â”€ */}
           <Show when={hasFooter()}>
             <tfoot class={classes().tfoot} data-slot="tfoot">
               <tr class={classes().tr} data-slot="tr">

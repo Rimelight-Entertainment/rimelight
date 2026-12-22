@@ -154,6 +154,7 @@
       "default": false,
       "description": "True while the project list of the switcher is open. Read-only.",
       "platforms": ["slint"],
+      "exempt": "readout",
       "reason": "Slint-only read state: the shell reads whether the project list is open, so Back closes it first."
     },
     {
@@ -168,6 +169,7 @@
       "default": null,
       "description": "The width of a page row in the list.",
       "platforms": ["slint"],
+      "exempt": "readout",
       "reason": "A readout for Slint tests."
     },
     {
@@ -176,6 +178,7 @@
       "default": null,
       "description": "How far the list is scrolled, 0 at the top.",
       "platforms": ["slint"],
+      "exempt": "readout",
       "reason": "A readout for Slint callers; the web reads the scrolling element itself."
     },
     {
@@ -184,6 +187,7 @@
       "default": null,
       "description": "How far the list can scroll, 0 when every row fits.",
       "platforms": ["slint"],
+      "exempt": "readout",
       "reason": "A readout for Slint callers; the web reads the scrolling element itself."
     }
   ],
@@ -223,8 +227,7 @@
         {
           "name": "href",
           "type": "string",
-          "platforms": ["web"],
-          "description": "Link target. Web only: on Slint the app routes from `activated(index)`."
+          "description": "Link target. On Slint the row navigates there before `activated` is reported."
         },
         {
           "name": "icon",
@@ -242,14 +245,6 @@
           "name": "active",
           "type": "bool",
           "description": "Marks the item as the current page."
-        },
-        {
-          "name": "children",
-          "type": {
-            "list": "SidebarItem"
-          },
-          "platforms": ["web"],
-          "description": "Child items. Web only: Slint cannot recurse through a struct, so on Slint the children follow the item in the flat list, one `depth` deeper."
         },
         {
           "name": "open",

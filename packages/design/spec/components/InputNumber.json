@@ -94,6 +94,7 @@
       "default": null,
       "description": "True while the component holds keyboard focus.",
       "platforms": ["slint"],
+      "exempt": "readout",
       "reason": "Slint has no element refs or DOM to read this state from; the Slint tests read it."
     },
     {
@@ -102,6 +103,7 @@
       "default": null,
       "description": "The text shown in the field, as the user sees it.",
       "platforms": ["slint"],
+      "exempt": "readout",
       "reason": "Slint has no element refs or DOM to read this state from; the Slint tests read it."
     }
   ],

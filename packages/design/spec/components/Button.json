@@ -237,9 +237,7 @@
       "name": "noExternalIcon",
       "type": "bool",
       "default": false,
-      "description": "Hides the external-link icon of an external `href`.",
-      "platforms": ["web"],
-      "reason": "External link hint is a web convention; native buttons do not open links in a browser."
+      "description": "Hides the external-link icon of an external `href`."
     },
     {
       "name": "noRel",
@@ -255,6 +253,7 @@
       "default": "",
       "description": "Extra CSS classes applied while `active`.",
       "platforms": ["web"],
+      "exempt": "dom",
       "reason": "CSS class; native styling comes from the theme."
     },
     {
@@ -263,6 +262,7 @@
       "default": "",
       "description": "Extra CSS classes applied while not `active`.",
       "platforms": ["web"],
+      "exempt": "dom",
       "reason": "CSS class; native styling comes from the theme."
     },
     {
@@ -291,6 +291,7 @@
       "default": "button",
       "description": "Element the root renders as.",
       "platforms": ["web"],
+      "exempt": "dom",
       "reason": "DOM tag; no meaning outside the DOM."
     }
   ],

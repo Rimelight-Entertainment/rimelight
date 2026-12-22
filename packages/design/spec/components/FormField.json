@@ -62,9 +62,7 @@
       "name": "invalid",
       "type": "bool",
       "default": false,
-      "description": "Slint only, an output. True while `error` is set; the caller ORs it with its own flag for the child control (`invalid: field.invalid || own-flag`).",
-      "platforms": ["slint"],
-      "reason": "Slint has no form context that passes the error down to the child control."
+      "description": "Output, true while `error` is set. The caller ORs it with its own flag for the child control (`invalid: field.invalid || own-flag`). Web: `useFormFieldInvalid()` gives the same value as an accessor."
     }
   ],
   "slots": [

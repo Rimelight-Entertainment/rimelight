@@ -16,6 +16,18 @@ import type { NavigationMenuItem } from "@rimelight/ui/components/navigation-men
 import type { MenuItem } from "@rimelight/ui/components/dropdown-menu/dropdown-menu.types.ts";
 import { t, getLocaleUrl } from "@rimelight/i18n";
 
+// The header is written as a nested tree (a group holds its links in `children`). The menu takes a flat list, where each item
+// names its parent by `parent` (the parent's `id`), so the tree is flattened once here.
+type NestedNavItem = NavigationMenuItem & { children?: NestedNavItem[] };
+
+function flattenNav(items: NestedNavItem[], parent?: string, prefix = ""): NavigationMenuItem[] {
+  return items.flatMap((item, index) => {
+    const id = `${prefix}${index}`;
+    const { children, ...flat } = item;
+    return [{ ...flat, id, parent }, ...flattenNav(children ?? [], id, `${id}.`)];
+  });
+}
+
 export interface AppHeaderProps {
   session?: any;
   stackIndex?: number;
@@ -361,259 +373,260 @@ export const AppHeader: Component<AppHeaderProps> = (props) => {
     ],
   });
 
-  const leftLinks = (): NavigationMenuItem[] => [
-    {
-      label: t("app.header.left-links.grand-tale.label"),
-      href: getLocaleUrl("/franchises/grand-tale"),
-      panel: "grand-tale" as const,
-      children: [
-        {
-          label: t("app.header.link-groups.center.grand-tale.main.title"),
-          children: [
-            {
-              label: t("app.header.link-groups.center.grand-tale.main.news"),
-              href: getLocaleUrl("/franchises/grand-tale/news"),
-            },
-            {
-              label: t("app.header.link-groups.center.grand-tale.main.about"),
-              href: getLocaleUrl("/franchises/grand-tale/about"),
-            },
-            {
-              label: t("app.header.link-groups.center.grand-tale.main.wiki"),
-              href: getLocaleUrl("/franchises/grand-tale/wiki"),
-            },
-            {
-              label: t("app.header.link-groups.center.grand-tale.main.guides"),
-              href: getLocaleUrl("/franchises/grand-tale/guides"),
-            },
-            {
-              label: t("app.header.link-groups.center.grand-tale.main.forums"),
-              href: getLocaleUrl("/franchises/grand-tale/forums"),
-            },
-            {
-              label: t("app.header.link-groups.center.grand-tale.main.leaderboards"),
-              href: getLocaleUrl("/franchises/grand-tale/leaderboards"),
-            },
-          ],
-        },
-        {
-          label: t("app.header.link-groups.center.grand-tale.series.title"),
-          children: [
-            {
-              label: t("app.header.link-groups.center.grand-tale.series.children-of-the-light"),
-              href: getLocaleUrl("/franchises/grand-tale/wiki/series/children-of-the-light"),
-            },
-            {
-              label: t("app.header.link-groups.center.grand-tale.series.grand-academy"),
-              href: getLocaleUrl("/franchises/grand-tale/wiki/series/grand-academy"),
-            },
-            {
-              label: t("app.header.link-groups.center.grand-tale.series.goldy-adventures"),
-              href: getLocaleUrl("/franchises/grand-tale/wiki/series/goldy-adventures"),
-            },
-          ],
-        },
-        {
-          label: t("app.header.link-groups.center.grand-tale.books.title"),
-          children: [
-            {
-              label: t("app.header.link-groups.center.grand-tale.books.the-first-tale"),
-              href: getLocaleUrl("/franchises/grand-tale/wiki/books/the-first-tale"),
-            },
-          ],
-        },
-        {
-          label: t("app.header.link-groups.center.grand-tale.comics.title"),
-          children: [
-            {
-              label: t("app.header.link-groups.center.grand-tale.comics.ori-friends"),
-              href: getLocaleUrl("/franchises/grand-tale/wiki/comics/ori-and-friends"),
-            },
-          ],
-        },
-      ],
-    },
-    {
-      label: t("app.header.left-links.community.label"),
-      panel: "community" as const,
-      children: [
-        {
-          label: t("app.header.link-groups.center.community.forums.title"),
-          children: [
-            {
-              label: t("app.header.link-groups.center.community.forums.rimelight"),
-              href: getLocaleUrl("/forums/rimelight"),
-            },
-            {
-              label: t("app.header.link-groups.center.community.forums.grand-tale"),
-              href: getLocaleUrl("/forums/grand-tale"),
-            },
-          ],
-        },
-        {
-          label: t("app.header.link-groups.center.community.events.title"),
-          children: [
-            {
-              label: t("app.header.link-groups.center.community.events.lightcon"),
-              href: getLocaleUrl("/events/lightcon"),
-            },
-          ],
-        },
-      ],
-    },
-    {
-      label: t("app.header.left-links.company.label"),
-      href: getLocaleUrl("/company"),
-      panel: "company" as const,
-      children: [
-        {
-          label: t("app.header.link-groups.center.company.main.studio.title"),
-          children: [
-            {
-              label: t("app.header.link-groups.center.company.main.studio.about-us"),
-              href: getLocaleUrl("/company/about"),
-            },
-            {
-              label: t("app.header.link-groups.center.company.main.studio.partnerships"),
-              href: getLocaleUrl("/company/studio/partnerships"),
-            },
-          ],
-        },
-        {
-          label: t("app.header.link-groups.center.company.main.careers.title"),
-          children: [
-            {
-              label: t("app.header.link-groups.center.company.main.careers.life"),
-              href: getLocaleUrl("/company/careers/culture"),
-            },
-            {
-              label: t("app.header.link-groups.center.company.main.careers.jobs"),
-              href: getLocaleUrl("/company/careers"),
-            },
-          ],
-        },
-        {
-          label: t("app.header.link-groups.center.company.main.news.title"),
-          children: [
-            {
-              label: t("app.header.link-groups.center.company.main.news.blog"),
-              href: getLocaleUrl("/company/blog"),
-            },
-          ],
-        },
-        {
-          label: t("app.header.links.company.resources.title"),
-          children: [
-            {
-              label: t("app.header.link-groups.right.company.resources.docs"),
-              href: getLocaleUrl("/company/docs"),
-            },
-          ],
-        },
-      ],
-    },
-    {
-      label: t("app.header.left-links.store.label"),
-      href: getLocaleUrl("/store"),
-      panel: "store" as const,
-      children: [
-        {
-          label: t("app.header.link-groups.center.store.main.digital-goods.title"),
-          href: getLocaleUrl("/store/digital"),
-        },
-        {
-          label: t("app.header.link-groups.center.store.main.deals.title"),
-          children: [
-            {
-              label: t("app.header.link-groups.center.store.main.deals.new-releases"),
-              href: getLocaleUrl("/store/deals/new"),
-            },
-            {
-              label: t("app.header.link-groups.center.store.main.deals.sales"),
-              href: getLocaleUrl("/store/deals/sales"),
-            },
-            {
-              label: t("app.header.link-groups.center.store.main.deals.bundles"),
-              href: getLocaleUrl("/store/deals/bundles"),
-            },
-          ],
-        },
-        {
-          label: t("app.header.link-groups.center.store.main.clothing.title"),
-          children: [
-            {
-              label: t("app.header.link-groups.center.store.main.clothing.headwear"),
-              href: getLocaleUrl("/store/clothing/headwear"),
-            },
-            {
-              label: t("app.header.link-groups.center.store.main.clothing.tops"),
-              href: getLocaleUrl("/store/clothing/tops"),
-            },
-            {
-              label: t("app.header.link-groups.center.store.main.clothing.bottoms"),
-              href: getLocaleUrl("/store/clothing/bottoms"),
-            },
-          ],
-        },
-        {
-          label: t("app.header.link-groups.center.store.main.accessories.title"),
-          children: [
-            {
-              label: t("app.header.link-groups.center.store.main.accessories.jewelry"),
-              href: getLocaleUrl("/store/accessories/jewelry"),
-            },
-            {
-              label: t("app.header.link-groups.center.store.main.accessories.pins-patches"),
-              href: getLocaleUrl("/store/merch/pins"),
-            },
-            {
-              label: t("app.header.link-groups.center.store.main.accessories.keychains"),
-              href: getLocaleUrl("/store/accessories/keychains"),
-            },
-          ],
-        },
-        {
-          label: t("app.header.link-groups.center.store.main.apparel.title"),
-          children: [
-            {
-              label: t("app.header.link-groups.center.store.main.apparel.bottles-mugs"),
-              href: getLocaleUrl("/store/apparel/bottles-mugs"),
-            },
-          ],
-        },
-        {
-          label: t("app.header.link-groups.center.store.main.collectibles.title"),
-          children: [
-            {
-              label: t("app.header.link-groups.center.store.main.collectibles.figurines-statues"),
-              href: getLocaleUrl("/store/collectibles/figurines"),
-            },
-            {
-              label: t("app.header.link-groups.center.store.main.collectibles.plushies"),
-              href: getLocaleUrl("/store/merch/plushies"),
-            },
-          ],
-        },
-        {
-          label: t("app.header.link-groups.center.store.main.art.title"),
-          children: [
-            {
-              label: t("app.header.link-groups.center.store.main.art.posters-prints"),
-              href: getLocaleUrl("/store/merch/posters"),
-            },
-            {
-              label: t("app.header.link-groups.center.store.main.art.comics-books"),
-              href: getLocaleUrl("/store/art/books"),
-            },
-            {
-              label: t("app.header.link-groups.center.store.main.art.physical-games"),
-              href: getLocaleUrl("/store/art/games"),
-            },
-          ],
-        },
-      ],
-    },
-  ];
+  const leftLinks = (): NavigationMenuItem[] =>
+    flattenNav([
+      {
+        label: t("app.header.left-links.grand-tale.label"),
+        href: getLocaleUrl("/franchises/grand-tale"),
+        panel: "grand-tale" as const,
+        children: [
+          {
+            label: t("app.header.link-groups.center.grand-tale.main.title"),
+            children: [
+              {
+                label: t("app.header.link-groups.center.grand-tale.main.news"),
+                href: getLocaleUrl("/franchises/grand-tale/news"),
+              },
+              {
+                label: t("app.header.link-groups.center.grand-tale.main.about"),
+                href: getLocaleUrl("/franchises/grand-tale/about"),
+              },
+              {
+                label: t("app.header.link-groups.center.grand-tale.main.wiki"),
+                href: getLocaleUrl("/franchises/grand-tale/wiki"),
+              },
+              {
+                label: t("app.header.link-groups.center.grand-tale.main.guides"),
+                href: getLocaleUrl("/franchises/grand-tale/guides"),
+              },
+              {
+                label: t("app.header.link-groups.center.grand-tale.main.forums"),
+                href: getLocaleUrl("/franchises/grand-tale/forums"),
+              },
+              {
+                label: t("app.header.link-groups.center.grand-tale.main.leaderboards"),
+                href: getLocaleUrl("/franchises/grand-tale/leaderboards"),
+              },
+            ],
+          },
+          {
+            label: t("app.header.link-groups.center.grand-tale.series.title"),
+            children: [
+              {
+                label: t("app.header.link-groups.center.grand-tale.series.children-of-the-light"),
+                href: getLocaleUrl("/franchises/grand-tale/wiki/series/children-of-the-light"),
+              },
+              {
+                label: t("app.header.link-groups.center.grand-tale.series.grand-academy"),
+                href: getLocaleUrl("/franchises/grand-tale/wiki/series/grand-academy"),
+              },
+              {
+                label: t("app.header.link-groups.center.grand-tale.series.goldy-adventures"),
+                href: getLocaleUrl("/franchises/grand-tale/wiki/series/goldy-adventures"),
+              },
+            ],
+          },
+          {
+            label: t("app.header.link-groups.center.grand-tale.books.title"),
+            children: [
+              {
+                label: t("app.header.link-groups.center.grand-tale.books.the-first-tale"),
+                href: getLocaleUrl("/franchises/grand-tale/wiki/books/the-first-tale"),
+              },
+            ],
+          },
+          {
+            label: t("app.header.link-groups.center.grand-tale.comics.title"),
+            children: [
+              {
+                label: t("app.header.link-groups.center.grand-tale.comics.ori-friends"),
+                href: getLocaleUrl("/franchises/grand-tale/wiki/comics/ori-and-friends"),
+              },
+            ],
+          },
+        ],
+      },
+      {
+        label: t("app.header.left-links.community.label"),
+        panel: "community" as const,
+        children: [
+          {
+            label: t("app.header.link-groups.center.community.forums.title"),
+            children: [
+              {
+                label: t("app.header.link-groups.center.community.forums.rimelight"),
+                href: getLocaleUrl("/forums/rimelight"),
+              },
+              {
+                label: t("app.header.link-groups.center.community.forums.grand-tale"),
+                href: getLocaleUrl("/forums/grand-tale"),
+              },
+            ],
+          },
+          {
+            label: t("app.header.link-groups.center.community.events.title"),
+            children: [
+              {
+                label: t("app.header.link-groups.center.community.events.lightcon"),
+                href: getLocaleUrl("/events/lightcon"),
+              },
+            ],
+          },
+        ],
+      },
+      {
+        label: t("app.header.left-links.company.label"),
+        href: getLocaleUrl("/company"),
+        panel: "company" as const,
+        children: [
+          {
+            label: t("app.header.link-groups.center.company.main.studio.title"),
+            children: [
+              {
+                label: t("app.header.link-groups.center.company.main.studio.about-us"),
+                href: getLocaleUrl("/company/about"),
+              },
+              {
+                label: t("app.header.link-groups.center.company.main.studio.partnerships"),
+                href: getLocaleUrl("/company/studio/partnerships"),
+              },
+            ],
+          },
+          {
+            label: t("app.header.link-groups.center.company.main.careers.title"),
+            children: [
+              {
+                label: t("app.header.link-groups.center.company.main.careers.life"),
+                href: getLocaleUrl("/company/careers/culture"),
+              },
+              {
+                label: t("app.header.link-groups.center.company.main.careers.jobs"),
+                href: getLocaleUrl("/company/careers"),
+              },
+            ],
+          },
+          {
+            label: t("app.header.link-groups.center.company.main.news.title"),
+            children: [
+              {
+                label: t("app.header.link-groups.center.company.main.news.blog"),
+                href: getLocaleUrl("/company/blog"),
+              },
+            ],
+          },
+          {
+            label: t("app.header.links.company.resources.title"),
+            children: [
+              {
+                label: t("app.header.link-groups.right.company.resources.docs"),
+                href: getLocaleUrl("/company/docs"),
+              },
+            ],
+          },
+        ],
+      },
+      {
+        label: t("app.header.left-links.store.label"),
+        href: getLocaleUrl("/store"),
+        panel: "store" as const,
+        children: [
+          {
+            label: t("app.header.link-groups.center.store.main.digital-goods.title"),
+            href: getLocaleUrl("/store/digital"),
+          },
+          {
+            label: t("app.header.link-groups.center.store.main.deals.title"),
+            children: [
+              {
+                label: t("app.header.link-groups.center.store.main.deals.new-releases"),
+                href: getLocaleUrl("/store/deals/new"),
+              },
+              {
+                label: t("app.header.link-groups.center.store.main.deals.sales"),
+                href: getLocaleUrl("/store/deals/sales"),
+              },
+              {
+                label: t("app.header.link-groups.center.store.main.deals.bundles"),
+                href: getLocaleUrl("/store/deals/bundles"),
+              },
+            ],
+          },
+          {
+            label: t("app.header.link-groups.center.store.main.clothing.title"),
+            children: [
+              {
+                label: t("app.header.link-groups.center.store.main.clothing.headwear"),
+                href: getLocaleUrl("/store/clothing/headwear"),
+              },
+              {
+                label: t("app.header.link-groups.center.store.main.clothing.tops"),
+                href: getLocaleUrl("/store/clothing/tops"),
+              },
+              {
+                label: t("app.header.link-groups.center.store.main.clothing.bottoms"),
+                href: getLocaleUrl("/store/clothing/bottoms"),
+              },
+            ],
+          },
+          {
+            label: t("app.header.link-groups.center.store.main.accessories.title"),
+            children: [
+              {
+                label: t("app.header.link-groups.center.store.main.accessories.jewelry"),
+                href: getLocaleUrl("/store/accessories/jewelry"),
+              },
+              {
+                label: t("app.header.link-groups.center.store.main.accessories.pins-patches"),
+                href: getLocaleUrl("/store/merch/pins"),
+              },
+              {
+                label: t("app.header.link-groups.center.store.main.accessories.keychains"),
+                href: getLocaleUrl("/store/accessories/keychains"),
+              },
+            ],
+          },
+          {
+            label: t("app.header.link-groups.center.store.main.apparel.title"),
+            children: [
+              {
+                label: t("app.header.link-groups.center.store.main.apparel.bottles-mugs"),
+                href: getLocaleUrl("/store/apparel/bottles-mugs"),
+              },
+            ],
+          },
+          {
+            label: t("app.header.link-groups.center.store.main.collectibles.title"),
+            children: [
+              {
+                label: t("app.header.link-groups.center.store.main.collectibles.figurines-statues"),
+                href: getLocaleUrl("/store/collectibles/figurines"),
+              },
+              {
+                label: t("app.header.link-groups.center.store.main.collectibles.plushies"),
+                href: getLocaleUrl("/store/merch/plushies"),
+              },
+            ],
+          },
+          {
+            label: t("app.header.link-groups.center.store.main.art.title"),
+            children: [
+              {
+                label: t("app.header.link-groups.center.store.main.art.posters-prints"),
+                href: getLocaleUrl("/store/merch/posters"),
+              },
+              {
+                label: t("app.header.link-groups.center.store.main.art.comics-books"),
+                href: getLocaleUrl("/store/art/books"),
+              },
+              {
+                label: t("app.header.link-groups.center.store.main.art.physical-games"),
+                href: getLocaleUrl("/store/art/games"),
+              },
+            ],
+          },
+        ],
+      },
+    ]);
 
   const actions = (): ButtonWebProps[] => [
     {

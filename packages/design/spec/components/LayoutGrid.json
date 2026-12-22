@@ -182,14 +182,18 @@
       "name": "overlayVisible",
       "type": "bool",
       "default": false,
-      "description": "Whether the overlay is drawn. Starts hidden. Read and set by the app, which keeps the remembered choice.",
-      "platforms": ["slint"],
-      "reason": "Slint has no local storage: the app keeps the remembered visibility and sets it on the LayoutGrid element."
+      "description": "Whether the overlay is drawn. Starts hidden. Set it to hold the visibility in the app (controlled); unset, the component keeps its own state. The shortcut toggles it either way."
     }
   ],
   "slots": null,
-  "events": null,
-  "controlled": null,
+  "events": [
+    {
+      "name": "updateOverlayVisible",
+      "args": ["visible: bool"],
+      "description": "Fires when the shortcut (or `toggle()` on Slint) shows or hides the overlay, with the new visibility."
+    }
+  ],
+  "controlled": [{ "prop": "overlayVisible", "event": "updateOverlayVisible", "default": false }],
   "parts": null,
   "theme": {
     "slots": [

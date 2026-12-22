@@ -78,6 +78,11 @@
       "solid": "./src/constants/chart.ts",
       "import": "./src/constants/chart.ts"
     },
+    "./constants/layout-grid.ts": {
+      "types": "./src/constants/layout-grid.ts",
+      "solid": "./src/constants/layout-grid.ts",
+      "import": "./src/constants/layout-grid.ts"
+    },
     "./fonts": {
       "types": "./dist/fonts.d.mts",
       "solid": "./dist/fonts.mjs",

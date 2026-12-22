@@ -53,9 +53,7 @@
       "name": "cellHeight",
       "type": "length",
       "default": 0,
-      "description": "Height of one cell: the row step. Slint places cells absolutely, so it needs this; the web sizes rows from the cell content.",
-      "platforms": ["slint"],
-      "reason": "Slint positions cells by row; the web lays rows out in its CSS grid."
+      "description": "Height of one cell: the row step. Slint places cells absolutely, so it needs this; the web sizes rows from the cell content."
     },
     {
       "name": "cellWidth",
@@ -63,6 +61,7 @@
       "default": null,
       "description": "Width of one cell, from the Grid element: the width less the padding and the gaps, shared by the columns. Read-only.",
       "platforms": ["slint"],
+      "exempt": "readout",
       "reason": "Slint positions cells absolutely: the caller reads the cell width from the Grid element."
     },
     {
@@ -71,6 +70,7 @@
       "default": 0,
       "description": "Number of rows the cells take, from the Grid element. Read-only.",
       "platforms": ["slint"],
+      "exempt": "readout",
       "reason": "Slint positions cells absolutely: the caller reads the row count from the Grid element."
     }
   ],

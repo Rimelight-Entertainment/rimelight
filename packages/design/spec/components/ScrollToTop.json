@@ -52,6 +52,7 @@
       "default": "",
       "description": "Per-slot class overrides, merged over the theme.",
       "platforms": ["web"],
+      "exempt": "dom",
       "reason": "Object of class strings per slot; DOM only."
     },
     {
@@ -60,6 +61,7 @@
       "default": "",
       "description": "Extra classes on the root element.",
       "platforms": ["web"],
+      "exempt": "dom",
       "reason": "CSS class; DOM only."
     }
   ],

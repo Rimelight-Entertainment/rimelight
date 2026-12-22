@@ -1416,25 +1416,25 @@
           "name": "icon",
           "type": "",
           "default": "",
-          "description": "Web only. Custom fallback content in place of `icon`. Custom DOM content; Slint draws the icon from the `icon` prop, with no slot."
+          "description": "Web only. Custom fallback content in place of `icon`."
         },
         {
           "name": "fallback",
           "type": "",
           "default": "",
-          "description": "Web only. Custom fallback content (for example initials) in place of the text. Custom DOM content; Slint draws the initials from the `text` prop, with no slot."
+          "description": "Web only. Custom fallback content (for example initials) in place of the text."
         },
         {
           "name": "badge",
           "type": "",
           "default": "",
-          "description": "Web only. Custom content in place of the `badge` text. Visual part: Slint draws the badge from the `badge` prop, with no slot."
+          "description": "Web only. Custom content in place of the `badge` text."
         },
         {
           "name": "indicator",
           "type": "",
           "default": "",
-          "description": "Web only. Custom content in place of the `indicator` text. Visual part: Slint draws the indicator from the `indicator` prop, with no slot."
+          "description": "Web only. Custom content in place of the `indicator` text."
         }
       ],
       "events": [],
@@ -8553,13 +8553,13 @@
           "name": "trigger",
           "type": "",
           "default": "",
-          "description": "Element in the page that opens the dialog. Typed read-only state (`focused`, `hovered`, `pressed`); the dialog opens on the press edge. Slint has no trigger slot: the caller focuses the opener and calls open()."
+          "description": "Element in the page that opens the dialog. Typed read-only state (`focused`, `hovered`, `pressed`); the dialog opens on the press edge. Not built on Slint: a typed slot there must always be filled, which would break dialogs opened from code."
         },
         {
           "name": "children",
           "type": "",
           "default": "",
-          "description": "Extra body content between the description and the buttons. Slint Confirm has fixed anatomy; a custom body is a Modal composed from ModalHeader, ModalBody and ModalFooter."
+          "description": "Extra body content between the description and the buttons."
         }
       ],
       "events": [
@@ -11933,7 +11933,7 @@
           "name": "invalid",
           "type": "bool",
           "default": "false",
-          "description": "Slint only, an output. True while `error` is set; the caller ORs it with its own flag for the child control (`invalid: field.invalid || own-flag`)."
+          "description": "Output, true while `error` is set. The caller ORs it with its own flag for the child control (`invalid: field.invalid || own-flag`). Web: `useFormFieldInvalid()` gives the same value as an accessor."
         }
       ],
       "slots": [
@@ -15891,12 +15891,19 @@
           "name": "overlayVisible",
           "type": "bool",
           "default": "false",
-          "description": "Whether the overlay is drawn. Starts hidden. Read and set by the app, which keeps the remembered choice."
+          "description": "Whether the overlay is drawn. Starts hidden. Set it to hold the visibility in the app (controlled); unset, the component keeps its own state. The shortcut toggles it either way."
         }
       ],
       "slots": [],
-      "events": [],
-      "controlled": [],
+      "events": [
+        {
+          "name": "updateOverlayVisible",
+          "type": "(visible: bool)",
+          "default": "",
+          "description": "Fires when the shortcut (or `toggle()` on Slint) shows or hides the overlay, with the new visibility."
+        }
+      ],
+      "controlled": ["overlayVisible is set from updateOverlayVisible"],
       "parts": [],
       "tsx": "<LayoutGrid />",
       "slintCode": "LayoutGrid { }",
@@ -17032,7 +17039,7 @@
           "name": "trigger",
           "type": "",
           "default": "",
-          "description": "Element in the page that opens the dialog. Typed read-only state (`focused`, `hovered`, `pressed`); the dialog opens on the press edge. Slint has no trigger slot: the caller focuses the opener and calls open()."
+          "description": "Element in the page that opens the dialog. Typed read-only state (`focused`, `hovered`, `pressed`); the dialog opens on the press edge. Not built on Slint: a typed slot there must always be filled, which would break dialogs opened from code."
         },
         {
           "name": "children",
@@ -24850,7 +24857,7 @@
           "name": "columnWidths",
           "type": "[length]",
           "default": "",
-          "description": "Width of each visible column, in display order (see `visibleColumns`). Read-only."
+          "description": "Width of each visible column, in display order (see `visibleColumns`). Read-only. Web: the `rows` slot's `columnWidths` context, measured from the header cells."
         },
         {
           "name": "groupValues",
@@ -29714,8 +29721,8 @@
           "yes",
           "yes",
           "na",
-          "na",
-          "na",
+          "yes",
+          "yes",
           "na",
           "yes",
           "yes"

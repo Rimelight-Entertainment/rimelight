@@ -1,4 +1,4 @@
-import {
+﻿import {
   type Component,
   For,
   Show,
@@ -11,6 +11,7 @@ import { Portal } from "@solidjs/web";
 import { useNavigate } from "@solidjs/router";
 import {
   buildDocsNav,
+  toSidebarItems,
   blocksToMarkdown,
   content,
   extractHeadingsFromBlocks,
@@ -30,9 +31,9 @@ import { DocBlocks } from "./DocBlocks";
 /**
  * A docs page: version switcher + section tabs, sidebar, content and table of contents.
  *
- * Everything comes from the CMS `doc` collection. Slugs are `<version>/<section>/<…path>`
+ * Everything comes from the CMS `doc` collection. Slugs are `<version>/<section>/<â€¦path>`
  * (e.g. `v1/website/overview/introduction`), so versions and the sidebar are derived from the
- * slugs alone — adding a `v2/…` doc adds v2 to the switcher. URLs mirror the slugs:
+ * slugs alone â€” adding a `v2/â€¦` doc adds v2 to the switcher. URLs mirror the slugs:
  * /<locale>/company/docs/v1/website/overview/introduction. With no path, the latest version's
  * first page is shown.
  */
@@ -64,7 +65,7 @@ export const DocsPage: Component<{ path?: string | undefined }> = (props) => {
       if (!n.version || !n.path) return undefined;
       const slug = (n as { slug?: string }).slug || `${n.version}/${n.path}`;
       try {
-        // Folder URLs (…/contributing) are stored as …/contributing/index.
+        // Folder URLs (â€¦/contributing) are stored as â€¦/contributing/index.
         return (
           (await content.entry("doc", slug)) ??
           (slug.endsWith("/index") ? null : await content.entry("doc", `${slug}/index`))
@@ -84,7 +85,7 @@ export const DocsPage: Component<{ path?: string | undefined }> = (props) => {
 
   /** Which mobile panel is open under the docs sub-header. */
   const [panel, setPanel] = createSignal<"nav" | "toc" | null>(null);
-  /** Viewport y of the sub-header's bottom edge — where the panels hang from. */
+  /** Viewport y of the sub-header's bottom edge â€” where the panels hang from. */
   const [panelTop, setPanelTop] = createSignal(0);
   const measure = () => {
     const el = document.querySelector<HTMLElement>("[data-docs-subheader]");
@@ -96,7 +97,7 @@ export const DocsPage: Component<{ path?: string | undefined }> = (props) => {
   };
   /**
    * The sub-header joins the site's header stack (which pads the page for every registered
-   * header), so it's only mounted below xl — hiding it with CSS would still reserve its height.
+   * header), so it's only mounted below xl â€” hiding it with CSS would still reserve its height.
    */
   const [narrow, setNarrow] = createSignal(false);
   onSettled(() => {
@@ -249,7 +250,7 @@ export const DocsPage: Component<{ path?: string | undefined }> = (props) => {
                 <div class="flex flex-col gap-4">
                   {versionBar()}
                   <RLSidebar
-                    items={nav().items}
+                    items={toSidebarItems(nav().items)}
                     collapsible="none"
                     class="w-full border-0 shadow-none"
                   />
@@ -269,7 +270,7 @@ export const DocsPage: Component<{ path?: string | undefined }> = (props) => {
           <style>{`.docs-sidebar-wrapper [data-slot="header"],.docs-mobile-nav [data-sidebar] > [data-slot="header"]{display:none}`}</style>
           <div class="docs-sidebar-wrapper sticky top-[calc(var(--rl-header-height,64px)+2rem)] hidden max-h-[calc(100vh-var(--rl-header-height,64px)-4rem)] w-[280px] shrink-0 overflow-y-auto lg:block [&_[data-slot=header]]:hidden">
             <RLSidebar
-              items={nav().items}
+              items={toSidebarItems(nav().items)}
               collapsible="none"
               class="docs-nav-sidebar w-full shadow-none"
               ui={{ header: "hidden" } as any}

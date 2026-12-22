@@ -72,6 +72,7 @@
       "default": {},
       "description": "Extra attributes per row, such as drag handlers.",
       "platforms": ["web"],
+      "exempt": "dom",
       "reason": "DOM attributes; native drag uses the row-drop callbacks in phase 6."
     },
     {

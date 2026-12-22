@@ -50,17 +50,13 @@
       "name": "href",
       "type": "string",
       "default": "",
-      "description": "When set, the banner is a link.",
-      "platforms": ["web"],
-      "reason": "Slint has no link role, so the Slint banner is never a link."
+      "description": "When set, the banner is a link."
     },
     {
       "name": "target",
       "type": "string",
       "default": "",
-      "description": "Link target when href is set.",
-      "platforms": ["web"],
-      "reason": "Slint has no link role, so the Slint banner is never a link."
+      "description": "Link target when href is set."
     },
     {
       "name": "ariaLabel",
@@ -112,9 +108,7 @@
       "name": "external",
       "type": "bool",
       "default": false,
-      "description": "Marks the link as external.",
-      "platforms": ["web"],
-      "reason": "Link attributes; Slint has no link role."
+      "description": "Marks the link as external."
     },
     {
       "name": "rel",
@@ -122,15 +116,13 @@
       "default": "",
       "description": "Relationship of the link.",
       "platforms": ["web"],
-      "reason": "Link attributes; Slint has no link role."
+      "reason": "Link relationship. Slint opens a link through Platform.open-url, which takes no rel."
     },
     {
       "name": "active",
       "type": "bool",
       "default": false,
-      "description": "Applies active styling to the link.",
-      "platforms": ["web"],
-      "reason": "Link state; Slint has no link role."
+      "description": "Applies active styling to the link."
     },
     {
       "name": "disabled",

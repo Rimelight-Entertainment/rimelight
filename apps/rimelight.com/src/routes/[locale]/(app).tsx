@@ -10,6 +10,7 @@ import { RLShortcuts } from "@rimelight/ui/components/shortcuts/RLShortcuts.tsx"
 import { RLToaster } from "@rimelight/ui/components/toaster/RLToaster.tsx";
 import { RLRouteAnnouncer } from "@rimelight/ui/components/route-announcer/RLRouteAnnouncer.tsx";
 import { RLLayoutGrid } from "@rimelight/ui/components/layout-grid/RLLayoutGrid.tsx";
+import { LAYOUT_GRID_STORAGE_KEY } from "@rimelight/ui/constants/layout-grid.ts";
 import { RLToast } from "@rimelight/ui/components/toast/RLToast.tsx";
 import { RLButton } from "@rimelight/ui/components/button/RLButton.tsx";
 import { t, getLocaleUrl } from "@rimelight/i18n";
@@ -26,8 +27,12 @@ export interface AppRouteLayoutProps extends RouteSectionProps {
 
 export default function AppRouteLayout(props: AppRouteLayoutProps) {
   const [hasConsent, setHasConsent] = createSignal(true);
+  // The layout grid overlay starts hidden; the remembered choice is read once the client has settled.
+  const [gridVisible, setGridVisible] = createSignal(false);
 
   onSettled(() => {
+    setGridVisible(localStorage.getItem(LAYOUT_GRID_STORAGE_KEY) === "true");
+
     if (typeof document !== "undefined") {
       queueMicrotask(() => {
         setHasConsent(document.cookie.includes("cookie-consent="));
@@ -65,7 +70,13 @@ export default function AppRouteLayout(props: AppRouteLayoutProps) {
         <RLShortcuts />
         <RLToaster />
         <RLRouteAnnouncer />
-        <RLLayoutGrid />
+        <RLLayoutGrid
+          overlayVisible={gridVisible()}
+          onUpdateOverlayVisible={(visible) => {
+            setGridVisible(visible);
+            localStorage.setItem(LAYOUT_GRID_STORAGE_KEY, String(visible));
+          }}
+        />
         <Show when={!hasConsent()}>
           <div
             id="cookie-notice-container"

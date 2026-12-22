@@ -127,12 +127,12 @@ export type RLAvatarProps = InferThemeProps<typeof RLAvatarTheme> & {
    */
   subtitle?: string | undefined;
   /**
-   * Custom fallback content rendered in place of the icon and text.
+   * Custom fallback content rendered in place of the fallback text (initials).
    * @default undefined
    */
   fallbackSlot?: SlotRenderer;
   /**
-   * Custom badge content rendered in the badge corner. Replaces `badge` text.
+   * Custom badge content rendered in the badge corner. Replaces `badge` text; the badge shows with `badge` set.
    * @default undefined
    */
   badgeSlot?: SlotRenderer;

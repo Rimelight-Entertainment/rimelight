@@ -5,7 +5,15 @@ import { createControllable } from "../../controllable";
 import { renderSlot } from "../../slot";
 import { RLButton } from "../button/RLButton";
 
-const OMIT_KEYS = ["mode", "open", "triggerLabel", "onUpdateOpen", "panelWidth"] as const;
+const OMIT_KEYS = [
+  "mode",
+  "open",
+  "triggerLabel",
+  "onUpdateOpen",
+  "panelWidth",
+  "contentPadding",
+  "contentSpacing",
+] as const;
 
 // Gap between trigger and panel: the theme's `mt-2` / `mb-2` / `ml-2` / `mr-2` (0.5rem).
 const GAP = 8;
@@ -91,6 +99,13 @@ export const RLPopover: Component<RLPopoverProps> = (props) => {
     requestAnimationFrame(place);
   });
 
+  // A negative (or unset) contentPadding or contentSpacing keeps the theme. A set one overrides the panel's padding
+  // and the gap between its children; a set gap stacks the children in a column, as the Slint layout does.
+  const contentPaddingPx = () =>
+    (props.contentPadding ?? -1) >= 0 ? `${props.contentPadding}px` : "";
+  const contentSpacingPx = () =>
+    (props.contentSpacing ?? -1) >= 0 ? `${props.contentSpacing}px` : "";
+
   // The panel's width and placement shift are CSS variables, read by the content theme.
   const shiftPx = () => (shift() !== 0 ? `${shift()}px` : "");
   const isVertical = () => {
@@ -144,10 +159,14 @@ export const RLPopover: Component<RLPopoverProps> = (props) => {
           class={classes().content}
           data-slot="content"
           data-state="open"
+          data-padded={contentPaddingPx() ? "" : undefined}
+          data-stacked={contentSpacingPx() ? "" : undefined}
           style={{
             "--rl-panel-width": props.panelWidth ? `${props.panelWidth}px` : "",
             "--rl-shift-x": isVertical() ? shiftPx() : "",
             "--rl-shift-y": isVertical() ? "" : shiftPx(),
+            "--rl-content-padding": contentPaddingPx(),
+            "--rl-content-gap": contentSpacingPx(),
           }}
         >
           {children()}

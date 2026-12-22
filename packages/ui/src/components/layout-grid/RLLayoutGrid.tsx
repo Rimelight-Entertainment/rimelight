@@ -11,7 +11,6 @@ import {
   LAYOUT_GRID_ROOT_FONT_SIZE,
   LAYOUT_GRID_SHORTCUT,
   LAYOUT_GRID_SPACING,
-  LAYOUT_GRID_STORAGE_KEY,
   LAYOUT_GRID_Z_INDEX,
 } from "../../constants/layout-grid";
 import {
@@ -55,6 +54,8 @@ const OMIT_KEYS = [
   "zIndex",
   "shortcut",
   "devOnly",
+  "overlayVisible",
+  "onUpdateOverlayVisible",
 ] as const;
 
 export const RLLayoutGrid: Component<RLLayoutGridProps> = (props) => {
@@ -64,7 +65,9 @@ export const RLLayoutGrid: Component<RLLayoutGridProps> = (props) => {
 
   let hostRef: HTMLElement | undefined;
 
-  const [visible, setVisible] = createSignal(false);
+  // The overlay is held by the app when `overlayVisible` is set, otherwise by the component. Starts hidden.
+  const [ownVisible, setOwnVisible] = createSignal(false);
+  const visible = (): boolean => props.overlayVisible ?? ownVisible();
   const [viewportWidth, setViewportWidth] = createSignal(0);
   const [rootFontSize, setRootFontSize] = createSignal<number>(LAYOUT_GRID_ROOT_FONT_SIZE);
 
@@ -111,13 +114,11 @@ export const RLLayoutGrid: Component<RLLayoutGridProps> = (props) => {
 
   const toggleGrid = (): void => {
     const next = !visible();
-    setVisible(next);
-    localStorage.setItem(LAYOUT_GRID_STORAGE_KEY, String(next));
+    setOwnVisible(next);
+    props.onUpdateOverlayVisible?.(next);
   };
 
   onSettled(() => {
-    setVisible(localStorage.getItem(LAYOUT_GRID_STORAGE_KEY) === "true");
-
     const updateViewport = () => {
       setViewportWidth(document.documentElement.clientWidth);
       const fontSize = parseFloat(getComputedStyle(document.documentElement).fontSize);

@@ -39,6 +39,7 @@
       "default": false,
       "description": "Whether the dialog is shown. Read-only: show() and close() change it.",
       "platforms": ["slint"],
+      "exempt": "readout",
       "reason": "Slint-only read state: the shell reads whether the dialog is shown to route the \"?\" key."
     },
     {
@@ -47,6 +48,7 @@
       "default": 0,
       "description": "Width of the window area the dialog covers. 0 means the window size from TooltipBounds, which the window root sets.",
       "platforms": ["slint"],
+      "exempt": "window",
       "reason": "Native popups are clipped to the window; the web covers the viewport."
     },
     {
@@ -55,6 +57,7 @@
       "default": 0,
       "description": "Height of the window area the dialog covers. 0 means the window size from TooltipBounds, which the window root sets.",
       "platforms": ["slint"],
+      "exempt": "window",
       "reason": "Native popups are clipped to the window; the web covers the viewport."
     }
   ],
@@ -70,9 +73,7 @@
         {
           "name": "alternatives",
           "type": "[[string]]",
-          "default": [],
-          "platforms": ["web"],
-          "reason": "The Slint component has the nested list [[string]], which the spec type language cannot write yet."
+          "default": []
         }
       ]
     },

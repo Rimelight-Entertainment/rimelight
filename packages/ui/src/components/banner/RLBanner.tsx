@@ -188,6 +188,7 @@ export const RLBanner: Component<RLBannerProps> = (props) => {
               href={attrs().href}
               target={attrs().target}
               rel={attrs().rel}
+              active={props.active}
               aria-current={attrs().ariaCurrent}
               aria-disabled={attrs().ariaDisabled}
               aria-labelledby={!props["aria-label"] && hasTitle() ? titleId() : undefined}

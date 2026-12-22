@@ -220,13 +220,11 @@ export interface BannerProps {
   closeIcon?: string | undefined;
   /**
    * When set, the banner is a link.
-   * Web only: Slint has no link role, so the Slint banner is never a link.
    * @default ""
    */
   href?: string | undefined;
   /**
    * Link target when href is set.
-   * Web only: Slint has no link role, so the Slint banner is never a link.
    * @default ""
    */
   target?: string | undefined;
@@ -267,19 +265,17 @@ export interface BannerProps {
   stackIndex?: number | undefined;
   /**
    * Marks the link as external.
-   * Web only: Link attributes; Slint has no link role.
    * @default false
    */
   external?: boolean | undefined;
   /**
    * Relationship of the link.
-   * Web only: Link attributes; Slint has no link role.
+   * Web only: Link relationship. Slint opens a link through Platform.open-url, which takes no rel.
    * @default ""
    */
   rel?: string | undefined;
   /**
    * Applies active styling to the link.
-   * Web only: Link state; Slint has no link role.
    * @default false
    */
   active?: boolean | undefined;

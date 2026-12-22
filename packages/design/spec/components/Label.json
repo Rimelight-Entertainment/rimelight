@@ -23,6 +23,7 @@
       "default": "",
       "description": "Id of the control this label names.",
       "platforms": ["web"],
+      "exempt": "dom",
       "reason": "`for` is a Slint keyword; Slint labels are props on Field and Input."
     },
     {

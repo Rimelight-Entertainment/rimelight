@@ -1025,12 +1025,13 @@ export const componentMeta: ComponentMetaMap = {
       {
         name: "fallback",
         bindings: {},
-        description: "Custom fallback content rendered in place of the icon and text.",
+        description: "Custom fallback content rendered in place of the fallback text (initials).",
       },
       {
         name: "badge",
         bindings: {},
-        description: "Custom badge content rendered in the badge corner. Replaces `badge` text.",
+        description:
+          "Custom badge content rendered in the badge corner. Replaces `badge` text; the badge shows with `badge` set.",
       },
       {
         name: "indicator",
@@ -1957,6 +1958,13 @@ export const componentMeta: ComponentMetaMap = {
           "URL prefix text. `false` hides the prefix; a string replaces the icon with text.",
         default: "true (renders `urlIcon`)",
       },
+      {
+        name: "urlPrefixVisible",
+        type: "boolean",
+        required: false,
+        description: "Shows the URL prefix. `false` hides it, as `urlPrefix={false}` does.",
+        default: "true",
+      },
     ],
     slots: [
       {
@@ -2412,8 +2420,7 @@ export const componentMeta: ComponentMetaMap = {
         name: "noExternalIcon",
         type: "boolean | undefined",
         required: false,
-        description:
-          "Hides the external-link icon of an external `href`. Web only: External link hint is a web convention; native buttons do not open links in a browser.",
+        description: "Hides the external-link icon of an external `href`.",
         default: "false",
       },
       {
@@ -6315,10 +6322,10 @@ export const componentMeta: ComponentMetaMap = {
     frameworks: ["solid"],
     props: [
       {
-        name: "aria-label",
+        name: "ariaLabel",
         type: "string | undefined",
         required: false,
-        description: "Accessible label for the dialog. Forwarded to the modal.",
+        description: "Accessible name of the dialog. Forwarded to the modal as its `aria-label`.",
       },
       {
         name: "aria-labelledby",
@@ -11747,6 +11754,21 @@ export const componentMeta: ComponentMetaMap = {
         description: "Render only in development builds.",
         default: "true",
       },
+      {
+        name: "overlayVisible",
+        type: "boolean",
+        required: false,
+        description:
+          "Whether the overlay is drawn. Starts hidden. Set it to hold the visibility in the app (controlled); unset, the component keeps its own state. The shortcut toggles it either way.",
+        default: "false",
+      },
+      {
+        name: "onUpdateOverlayVisible",
+        type: "(visible: boolean) => void",
+        required: false,
+        description:
+          "Fires when the overlay is shown or hidden, with the new visibility. Bind it with `overlayVisible`.",
+      },
     ],
     slots: [],
     emits: [],
@@ -12610,6 +12632,14 @@ export const componentMeta: ComponentMetaMap = {
         type: "boolean | undefined",
         required: false,
         description: "Removes the dialog from the DOM while closed instead of hiding it.",
+      },
+      {
+        name: "toggleKey",
+        type: "string | undefined",
+        required: false,
+        description:
+          'A key that closes a dismissible dialog as well as Escape (for example "?" for a shortcuts list that the same key opens). Keys typed into an editable field do not close it. Empty means none.',
+        default: '""',
       },
       {
         name: "triggerLabel",
@@ -15051,6 +15081,20 @@ export const componentMeta: ComponentMetaMap = {
         default: 'uiT("search.placeholder")',
       },
       {
+        name: "query",
+        type: "string | undefined",
+        required: false,
+        description:
+          "The text in the search field. Omit for an uncontrolled field; set it to control the field from `onUpdateQuery`.",
+        default: '""',
+      },
+      {
+        name: "onUpdateQuery",
+        type: "((query: string) => void) | undefined",
+        required: false,
+        description: "Fires as the query changes.",
+      },
+      {
         name: "messages",
         type: '{ /** @default uiT("search.placeholder") */ searchPlaceholder?: string; /** @default uiT("search.no-results") */ noResultsLabel?: string; /** @default uiT("search.site-search") */ footerBackendHint?: string; } | undefined',
         required: false,
@@ -15295,9 +15339,32 @@ export const componentMeta: ComponentMetaMap = {
       },
       {
         name: "items",
-        type: "(SelectItem | string)[] | undefined",
+        type: "(RLSelectItem | string)[] | undefined",
         required: false,
         description: "Option items. Strings or objects with label/value.",
+      },
+      {
+        name: "clearable",
+        type: "boolean | undefined",
+        required: false,
+        description:
+          "Adds a clear control to the trigger. Backspace and Delete clear the value too.",
+        default: "false",
+      },
+      {
+        name: "maxVisible",
+        type: "number | undefined",
+        required: false,
+        description: "Largest number of rows the menu shows before it scrolls.",
+        default: "8",
+      },
+      {
+        name: "bottomLimit",
+        type: "number | undefined",
+        required: false,
+        description:
+          "Window y the menu must stay above. The menu opens above the trigger when there is no room below it. 0 disables the flip.",
+        default: "0",
       },
       {
         name: "leadingIcon",
@@ -18242,7 +18309,7 @@ export const componentMeta: ComponentMetaMap = {
         type: "number[] | undefined",
         required: false,
         description:
-          "Width of each visible column, in display order (see `visibleColumns`). Read-only.",
+          "Width of each visible column, in display order (see `visibleColumns`). Read-only. Web: the `rows` slot's `columnWidths` context, measured from the header cells.",
         default: "null",
       },
       {

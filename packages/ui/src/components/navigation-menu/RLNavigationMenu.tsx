@@ -24,8 +24,6 @@ const resolveHref = (item: NavigationMenuItem): string | undefined => {
   return typeof h === "string" ? localizeHref(h, item.localize) : undefined;
 };
 
-const hasChildren = (item: NavigationMenuItem) => !!item.children && item.children.length > 0;
-
 export const RLNavigationMenu: Component<RLNavigationMenuProps> = (props) => {
   const { Tag, classes, rest, slots, children, theme } = RLNavigationMenuTheme.setup(props, {
     as: "nav",
@@ -38,7 +36,12 @@ export const RLNavigationMenu: Component<RLNavigationMenuProps> = (props) => {
   const [openIndex, setOpenIndex] = createSignal<number | null>(null);
   const [currentPath, setCurrentPath] = createSignal("");
 
+  // The flat list: a child names its parent by `parent` (the parent's `id`). The top level is the items with no parent.
   const items = createMemo(() => props.items ?? []);
+  const topLevel = createMemo(() => items().filter((item) => !item.parent));
+  const childrenOf = (item: NavigationMenuItem): NavigationMenuItem[] =>
+    item.id === undefined ? [] : items().filter((child) => child.parent === item.id);
+  const hasChildren = (item: NavigationMenuItem) => childrenOf(item).length > 0;
   // The theme defaults `orientation` to "horizontal"; any value other than "vertical" is horizontal.
   const isHorizontal = () => props.orientation !== "vertical";
 
@@ -129,8 +132,8 @@ export const RLNavigationMenu: Component<RLNavigationMenuProps> = (props) => {
    * children render as titled groups (columns); leaf children render as plain links.
    */
   const DefaultPanel = (p: { item: NavigationMenuItem }) => {
-    const groups = () => (p.item.children ?? []).filter((c) => c.children?.length);
-    const leaves = () => (p.item.children ?? []).filter((c) => !c.children?.length);
+    const groups = () => childrenOf(p.item).filter((c) => hasChildren(c));
+    const leaves = () => childrenOf(p.item).filter((c) => !hasChildren(c));
     return (
       <div class={classes().panel} data-slot="panel">
         <Show when={leaves().length > 0}>
@@ -158,7 +161,7 @@ export const RLNavigationMenu: Component<RLNavigationMenuProps> = (props) => {
                 )}
               </Show>
               <ul role="list" class={classes().childList}>
-                <For each={group.children}>
+                <For each={childrenOf(group)}>
                   {(child) => (
                     <li>
                       <ChildLink child={child} />
@@ -201,7 +204,7 @@ export const RLNavigationMenu: Component<RLNavigationMenuProps> = (props) => {
         <Show
           when={slots.itemsSlot()}
           fallback={
-            <For each={items()}>
+            <For each={topLevel()}>
               {(item, i) => {
                 const isOpen = () => openIndex() === i();
                 const isActive = () => isItemActive(item);
@@ -305,7 +308,7 @@ export const RLNavigationMenu: Component<RLNavigationMenuProps> = (props) => {
             data-nav-viewport
             data-open={openIndex() !== null ? "" : undefined}
           >
-            <For each={items()}>
+            <For each={topLevel()}>
               {(item, i) => (
                 <Show when={hasPanel(item)}>
                   <div

@@ -1,4 +1,4 @@
-import type { JSX } from "@solidjs/web";
+﻿import type { JSX } from "@solidjs/web";
 import { createMemo, createSignal, For, Show } from "solid-js";
 import type {
   RLSidebarProps,
@@ -15,9 +15,53 @@ import { RLAvatar } from "../avatar/RLAvatar";
 import { RLLink } from "../link/RLLink";
 import { uiT } from "../../locale";
 
-function hasActiveChild(item: SidebarItem): boolean {
-  if (item.active) return true;
-  return (item.children ?? []).some((c) => hasActiveChild(c));
+const COLLAPSIBLE_KINDS: ReadonlySet<string> = new Set(["heading", "pinned", "group"]);
+
+const levelOf = (item: SidebarItem): number => item.depth ?? 1;
+
+const isCollapsible = (item: SidebarItem): boolean => COLLAPSIBLE_KINDS.has(item.kind ?? "page");
+
+// The run of items below `items[i]` in the flat list: the items after it that are deeper than it.
+function descendantsEnd(items: SidebarItem[], i: number): number {
+  const level = levelOf(items[i] as SidebarItem);
+  let end = i + 1;
+  while (end < items.length && levelOf(items[end] as SidebarItem) > level) end++;
+  return end;
+}
+
+function hasActiveDescendant(items: SidebarItem[], i: number): boolean {
+  const end = descendantsEnd(items, i);
+  for (let j = i + 1; j < end; j++) {
+    if ((items[j] as SidebarItem).active) return true;
+  }
+  return false;
+}
+
+// The expanded state of a collapsible row: a click's own state, then the caller's `open`, then whether it holds the current page.
+function isOpenRow(
+  items: SidebarItem[],
+  i: number,
+  overrides: ReadonlyMap<SidebarItem, boolean>,
+): boolean {
+  const item = items[i] as SidebarItem;
+  return overrides.get(item) ?? item.open ?? (item.active || hasActiveDescendant(items, i));
+}
+
+// The rows that paint: every item except those under a closed heading, pinned or group row (the Slint rule).
+function visibleItems(
+  items: SidebarItem[],
+  overrides: ReadonlyMap<SidebarItem, boolean>,
+): SidebarItem[] {
+  const out: SidebarItem[] = [];
+  let hiddenBelow: number | undefined;
+  items.forEach((item, i) => {
+    const level = levelOf(item);
+    if (hiddenBelow !== undefined && level > hiddenBelow) return;
+    hiddenBelow = undefined;
+    out.push(item);
+    if (isCollapsible(item) && !isOpenRow(items, i, overrides)) hiddenBelow = level;
+  });
+  return out;
 }
 
 function normalizeBadge(badge: SidebarItem["badge"]): Required<SidebarBadge> | null {
@@ -40,21 +84,23 @@ const STATUS_COLOR: Record<string, string> = {
 };
 
 const SidebarItemList = (props: SidebarItemListProps): JSX.Element => {
-  const isTop = () => props.depth === 1;
   const extra = () => props.ctx.extra();
   const cls = (c: string | undefined) => (extra() ? `${c ?? ""} ${extra()}` : c);
+  const rows = createMemo(() => visibleItems(props.items, props.ctx.overrides()));
 
   return (
     <div class={props.itemClasses.itemsContainer}>
-      <For each={props.items}>
+      <For each={rows()}>
         {(item) => {
           const index = () => props.ctx.indexOf(item);
-          const hasChildren = () => (item.children?.length ?? 0) > 0;
+          const level = () => levelOf(item);
+          const isTop = () => level() <= props.depth;
           const kind = () => item.kind ?? "page";
-          const isActive = () => item.active || hasActiveChild(item);
-          const isCurrent = () => isActive() || props.ctx.selected() === index();
-          const [toggled, setToggled] = createSignal<boolean | undefined>(undefined);
-          const detailsOpen = () => toggled() ?? item.open ?? isActive();
+          const open = () => isOpenRow(props.items, index(), props.ctx.overrides());
+          const isCurrent = () =>
+            item.active ||
+            hasActiveDescendant(props.items, index()) ||
+            props.ctx.selected() === index();
           const badge = () => normalizeBadge(item.badge);
           // Pinned and group rows are sub-rows even at the top level.
           const subRow = () => !isTop() || kind() === "pinned" || kind() === "group";
@@ -68,6 +114,11 @@ const SidebarItemList = (props: SidebarItemListProps): JSX.Element => {
           const openInNewTab = () => {
             props.ctx.onOpenedInNewTab(index());
             window.open(item.href ?? "#", "_blank", "noopener");
+          };
+          const toggle = () => {
+            // A caller-controlled row (`open` set) waits for the caller to flip it; otherwise the click flips it here.
+            if (item.open === undefined) props.ctx.setOverride(item, !open());
+            props.ctx.onToggled(index());
           };
 
           // The visual shared by a leaf row and a collapsible summary: icon or leading visual, label, status, counts.
@@ -147,86 +198,88 @@ const SidebarItemList = (props: SidebarItemListProps): JSX.Element => {
             </>
           );
 
+          const wrapperClass = () => {
+            if (isTop()) return props.itemClasses.item;
+            return level() === props.depth + 1
+              ? props.itemClasses.itemChildren
+              : props.itemClasses.subItemChildren;
+          };
+
           return (
             <div
-              class={isTop() ? props.itemClasses.item : undefined}
+              class={wrapperClass()}
               data-slot={isTop() ? "item" : undefined}
               data-kind={kind()}
+              data-depth={level()}
             >
               <Show
-                when={hasChildren()}
+                when={isCollapsible(item)}
                 fallback={
-                  <Show
-                    when={kind() !== "heading"}
-                    fallback={
-                      <div class={[summaryClass(), props.itemClasses.caps]} data-slot="heading">
-                        <span data-slot="item-text" class={props.itemClasses.itemText}>
-                          {item.label}
-                        </span>
-                      </div>
-                    }
-                  >
-                    <RLLink
-                      localize={false}
-                      href={item.href ?? "#"}
-                      class={linkClass()}
-                      data-active-item={isCurrent() ? "" : undefined}
-                      aria-current={isCurrent() ? "page" : undefined}
-                      onClick={(e: MouseEvent) => {
-                        if (e.ctrlKey || e.metaKey) {
-                          e.preventDefault();
-                          openInNewTab();
-                          return;
-                        }
-                        props.ctx.onActivated(index());
-                      }}
-                      onAuxClick={(e: MouseEvent) => {
-                        if (e.button !== 1) return;
+                  <RLLink
+                    localize={false}
+                    href={item.href ?? "#"}
+                    class={linkClass()}
+                    data-active-item={isCurrent() ? "" : undefined}
+                    aria-current={isCurrent() ? "page" : undefined}
+                    onClick={(e: MouseEvent) => {
+                      if (e.ctrlKey || e.metaKey) {
                         e.preventDefault();
                         openInNewTab();
-                      }}
-                    >
-                      {rowContent()}
-                    </RLLink>
-                  </Show>
+                        return;
+                      }
+                      props.ctx.onActivated(index());
+                    }}
+                    onAuxClick={(e: MouseEvent) => {
+                      if (e.button !== 1) return;
+                      e.preventDefault();
+                      openInNewTab();
+                    }}
+                  >
+                    {rowContent()}
+                  </RLLink>
                 }
               >
-                <details
-                  open={detailsOpen()}
-                  class={props.itemClasses.itemDetails}
-                  onToggle={(e) => {
-                    const open = e.currentTarget.open;
-                    if (open !== detailsOpen()) {
-                      setToggled(open);
-                      props.ctx.onToggled(index());
-                    }
-                  }}
+                <Show
+                  when={kind() !== "heading"}
+                  fallback={
+                    <RLButton
+                      variant="unstyled"
+                      shape="bare"
+                      type="button"
+                      class={[summaryClass(), props.itemClasses.caps]}
+                      data-slot="heading"
+                      aria-expanded={open() ? "true" : "false"}
+                      onClick={toggle}
+                    >
+                      <span data-slot="item-text" class={props.itemClasses.itemText}>
+                        {item.label}
+                      </span>
+                      <RLIcon
+                        name="chevron-right"
+                        class={props.itemClasses.itemChevron}
+                        data-open={open() ? "" : undefined}
+                      />
+                    </RLButton>
+                  }
                 >
-                  <summary
+                  <RLButton
+                    variant="unstyled"
+                    shape="bare"
+                    type="button"
                     class={summaryClass()}
                     data-active-item={isCurrent() ? "" : undefined}
                     data-slot="item-summary"
+                    aria-expanded={open() ? "true" : "false"}
+                    onClick={toggle}
                   >
                     {rowContent()}
                     <RLIcon
                       name="chevron-right"
                       class={props.itemClasses.itemChevron}
-                      data-open={detailsOpen() ? "" : undefined}
+                      data-open={open() ? "" : undefined}
                     />
-                  </summary>
-                  <div
-                    class={
-                      isTop() ? props.itemClasses.itemChildren : props.itemClasses.subItemChildren
-                    }
-                  >
-                    <SidebarItemList
-                      items={item.children ?? []}
-                      depth={props.depth + 1}
-                      itemClasses={props.itemClasses}
-                      ctx={props.ctx}
-                    />
-                  </div>
-                </details>
+                  </RLButton>
+                </Show>
               </Show>
             </div>
           );
@@ -280,24 +333,15 @@ export const RLSidebar = (props: RLSidebarProps): JSX.Element => {
   const [offcanvasOpen, setOffcanvasOpen] = createSignal(false);
   let switcherRef: HTMLDetailsElement | undefined;
 
-  // Pre-order index of every item: `selected`, `activated`, `toggled` and `openedInNewTab` report it.
-  const indexMap = createMemo(() => {
-    const map = new Map<SidebarItem, number>();
-    let next = 0;
-    const walk = (items: SidebarItem[]) => {
-      for (const item of items) {
-        map.set(item, next++);
-        walk(item.children ?? []);
-      }
-    };
-    walk(props.items ?? []);
-    return map;
-  });
+  const [overrides, setOverrides] = createSignal<ReadonlyMap<SidebarItem, boolean>>(new Map());
 
+  // The row index is the position in the flat `items` list: `selected`, `activated`, `toggled` and `openedInNewTab` report it.
   const ctx: SidebarRowContext = {
-    indexOf: (item) => indexMap().get(item) ?? -1,
+    indexOf: (item) => (props.items ?? []).indexOf(item),
     selected: () => props.selected ?? -1,
     extra: () => props.itemClasses ?? "",
+    overrides,
+    setOverride: (item, open) => setOverrides((map) => new Map(map).set(item, open)),
     onActivated: (index) => props.onActivated?.(index),
     onToggled: (index) => props.onToggled?.(index),
     onOpenedInNewTab: (index) => props.onOpenedInNewTab?.(index),

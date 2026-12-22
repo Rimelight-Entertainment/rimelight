@@ -59,59 +59,38 @@ export const RLAvatar: Component<RLAvatarProps> = (props) => {
 
   const hasImage = () => Boolean(props.src && !imageError());
   const fallbackText = () => props.text || getInitials(props.alt);
-  const hasBadge = () => Boolean(props.badge || slots.badgeSlot());
+  // A badge or indicator shows with its text prop; its slot replaces that text (the spec: the bubble is the text's).
+  const hasBadge = () => Boolean(props.badge);
+  const hasIndicator = () => Boolean(props.indicator);
 
+  // The icon shows when there is no text: the `iconSlot` replaces it, else the `icon` prop, else the user icon.
   const renderIcon = () => (
     <Show
       when={slots.iconSlot()}
       fallback={
-        <Show when={props.icon}>
-          {(icon) => (
-            <RLIcon
-              name={icon()}
-              class={classes().icon}
-              data-slot="icon"
-              data-part="icon"
-              aria-hidden="true"
-            />
-          )}
-        </Show>
+        <RLIcon
+          name={props.icon || "user"}
+          class={classes().icon}
+          data-slot="icon"
+          data-part="icon"
+          aria-hidden="true"
+        />
       }
     >
       {renderSlot(slots.iconSlot())}
     </Show>
   );
 
+  // The fallback text (the `fallbackSlot` replaces it) and, with no text, the icon.
   const renderFallback = () => (
     <span class={classes().fallback} data-slot="fallback" data-part="fallback">
       <Show
         when={slots.fallbackSlot()}
-        fallback={
-          <Show
-            when={slots.iconSlot() || props.icon}
-            fallback={
-              <Show
-                when={fallbackText()}
-                fallback={
-                  <RLIcon
-                    name="user"
-                    class={classes().icon}
-                    data-slot="icon"
-                    data-part="icon"
-                    aria-hidden="true"
-                  />
-                }
-              >
-                {fallbackText()}
-              </Show>
-            }
-          >
-            {renderIcon()}
-          </Show>
-        }
+        fallback={<Show when={fallbackText()}>{fallbackText()}</Show>}
       >
         {renderSlot(slots.fallbackSlot())}
       </Show>
+      <Show when={!fallbackText()}>{renderIcon()}</Show>
     </span>
   );
 
@@ -174,7 +153,7 @@ export const RLAvatar: Component<RLAvatarProps> = (props) => {
         {children()}
       </Show>
       <Show when={hasBadge()}>{renderBadge()}</Show>
-      <Show when={props.indicator || slots.indicatorSlot()}>{renderIndicator()}</Show>
+      <Show when={hasIndicator()}>{renderIndicator()}</Show>
     </Tag>
   );
 

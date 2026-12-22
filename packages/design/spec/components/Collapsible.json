@@ -34,6 +34,7 @@
       "default": true,
       "description": "Removes the content from the DOM while closed.",
       "platforms": ["web"],
+      "exempt": "dom",
       "reason": "DOM detail."
     }
   ],

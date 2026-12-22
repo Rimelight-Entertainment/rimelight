@@ -76,6 +76,7 @@
       "default": 0,
       "description": "Width of the window the panel covers. 0 uses the window size.",
       "platforms": ["slint"],
+      "exempt": "window",
       "reason": "Slint window clipping: the popup covers the window, so it needs its size. The web fills the viewport."
     },
     {
@@ -84,6 +85,7 @@
       "default": 0,
       "description": "Height of the window the panel covers. 0 uses the window size.",
       "platforms": ["slint"],
+      "exempt": "window",
       "reason": "Slint window clipping, as hostWidth."
     },
     {
@@ -92,6 +94,7 @@
       "default": false,
       "description": "True while an overlay opened over this panel (a row menu) is open. Android Back then goes to that overlay (`backToChild`), not to the panel.",
       "platforms": ["slint"],
+      "exempt": "window",
       "reason": "Android Back is a Slint key. The web closes the topmost overlay on Escape."
     },
     {
@@ -100,6 +103,7 @@
       "default": true,
       "description": "Renders into a portal.",
       "platforms": ["web"],
+      "exempt": "dom",
       "reason": "DOM portal."
     },
     {
@@ -108,6 +112,7 @@
       "default": true,
       "description": "Removes the panel from the DOM while closed.",
       "platforms": ["web"],
+      "exempt": "dom",
       "reason": "DOM detail."
     }
   ],

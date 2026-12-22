@@ -54,6 +54,7 @@
       "default": null,
       "description": "Index of the active item, -1 for none.",
       "platforms": ["slint"],
+      "exempt": "readout",
       "reason": "Slint callers read this from the element; the web passes it in the slot context."
     }
   ],

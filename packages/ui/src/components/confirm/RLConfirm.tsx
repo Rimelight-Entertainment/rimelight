@@ -25,6 +25,8 @@ const OMIT_KEYS = [
   "onUpdateOpen",
   "onConfirm",
   "onCancel",
+  "ariaLabel",
+  "aria-label",
 ] as const;
 
 export const RLConfirm: Component<RLConfirmProps> = (props) => {
@@ -94,6 +96,7 @@ export const RLConfirm: Component<RLConfirmProps> = (props) => {
       as={Tag}
       theme={theme()}
       role="alertdialog"
+      aria-label={props.ariaLabel}
       open={isOpen()}
       title={props.title}
       description={props.description}

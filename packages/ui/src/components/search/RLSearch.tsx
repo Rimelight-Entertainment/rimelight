@@ -28,7 +28,16 @@ export const RLSearch: Component<RLSearchProps> = (props) => {
     slots,
     theme,
   } = RLSearchTheme.setup(props, {
-    omit: ["id", "endpoint", "placeholder", "messages", "open", "onUpdateOpen"] as const,
+    omit: [
+      "id",
+      "endpoint",
+      "placeholder",
+      "messages",
+      "open",
+      "onUpdateOpen",
+      "query",
+      "onUpdateQuery",
+    ] as const,
     slots: ["triggerSlot", "emptySlot"] as const,
   });
 
@@ -44,7 +53,13 @@ export const RLSearch: Component<RLSearchProps> = (props) => {
     input: classes().input,
   }));
 
-  const [query, setQuery] = createSignal("");
+  // The field text. Controlled by `query` when the caller sets it; otherwise it is kept here. Each edit fires `onUpdateQuery`.
+  const [ownQuery, setOwnQuery] = createSignal("");
+  const query = () => props.query ?? ownQuery();
+  const setQuery = (next: string) => {
+    setOwnQuery(next);
+    props.onUpdateQuery?.(next);
+  };
   const [results, setResults] = createSignal<SearchResultItem[]>([]);
   const [hasSearched, setHasSearched] = createSignal(false);
   const [loading, setLoading] = createSignal(false);
@@ -64,7 +79,9 @@ export const RLSearch: Component<RLSearchProps> = (props) => {
   const closeModal = () => {
     setOpen(false);
     document.body.style.overflow = "";
-    setQuery("");
+    // The dialog's close clears the field, as on native. A controlled field is told, so its owner sees the reset.
+    setOwnQuery("");
+    if (props.query !== undefined) props.onUpdateQuery?.("");
     setResults([]);
     setHasSearched(false);
     clearTimeout(debounceTimer);

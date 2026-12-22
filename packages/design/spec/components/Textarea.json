@@ -112,6 +112,7 @@
       "default": 0,
       "description": "UTF-8 byte offset of the caret. Read-only on Slint, for composer toolbars.",
       "platforms": ["slint"],
+      "exempt": "readout",
       "reason": "The mail composer's format buttons read the caret and the selection; web selection goes through the DOM."
     },
     {
@@ -120,6 +121,7 @@
       "default": 0,
       "description": "UTF-8 byte offset of the selection anchor. Read-only on Slint; equal to cursorOffset when nothing is selected.",
       "platforms": ["slint"],
+      "exempt": "readout",
       "reason": "Read with cursorOffset by the mail composer's format buttons."
     },
     {
@@ -128,6 +130,7 @@
       "default": null,
       "description": "Number of text rows currently shown.",
       "platforms": ["slint"],
+      "exempt": "readout",
       "reason": "Slint has no DOM to read this state from."
     }
   ],

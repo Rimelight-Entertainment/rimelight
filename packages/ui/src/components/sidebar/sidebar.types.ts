@@ -159,6 +159,9 @@ export interface SidebarRowContext {
   indexOf: (item: SidebarItem) => number;
   selected: () => number;
   extra: () => string;
+  /** The expanded state a click has set on rows the caller does not control (rows without `open`). */
+  overrides: () => ReadonlyMap<SidebarItem, boolean>;
+  setOverride: (item: SidebarItem, open: boolean) => void;
   onActivated: (index: number) => void;
   onToggled: (index: number) => void;
   onOpenedInNewTab: (index: number) => void;
@@ -372,7 +375,7 @@ export interface SidebarItem {
    */
   label: string;
   /**
-   * Link target. Web only: on Slint the app routes from `activated(index)`.
+   * Link target. On Slint the row navigates there before `activated` is reported.
    */
   href?: string | undefined;
   /**
@@ -387,10 +390,6 @@ export interface SidebarItem {
    * Marks the item as the current page.
    */
   active?: boolean | undefined;
-  /**
-   * Child items. Web only: Slint cannot recurse through a struct, so on Slint the children follow the item in the flat list, one `depth` deeper.
-   */
-  children?: SidebarItem[] | undefined;
   /**
    * The expanded state of a collapsible item (a heading, pinned or group row): its children show while it is true. The caller sets it; a click reports `toggled` and the caller flips it.
    */

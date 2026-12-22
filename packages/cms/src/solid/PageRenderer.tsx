@@ -1,5 +1,4 @@
-/// <reference path="../client.d.ts" />
-import { For, type Component } from "solid-js";
+﻿import { For, type Component } from "solid-js";
 import { config } from "virtual:rimelight-cms";
 import type { BaseBlock } from "../core/types/blocks";
 import type { BlockDefinition } from "../core/blocks/registry";

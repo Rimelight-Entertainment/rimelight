@@ -74,17 +74,13 @@
       "name": "contentPadding",
       "type": "length",
       "default": -1,
-      "description": "Padding of the panel, px. Negative uses the theme's padding for the size.",
-      "platforms": ["slint"],
-      "reason": "Slint-only: a host whose rows bring their own inset overrides the theme padding. The web panel is styled by the theme and class."
+      "description": "Padding of the panel, px. Negative uses the theme's padding for the size."
     },
     {
       "name": "contentSpacing",
       "type": "length",
       "default": -1,
-      "description": "Gap between the panel's children, px. Negative uses the theme's gap for the size.",
-      "platforms": ["slint"],
-      "reason": "Slint-only: a host whose rows bring their own gap overrides the theme gap. The web panel is styled by the theme and class."
+      "description": "Gap between the panel's children, px. Negative uses the theme's gap for the size."
     }
   ],
   "slots": [

@@ -48,6 +48,7 @@
       "default": "",
       "description": "Browser autofill hint.",
       "platforms": ["web"],
+      "exempt": "dom",
       "reason": "Browser autofill only."
     },
     {

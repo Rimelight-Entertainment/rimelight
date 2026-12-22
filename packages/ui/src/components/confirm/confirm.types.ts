@@ -6,9 +6,9 @@ import type { RLConfirmTheme } from "../../themes.generated";
 
 export type RLConfirmProps = Omit<InferThemeProps<typeof RLConfirmTheme>, "color"> & {
   /**
-   * Accessible label for the dialog. Forwarded to the modal.
+   * Accessible name of the dialog. Forwarded to the modal as its `aria-label`.
    */
-  "aria-label"?: string | undefined;
+  ariaLabel?: string | undefined;
   /**
    * Element id that labels the dialog. Forwarded to the modal.
    */
@@ -180,13 +180,11 @@ export interface ConfirmProps {
   dismissible?: boolean | undefined;
   /**
    * Animates opening and closing.
-   * Web only: A Slint popup is shown and hidden at once; a native window has no enter or leave transition.
    * @default true
    */
   transition?: boolean | undefined;
   /**
    * Accessible name, forwarded to the dialog.
-   * Web only: Slint labels the close control and the ModalHeader title carries the name.
    * @default ""
    */
   ariaLabel?: string | undefined;

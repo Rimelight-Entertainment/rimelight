@@ -50,9 +50,7 @@
       "name": "transition",
       "type": "bool",
       "default": true,
-      "description": "Animates opening and closing.",
-      "platforms": ["web"],
-      "reason": "A Slint popup is shown and hidden at once; a native window has no enter or leave transition."
+      "description": "Animates opening and closing."
     },
     {
       "name": "fullscreen",
@@ -68,6 +66,7 @@
       "default": "dialog",
       "description": "ARIA role. Confirm uses alertdialog.",
       "platforms": ["web"],
+      "exempt": "dom",
       "reason": "Slint 1.18 has no dialog or alertdialog role."
     },
     {
@@ -82,6 +81,7 @@
       "default": "",
       "description": "Element id that describes the dialog.",
       "platforms": ["web"],
+      "exempt": "dom",
       "reason": "DOM id reference; Slint uses the ModalHeader description."
     },
     {
@@ -90,6 +90,7 @@
       "default": true,
       "description": "Blocks interaction with the page. Non-modal dialogs are not a native popup.",
       "platforms": ["web"],
+      "exempt": "dom",
       "reason": "Native popups are always modal; use Popover or Toast for non-modal content."
     },
     {
@@ -98,6 +99,7 @@
       "default": true,
       "description": "Locks document scrolling while open.",
       "platforms": ["web"],
+      "exempt": "dom",
       "reason": "DOM scroll lock; native windows have no document scroll."
     },
     {
@@ -106,6 +108,7 @@
       "default": true,
       "description": "Renders into a portal; pass an element to choose the mount target.",
       "platforms": ["web"],
+      "exempt": "dom",
       "reason": "DOM portal; native popups are top-level."
     },
     {
@@ -114,15 +117,14 @@
       "default": true,
       "description": "Removes the dialog from the DOM while closed.",
       "platforms": ["web"],
+      "exempt": "dom",
       "reason": "DOM detail; native popups exist only while shown."
     },
     {
       "name": "toggleKey",
       "type": "string",
       "default": "",
-      "description": "A key text that closes a dismissible modal as well as Escape (for example \"?\" for a shortcuts list that the same key opens). Empty means none.",
-      "platforms": ["slint"],
-      "reason": "Slint-only shortcut close; the web has no key-toggled modal."
+      "description": "A key text that closes a dismissible modal as well as Escape (for example \"?\" for a shortcuts list that the same key opens). Empty means none."
     },
     {
       "name": "hostWidth",
@@ -130,6 +132,7 @@
       "default": 0,
       "description": "Width of the window area the modal covers. 0 means the window size from TooltipBounds, which the window root sets.",
       "platforms": ["slint"],
+      "exempt": "window",
       "reason": "Native popups are clipped to the window; the web covers the viewport."
     },
     {
@@ -138,6 +141,7 @@
       "default": 0,
       "description": "Height of the window area the modal covers. 0 means the window size from TooltipBounds, which the window root sets.",
       "platforms": ["slint"],
+      "exempt": "window",
       "reason": "Native popups are clipped to the window; the web covers the viewport."
     }
   ],
@@ -145,15 +149,15 @@
     {
       "name": "trigger",
       "description": "Element in the page that opens the dialog. Typed read-only state (`focused`, `hovered`, `pressed`); the dialog opens on the press edge.",
+      "platforms": ["web"],
+      "reason": "Not built on Slint: a typed slot there must always be filled, which would break dialogs opened from code.",
       "context": {
         "focused": "bool",
         "hovered": "bool",
         "pressed": "bool",
         "activated": "callback()",
         "restoreFocus": "callback()"
-      },
-      "platforms": ["web"],
-      "reason": "Slint has no trigger slot: the caller focuses the opener and calls open()."
+      }
     },
     {
       "name": "children",

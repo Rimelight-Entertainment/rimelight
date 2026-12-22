@@ -49,16 +49,17 @@ export default function App(props: AppProps) {
   // Prop overrides from the panel. They are not part of the URL and reset when the story or variant changes.
   const [overrides, setOverrides] = createSignal<PropValues>({});
   // The sidebar: one open, collapsible group per section; each entry links to its story in the URL.
+  // The list is flat: each section heading is followed by its entries one `depth` deeper.
   const sidebarItems = () =>
-    SECTIONS.map((section) => ({
-      label: section.title,
-      open: true,
-      children: ENTRIES.filter((item) => item.section === section.id).map((item) => ({
+    SECTIONS.flatMap((section) => [
+      { label: section.title, kind: "heading" as const, open: true, depth: 1 },
+      ...ENTRIES.filter((item) => item.section === section.id).map((item) => ({
         label: item.title,
         href: `${props.path}${queryFor({ ...state(), story: item.id, variant: item.variants[0]?.id ?? "default" })}`,
         active: item.id === entry().id,
+        depth: 2,
       })),
-    }));
+    ]);
 
   // Writes happen in event handlers only (Solid 2 forbids writes in owned scopes).
   const update = (patch: Partial<GalleryState>) => {

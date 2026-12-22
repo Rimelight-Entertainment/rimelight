@@ -42,6 +42,7 @@
       "default": [],
       "description": "The rows, by group. The app fills them from its keymap.",
       "platforms": ["slint"],
+      "exempt": "readout",
       "reason": "The web reads the rows from the global shortcuts store; Slint has no store, so the app passes its keymap rows."
     },
     {
@@ -50,6 +51,7 @@
       "default": "",
       "description": "Per-slot class overrides, merged over the theme.",
       "platforms": ["web"],
+      "exempt": "dom",
       "reason": "Object of class strings per slot; DOM only."
     },
     {
@@ -58,6 +60,7 @@
       "default": "",
       "description": "Extra classes on the root element.",
       "platforms": ["web"],
+      "exempt": "dom",
       "reason": "CSS class; DOM only."
     }
   ],

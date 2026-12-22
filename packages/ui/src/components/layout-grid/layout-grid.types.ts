@@ -158,6 +158,17 @@ export type RLLayoutGridProps = InferThemeProps<typeof RLLayoutGridTheme> & {
    * @default true
    */
   devOnly?: boolean;
+  /**
+   * Whether the overlay is drawn. Starts hidden. Set it to hold the visibility in the app (controlled); unset,
+   * the component keeps its own state. The shortcut toggles it either way.
+   *
+   * @default false
+   */
+  overlayVisible?: boolean;
+  /**
+   * Fires when the overlay is shown or hidden, with the new visibility. Bind it with `overlayVisible`.
+   */
+  onUpdateOverlayVisible?: (visible: boolean) => void;
 };
 
 export type GridBreakpoint = "base" | "sm" | "md" | "lg" | "xl";
@@ -340,9 +351,13 @@ export interface LayoutGridProps {
    */
   devOnly?: boolean | undefined;
   /**
-   * Whether the overlay is drawn. Starts hidden. Read and set by the app, which keeps the remembered choice.
+   * Whether the overlay is drawn. Starts hidden. Set it to hold the visibility in the app (controlled); unset, the component keeps its own state. The shortcut toggles it either way.
    * @default false
    */
   overlayVisible?: boolean | undefined;
+  /**
+   * Fires when the shortcut (or `toggle()` on Slint) shows or hides the overlay, with the new visibility.
+   */
+  onUpdateOverlayVisible?: ((visible: boolean) => void) | undefined;
 }
 // END GENERATED from spec/components/LayoutGrid.json

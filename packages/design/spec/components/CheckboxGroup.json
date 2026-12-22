@@ -104,6 +104,7 @@
       "default": null,
       "description": "True once `max` values are selected.",
       "platforms": ["slint"],
+      "exempt": "readout",
       "reason": "Slint callers read this from the element; the web passes it in the slot context."
     }
   ],

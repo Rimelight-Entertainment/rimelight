@@ -4,7 +4,7 @@ import type { InferThemeProps } from "../../resolver";
 import type { RLPopoverTheme } from "../../themes.generated";
 
 export type RLPopoverProps = InferThemeProps<typeof RLPopoverTheme> &
-  Pick<PopoverProps, "panelWidth"> & {
+  Pick<PopoverProps, "panelWidth" | "contentPadding" | "contentSpacing"> & {
     /**
      * Which interactions open the popover: `"click"`, `"hover"`, or `"both"`.
      *

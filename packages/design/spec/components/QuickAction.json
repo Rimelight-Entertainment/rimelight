@@ -39,6 +39,7 @@
       "default": false,
       "description": "True while the menu is shown. Read-only.",
       "platforms": ["slint"],
+      "exempt": "readout",
       "reason": "Slint-only read state: the shell reads whether the quick menu is open."
     },
     {
@@ -47,6 +48,7 @@
       "default": false,
       "description": "True while the tooltip is shown. Read-only.",
       "platforms": ["slint"],
+      "exempt": "readout",
       "reason": "Slint-only read state: the shell and the tests read whether the tooltip is shown; Slint has no DOM to read it from."
     },
     {
@@ -55,6 +57,7 @@
       "default": 0,
       "description": "Window x of the trigger, px. Read-only, for the layout tests.",
       "platforms": ["slint"],
+      "exempt": "readout",
       "reason": "Slint-only read state: the layout tests place the menu from the trigger's window position; Slint has no element refs to read it from."
     },
     {
@@ -63,6 +66,7 @@
       "default": 0,
       "description": "Window y of the trigger, px. Read-only, for the layout tests.",
       "platforms": ["slint"],
+      "exempt": "readout",
       "reason": "Slint-only read state: the layout tests place the menu from the trigger's window position; Slint has no element refs to read it from."
     },
     {
@@ -71,6 +75,7 @@
       "default": null,
       "description": "Width of the trigger, px. Read-only, for the layout tests.",
       "platforms": ["slint"],
+      "exempt": "readout",
       "reason": "Slint-only read state: the layout tests read the trigger's size; Slint has no element refs to read it from."
     },
     {
@@ -79,6 +84,7 @@
       "default": null,
       "description": "Height of the trigger, px. Read-only, for the layout tests.",
       "platforms": ["slint"],
+      "exempt": "readout",
       "reason": "Slint-only read state: the layout tests read the trigger's size; Slint has no element refs to read it from."
     }
   ],

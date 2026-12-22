@@ -32,6 +32,12 @@ export type RLBrowserMockupProps = InferThemeProps<typeof RLBrowserMockupTheme> 
    */
   urlPrefix?: string | boolean;
   /**
+   * Shows the URL prefix. `false` hides it, as `urlPrefix={false}` does.
+   *
+   * @default true
+   */
+  urlPrefixVisible?: boolean;
+  /**
    * Custom content that replaces the whole header.
    */
   headerSlot?: SlotRenderer;

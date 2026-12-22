@@ -102,24 +102,18 @@
       "name": "clearable",
       "type": "bool",
       "default": false,
-      "platforms": ["slint"],
-      "reason": "Native trigger clear control; web clears through the form control.",
       "description": "Adds a clear control to the trigger and lets Backspace and Delete clear the value."
     },
     {
       "name": "maxVisible",
       "type": "number",
       "default": 8,
-      "platforms": ["slint"],
-      "reason": "Native menu scrolls after a row count; the web menu sizes itself.",
       "description": "Largest number of rows the menu shows before it scrolls."
     },
     {
       "name": "bottomLimit",
       "type": "number",
       "default": 0,
-      "platforms": ["slint"],
-      "reason": "Native popup has no flip; the menu opens above when there is no room below.",
       "description": "Window y the menu must stay above. 0 disables the flip."
     },
     {
@@ -140,6 +134,7 @@
       "default": null,
       "description": "True while the component holds keyboard focus.",
       "platforms": ["slint"],
+      "exempt": "readout",
       "reason": "Slint has no element refs or DOM to read this state from; the Slint tests read it."
     },
     {
@@ -148,6 +143,7 @@
       "default": -1,
       "description": "The row the keyboard highlights in the open menu, or -1.",
       "platforms": ["slint"],
+      "exempt": "readout",
       "reason": "Slint has no element refs or DOM to read this state from; the Slint tests read it."
     },
     {
@@ -156,6 +152,7 @@
       "default": false,
       "description": "True while the menu is shown.",
       "platforms": ["slint"],
+      "exempt": "readout",
       "reason": "Slint has no element refs or DOM to read this state from; the Slint tests read it."
     },
     {
@@ -164,6 +161,7 @@
       "default": null,
       "description": "The index of the chosen item, or -1.",
       "platforms": ["slint"],
+      "exempt": "readout",
       "reason": "Slint has no element refs or DOM to read this state from; the Slint tests read it."
     }
   ],
@@ -191,30 +189,22 @@
         {
           "name": "icon",
           "type": "icon",
-          "platforms": ["slint"],
-          "reason": "Native menu shows a per-item icon; the web item has none.",
           "description": "Icon shown before the label. In the trigger, replaces `leadingIcon` when this item is chosen."
         },
         {
           "name": "badge",
           "type": "string",
-          "platforms": ["slint"],
-          "reason": "Native menu draws initials where an icon would be (a project with no picture).",
           "description": "Initials drawn in a square where the icon would be. Empty means none."
         },
         {
           "name": "group",
           "type": "string",
-          "platforms": ["slint"],
-          "reason": "Native menu shows group headings; the web menu has none.",
           "description": "Group heading shown above the first item of each run with the same group."
         },
         {
           "name": "avatar",
           "type": "image",
           "default": "",
-          "platforms": ["slint"],
-          "reason": "Slint shows a runtime picture beside the label; the web item uses its own markup.",
           "description": "Picture shown before the label, round-cropped where it is drawn. Takes precedence over `icon` and `badge` when set. Empty means none."
         }
       ]

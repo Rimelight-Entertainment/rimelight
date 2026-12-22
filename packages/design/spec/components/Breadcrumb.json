@@ -48,6 +48,7 @@
       "default": {},
       "description": "Extra attributes per item, such as drag handlers.",
       "platforms": ["web"],
+      "exempt": "dom",
       "reason": "DOM attributes."
     }
   ],
@@ -107,14 +108,12 @@
         {
           "name": "external",
           "type": "bool",
-          "description": "Opens the link as external (adds the link attributes resolved by resolveLinkAttrs).",
-          "platforms": ["web"]
+          "description": "Opens the link as external (adds the link attributes resolved by resolveLinkAttrs)."
         },
         {
           "name": "target",
           "type": "string",
-          "description": "Link target attribute.",
-          "platforms": ["web"]
+          "description": "Link target attribute."
         },
         {
           "name": "rel",

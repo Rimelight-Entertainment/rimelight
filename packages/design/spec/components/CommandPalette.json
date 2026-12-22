@@ -70,6 +70,7 @@
       "default": null,
       "description": "Height of the part of the list that is on screen, px. Read-only.",
       "platforms": ["slint"],
+      "exempt": "readout",
       "reason": "Slint-only read state: the layout tests read the visible list height; Slint has no element refs to measure it from."
     }
   ],

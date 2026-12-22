@@ -52,9 +52,7 @@
       "name": "target",
       "type": "string",
       "default": "",
-      "description": "Link target when href is set.",
-      "platforms": ["web"],
-      "reason": "Link attributes; Slint has no link role."
+      "description": "Link target when href is set."
     },
     {
       "name": "rel",
@@ -62,7 +60,7 @@
       "default": "",
       "description": "Link relationship when href is set.",
       "platforms": ["web"],
-      "reason": "Link attributes; Slint has no link role."
+      "reason": "Link relationship. Slint opens a link through Platform.open-url, which takes no rel."
     },
     {
       "name": "role",
@@ -70,6 +68,7 @@
       "default": "",
       "description": "ARIA role of the root.",
       "platforms": ["web"],
+      "exempt": "dom",
       "reason": "Web ARIA; Slint has no role system."
     },
     {
@@ -84,6 +83,7 @@
       "default": "",
       "description": "Element id describing the root.",
       "platforms": ["web"],
+      "exempt": "dom",
       "reason": "DOM id reference."
     }
   ],

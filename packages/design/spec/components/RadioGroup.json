@@ -72,6 +72,7 @@
       "default": false,
       "description": "True while the component holds keyboard focus.",
       "platforms": ["slint"],
+      "exempt": "readout",
       "reason": "Slint has no element refs or DOM to read this state from; the Slint tests read it."
     }
   ],

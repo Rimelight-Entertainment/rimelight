@@ -58,9 +58,7 @@
       "name": "query",
       "type": "string",
       "default": "",
-      "description": "The text in the search field. Web reads it from the `updateQuery` event.",
-      "platforms": ["slint"],
-      "reason": "Slint has no event-only controlled state for the query; the field text is an in-out property."
+      "description": "The text in the search field. Web reads it from the `updateQuery` event."
     }
   ],
   "model": [

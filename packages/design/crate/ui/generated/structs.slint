@@ -138,6 +138,8 @@ export struct BreadcrumbItem {
     avatar: string,
     class: string,
     href: string,
+    external: bool,
+    target: string,
     active: bool,
     disabled: bool,
     aria-label: string
@@ -639,7 +641,8 @@ export struct ShortcutCategory {
 }
 
 export struct ShortcutItem {
-    label: string
+    label: string,
+    alternatives: [[string]]
 }
 
 export struct ShortcutSection {
@@ -655,6 +658,7 @@ export struct SidebarBadge {
 
 export struct SidebarItem {
     label: string,
+    href: string,
     icon: string,
     badge: string,
     active: bool,

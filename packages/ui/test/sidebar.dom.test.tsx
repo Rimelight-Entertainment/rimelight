@@ -24,13 +24,9 @@ function click(el: HTMLElement | null): void {
 
 const items: SidebarItem[] = [
   { label: "Overview", href: "/overview", icon: "layers", badge: "New" },
-  {
-    label: "Guides",
-    children: [
-      { label: "Install", href: "/guides/install" },
-      { label: "Theme", href: "/guides/theme", active: true },
-    ],
-  },
+  { label: "Guides", kind: "group", depth: 1 },
+  { label: "Install", href: "/guides/install", depth: 2 },
+  { label: "Theme", href: "/guides/theme", active: true, depth: 2 },
 ];
 
 afterEach(() => {
@@ -69,30 +65,32 @@ describe("RLSidebar", () => {
       expect(q('[data-slot="item-badge"]')).toBeNull();
     });
 
-    it("renders children inside a details element", () => {
+    it("renders the rows under an open collapsible row", () => {
       mount(() => <RLSidebar items={items} />);
-      const details = q("details");
-      expect(details).not.toBeNull();
-      expect(details?.querySelectorAll("a").length).toBe(2);
+      expect(q('[data-slot="item-summary"]')).not.toBeNull();
+      expect(document.querySelectorAll("a").length).toBe(3);
     });
 
     it("opens a parent whose child is active and keeps others closed", () => {
       mount(() => (
         <RLSidebar
           items={[
-            { label: "Closed", children: [{ label: "Child", href: "/c" }] },
-            { label: "Open", children: [{ label: "Active", href: "/a", active: true }] },
+            { label: "Closed", kind: "group", depth: 1 },
+            { label: "Child", href: "/c", depth: 2 },
+            { label: "Open", kind: "group", depth: 1 },
+            { label: "Active", href: "/a", active: true, depth: 2 },
           ]}
         />
       ));
-      const [closed, open] = Array.from(document.querySelectorAll("details"));
-      expect(closed?.hasAttribute("open")).toBe(false);
-      expect(open?.hasAttribute("open")).toBe(true);
+      const [closed, open] = Array.from(document.querySelectorAll('[data-slot="item-summary"]'));
+      expect(closed?.getAttribute("aria-expanded")).toBe("false");
+      expect(open?.getAttribute("aria-expanded")).toBe("true");
+      expect(document.querySelectorAll("a").length).toBe(1);
     });
 
     it("marks a parent whose child is active as active", () => {
       mount(() => <RLSidebar items={items} />);
-      expect(q("summary")?.hasAttribute("data-active-item")).toBe(true);
+      expect(q('[data-slot="item-summary"]')?.hasAttribute("data-active-item")).toBe(true);
     });
 
     it("renders no items when the items prop is omitted", () => {

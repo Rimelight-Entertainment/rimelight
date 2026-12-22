@@ -92,6 +92,7 @@
       "default": "",
       "description": "Element id that describes the callout.",
       "platforms": ["web"],
+      "exempt": "dom",
       "reason": "DOM id reference; Slint uses the description."
     }
   ],

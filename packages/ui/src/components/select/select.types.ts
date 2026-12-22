@@ -5,6 +5,21 @@ import type { RLSelectTheme } from "../../themes.generated";
 export type SelectVariant = "solid" | "outline" | "soft" | "subtle" | "ghost" | "link";
 export type SelectLayout = "default" | "icon";
 
+/**
+ * An option. `icon`, `badge` and `avatar` are drawn before the label (the avatar wins over the icon and the badge);
+ * `group` puts the option under a heading, one per run of options with the same group.
+ */
+export interface RLSelectItem extends SelectItem {
+  /** Icon name shown before the label. In the trigger, it replaces `leadingIcon` when this item is chosen. */
+  icon?: string | undefined;
+  /** Initials drawn in a square where the icon would be. Empty means none. */
+  badge?: string | undefined;
+  /** Group heading shown above the first item of each run with the same group. */
+  group?: string | undefined;
+  /** Picture shown before the label, round-cropped. Takes precedence over `icon` and `badge` when set. */
+  avatar?: string | undefined;
+}
+
 export type RLSelectProps = Omit<
   InferThemeProps<typeof RLSelectTheme>,
   "color" | "size" | "variant" | "layout" | "onChange" | "onBlur" | "ref"
@@ -71,7 +86,25 @@ export type RLSelectProps = Omit<
   /**
    * Option items. Strings or objects with label/value.
    */
-  items?: (SelectItem | string)[] | undefined;
+  items?: (RLSelectItem | string)[] | undefined;
+
+  /**
+   * Adds a clear control to the trigger. Backspace and Delete clear the value too.
+   * @default false
+   */
+  clearable?: boolean | undefined;
+
+  /**
+   * Largest number of rows the menu shows before it scrolls.
+   * @default 8
+   */
+  maxVisible?: number | undefined;
+
+  /**
+   * Window y the menu must stay above. The menu opens above the trigger when there is no room below it. 0 disables the flip.
+   * @default 0
+   */
+  bottomLimit?: number | undefined;
 
   /**
    * Icon name rendered before the selected label.
@@ -254,5 +287,39 @@ export interface SelectItem {
    * Disables this option.
    */
   disabled?: boolean | undefined;
+  /**
+   * Icon shown before the label. In the trigger, replaces `leadingIcon` when this item is chosen.
+   */
+  icon?: string | undefined;
+  /**
+   * Initials drawn in a square where the icon would be. Empty means none.
+   */
+  badge?: string | undefined;
+  /**
+   * Group heading shown above the first item of each run with the same group.
+   */
+  group?: string | undefined;
+  /**
+   * Picture shown before the label, round-cropped where it is drawn. Takes precedence over `icon` and `badge` when set. Empty means none.
+   * @default ""
+   */
+  avatar?: string | undefined;
 }
 // END GENERATED from spec/components/Select.json
+
+/** An option after normalization: every field is set; `label` and `value` are strings. */
+export interface NormalizedItem {
+  label: string;
+  value: string;
+  disabled: boolean;
+  icon: string;
+  badge: string;
+  group: string;
+  avatar: string;
+}
+
+/** One run of consecutive options that share a group. */
+export interface ItemRun {
+  group: string;
+  items: NormalizedItem[];
+}

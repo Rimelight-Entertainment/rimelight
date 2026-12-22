@@ -232,6 +232,7 @@
       "default": "",
       "description": "Imperative API.",
       "platforms": ["web"],
+      "exempt": "dom",
       "reason": "Web only: an imperative handle has no Slint equivalent."
     },
     {
@@ -240,6 +241,7 @@
       "default": null,
       "description": "The rows in display order, for the `rows` slot: a row's index into `data`, or -2 - n for the group header of `groupValues[n]`. Read-only.",
       "platforms": ["slint"],
+      "exempt": "readout",
       "reason": "Slint has no render-function slot context: the caller reads the rows from the Table element, and the web gives them as the `visibleRows` context of the slot."
     },
     {
@@ -248,15 +250,14 @@
       "default": null,
       "description": "The visible columns in display order, as indices into `columns`, for the `rows` slot. Read-only.",
       "platforms": ["slint"],
+      "exempt": "readout",
       "reason": "Slint has no render-function slot context: the caller reads the columns from the Table element (the web gives them as the `columns` context of the slot)."
     },
     {
       "name": "columnWidths",
       "type": "[length]",
       "default": null,
-      "description": "Width of each visible column, in display order (see `visibleColumns`). Read-only.",
-      "platforms": ["slint"],
-      "reason": "Web's HTML table aligns its own columns, so the web has no column widths to give the `rows` slot."
+      "description": "Width of each visible column, in display order (see `visibleColumns`). Read-only. Web: the `rows` slot's `columnWidths` context, measured from the header cells."
     },
     {
       "name": "groupValues",
@@ -264,6 +265,7 @@
       "default": null,
       "description": "Value of each group, in the order the group headers are drawn (see `visibleRows`). Read-only.",
       "platforms": ["slint"],
+      "exempt": "readout",
       "reason": "Slint has no render-function slot context: the caller reads the group values from the Table element (the web gives the group in the `visibleRows` context)."
     },
     {
@@ -272,6 +274,7 @@
       "default": null,
       "description": "Row count of each group, in the order of `groupValues`. Read-only.",
       "platforms": ["slint"],
+      "exempt": "readout",
       "reason": "Slint has no render-function slot context: the caller reads the group counts from the Table element (the web gives the group in the `visibleRows` context)."
     }
   ],

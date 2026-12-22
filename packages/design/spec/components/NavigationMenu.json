@@ -46,8 +46,7 @@
         {
           "name": "id",
           "type": "string",
-          "description": "Unique within the list. Slint: a child names its group in `parent` by this id.",
-          "platforms": ["slint"]
+          "description": "Unique within the list. A child names its group in `parent` by this id."
         },
         {
           "name": "label",
@@ -87,18 +86,9 @@
           "description": "Key into the menu's panels prop. When set and a matching renderer exists, that renderer replaces the default child list as this item's (mega-menu) panel."
         },
         {
-          "name": "children",
-          "type": {
-            "list": "NavigationMenuItem"
-          },
-          "description": "Child links. A child that has its own children renders as a titled group.",
-          "platforms": ["web"]
-        },
-        {
           "name": "parent",
           "type": "string",
-          "description": "Slint: the `id` of the group this item belongs to, or empty for a top-level item. Web uses `children`.",
-          "platforms": ["slint"]
+          "description": "The `id` of the group this item belongs to, or empty for a top-level item."
         }
       ]
     }

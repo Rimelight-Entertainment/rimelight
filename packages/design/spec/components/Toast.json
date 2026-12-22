@@ -70,6 +70,7 @@
       "default": false,
       "description": "Marks the newest toast: focus-newest moves focus to it.",
       "platforms": ["slint"],
+      "exempt": "window",
       "reason": "Set by the Toaster on its newest toast. The web Toaster focuses that toast through the DOM, so the prop has no web meaning."
     },
     {
@@ -78,6 +79,7 @@
       "default": 0,
       "description": "Counted up by the Toaster to move focus to this toast.",
       "platforms": ["slint"],
+      "exempt": "window",
       "reason": "Slint has no element refs to call a function on a toast from its Toaster, so the Toaster bumps this counter. The web Toaster uses the DOM."
     }
   ],

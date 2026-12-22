@@ -452,6 +452,46 @@ export function rimelightUiPreset({ colors, icons, fonts, presets = {} }: UIConf
     preflights: [
       {
         getCSS: () => `
+/* Select menu: at most --rl-select-max-visible rows tall (maxVisible), opening above the trigger when the menu would
+   cross bottomLimit (data-menu-above). The decorations of the chosen item show in the trigger, not twice. */
+select[data-slot="select"]::picker(select) {
+  max-height: calc(var(--rl-select-max-visible, 8) * var(--rl-select-row-height, 36px));
+  overflow-y: auto;
+}
+select[data-slot="select"][data-menu-above]::picker(select) {
+  position-area: block-start;
+}
+select[data-slot="select"] selectedcontent [data-item-deco] {
+  display: none;
+}
+/* Item decorations (avatar, icon, badge) keep their size in a row; the clear control is a small dimmed button. */
+select[data-slot="select"] [data-item-deco] {
+  flex-shrink: 0;
+}
+select[data-slot="select"] [data-slot="clear"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 0.125rem;
+  opacity: 0.6;
+}
+select[data-slot="select"] [data-slot="clear"]:hover {
+  opacity: 1;
+}
+/* Grid: a fixed row step (cellHeight) sets the row height; otherwise rows take their content. */
+[data-fixed-rows] {
+  grid-auto-rows: var(--rl-grid-row-height);
+}
+/* Popover content: an explicit padding or a stacking gap (contentPadding / contentSpacing) overrides the theme. */
+[data-slot="content"][data-padded] {
+  padding: var(--rl-content-padding);
+}
+[data-slot="content"][data-stacked] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rl-content-gap);
+}
 @keyframes rl-progress-sweep {
   from { transform: translateX(0); }
   to { transform: translateX(calc(100% / 3 * 7)); }

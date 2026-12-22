@@ -98,6 +98,7 @@
       "default": -1,
       "description": "Index of the keyboard-highlighted row, or -1. Read-only for tests and hosts.",
       "platforms": ["slint"],
+      "exempt": "readout",
       "reason": "Slint-only read state: the highlighted row is the keyboard position; the web reads it from the DOM focus."
     },
     {
@@ -106,6 +107,7 @@
       "default": false,
       "description": "True while the menu is shown. Read-only; open and updateOpen carry the controlled state.",
       "platforms": ["slint"],
+      "exempt": "readout",
       "reason": "Slint-only read state: the host reads whether the popup is shown; the web reads its open state."
     },
     {
@@ -114,6 +116,7 @@
       "default": false,
       "description": "True while the trigger region has keyboard focus. Read-only.",
       "platforms": ["slint"],
+      "exempt": "readout",
       "reason": "Slint-only read state: the tests and the host read the trigger's focus; Slint has no element refs to read it from."
     },
     {
@@ -122,6 +125,7 @@
       "default": 0,
       "description": "Gap between anchor and menu. Floating-ui positioning detail.",
       "platforms": ["web"],
+      "exempt": "dom",
       "reason": "Floating-ui positioning detail; Slint positions at the pointer."
     },
     {
@@ -130,6 +134,7 @@
       "default": 0,
       "description": "Cross-axis offset.",
       "platforms": ["web"],
+      "exempt": "dom",
       "reason": "Floating-ui positioning detail; Slint positions at the pointer."
     },
     {
@@ -138,6 +143,7 @@
       "default": 4,
       "description": "Padding inside the viewport when positioning.",
       "platforms": ["web"],
+      "exempt": "dom",
       "reason": "Floating-ui positioning detail; Slint positions at the pointer."
     },
     {
@@ -146,6 +152,7 @@
       "default": true,
       "description": "Locks body scroll while open.",
       "platforms": ["web"],
+      "exempt": "dom",
       "reason": "DOM scroll lock; native has no document scroll."
     },
     {
@@ -154,6 +161,7 @@
       "default": true,
       "description": "Renders the menu in a portal.",
       "platforms": ["web"],
+      "exempt": "dom",
       "reason": "DOM portal; native menus are always top-level popups."
     },
     {
@@ -162,6 +170,7 @@
       "default": true,
       "description": "Removes the content when closed.",
       "platforms": ["web"],
+      "exempt": "dom",
       "reason": "DOM detail; native popups exist only while shown."
     },
     {
@@ -170,6 +179,7 @@
       "default": "div",
       "description": "Element the root renders as.",
       "platforms": ["web"],
+      "exempt": "dom",
       "reason": "DOM tag; no meaning outside the DOM."
     }
   ],
