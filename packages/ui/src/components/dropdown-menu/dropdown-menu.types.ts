@@ -170,7 +170,7 @@ export interface DropdownMenuProps {
 
 export interface MenuItem {
   /**
-   * Unique within the list. Slint: a submenu's items name it in `parent`. Web: optional key.
+   * Unique within the list. Items name a submenu row or a group row in `parent` to put them under it.
    */
   id?: string | undefined;
   /**
@@ -214,7 +214,7 @@ export interface MenuItem {
    */
   kbds?: string[] | undefined;
   /**
-   * Row kind. `action` runs `onSelect` (a link when `href` is set). `checkbox` and `radio` show a state (`checked`); `radio` rows with the same `group` are mutually exclusive. `group` is a labelled heading over its `children`. `separator` is a divider. ContextMenu uses the same kinds.
+   * Row kind. `action` runs `onSelect` (a link when `href` is set). `checkbox` and `radio` show a state (`checked`); `radio` rows with the same `group` are mutually exclusive. `group` is a labelled heading over the items whose `parent` is its `id`. `separator` is a divider. ContextMenu uses the same kinds.
    */
   kind?: "action" | "checkbox" | "radio" | "group" | "separator" | undefined;
   /**
@@ -230,11 +230,11 @@ export interface MenuItem {
    */
   description?: string | undefined;
   /**
-   * Open state of a submenu (a row with `children`). Controlled with `onUpdateOpen`.
+   * Open state of a submenu row (a row that items name as their `parent`). Controlled with `onUpdateOpen`.
    */
   open?: boolean | undefined;
   /**
-   * Called when a submenu opens or closes.
+   * Called when a submenu row opens or closes.
    */
   onUpdateOpen?: ((open: boolean) => void) | undefined;
   /**
@@ -278,9 +278,9 @@ export interface MenuItem {
    */
   onUpdateChecked?: ((checked: "unchecked" | "checked" | "indeterminate") => void) | undefined;
   /**
-   * Items of a submenu row (web: nested). Slint structs cannot recurse, so there the rows are flat and a child names its submenu in `parent`.
+   * The `id` of the submenu row or group row this item belongs to, or empty for a top-level item. The list is flat on both platforms: a submenu's children and a group's rows are the items that name it. A submenu row is an action that another item names as its parent.
    */
-  children?: MenuItem[] | undefined;
+  parent?: string | undefined;
   /**
    * Link target. Renders the item as a link.
    */

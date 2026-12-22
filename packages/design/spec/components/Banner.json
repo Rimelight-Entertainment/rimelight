@@ -68,9 +68,7 @@
       "name": "contain",
       "type": "bool",
       "default": true,
-      "description": "Limits the content to a max-width container.",
-      "platforms": ["web"],
-      "reason": "Layout of the web page; Slint fills the strip."
+      "description": "Limits the content to a max-width container."
     },
     {
       "name": "sticky",
@@ -116,7 +114,8 @@
       "default": "",
       "description": "Relationship of the link.",
       "platforms": ["web"],
-      "reason": "Link relationship. Slint opens a link through Platform.open-url, which takes no rel."
+      "exempt": "dom",
+      "reason": "An HTML link attribute; native opens links itself and has nothing to apply it to."
     },
     {
       "name": "active",

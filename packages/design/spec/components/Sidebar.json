@@ -48,8 +48,6 @@
         "enum": ["left", "right"]
       },
       "default": "left",
-      "platforms": ["web"],
-      "reason": "The Slint sidebar always sits beside the Rail on the left; the app shell owns its side, so Slint has no side prop.",
       "description": "Which edge the sidebar sits on."
     },
     {

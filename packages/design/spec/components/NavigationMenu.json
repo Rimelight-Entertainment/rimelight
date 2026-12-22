@@ -36,7 +36,8 @@
       "default": true,
       "description": "Localises internal links.",
       "platforms": ["web"],
-      "reason": "Web routing (locale prefixes); Slint has no router here."
+      "exempt": "dom",
+      "reason": "Web URL locale routing (/en, /pt); the native apps keep the language as an app setting, not in the address."
     }
   ],
   "model": [

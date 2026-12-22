@@ -66,17 +66,13 @@
       "name": "intersection",
       "type": "bool",
       "default": false,
-      "description": "Corner handles that resize both axes.",
-      "platforms": ["web"],
-      "reason": "Corner dragging is not in the Slint spike; planned."
+      "description": "Corner handles that resize both axes."
     },
     {
       "name": "translations",
       "type": "object",
       "default": {},
-      "description": "Handle labels.",
-      "platforms": ["web"],
-      "reason": "Web i18n; use the shared locale table (strings) on both sides (review)."
+      "description": "Handle labels (resize, expand, collapse). Empty entries use the shared locale strings."
     },
     {
       "name": "sizes",

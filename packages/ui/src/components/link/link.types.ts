@@ -187,7 +187,7 @@ export interface LinkProps {
   disabled?: boolean | undefined;
   /**
    * Prefixes internal hrefs with the current locale. Pass a locale code to link to that locale instead, or false to leave the href as-is.
-   * Web only: Web routing only. Slint has no field; a union maps to string there, so a locale code would be the string value.
+   * Web only: Web URL locale routing (/en, /pt); the native apps keep the language as an app setting, not in the address.
    * @default true
    */
   localize?: boolean | string | undefined;

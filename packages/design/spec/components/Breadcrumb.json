@@ -40,7 +40,8 @@
       "default": "label",
       "description": "Field read as the label.",
       "platforms": ["web"],
-      "reason": "Web only: the model has a fixed label field (review)."
+      "exempt": "dom",
+      "reason": "Picks which field of a JavaScript object is the label; native items are typed structs with a fixed label field."
     },
     {
       "name": "itemAttrs",
@@ -121,7 +122,9 @@
             "union": ["string", "null"]
           },
           "description": "Link rel attribute. null removes it.",
-          "platforms": ["web"]
+          "platforms": ["web"],
+          "exempt": "dom",
+          "reason": "An HTML link attribute; native opens links itself and has nothing to apply it to."
         },
         {
           "name": "active",

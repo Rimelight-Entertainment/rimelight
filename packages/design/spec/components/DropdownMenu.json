@@ -109,7 +109,7 @@
         {
           "name": "id",
           "type": "string",
-          "description": "Unique within the list. Slint: a submenu's items name it in `parent`. Web: optional key."
+          "description": "Unique within the list. Items name a submenu row or a group row in `parent` to put them under it."
         },
         {
           "name": "label",
@@ -156,7 +156,7 @@
           "type": {
             "enum": ["action", "checkbox", "radio", "group", "separator"]
           },
-          "description": "Row kind. `action` runs `onSelect` (a link when `href` is set). `checkbox` and `radio` show a state (`checked`); `radio` rows with the same `group` are mutually exclusive. `group` is a labelled heading over its `children`. `separator` is a divider. ContextMenu uses the same kinds."
+          "description": "Row kind. `action` runs `onSelect` (a link when `href` is set). `checkbox` and `radio` show a state (`checked`); `radio` rows with the same `group` are mutually exclusive. `group` is a labelled heading over the items whose `parent` is its `id`. `separator` is a divider. ContextMenu uses the same kinds."
         },
         {
           "name": "value",
@@ -176,7 +176,7 @@
         {
           "name": "open",
           "type": "bool",
-          "description": "Open state of a submenu (a row with `children`). Controlled with `onUpdateOpen`."
+          "description": "Open state of a submenu row (a row that items name as their `parent`). Controlled with `onUpdateOpen`."
         },
         {
           "name": "onUpdateOpen",
@@ -188,7 +188,7 @@
               }
             ]
           },
-          "description": "Called when a submenu opens or closes."
+          "description": "Called when a submenu row opens or closes."
         },
         {
           "name": "onUpdateValue",
@@ -247,16 +247,9 @@
           "description": "Called with the new check state when a checkbox item changes."
         },
         {
-          "name": "children",
-          "type": "[MenuItem]",
-          "platforms": ["web"],
-          "description": "Items of a submenu row (web: nested). Slint structs cannot recurse, so there the rows are flat and a child names its submenu in `parent`."
-        },
-        {
           "name": "parent",
           "type": "string",
-          "platforms": ["slint"],
-          "description": "Slint: the `id` of the submenu row this item belongs to, or empty for a top-level item. Web uses `children`."
+          "description": "The `id` of the submenu row or group row this item belongs to, or empty for a top-level item. The list is flat on both platforms: a submenu's children and a group's rows are the items that name it. A submenu row is an action that another item names as its parent."
         },
         {
           "name": "href",

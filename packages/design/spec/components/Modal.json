@@ -148,9 +148,7 @@
   "slots": [
     {
       "name": "trigger",
-      "description": "Element in the page that opens the dialog. Typed read-only state (`focused`, `hovered`, `pressed`); the dialog opens on the press edge.",
-      "platforms": ["web"],
-      "reason": "Not built on Slint: a typed slot there must always be filled, which would break dialogs opened from code.",
+      "description": "Element in the page that opens the dialog. Optional: without it the dialog is opened from code and takes no space. Typed read-only state (`focused`, `hovered`, `pressed`) on the web. Slint: a plain slot; pressing it, or Enter or Space while it has focus, opens the dialog, and focus returns to it on close.",
       "context": {
         "focused": "bool",
         "hovered": "bool",

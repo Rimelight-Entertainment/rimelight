@@ -376,9 +376,10 @@ export const RLCarousel = <T = string,>(props: RLCarouselProps<T>) => {
     Boolean(props.arrows || props.prev !== undefined || props.next !== undefined);
   const hasDots = () => Boolean(props.hasDots) && slideCount() > 0;
 
-  const prevLeadingIcon = () => (slots.prevSlot() ? undefined : (props.prevIcon ?? "chevron-left"));
+  const prevLeadingIcon = () =>
+    slots.prevSlot() ? undefined : props.prev?.icon || props.prevIcon || "chevron-left";
   const nextLeadingIcon = () =>
-    slots.nextSlot() ? undefined : (props.nextIcon ?? "chevron-right");
+    slots.nextSlot() ? undefined : props.next?.icon || props.nextIcon || "chevron-right";
 
   return (
     <Tag

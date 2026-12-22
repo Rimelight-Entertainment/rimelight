@@ -148,7 +148,7 @@ export interface CardProps {
   target?: string | undefined;
   /**
    * Link relationship when href is set.
-   * Web only: Link relationship. Slint opens a link through Platform.open-url, which takes no rel.
+   * Web only: An HTML link attribute; native opens links itself and has nothing to apply it to.
    * @default ""
    */
   rel?: string | undefined;

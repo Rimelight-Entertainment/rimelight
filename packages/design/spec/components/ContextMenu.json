@@ -20,7 +20,7 @@
       "name": "items",
       "type": "[MenuItem]",
       "default": [],
-      "description": "Rows of the menu. Submenus use `children` on a MenuItem of kind `action` (Slint: flat list with parent ids)."
+      "description": "Rows of the menu, one flat list. Items name a submenu row or a group row in `parent` (see MenuItem)."
     },
     {
       "name": "align",

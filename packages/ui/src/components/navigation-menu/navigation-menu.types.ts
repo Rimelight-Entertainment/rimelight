@@ -54,7 +54,7 @@ export interface NavigationMenuProps {
   orientation?: "horizontal" | "vertical" | undefined;
   /**
    * Localises internal links.
-   * Web only: Web routing (locale prefixes); Slint has no router here.
+   * Web only: Web URL locale routing (/en, /pt); the native apps keep the language as an app setting, not in the address.
    * @default true
    */
   localize?: boolean | undefined;

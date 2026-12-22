@@ -47,27 +47,27 @@ const OMIT_KEYS = [
   "aria-describedby",
 ] as const;
 
-function normalizeMenuSections(items: ContextMenuItems | undefined): ContextMenuSection[] {
-  if (!items || items.length === 0) return [];
+/** Every row of the menu as one flat list (the nested-array form is flattened). */
+function menuItemsOf(items: ContextMenuItems | undefined): MenuItem[] {
+  if (!items) return [];
+  return items.flatMap((entry) => (Array.isArray(entry) ? entry : [entry]));
+}
 
-  if (Array.isArray(items[0])) {
-    const sections: ContextMenuSection[] = [];
-    const groups = items as MenuItem[][];
-    for (let i = 0; i < groups.length; i++) {
-      const groupItems = groups[i];
-      if (!groupItems || groupItems.length === 0) continue;
-      if (sections.length > 0) {
-        sections.push({ type: "separator" });
-      }
-      sections.push({
-        type: "group",
-        items: groupItems,
-      });
-    }
-    return sections;
-  }
+/** The rows that name `id` in their `parent`: the children of a submenu row or a group row. */
+function childrenOf(all: MenuItem[], id: string | undefined): MenuItem[] {
+  if (!id) return [];
+  return all.filter((it) => it.parent === id);
+}
 
-  const flat = items as MenuItem[];
+/**
+ * Sections of one list. At the top level a row with a `parent` is a child of a submenu or group row and is shown under
+ * it, not on its own. A submenu layer passes its children, which all carry a `parent`, so it does not skip them.
+ */
+function sectionsOfList(
+  list: MenuItem[],
+  all: MenuItem[],
+  topLevel: boolean,
+): ContextMenuSection[] {
   const sections: ContextMenuSection[] = [];
   let currentUngrouped: MenuItem[] = [];
 
@@ -81,19 +81,17 @@ function normalizeMenuSections(items: ContextMenuItems | undefined): ContextMenu
     }
   };
 
-  for (let i = 0; i < flat.length; i++) {
-    const it = flat[i];
-    if (!it) continue;
+  for (const it of list) {
+    if (topLevel && it.parent) continue;
     if (it.kind === "separator") {
       flushUngrouped();
       sections.push({ type: "separator" });
     } else if (it.kind === "group") {
       flushUngrouped();
-      const grp = it as MenuItem;
       sections.push({
         type: "group",
-        label: grp.label,
-        items: (grp.children ?? []).flat(),
+        label: it.label,
+        items: childrenOf(all, it.id),
       });
     } else {
       currentUngrouped.push(it);
@@ -102,6 +100,26 @@ function normalizeMenuSections(items: ContextMenuItems | undefined): ContextMenu
 
   flushUngrouped();
   return sections;
+}
+
+function normalizeMenuSections(items: ContextMenuItems | undefined): ContextMenuSection[] {
+  if (!items || items.length === 0) return [];
+  const all = menuItemsOf(items);
+
+  if (Array.isArray(items[0])) {
+    const sections: ContextMenuSection[] = [];
+    for (const group of items as MenuItem[][]) {
+      const inner = sectionsOfList(group, all, true);
+      if (inner.length === 0) continue;
+      if (sections.length > 0) {
+        sections.push({ type: "separator" });
+      }
+      sections.push(...inner);
+    }
+    return sections;
+  }
+
+  return sectionsOfList(items as MenuItem[], all, true);
 }
 
 /**
@@ -151,8 +169,7 @@ const MenuLayer: Component<ContextMenuLayerProps> = (props) => {
 
   const hasSubmenu = (item: MenuItem): boolean => {
     if (item.kind && item.kind !== "action") return false;
-    const act = item as MenuItem;
-    return Array.isArray(act.children) && act.children.length > 0;
+    return childrenOf(props.all, item.id).length > 0;
   };
 
   const isSubmenuOpenFor = (item: MenuItem, flatIdx: number): boolean => {
@@ -447,7 +464,8 @@ const MenuLayer: Component<ContextMenuLayerProps> = (props) => {
           >
             <div class={props.menuClasses().body} data-slot="body" role="menu" tabindex={-1}>
               <MenuLayer
-                sections={normalizeMenuSections((item as MenuItem).children)}
+                sections={sectionsOfList(childrenOf(props.all, item.id), props.all, false)}
+                all={props.all}
                 menuClasses={props.menuClasses}
                 checkedIcon={props.checkedIcon}
                 submenuIcon={props.submenuIcon}
@@ -684,6 +702,7 @@ export const RLContextMenu: Component<RLContextMenuProps> = (props) => {
   };
 
   const sections = createMemo(() => normalizeMenuSections(props.items));
+  const allItems = createMemo(() => menuItemsOf(props.items));
 
   const renderMenuContent = () => (
     <>
@@ -729,6 +748,7 @@ export const RLContextMenu: Component<RLContextMenuProps> = (props) => {
           <Show when={sections().length > 0}>
             <MenuLayer
               sections={sections()}
+              all={allItems()}
               menuClasses={classes}
               checkedIcon={checkedIcon}
               submenuIcon={submenuIcon}

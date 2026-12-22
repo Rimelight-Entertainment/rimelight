@@ -8553,7 +8553,7 @@
           "name": "trigger",
           "type": "",
           "default": "",
-          "description": "Element in the page that opens the dialog. Typed read-only state (`focused`, `hovered`, `pressed`); the dialog opens on the press edge. Not built on Slint: a typed slot there must always be filled, which would break dialogs opened from code."
+          "description": "Element in the page that opens the dialog. Optional: without it the dialog is opened from code and takes no space. Typed read-only state (`focused`, `hovered`, `pressed`) on the web. Slint: a plain slot; pressing it, or Enter or Space while it has focus, opens the dialog, and focus returns to it on close."
         },
         {
           "name": "children",
@@ -8692,7 +8692,7 @@
           "name": "items",
           "type": "[MenuItem]",
           "default": "[]",
-          "description": "Rows of the menu. Submenus use `children` on a MenuItem of kind `action` (Slint: flat list with parent ids)."
+          "description": "Rows of the menu, one flat list. Items name a submenu row or a group row in `parent` (see MenuItem)."
         },
         {
           "name": "align",
@@ -17039,7 +17039,7 @@
           "name": "trigger",
           "type": "",
           "default": "",
-          "description": "Element in the page that opens the dialog. Typed read-only state (`focused`, `hovered`, `pressed`); the dialog opens on the press edge. Not built on Slint: a typed slot there must always be filled, which would break dialogs opened from code."
+          "description": "Element in the page that opens the dialog. Optional: without it the dialog is opened from code and takes no space. Typed read-only state (`focused`, `hovered`, `pressed`) on the web. Slint: a plain slot; pressing it, or Enter or Space while it has focus, opens the dialog, and focus returns to it on close."
         },
         {
           "name": "children",
@@ -20339,13 +20339,13 @@
           "name": "results",
           "type": "[SearchResult]",
           "default": "[]",
-          "description": "Results for the current query. Native apps supply them; the web fills them from `endpoint`."
+          "description": "Results for the current query. A host that sets them answers updateQuery itself; otherwise the web fills them from `endpoint` and native from the kit's Search helper."
         },
         {
           "name": "endpoint",
           "type": "string",
           "default": "/api/search",
-          "description": "URL the web fetches results from."
+          "description": "URL results are fetched from, with ?q= added. The web fetches it; native fetches it through the kit's Search helper."
         },
         {
           "name": "open",
@@ -22051,7 +22051,7 @@
       "controlled": [],
       "parts": [],
       "tsx": "<Sidebar\n  side=\"left\"\n  collapsible=\"none\"\n  layout=\"sidebar\"\n/>",
-      "slintCode": "Sidebar {\n    collapsible: SidebarCollapsible.none;\n    layout: SidebarLayout.sidebar;\n}",
+      "slintCode": "Sidebar {\n    side: SidebarSide.left;\n    collapsible: SidebarCollapsible.none;\n    layout: SidebarLayout.sidebar;\n}",
       "theme": {
         "slots": [
           "root",
@@ -23091,7 +23091,7 @@
           "name": "translations",
           "type": "object",
           "default": "{}",
-          "description": "Handle labels."
+          "description": "Handle labels (resize, expand, collapse). Empty entries use the shared locale strings."
         },
         {
           "name": "sizes",

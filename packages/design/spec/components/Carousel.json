@@ -38,9 +38,7 @@
       },
       "default": null,
       "description": "Button configuration for the previous arrow. Setting `prev` or `next` also shows the arrows.",
-      "tsType": "Omit<RLButtonProps, \"href\" | \"to\"> | undefined",
-      "platforms": ["web"],
-      "reason": "A button props object (variant, colour, size, aria-label). Slint's arrows are the Button component with the carousel's own styling, so the object has no Slint field."
+      "tsType": "Omit<RLButtonProps, \"href\" | \"to\"> | undefined"
     },
     {
       "name": "prevIcon",
@@ -55,9 +53,7 @@
       },
       "default": null,
       "description": "Button configuration for the next arrow. Setting `prev` or `next` also shows the arrows.",
-      "tsType": "Omit<RLButtonProps, \"href\" | \"to\"> | undefined",
-      "platforms": ["web"],
-      "reason": "A button props object (variant, colour, size, aria-label). Slint's arrows are the Button component with the carousel's own styling, so the object has no Slint field."
+      "tsType": "Omit<RLButtonProps, \"href\" | \"to\"> | undefined"
     },
     {
       "name": "nextIcon",

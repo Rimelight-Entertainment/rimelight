@@ -2,23 +2,11 @@ import type { InferThemeProps } from "../../resolver";
 import type { SlotRenderer } from "../../types";
 import type { RLSearchTheme } from "../../themes.generated";
 
-export interface SearchResultItem {
-  /**
-   * Result heading. Falls back to a localized "Untitled".
-   */
-  title?: string;
-  /**
-   * Link target for the result.
-   */
-  url?: string;
-  /**
-   * Source label shown as a badge.
-   */
-  sourceType?: string;
-  /**
-   * Short excerpt shown under the heading.
-   */
-  snippet?: string;
+/**
+ * A result the web fetched from `endpoint`: a SearchResult with the endpoint's source badge.
+ */
+export interface FetchedSearchResult extends SearchResult {
+  sourceType?: string | undefined;
 }
 
 export type RLSearchProps = InferThemeProps<typeof RLSearchTheme> & {
@@ -41,6 +29,15 @@ export type RLSearchProps = InferThemeProps<typeof RLSearchTheme> & {
    * Fires as the query changes.
    */
   onUpdateQuery?: ((query: string) => void) | undefined;
+  /**
+   * Results for the current query. A host that sets this answers the query itself through `onUpdateQuery`, and nothing is fetched from `endpoint`.
+   * @default []
+   */
+  results?: SearchResult[] | undefined;
+  /**
+   * Fires when a result is chosen. The dialog closes after it.
+   */
+  onSelect?: ((result: SearchResult) => void) | undefined;
   /**
    * Custom labels. Each entry falls back to a localized default when omitted.
    * @default undefined
@@ -86,13 +83,12 @@ export interface SearchProps {
    */
   placeholder?: string | undefined;
   /**
-   * Results for the current query. Native apps supply them; the web fills them from `endpoint`.
+   * Results for the current query. A host that sets them answers updateQuery itself; otherwise the web fills them from `endpoint` and native from the kit's Search helper.
    * @default []
    */
   results?: SearchResult[] | undefined;
   /**
-   * URL the web fetches results from.
-   * Web only: Web fetches results over HTTP; native gets them through updateQuery and results.
+   * URL results are fetched from, with ?q= added. The web fetches it; native fetches it through the kit's Search helper.
    * @default "/api/search"
    */
   endpoint?: string | undefined;

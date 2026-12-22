@@ -26,15 +26,13 @@
       "name": "results",
       "type": "[SearchResult]",
       "default": [],
-      "description": "Results for the current query. Native apps supply them; the web fills them from `endpoint`."
+      "description": "Results for the current query. A host that sets them answers updateQuery itself; otherwise the web fills them from `endpoint` and native from the kit's Search helper."
     },
     {
       "name": "endpoint",
       "type": "string",
       "default": "/api/search",
-      "description": "URL the web fetches results from.",
-      "platforms": ["web"],
-      "reason": "Web fetches results over HTTP; native gets them through updateQuery and results."
+      "description": "URL results are fetched from, with ?q= added. The web fetches it; native fetches it through the kit's Search helper."
     },
     {
       "name": "open",

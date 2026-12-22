@@ -146,7 +146,6 @@ export interface TreeProps {
   accessibleName?: string | undefined;
   /**
    * Class per row, as a function of the node.
-   * Web only: Web only: set `class` on the node model instead (review).
    * @default {}
    */
   itemClass?: object | undefined;

@@ -1801,7 +1801,7 @@ export const componentMeta: ComponentMetaMap = {
         type: "string | undefined",
         required: false,
         description:
-          "Field read as the label. Web only: Web only: the model has a fixed label field (review).",
+          "Field read as the label. Web only: Picks which field of a JavaScript object is the label; native items are typed structs with a fixed label field.",
         default: '"label"',
       },
       {
@@ -2318,8 +2318,7 @@ export const componentMeta: ComponentMetaMap = {
         name: "loadingAuto",
         type: "boolean | undefined",
         required: false,
-        description:
-          "Sets `loading` from the promise returned by the click handler. Web only: Depends on a JavaScript promise returned by the click handler; native code sets `loading` itself.",
+        description: "Sets `loading` from the promise returned by the click handler.",
         default: "false",
       },
       {
@@ -2390,7 +2389,7 @@ export const componentMeta: ComponentMetaMap = {
         type: "boolean | string | undefined",
         required: false,
         description:
-          "Prefixes internal hrefs with the current locale. Pass a locale code to link to that locale instead, or false to leave the href as-is. Web only: Web routing only; the native app routes its own locale. A union maps to string on Slint.",
+          "Prefixes internal hrefs with the current locale. Pass a locale code to link to that locale instead, or false to leave the href as-is. Web only: Web URL locale routing (/en, /pt); the native apps keep the language as an app setting, not in the address.",
         default: "true",
       },
       {
@@ -2404,16 +2403,14 @@ export const componentMeta: ComponentMetaMap = {
         name: "leading",
         type: "boolean | undefined",
         required: false,
-        description:
-          "Shows the leading icon (`icon` or `leadingIcon`) for a labelled button. Web only: Web flag for icon position; Slint places the icon from `leadingIcon`.",
+        description: "Shows the leading icon (`icon` or `leadingIcon`) for a labelled button.",
         default: "false",
       },
       {
         name: "trailing",
         type: "boolean | undefined",
         required: false,
-        description:
-          "Shows the trailing icon (`icon` or `trailingIcon`) for a labelled button. Web only: Web flag for icon position; Slint places the icon from `trailingIcon`.",
+        description: "Shows the trailing icon (`icon` or `trailingIcon`) for a labelled button.",
         default: "false",
       },
       {
@@ -2428,7 +2425,7 @@ export const componentMeta: ComponentMetaMap = {
         type: "boolean | undefined",
         required: false,
         description:
-          "Omits the `rel` attribute on an `<a>`. Web only: DOM attribute; native buttons have no rel.",
+          "Omits the `rel` attribute on an `<a>`. Web only: An HTML link attribute; native opens links itself and has nothing to apply it to.",
         default: "false",
       },
       {
@@ -3752,7 +3749,7 @@ export const componentMeta: ComponentMetaMap = {
         type: 'import("../button/button.types").ButtonProps | undefined',
         required: false,
         description:
-          "Button configuration for the previous arrow. Setting `prev` or `next` also shows the arrows. Web only: A button props object (variant, colour, size, aria-label). Slint's arrows are the Button component with the carousel's own styling, so the object has no Slint field.",
+          "Button configuration for the previous arrow. Setting `prev` or `next` also shows the arrows.",
         default: "null",
       },
       {
@@ -3767,7 +3764,7 @@ export const componentMeta: ComponentMetaMap = {
         type: 'import("../button/button.types").ButtonProps | undefined',
         required: false,
         description:
-          "Button configuration for the next arrow. Setting `prev` or `next` also shows the arrows. Web only: A button props object (variant, colour, size, aria-label). Slint's arrows are the Button component with the carousel's own styling, so the object has no Slint field.",
+          "Button configuration for the next arrow. Setting `prev` or `next` also shows the arrows.",
         default: "null",
       },
       {
@@ -15093,6 +15090,20 @@ export const componentMeta: ComponentMetaMap = {
         type: "((query: string) => void) | undefined",
         required: false,
         description: "Fires as the query changes.",
+      },
+      {
+        name: "results",
+        type: "SearchResult[] | undefined",
+        required: false,
+        description:
+          "Results for the current query. A host that sets this answers the query itself through `onUpdateQuery`, and nothing is fetched from `endpoint`.",
+        default: "[]",
+      },
+      {
+        name: "onSelect",
+        type: "((result: SearchResult) => void) | undefined",
+        required: false,
+        description: "Fires when a result is chosen. The dialog closes after it.",
       },
       {
         name: "messages",

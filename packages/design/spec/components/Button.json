@@ -138,9 +138,7 @@
       "name": "loadingAuto",
       "type": "bool",
       "default": false,
-      "description": "Sets `loading` from the promise returned by the click handler.",
-      "platforms": ["web"],
-      "reason": "Depends on a JavaScript promise returned by the click handler; native code sets `loading` itself."
+      "description": "Sets `loading` from the promise returned by the click handler."
     },
     {
       "name": "disabled",
@@ -209,7 +207,8 @@
       "default": true,
       "description": "Prefixes internal hrefs with the current locale. Pass a locale code to link to that locale instead, or false to leave the href as-is.",
       "platforms": ["web"],
-      "reason": "Web routing only; the native app routes its own locale. A union maps to string on Slint."
+      "exempt": "dom",
+      "reason": "Web URL locale routing (/en, /pt); the native apps keep the language as an app setting, not in the address."
     },
     {
       "name": "ariaLabel",
@@ -221,17 +220,13 @@
       "name": "leading",
       "type": "bool",
       "default": false,
-      "description": "Shows the leading icon (`icon` or `leadingIcon`) for a labelled button.",
-      "platforms": ["web"],
-      "reason": "Web flag for icon position; Slint places the icon from `leadingIcon`."
+      "description": "Shows the leading icon (`icon` or `leadingIcon`) for a labelled button."
     },
     {
       "name": "trailing",
       "type": "bool",
       "default": false,
-      "description": "Shows the trailing icon (`icon` or `trailingIcon`) for a labelled button.",
-      "platforms": ["web"],
-      "reason": "Web flag for icon position; Slint places the icon from `trailingIcon`."
+      "description": "Shows the trailing icon (`icon` or `trailingIcon`) for a labelled button."
     },
     {
       "name": "noExternalIcon",
@@ -245,7 +240,8 @@
       "default": false,
       "description": "Omits the `rel` attribute on an `<a>`.",
       "platforms": ["web"],
-      "reason": "DOM attribute; native buttons have no rel."
+      "exempt": "dom",
+      "reason": "An HTML link attribute; native opens links itself and has nothing to apply it to."
     },
     {
       "name": "activeClass",

@@ -173,14 +173,9 @@ describe("RLContextMenu", () => {
   describe("Items", () => {
     it("renders group items with a group label", () => {
       const items: MenuItem[] = [
-        {
-          kind: "group",
-          label: "Actions",
-          children: [
-            { label: "Copy path", icon: "copy" },
-            { label: "Rename file", icon: "i-lucide-pen" },
-          ],
-        },
+        { id: "actions", kind: "group", label: "Actions" },
+        { label: "Copy path", icon: "copy", parent: "actions" },
+        { label: "Rename file", icon: "i-lucide-pen", parent: "actions" },
       ];
 
       const html = render(() => (
@@ -249,14 +244,9 @@ describe("RLContextMenu", () => {
 
     it("renders submenu items with an indicator and the open submenu body", () => {
       const items: MenuItem[] = [
-        {
-          label: "Sort by",
-          open: true,
-          children: [
-            { label: "Name", icon: "i-lucide-arrow-down-a-z" },
-            { label: "Modified date", icon: "i-lucide-calendar" },
-          ],
-        },
+        { id: "sort", label: "Sort by", open: true },
+        { label: "Name", icon: "i-lucide-arrow-down-a-z", parent: "sort" },
+        { label: "Modified date", icon: "i-lucide-calendar", parent: "sort" },
         { label: "Refresh", icon: "i-lucide-refresh-cw" },
       ];
 

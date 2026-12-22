@@ -62,9 +62,7 @@
       "name": "itemClass",
       "type": "object",
       "default": {},
-      "description": "Class per row, as a function of the node.",
-      "platforms": ["web"],
-      "reason": "Web only: set `class` on the node model instead (review)."
+      "description": "Class per row, as a function of the node."
     },
     {
       "name": "itemAttrs",

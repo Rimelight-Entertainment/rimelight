@@ -2258,9 +2258,7 @@
           "name": "contain",
           "type": "bool",
           "default": true,
-          "description": "Limits the content to a max-width container.",
-          "platforms": ["web"],
-          "reason": "Layout of the web page; Slint fills the strip."
+          "description": "Limits the content to a max-width container."
         },
         {
           "name": "sticky",
@@ -2306,7 +2304,8 @@
           "default": "",
           "description": "Relationship of the link.",
           "platforms": ["web"],
-          "reason": "Link relationship. Slint opens a link through Platform.open-url, which takes no rel."
+          "exempt": "dom",
+          "reason": "An HTML link attribute; native opens links itself and has nothing to apply it to."
         },
         {
           "name": "active",
@@ -2553,7 +2552,8 @@
           "default": "label",
           "description": "Field read as the label.",
           "platforms": ["web"],
-          "reason": "Web only: the model has a fixed label field (review)."
+          "exempt": "dom",
+          "reason": "Picks which field of a JavaScript object is the label; native items are typed structs with a fixed label field."
         },
         {
           "name": "itemAttrs",
@@ -2634,7 +2634,9 @@
                 "union": ["string", "null"]
               },
               "description": "Link rel attribute. null removes it.",
-              "platforms": ["web"]
+              "platforms": ["web"],
+              "exempt": "dom",
+              "reason": "An HTML link attribute; native opens links itself and has nothing to apply it to."
             },
             {
               "name": "active",
@@ -3257,9 +3259,7 @@
           "name": "loadingAuto",
           "type": "bool",
           "default": false,
-          "description": "Sets `loading` from the promise returned by the click handler.",
-          "platforms": ["web"],
-          "reason": "Depends on a JavaScript promise returned by the click handler; native code sets `loading` itself."
+          "description": "Sets `loading` from the promise returned by the click handler."
         },
         {
           "name": "disabled",
@@ -3328,7 +3328,8 @@
           "default": true,
           "description": "Prefixes internal hrefs with the current locale. Pass a locale code to link to that locale instead, or false to leave the href as-is.",
           "platforms": ["web"],
-          "reason": "Web routing only; the native app routes its own locale. A union maps to string on Slint."
+          "exempt": "dom",
+          "reason": "Web URL locale routing (/en, /pt); the native apps keep the language as an app setting, not in the address."
         },
         {
           "name": "ariaLabel",
@@ -3340,17 +3341,13 @@
           "name": "leading",
           "type": "bool",
           "default": false,
-          "description": "Shows the leading icon (`icon` or `leadingIcon`) for a labelled button.",
-          "platforms": ["web"],
-          "reason": "Web flag for icon position; Slint places the icon from `leadingIcon`."
+          "description": "Shows the leading icon (`icon` or `leadingIcon`) for a labelled button."
         },
         {
           "name": "trailing",
           "type": "bool",
           "default": false,
-          "description": "Shows the trailing icon (`icon` or `trailingIcon`) for a labelled button.",
-          "platforms": ["web"],
-          "reason": "Web flag for icon position; Slint places the icon from `trailingIcon`."
+          "description": "Shows the trailing icon (`icon` or `trailingIcon`) for a labelled button."
         },
         {
           "name": "noExternalIcon",
@@ -3364,7 +3361,8 @@
           "default": false,
           "description": "Omits the `rel` attribute on an `<a>`.",
           "platforms": ["web"],
-          "reason": "DOM attribute; native buttons have no rel."
+          "exempt": "dom",
+          "reason": "An HTML link attribute; native opens links itself and has nothing to apply it to."
         },
         {
           "name": "activeClass",
@@ -3951,17 +3949,13 @@
           "name": "prevPage",
           "type": "callback",
           "default": "",
-          "description": "Custom previous page date.",
-          "platforms": ["web"],
-          "reason": "Function prop; web only until decided (review O-16)."
+          "description": "Custom previous page date."
         },
         {
           "name": "nextPage",
           "type": "callback",
           "default": "",
-          "description": "Custom next page date.",
-          "platforms": ["web"],
-          "reason": "Function prop; web only until decided (review O-16)."
+          "description": "Custom next page date."
         }
       ],
       "model": [
@@ -4666,7 +4660,8 @@
           "default": "",
           "description": "Link relationship when href is set.",
           "platforms": ["web"],
-          "reason": "Link relationship. Slint opens a link through Platform.open-url, which takes no rel."
+          "exempt": "dom",
+          "reason": "An HTML link attribute; native opens links itself and has nothing to apply it to."
         },
         {
           "name": "role",
@@ -4824,9 +4819,7 @@
           },
           "default": null,
           "description": "Button configuration for the previous arrow. Setting `prev` or `next` also shows the arrows.",
-          "tsType": "Omit<RLButtonProps, \"href\" | \"to\"> | undefined",
-          "platforms": ["web"],
-          "reason": "A button props object (variant, colour, size, aria-label). Slint's arrows are the Button component with the carousel's own styling, so the object has no Slint field."
+          "tsType": "Omit<RLButtonProps, \"href\" | \"to\"> | undefined"
         },
         {
           "name": "prevIcon",
@@ -4841,9 +4834,7 @@
           },
           "default": null,
           "description": "Button configuration for the next arrow. Setting `prev` or `next` also shows the arrows.",
-          "tsType": "Omit<RLButtonProps, \"href\" | \"to\"> | undefined",
-          "platforms": ["web"],
-          "reason": "A button props object (variant, colour, size, aria-label). Slint's arrows are the Button component with the carousel's own styling, so the object has no Slint field."
+          "tsType": "Omit<RLButtonProps, \"href\" | \"to\"> | undefined"
         },
         {
           "name": "nextIcon",
@@ -8572,9 +8563,7 @@
       "slots": [
         {
           "name": "trigger",
-          "description": "Element in the page that opens the dialog. Typed read-only state (`focused`, `hovered`, `pressed`); the dialog opens on the press edge.",
-          "platforms": ["web"],
-          "reason": "Not built on Slint: a typed slot there must always be filled, which would break dialogs opened from code.",
+          "description": "Element in the page that opens the dialog. Optional: without it the dialog is opened from code and takes no space. Typed read-only state (`focused`, `hovered`, `pressed`) on the web. Slint: a plain slot; pressing it, or Enter or Space while it has focus, opens the dialog, and focus returns to it on close.",
           "context": {
             "focused": "bool",
             "hovered": "bool",
@@ -8766,7 +8755,7 @@
           "name": "items",
           "type": "[MenuItem]",
           "default": [],
-          "description": "Rows of the menu. Submenus use `children` on a MenuItem of kind `action` (Slint: flat list with parent ids)."
+          "description": "Rows of the menu, one flat list. Items name a submenu row or a group row in `parent` (see MenuItem)."
         },
         {
           "name": "align",
@@ -10514,7 +10503,7 @@
             {
               "name": "id",
               "type": "string",
-              "description": "Unique within the list. Slint: a submenu's items name it in `parent`. Web: optional key."
+              "description": "Unique within the list. Items name a submenu row or a group row in `parent` to put them under it."
             },
             {
               "name": "label",
@@ -10561,7 +10550,7 @@
               "type": {
                 "enum": ["action", "checkbox", "radio", "group", "separator"]
               },
-              "description": "Row kind. `action` runs `onSelect` (a link when `href` is set). `checkbox` and `radio` show a state (`checked`); `radio` rows with the same `group` are mutually exclusive. `group` is a labelled heading over its `children`. `separator` is a divider. ContextMenu uses the same kinds."
+              "description": "Row kind. `action` runs `onSelect` (a link when `href` is set). `checkbox` and `radio` show a state (`checked`); `radio` rows with the same `group` are mutually exclusive. `group` is a labelled heading over the items whose `parent` is its `id`. `separator` is a divider. ContextMenu uses the same kinds."
             },
             {
               "name": "value",
@@ -10581,7 +10570,7 @@
             {
               "name": "open",
               "type": "bool",
-              "description": "Open state of a submenu (a row with `children`). Controlled with `onUpdateOpen`."
+              "description": "Open state of a submenu row (a row that items name as their `parent`). Controlled with `onUpdateOpen`."
             },
             {
               "name": "onUpdateOpen",
@@ -10593,7 +10582,7 @@
                   }
                 ]
               },
-              "description": "Called when a submenu opens or closes."
+              "description": "Called when a submenu row opens or closes."
             },
             {
               "name": "onUpdateValue",
@@ -10652,16 +10641,9 @@
               "description": "Called with the new check state when a checkbox item changes."
             },
             {
-              "name": "children",
-              "type": "[MenuItem]",
-              "platforms": ["web"],
-              "description": "Items of a submenu row (web: nested). Slint structs cannot recurse, so there the rows are flat and a child names its submenu in `parent`."
-            },
-            {
               "name": "parent",
               "type": "string",
-              "platforms": ["slint"],
-              "description": "Slint: the `id` of the submenu row this item belongs to, or empty for a top-level item. Web uses `children`."
+              "description": "The `id` of the submenu row or group row this item belongs to, or empty for a top-level item. The list is flat on both platforms: a submenu's children and a group's rows are the items that name it. A submenu row is an action that another item names as its parent."
             },
             {
               "name": "href",
@@ -11205,7 +11187,8 @@
           "default": {},
           "description": "The thrown value.",
           "platforms": ["web"],
-          "reason": "Not serialisable; the web reads status and details from it. Slint takes `details`."
+          "exempt": "dom",
+          "reason": "A thrown JavaScript value; native passes status and details."
         }
       ],
       "model": [],
@@ -16640,7 +16623,8 @@
           "default": true,
           "description": "Prefixes internal hrefs with the current locale. Pass a locale code to link to that locale instead, or false to leave the href as-is.",
           "platforms": ["web"],
-          "reason": "Web routing only. Slint has no field; a union maps to string there, so a locale code would be the string value."
+          "exempt": "dom",
+          "reason": "Web URL locale routing (/en, /pt); the native apps keep the language as an app setting, not in the address."
         },
         {
           "name": "ariaLabel",
@@ -17979,9 +17963,7 @@
       "slots": [
         {
           "name": "trigger",
-          "description": "Element in the page that opens the dialog. Typed read-only state (`focused`, `hovered`, `pressed`); the dialog opens on the press edge.",
-          "platforms": ["web"],
-          "reason": "Not built on Slint: a typed slot there must always be filled, which would break dialogs opened from code.",
+          "description": "Element in the page that opens the dialog. Optional: without it the dialog is opened from code and takes no space. Typed read-only state (`focused`, `hovered`, `pressed`) on the web. Slint: a plain slot; pressing it, or Enter or Space while it has focus, opens the dialog, and focus returns to it on close.",
           "context": {
             "focused": "bool",
             "hovered": "bool",
@@ -18199,7 +18181,8 @@
           "default": true,
           "description": "Localises internal links.",
           "platforms": ["web"],
-          "reason": "Web routing (locale prefixes); Slint has no router here."
+          "exempt": "dom",
+          "reason": "Web URL locale routing (/en, /pt); the native apps keep the language as an app setting, not in the address."
         }
       ],
       "model": [
@@ -19814,7 +19797,8 @@
           "description": "Localize an internal link for the current locale. Pass a locale code to target that locale, or `false` to keep the href as-is.",
           "tsType": "boolean | string | undefined",
           "platforms": ["web"],
-          "reason": "Web routing only; the native app routes its own locale. A union maps to string on Slint."
+          "exempt": "dom",
+          "reason": "Web URL locale routing (/en, /pt); the native apps keep the language as an app setting, not in the address."
         },
         {
           "name": "badge",
@@ -21773,15 +21757,13 @@
           "name": "results",
           "type": "[SearchResult]",
           "default": [],
-          "description": "Results for the current query. Native apps supply them; the web fills them from `endpoint`."
+          "description": "Results for the current query. A host that sets them answers updateQuery itself; otherwise the web fills them from `endpoint` and native from the kit's Search helper."
         },
         {
           "name": "endpoint",
           "type": "string",
           "default": "/api/search",
-          "description": "URL the web fetches results from.",
-          "platforms": ["web"],
-          "reason": "Web fetches results over HTTP; native gets them through updateQuery and results."
+          "description": "URL results are fetched from, with ?q= added. The web fetches it; native fetches it through the kit's Search helper."
         },
         {
           "name": "open",
@@ -23534,8 +23516,6 @@
             "enum": ["left", "right"]
           },
           "default": "left",
-          "platforms": ["web"],
-          "reason": "The Slint sidebar always sits beside the Rail on the left; the app shell owns its side, so Slint has no side prop.",
           "description": "Which edge the sidebar sits on."
         },
         {
@@ -24017,7 +23997,7 @@
       },
       "snippets": {
         "tsx": "<Sidebar\n  side=\"left\"\n  collapsible=\"none\"\n  layout=\"sidebar\"\n/>",
-        "slint": "Sidebar {\n    collapsible: SidebarCollapsible.none;\n    layout: SidebarLayout.sidebar;\n}"
+        "slint": "Sidebar {\n    side: SidebarSide.left;\n    collapsible: SidebarCollapsible.none;\n    layout: SidebarLayout.sidebar;\n}"
       },
       "stories": ["components/sidebar"],
       "examples": [
@@ -24912,17 +24892,13 @@
           "name": "intersection",
           "type": "bool",
           "default": false,
-          "description": "Corner handles that resize both axes.",
-          "platforms": ["web"],
-          "reason": "Corner dragging is not in the Slint spike; planned."
+          "description": "Corner handles that resize both axes."
         },
         {
           "name": "translations",
           "type": "object",
           "default": {},
-          "description": "Handle labels.",
-          "platforms": ["web"],
-          "reason": "Web i18n; use the shared locale table (strings) on both sides (review)."
+          "description": "Handle labels (resize, expand, collapse). Empty entries use the shared locale strings."
         },
         {
           "name": "sizes",
@@ -29733,9 +29709,7 @@
           "name": "itemClass",
           "type": "object",
           "default": {},
-          "description": "Class per row, as a function of the node.",
-          "platforms": ["web"],
-          "reason": "Web only: set `class` on the node model instead (review)."
+          "description": "Class per row, as a function of the node."
         },
         {
           "name": "itemAttrs",

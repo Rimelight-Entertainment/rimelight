@@ -228,7 +228,6 @@ export interface CarouselProps<T = string> {
   items?: T[] | undefined;
   /**
    * Button configuration for the previous arrow. Setting `prev` or `next` also shows the arrows.
-   * Web only: A button props object (variant, colour, size, aria-label). Slint's arrows are the Button component with the carousel's own styling, so the object has no Slint field.
    * @default null
    */
   prev?: import("../button/button.types").ButtonProps | undefined;
@@ -239,7 +238,6 @@ export interface CarouselProps<T = string> {
   prevIcon?: string | undefined;
   /**
    * Button configuration for the next arrow. Setting `prev` or `next` also shows the arrows.
-   * Web only: A button props object (variant, colour, size, aria-label). Slint's arrows are the Button component with the carousel's own styling, so the object has no Slint field.
    * @default null
    */
   next?: import("../button/button.types").ButtonProps | undefined;

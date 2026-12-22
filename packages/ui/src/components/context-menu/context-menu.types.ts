@@ -278,6 +278,10 @@ export type ContextMenuLayerProps = {
    */
   sections: ContextMenuSection[];
   /**
+   * Every row of the menu as one flat list. A submenu row's children and a group row's rows are the rows whose `parent` names it.
+   */
+  all: MenuItem[];
+  /**
    * Accessor for resolved slot classes.
    */
   menuClasses: () => ContextMenuClasses;
@@ -314,7 +318,7 @@ export type ContextMenuLayerProps = {
  */
 export interface ContextMenuProps {
   /**
-   * Rows of the menu. Submenus use `children` on a MenuItem of kind `action` (Slint: flat list with parent ids).
+   * Rows of the menu, one flat list. Items name a submenu row or a group row in `parent` (see MenuItem).
    * @default []
    */
   items?: import("../dropdown-menu/dropdown-menu.types").MenuItem[] | undefined;

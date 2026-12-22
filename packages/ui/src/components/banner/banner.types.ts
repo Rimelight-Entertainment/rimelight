@@ -235,7 +235,6 @@ export interface BannerProps {
   ariaLabel?: string | undefined;
   /**
    * Limits the content to a max-width container.
-   * Web only: Layout of the web page; Slint fills the strip.
    * @default true
    */
   contain?: boolean | undefined;
@@ -270,7 +269,7 @@ export interface BannerProps {
   external?: boolean | undefined;
   /**
    * Relationship of the link.
-   * Web only: Link relationship. Slint opens a link through Platform.open-url, which takes no rel.
+   * Web only: An HTML link attribute; native opens links itself and has nothing to apply it to.
    * @default ""
    */
   rel?: string | undefined;

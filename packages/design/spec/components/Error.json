@@ -64,7 +64,8 @@
       "default": {},
       "description": "The thrown value.",
       "platforms": ["web"],
-      "reason": "Not serialisable; the web reads status and details from it. Slint takes `details`."
+      "exempt": "dom",
+      "reason": "A thrown JavaScript value; native passes status and details."
     }
   ],
   "slots": [

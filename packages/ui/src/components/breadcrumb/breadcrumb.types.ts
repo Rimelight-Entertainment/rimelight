@@ -130,7 +130,7 @@ export interface BreadcrumbProps {
   maxVisible?: number | undefined;
   /**
    * Field read as the label.
-   * Web only: Web only: the model has a fixed label field (review).
+   * Web only: Picks which field of a JavaScript object is the label; native items are typed structs with a fixed label field.
    * @default "label"
    */
   labelKey?: string | undefined;

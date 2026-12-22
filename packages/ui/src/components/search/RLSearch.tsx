@@ -1,4 +1,4 @@
-import type { RLSearchProps, SearchResultItem } from "./search.types";
+import type { FetchedSearchResult, RLSearchProps } from "./search.types";
 import { RLSearchTheme } from "../../themes.generated";
 import { createMemo, createSignal, For, onSettled, Show, type Component } from "solid-js";
 import { Portal } from "@solidjs/web";
@@ -37,6 +37,8 @@ export const RLSearch: Component<RLSearchProps> = (props) => {
       "onUpdateOpen",
       "query",
       "onUpdateQuery",
+      "results",
+      "onSelect",
     ] as const,
     slots: ["triggerSlot", "emptySlot"] as const,
   });
@@ -60,8 +62,12 @@ export const RLSearch: Component<RLSearchProps> = (props) => {
     setOwnQuery(next);
     props.onUpdateQuery?.(next);
   };
-  const [results, setResults] = createSignal<SearchResultItem[]>([]);
+  // Results fetched from `endpoint`. A host that passes `results` supplies them itself, and nothing is fetched.
+  const [fetched, setFetched] = createSignal<FetchedSearchResult[]>([]);
+  const shownResults = (): FetchedSearchResult[] => props.results ?? fetched();
   const [hasSearched, setHasSearched] = createSignal(false);
+  // A search has run for the query. With host results, that is any non-empty query.
+  const searched = () => (props.results !== undefined ? query().trim() !== "" : hasSearched());
   const [loading, setLoading] = createSignal(false);
 
   let inputRef: HTMLInputElement | null = null;
@@ -82,7 +88,7 @@ export const RLSearch: Component<RLSearchProps> = (props) => {
     // The dialog's close clears the field, as on native. A controlled field is told, so its owner sees the reset.
     setOwnQuery("");
     if (props.query !== undefined) props.onUpdateQuery?.("");
-    setResults([]);
+    setFetched([]);
     setHasSearched(false);
     clearTimeout(debounceTimer);
   };
@@ -136,11 +142,14 @@ export const RLSearch: Component<RLSearchProps> = (props) => {
 
     const trimmed = val.trim();
     if (!trimmed) {
-      setResults([]);
+      setFetched([]);
       setHasSearched(false);
       setLoading(false);
       return;
     }
+
+    // A host that supplies `results` answers the query itself, through onUpdateQuery.
+    if (props.results !== undefined) return;
 
     setLoading(true);
     debounceTimer = setTimeout(async () => {
@@ -148,11 +157,21 @@ export const RLSearch: Component<RLSearchProps> = (props) => {
         const res = await fetch(`${endpoint()}?q=${encodeURIComponent(trimmed)}`);
         if (!res.ok) throw new Error(`HTTP status ${res.status}`);
         const data = await res.json();
-        setResults(Array.isArray(data) ? data : []);
+        // The endpoint answers { title, url, sourceType, snippet } items; they map onto the SearchResult fields.
+        const items = Array.isArray(data) ? data : [];
+        setFetched(
+          items.map((item) => ({
+            label: item.title ?? "",
+            href: item.url ?? "",
+            description: item.snippet ?? "",
+            icon: "",
+            sourceType: item.sourceType ?? "",
+          })),
+        );
         setHasSearched(true);
       } catch (err) {
         console.error("[RLSearch] Search query failed:", err);
-        setResults([]);
+        setFetched([]);
         setHasSearched(true);
       } finally {
         setLoading(false);
@@ -237,17 +256,23 @@ export const RLSearch: Component<RLSearchProps> = (props) => {
               </div>
 
               <div class={classes().results} data-slot="results">
-                <For each={results()}>
+                <For each={shownResults()}>
                   {(item) => (
                     <RLLink
-                      href={item.url || "#"}
+                      href={item.href || "#"}
                       class={classes().resultItem}
                       noExternalIcon
-                      onClick={closeModal}
+                      onClick={() => {
+                        props.onSelect?.(item);
+                        closeModal();
+                      }}
                     >
                       <div class={classes().resultHeader}>
                         <span class={classes().resultTitle}>
-                          {item.title || uiT("search.untitled")}
+                          <Show when={item.icon}>
+                            {(icon) => <RLIcon name={icon()} class={classes().headerIcon} />}
+                          </Show>
+                          {item.label || uiT("search.untitled")}
                         </span>
                         <Show when={item.sourceType}>
                           {(sourceType) => (
@@ -255,15 +280,15 @@ export const RLSearch: Component<RLSearchProps> = (props) => {
                           )}
                         </Show>
                       </div>
-                      <Show when={item.snippet}>
-                        {(snippet) => <p class={classes().resultSnippet}>{snippet()}</p>}
+                      <Show when={item.description}>
+                        {(description) => <p class={classes().resultSnippet}>{description()}</p>}
                       </Show>
                     </RLLink>
                   )}
                 </For>
               </div>
 
-              <Show when={hasSearched() && results().length === 0 && !loading()}>
+              <Show when={searched() && shownResults().length === 0 && !loading()}>
                 <div class={classes().empty} data-slot="empty">
                   <Show when={slots.emptySlot()} fallback={noResultsLabel()}>
                     {renderSlot(slots.emptySlot())}

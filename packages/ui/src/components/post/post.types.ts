@@ -123,7 +123,7 @@ export interface PostProps {
   href?: string | undefined;
   /**
    * Localize an internal link for the current locale. Pass a locale code to target that locale, or `false` to keep the href as-is.
-   * Web only: Web routing only; the native app routes its own locale. A union maps to string on Slint.
+   * Web only: Web URL locale routing (/en, /pt); the native apps keep the language as an app setting, not in the address.
    * @default true
    */
   localize?: boolean | string | undefined;

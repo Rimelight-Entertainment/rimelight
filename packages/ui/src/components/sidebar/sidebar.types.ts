@@ -214,7 +214,6 @@ export interface SidebarProps {
   itemClasses?: string | undefined;
   /**
    * Which edge the sidebar sits on.
-   * Web only: The Slint sidebar always sits beside the Rail on the left; the app shell owns its side, so Slint has no side prop.
    * @default "left"
    */
   side?: "left" | "right" | undefined;

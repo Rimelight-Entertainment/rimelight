@@ -201,7 +201,7 @@ export interface ErrorProps {
   actions?: import("../banner/banner.types").ActionButton[] | undefined;
   /**
    * The thrown value.
-   * Web only: Not serialisable; the web reads status and details from it. Slint takes `details`.
+   * Web only: A thrown JavaScript value; native passes status and details.
    * @default {}
    */
   error?: object | undefined;

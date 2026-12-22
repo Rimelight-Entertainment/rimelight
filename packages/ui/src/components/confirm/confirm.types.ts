@@ -223,7 +223,7 @@ export interface ConfirmProps {
    */
   hostHeight?: number | undefined;
   /**
-   * Element in the page that opens the dialog. Typed read-only state (`focused`, `hovered`, `pressed`); the dialog opens on the press edge.
+   * Element in the page that opens the dialog. Optional: without it the dialog is opened from code and takes no space. Typed read-only state (`focused`, `hovered`, `pressed`) on the web. Slint: a plain slot; pressing it, or Enter or Space while it has focus, opens the dialog, and focus returns to it on close.
    */
   triggerSlot?: (ctx: {
     focused: boolean;

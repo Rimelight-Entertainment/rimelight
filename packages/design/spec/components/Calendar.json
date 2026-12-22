@@ -210,17 +210,13 @@
       "name": "prevPage",
       "type": "callback",
       "default": "",
-      "description": "Custom previous page date.",
-      "platforms": ["web"],
-      "reason": "Function prop; web only until decided (review O-16)."
+      "description": "Custom previous page date."
     },
     {
       "name": "nextPage",
       "type": "callback",
       "default": "",
-      "description": "Custom next page date.",
-      "platforms": ["web"],
-      "reason": "Function prop; web only until decided (review O-16)."
+      "description": "Custom next page date."
     }
   ],
   "model": [

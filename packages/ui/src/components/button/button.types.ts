@@ -166,7 +166,6 @@ export interface ButtonProps {
   loadingIcon?: string | undefined;
   /**
    * Sets `loading` from the promise returned by the click handler.
-   * Web only: Depends on a JavaScript promise returned by the click handler; native code sets `loading` itself.
    * @default false
    */
   loadingAuto?: boolean | undefined;
@@ -218,7 +217,7 @@ export interface ButtonProps {
   currentType?: "page" | "step" | "location" | "date" | "time" | undefined;
   /**
    * Prefixes internal hrefs with the current locale. Pass a locale code to link to that locale instead, or false to leave the href as-is.
-   * Web only: Web routing only; the native app routes its own locale. A union maps to string on Slint.
+   * Web only: Web URL locale routing (/en, /pt); the native apps keep the language as an app setting, not in the address.
    * @default true
    */
   localize?: boolean | string | undefined;
@@ -229,13 +228,11 @@ export interface ButtonProps {
   ariaLabel?: string | undefined;
   /**
    * Shows the leading icon (`icon` or `leadingIcon`) for a labelled button.
-   * Web only: Web flag for icon position; Slint places the icon from `leadingIcon`.
    * @default false
    */
   leading?: boolean | undefined;
   /**
    * Shows the trailing icon (`icon` or `trailingIcon`) for a labelled button.
-   * Web only: Web flag for icon position; Slint places the icon from `trailingIcon`.
    * @default false
    */
   trailing?: boolean | undefined;
@@ -246,7 +243,7 @@ export interface ButtonProps {
   noExternalIcon?: boolean | undefined;
   /**
    * Omits the `rel` attribute on an `<a>`.
-   * Web only: DOM attribute; native buttons have no rel.
+   * Web only: An HTML link attribute; native opens links itself and has nothing to apply it to.
    * @default false
    */
   noRel?: boolean | undefined;

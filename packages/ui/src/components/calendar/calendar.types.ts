@@ -420,13 +420,11 @@ export interface CalendarProps {
   pagedNavigation?: boolean | undefined;
   /**
    * Custom previous page date.
-   * Web only: Function prop; web only until decided (review O-16).
    * @default ""
    */
   prevPage?: (() => unknown) | undefined;
   /**
    * Custom next page date.
-   * Web only: Function prop; web only until decided (review O-16).
    * @default ""
    */
   nextPage?: (() => unknown) | undefined;

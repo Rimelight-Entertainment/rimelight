@@ -143,4 +143,36 @@ describe("RLSearch — search results", () => {
     expect(errorSpy).toHaveBeenCalled();
     expect(document.querySelector("[data-slot='empty']")).not.toBeNull();
   });
+
+  it("shows host results and does not fetch when results are supplied", async () => {
+    const fetchSpy = vi.fn(async () => new Response("[]", { status: 200 }));
+    vi.stubGlobal("fetch", fetchSpy);
+    mount(() => (
+      <RLSearch open results={[{ label: "Host hit", description: "From the host", href: "/h" }]} />
+    ));
+    const input = document.querySelector<HTMLInputElement>("[role='dialog'] input");
+    if (!input) throw new Error("input missing");
+    input.value = "host";
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    await wait(260);
+    expect(fetchSpy).not.toHaveBeenCalled();
+    expect(document.querySelector("[role='dialog']")?.textContent).toContain("Host hit");
+  });
+
+  it("calls onSelect with the chosen result and closes the dialog", () => {
+    const onSelect = vi.fn();
+    const [o, setO] = createSignal(true);
+    mount(() => (
+      <RLSearch
+        open={o()}
+        onUpdateOpen={setO}
+        results={[{ label: "Pick me", href: "/pick" }]}
+        onSelect={onSelect}
+      />
+    ));
+    document.querySelector<HTMLElement>("[role='dialog'] a")?.click();
+    flush();
+    expect(onSelect).toHaveBeenCalledWith(expect.objectContaining({ label: "Pick me" }));
+    expect(openDialog()).toBeNull();
+  });
 });

@@ -218,13 +218,11 @@ export interface SplitterProps {
   ariaLabel?: string | undefined;
   /**
    * Corner handles that resize both axes.
-   * Web only: Corner dragging is not in the Slint spike; planned.
    * @default false
    */
   intersection?: boolean | undefined;
   /**
-   * Handle labels.
-   * Web only: Web i18n; use the shared locale table (strings) on both sides (review).
+   * Handle labels (resize, expand, collapse). Empty entries use the shared locale strings.
    * @default {}
    */
   translations?: object | undefined;

@@ -272,6 +272,7 @@ or the snippets built from the props when the story has no code yet; its cell is
 | Slot             | `leading` (web prop `leadingSlot`)                                   | `slot leading;` (filled `leading << …`)                      |
 | Default slot     | `children`                                                           | `@children`                                                  |
 | Event            | `click` (web prop `onClick`)                                         | `callback click();`                                          |
+| Function prop    | `prevPage={(date) => date}` (type `"callback"`)                      | `callback prev-page(string) -> string;` + `has-prev-page`    |
 | Controlled value | `open` + `onUpdateOpen` (one value; no `defaultX` props, 2026-12-10) | `in-out property <bool> open` + `callback update-open(bool)` |
 | Enum value       | `"solid"`                                                            | `ButtonVariant.solid`                                        |
 | Part             | `RLMenuItem`                                                         | `MenuItem`                                                   |
