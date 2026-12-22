@@ -161,6 +161,30 @@
       "type": "string",
       "default": "Switch project",
       "description": "The start of the switcher trigger's accessible label, followed by the current name."
+    },
+    {
+      "name": "testRowWidth",
+      "type": "length",
+      "default": null,
+      "description": "The width of a page row in the list.",
+      "platforms": ["slint"],
+      "reason": "A readout for Slint tests."
+    },
+    {
+      "name": "scrollOffset",
+      "type": "length",
+      "default": null,
+      "description": "How far the list is scrolled, 0 at the top.",
+      "platforms": ["slint"],
+      "reason": "A readout for Slint callers; the web reads the scrolling element itself."
+    },
+    {
+      "name": "scrollExtent",
+      "type": "length",
+      "default": null,
+      "description": "How far the list can scroll, 0 when every row fits.",
+      "platforms": ["slint"],
+      "reason": "A readout for Slint callers; the web reads the scrolling element itself."
     }
   ],
   "model": [

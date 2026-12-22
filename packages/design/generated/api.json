@@ -21957,6 +21957,24 @@
           "type": "string",
           "default": "Switch project",
           "description": "The start of the switcher trigger's accessible label, followed by the current name."
+        },
+        {
+          "name": "testRowWidth",
+          "type": "length",
+          "default": "",
+          "description": "The width of a page row in the list."
+        },
+        {
+          "name": "scrollOffset",
+          "type": "length",
+          "default": "",
+          "description": "How far the list is scrolled, 0 at the top."
+        },
+        {
+          "name": "scrollExtent",
+          "type": "length",
+          "default": "",
+          "description": "How far the list can scroll, 0 when every row fits."
         }
       ],
       "slots": [

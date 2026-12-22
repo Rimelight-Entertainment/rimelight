@@ -301,6 +301,21 @@ export interface SidebarProps {
    */
   switcherSwitchLabel?: string | undefined;
   /**
+   * The width of a page row in the list.
+   * @default null
+   */
+  testRowWidth?: number | undefined;
+  /**
+   * How far the list is scrolled, 0 at the top.
+   * @default null
+   */
+  scrollOffset?: number | undefined;
+  /**
+   * How far the list can scroll, 0 when every row fits.
+   * @default null
+   */
+  scrollExtent?: number | undefined;
+  /**
    * Custom header content. @default undefined
    */
   headerSlot?: import("@solidjs/web").JSX.Element | undefined;
