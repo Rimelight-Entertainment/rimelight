@@ -3,7 +3,7 @@
   "category": "marketing",
   "platforms": {
     "web": true,
-    "slint": false
+    "slint": true
   },
   "excluded": null,
   "files": {

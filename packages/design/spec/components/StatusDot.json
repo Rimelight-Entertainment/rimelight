@@ -2,7 +2,7 @@
   "name": "StatusDot",
   "category": "data",
   "platforms": {
-    "web": false,
+    "web": true,
     "slint": true
   },
   "excluded": null,
@@ -32,11 +32,27 @@
       "default": ""
     }
   ],
+  "slots": [
+    {
+      "name": "children",
+      "description": "Content placed by the caller inside the status dot."
+    }
+  ],
   "events": null,
   "controlled": null,
   "parts": null,
   "theme": {
-    "slots": ["root"]
+    "slots": ["root", "dot", "label"],
+    "base": {
+      "root": "inline-flex min-w-0 items-center gap-1.5 text-sm text-default",
+      "dot": "inline-block size-2 shrink-0 rounded-full bg-tone",
+      "label": "truncate"
+    },
+    "variants": {
+      "color": "auto"
+    },
+    "compoundVariants": [],
+    "defaultVariants": {}
   },
   "seed": {
     "slintProps": ["label", "tone", "accessible-name"],

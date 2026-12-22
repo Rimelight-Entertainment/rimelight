@@ -40,7 +40,7 @@ export const computeGridMetrics = (input: GridMetricsInput): GridMetrics => {
   const gutterPx = (input.gutter[breakpointIndex] ?? 1) * fontSize;
   const marginPx = (input.margin[breakpointIndex] ?? 1) * fontSize;
 
-  const maxWidthPx = resolveWidthPx(input.maxWidth, width);
+  const maxWidthPx = resolveWidthPx(input.containerMaxWidth, width);
   const innerMaxWidthPx = resolveWidthPx(input.innerMaxWidth, width);
 
   const activeWidth = width > maxWidthPx ? maxWidthPx : width;
@@ -85,7 +85,7 @@ export const computeGridMetrics = (input: GridMetricsInput): GridMetrics => {
     gutterPx,
     marginPx,
     colWidth,
-    maxWidth: input.maxWidth,
+    containerMaxWidth: input.containerMaxWidth,
     totalCols: colCount + outerColumns.length,
     innerColumns,
     outerColumns,

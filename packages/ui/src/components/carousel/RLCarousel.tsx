@@ -21,7 +21,10 @@ const OMIT_KEYS = [
   "arrows",
   "hasDots",
   "autoplay",
+  "autoplayDelay",
+  "autoplayStopOnLastSnap",
   "autoScroll",
+  "autoScrollSpeed",
   "stateClasses",
   "fade",
   "wheelGestures",
@@ -163,14 +166,16 @@ export const RLCarousel = <T = string,>(props: RLCarouselProps<T>) => {
 
       if (autoplayOpt.stopOnMouseEnter !== false && hovered) return;
 
+      const speed = autoScrollOpt.speed ?? props.autoScrollSpeed ?? 0.5;
       const delay =
         autoplayOpt.delay ??
-        (autoScroll ? (autoScrollOpt.speed ? 1000 / autoScrollOpt.speed : 2000) : 2000);
+        (autoplay ? (props.autoplayDelay ?? 2000) : speed > 0 ? 1000 / speed : 2000);
+      const stopOnLastSnap = autoplayOpt.stopOnLastSnap ?? props.autoplayStopOnLastSnap ?? false;
 
       autoplayTimer = setInterval(() => {
         const cur = index();
         if (!loop && cur >= count - 1) {
-          if (autoplayOpt.stopOnLastSnap) {
+          if (stopOnLastSnap) {
             stopAutoplay();
             return;
           }

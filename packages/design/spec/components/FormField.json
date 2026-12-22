@@ -3,7 +3,7 @@
   "category": "input",
   "platforms": {
     "web": true,
-    "slint": false
+    "slint": true
   },
   "excluded": null,
   "files": {
@@ -57,6 +57,14 @@
       "type": "ui",
       "default": "",
       "description": "Per-slot class overrides, merged over the theme. On Slint, the `FormFieldUi` struct of strings, one per theme slot."
+    },
+    {
+      "name": "invalid",
+      "type": "bool",
+      "default": false,
+      "description": "Slint only, an output. True while `error` is set; the caller ORs it with its own flag for the child control (`invalid: field.invalid || own-flag`).",
+      "platforms": ["slint"],
+      "reason": "Slint has no form context that passes the error down to the child control."
     }
   ],
   "slots": [

@@ -2,6 +2,8 @@ import { describe, it, expect, vi, afterEach } from "vite-plus/test";
 import { flush } from "solid-js";
 import { render } from "@solidjs/web";
 import { RLModal } from "../src/components/modal/RLModal";
+import { RLCommandPalette } from "../src/components/command-palette/RLCommandPalette";
+import { RLSettingsModal } from "../src/components/settings-modal/RLSettingsModal";
 
 const disposers: Array<() => void> = [];
 
@@ -276,5 +278,19 @@ describe("RLModal", () => {
       mount(() => <RLModal open portal={target} title="T" />);
       expect(target.querySelector('[data-slot="content"]')).not.toBeNull();
     });
+  });
+});
+
+describe("Overlays built on a Portal", () => {
+  it.each([
+    ["RLCommandPalette", RLCommandPalette],
+    ["RLSettingsModal", RLSettingsModal],
+  ])("%s renders its children exactly once", (_name, Overlay) => {
+    mount(() => (
+      <Overlay open>
+        <span data-test-child>Child</span>
+      </Overlay>
+    ));
+    expect(document.querySelectorAll("[data-test-child]").length).toBe(1);
   });
 });

@@ -42,7 +42,7 @@ const OMIT_KEYS = [
   "margin",
   "gridColor",
   "gridOpacity",
-  "maxWidth",
+  "containerMaxWidth",
   "innerMaxWidth",
   "innerGridColor",
   "innerGridOpacity",
@@ -88,7 +88,7 @@ export const RLLayoutGrid: Component<RLLayoutGridProps> = (props) => {
       ],
       gutter: toBreakpointScale(props.gutter ?? LAYOUT_GRID_SPACING),
       margin: toBreakpointScale(props.margin ?? LAYOUT_GRID_SPACING),
-      maxWidth: props.maxWidth ?? LAYOUT_GRID_MAX_WIDTH,
+      containerMaxWidth: props.containerMaxWidth ?? LAYOUT_GRID_MAX_WIDTH,
       innerMaxWidth: props.innerMaxWidth ?? LAYOUT_GRID_INNER_MAX_WIDTH,
       grid: {
         color: props.gridColor ?? LAYOUT_GRID_COLORS.grid,
@@ -150,7 +150,7 @@ export const RLLayoutGrid: Component<RLLayoutGridProps> = (props) => {
     () => (visible() ? metrics() : undefined),
     (current) => {
       if (current === undefined) return;
-      const { colCount, gutterPx, marginPx, colWidth, maxWidth } = current;
+      const { colCount, gutterPx, marginPx, colWidth, containerMaxWidth } = current;
       const cols = colCount.toString();
       const gap = `${gutterPx}px`;
       const margin = `${marginPx}px`;
@@ -158,7 +158,7 @@ export const RLLayoutGrid: Component<RLLayoutGridProps> = (props) => {
       hostRef?.style.setProperty("--rl-grid-cols", cols);
       hostRef?.style.setProperty("--rl-grid-gap", gap);
       hostRef?.style.setProperty("--rl-grid-margin", margin);
-      hostRef?.style.setProperty("--rl-grid-max-width", maxWidth);
+      hostRef?.style.setProperty("--rl-grid-max-width", containerMaxWidth);
 
       const rootStyle = document.documentElement.style;
       rootStyle.setProperty("--rl-grid-cols", cols);
@@ -166,7 +166,7 @@ export const RLLayoutGrid: Component<RLLayoutGridProps> = (props) => {
       rootStyle.setProperty("--rl-grid-gutter", gap);
       rootStyle.setProperty("--rl-grid-col-width", `${colWidth}px`);
       rootStyle.setProperty("--rl-grid-margin", margin);
-      rootStyle.setProperty("--rl-grid-max-width", maxWidth);
+      rootStyle.setProperty("--rl-grid-max-width", containerMaxWidth);
     },
   );
 

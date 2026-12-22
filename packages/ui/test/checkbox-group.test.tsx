@@ -114,4 +114,22 @@ describe("RLCheckboxGroup", () => {
     expect(itemCount(html)).toBe(0);
     expect(html).toContain("Empty state");
   });
+
+  it("draws the rows itself with itemsSlot, receiving the normalized items and maxReached", () => {
+    const html = render(() => (
+      <RLCheckboxGroup
+        items={["a", "b"]}
+        value={["a"]}
+        max={1}
+        itemsSlot={(ctx) => (
+          <span>
+            {ctx.items.map((item) => item.label).join(",")}|{String(ctx.maxReached)}
+          </span>
+        )}
+      />
+    ));
+
+    expect(html).toContain("a,b|true");
+    expect(html).not.toContain('data-slot="item"');
+  });
 });

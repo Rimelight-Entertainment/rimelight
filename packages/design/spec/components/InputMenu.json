@@ -73,6 +73,73 @@
       "type": "string",
       "default": "",
       "description": "Accessible name."
+    },
+    {
+      "name": "size",
+      "type": "size",
+      "default": "md",
+      "description": "Control size token."
+    },
+    {
+      "name": "invalid",
+      "type": "bool",
+      "default": false,
+      "description": "Shows the error styling."
+    },
+    {
+      "name": "filterPlaceholder",
+      "type": "string",
+      "default": "Search",
+      "description": "Hint shown in the filter field at the top of the menu."
+    },
+    {
+      "name": "noResultsText",
+      "type": "string",
+      "default": "",
+      "description": "Shown in the menu when the filter matches nothing. Empty uses the shared locale string."
+    },
+    {
+      "name": "maxVisible",
+      "type": "number",
+      "default": 8,
+      "description": "Largest number of result rows the menu shows before it scrolls."
+    },
+    {
+      "name": "bottomLimit",
+      "type": "length",
+      "default": 0,
+      "description": "Window y the menu must stay above. The menu opens upward when there is no room below. 0 disables the flip."
+    },
+    {
+      "name": "hasFocus",
+      "type": "bool",
+      "default": null,
+      "description": "True while the component holds keyboard focus.",
+      "platforms": ["slint"],
+      "reason": "Slint has no element refs or DOM to read this state from; the Slint tests read it."
+    },
+    {
+      "name": "highlight",
+      "type": "int",
+      "default": -1,
+      "description": "The row the keyboard highlights in the open menu, or -1.",
+      "platforms": ["slint"],
+      "reason": "Slint has no element refs or DOM to read this state from; the Slint tests read it."
+    },
+    {
+      "name": "menuOpen",
+      "type": "bool",
+      "default": false,
+      "description": "True while the menu is shown.",
+      "platforms": ["slint"],
+      "reason": "Slint has no element refs or DOM to read this state from; the Slint tests read it."
+    },
+    {
+      "name": "resultCount",
+      "type": "int",
+      "description": "Number of options that match the filter now.",
+      "platforms": ["slint"],
+      "reason": "Slint has no element refs or DOM to read this state from; the Slint tests read it."
     }
   ],
   "model": [
@@ -90,8 +157,39 @@
           "type": "string",
           "description": "Value reported through the value event when the item is selected.",
           "required": true
+        },
+        {
+          "name": "disabled",
+          "type": "bool",
+          "description": "Disables this item."
+        },
+        {
+          "name": "icon",
+          "type": "icon",
+          "description": "Icon shown before the label, in the list and in the trigger."
+        },
+        {
+          "name": "badge",
+          "type": "string",
+          "description": "Initials drawn in a square where the icon would be. Empty means none."
+        },
+        {
+          "name": "group",
+          "type": "string",
+          "description": "Group heading shown above the first item of each run with the same group."
+        },
+        {
+          "name": "avatar",
+          "type": "image",
+          "description": "Picture shown before the label, round-cropped. Takes precedence over `icon` and `badge`. Empty means none."
         }
       ]
+    }
+  ],
+  "slots": [
+    {
+      "name": "children",
+      "description": "Content rendered after the menu and its hidden input."
     }
   ],
   "events": [
@@ -104,6 +202,11 @@
       "name": "updateQuery",
       "args": ["query: string"],
       "description": "Fires as the filter text changes."
+    },
+    {
+      "name": "updateOpen",
+      "args": ["open: bool"],
+      "description": "Fires when the menu opens or closes."
     }
   ],
   "controlled": [
@@ -133,7 +236,13 @@
       "items",
       "item",
       "itemText",
-      "itemIcon"
+      "itemIcon",
+      "value",
+      "avatar",
+      "badge",
+      "markIcon",
+      "group",
+      "empty"
     ],
     "base": {
       "root": "relative w-full flex flex-col gap-1.5",
@@ -144,12 +253,23 @@
       "input": "flex w-full rounded-md border border-default bg-transparent shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-primary disabled:cursor-not-allowed disabled:opacity-50",
       "placeholder": "text-muted",
       "content": "absolute z-50 min-w-[8rem] overflow-hidden rounded-md border bg-elevated p-1 text-ink shadow-md transition-all w-full mt-1 max-h-60 overflow-y-auto",
-      "items": "py-1",
+      "items": "py-1 max-h-[var(--rl-list-max-height)] overflow-y-auto",
+      "value": "inline-flex items-center gap-2",
+      "avatar": "size-4 shrink-0",
+      "badge": "inline-flex size-4 shrink-0 items-center justify-center rounded border border-current text-[0.6rem] font-semibold",
+      "markIcon": "size-4 shrink-0",
+      "group": "px-2 pt-2 pb-1 text-xs opacity-70",
+      "empty": "p-2 opacity-70",
       "item": "relative flex w-full cursor-default select-none items-center rounded-sm outline-none hover:bg-accented hover:text-ink disabled:pointer-events-none disabled:opacity-50",
       "itemText": "truncate",
       "itemIcon": "ml-auto size-4"
     },
     "variants": {
+      "side": {
+        "top": {
+          "content": "top-auto bottom-full mt-0 mb-1"
+        }
+      },
       "size": {
         "xs": {
           "trigger": "text-xs leading-none px-2 h-control-xs",

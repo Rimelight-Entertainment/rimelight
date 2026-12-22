@@ -19,6 +19,19 @@ export interface ListProps {
    */
   focusRow?: number | undefined;
   /**
+   * True while the component holds keyboard focus.
+   * @default false
+   */
+  hasFocus?: boolean | undefined;
+  /**
+   * List items, placed by the caller.
+   */
+  children?: import("@solidjs/web").JSX.Element | undefined;
+  /**
+   * The focus row moved.
+   */
+  onUpdateFocusRow?: ((index: number) => void) | undefined;
+  /**
    * Row index, shift, ctrl. Ctrl stands for a toggle (Space). See the header comment.
    */
   onPicked?: ((index: number, value: boolean, value2: boolean) => void) | undefined;

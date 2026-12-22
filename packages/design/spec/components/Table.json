@@ -3,7 +3,7 @@
   "category": "data",
   "platforms": {
     "web": true,
-    "slint": false
+    "slint": true
   },
   "excluded": null,
   "files": {
@@ -14,8 +14,26 @@
     "slint": ["packages/ui/rimelight_ui/ui/components/table.slint"]
   },
   "story": "components/table",
-  "description": "Rows and columns with sorting, selection, empty and loading states. The web table's further props (grouping, pinning, resizing, reordering, editing, export, column visibility, pagination, imperative API) stay in this spec, not done on Slint, until parity (review O-12). Slint: table.slint.",
+  "description": "Rows and columns with sorting, selection, tree rows, row actions, drag and drop, column resize, filter, grouping, pinning, reordering, editing, export, column visibility, pagination, empty and loading states. Only the imperative API (onApi) is web-only. Slint: table.slint.",
+  "types": [
+    {
+      "name": "TableAggregation",
+      "enum": ["none", "count", "sum", "avg", "min", "max"]
+    }
+  ],
   "props": [
+    {
+      "name": "data",
+      "type": "[TableDataRow]",
+      "default": [],
+      "description": "Data rows. `field` on a column names the row key the cell shows."
+    },
+    {
+      "name": "columns",
+      "type": "[TableColumn]",
+      "default": [],
+      "description": "Column definitions. When omitted, the columns come from the first row's keys."
+    },
     {
       "name": "caption",
       "type": "string",
@@ -23,22 +41,16 @@
       "description": "Accessible caption of the table."
     },
     {
-      "name": "sortColumn",
-      "type": "string",
-      "default": "",
-      "description": "Column id being sorted. Controlled with `onUpdateSortColumn`."
-    },
-    {
-      "name": "sortDescending",
-      "type": "bool",
-      "default": false,
-      "description": "Sort direction."
+      "name": "sorting",
+      "type": "[TableSort]",
+      "default": [],
+      "description": "Sort keys in priority order, each a column id with its direction. Shift click adds a key. Controlled with `updateSorting`."
     },
     {
       "name": "selected",
       "type": "[string]",
       "default": [],
-      "description": "Selected row ids. Controlled with `onUpdateSelected`. Web: rowSelection record."
+      "description": "Selected row ids. Controlled with `onUpdateSelected`."
     },
     {
       "name": "striped",
@@ -91,80 +103,128 @@
       "description": "Placeholder of the filter field."
     },
     {
+      "name": "search",
+      "type": "string",
+      "default": "",
+      "description": "Text of the filter field. Controlled with `updateSearch`. Web also filters the rows by it."
+    },
+    {
       "name": "virtualize",
       "type": "bool",
       "default": false,
       "description": "Renders only visible rows. Slint ListView does this natively."
     },
     {
+      "name": "rowMenu",
+      "type": "bool",
+      "default": false,
+      "description": "Shows a trailing actions button on every row. A row with `actions` opens them as a menu (picking one calls `rowActionSelected`); the click always calls `rowMenuRequested` with the row id and the button's bottom left."
+    },
+    {
+      "name": "rowDraggable",
+      "type": "bool",
+      "default": false,
+      "description": "Drag a row onto a row whose `dropTarget` is true. Calls `rowDropped`."
+    },
+    {
       "name": "grouping",
       "type": "[string]",
       "default": [],
-      "description": "Group by column ids.",
-      "slint": false
+      "description": "Group rows by column ids, one level per id: a header row per value, then its rows, nested by depth."
+    },
+    {
+      "name": "collapsedGroups",
+      "type": "[string]",
+      "default": [],
+      "description": "Values of the grouped rows whose group is collapsed: the group header stays, its rows are hidden. A click on the group header toggles it. Controlled with `updateCollapsedGroups`."
     },
     {
       "name": "columnPinning",
-      "type": "object",
+      "type": "TableColumnPinning",
+      "tsType": "TableColumnPinningState",
       "default": {},
-      "description": "Pinned columns.",
-      "slint": false
+      "description": "Column ids pinned to the left and right edges: `left` and `right` lists. Controlled by the caller (web: onColumnPinningChange)."
     },
     {
       "name": "rowPinning",
-      "type": "object",
+      "type": "TableRowPinning",
+      "tsType": "TableRowPinningState",
       "default": {},
-      "description": "Pinned rows.",
-      "slint": false
+      "description": "Row ids pinned to the top and bottom: `top` and `bottom` lists. Controlled by the caller (web: onRowPinningChange)."
     },
     {
       "name": "columnResizing",
       "type": "bool",
       "default": false,
-      "description": "Drag column edges.",
-      "slint": false
+      "description": "Drag column edges. Calls `columnResized` with the column id and the new width."
+    },
+    {
+      "name": "columnOrder",
+      "type": "[string]",
+      "default": [],
+      "description": "Column ids in display order. Empty keeps the column definition order. Controlled with `updateColumnOrder`."
     },
     {
       "name": "columnReordering",
       "type": "bool",
       "default": false,
-      "description": "Drag columns to reorder.",
-      "slint": false
+      "description": "Drag a header cell onto another to reorder the columns. Calls `updateColumnOrder`."
     },
     {
       "name": "rowReordering",
       "type": "bool",
       "default": false,
-      "description": "Drag rows to reorder.",
-      "slint": false
+      "description": "Drag a row onto any row to reorder. Calls `rowDropped`, whatever `rowDraggable` and `dropTarget` say."
     },
     {
       "name": "editing",
       "type": "bool",
       "default": false,
-      "description": "Editable cells.",
-      "slint": false
+      "description": "Editable cells. A cell is edited from a double click, or from F2 on the focus row (web: the cell's own control)."
+    },
+    {
+      "name": "editingCell",
+      "type": "TableCellRef",
+      "tsType": "TableEditingCellState",
+      "default": {},
+      "description": "The cell being edited (`rowId`, `columnId`; an empty row id for none). Controlled with `updateEditingCell`."
     },
     {
       "name": "exportable",
       "type": "bool",
       "default": false,
-      "description": "CSV and JSON export menu.",
-      "slint": false
+      "description": "Shows CSV and JSON export buttons in the toolbar. Each calls `exportRequested` with the format and the file name."
+    },
+    {
+      "name": "exportFilename",
+      "type": "string",
+      "default": "export",
+      "description": "File name (without extension) of the exported CSV or JSON."
     },
     {
       "name": "columnVisibility",
-      "type": "object",
-      "default": {},
-      "description": "Show or hide columns.",
-      "slint": false
+      "type": "[string]",
+      "default": [],
+      "description": "Ids of the hidden columns. A column with `hideable` false stays shown. Controlled with `updateColumnVisibility`."
+    },
+    {
+      "name": "columnVisibilityMenu",
+      "type": "bool",
+      "default": false,
+      "description": "Shows the Columns toolbar menu, a checkbox per column. On web the menu is there whenever `columnVisibility` is passed."
     },
     {
       "name": "pagination",
-      "type": "object",
+      "type": "TablePagination",
+      "tsType": "TablePaginationState",
       "default": {},
-      "description": "Page index and size. Use the Pagination component beside the table instead.",
-      "slint": false
+      "description": "Page index and page size (`pageIndex`, `pageSize`). A page size of 0 shows every row. Web: the state of the page. Native: the caller sets it, with the Pagination component beside the table, which reads the table's page count."
+    },
+    {
+      "name": "columnFilters",
+      "type": "[TableColumnFilter]",
+      "default": [],
+      "description": "Per-column text filters: a row stays when the column's text contains the value. Controlled with `updateColumnFilters`."
     },
     {
       "name": "onApi",
@@ -173,6 +233,46 @@
       "description": "Imperative API.",
       "platforms": ["web"],
       "reason": "Web only: an imperative handle has no Slint equivalent."
+    },
+    {
+      "name": "visibleRows",
+      "type": "[int]",
+      "default": null,
+      "description": "The rows in display order, for the `rows` slot: a row's index into `data`, or -2 - n for the group header of `groupValues[n]`. Read-only.",
+      "platforms": ["slint"],
+      "reason": "Slint has no render-function slot context: the caller reads the rows from the Table element, and the web gives them as the `visibleRows` context of the slot."
+    },
+    {
+      "name": "visibleColumns",
+      "type": "[int]",
+      "default": null,
+      "description": "The visible columns in display order, as indices into `columns`, for the `rows` slot. Read-only.",
+      "platforms": ["slint"],
+      "reason": "Slint has no render-function slot context: the caller reads the columns from the Table element (the web gives them as the `columns` context of the slot)."
+    },
+    {
+      "name": "columnWidths",
+      "type": "[length]",
+      "default": null,
+      "description": "Width of each visible column, in display order (see `visibleColumns`). Read-only.",
+      "platforms": ["slint"],
+      "reason": "Web's HTML table aligns its own columns, so the web has no column widths to give the `rows` slot."
+    },
+    {
+      "name": "groupValues",
+      "type": "[string]",
+      "default": null,
+      "description": "Value of each group, in the order the group headers are drawn (see `visibleRows`). Read-only.",
+      "platforms": ["slint"],
+      "reason": "Slint has no render-function slot context: the caller reads the group values from the Table element (the web gives the group in the `visibleRows` context)."
+    },
+    {
+      "name": "groupCounts",
+      "type": "[int]",
+      "default": null,
+      "description": "Row count of each group, in the order of `groupValues`. Read-only.",
+      "platforms": ["slint"],
+      "reason": "Slint has no render-function slot context: the caller reads the group counts from the Table element (the web gives the group in the `visibleRows` context)."
     }
   ],
   "model": [
@@ -183,7 +283,26 @@
         ["header", "string", "", "Header text."],
         ["field", "string", "", "Row field the cell shows as text."],
         ["width", "length", 0, "Width in px. 0 sizes to content."],
-        ["sortable", "bool", false, "The column can be sorted."]
+        ["sortable", "bool", false, "The column can be sorted."],
+        ["align", "string", "start", "Text alignment of the column: start, center or end."],
+        ["minWidth", "length", 0, "Smallest width in px when resized. 0 means no minimum."],
+        ["maxWidth", "length", 0, "Largest width in px when resized. 0 means no maximum."],
+        ["hideable", "bool", true, "The column can be hidden (`columnVisibility`, Columns menu)."],
+        ["pinnable", "bool", true, "The column can be pinned with `columnPinning`."],
+        {
+          "name": "aggregation",
+          "type": "TableAggregation",
+          "default": "none",
+          "description": "Value the footer shows for the column over the filtered rows. `none` shows no value."
+        },
+        [
+          "footer",
+          "string",
+          "",
+          "Footer text of the column. Shown instead of the aggregation when set."
+        ],
+        ["headerClass", "class", "", "Extra class of the column's header cells."],
+        ["cellClass", "class", "", "Extra class of the column's cells."]
       ]
     },
     {
@@ -196,15 +315,132 @@
           [],
           "Cell texts in column order (Slint). Web reads the data object by accessor; the spec maps both."
         ],
-        ["disabled", "bool", false, "Row cannot be selected."]
+        ["disabled", "bool", false, "Row cannot be selected."],
+        ["icon", "string", "", "Icon name drawn before the first cell's text. Empty draws none."],
+        [
+          "depth",
+          "int",
+          0,
+          "Tree depth (0 at the top). The first cell moves right by the tree step per level."
+        ],
+        ["expandable", "bool", false, "The row has children: draws the expand chevron."],
+        ["expanded", "bool", false, "The chevron state: pointing down when true."],
+        [
+          "dropTarget",
+          "bool",
+          false,
+          "A row dragged with `rowDraggable` can be dropped on this row."
+        ],
+        ["class", "class", "", "Extra class of the row."],
+        {
+          "name": "actions",
+          "type": { "list": "TableRowAction" },
+          "default": [],
+          "description": "Items of the row's actions menu, shown by `rowMenu`. Picking one calls `rowActionSelected`."
+        },
+        {
+          "name": "spans",
+          "type": { "list": "TableCellSpan" },
+          "default": [],
+          "description": "Cells of this row that span columns or rows. Each names a column id."
+        }
       ]
     },
     {
       "name": "TableCellData",
       "fields": [
+        ["rowId", "string", "", "Row id of the cell."],
         ["columnId", "string", "", "Column the cell belongs to."],
         ["value", "string", "", "Text the cell shows (the rendered value of the row field)."],
-        ["editing", "bool", false, "The cell is being edited."]
+        ["editing", "bool", false, "The cell is being edited."],
+        {
+          "name": "row",
+          "type": "TableDataRow",
+          "default": {},
+          "description": "The row the cell is in."
+        },
+        {
+          "name": "column",
+          "type": "TableColumn",
+          "default": {},
+          "description": "The column the cell is in."
+        }
+      ]
+    },
+    {
+      "name": "TableSort",
+      "fields": [
+        ["column", "string", "", "Column id being sorted."],
+        ["descending", "bool", false, "Sort direction: descending when true."]
+      ]
+    },
+    {
+      "name": "TableColumnFilter",
+      "fields": [
+        ["column", "string", "", "Column id the filter applies to."],
+        ["value", "string", "", "Text the column's cell must contain. Empty means no filter."]
+      ]
+    },
+    {
+      "name": "TableCellSpan",
+      "fields": [
+        ["columnId", "string", "", "Column the span starts in."],
+        ["colspan", "int", 1, "Number of columns the cell covers."],
+        ["rowspan", "int", 1, "Number of rows the cell covers."]
+      ]
+    },
+    {
+      "name": "TableRowAction",
+      "fields": [
+        ["id", "string", "", "Action id, sent with `rowActionSelected`."],
+        ["label", "string", "", "Text of the menu item."],
+        ["icon", "string", "", "Icon name of the menu item. Empty draws none."],
+        ["disabled", "bool", false, "The item cannot be picked."],
+        ["destructive", "bool", false, "The item is drawn in the error colour."]
+      ]
+    },
+    {
+      "name": "TableFooterData",
+      "fields": [
+        ["columnId", "string", "", "Column the footer cell belongs to."],
+        ["value", "string", "", "Text of the footer: the column's footer, or its aggregation."]
+      ]
+    },
+    {
+      "name": "TableGroup",
+      "fields": [
+        ["columnId", "string", "", "Column the group is made by."],
+        ["value", "string", "", "Text of the group's value."],
+        ["depth", "int", 0, "Group depth (0 at the top)."],
+        ["count", "int", 0, "Number of rows in the group."]
+      ]
+    },
+    {
+      "name": "TableColumnPinning",
+      "fields": [
+        ["left", "[string]", [], "Column ids pinned to the left edge, in order."],
+        ["right", "[string]", [], "Column ids pinned to the right edge, in order."]
+      ]
+    },
+    {
+      "name": "TableRowPinning",
+      "fields": [
+        ["top", "[string]", [], "Row ids pinned to the top, in order."],
+        ["bottom", "[string]", [], "Row ids pinned to the bottom, in order."]
+      ]
+    },
+    {
+      "name": "TableCellRef",
+      "fields": [
+        ["rowId", "string", "", "Row id of the cell. Empty for no cell."],
+        ["columnId", "string", "", "Column id of the cell."]
+      ]
+    },
+    {
+      "name": "TablePagination",
+      "fields": [
+        ["pageIndex", "int", 0, "Page shown, from 0. Clamped to the last page."],
+        ["pageSize", "int", 0, "Rows to a page. 0 shows every row."]
       ]
     }
   ],
@@ -222,16 +458,30 @@
       "description": "Replaces the loading state."
     },
     {
-      "name": "cell",
-      "description": "Renders one cell of a column. Context: the row and column.",
-      "kind": "items",
-      "part": "TableCellData"
+      "name": "rows",
+      "description": "Replaces the rows of the body: the virtualized list and the pinned rows, which the default draws. Context: visibleRows (every row and group header in display order, after the filter, sort, grouping, pinning and paging), columns (the visible columns, in display order) and table (the imperative API, with selectRow and toggleExpand for the rows). Empty and loading states still show when there are no rows. Slint: the same slot, with the readouts visibleRows, visibleColumns, columnWidths, groupValues and groupCounts, and the public functions select-row and toggle-expand.",
+      "context": {
+        "visibleRows": "[int]",
+        "columns": "[TableColumn]"
+      }
     },
     {
-      "name": "expanded",
-      "description": "Content under an expanded row. Web only until decided (review O-12).",
+      "name": "caption",
+      "description": "Replaces the caption text."
+    },
+    {
+      "name": "bodyTop",
+      "description": "Rows drawn before the data rows, inside the body."
+    },
+    {
+      "name": "bodyBottom",
+      "description": "Rows drawn after the data rows, inside the body."
+    },
+    {
+      "name": "footer",
+      "description": "Renders one footer cell of a column. Context: the column's footer value.",
       "kind": "items",
-      "part": "TableDataRow"
+      "part": "TableFooterData"
     }
   ],
   "events": [
@@ -241,9 +491,87 @@
         {
           "name": "id",
           "type": "string"
+        },
+        {
+          "name": "shift",
+          "type": "bool"
+        },
+        {
+          "name": "ctrl",
+          "type": "bool"
         }
       ],
-      "description": "A row was picked."
+      "description": "A row was picked. Shift and ctrl (Cmd on macOS) tell the caller how to extend the selection."
+    },
+    {
+      "name": "rowMenuRequested",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "x",
+          "type": "length"
+        },
+        {
+          "name": "y",
+          "type": "length"
+        }
+      ],
+      "description": "The row's actions button was clicked. x and y are the button's bottom left in the table's coordinates."
+    },
+    {
+      "name": "expandToggled",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        }
+      ],
+      "description": "A row's chevron was clicked, or Left or Right on the focus row."
+    },
+    {
+      "name": "rowDropped",
+      "args": [
+        {
+          "name": "from",
+          "type": "string"
+        },
+        {
+          "name": "to",
+          "type": "string"
+        }
+      ],
+      "description": "A dragged row was dropped on a row with dropTarget set."
+    },
+    {
+      "name": "columnResized",
+      "args": [
+        {
+          "name": "column",
+          "type": "string"
+        },
+        {
+          "name": "width",
+          "type": "length"
+        }
+      ],
+      "description": "A column edge was dragged to this width. The caller clamps it and sets the column."
+    },
+    {
+      "name": "visibleRangeChanged",
+      "args": [
+        {
+          "name": "first",
+          "type": "int"
+        },
+        {
+          "name": "last",
+          "type": "int"
+        }
+      ],
+      "description": "The body rows on screen changed (first and last row index, or 0 and -1 for none)."
     },
     {
       "name": "rowActivate",
@@ -256,18 +584,122 @@
       "description": "A row was activated (Enter or double click)."
     },
     {
-      "name": "updateSortColumn",
+      "name": "updateSearch",
       "args": [
         {
-          "name": "column",
+          "name": "search",
+          "type": "string"
+        }
+      ],
+      "description": "The text of the filter field changed."
+    },
+    {
+      "name": "updateSorting",
+      "args": [
+        {
+          "name": "sorting",
+          "type": "[TableSort]"
+        }
+      ],
+      "description": "The sort keys changed: a header was clicked (shift click adds a key)."
+    },
+    {
+      "name": "rowActionSelected",
+      "args": [
+        {
+          "name": "id",
           "type": "string"
         },
         {
-          "name": "descending",
+          "name": "action",
+          "type": "string"
+        }
+      ],
+      "description": "An item of the row's actions menu was picked: the row id and the action id."
+    },
+    {
+      "name": "rowHovered",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "hovered",
           "type": "bool"
         }
       ],
-      "description": "The user asked to sort."
+      "description": "The pointer entered (true) or left (false) a row."
+    },
+    {
+      "name": "rowDragStarted",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        }
+      ],
+      "description": "A row with `rowDraggable` started to be dragged."
+    },
+    {
+      "name": "rowDragOver",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        }
+      ],
+      "description": "A dragged row is over a row that can take the drop."
+    },
+    {
+      "name": "rowDragLeft",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        }
+      ],
+      "description": "A dragged row left a row it was over."
+    },
+    {
+      "name": "updateColumnFilters",
+      "args": [
+        {
+          "name": "filters",
+          "type": "[TableColumnFilter]"
+        }
+      ],
+      "description": "A column filter changed: the new filters."
+    },
+    {
+      "name": "updateColumnPinning",
+      "args": [
+        {
+          "name": "pinning",
+          "type": "TableColumnPinning"
+        }
+      ],
+      "description": "A column was pinned or unpinned: the new left and right lists."
+    },
+    {
+      "name": "updateRowPinning",
+      "args": [
+        {
+          "name": "pinning",
+          "type": "TableRowPinning"
+        }
+      ],
+      "description": "A row was pinned or unpinned: the new top and bottom lists."
+    },
+    {
+      "name": "updatePagination",
+      "args": [
+        {
+          "name": "pagination",
+          "type": "TablePagination"
+        }
+      ],
+      "description": "The page or the page size changed."
     },
     {
       "name": "updateSelected",
@@ -280,25 +712,150 @@
       "description": "The selection changed."
     },
     {
+      "name": "updateColumnOrder",
+      "args": [
+        {
+          "name": "order",
+          "type": "[string]"
+        }
+      ],
+      "description": "A header cell was dragged onto another: the new column ids in order."
+    },
+    {
+      "name": "exportRequested",
+      "args": [
+        {
+          "name": "format",
+          "type": "string"
+        },
+        {
+          "name": "filename",
+          "type": "string"
+        }
+      ],
+      "description": "An export button was clicked: \"csv\" or \"json\", and the file name. The caller writes the file."
+    },
+    {
+      "name": "updateColumnVisibility",
+      "args": [
+        {
+          "name": "hidden",
+          "type": "[string]"
+        }
+      ],
+      "description": "A column was shown or hidden: the new hidden column ids."
+    },
+    {
+      "name": "updateCollapsedGroups",
+      "args": [
+        {
+          "name": "collapsed",
+          "type": "[string]"
+        }
+      ],
+      "description": "A group header was clicked: the new collapsed group values."
+    },
+    {
+      "name": "updateEditingCell",
+      "args": [
+        {
+          "name": "cell",
+          "type": "TableCellRef"
+        }
+      ],
+      "description": "The cell being edited changed. An empty row id means none."
+    },
+    {
+      "name": "cellEdited",
+      "args": [
+        {
+          "name": "rowId",
+          "type": "string"
+        },
+        {
+          "name": "columnId",
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "description": "An edited cell was submitted with its new text."
+    },
+    {
       "name": "contextMenu",
       "args": [
         {
           "name": "id",
           "type": "string"
+        },
+        {
+          "name": "x",
+          "type": "length"
+        },
+        {
+          "name": "y",
+          "type": "length"
         }
       ],
-      "description": "A row was right clicked."
+      "description": "A row was right clicked. x and y are the pointer in the table's coordinates."
     }
   ],
   "controlled": [
     {
-      "prop": "sortColumn",
-      "event": "updateSortColumn",
+      "prop": "search",
+      "event": "updateSearch",
       "default": ""
+    },
+    {
+      "prop": "sorting",
+      "event": "updateSorting",
+      "default": []
+    },
+    {
+      "prop": "columnFilters",
+      "event": "updateColumnFilters",
+      "default": []
+    },
+    {
+      "prop": "columnPinning",
+      "event": "updateColumnPinning",
+      "default": {}
+    },
+    {
+      "prop": "rowPinning",
+      "event": "updateRowPinning",
+      "default": {}
+    },
+    {
+      "prop": "pagination",
+      "event": "updatePagination",
+      "default": {}
     },
     {
       "prop": "selected",
       "event": "updateSelected",
+      "default": []
+    },
+    {
+      "prop": "columnOrder",
+      "event": "updateColumnOrder",
+      "default": []
+    },
+    {
+      "prop": "editingCell",
+      "event": "updateEditingCell",
+      "default": {}
+    },
+    {
+      "prop": "columnVisibility",
+      "event": "updateColumnVisibility",
+      "default": []
+    },
+    {
+      "prop": "collapsedGroups",
+      "event": "updateCollapsedGroups",
       "default": []
     }
   ],
@@ -356,6 +913,7 @@
       "actionsCell",
       "actionsTrigger",
       "actionsIcon",
+      "actionsAnchor",
       "toolbarActions",
       "scroller",
       "virtualScroller",
@@ -381,7 +939,9 @@
       "rowDivider",
       "cell",
       "cellText",
-      "cellHeader"
+      "cellHeader",
+      "actionsMenu",
+      "actionItem"
     ],
     "base": {
       "root": "relative block w-full overflow-hidden rounded-lg border border-default shadow-sm outline-primary/25 focus-visible:outline-3",
@@ -392,8 +952,8 @@
       "tbody": "divide-y divide-default/60",
       "tfoot": "relative bg-muted/30 border-t-1 border-default font-medium text-xs text-muted",
       "tr": "relative transition-colors selected:bg-primary/10 expanded:bg-muted/40",
-      "th": "relative w-[var(--rl-col-width,auto)] min-w-[var(--rl-col-min-width,0)] max-w-[var(--rl-col-max-width,none)] px-4 py-3.5 text-xs font-semibold text-muted text-left uppercase tracking-wider border-b-1 border-default selectable:pe-0",
-      "td": "p-4 text-sm text-ink align-middle whitespace-nowrap border-b-1 border-default/40 selectable:pe-0 w-[var(--rl-col-width,auto)] min-w-[var(--rl-col-min-width,0)] max-w-[var(--rl-col-max-width,none)]",
+      "th": "relative w-[var(--rl-col-width,auto)] min-w-[var(--rl-col-min-width,0)] max-w-[var(--rl-col-max-width,none)] px-4 py-3.5 text-xs font-semibold text-muted [text-align:var(--rl-col-align,start)] uppercase tracking-wider border-b-1 border-default selectable:pe-0",
+      "td": "p-4 text-sm text-ink [text-align:var(--rl-col-align,start)] align-middle whitespace-nowrap border-b-1 border-default/40 selectable:pe-0 w-[var(--rl-col-width,auto)] min-w-[var(--rl-col-min-width,0)] max-w-[var(--rl-col-max-width,none)]",
       "empty": "py-8 text-center text-sm text-muted",
       "loading": "py-8 text-center text-sm text-muted",
       "trGroup": "bg-muted/40",
@@ -411,6 +971,7 @@
       "actionsCell": "flex items-center justify-end",
       "actionsTrigger": "aspect-square px-1.5 py-1.5 inline-flex items-center justify-center shrink-0",
       "actionsIcon": "size-4",
+      "actionsAnchor": "inline-flex",
       "toolbarActions": "ml-auto flex items-center gap-2 shrink-0",
       "scroller": "overflow-x-auto w-full relative",
       "virtualScroller": "overflow-x-auto w-full relative max-h-[400px] overflow-y-auto",
@@ -434,9 +995,11 @@
       "loadingLine": "absolute bottom-0 start-0 z-10 h-0.5 w-full motion-reduce:animate-pulse",
       "row": "flex h-10 items-center gap-3",
       "rowDivider": "border-b-1 border-default/40",
-      "cell": "flex min-w-0 flex-1 items-center gap-2 overflow-hidden",
+      "cell": "flex min-w-0 flex-1 items-center gap-2 overflow-hidden ps-[var(--rl-cell-indent,0px)]",
       "cellText": "min-w-0 flex-1 truncate text-sm text-ink",
-      "cellHeader": "min-w-0 flex-1 truncate text-xs font-semibold uppercase tracking-wider text-muted"
+      "cellHeader": "min-w-0 flex-1 truncate text-xs font-semibold uppercase tracking-wider text-muted",
+      "actionsMenu": "absolute z-40 min-w-40 flex flex-col gap-0.5 rounded-md border border-default bg-default p-1 shadow-md",
+      "actionItem": "flex items-center gap-2 px-2 py-1.5 rounded text-sm text-ink cursor-pointer select-none hover:bg-muted/40 disabled:opacity-50 disabled:cursor-not-allowed"
     },
     "variants": {
       "pinned": {
@@ -592,14 +1155,13 @@
     "slintProps": [
       "columns",
       "rows",
-      "sort-column",
-      "sort-descending",
+      "sorting",
       "focus-row",
       "header-column",
       "row-menu",
       "forced-state",
       "accessible-name"
     ],
-    "notes": "Web is headless (TanStack-style column definitions). Slint is row data with sort and selection in Rust. Not done on Slint: every prop past the shared core: grouping, columnPinning, rowPinning, columnResizing, columnReordering, rowReordering, editing, exportable, columnVisibility, pagination, onApi. Gap: the meta extractor returns no props for Table, so the web-only props still need re-extraction into this file."
+    "notes": "Added with the restored web features (not on Slint yet, slint false): multi-column sorting (sorting), column filters, column pinning and row pinning events, footer with aggregation, column min and max width, per-column hideable and pinnable, cell and column classes, row class, row action menu items, column and row spans, caption, bodyTop and bodyBottom and footer slots, row hover and row drag events. Web is headless (TanStack-style column definitions). Slint is row data with sort, selection, grouping, pinning, paging, filtering and export in Rust (TableModel). Web-only: onApi."
   }
 }

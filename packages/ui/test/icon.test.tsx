@@ -20,7 +20,7 @@ describe("icon resolution", () => {
   });
 
   it("leaves bare names outside the default map unchanged", () => {
-    expect(resolveIcon("rocket")).toBe("rocket");
+    expect(resolveIcon("not-a-default-icon")).toBe("not-a-default-icon");
   });
 
   it("passes through full i- prefixed class names", () => {

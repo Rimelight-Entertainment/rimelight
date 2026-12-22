@@ -91,6 +91,11 @@ export type RLColorFieldProps = InferThemeProps<typeof RLColorFieldTheme> &
      * @default 1
      */
     step?: number;
+    /**
+     * Preset hex colours, shown in the swatch's popover under the picker. Picking one sets the colour.
+     * @default undefined
+     */
+    presets?: string[] | undefined;
   };
 
 // BEGIN GENERATED from spec/components/ColorField.json (packages/design/generate.ts). Do not edit.
@@ -150,6 +155,11 @@ export interface ColorFieldProps {
    */
   step?: number | undefined;
   /**
+   * Preset hex colours, shown in the swatch's popover under the picker. Picking one sets the colour.
+   * @default null
+   */
+  presets?: string[] | undefined;
+  /**
    * Accessible name of the text input. Use when the field has no visible label.
    * @default null
    */
@@ -159,6 +169,10 @@ export interface ColorFieldProps {
    * @default null
    */
   "aria-describedby"?: string | undefined;
+  /**
+   * Content rendered after the input.
+   */
+  children?: import("@solidjs/web").JSX.Element | undefined;
   /**
    * Called with the new hex value on every change.
    */

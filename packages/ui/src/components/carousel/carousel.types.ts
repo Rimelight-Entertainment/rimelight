@@ -100,10 +100,28 @@ export type RLCarouselProps<T = string> = Omit<
   autoplay?: boolean | CarouselAutoplayOptions | undefined;
 
   /**
+   * Milliseconds each slide stays on screen when autoplay is on. The `delay` option of `autoplay` overrides it.
+   * @default 2000
+   */
+  autoplayDelay?: number | undefined;
+
+  /**
+   * Stop autoplay on the last slide. The `stopOnLastSnap` option of `autoplay` overrides it.
+   * @default false
+   */
+  autoplayStopOnLastSnap?: boolean | undefined;
+
+  /**
    * Enable continuous auto scroll, or pass an options object.
    * @default false
    */
   autoScroll?: boolean | CarouselAutoScrollOptions | undefined;
+
+  /**
+   * Slides per second when auto scroll is on. The `speed` option of `autoScroll` overrides it.
+   * @default 0.5
+   */
+  autoScrollSpeed?: number | undefined;
 
   /**
    * Add state classes to slides: `snapped` on the active slide and `inView` on visible slides.
@@ -210,9 +228,10 @@ export interface CarouselProps<T = string> {
   items?: T[] | undefined;
   /**
    * Button configuration for the previous arrow. Setting `prev` or `next` also shows the arrows.
+   * Web only: A button props object (variant, colour, size, aria-label). Slint's arrows are the Button component with the carousel's own styling, so the object has no Slint field.
    * @default null
    */
-  prev?: string | undefined;
+  prev?: import("../button/button.types").ButtonProps | undefined;
   /**
    * Icon name displayed in the previous arrow.
    * @default "chevron-left"
@@ -220,9 +239,10 @@ export interface CarouselProps<T = string> {
   prevIcon?: string | undefined;
   /**
    * Button configuration for the next arrow. Setting `prev` or `next` also shows the arrows.
+   * Web only: A button props object (variant, colour, size, aria-label). Slint's arrows are the Button component with the carousel's own styling, so the object has no Slint field.
    * @default null
    */
-  next?: string | undefined;
+  next?: import("../button/button.types").ButtonProps | undefined;
   /**
    * Icon name displayed in the next arrow.
    * @default "chevron-right"
@@ -244,20 +264,36 @@ export interface CarouselProps<T = string> {
    */
   hasDots?: boolean | undefined;
   /**
-   * Enable autoplay, or pass an options object.
+   * Enable autoplay, or pass an options object. Pauses while the pointer is over the carousel.
    * @default false
    */
-  autoplay?: string | undefined;
+  autoplay?: boolean | undefined;
   /**
-   * Enable continuous auto scroll, or pass an options object.
+   * Milliseconds each slide stays on screen when autoplay is on (the `delay` option; the options object wins when it sets one).
+   * @default 2000
+   */
+  autoplayDelay?: number | undefined;
+  /**
+   * Stop autoplay on the last slide (the `stopOnLastSnap` option). Without it, autoplay returns to the first slide.
    * @default false
    */
-  autoScroll?: string | undefined;
+  autoplayStopOnLastSnap?: boolean | undefined;
+  /**
+   * Enable continuous auto scroll, or pass an options object. Pauses while the pointer is over the carousel.
+   * @default false
+   */
+  autoScroll?: boolean | undefined;
+  /**
+   * Slides per second when auto scroll is on (the `speed` option; 0.5 is one slide every 2 seconds).
+   * @default 0.5
+   */
+  autoScrollSpeed?: number | undefined;
   /**
    * Add state classes to slides: `snapped` on the active slide and `inView` on visible slides. Pass an object to rename the classes.
+   * Web only: CSS class names on the slides. Slint styles its slides through the theme slots and reports the selected slide through select.
    * @default false
    */
-  stateClasses?: string | undefined;
+  stateClasses?: boolean | undefined;
   /**
    * Cross-fade slides instead of sliding them.
    * @default false

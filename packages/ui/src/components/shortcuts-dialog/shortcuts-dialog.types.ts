@@ -19,6 +19,21 @@ export interface ShortcutsDialogProps {
    */
   sections?: ShortcutSection[] | undefined;
   /**
+   * Whether the dialog is shown. Read-only: show() and close() change it.
+   * @default false
+   */
+  open?: boolean | undefined;
+  /**
+   * Width of the window area the dialog covers. 0 means the window size from TooltipBounds, which the window root sets.
+   * @default 0
+   */
+  hostWidth?: number | undefined;
+  /**
+   * Height of the window area the dialog covers. 0 means the window size from TooltipBounds, which the window root sets.
+   * @default 0
+   */
+  hostHeight?: number | undefined;
+  /**
    * Extra content shown below the shortcut groups.
    */
   children?: import("@solidjs/web").JSX.Element | undefined;

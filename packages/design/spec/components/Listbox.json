@@ -2,8 +2,8 @@
   "name": "Listbox",
   "category": "navigation",
   "platforms": {
-    "web": false,
-    "slint": false
+    "web": true,
+    "slint": true
   },
   "excluded": null,
   "files": {
@@ -14,7 +14,7 @@
     "slint": ["packages/ui/rimelight_ui/ui/components/listbox.slint"]
   },
   "story": "components/listbox",
-  "description": "Vertical list of selectable rows that scrolls. Web: a stub (theme only). Slint: list.slint `List` (virtualised, keyboard, multi-select with modifiers). Rename to Listbox on both sides (review O-13).",
+  "description": "Vertical list of selectable rows that scrolls. Web: `RLListbox` (role listbox, keyboard rows). Slint: list.slint `List` (virtualised, keyboard, multi-select with modifiers). Rename to Listbox on both sides (review O-13).",
   "props": [
     {
       "name": "items",
@@ -39,6 +39,14 @@
       "type": "string",
       "default": "",
       "description": "Accessible name of the list."
+    },
+    {
+      "name": "focusRow",
+      "type": "int",
+      "default": -1,
+      "description": "Index of the row with the keyboard focus, -1 when the list has no rows. Read-only.",
+      "platforms": ["slint"],
+      "reason": "Web rows take focus from the DOM; Slint keeps the keyboard focus row in the list, so a caller that draws its own rows reads it from the Listbox element."
     }
   ],
   "model": [
@@ -55,10 +63,13 @@
   ],
   "slots": [
     {
-      "name": "item",
-      "description": "Renders one row. Context: the row, its index and whether it is selected.",
-      "kind": "items",
-      "part": "ListItem"
+      "name": "items",
+      "description": "Draws the rows in place of the built-in rows (icon, label and description). Context: items and value (the selected values), multiple, and the functions select(value) and activate(value); Slint: pick(index, shift, ctrl) and activate-row(index), the same functions the built-in rows call. Rows the caller draws take the keyboard and pointer picks through those functions.",
+      "context": {
+        "items": "[ListItem]",
+        "value": "[string]",
+        "multiple": "bool"
+      }
     }
   ],
   "events": [
@@ -92,11 +103,33 @@
   ],
   "parts": ["ListboxItem"],
   "theme": {
-    "slots": ["root"],
-    "base": {},
-    "variants": {},
+    "slots": ["root", "item", "icon", "body", "label", "description"],
+    "base": {
+      "root": "flex flex-col overflow-y-auto",
+      "item": "flex items-center gap-2 px-3 py-2 rounded-md cursor-pointer select-none hover:bg-muted/50",
+      "icon": "size-4 shrink-0",
+      "body": "flex min-w-0 flex-col",
+      "label": "truncate text-sm font-medium text-ink",
+      "description": "truncate text-xs text-muted"
+    },
+    "variants": {
+      "selected": {
+        "true": {
+          "item": "bg-tone/10 text-tone",
+          "label": "text-tone"
+        }
+      },
+      "disabled": {
+        "true": {
+          "item": "opacity-50 cursor-not-allowed hover:bg-transparent"
+        }
+      }
+    },
     "compoundVariants": [],
-    "defaultVariants": {}
+    "defaultVariants": {
+      "selected": false,
+      "disabled": false
+    }
   },
   "seed": {
     "slintProps": [],

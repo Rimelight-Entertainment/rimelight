@@ -337,12 +337,11 @@ describe("RLContextMenu", () => {
       expect(slotTag(html, "item")).toBe("");
     });
 
-    it("renders iconSlot, then icon, then itemIconSlot as the leading element of a row", () => {
+    it("renders iconSlot, then the icon name, as the leading element of a row", () => {
       const html = render(() => (
         <RLContextMenu
           open
           portal={false}
-          itemIconSlot={(item) => <span class="fallback-leading">{item.label}</span>}
           items={[
             { label: "Own", iconSlot: <span class="own-leading" /> },
             { label: "Named", icon: "copy" },
@@ -354,7 +353,6 @@ describe("RLContextMenu", () => {
       ));
 
       expect(html).toContain("own-leading");
-      expect(html.split("fallback-leading").length - 1).toBe(1);
       expect(html).toContain("Plain");
     });
   });

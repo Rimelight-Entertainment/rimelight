@@ -2,7 +2,7 @@
   "name": "ActivityFeed",
   "category": "data",
   "platforms": {
-    "web": false,
+    "web": true,
     "slint": true
   },
   "excluded": null,
@@ -58,6 +58,12 @@
       ]
     }
   ],
+  "slots": [
+    {
+      "name": "children",
+      "description": "Feed entries, placed by the caller."
+    }
+  ],
   "events": [
     {
       "name": "loadMore",
@@ -68,7 +74,20 @@
   "controlled": null,
   "parts": null,
   "theme": {
-    "slots": ["root"]
+    "slots": ["root", "row", "avatar", "body", "actor", "action", "when", "more"],
+    "base": {
+      "root": "flex flex-col gap-3",
+      "row": "flex items-start gap-3",
+      "avatar": "shrink-0",
+      "body": "min-w-0 flex-1 text-sm text-default",
+      "actor": "font-medium text-ink",
+      "action": "text-default",
+      "when": "text-xs text-muted",
+      "more": "self-start"
+    },
+    "variants": {},
+    "compoundVariants": [],
+    "defaultVariants": {}
   },
   "seed": {
     "slintProps": ["items", "has-more"],

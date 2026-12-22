@@ -17,6 +17,15 @@ export interface RailProps {
    * @default 0
    */
   selected?: number | undefined;
+  /**
+   * Utility classes appended to the root slot.
+   * @default ""
+   */
+  class?: string | undefined;
+  /**
+   * Rail content, placed by the caller.
+   */
+  children?: import("@solidjs/web").JSX.Element | undefined;
   onActivated?: ((index: number) => void) | undefined;
 }
 

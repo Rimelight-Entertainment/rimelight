@@ -150,6 +150,10 @@ export interface InputTimeProps {
    */
   ariaLabel?: string | undefined;
   /**
+   * Content rendered after the time input.
+   */
+  children?: import("@solidjs/web").JSX.Element | undefined;
+  /**
    * Fires when the time changes.
    */
   onUpdateValue?: ((value: string) => void) | undefined;

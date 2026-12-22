@@ -3,7 +3,7 @@
   "category": "chat",
   "platforms": {
     "web": true,
-    "slint": false
+    "slint": true
   },
   "excluded": null,
   "files": {
@@ -24,7 +24,9 @@
     },
     {
       "name": "status",
-      "type": "string",
+      "type": {
+        "enum": ["pending", "running", "completed", "error"]
+      },
       "default": "pending",
       "description": "Execution state, shown as a localized label in the summary.",
       "tsType": "RLChatToolStatus | undefined"

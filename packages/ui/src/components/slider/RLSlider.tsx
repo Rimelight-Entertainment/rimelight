@@ -1,6 +1,6 @@
 import type { RLSliderProps } from "./slider.types";
 import { RLSliderTheme } from "../../themes.generated";
-import { createMemo, createSignal, type Component } from "solid-js";
+import { createMemo, createSignal, Show, type Component } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { createControllable } from "../../controllable";
 
@@ -9,8 +9,9 @@ export const RLSlider: Component<RLSliderProps> = (props) => {
   const max = () => props.max ?? 100;
   const step = () => props.step ?? 1;
 
+  // `controlled`: the caller owns value through a binding. The slider always reads props.value and never writes it.
   const [value, setValue] = createControllable<number>(
-    () => props.value,
+    () => (props.controlled ? (props.value ?? min()) : props.value),
     min(),
     (next) => props.onUpdateValue?.(next),
   );
@@ -27,15 +28,27 @@ export const RLSlider: Component<RLSliderProps> = (props) => {
       "aria-label",
       "aria-labelledby",
       "aria-describedby",
+      "showRange",
+      "rangeStart",
+      "rangeEnd",
+      "rangeColor",
+      "controlled",
     ] as const,
   });
 
-  const percentage = createMemo(() => {
-    const v = value();
+  const toPercent = (v: number) => {
     const mn = min();
     const mx = max();
     return Math.min(100, Math.max(0, ((v - mn) / (mx - mn)) * 100));
-  });
+  };
+
+  const percentage = createMemo(() => toPercent(value()));
+
+  // The band runs from rangeStart to rangeEnd along the track, in percent of the track.
+  const bandStart = createMemo(() => toPercent(props.rangeStart ?? 0));
+  const bandEnd = createMemo(() => toPercent(props.rangeEnd ?? 100));
+  // The band's position, size and colour are CSS variables, read by the band theme.
+  const bandSize = () => Math.max(0, bandEnd() - bandStart());
 
   const handleInput: JSX.EventHandler<HTMLInputElement, InputEvent> = (e) => {
     const num = parseFloat(e.currentTarget.value);
@@ -60,6 +73,17 @@ export const RLSlider: Component<RLSliderProps> = (props) => {
     >
       <div class={classes().track} data-slot="track">
         <div class={classes().range} data-slot="range" />
+        <Show when={props.showRange}>
+          <div
+            class={classes().band}
+            data-slot="band"
+            style={{
+              "--rl-band-start": `${bandStart()}%`,
+              "--rl-band-size": `${bandSize()}%`,
+              "--rl-band-color": props.rangeColor ?? "",
+            }}
+          />
+        </Show>
       </div>
 
       <input

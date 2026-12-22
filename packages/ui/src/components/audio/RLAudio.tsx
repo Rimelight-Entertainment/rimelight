@@ -51,6 +51,12 @@ const OMIT_KEYS = [
   "onTimeUpdate",
   "onVolumeChange",
   "onRepeatModeChange",
+  "onSeek",
+  "onDownload",
+  "onOpenExternal",
+  "playing",
+  "currentTime",
+  "duration",
   "headerSlot",
   "timelineSlot",
   "controlsSlot",
@@ -308,6 +314,7 @@ export const RLAudio: Component<RLAudioProps> = (props) => {
     try {
       audioRef.currentTime = newTime;
       setCurrentTime(newTime);
+      props.onSeek?.(newTime);
     } catch {
       // ignore
     }
@@ -322,6 +329,7 @@ export const RLAudio: Component<RLAudioProps> = (props) => {
         try {
           audioRef.currentTime = newTime;
           setCurrentTime(newTime);
+          props.onSeek?.(newTime);
         } catch {
           // ignore
         }
@@ -337,6 +345,7 @@ export const RLAudio: Component<RLAudioProps> = (props) => {
         try {
           audioRef.currentTime = newTime;
           setCurrentTime(newTime);
+          props.onSeek?.(newTime);
         } catch {
           // ignore
         }
@@ -578,6 +587,7 @@ export const RLAudio: Component<RLAudioProps> = (props) => {
               aria-label={uiT("audio.download-track")}
               title={uiT("audio.download-track")}
               {...downloadAttrs()}
+              onClick={() => props.onDownload?.(currentMediaSrc())}
             >
               <RLIcon name={downloadIconName()} class={classes().actionIcon} aria-hidden="true" />
             </RLLink>
@@ -593,6 +603,7 @@ export const RLAudio: Component<RLAudioProps> = (props) => {
               class={classes().actionButton}
               data-slot="action-button"
               aria-label={uiT("audio.open-source")}
+              onClick={() => props.onOpenExternal?.(activeExternalUrl() ?? "")}
             >
               <RLIcon
                 name={externalLinkIconName()}

@@ -3,7 +3,7 @@
   "category": null,
   "platforms": {
     "web": true,
-    "slint": false
+    "slint": true
   },
   "excluded": null,
   "files": {
@@ -87,6 +87,12 @@
           "description": "Value of the tag. Defaults to the label when unset."
         }
       ]
+    }
+  ],
+  "slots": [
+    {
+      "name": "children",
+      "description": "Shown in place of the tags while there are none."
     }
   ],
   "events": [

@@ -15,7 +15,7 @@ const base: GridMetricsInput = {
   columns: [4, 4, 8, 12, 12],
   gutter: [0.75, 1, 1.5, 2, 2],
   margin: [0.75, 1, 1.5, 2, 2],
-  maxWidth: "1440px",
+  containerMaxWidth: "1440px",
   innerMaxWidth: "768px",
   grid: { color: "red", opacity: 0.1, background: true },
   inner: { color: "green", opacity: 0.1, background: true },
@@ -81,7 +81,7 @@ describe("computeGridMetrics", () => {
   });
 
   it("resolves vw max widths against the viewport", () => {
-    expect(metricsAt(1920, { maxWidth: "100vw" }).outerColumns).toHaveLength(0);
+    expect(metricsAt(1920, { containerMaxWidth: "100vw" }).outerColumns).toHaveLength(0);
   });
 
   it("paints inner columns with the inner color and others with the grid color", () => {

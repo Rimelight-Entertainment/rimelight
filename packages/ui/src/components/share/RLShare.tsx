@@ -12,6 +12,7 @@ import { uiT } from "../../locale";
 export const RLShare: Component<RLShareProps> = (props) => {
   const { Tag, classes, rest, theme, ui, children } = RLShareTheme.setup(props, {
     as: () => RLButton,
+    omit: ["url"],
   });
   const [copied, setCopied] = createSignal(false);
   let timeoutId: ReturnType<typeof setTimeout> | undefined;
@@ -22,10 +23,12 @@ export const RLShare: Component<RLShareProps> = (props) => {
     };
   });
 
+  const shareUrl = () => props.url || window.location.href;
+
   const handleShare = async () => {
     if (typeof navigator.share === "function") {
       try {
-        await navigator.share({ title: document.title, url: window.location.href });
+        await navigator.share({ title: document.title, url: shareUrl() });
       } catch (err) {
         if (!(err instanceof Error && err.name === "AbortError")) {
           console.error("Share failed:", err);
@@ -34,7 +37,7 @@ export const RLShare: Component<RLShareProps> = (props) => {
       return;
     }
     try {
-      await navigator.clipboard.writeText(window.location.href);
+      await navigator.clipboard.writeText(shareUrl());
       setCopied(true);
       clearTimeout(timeoutId);
       timeoutId = setTimeout(() => setCopied(false), 2000);

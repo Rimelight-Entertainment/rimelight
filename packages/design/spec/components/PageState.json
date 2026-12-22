@@ -2,7 +2,7 @@
   "name": "PageState",
   "category": "feedback",
   "platforms": {
-    "web": false,
+    "web": true,
     "slint": true
   },
   "excluded": null,
@@ -70,6 +70,12 @@
       "default": "Try again"
     }
   ],
+  "slots": [
+    {
+      "name": "children",
+      "description": "Page content for the state, placed by the caller. The web part layout is not written yet."
+    }
+  ],
   "events": [
     {
       "name": "retry",
@@ -79,7 +85,14 @@
   "controlled": null,
   "parts": null,
   "theme": {
-    "slots": ["root"]
+    "slots": ["root", "details"],
+    "base": {
+      "root": "flex flex-col items-center justify-center gap-3 p-8 text-center",
+      "details": "max-w-full whitespace-pre-wrap break-all font-mono text-xs text-muted"
+    },
+    "variants": {},
+    "compoundVariants": [],
+    "defaultVariants": {}
   },
   "seed": {
     "slintProps": [

@@ -175,6 +175,10 @@ export interface InputDateProps {
    */
   ariaLabel?: string | undefined;
   /**
+   * Content rendered after the date input.
+   */
+  children?: import("@solidjs/web").JSX.Element | undefined;
+  /**
    * Fires when the start date changes.
    */
   onUpdateValue?: ((value: string) => void) | undefined;

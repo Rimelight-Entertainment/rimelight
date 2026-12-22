@@ -51,7 +51,8 @@ export const RLStepper: Component<RLStepperProps> = (props) => {
   const isItemDisabled = (item: StepperItem, index: number): boolean =>
     props.disabled === true ||
     item.disabled === true ||
-    (props.linear !== false && index > currentIndex() + 1);
+    (props.linear !== false && index > currentIndex() + 1) ||
+    (props.doneClickable === false && stateOf(index) === "completed");
 
   const goTo = (index: number) => {
     if (props.disabled === true) return;

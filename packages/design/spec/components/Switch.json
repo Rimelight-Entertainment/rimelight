@@ -83,6 +83,14 @@
       "type": "ui",
       "default": "",
       "description": "Per-slot class overrides, merged over the theme. On Slint, the `SwitchUi` struct of strings, one per theme slot."
+    },
+    {
+      "name": "hasFocus",
+      "type": "bool",
+      "default": false,
+      "description": "True while the component holds keyboard focus.",
+      "platforms": ["slint"],
+      "reason": "Slint has no element refs or DOM to read this state from; the Slint tests read it."
     }
   ],
   "slots": [
@@ -109,7 +117,7 @@
   "parts": null,
   "strings": [],
   "theme": {
-    "slots": ["root", "input", "track", "thumb", "label"],
+    "slots": ["root", "input", "track", "thumb", "labelGroup", "label", "description"],
     "base": {
       "root": "inline-flex items-center gap-2 cursor-pointer select-none",
       "input": "absolute opacity-0 size-0 pointer-events-none",
@@ -119,7 +127,9 @@
         "disabled:cursor-not-allowed disabled:opacity-50"
       ],
       "thumb": "pointer-events-none block rounded-full bg-default shadow-lg ring-0 transition-transform duration-200 focus-visible:ring-2 focus-visible:ring-tone/50 focus-visible:ring-offset-2",
-      "label": "text-ink leading-none"
+      "labelGroup": "flex flex-col",
+      "label": "text-ink leading-none",
+      "description": "text-muted text-xs"
     },
     "variants": {
       "color": "auto",
@@ -127,27 +137,32 @@
         "xs": {
           "track": "h-3 w-6",
           "thumb": "size-2.5",
-          "label": "text-xs"
+          "label": "text-xs",
+          "description": "text-[10px]"
         },
         "sm": {
           "track": "h-4 w-7",
           "thumb": "size-3",
-          "label": "text-xs"
+          "label": "text-xs",
+          "description": "text-[10px]"
         },
         "md": {
           "track": "h-5 w-9",
           "thumb": "size-4",
-          "label": "text-sm"
+          "label": "text-sm",
+          "description": "text-xs"
         },
         "lg": {
           "track": "h-6 w-11",
           "thumb": "size-5",
-          "label": "text-sm"
+          "label": "text-sm",
+          "description": "text-xs"
         },
         "xl": {
           "track": "h-7 w-13",
           "thumb": "size-6",
-          "label": "text-base"
+          "label": "text-base",
+          "description": "text-sm"
         }
       },
       "checked": {

@@ -3,7 +3,7 @@
   "category": "chat",
   "platforms": {
     "web": true,
-    "slint": false
+    "slint": true
   },
   "excluded": null,
   "files": {
@@ -18,7 +18,9 @@
   "props": [
     {
       "name": "status",
-      "type": "string",
+      "type": {
+        "enum": ["ready", "submitted", "streaming", "error"]
+      },
       "default": "ready",
       "description": "Request state of the conversation. `submitted` and `streaming` set `aria-busy`.",
       "tsType": "RLChatStatus | undefined"

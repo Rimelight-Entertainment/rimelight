@@ -12,7 +12,14 @@ import { RLButton } from "../button/RLButton";
 import { RLIcon } from "../icon/RLIcon";
 import { uiT } from "../../locale";
 
-const OMIT_KEYS = ["progressWidth", "threshold", "hasProgress"] as const;
+const OMIT_KEYS = [
+  "progressWidth",
+  "threshold",
+  "hasProgress",
+  "scrollTop",
+  "scrollRange",
+  "onToTop",
+] as const;
 
 export const RLScrollToTop: Component<RLScrollToTopProps> = (props) => {
   const { Tag, classes, rest, theme, children } = RLScrollToTopTheme.setup(props, {
@@ -29,15 +36,29 @@ export const RLScrollToTop: Component<RLScrollToTopProps> = (props) => {
     }),
   );
 
+  // A range set by the app (scrollTop over scrollRange) wins; otherwise the window is read.
+  const appTracked = () => (props.scrollRange ?? 0) > 0;
+  const visible = () =>
+    appTracked() ? (props.scrollTop ?? 0) > (props.threshold ?? DEFAULT_THRESHOLD) : isVisible();
+  const percentage = () =>
+    appTracked()
+      ? Math.min(100, Math.max(0, ((props.scrollTop ?? 0) / (props.scrollRange ?? 1)) * 100))
+      : scrollPercentage();
+
   const color = createMemo(() => props.color ?? "primary");
   const borderPx = createMemo(() => `${(props.progressWidth ?? DEFAULT_PROGRESS_WIDTH) * 0.5}px`);
-  const sweep = createMemo(() => `${(scrollPercentage() / 100) * 360}deg`);
+  const sweep = createMemo(() => `${(percentage() / 100) * 360}deg`);
+
+  const handleToTop = () => {
+    scrollToTop();
+    props.onToTop?.();
+  };
 
   return (
     <Tag
       class={classes().root}
       data-slot="root"
-      data-visible={isVisible() ? "" : undefined}
+      data-visible={visible() ? "" : undefined}
       data-theme={theme()}
       {...rest}
     >
@@ -48,7 +69,7 @@ export const RLScrollToTop: Component<RLScrollToTopProps> = (props) => {
         aria-label={uiT("scroll-to-top.label")}
         data-slot="button"
         data-scroll-to-top-button
-        onClick={scrollToTop}
+        onClick={handleToTop}
       >
         <div
           class={classes().progressBase}

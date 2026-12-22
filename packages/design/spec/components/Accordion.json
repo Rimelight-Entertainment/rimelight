@@ -3,7 +3,7 @@
   "category": "layout",
   "platforms": {
     "web": true,
-    "slint": false
+    "slint": true
   },
   "excluded": null,
   "files": {
@@ -123,19 +123,22 @@
       "name": "leading",
       "description": "Content before each label. Context: the item and its index.",
       "kind": "items",
-      "part": "AccordionItem"
+      "part": "AccordionItem",
+      "context": { "index": "int" }
     },
     {
       "name": "trailing",
       "description": "Content after each label. Context: the item and its index.",
       "kind": "items",
-      "part": "AccordionItem"
+      "part": "AccordionItem",
+      "context": { "index": "int" }
     },
     {
       "name": "body",
       "description": "Content of an open item. Context: the item and its index. Default: item.content.",
       "kind": "items",
-      "part": "AccordionItem"
+      "part": "AccordionItem",
+      "context": { "index": "int" }
     }
   ],
   "events": [

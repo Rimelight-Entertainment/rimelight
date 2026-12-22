@@ -43,7 +43,9 @@ export const RLCopyMarkdown: Component<RLCopyMarkdownProps> = (props) => {
       theme={theme()}
       as={Tag}
       leadingIcon="copy"
-      label={copied() ? uiT("copy-markdown.copied") : uiT("copy-markdown.copy")}
+      label={
+        children() ? undefined : copied() ? uiT("copy-markdown.copied") : uiT("copy-markdown.copy")
+      }
       data-raw={props.raw}
       onClick={handleClick}
       {...rest}

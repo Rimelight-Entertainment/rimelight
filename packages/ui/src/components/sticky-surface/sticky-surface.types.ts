@@ -50,6 +50,7 @@ export interface StickySurfaceProps {
   zIndex?: number | undefined;
   /**
    * The root element owns its styling; `style` is not accepted.
+   * Web only: A CSS style object: the root element is styled by the theme, so Slint has no equivalent.
    * @default null
    */
   style?: string | undefined;

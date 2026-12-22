@@ -2,8 +2,8 @@
   "name": "SettingsRow",
   "category": "layout",
   "platforms": {
-    "web": false,
-    "slint": false
+    "web": true,
+    "slint": true
   },
   "excluded": null,
   "files": {

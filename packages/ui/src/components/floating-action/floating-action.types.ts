@@ -26,5 +26,9 @@ export interface FloatingActionProps {
    * @default ""
    */
   class?: import("../../types").ClassValue | undefined;
+  /**
+   * Action content, placed by the caller.
+   */
+  children?: import("@solidjs/web").JSX.Element | undefined;
 }
 // END GENERATED from spec/components/FloatingAction.json

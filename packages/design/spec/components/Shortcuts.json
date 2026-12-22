@@ -3,7 +3,7 @@
   "category": "action",
   "platforms": {
     "web": true,
-    "slint": false
+    "slint": true
   },
   "excluded": null,
   "files": {
@@ -18,7 +18,7 @@
   "props": [
     {
       "name": "categories",
-      "type": "string",
+      "type": "[ShortcutCategory]",
       "default": null,
       "description": "Category labels keyed by category id. Merged over the configured categories.",
       "tsType": "Record<string, string> | undefined"
@@ -31,10 +31,18 @@
     },
     {
       "name": "portal",
-      "type": "string",
+      "type": "bool",
       "default": true,
-      "description": "Render in a portal attached to `document.body` or the given element. Set to false to render inline.",
+      "description": "Render in a portal attached to `document.body` or the given element. Set to false to render inline. Slint always draws the dialog in a popup window.",
       "tsType": "boolean | HTMLElement | undefined"
+    },
+    {
+      "name": "sections",
+      "type": "[ShortcutSection]",
+      "default": [],
+      "description": "The rows, by group. The app fills them from its keymap.",
+      "platforms": ["slint"],
+      "reason": "The web reads the rows from the global shortcuts store; Slint has no store, so the app passes its keymap rows."
     },
     {
       "name": "ui",
@@ -53,6 +61,26 @@
       "reason": "CSS class; DOM only."
     }
   ],
+  "model": [
+    {
+      "name": "ShortcutCategory",
+      "fields": [
+        {
+          "name": "key",
+          "type": "string",
+          "default": "",
+          "description": "The category id: a section whose title equals it takes this label."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": "",
+          "description": "The label drawn in place of the section title."
+        }
+      ]
+    }
+  ],
+  "slots": null,
   "events": [
     {
       "name": "updateOpen",

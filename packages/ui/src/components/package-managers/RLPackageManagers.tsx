@@ -5,7 +5,16 @@ import { RLPackageManagersTheme } from "../../themes.generated";
 import { buildCommand, DEFAULT_MANAGERS, nextTabIndex } from "./package-managers.helpers";
 import type { Manager, RLPackageManagersProps } from "./package-managers.types";
 
-const OMIT_KEYS = ["pkg", "type", "dev", "args", "comment", "prefix", "managers"] as const;
+const OMIT_KEYS = [
+  "pkg",
+  "type",
+  "dev",
+  "args",
+  "comment",
+  "prefix",
+  "managers",
+  "onCopy",
+] as const;
 
 const COPY_FEEDBACK_MS = 2000;
 
@@ -110,7 +119,10 @@ export const RLPackageManagers: Component<RLPackageManagersProps> = (props) => {
                 leadingIcon={copied() === tab.mgr ? "check" : "copy"}
                 aria-label={uiT("package-managers.copy")}
                 data-slot="copy-button"
-                onClick={() => copyCommand(tab.mgr, tab.cmd)}
+                onClick={() => {
+                  props.onCopy?.(tab.cmd);
+                  void copyCommand(tab.mgr, tab.cmd);
+                }}
               >
                 <Show when={copied() === tab.mgr} fallback={uiT("package-managers.copyButton")}>
                   {uiT("package-managers.copied")}

@@ -50,46 +50,47 @@ export interface StepperSlotContext extends StepperItemContext {
   state: StepperState;
 }
 
-export type RLStepperProps = InferThemeProps<typeof RLStepperTheme> & {
-  /**
-   * The steps to render.
-   */
-  items?: StepperItem[] | undefined;
-  /**
-   * Active step value. Setting it makes the component controlled. Pair with `onUpdateValue`.
-   */
-  value?: string | number | undefined;
-  /**
-   * Called with the value of the step the user activates.
-   */
-  onUpdateValue?: ((value: string | number) => void) | undefined;
-  /**
-   * When `true`, steps beyond the next one cannot be activated.
-   * @default true
-   */
-  linear?: boolean | undefined;
-  /**
-   * Disables every step.
-   * @default false
-   */
-  disabled?: boolean | undefined;
-  /**
-   * Called when the user moves forward to a step.
-   */
-  onNext?: ((ctx: { index: number; value: string | number }) => void) | undefined;
-  /**
-   * Called when the user moves back to a step.
-   */
-  onPrev?: ((ctx: { index: number; value: string | number }) => void) | undefined;
-  /**
-   * Custom indicator content per step. Replaces the icon or number.
-   */
-  indicatorSlot?: SlotRenderer<StepperSlotContext> | undefined;
-  /**
-   * Custom wrapper content per step. Replaces the title and description.
-   */
-  wrapperSlot?: SlotRenderer<StepperItemContext> | undefined;
-};
+export type RLStepperProps = InferThemeProps<typeof RLStepperTheme> &
+  Pick<StepperProps, "doneClickable"> & {
+    /**
+     * The steps to render.
+     */
+    items?: StepperItem[] | undefined;
+    /**
+     * Active step value. Setting it makes the component controlled. Pair with `onUpdateValue`.
+     */
+    value?: string | number | undefined;
+    /**
+     * Called with the value of the step the user activates.
+     */
+    onUpdateValue?: ((value: string | number) => void) | undefined;
+    /**
+     * When `true`, steps beyond the next one cannot be activated.
+     * @default true
+     */
+    linear?: boolean | undefined;
+    /**
+     * Disables every step.
+     * @default false
+     */
+    disabled?: boolean | undefined;
+    /**
+     * Called when the user moves forward to a step.
+     */
+    onNext?: ((ctx: { index: number; value: string | number }) => void) | undefined;
+    /**
+     * Called when the user moves back to a step.
+     */
+    onPrev?: ((ctx: { index: number; value: string | number }) => void) | undefined;
+    /**
+     * Custom indicator content per step. Replaces the icon or number.
+     */
+    indicatorSlot?: SlotRenderer<StepperSlotContext> | undefined;
+    /**
+     * Custom wrapper content per step. Replaces the title and description.
+     */
+    wrapperSlot?: SlotRenderer<StepperItemContext> | undefined;
+  };
 
 // BEGIN GENERATED from spec/components/Stepper.json (packages/design/generate.ts). Do not edit.
 /**
@@ -127,6 +128,11 @@ export interface StepperProps {
    * @default "md"
    */
   size?: "xs" | "sm" | "md" | "lg" | "xl" | undefined;
+  /**
+   * A complete step can be activated to go back to it. False makes complete steps fixed.
+   * @default true
+   */
+  doneClickable?: boolean | undefined;
   /**
    * Replaces the icon or number in a step. Context: item, index and state.
    */

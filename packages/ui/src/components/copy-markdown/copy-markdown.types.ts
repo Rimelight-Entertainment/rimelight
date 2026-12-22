@@ -30,11 +30,6 @@ export interface CopyMarkdownProps {
    */
   raw?: string | undefined;
   /**
-   * Click handler. Runs after the markdown is copied, so a consumer handler cannot replace the copy.
-   * @default null
-   */
-  onClick?: string | undefined;
-  /**
    * Per-slot class overrides, merged over the theme.
    * Web only: Object of class strings per slot; DOM only.
    * @default ""
@@ -46,5 +41,13 @@ export interface CopyMarkdownProps {
    * @default ""
    */
   class?: import("../../types").ClassValue | undefined;
+  /**
+   * Button content, in place of the default copy label.
+   */
+  children?: import("@solidjs/web").JSX.Element | undefined;
+  /**
+   * Runs after the markdown is copied, so a consumer handler cannot replace the copy.
+   */
+  onClick?: (() => void) | undefined;
 }
 // END GENERATED from spec/components/CopyMarkdown.json

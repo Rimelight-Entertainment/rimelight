@@ -5,7 +5,7 @@ import { RLButton } from "../button/RLButton";
 import { RLIcon } from "../icon/RLIcon";
 import { uiT } from "../../locale";
 
-const OMIT_KEYS = ["icon", "title", "hasToggle", "side"] as const;
+const OMIT_KEYS = ["icon", "title", "hasToggle", "side", "onToggleSidebar"] as const;
 
 export const RLDashboardNavbar: Component<RLDashboardNavbarProps> = (props) => {
   const { Tag, classes, rest, slots, children, theme } = RLDashboardNavbarTheme.setup(props, {
@@ -24,6 +24,7 @@ export const RLDashboardNavbar: Component<RLDashboardNavbarProps> = (props) => {
             class={classes().toggle}
             icon="menu"
             aria-label={uiT("sidebar.toggle")}
+            onClick={() => props.onToggleSidebar?.()}
           />
         </Show>
 
@@ -70,6 +71,7 @@ export const RLDashboardNavbar: Component<RLDashboardNavbarProps> = (props) => {
             class={classes().toggle}
             icon="menu"
             aria-label={uiT("sidebar.toggle")}
+            onClick={() => props.onToggleSidebar?.()}
           />
         </Show>
       </div>

@@ -4,7 +4,7 @@ import { RLTable } from "../src/components/table/RLTable";
 import { RLTableCell } from "../src/components/table/RLTableCell";
 import { RLTableRow } from "../src/components/table/RLTableRow";
 import { renderSolid } from "./utils/normalize";
-import type { TableApi, WebTableColumn, WebTableRow } from "../src/components/table/table.types";
+import type { TableApi, TableColumn, TableVisibleRow } from "../src/components/table/table.types";
 
 describe("RLTable Theme & Logic Suite", () => {
   describe("RLTable Rendering & Features", () => {
@@ -14,23 +14,16 @@ describe("RLTable Theme & Logic Suite", () => {
       { id: "3", name: "Charlie", role: "Developer", score: 88, details: { team: "UI" } },
     ];
 
-    const columns: WebTableColumn<(typeof sampleData)[0]>[] = [
-      { accessorKey: "id", header: "ID" },
-      { accessorKey: "name", header: "Name" },
-      { accessorKey: "role", header: "Role" },
-      { accessorKey: "score", header: "Score" },
-      {
-        id: "team",
-        header: "Team",
-        accessorFn: (row) => row.details.team,
-      },
+    const columns: TableColumn[] = [
+      { id: "id", field: "id", header: "ID" },
+      { id: "name", field: "name", header: "Name", sortable: true },
+      { id: "role", field: "role", header: "Role" },
+      { id: "score", field: "score", header: "Score", sortable: true },
+      { id: "team", field: "details.team", header: "Team" },
     ];
 
     it("renders table data with auto-inferred and explicit columns", () => {
-      const html = renderSolid(RLTable, {
-        data: sampleData,
-        columns,
-      });
+      const html = renderSolid(RLTable, { data: sampleData, columns });
 
       expect(html).toContain("Alice");
       expect(html).toContain("Bob");
@@ -38,13 +31,17 @@ describe("RLTable Theme & Logic Suite", () => {
       expect(html).toContain("Core");
       expect(html).toContain("UI");
       expect(html).toContain("Score");
+
+      const inferred = renderSolid(RLTable, { data: sampleData });
+      expect(inferred).toContain("Role");
     });
 
-    it("supports search filtering and empty states", () => {
+    it("filters rows by the search text and shows the empty state", () => {
       const filteredHtml = renderSolid(RLTable, {
         data: sampleData,
         columns,
-        globalFilter: "Alice",
+        searchable: true,
+        search: "Alice",
       });
       expect(filteredHtml).toContain("Alice");
       expect(filteredHtml).not.toContain("Bob");
@@ -55,6 +52,17 @@ describe("RLTable Theme & Logic Suite", () => {
         empty: "Custom empty message",
       });
       expect(emptyHtml).toContain("Custom empty message");
+    });
+
+    it("sorts by the sorting keys, descending", () => {
+      const html = renderSolid(RLTable, {
+        data: sampleData,
+        columns,
+        sorting: [{ column: "name", descending: true }],
+      });
+      expect(html.indexOf("Charlie")).toBeLessThan(html.indexOf("Bob"));
+      expect(html.indexOf("Bob")).toBeLessThan(html.indexOf("Alice"));
+      expect(html).toContain('aria-sort="descending"');
     });
 
     it("supports multi-level grouping with nested depth", () => {
@@ -71,17 +79,16 @@ describe("RLTable Theme & Logic Suite", () => {
       expect(html).toContain('data-depth="1"');
     });
 
-    it("renders per-column cell overrides from WebTableColumn.cell", () => {
+    it("draws the rows from the rowsSlot, from its visible rows", () => {
       const html = renderSolid(RLTable, {
         data: sampleData,
-        columns: [
-          {
-            accessorKey: "name",
-            header: "Name",
-            cell: ({ row }: { row: WebTableRow<(typeof sampleData)[0]> }) =>
-              row.original.name.toUpperCase(),
-          },
-        ],
+        columns: [{ id: "name", field: "name", header: "Name" }],
+        rowsSlot: ({ visibleRows }: { visibleRows: TableVisibleRow[] }) =>
+          visibleRows
+            .map((item) =>
+              item.kind === "row" ? (item.row as { name: string }).name.toUpperCase() : "",
+            )
+            .join(" "),
       });
 
       expect(html).toContain("ALICE");
@@ -89,7 +96,15 @@ describe("RLTable Theme & Logic Suite", () => {
       expect(html).not.toContain("Alice");
     });
 
-    it("renders caption text and captionSlot over caption prop", () => {
+    it("applies the column alignment", () => {
+      const html = renderSolid(RLTable, {
+        data: sampleData,
+        columns: [{ id: "score", field: "score", header: "Score", align: "end" }],
+      });
+      expect(html).toContain("--rl-col-align:end");
+    });
+
+    it("renders caption text", () => {
       const withCaption = renderSolid(RLTable, {
         data: sampleData,
         columns,
@@ -97,15 +112,6 @@ describe("RLTable Theme & Logic Suite", () => {
       });
       expect(withCaption).toContain("<caption");
       expect(withCaption).toContain("Team roster");
-
-      const withSlot = renderSolid(RLTable, {
-        data: sampleData,
-        columns,
-        caption: "Ignored",
-        captionSlot: "Custom caption",
-      });
-      expect(withSlot).toContain("Custom caption");
-      expect(withSlot).not.toContain("Ignored");
     });
 
     it("renders emptySlot when there are no rows", () => {
@@ -128,31 +134,73 @@ describe("RLTable Theme & Logic Suite", () => {
       expect(html).not.toContain("Alice");
     });
 
-    it("supports tree/hierarchical sub-rows", () => {
+    it("renders tree rows by depth, with the chevron", () => {
       const treeData = [
-        {
-          id: "p1",
-          name: "Parent 1",
-          role: "Lead",
-          score: 100,
-          children: [{ id: "c1", name: "Child 1", role: "Dev", score: 80 }],
-        },
+        { id: "p1", name: "Parent 1", role: "Lead", score: 100, expandable: true, expanded: true },
+        { id: "c1", name: "Child 1", role: "Dev", score: 80, depth: 1 },
       ];
 
       const html = renderSolid(RLTable, {
         data: treeData,
         columns: [
-          { accessorKey: "id", header: "ID" },
-          { accessorKey: "name", header: "Name" },
+          { id: "id", field: "id", header: "ID" },
+          { id: "name", field: "name", header: "Name" },
         ],
-        expanded: { p1: true },
-        getSubRows: (r: {
-          children?: Array<{ id: string; name: string; role: string; score: number }>;
-        }) => r.children,
       });
 
       expect(html).toContain("Parent 1");
       expect(html).toContain("Child 1");
+      expect(html).toContain('data-depth="1"');
+      expect(html).toContain('aria-expanded="true"');
+    });
+
+    it("lets the rowsSlot draw the expanded content, from each row's expanded state and depth", () => {
+      const treeData = [
+        { id: "p1", name: "Parent 1", role: "Lead", score: 100, expandable: true, expanded: true },
+        { id: "c1", name: "Child 1", role: "Dev", score: 80, depth: 1 },
+      ];
+
+      const html = renderSolid(RLTable, {
+        data: treeData,
+        columns: [{ id: "name", field: "name", header: "Name" }],
+        rowsSlot: ({ visibleRows }: { visibleRows: TableVisibleRow[] }) =>
+          visibleRows
+            .map((item) => {
+              if (item.kind !== "row") return "";
+              const row = item.row as { id: string; expanded?: boolean };
+              return `ROW ${item.id} DEPTH ${item.depth}${row.expanded ? ` DETAILS ${row.id}` : ""}`;
+            })
+            .join(" | "),
+      });
+
+      expect(html).toContain("ROW p1 DEPTH 0 DETAILS p1");
+      expect(html).toContain("ROW c1 DEPTH 1");
+    });
+
+    it("selects and expands rows from the imperative API, for custom rows", () => {
+      let api: TableApi | null = null;
+      const selected: string[] = [];
+      const expanded: string[] = [];
+
+      renderSolid(RLTable, {
+        data: sampleData,
+        columns,
+        onApi: (a: TableApi) => {
+          api = a;
+        },
+        onSelect: (id: string) => {
+          selected.push(id);
+        },
+        onExpandToggled: (id: string) => {
+          expanded.push(id);
+        },
+      });
+
+      expect(api).not.toBeNull();
+      api!.selectRow("2");
+      api!.toggleExpand("1");
+      expect(selected).toEqual(["2"]);
+      expect(expanded).toEqual(["1"]);
     });
 
     it("supports CSV and JSON data export", () => {
@@ -195,65 +243,171 @@ describe("RLTable Theme & Logic Suite", () => {
 
       expect(api).not.toBeNull();
 
-      // Faceted Unique Values
       const roleMap = api!.getFacetedUniqueValues("role");
       expect(roleMap.get("Admin")).toBe(1);
       expect(roleMap.get("Developer")).toBe(2);
 
-      // Faceted Min/Max
       const scoreRange = api!.getFacetedMinMaxValues("score");
       expect(scoreRange).toEqual([82, 95]);
     });
 
-    it("renders dedicated drag handles for column and row reordering", () => {
+    it("renders drag handles for column and row reordering", () => {
       const htmlCols = renderSolid(RLTable, {
         data: sampleData,
         columns,
-        enableColumnReordering: true,
+        columnReordering: true,
       });
       expect(htmlCols).toContain('data-slot="drag-handle"');
 
       const htmlRows = renderSolid(RLTable, {
         data: sampleData,
         columns,
-        enableRowReordering: true,
+        rowReordering: true,
       });
       expect(htmlRows).toContain('data-col-id="reorder"');
       expect(htmlRows).toContain('data-slot="drag-handle"');
     });
 
-    it("renders actions dropdown column cleanly from actions property", () => {
-      const actionsCols: WebTableColumn<any>[] = [
-        { accessorKey: "name", header: "Name" },
-        {
-          id: "actions",
-          actions: (row) => [
-            { label: "Edit", icon: "i-lucide-pencil", href: `/edit/${row.original.id}` },
-            { kind: "separator" },
-            { label: "Delete", icon: "i-lucide-trash-2", color: "error" },
-          ],
-        },
-      ];
-      const html = renderSolid(RLTable, {
-        data: sampleData,
-        columns: actionsCols,
-      });
-      expect(html).toContain('data-col-id="actions"');
-      expect(html).toContain('data-slot="trigger"');
+    it("renders the column resizer when columnResizing is set", () => {
+      const html = renderSolid(RLTable, { data: sampleData, columns, columnResizing: true });
+      expect(html).toContain('data-slot="resizer"');
     });
 
-    it("auto-injects actions column when actions prop is passed to table", () => {
+    it("renders a row menu button on every row when rowMenu is set", () => {
       const html = renderSolid(RLTable, {
         data: sampleData,
-        columns: [{ accessorKey: "name", header: "Name" }],
-        actions: (row: WebTableRow<{ id: number }>) => [
-          { label: "View Profile", href: `/profile/${row.original.id}` },
-        ],
+        columns: [{ id: "name", field: "name", header: "Name" }],
+        rowMenu: true,
       });
       expect(html).toContain('data-col-id="actions"');
       expect(html).toContain('data-slot="trigger"');
     });
   });
+
+  describe("RLTable restored features", () => {
+    const people = [
+      { id: "1", name: "Alice", team: "Red", score: 3 },
+      { id: "2", name: "Bob", team: "Red", score: 5 },
+      { id: "3", name: "Charlie", team: "Blue", score: 4 },
+    ];
+    const peopleColumns: TableColumn[] = [
+      { id: "name", field: "name", header: "Name", sortable: true },
+      { id: "team", field: "team", header: "Team", sortable: true },
+      { id: "score", field: "score", header: "Score", aggregation: "sum" },
+    ];
+
+    it("sorts by several keys in priority order", () => {
+      const html = renderSolid(RLTable, {
+        data: people,
+        columns: peopleColumns,
+        sorting: [
+          { column: "team", descending: false },
+          { column: "name", descending: true },
+        ],
+      });
+      // Blue (Charlie) first, then the Red rows by name descending: Bob before Alice.
+      expect(html.indexOf("Charlie")).toBeLessThan(html.indexOf("Bob"));
+      expect(html.indexOf("Bob")).toBeLessThan(html.indexOf("Alice"));
+    });
+
+    it("renders per-column cells in the rowsSlot, from its visible columns", () => {
+      const html = renderSolid(RLTable, {
+        data: people,
+        columns: peopleColumns,
+        rowsSlot: ({
+          visibleRows,
+          columns,
+        }: {
+          visibleRows: TableVisibleRow[];
+          columns: TableColumn[];
+        }) =>
+          visibleRows
+            .map((item) => {
+              if (item.kind !== "row") return "";
+              const row = item.row as Record<string, unknown>;
+              return columns
+                .map((column) => {
+                  const value = String(row[column.field ?? column.id ?? ""]);
+                  return column.id === "name" ? value.toUpperCase() : value;
+                })
+                .join("|");
+            })
+            .join(" "),
+      });
+      expect(html).toContain("ALICE");
+      expect(html).toContain("Red");
+      expect(html).not.toContain("RED");
+    });
+
+    it("renders the row actions menu from each row's actions", () => {
+      const html = renderSolid(RLTable, {
+        data: people.map((p) => ({ ...p, actions: [{ id: "edit", label: "Edit" }] })),
+        columns: peopleColumns,
+        rowMenu: true,
+      });
+      expect(html).toContain('data-col-id="actions"');
+      expect(html).toContain('data-slot="trigger"');
+    });
+
+    it("shows a footer with the column aggregation", () => {
+      const html = renderSolid(RLTable, { data: people, columns: peopleColumns });
+      expect(html).toContain('data-slot="tfoot"');
+      expect(html).toContain(">12<");
+    });
+
+    it("renders the caption slot in place of the caption text", () => {
+      const html = renderSolid(RLTable, {
+        data: people,
+        columns: peopleColumns,
+        caption: "Plain caption",
+        captionSlot: () => "Custom caption",
+      });
+      expect(html).toContain("Custom caption");
+      expect(html).not.toContain("Plain caption");
+    });
+
+    it("hides the columns listed in columnVisibility", () => {
+      const html = renderSolid(RLTable, {
+        data: people,
+        columns: peopleColumns,
+        columnVisibility: ["team"],
+      });
+      expect(html).not.toContain('data-col-id="team"');
+      expect(html).toContain('data-col-id="name"');
+    });
+
+    it("applies the column min and max width", () => {
+      const html = renderSolid(RLTable, {
+        data: people,
+        columns: [{ id: "name", field: "name", minWidth: 80, maxWidth: 200 }],
+      });
+      expect(html).toContain("--rl-col-min-width:80px");
+      expect(html).toContain("--rl-col-max-width:200px");
+    });
+
+    it("renders the row class and the cell spans", () => {
+      const html = renderSolid(RLTable, {
+        data: [
+          { ...people[0], class: "hot", spans: [{ columnId: "name", colspan: 2, rowspan: 1 }] },
+        ],
+        columns: peopleColumns,
+      });
+      expect(html).toContain("hot");
+      expect(html).toContain('colspan="2"');
+    });
+
+    it("renders the body top and bottom slots around the rows", () => {
+      const html = renderSolid(RLTable, {
+        data: people,
+        columns: peopleColumns,
+        bodyTopSlot: () => "TOP ROW",
+        bodyBottomSlot: () => "BOTTOM ROW",
+      });
+      expect(html.indexOf("TOP ROW")).toBeLessThan(html.indexOf("Alice"));
+      expect(html.indexOf("Alice")).toBeLessThan(html.indexOf("BOTTOM ROW"));
+    });
+  });
+
   describe("TableRow and TableCell parts", () => {
     it("renders a row with a divider by default and none when divider is off", () => {
       const on = renderSolid(RLTableRow, { children: "A" });

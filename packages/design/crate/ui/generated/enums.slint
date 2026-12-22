@@ -33,6 +33,11 @@ export enum AudioRepeatMode {
     one
 }
 
+export enum AudioProgressVariant {
+    bar,
+    waveform
+}
+
 export enum AudioPreload {
     auto,
     metadata,
@@ -202,10 +207,31 @@ export enum ChartType {
     donut
 }
 
+export enum ChatStatus {
+    ready,
+    submitted,
+    streaming,
+    error
+}
+
 export enum ChatMessageFrom {
     user,
     assistant,
     system
+}
+
+export enum ChatPromptSubmitStatus {
+    ready,
+    submitted,
+    streaming,
+    error
+}
+
+export enum ChatToolStatus {
+    pending,
+    running,
+    completed,
+    error
 }
 
 export enum CheckboxChecked {
@@ -277,10 +303,6 @@ export enum DashboardNavbarSide {
     right
 }
 
-export enum DashboardSearchButtonCollapsed {
-    v-true
-}
-
 export enum DashboardSidebarSide {
     left,
     right
@@ -324,6 +346,17 @@ export enum EmptyVariant {
 export enum FieldGroupOrientation {
     horizontal,
     vertical
+}
+
+export enum FieldGroupVariant {
+    solid,
+    ghost
+}
+
+export enum FieldGroupActiveVariant {
+    solid,
+    soft,
+    subtle
 }
 
 export enum GridGap {
@@ -380,11 +413,13 @@ export enum ImageFit {
 }
 
 export enum ImageColorLayer {
+    none,
     light,
     dark
 }
 
 export enum ImageModalZoom {
+    off,
     on
 }
 
@@ -584,17 +619,14 @@ export enum SettingsModalSize {
     xl
 }
 
-export enum SidebarSide {
-    left,
-    right
-}
-
 export enum SidebarCollapsible {
+    none,
     icon,
     offcanvas
 }
 
 export enum SidebarLayout {
+    sidebar,
     floating,
     inset
 }
@@ -605,6 +637,28 @@ export enum SidebarBadgeVariant {
     soft,
     subtle,
     ghost
+}
+
+export enum SidebarItemKind {
+    heading,
+    page,
+    pinned,
+    group,
+    conversation
+}
+
+export enum SidebarItemStatus {
+    none,
+    ok,
+    attention,
+    failed,
+    idle
+}
+
+export enum SidebarItemLeading {
+    none,
+    tile,
+    avatar
 }
 
 export enum SkeletonShape {
@@ -618,6 +672,21 @@ export enum SlideoverSide {
     right,
     bottom,
     left
+}
+
+export enum SlideoverSize {
+    sm,
+    md,
+    lg
+}
+
+export enum SlideoverActionVariant {
+    solid,
+    outline,
+    soft,
+    subtle,
+    ghost,
+    link
 }
 
 export enum SliderOrientation {
@@ -656,6 +725,15 @@ export enum SwitchLabelPosition {
     end
 }
 
+export enum TableAggregation {
+    none,
+    count,
+    sum,
+    avg,
+    min,
+    max
+}
+
 export enum TableSticky {
     none,
     header,
@@ -674,6 +752,12 @@ export enum TabsOrientation {
 }
 
 export enum ThemePreference {
+    light,
+    dark,
+    system
+}
+
+export enum ThemeSelectorValue {
     light,
     dark,
     system

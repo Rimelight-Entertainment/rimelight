@@ -31,6 +31,10 @@ export type RLVideoProps = InferThemeProps<typeof RLVideoTheme> & {
    * Custom transcript content. Rendered below the player. Takes precedence over `children`.
    */
   transcriptSlot?: SlotRenderer;
+  /**
+   * Called when the play trigger is pressed, with the embed link to play. The native app opens it in its own session.
+   */
+  onPlayRequested?: ((url: string) => void) | undefined;
 };
 
 // BEGIN GENERATED from spec/components/Video.json (packages/design/generate.ts). Do not edit.
@@ -67,5 +71,9 @@ export interface VideoProps {
    * Custom transcript content. Rendered below the player. Takes precedence over `children`.
    */
   transcriptSlot?: import("@solidjs/web").JSX.Element | undefined;
+  /**
+   * Called when the play trigger is pressed, with the embed link to play. The native app opens it in its own session.
+   */
+  onPlayRequested?: ((url: string) => void) | undefined;
 }
 // END GENERATED from spec/components/Video.json

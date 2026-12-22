@@ -13,8 +13,10 @@ describe("rimelight token architecture", () => {
 
   it("preflight defines every palette/shade literal exactly once", async () => {
     const { css } = await uno.generate("text-highlighted bg-primary-500/60", { preflights: true });
+    // The [data-theme] blocks declare the colours again, so only :root is counted.
+    const root = /:root \{([\s\S]*?)\n\}/.exec(css)![1]!;
     for (const k of ["50", "500", "950"]) {
-      const defs = css.match(new RegExp(`--rl-primary-${k}:[^;]+;`, "g")) || [];
+      const defs = root.match(new RegExp(`--rl-primary-${k}:[^;]+;`, "g")) || [];
       expect(defs.length).toBe(1);
       expect(defs[0]).toContain("light-dark(");
     }

@@ -2,8 +2,8 @@
   "name": "Handle",
   "category": "layout",
   "platforms": {
-    "web": false,
-    "slint": false
+    "web": true,
+    "slint": true
   },
   "excluded": null,
   "files": {
@@ -41,6 +41,24 @@
       "type": "string",
       "default": "",
       "description": "Accessible name, for example 'Resize panels'."
+    },
+    {
+      "name": "keyStep",
+      "type": "length",
+      "default": "16px",
+      "description": "Movement of one arrow key press, in px. A key press fires dragStart, one drag and dragEnd."
+    },
+    {
+      "name": "class",
+      "type": "class",
+      "default": "",
+      "description": "Extra classes on the root element."
+    }
+  ],
+  "slots": [
+    {
+      "name": "children",
+      "description": "Content rendered inside the handle. The web part layout is not written yet."
     }
   ],
   "events": [

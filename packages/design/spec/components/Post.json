@@ -3,7 +3,7 @@
   "category": "marketing",
   "platforms": {
     "web": true,
-    "slint": false
+    "slint": true
   },
   "excluded": null,
   "files": {
@@ -37,7 +37,7 @@
     },
     {
       "name": "image",
-      "type": "string",
+      "type": "image",
       "default": null,
       "description": "The image of the post, as a URL or an object with a `src`.",
       "tsType": "string | { src: string } | undefined"
@@ -50,10 +50,14 @@
     },
     {
       "name": "localize",
-      "type": "string",
+      "type": {
+        "union": ["bool", "string"]
+      },
       "default": true,
       "description": "Localize an internal link for the current locale. Pass a locale code to target that locale, or `false` to keep the href as-is.",
-      "tsType": "boolean | string | undefined"
+      "tsType": "boolean | string | undefined",
+      "platforms": ["web"],
+      "reason": "Web routing only; the native app routes its own locale. A union maps to string on Slint."
     },
     {
       "name": "badge",
@@ -63,7 +67,7 @@
     },
     {
       "name": "badgeColor",
-      "type": "string",
+      "type": "palette",
       "default": "primary",
       "description": "Badge color scheme.",
       "tsType": "ThemeColor | undefined"

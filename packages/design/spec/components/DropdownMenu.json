@@ -3,7 +3,7 @@
   "category": "action",
   "platforms": {
     "web": true,
-    "slint": false
+    "slint": true
   },
   "excluded": null,
   "files": {
@@ -84,6 +84,20 @@
       "description": "Element id that describes the trigger.",
       "platforms": ["web"],
       "reason": "DOM id reference; Slint uses aria-label."
+    },
+    {
+      "name": "size",
+      "type": "size",
+      "default": "md",
+      "description": "Panel padding and item size, from the theme's size variant (xs to xl)."
+    },
+    {
+      "name": "highlight",
+      "type": "int",
+      "default": -1,
+      "description": "Index of the keyboard-highlighted row, or -1. Read-only for tests and hosts.",
+      "platforms": ["slint"],
+      "reason": "Slint-only read state: the highlighted row is the keyboard position; the web reads it from the DOM focus."
     }
   ],
   "model": [
@@ -266,12 +280,6 @@
         "activated": "callback()",
         "restoreFocus": "callback()"
       }
-    },
-    {
-      "name": "itemIcon",
-      "description": "Leading element of each row that has no `iconSlot` and no `icon`. Context: the item.",
-      "kind": "items",
-      "part": "MenuItem"
     }
   ],
   "events": [
@@ -307,10 +315,7 @@
       "default": false
     }
   ],
-  "parts": [
-    "DropdownMenuPanel (exported popup with @children, for caller rows)",
-    "MenuItemRow (shared row part, see MenuItem)"
-  ],
+  "parts": ["DropdownMenuPanel", "MenuItemRow"],
   "theme": {
     "slots": [
       "root",

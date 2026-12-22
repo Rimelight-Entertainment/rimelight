@@ -23,6 +23,9 @@ const OMIT_KEYS = [
   "dismissible",
   "ariaLabel",
   "onDismiss",
+  "icon",
+  "actionLabel",
+  "onAction",
 ] as const;
 
 export const RLToast: Component<RLToastProps> = (props) => {
@@ -110,7 +113,10 @@ export const RLToast: Component<RLToastProps> = (props) => {
       }}
       {...rest}
     >
-      <RLIcon name={colorIcons[props.color ?? "primary"] ?? "bell"} class={classes().icon} />
+      <RLIcon
+        name={props.icon || (colorIcons[props.color ?? "primary"] ?? "bell")}
+        class={classes().icon}
+      />
 
       <div class={classes().body} data-slot="body">
         <Show when={hasTitle()}>
@@ -128,8 +134,17 @@ export const RLToast: Component<RLToastProps> = (props) => {
           </div>
         </Show>
         {children()}
-        <Show when={slots.actionsSlot()}>
+        <Show when={slots.actionsSlot() || props.actionLabel}>
           <div class={classes().actions} data-slot="actions">
+            <Show when={props.actionLabel}>
+              <RLButton
+                label={props.actionLabel}
+                variant="outline"
+                size="xs"
+                data-slot="action"
+                onClick={() => props.onAction?.()}
+              />
+            </Show>
             {renderSlot(slots.actionsSlot())}
           </div>
         </Show>

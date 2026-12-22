@@ -14,79 +14,234 @@
     "slint": ["packages/ui/rimelight_ui/ui/components/field-group.slint"]
   },
   "story": "components/field-group",
-  "description": "A row or column of attached controls with shared borders (folds ButtonGroup and SegmentedControl, D9). Buttons inside show the selection with `active`.",
+  "description": "A row or column of attached items with shared borders, one of them selected (folds ButtonGroup and SegmentedControl, D9). The items are data, not children: each item is a model entry, so the group lays out and joins its edges itself.",
   "props": [
+    {
+      "name": "items",
+      "type": "[FieldGroupItem]",
+      "default": [],
+      "description": "The items, in order. The group draws each one as a button."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "default": "",
+      "description": "The selected item's value. Controlled with `onSelect`. Empty means nothing is selected."
+    },
     {
       "name": "orientation",
       "type": {
         "enum": ["horizontal", "vertical"]
       },
       "default": "horizontal",
-      "description": "Direction. Sets the attached-edge styling on child Buttons."
+      "description": "Direction. Sets the joined edges of the items."
     },
     {
       "name": "size",
       "type": "size",
       "default": "md",
-      "description": "Size passed to children that do not set their own."
-    }
-  ],
-  "slots": [
-    {
-      "name": "children",
-      "description": "The attached controls."
+      "description": "Size of every item."
     },
     {
-      "name": "leading",
-      "description": "Content before the group."
+      "name": "variant",
+      "type": {
+        "enum": ["solid", "ghost"]
+      },
+      "default": "ghost",
+      "description": "Item style. `solid` fills every item with the primary colour."
     },
     {
-      "name": "trailing",
-      "description": "Content after the group."
+      "name": "activeVariant",
+      "type": {
+        "enum": ["solid", "soft", "subtle"]
+      },
+      "default": "soft",
+      "description": "How the selected item is shown."
+    },
+    {
+      "name": "fill",
+      "type": "bool",
+      "default": false,
+      "description": "Takes the full width of its row. Off, the group hugs its content."
+    },
+    {
+      "name": "class",
+      "type": "class",
+      "default": "",
+      "description": "Extra classes on the root element."
+    },
+    {
+      "name": "ui",
+      "type": "ui",
+      "default": "",
+      "description": "Per-slot class overrides, merged over the theme. On Slint, the `FieldGroupUi` struct of strings, one per theme slot (root, item, label, icon)."
     }
   ],
-  "events": null,
-  "controlled": null,
+  "model": [
+    {
+      "name": "FieldGroupItem",
+      "fields": [
+        {
+          "name": "value",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "icon",
+          "type": "icon",
+          "default": ""
+        },
+        {
+          "name": "tooltip",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "default": ""
+        },
+        {
+          "name": "disabled",
+          "type": "bool",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "slots": null,
+  "events": [
+    {
+      "name": "select",
+      "args": ["value: string"],
+      "description": "Fires when an item is pressed, with its value."
+    }
+  ],
+  "controlled": [
+    {
+      "prop": "value",
+      "event": "select",
+      "default": ""
+    }
+  ],
   "parts": null,
   "strings": [],
   "theme": {
-    "slots": ["root", "leading", "trailing"],
+    "slots": ["root", "item", "label", "icon"],
     "base": {
-      "root": "relative flex items-stretch w-full rounded-md border border-default bg-default shadow-sm focus-within:ring-2 focus-within:ring-primary focus-within:ring-offset-2 overflow-hidden",
-      "leading": "flex items-center bg-muted text-muted border-e-1 border-default",
-      "trailing": "flex items-center bg-muted text-muted border-s-1 border-default"
+      "root": "relative flex items-stretch rounded-md border border-default bg-default shadow-sm overflow-hidden",
+      "item": "flex items-center justify-center gap-1.5 px-3 cursor-pointer select-none transition-colors hover:bg-elevated focus-visible:ring-2 focus-visible:ring-primary disabled:cursor-not-allowed disabled:opacity-50",
+      "label": "font-medium text-ink whitespace-nowrap",
+      "icon": "shrink-0 text-muted"
     },
     "variants": {
+      "variant": {
+        "solid": {
+          "item": "bg-primary text-on-accent"
+        },
+        "ghost": {
+          "item": "bg-transparent"
+        }
+      },
       "size": {
         "xs": {
-          "leading": "px-2 text-xs",
-          "trailing": "px-2 text-xs"
+          "item": "h-control-xs px-2",
+          "label": "text-xs",
+          "icon": "size-3"
         },
         "sm": {
-          "leading": "px-2.5 text-xs",
-          "trailing": "px-2.5 text-xs"
+          "item": "h-control-sm px-2.5",
+          "label": "text-xs",
+          "icon": "size-3.5"
         },
         "md": {
-          "leading": "px-2.5 text-sm",
-          "trailing": "px-2.5 text-sm"
+          "item": "h-control-md px-2.5",
+          "label": "text-sm",
+          "icon": "size-4"
         },
         "lg": {
-          "leading": "px-3 text-sm",
-          "trailing": "px-3 text-sm"
+          "item": "h-control-lg px-3",
+          "label": "text-sm",
+          "icon": "size-4.5"
         },
         "xl": {
-          "leading": "px-3 text-base",
-          "trailing": "px-3 text-base"
+          "item": "h-control-xl px-3",
+          "label": "text-base",
+          "icon": "size-5"
+        }
+      },
+      "orientation": {
+        "horizontal": {
+          "root": "flex-row"
+        },
+        "vertical": {
+          "root": "flex-col",
+          "item": "w-full"
+        }
+      },
+      "active": {
+        "true": {
+          "item": "text-ink"
+        }
+      },
+      "fill": {
+        "true": {
+          "root": "w-full"
+        },
+        "false": {
+          "root": "w-fit"
         }
       }
     },
-    "compoundVariants": [],
+    "compoundVariants": [
+      {
+        "active": true,
+        "activeVariant": "solid",
+        "class": {
+          "item": "bg-primary text-on-accent"
+        }
+      },
+      {
+        "active": true,
+        "activeVariant": "soft",
+        "class": {
+          "item": "bg-primary/10 text-primary"
+        }
+      },
+      {
+        "active": true,
+        "activeVariant": "subtle",
+        "class": {
+          "item": "bg-muted text-ink"
+        }
+      }
+    ],
     "defaultVariants": {
-      "size": "md"
+      "size": "md",
+      "variant": "ghost",
+      "orientation": "horizontal",
+      "activeVariant": "soft",
+      "active": false,
+      "fill": false
     }
   },
   "seed": {
-    "slintProps": [],
-    "notes": "Web-only input with addons. Slint Input has trailing-addon."
+    "slintProps": [
+      "items",
+      "value",
+      "orientation",
+      "size",
+      "variant",
+      "active-variant",
+      "fill",
+      "class",
+      "ui"
+    ],
+    "notes": "Slint draws each item itself (a cell per item in a layout), with the joined edges as separators between cells inside one shared frame. Each item with a tooltip is wrapped in the Tooltip component, which shows the text on hover."
   }
 }

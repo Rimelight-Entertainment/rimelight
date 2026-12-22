@@ -33,7 +33,10 @@ const OVERLAY_FIXTURES: Record<string, { open: true; portal?: false }> = {
 };
 
 /** Per-folder fixture props. */
-const FIXTURE_PROPS: Record<string, Record<string, unknown>> = {};
+const FIXTURE_PROPS: Record<string, Record<string, unknown>> = {
+  // PageState draws its children only once loaded.
+  "page-state": { state: "loaded" },
+};
 
 /**
  * The children fixture. Carousel takes static JSX slides (its render-prop form is gone: `items` are image URLs and
@@ -105,8 +108,11 @@ describe.each(components)("render $folder", (c) => {
     expect(mount(Comp(), { ...props(), as: "section" }).tagName).toBe("SECTION");
   });
 
-  // Named exception: marquee duplicates children into a second aria-hidden track on purpose (seamless loop).
-  if (c.rlFile && usesChildren(c.rlFile) && c.folder !== "marquee") {
+  // Named exceptions: marquee duplicates children into a second aria-hidden track on purpose (seamless loop).
+  // command-palette and settings-modal draw children in a Portal, which SSR leaves empty: modal.dom.test.tsx
+  // checks them with a client render.
+  const skipped = ["marquee", "command-palette", "settings-modal"];
+  if (c.rlFile && usesChildren(c.rlFile) && !skipped.includes(c.folder)) {
     it("renders children exactly once", () => {
       const overlay = OVERLAY_FIXTURES[c.folder] ?? {};
       mount(Comp(), { ...props(), ...overlay, children: childrenFixture(c.folder) });

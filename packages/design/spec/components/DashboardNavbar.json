@@ -3,7 +3,7 @@
   "category": "shell",
   "platforms": {
     "web": true,
-    "slint": false
+    "slint": true
   },
   "excluded": null,
   "files": {
@@ -65,7 +65,13 @@
       "description": "Content rendered at the trailing edge, before the toggle when `side` is `\"right\"`."
     }
   ],
-  "events": null,
+  "events": [
+    {
+      "name": "toggleSidebar",
+      "args": [],
+      "description": "Fires when the mobile sidebar toggle is pressed. The app opens the sidebar through its `openMobile` value."
+    }
+  ],
   "controlled": null,
   "parts": null,
   "theme": {

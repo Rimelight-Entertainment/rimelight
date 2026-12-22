@@ -44,5 +44,9 @@ export interface SpinnerProps {
    * @default ""
    */
   ui?: import("../../types").ThemeUI | undefined;
+  /**
+   * Content placed by the caller inside the spinner.
+   */
+  children?: import("@solidjs/web").JSX.Element | undefined;
 }
 // END GENERATED from spec/components/Spinner.json

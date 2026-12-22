@@ -3,7 +3,7 @@
   "category": "marketing",
   "platforms": {
     "web": true,
-    "slint": false
+    "slint": true
   },
   "excluded": null,
   "files": {
@@ -68,13 +68,13 @@
     },
     {
       "name": "highlightColor",
-      "type": "string",
+      "type": "color",
       "default": null,
       "description": "Fill color applied to highlighted keys."
     },
     {
       "name": "backgroundColor",
-      "type": "string",
+      "type": "color",
       "default": "transparent",
       "description": "Fill color of the diagram background. `transparent` hides it."
     }
@@ -102,6 +102,12 @@
           "description": "Legend text for the group."
         }
       ]
+    }
+  ],
+  "slots": [
+    {
+      "name": "children",
+      "description": "Content rendered after the key legend."
     }
   ],
   "events": null,

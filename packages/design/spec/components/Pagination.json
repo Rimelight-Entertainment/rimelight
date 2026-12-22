@@ -29,6 +29,7 @@
       "description": "Number of pages."
     }
   ],
+  "slots": null,
   "events": [
     {
       "name": "updatePage",

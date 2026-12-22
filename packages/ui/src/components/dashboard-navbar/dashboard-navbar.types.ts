@@ -41,6 +41,10 @@ export type RLDashboardNavbarProps = InferThemeProps<typeof RLDashboardNavbarThe
    * Content rendered at the trailing edge, before the toggle when `side` is `"right"`.
    */
   trailingSlot?: JSX.Element;
+  /**
+   * Fires when the mobile sidebar toggle is pressed. The app opens the sidebar through its `openMobile` value.
+   */
+  onToggleSidebar?: () => void;
 };
 
 // BEGIN GENERATED from spec/components/DashboardNavbar.json (packages/design/generate.ts). Do not edit.
@@ -89,5 +93,9 @@ export interface DashboardNavbarProps {
    * Content rendered at the trailing edge, before the toggle when `side` is `"right"`.
    */
   trailingSlot?: import("@solidjs/web").JSX.Element | undefined;
+  /**
+   * Fires when the mobile sidebar toggle is pressed. The app opens the sidebar through its `openMobile` value.
+   */
+  onToggleSidebar?: (() => void) | undefined;
 }
 // END GENERATED from spec/components/DashboardNavbar.json

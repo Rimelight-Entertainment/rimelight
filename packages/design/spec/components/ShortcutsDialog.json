@@ -32,6 +32,30 @@
       "type": "[ShortcutSection]",
       "default": [],
       "description": "The rows, by group. The app fills them from its keymap; empty until it does."
+    },
+    {
+      "name": "open",
+      "type": "bool",
+      "default": false,
+      "description": "Whether the dialog is shown. Read-only: show() and close() change it.",
+      "platforms": ["slint"],
+      "reason": "Slint-only read state: the shell reads whether the dialog is shown to route the \"?\" key."
+    },
+    {
+      "name": "hostWidth",
+      "type": "length",
+      "default": 0,
+      "description": "Width of the window area the dialog covers. 0 means the window size from TooltipBounds, which the window root sets.",
+      "platforms": ["slint"],
+      "reason": "Native popups are clipped to the window; the web covers the viewport."
+    },
+    {
+      "name": "hostHeight",
+      "type": "length",
+      "default": 0,
+      "description": "Height of the window area the dialog covers. 0 means the window size from TooltipBounds, which the window root sets.",
+      "platforms": ["slint"],
+      "reason": "Native popups are clipped to the window; the web covers the viewport."
     }
   ],
   "model": [

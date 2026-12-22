@@ -25,6 +25,10 @@ export interface FilterBarProps {
    * @default "Clear all"
    */
   clearAllLabel?: string | undefined;
+  /**
+   * Filter controls, placed by the caller.
+   */
+  children?: import("@solidjs/web").JSX.Element | undefined;
   onQueryChanged?: ((value: string) => void) | undefined;
   onChipRemoved?: ((value: string) => void) | undefined;
   onCleared?: (() => void) | undefined;

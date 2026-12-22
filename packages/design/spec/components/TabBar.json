@@ -2,7 +2,7 @@
   "name": "TabBar",
   "category": "shell",
   "platforms": {
-    "web": false,
+    "web": true,
     "slint": true
   },
   "excluded": null,
@@ -25,6 +25,18 @@
       "name": "selected",
       "type": "int",
       "default": -1
+    },
+    {
+      "name": "class",
+      "type": "string",
+      "default": "",
+      "description": "Utility classes appended to the root slot."
+    }
+  ],
+  "slots": [
+    {
+      "name": "children",
+      "description": "Tabs and other bar content, placed by the caller."
     }
   ],
   "events": [
@@ -41,7 +53,27 @@
   "controlled": null,
   "parts": null,
   "theme": {
-    "slots": ["root"]
+    "slots": ["root", "item", "icon", "label", "indicator"],
+    "base": {
+      "root": "flex items-stretch h-14 bg-sidebar border-t-1 border-default",
+      "item": "relative flex flex-1 flex-col items-center justify-center gap-0.5 hover:bg-sidebar-hover",
+      "icon": "size-5 text-sidebar-icon",
+      "label": "text-xs font-medium text-sidebar-text truncate",
+      "indicator": "absolute top-0 left-0 w-full h-0.5 bg-sidebar-selected-indicator"
+    },
+    "variants": {
+      "selected": {
+        "true": {
+          "icon": "text-sidebar-selected-text",
+          "label": "text-sidebar-selected-text"
+        },
+        "false": {}
+      }
+    },
+    "compoundVariants": [],
+    "defaultVariants": {
+      "selected": "false"
+    }
   },
   "seed": {
     "slintProps": ["items", "selected"],

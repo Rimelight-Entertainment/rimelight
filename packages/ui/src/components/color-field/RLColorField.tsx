@@ -14,6 +14,9 @@ import {
   rgbToHsl,
 } from "../color-picker/color";
 import { RLColorFieldTheme } from "../../themes.generated";
+import { RLPopover } from "../popover/RLPopover";
+import { RLButton } from "../button/RLButton";
+import { RLColorPicker } from "../color-picker/RLColorPicker";
 import type { RLColorFieldProps } from "./color-field.types";
 
 const OMIT_KEYS = [
@@ -24,6 +27,7 @@ const OMIT_KEYS = [
   "value",
   "name",
   "placeholder",
+  "presets",
   "readonly",
   "required",
   "step",
@@ -168,7 +172,29 @@ export const RLColorField: Component<RLColorFieldProps> = (props) => {
       data-readonly={props.readonly ? "" : undefined}
       {...rest}
     >
-      <div class={classes().swatch} data-slot="swatch" style={{ "--rl-swatch": currentHex() }} />
+      <RLPopover
+        mode="click"
+        panelWidth={256}
+        triggerSlot={
+          <RLButton
+            type="button"
+            variant="unstyled"
+            class={classes().swatch}
+            data-slot="swatch"
+            style={{ "--rl-swatch": currentHex() }}
+            disabled={props.disabled}
+            aria-label={props["aria-label"]}
+          />
+        }
+      >
+        <RLColorPicker
+          value={currentHex()}
+          presets={props.presets}
+          disabled={props.disabled}
+          aria-label={props["aria-label"]}
+          onUpdateValue={setCurrentHex}
+        />
+      </RLPopover>
       <input
         type="text"
         class={classes().input}

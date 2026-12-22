@@ -3,7 +3,7 @@
   "category": "feedback",
   "platforms": {
     "web": true,
-    "slint": false
+    "slint": true
   },
   "excluded": null,
   "files": {
@@ -51,6 +51,34 @@
       "type": "string",
       "default": "",
       "description": "Accessible name of the close control. Empty uses the built-in `toast.close` string."
+    },
+    {
+      "name": "icon",
+      "type": "icon",
+      "default": "",
+      "description": "Icon drawn instead of the one for the intent colour. Empty keeps the colour's icon."
+    },
+    {
+      "name": "actionLabel",
+      "type": "string",
+      "default": "",
+      "description": "Label of an action button below the text. Empty shows no action. Clicking it fires `action`."
+    },
+    {
+      "name": "newest",
+      "type": "bool",
+      "default": false,
+      "description": "Marks the newest toast: focus-newest moves focus to it.",
+      "platforms": ["slint"],
+      "reason": "Set by the Toaster on its newest toast. The web Toaster focuses that toast through the DOM, so the prop has no web meaning."
+    },
+    {
+      "name": "focusTick",
+      "type": "int",
+      "default": 0,
+      "description": "Counted up by the Toaster to move focus to this toast.",
+      "platforms": ["slint"],
+      "reason": "Slint has no element refs to call a function on a toast from its Toaster, so the Toaster bumps this counter. The web Toaster uses the DOM."
     }
   ],
   "model": [
@@ -90,6 +118,21 @@
           "description": "Can be closed."
         },
         {
+          "name": "ariaLabel",
+          "type": "string",
+          "description": "Accessible name of the close control. Empty uses the built-in `toast.close` string."
+        },
+        {
+          "name": "icon",
+          "type": "icon",
+          "description": "Icon drawn instead of the intent colour's icon. Empty keeps it."
+        },
+        {
+          "name": "actionLabel",
+          "type": "string",
+          "description": "Action button label. Empty shows no action."
+        },
+        {
           "name": "onDismiss",
           "type": {
             "fn": []
@@ -110,6 +153,11 @@
       "name": "dismissed",
       "args": [],
       "description": "Dismissed by the close control or the timeout (web onDismiss)."
+    },
+    {
+      "name": "action",
+      "args": [],
+      "description": "The action button was clicked."
     }
   ],
   "controlled": null,

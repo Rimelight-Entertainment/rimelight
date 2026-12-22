@@ -3,7 +3,7 @@
   "category": "marketing",
   "platforms": {
     "web": true,
-    "slint": false
+    "slint": true
   },
   "excluded": null,
   "files": {
@@ -47,6 +47,14 @@
       "default": true,
       "description": "URL prefix text. `false` hides the prefix; a string replaces the icon with text.",
       "tsType": "string | boolean"
+    },
+    {
+      "name": "urlPrefixVisible",
+      "type": "bool",
+      "default": true,
+      "description": "Shows the URL prefix. On the web, `urlPrefix={false}` hides it.",
+      "platforms": ["slint"],
+      "reason": "Slint's url-prefix is text, so the web urlPrefix union (text, true or false) splits into text and this flag."
     },
     {
       "name": "variant",

@@ -245,6 +245,33 @@ export type RLAudioProps = Omit<
    * Called when the repeat mode is cycled.
    */
   onRepeatModeChange?: ((mode: AudioRepeatMode) => void) | undefined;
+  /**
+   * Whether playback is running. The engine drives it; play and pause events report changes.
+   * @default false
+   */
+  playing?: boolean | undefined;
+  /**
+   * Playhead position of the active track, in seconds. The engine drives it.
+   * @default 0
+   */
+  currentTime?: number | undefined;
+  /**
+   * Length of the active track, in seconds. The engine drives it.
+   * @default 0
+   */
+  duration?: number | undefined;
+  /**
+   * Called when the user moves the playhead to a time, in seconds.
+   */
+  onSeek?: ((time: number) => void) | undefined;
+  /**
+   * Called by the download button with the active track's source.
+   */
+  onDownload?: ((src: string) => void) | undefined;
+  /**
+   * Called by the external-link button with the link to open.
+   */
+  onOpenExternal?: ((href: string) => void) | undefined;
 };
 
 // BEGIN GENERATED from spec/components/Audio.json (packages/design/generate.ts). Do not edit.
@@ -435,6 +462,21 @@ export interface AudioProps {
    */
   size?: "xs" | "sm" | "md" | "lg" | "xl" | undefined;
   /**
+   * Whether playback is running. The engine drives it; play and pause events report changes.
+   * @default false
+   */
+  playing?: boolean | undefined;
+  /**
+   * Playhead position of the active track, in seconds. The engine drives it.
+   * @default 0
+   */
+  currentTime?: number | undefined;
+  /**
+   * Length of the active track, in seconds. The engine drives it.
+   * @default 0
+   */
+  duration?: number | undefined;
+  /**
    * Custom header content replacing the artwork / details / actions row.
    */
   headerSlot?: import("@solidjs/web").JSX.Element | undefined;
@@ -482,6 +524,18 @@ export interface AudioProps {
    * Called when the repeat mode is cycled.
    */
   onUpdateRepeatMode?: ((mode: AudioRepeatMode) => void) | undefined;
+  /**
+   * Called when the user moves the playhead to a time, in seconds.
+   */
+  onSeek?: ((time: number) => void) | undefined;
+  /**
+   * Called by the download button with the active track's source.
+   */
+  onDownload?: ((src: string) => void) | undefined;
+  /**
+   * Called by the external-link button with the link to open.
+   */
+  onOpenExternal?: ((href: string) => void) | undefined;
 }
 
 export interface AudioSource {

@@ -93,6 +93,11 @@ export interface BrowserMockupProps {
    */
   urlPrefix?: string | undefined;
   /**
+   * Shows the URL prefix. On the web, `urlPrefix={false}` hides it.
+   * @default true
+   */
+  urlPrefixVisible?: boolean | undefined;
+  /**
    * @default "outline"
    */
   variant?: "outline" | "solid" | "soft" | "subtle" | "ghost" | undefined;

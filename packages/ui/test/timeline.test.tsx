@@ -88,55 +88,45 @@ describe("RLTimeline", () => {
     expect(container.querySelectorAll('[data-testid="empty"]')).toHaveLength(1);
   });
 
-  it("replaces the indicator contents with indicatorSlot, receiving item and index", () => {
+  it("draws the entries itself with entriesSlot, receiving items, activeIndex and reverse", () => {
     const container = mountComponent(() => (
       <RLTimeline
         items={items}
-        indicatorSlot={({ item, index }) => (
-          <span data-testid="indicator">
-            {item.title}-{index}
-          </span>
+        value="review"
+        entriesSlot={(ctx) => (
+          <ol data-testid="custom">
+            {ctx.items.map((item, index) => (
+              <li data-testid="entry">
+                {item.title}-{index}-{index === ctx.activeIndex ? "active" : "other"}-
+                {String(ctx.reverse)}
+              </li>
+            ))}
+          </ol>
         )}
       />
     ));
 
-    const indicators = Array.from(container.querySelectorAll('[data-testid="indicator"]')).map(
+    const entries = Array.from(container.querySelectorAll('[data-testid="entry"]')).map(
       (node) => node.textContent,
     );
 
-    expect(indicators).toEqual(["Draft-0", "Review-1", "Publish-2"]);
+    expect(entries).toEqual([
+      "Draft-0-other-false",
+      "Review-1-active-false",
+      "Publish-2-other-false",
+    ]);
+    expect(container.querySelector('[data-slot="item"]')).toBeNull();
   });
 
-  it("replaces date, title, and description with wrapperSlot", () => {
+  it("gives entriesSlot the source index of a numeric value", () => {
     const container = mountComponent(() => (
       <RLTimeline
         items={items}
-        wrapperSlot={({ item }) => <div data-testid="wrapper">{item.title}!</div>}
+        value={2}
+        entriesSlot={(ctx) => <span data-testid="active">{ctx.activeIndex}</span>}
       />
     ));
 
-    expect(container.querySelectorAll('[data-testid="wrapper"]')).toHaveLength(3);
-    expect(container.querySelector('[data-slot="date"]')).toBeNull();
-    expect(container.querySelector('[data-slot="title"]')).toBeNull();
-    expect(container.querySelector('[data-slot="description"]')).toBeNull();
-  });
-
-  it("uses titleSlot, dateSlot, and descriptionSlot in place of the item fields", () => {
-    const container = mountComponent(() => (
-      <RLTimeline
-        items={items}
-        dateSlot={({ index }) => <span data-testid="date">Step {index}</span>}
-        titleSlot={({ item }) => <span data-testid="title">{item.title?.toUpperCase()}</span>}
-        descriptionSlot={() => <span data-testid="description">Custom</span>}
-      />
-    ));
-
-    const titles = Array.from(container.querySelectorAll('[data-testid="title"]')).map(
-      (node) => node.textContent,
-    );
-
-    expect(titles).toEqual(["DRAFT", "REVIEW", "PUBLISH"]);
-    expect(container.querySelector('[data-testid="date"]')?.textContent).toBe("Step 0");
-    expect(container.querySelectorAll('[data-testid="description"]')).toHaveLength(3);
+    expect(container.querySelector('[data-testid="active"]')?.textContent).toBe("2");
   });
 });

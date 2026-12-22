@@ -143,6 +143,10 @@ export interface ColorSliderProps {
    */
   "aria-describedby"?: string | undefined;
   /**
+   * Content rendered after the track and thumb.
+   */
+  children?: import("@solidjs/web").JSX.Element | undefined;
+  /**
    * Called with the new hex color on every change.
    */
   onUpdateValue?: ((val: string) => void) | undefined;

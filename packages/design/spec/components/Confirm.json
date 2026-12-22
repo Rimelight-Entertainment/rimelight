@@ -3,7 +3,7 @@
   "category": "overlay",
   "platforms": {
     "web": true,
-    "slint": false
+    "slint": true
   },
   "excluded": null,
   "files": {
@@ -56,9 +56,7 @@
       "name": "open",
       "type": "bool",
       "default": false,
-      "description": "Controlled open state. Bind with `onUpdateOpen`.",
-      "platforms": ["web"],
-      "reason": "`open` is the name of the Slint function that opens it; Slint uses open(), close() and the is-open output."
+      "description": "Controlled open state. Bind with `onUpdateOpen`. Slint: set the `open` property, or call show() and close()."
     },
     {
       "name": "dismissible",
@@ -71,7 +69,8 @@
       "type": "bool",
       "default": true,
       "description": "Animates opening and closing.",
-      "slint": false
+      "platforms": ["web"],
+      "reason": "A Slint popup is shown and hidden at once; a native window has no enter or leave transition."
     },
     {
       "name": "ariaLabel",

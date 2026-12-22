@@ -7,7 +7,7 @@ export interface TabStripProps {
   /**
    * @default []
    */
-  tabs?: import("../tabs/tabs.types").TabItem[] | undefined;
+  tabs?: TabStripItem[] | undefined;
   /**
    * @default 0
    */
@@ -56,6 +56,35 @@ export interface TabStripProps {
    * @default 0
    */
   refocusTick?: number | undefined;
+  /**
+   * Width of all the tabs laid end to end, px. Read-only.
+   * @default 0
+   */
+  contentWidth?: number | undefined;
+  /**
+   * Width of an unpinned tab, px (four control heights). Read-only.
+   * @default null
+   */
+  tabWidth?: number | undefined;
+  /**
+   * Width of a pinned tab, px (one control height). Read-only.
+   * @default null
+   */
+  pinnedWidth?: number | undefined;
+  /**
+   * The tab the pinned tooltip shows for, or -1 for none. Read-only.
+   * @default -1
+   */
+  tipIndex?: number | undefined;
+  /**
+   * Test hook: a change makes the strip report the tab 0 tooltip, as a hover over the pinned tab does.
+   * @default 0
+   */
+  testHoverTick?: number | undefined;
+  /**
+   * Tab content, placed by the caller.
+   */
+  children?: import("@solidjs/web").JSX.Element | undefined;
   onActivated?: ((index: number) => void) | undefined;
   onClosed?: ((index: number) => void) | undefined;
   onDragMoved?: ((index: number, value: number, value2: number) => void) | undefined;
@@ -82,5 +111,16 @@ export interface TabStripProps {
         value6: number,
       ) => void)
     | undefined;
+}
+
+export interface TabStripItem {
+  /**
+   * Title of the tab. A pinned tab's full title is its tooltip and accessible label.
+   */
+  label?: string | undefined;
+  /**
+   * The letter a pinned tab draws: the first character of its title, in capitals.
+   */
+  shortLabel?: string | undefined;
 }
 // END GENERATED from spec/components/TabStrip.json

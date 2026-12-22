@@ -78,25 +78,27 @@ export const BlogIndexPage: Component = () => {
         </Show>
 
         <RLGrid cols={3}>
-          <For each={posts() || []}>
-            {(post) => {
-              const category = post.terms?.find((x) => x.taxonomy === "category")?.label;
-              const date = post.publishedAt || post.updatedAt;
-              return (
-                <RLPost
-                  title={t.localize(post.title)}
-                  description={
-                    t.localize(post.description ?? {}) || post.properties?.["excerpt"] || ""
-                  }
-                  date={date ? new Date(date) : undefined}
-                  image={coverImage(post.properties?.["cover"])}
-                  badge={category ? label(category) : undefined}
-                  href={getLocaleUrl(`/company/blog/${post.slug}/`)}
-                  variant="ghost"
-                />
-              );
-            }}
-          </For>
+          {() => (
+            <For each={posts() || []}>
+              {(post) => {
+                const category = post.terms?.find((x) => x.taxonomy === "category")?.label;
+                const date = post.publishedAt || post.updatedAt;
+                return (
+                  <RLPost
+                    title={t.localize(post.title)}
+                    description={
+                      t.localize(post.description ?? {}) || post.properties?.["excerpt"] || ""
+                    }
+                    date={date ? new Date(date) : undefined}
+                    image={coverImage(post.properties?.["cover"])}
+                    badge={category ? label(category) : undefined}
+                    href={getLocaleUrl(`/company/blog/${post.slug}/`)}
+                    variant="ghost"
+                  />
+                );
+              }}
+            </For>
+          )}
         </RLGrid>
 
         <Show when={!posts() || posts()!.length === 0}>

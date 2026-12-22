@@ -62,10 +62,6 @@ export type RLDropdownMenuProps = InferThemeProps<typeof RLDropdownMenuTheme> & 
    */
   triggerSlot?: SlotRenderer | undefined;
   /**
-   * Leading element of each row without its own `iconSlot` or `icon`. Receives the item.
-   */
-  itemIconSlot?: ((item: MenuItem) => JSX.Element) | undefined;
-  /**
    * Accessible name of the trigger button.
    */
   "aria-label"?: string | undefined;
@@ -141,6 +137,16 @@ export interface DropdownMenuProps {
    */
   "aria-describedby"?: string | undefined;
   /**
+   * Panel padding and item size, from the theme's size variant (xs to xl).
+   * @default "md"
+   */
+  size?: "xs" | "sm" | "md" | "lg" | "xl" | undefined;
+  /**
+   * Index of the keyboard-highlighted row, or -1. Read-only for tests and hosts.
+   * @default -1
+   */
+  highlight?: number | undefined;
+  /**
    * Element that opens the menu, placed inside the menu. Required on Slint (typed slot has no default). Replaces the web label, icon and children trigger props. Typed read-only state (`focused`, `hovered`, `pressed`); the menu opens on the press edge and on Down.
    */
   triggerSlot?: (ctx: {
@@ -150,10 +156,6 @@ export interface DropdownMenuProps {
     activated: () => void;
     restoreFocus: () => void;
   }) => import("@solidjs/web").JSX.Element;
-  /**
-   * Leading element of each row that has no `iconSlot` and no `icon`. Context: the item.
-   */
-  itemIconSlot?: ((item: MenuItem) => import("@solidjs/web").JSX.Element) | undefined;
   /**
    * A row was chosen. Closes the menu unless the row is a checkbox.
    */

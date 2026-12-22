@@ -3,7 +3,7 @@
   "category": "data",
   "platforms": {
     "web": true,
-    "slint": false
+    "slint": true
   },
   "excluded": null,
   "files": {
@@ -14,7 +14,7 @@
     "slint": ["packages/ui/rimelight_ui/ui/components/chart.slint"]
   },
   "story": "components/chart",
-  "description": "Slint: LineChart, BarChart and DonutChart (chart.slint, with ChartPoint, ChartSlice and ChartPalette).",
+  "description": "Bar, line, area, pie and donut chart. Slint: one Chart in chart.slint, with ChartPalette and the ChartModel rules.",
   "props": [
     {
       "name": "type",
@@ -39,17 +39,61 @@
       "description": "Title rendered above the chart. Also used as the accessible name of line and area charts."
     },
     {
-      "name": "height",
+      "name": "plotHeight",
       "type": "float",
       "default": 280,
-      "description": "Height of the chart area in pixels."
+      "description": "Height of the plot area in pixels. Slint takes it as plot-height: a component's own height cannot be a property there."
+    },
+    {
+      "name": "colour",
+      "type": "color",
+      "default": null,
+      "description": "Colour of the bars, line and area. A point with its own color keeps it. Unset takes the first series colour."
+    },
+    {
+      "name": "yMin",
+      "type": "float",
+      "default": 0,
+      "description": "Bottom of the value range."
+    },
+    {
+      "name": "yMax",
+      "type": "float",
+      "default": 0,
+      "description": "Top of the value range. 0 scales the range to the largest value."
+    },
+    {
+      "name": "unit",
+      "type": "string",
+      "default": "",
+      "description": "Suffix for the tooltip value, for example \"kg\" or \"%\"."
+    },
+    {
+      "name": "xLabelEvery",
+      "type": "int",
+      "default": 1,
+      "description": "Show every nth x label. 1 shows all."
+    },
+    {
+      "name": "emptyText",
+      "type": "string",
+      "default": "No data yet",
+      "description": "Shown in the plot when there are no points."
+    },
+    {
+      "name": "accessibleName",
+      "type": "string",
+      "default": "",
+      "description": "Accessible name when there is no title."
     },
     {
       "name": "style",
       "type": "string",
       "default": null,
       "description": "The root element owns its styling; `style` is not accepted.",
-      "tsType": "never"
+      "tsType": "never",
+      "platforms": ["web"],
+      "reason": "A CSS style object. The root element owns its styling on both platforms, so Slint has no style prop."
     }
   ],
   "model": [
@@ -74,6 +118,12 @@
           "description": "Colour of the bar, line point or slice."
         }
       ]
+    }
+  ],
+  "slots": [
+    {
+      "name": "children",
+      "description": "Content rendered between the plot and the legend."
     }
   ],
   "events": null,
@@ -132,16 +182,18 @@
   },
   "seed": {
     "slintProps": [
-      "points",
+      "type",
+      "data",
+      "title",
+      "plot-height",
+      "colour",
       "y-min",
       "y-max",
       "unit",
       "x-label-every",
-      "colour",
       "empty-text",
-      "slices",
-      "centre-text"
+      "accessible-name"
     ],
-    "notes": "Slint: LineChart, BarChart and DonutChart (chart.slint, with ChartPoint, ChartSlice and ChartPalette). RadarChart is its own entry. Line and bar take a caller-set value range; hover tooltip on points. Web Chart types line, bar and donut are covered; area and legend are not yet."
+    "notes": "Slint: Chart in chart.slint. Its height is plot-height, because Slint's element height cannot be a property. The value range is y-min to y-max, with y-max 0 scaling to the largest value. Hover on a column shows label and value. The donut's centre text is not part of the spec. RadarChart and ProgressRing are their own entries."
   }
 }

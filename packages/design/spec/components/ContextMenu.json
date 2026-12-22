@@ -3,7 +3,7 @@
   "category": "action",
   "platforms": {
     "web": true,
-    "slint": false
+    "slint": true
   },
   "excluded": null,
   "files": {
@@ -75,10 +75,46 @@
       "description": "Icon for rows that open a submenu."
     },
     {
+      "name": "menuWidth",
+      "type": "length",
+      "default": 220,
+      "description": "Minimum width of the panel, px. The panel grows to its widest row, up to menuMaxWidth."
+    },
+    {
+      "name": "menuMaxWidth",
+      "type": "length",
+      "default": 360,
+      "description": "Maximum width of the panel, px."
+    },
+    {
       "name": "ariaLabel",
       "type": "string",
       "default": "",
       "description": "Accessible name of the region."
+    },
+    {
+      "name": "highlight",
+      "type": "int",
+      "default": -1,
+      "description": "Index of the keyboard-highlighted row, or -1. Read-only for tests and hosts.",
+      "platforms": ["slint"],
+      "reason": "Slint-only read state: the highlighted row is the keyboard position; the web reads it from the DOM focus."
+    },
+    {
+      "name": "menuOpen",
+      "type": "bool",
+      "default": false,
+      "description": "True while the menu is shown. Read-only; open and updateOpen carry the controlled state.",
+      "platforms": ["slint"],
+      "reason": "Slint-only read state: the host reads whether the popup is shown; the web reads its open state."
+    },
+    {
+      "name": "targetHasFocus",
+      "type": "bool",
+      "default": false,
+      "description": "True while the trigger region has keyboard focus. Read-only.",
+      "platforms": ["slint"],
+      "reason": "Slint-only read state: the tests and the host read the trigger's focus; Slint has no element refs to read it from."
     },
     {
       "name": "gutter",
@@ -151,12 +187,6 @@
     {
       "name": "children",
       "description": "Content in the popup, after the rows, for content that is not a row."
-    },
-    {
-      "name": "itemIcon",
-      "description": "Leading element of each row that has no `iconSlot` and no `icon`. Context: the item.",
-      "kind": "items",
-      "part": "MenuItem"
     }
   ],
   "events": [
@@ -192,7 +222,7 @@
       "default": false
     }
   ],
-  "parts": ["MenuItemRow"],
+  "parts": ["ContextMenuPanel", "MenuItemRow"],
   "theme": {
     "slots": [
       "root",
@@ -224,7 +254,7 @@
       "trigger": "select-none outline-none disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed",
       "overlay": "fixed inset-0 z-50 bg-transparent",
       "positioner": "fixed z-50 pointer-events-auto outline-none left-[var(--rl-menu-x,0px)] top-[var(--rl-menu-y,0px)]",
-      "body": "rounded-lg border border-default bg-elevated p-1 text-ink shadow-lg ring-1 ring-scrim/5 focus:outline-none flex flex-col gap-0.5 select-none",
+      "body": "rounded-lg border border-default bg-elevated p-1 text-ink shadow-lg ring-1 ring-scrim/5 focus:outline-none flex flex-col gap-0.5 select-none [min-width:var(--rl-menu-min-width)] [max-width:var(--rl-menu-max-width)]",
       "submenu": "absolute left-full top-0 ml-1 z-50",
       "group": "flex flex-col gap-0.5",
       "groupLabel": "px-2 py-1 text-xs font-semibold tracking-wider text-muted select-none",

@@ -234,7 +234,7 @@ describe("RLCalendar", () => {
         <RLCalendar
           multiple
           placeholder={feb2022}
-          value={[new Date(2022, 1, 15), new Date(2022, 1, 16)]}
+          values={[new Date(2022, 1, 15), new Date(2022, 1, 16)]}
         />
       ));
       expect(countMatches(html, /<td[^>]*data-slot="cell"[^>]*aria-selected="true"/g)).toBe(2);

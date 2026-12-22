@@ -29,22 +29,24 @@ export const LegalIndexPage: Component = () => {
     >
       <div class="max-w-5xl mx-auto w-full px-4 mt-8">
         <RLGrid cols={2}>
-          <For each={legalPages() || []}>
-            {(post) => {
-              const title = t.localize(post.title);
-              const description = t.localize(post.description ?? undefined) || "";
-              const postDate = post.publishedAt ?? undefined;
-              return (
-                <RLPost
-                  title={title}
-                  description={description}
-                  {...(postDate ? { date: postDate } : {})}
-                  href={getLocaleUrl(`/company/legal/${post.slug}/`)}
-                  variant="ghost"
-                />
-              );
-            }}
-          </For>
+          {() => (
+            <For each={legalPages() || []}>
+              {(post) => {
+                const title = t.localize(post.title);
+                const description = t.localize(post.description ?? undefined) || "";
+                const postDate = post.publishedAt ?? undefined;
+                return (
+                  <RLPost
+                    title={title}
+                    description={description}
+                    {...(postDate ? { date: postDate } : {})}
+                    href={getLocaleUrl(`/company/legal/${post.slug}/`)}
+                    variant="ghost"
+                  />
+                );
+              }}
+            </For>
+          )}
         </RLGrid>
 
         <Show when={!legalPages() || legalPages()!.length === 0}>

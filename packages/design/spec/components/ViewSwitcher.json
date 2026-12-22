@@ -2,7 +2,7 @@
   "name": "ViewSwitcher",
   "category": "navigation",
   "platforms": {
-    "web": false,
+    "web": true,
     "slint": true
   },
   "excluded": null,
@@ -36,6 +36,12 @@
       "type": "length",
       "default": 0,
       "description": "The trigger's height. A caller that sits beside a row of small controls passes the small height so the two line up."
+    },
+    {
+      "name": "class",
+      "type": "class",
+      "default": "",
+      "description": "Extra classes on the root element."
     }
   ],
   "model": [
@@ -53,6 +59,12 @@
           "default": ""
         }
       ]
+    }
+  ],
+  "slots": [
+    {
+      "name": "children",
+      "description": "View options, placed by the caller."
     }
   ],
   "events": [
@@ -75,7 +87,15 @@
   ],
   "parts": null,
   "theme": {
-    "slots": ["root"]
+    "slots": ["root", "trigger", "list"],
+    "base": {
+      "root": "relative inline-block",
+      "trigger": "[height:var(--rl-trigger-height,var(--rl-size-control-sm))]",
+      "list": "absolute top-full left-0 z-50"
+    },
+    "variants": {},
+    "compoundVariants": [],
+    "defaultVariants": {}
   },
   "seed": {
     "slintProps": ["options", "active", "trigger-height", "accessible-name"],

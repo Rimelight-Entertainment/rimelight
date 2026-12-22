@@ -60,6 +60,10 @@ export type RLPackageManagersProps = InferThemeProps<typeof RLPackageManagersThe
    * @default ["npm", "pnpm", "yarn", "deno", "bun", "vp"]
    */
   managers?: Manager[];
+  /**
+   * Called when the copy button is pressed, with the command shown. The native app writes it to the clipboard.
+   */
+  onCopy?: ((command: string) => void) | undefined;
 };
 
 // BEGIN GENERATED from spec/components/PackageManagers.json (packages/design/generate.ts). Do not edit.
@@ -107,5 +111,9 @@ export interface PackageManagersProps {
    * @default null
    */
   managers?: Manager[] | undefined;
+  /**
+   * Called when the copy button is pressed, with the command shown. The native app writes it to the clipboard.
+   */
+  onCopy?: ((command: string) => void) | undefined;
 }
 // END GENERATED from spec/components/PackageManagers.json

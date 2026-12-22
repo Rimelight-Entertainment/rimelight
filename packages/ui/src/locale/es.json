@@ -32,7 +32,8 @@
     "input": "Buscar comandos"
   },
   "color-picker": {
-    "label": "Selector de color"
+    "label": "Selector de color",
+    "hex": "Color hexadecimal"
   },
   "dock": {
     "label": "Barra de herramientas"
@@ -127,7 +128,15 @@
   },
   "sidebar": {
     "toggle": "Alternar barra lateral",
-    "collapse": "Contraer barra lateral"
+    "collapse": "Contraer barra lateral",
+    "back": "Volver",
+    "createProject": "Crear proyecto",
+    "status": {
+      "ok": "OK",
+      "attention": "Atención",
+      "failed": "Fallido",
+      "idle": "Inactivo"
+    }
   },
   "search": {
     "placeholder": "Buscar...",
@@ -210,14 +219,26 @@
     "exportCsv": "Exportar como CSV",
     "exportJson": "Exportar como JSON",
     "columns": "Columnas",
-    "empty": "No hay datos disponibles"
+    "empty": "No hay datos disponibles",
+    "sortBy": "Ordenar por",
+    "resizeColumn": "Redimensionar columna",
+    "expand": "Expandir",
+    "collapse": "Contraer",
+    "moreActions": "Más acciones",
+    "rowActions": "Acciones de la fila",
+    "edit": "Editar"
   },
   "toc": {
     "heading": "En esta página"
   },
   "tabs": {
     "more": "más",
-    "moreTabs": "Más pestañas"
+    "moreTabs": "Más pestañas",
+    "label": "Pestañas",
+    "close": "Cerrar pestaña"
+  },
+  "view-switcher": {
+    "label": "Vista"
   },
   "theme": {
     "toggle": "Cambiar tema",

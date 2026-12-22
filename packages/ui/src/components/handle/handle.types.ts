@@ -25,6 +25,20 @@ export interface HandleProps {
    */
   ariaLabel?: string | undefined;
   /**
+   * Movement of one arrow key press, in px. A key press fires dragStart, one drag and dragEnd.
+   * @default "16px"
+   */
+  keyStep?: number | undefined;
+  /**
+   * Extra classes on the root element.
+   * @default ""
+   */
+  class?: import("../../types").ClassValue | undefined;
+  /**
+   * Content rendered inside the handle. The web part layout is not written yet.
+   */
+  children?: import("@solidjs/web").JSX.Element | undefined;
+  /**
    * Fires when dragging or keyboard resizing starts.
    */
   onDragStart?: (() => void) | undefined;

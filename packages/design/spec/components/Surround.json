@@ -3,7 +3,7 @@
   "category": "layout",
   "platforms": {
     "web": true,
-    "slint": false
+    "slint": true
   },
   "excluded": null,
   "files": {
@@ -18,14 +18,14 @@
   "props": [
     {
       "name": "prev",
-      "type": "string",
+      "type": "SurroundItem",
       "default": null,
       "description": "The previous item. Omit or pass `null` to hide the previous link.",
       "tsType": "SurroundItem | null | undefined"
     },
     {
       "name": "next",
-      "type": "string",
+      "type": "SurroundItem",
       "default": null,
       "description": "The next item. Omit or pass `null` to hide the next link.",
       "tsType": "SurroundItem | null | undefined"
@@ -39,6 +39,26 @@
       "description": ""
     }
   ],
+  "model": [
+    {
+      "name": "SurroundItem",
+      "fields": [
+        {
+          "name": "label",
+          "type": "string",
+          "default": "",
+          "description": "Text shown as the item's title."
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "default": "",
+          "description": "Route the link goes to."
+        }
+      ]
+    }
+  ],
+  "slots": null,
   "events": null,
   "controlled": null,
   "parts": null,

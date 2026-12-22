@@ -2,8 +2,8 @@
   "name": "FileTile",
   "category": "data",
   "platforms": {
-    "web": false,
-    "slint": false
+    "web": true,
+    "slint": true
   },
   "excluded": null,
   "files": {
@@ -23,8 +23,23 @@
       "description": "Extra classes on the root element."
     }
   ],
+  "slots": [
+    {
+      "name": "children",
+      "description": "Content rendered inside the tile. The web part layout is not written yet."
+    }
+  ],
+  "events": null,
+  "controlled": null,
+  "parts": null,
   "theme": {
-    "slots": ["root"]
+    "slots": ["root"],
+    "base": {
+      "root": "flex min-w-0 flex-col overflow-hidden rounded-lg bg-elevated ring ring-inset ring-accented"
+    },
+    "variants": {},
+    "compoundVariants": [],
+    "defaultVariants": {}
   },
   "seed": {
     "slintProps": ["item", "tile-width"],

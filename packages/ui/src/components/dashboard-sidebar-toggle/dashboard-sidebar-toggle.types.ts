@@ -9,6 +9,10 @@ export type RLDashboardSidebarToggleProps = InferThemeProps<
    * @default "menu"
    */
   icon?: string;
+  /**
+   * Fires when the toggle is activated. The app sets the sidebar's `openMobile` value from it.
+   */
+  onClick?: () => void;
 };
 
 // BEGIN GENERATED from spec/components/DashboardSidebarToggle.json (packages/design/generate.ts). Do not edit.
@@ -26,5 +30,9 @@ export interface DashboardSidebarToggleProps {
    * Content of the component.
    */
   children?: import("@solidjs/web").JSX.Element | undefined;
+  /**
+   * Fires when the toggle is activated. The app sets the sidebar's `openMobile` value from it.
+   */
+  onClick?: (() => void) | undefined;
 }
 // END GENERATED from spec/components/DashboardSidebarToggle.json

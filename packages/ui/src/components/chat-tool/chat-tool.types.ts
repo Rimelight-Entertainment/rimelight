@@ -38,7 +38,7 @@ export interface ChatToolProps {
    * Execution state, shown as a localized label in the summary.
    * @default "pending"
    */
-  status?: string | undefined;
+  status?: "pending" | "running" | "completed" | "error" | undefined;
   /**
    * Whether the section is expanded. Controlled with `onUpdateOpen`.
    * @default false

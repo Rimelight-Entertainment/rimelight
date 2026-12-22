@@ -65,6 +65,14 @@
       "type": "string",
       "default": "",
       "description": "Accessible name of the group."
+    },
+    {
+      "name": "hasFocus",
+      "type": "bool",
+      "default": false,
+      "description": "True while the component holds keyboard focus.",
+      "platforms": ["slint"],
+      "reason": "Slint has no element refs or DOM to read this state from; the Slint tests read it."
     }
   ],
   "model": [
@@ -94,6 +102,7 @@
       ]
     }
   ],
+  "slots": null,
   "events": [
     {
       "name": "updateValue",

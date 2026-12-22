@@ -2106,6 +2106,7 @@ const SPEC_TS: Record<string, string> = {
 };
 
 function specTsName(name: string, ctx: SpecCtx): string {
+  if (name.startsWith("[") && name.endsWith("]")) return `${specTsName(name.slice(1, -1), ctx)}[]`;
   // Web: the token palettes, plus app-registered colours (ThemeColor), which the web accepts. Slint has the closed enum.
   if (name === "palette") return `${ctx.ramps.map(specQ).join(" | ")} | (string & {})`;
   if (name === "size") return ctx.sizes.map(specQ).join(" | ");
@@ -2281,7 +2282,16 @@ function specWebBody(c: SpecComponent, base: SpecCtx): string[] {
     let type = SPEC_JSX;
     if (s.kind === "items") {
       if (!s.part || !ctx.models.has(s.part)) specSkip(`items slot ${s.name} has no model part`);
-      type = `(item: ${s.part}) => ${SPEC_JSX}`;
+      // The row's item plus the other context fields the spec names (Accordion's index), as the web calls the slot.
+      if (s.context) {
+        const entries = [
+          `item: ${s.part}`,
+          ...Object.entries(s.context).map(([k, v]) => `${k}: ${specTsName(v, ctx)}`),
+        ];
+        type = `(ctx: { ${entries.join("; ")} }) => ${SPEC_JSX}`;
+      } else {
+        type = `(item: ${s.part}) => ${SPEC_JSX}`;
+      }
     } else if (s.context) {
       const entries = Object.entries(s.context).map(
         ([k, v]) => `${k}: ${v === "callback()" ? "() => void" : specTsName(v, ctx)}`,
@@ -2517,6 +2527,8 @@ function specSlintFiles(
           refs.add("Size");
           return "Size";
         }
+        if (name.startsWith("[") && name.endsWith("]"))
+          return `[${slintName(name.slice(1, -1), refs, modelRefs)}]`;
         if (SPEC_SLINT_SCALARS[name] !== undefined) return SPEC_SLINT_SCALARS[name] ?? "";
         if (ctx.enums.has(name)) {
           refs.add(name);
@@ -2535,7 +2547,19 @@ function specSlintFiles(
         const values = specEnumOf(p.type);
         if (values) enumDef(`${c.name}${specPascal(p.name)}`, values);
       }
-      for (const m of c.model ?? []) {
+      // Slint needs a struct declared before the struct that uses it.
+      const models = c.model ?? [];
+      const ordered: typeof models = [];
+      const visit = (m: (typeof models)[number]): void => {
+        if (ordered.includes(m)) return;
+        for (const raw of m.fields)
+          for (const n of specTypeNames(specField(raw).type))
+            for (const dep of models)
+              if (dep !== m && dep.name === n.replace(/[\[\]]/g, "")) visit(dep);
+        ordered.push(m);
+      };
+      for (const m of models) visit(m);
+      for (const m of ordered) {
         names.push(m.name);
         const rows: string[] = [];
         for (const raw of m.fields) {
@@ -2582,7 +2606,13 @@ function specSlintFiles(
         if (s.kind === "items") {
           if (!s.part || !ctx.models.has(s.part))
             specSkip(`items slot ${s.name} has no model part`);
-          body = [`    in property <${slintName(s.part, slotEnumRefs, slotRefs)}> item;`];
+          // The row's item plus the other context fields the spec names (Accordion's index).
+          body = [
+            `    in property <${slintName(s.part, slotEnumRefs, slotRefs)}> item;`,
+            ...Object.entries(s.context ?? {}).map(
+              ([k, v]) => `    in property <${slintName(v, slotEnumRefs, slotRefs)}> ${kebab(k)};`,
+            ),
+          ];
         } else if (s.context) {
           body = Object.entries(s.context).map(([k, v]) =>
             v === "callback()"

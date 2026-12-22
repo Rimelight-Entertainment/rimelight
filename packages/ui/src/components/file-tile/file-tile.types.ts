@@ -9,5 +9,9 @@ export interface FileTileProps {
    * @default ""
    */
   class?: import("../../types").ClassValue | undefined;
+  /**
+   * Content rendered inside the tile. The web part layout is not written yet.
+   */
+  children?: import("@solidjs/web").JSX.Element | undefined;
 }
 // END GENERATED from spec/components/FileTile.json

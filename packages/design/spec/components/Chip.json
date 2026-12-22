@@ -74,6 +74,12 @@
       "description": "Extra classes on the root element."
     }
   ],
+  "slots": [
+    {
+      "name": "children",
+      "description": "Content rendered after the label."
+    }
+  ],
   "events": [
     {
       "name": "remove",

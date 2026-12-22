@@ -4,13 +4,24 @@ import { RLPresenceDotTheme } from "../../themes.generated";
 
 const OMIT_KEYS = ["presence", "accessibleName"] as const;
 
-// The root only: the part layout of PresenceDot is not written yet, so every other prop is accepted and left unused.
+// The colour comes from the theme's `presence` variant; `none` hides the dot.
 export const RLPresenceDot: Component<PresenceDotProps> = (props) => {
   const { Tag, classes, rest, children, theme } = RLPresenceDotTheme.setup(props, {
     omit: OMIT_KEYS,
   });
+  const named = () => (props.presence ?? "online") !== "none";
+
   return (
-    <Tag class={classes().root} data-slot="root" data-part="root" data-theme={theme()} {...rest}>
+    <Tag
+      class={classes().root}
+      data-slot="root"
+      data-part="root"
+      data-theme={theme()}
+      data-presence={props.presence ?? "online"}
+      role={named() && props.accessibleName ? "img" : undefined}
+      aria-label={props.accessibleName || undefined}
+      {...rest}
+    >
       {children()}
     </Tag>
   );

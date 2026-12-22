@@ -2,8 +2,8 @@
   "name": "TabStrip",
   "category": "navigation",
   "platforms": {
-    "web": false,
-    "slint": false
+    "web": true,
+    "slint": true
   },
   "excluded": null,
   "files": {
@@ -18,7 +18,7 @@
   "props": [
     {
       "name": "tabs",
-      "type": "[TabItem]",
+      "type": "[TabStripItem]",
       "default": []
     },
     {
@@ -78,6 +78,69 @@
       "name": "refocusTick",
       "type": "int",
       "default": 0
+    },
+    {
+      "name": "contentWidth",
+      "type": "length",
+      "default": 0,
+      "description": "Width of all the tabs laid end to end, px. Read-only.",
+      "platforms": ["slint"],
+      "reason": "Slint-only read state: the shell sizes the strip's row from it; Slint has no element refs to measure the tabs from."
+    },
+    {
+      "name": "tabWidth",
+      "type": "length",
+      "default": null,
+      "description": "Width of an unpinned tab, px (four control heights). Read-only.",
+      "platforms": ["slint"],
+      "reason": "Slint-only read state: the tests and the tile drop read the tab width; Slint has no element refs to measure it from."
+    },
+    {
+      "name": "pinnedWidth",
+      "type": "length",
+      "default": null,
+      "description": "Width of a pinned tab, px (one control height). Read-only.",
+      "platforms": ["slint"],
+      "reason": "Slint-only read state: the tests and the tile drop read the pinned width; Slint has no element refs to measure it from."
+    },
+    {
+      "name": "tipIndex",
+      "type": "int",
+      "default": -1,
+      "description": "The tab the pinned tooltip shows for, or -1 for none. Read-only.",
+      "platforms": ["slint"],
+      "reason": "Slint-only read state: the shell reads which pinned tab shows its tooltip; the web reads it from its tooltip state."
+    },
+    {
+      "name": "testHoverTick",
+      "type": "int",
+      "default": 0,
+      "description": "Test hook: a change makes the strip report the tab 0 tooltip, as a hover over the pinned tab does.",
+      "platforms": ["slint"],
+      "reason": "Test-only hook that stands in for a pointer hover, which the markup tests cannot send."
+    }
+  ],
+  "model": [
+    {
+      "name": "TabStripItem",
+      "fields": [
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Title of the tab. A pinned tab's full title is its tooltip and accessible label."
+        },
+        {
+          "name": "shortLabel",
+          "type": "string",
+          "description": "The letter a pinned tab draws: the first character of its title, in capitals."
+        }
+      ]
+    }
+  ],
+  "slots": [
+    {
+      "name": "children",
+      "description": "Tab content, placed by the caller."
     }
   ],
   "events": [
@@ -214,7 +277,20 @@
   ],
   "parts": null,
   "theme": {
-    "slots": ["root"]
+    "slots": ["root", "tab", "label", "pinned", "close", "accent-line", "drop-mark", "pinnedTab"],
+    "base": {
+      "root": "relative flex w-full [height:var(--rl-strip-height,auto)] [background-color:var(--rl-strip-background,var(--rl-color-surface-sunken))]",
+      "pinnedTab": "min-w-9 justify-center",
+      "tab": "relative h-full min-w-0 rounded-none bg-transparent cursor-pointer px-2.5 gap-1.5 active-item:bg-surface-raised focus-visible:outline-2 focus-visible:outline-focus",
+      "label": "truncate text-sm font-medium text-muted active-item:text-primary",
+      "pinned": "text-center text-sm font-medium text-muted active-item:text-primary",
+      "close": "shrink-0 rounded-none hover:bg-surface-hover active:bg-surface-pressed",
+      "accent-line": "absolute inset-x-0 bottom-0 h-0.5 bg-primary",
+      "drop-mark": "absolute top-0 w-0.5 h-full bg-primary"
+    },
+    "variants": {},
+    "compoundVariants": [],
+    "defaultVariants": {}
   },
   "seed": {
     "slintProps": [

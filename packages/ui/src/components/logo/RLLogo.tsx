@@ -6,7 +6,16 @@ import { RLLink } from "../link/RLLink";
 import { RLIcon } from "../icon/RLIcon";
 import { getUIConfig } from "../../runtime";
 
-const OMIT_KEYS = ["variant", "mode", "src", "alt", "href", "aria-label"] as const;
+const OMIT_KEYS = [
+  "variant",
+  "mode",
+  "src",
+  "lightSrc",
+  "darkSrc",
+  "alt",
+  "href",
+  "aria-label",
+] as const;
 
 export const RLLogo: Component<RLLogoProps> = (props) => {
   const { classes, rest, children, theme, tagProp } = RLLogoTheme.setup(props, {
@@ -39,6 +48,13 @@ export const RLLogo: Component<RLLogoProps> = (props) => {
       }
     } else if (typeof logoVariant === "string") {
       logoSrc = logoVariant;
+    }
+
+    // `lightSrc` and `darkSrc` take the place of the set's light and dark assets when no mode is set.
+    if (!props.mode && (props.lightSrc || props.darkSrc)) {
+      lightSrc = props.lightSrc || lightSrc;
+      darkSrc = props.darkSrc || darkSrc;
+      logoSrc = lightSrc || darkSrc;
     }
 
     return { logoSrc, darkSrc, lightSrc };

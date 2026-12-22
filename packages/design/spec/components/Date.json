@@ -3,7 +3,7 @@
   "category": "input",
   "platforms": {
     "web": true,
-    "slint": false
+    "slint": true
   },
   "excluded": null,
   "files": {
@@ -31,10 +31,39 @@
     },
     {
       "name": "options",
-      "type": "string",
+      "type": "DateOptions",
       "default": null,
       "description": "`Intl.DateTimeFormat` options used to format the date.",
       "tsType": "Intl.DateTimeFormatOptions"
+    }
+  ],
+  "model": [
+    {
+      "name": "DateOptions",
+      "fields": [
+        [
+          "weekday",
+          "string",
+          "",
+          "Weekday: \"short\", \"long\" or \"narrow\"; empty leaves it out."
+        ],
+        ["year", "string", "", "Year: \"numeric\" or \"2-digit\"; empty leaves it out."],
+        [
+          "month",
+          "string",
+          "",
+          "Month: \"numeric\", \"2-digit\", \"short\", \"long\" or \"narrow\"; empty leaves it out."
+        ],
+        ["day", "string", "", "Day: \"numeric\" or \"2-digit\"; empty leaves it out."],
+        ["hour", "string", "", "Hour: \"numeric\" or \"2-digit\"; empty leaves it out."],
+        ["minute", "string", "", "Minute: \"numeric\" or \"2-digit\"; empty leaves it out."]
+      ]
+    }
+  ],
+  "slots": [
+    {
+      "name": "children",
+      "description": "Content rendered inside the date element."
     }
   ],
   "events": null,

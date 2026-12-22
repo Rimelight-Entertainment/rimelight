@@ -22,7 +22,7 @@
         "list": "SidebarItem"
       },
       "default": null,
-      "description": "The navigation items. Rendered when no children are passed. @default []"
+      "description": "The navigation items, in pre-order (an item, then its descendants). Rendered when no children are passed. On Slint the list is flat: each item's `depth` gives its level. @default []"
     },
     {
       "name": "logo",
@@ -32,16 +32,15 @@
     },
     {
       "name": "depth",
-      "type": "float",
-      "default": null,
-      "description": "Nesting level: 1 for top-level items, deeper for children."
+      "type": "int",
+      "default": 1,
+      "description": "The nesting level of the top-level items. Items at this depth draw with the item slots, deeper items with the subItem slots."
     },
     {
       "name": "itemClasses",
       "type": "string",
-      "default": null,
-      "description": "Resolved sidebar theme classes.",
-      "tsType": "SidebarClasses"
+      "default": "",
+      "description": "Utility classes appended to every item slot (the resolved sidebar theme classes, as the web passes them)."
     },
     {
       "name": "side",
@@ -49,23 +48,119 @@
         "enum": ["left", "right"]
       },
       "default": "left",
-      "description": ""
+      "platforms": ["web"],
+      "reason": "The Slint sidebar always sits beside the Rail on the left; the app shell owns its side, so Slint has no side prop.",
+      "description": "Which edge the sidebar sits on."
     },
     {
       "name": "collapsible",
       "type": {
-        "enum": ["icon", "offcanvas"]
+        "enum": ["none", "icon", "offcanvas"]
       },
       "default": "none",
-      "description": ""
+      "description": "How the sidebar collapses. Selects the theme variant. Slint leaves the motion to the app shell, which hides the sidebar and reports `collapseClicked`."
     },
     {
       "name": "layout",
       "type": {
-        "enum": ["floating", "inset"]
+        "enum": ["sidebar", "floating", "inset"]
       },
       "default": "sidebar",
-      "description": ""
+      "description": "The sidebar's surface layout. Selects the theme variant."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "default": "",
+      "description": "Area title in the header (13px semibold on Slint, with the area icon at its gutter)."
+    },
+    {
+      "name": "icon",
+      "type": "icon",
+      "default": "",
+      "description": "Area icon drawn left of the title in the header, at the same gutter as the rows."
+    },
+    {
+      "name": "selected",
+      "type": "int",
+      "default": -1,
+      "description": "Index of the selected row in `items`. Set on a row click, before `activated` runs."
+    },
+    {
+      "name": "backRow",
+      "type": "bool",
+      "default": false,
+      "description": "Shows a back row above the header, the way back from an area's tree to the More list (phone drawer)."
+    },
+    {
+      "name": "showCollapse",
+      "type": "bool",
+      "default": true,
+      "description": "Draws the collapse button at the right end of the header. The phone drawer uses it to close; desktop turns it off."
+    },
+    {
+      "name": "switcher",
+      "type": "bool",
+      "default": false,
+      "description": "The header's name is a context switcher (a project list with a filter), over `projects`, with `projectKey` as the current item."
+    },
+    {
+      "name": "projects",
+      "type": {
+        "list": "ProjectChoice"
+      },
+      "default": [],
+      "description": "The switcher's list. The app narrows it by the filter text from `projectFilterChanged`."
+    },
+    {
+      "name": "projectKey",
+      "type": "string",
+      "default": "",
+      "description": "Key of the current item of the switcher."
+    },
+    {
+      "name": "projectImage",
+      "type": "image",
+      "default": "",
+      "description": "Picture of the current item, drawn in the switcher's trigger when `projectHasImage` is true."
+    },
+    {
+      "name": "projectHasImage",
+      "type": "bool",
+      "default": false,
+      "description": "The current item has a picture."
+    },
+    {
+      "name": "projectInitials",
+      "type": "string",
+      "default": "",
+      "description": "Initials drawn in the trigger when the current item has no picture."
+    },
+    {
+      "name": "switcherListLabel",
+      "type": "string",
+      "default": "Projects",
+      "description": "The switcher list's accessible name."
+    },
+    {
+      "name": "switcherFilterLabel",
+      "type": "string",
+      "default": "Filter projects",
+      "description": "The switcher's filter field placeholder and accessible name."
+    },
+    {
+      "name": "switcherOpen",
+      "type": "bool",
+      "default": false,
+      "description": "True while the project list of the switcher is open. Read-only.",
+      "platforms": ["slint"],
+      "reason": "Slint-only read state: the shell reads whether the project list is open, so Back closes it first."
+    },
+    {
+      "name": "switcherSwitchLabel",
+      "type": "string",
+      "default": "Switch project",
+      "description": "The start of the switcher trigger's accessible label, followed by the current name."
     }
   ],
   "model": [
@@ -104,7 +199,8 @@
         {
           "name": "href",
           "type": "string",
-          "description": "Link target."
+          "platforms": ["web"],
+          "description": "Link target. Web only: on Slint the app routes from `activated(index)`."
         },
         {
           "name": "icon",
@@ -116,7 +212,7 @@
           "type": {
             "union": ["string", "SidebarBadge"]
           },
-          "description": "Badge after the label."
+          "description": "Badge after the label. On Slint a badge is drawn with the default palette (primary) and variant (soft); the struct form's colour and variant are web only."
         },
         {
           "name": "active",
@@ -128,12 +224,109 @@
           "type": {
             "list": "SidebarItem"
           },
-          "description": "Child items."
+          "platforms": ["web"],
+          "description": "Child items. Web only: Slint cannot recurse through a struct, so on Slint the children follow the item in the flat list, one `depth` deeper."
         },
         {
           "name": "open",
           "type": "bool",
-          "description": "A row with children: open when first shown. Defaults to open when the row or a child is active."
+          "description": "The expanded state of a collapsible item (a heading, pinned or group row): its children show while it is true. The caller sets it; a click reports `toggled` and the caller flips it."
+        },
+        {
+          "name": "kind",
+          "type": {
+            "enum": ["heading", "page", "pinned", "group", "conversation"]
+          },
+          "default": "page",
+          "description": "What the row is. A heading is a collapsible section title (uppercase, muted). A pinned or group row is a collapsible sub-row; the rows under it are pushed right. A page is a route row. A conversation is a route row with a leading visual, a bold label when unread and a count."
+        },
+        {
+          "name": "depth",
+          "type": "int",
+          "default": 1,
+          "description": "The item's nesting level in the flat list: 1 for a top-level item, deeper for its children."
+        },
+        {
+          "name": "count",
+          "type": "int",
+          "default": 0,
+          "description": "Unread or rolled-up count. Above zero it draws a count pill; a collapsed collapsible row shows its rolled-up count."
+        },
+        {
+          "name": "status",
+          "type": {
+            "enum": ["none", "ok", "attention", "failed", "idle"]
+          },
+          "default": "none",
+          "description": "Status of a live record: a dot and its word, left of the count. `none` draws nothing."
+        },
+        {
+          "name": "bold",
+          "type": "bool",
+          "default": false,
+          "description": "Bold label (unread conversations)."
+        },
+        {
+          "name": "leading",
+          "type": {
+            "enum": ["none", "tile", "avatar"]
+          },
+          "default": "none",
+          "description": "The visual at the left of a conversation row: a channel tile (its image or first letter, with a lock when private) or a round chat avatar (its image or initials)."
+        },
+        {
+          "name": "image",
+          "type": "image",
+          "default": "",
+          "description": "The leading picture of a tile or avatar. Empty shows the initials."
+        },
+        {
+          "name": "initials",
+          "type": "string",
+          "default": "",
+          "description": "Initials of a tile or avatar without a picture."
+        },
+        {
+          "name": "private",
+          "type": "bool",
+          "default": false,
+          "description": "A private channel: the lock marker on its tile."
+        },
+        {
+          "name": "people",
+          "type": "int",
+          "default": 0,
+          "description": "Member count shown on a room row (0 hides it)."
+        }
+      ]
+    },
+    {
+      "name": "ProjectChoice",
+      "fields": [
+        {
+          "name": "key",
+          "type": "string",
+          "description": "Identifier of the project; `projectPicked` reports it."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "description": "The project's name."
+        },
+        {
+          "name": "image",
+          "type": "image",
+          "description": "The project's picture. Used when `hasImage` is true."
+        },
+        {
+          "name": "hasImage",
+          "type": "bool",
+          "description": "The project has a picture."
+        },
+        {
+          "name": "initials",
+          "type": "string",
+          "description": "Initials drawn when the project has no picture."
         }
       ]
     }
@@ -206,7 +399,7 @@
           "type": "int"
         }
       ],
-      "description": "A collapsible row (heading, pinned or group) was clicked: the Rust side flips its expanded state and rebuilds the rows."
+      "description": "A collapsible row (heading, pinned or group) was clicked: the caller flips its `open` and rebuilds the items."
     }
   ],
   "controlled": null,
@@ -234,7 +427,11 @@
       "logoIcon",
       "logoText",
       "toggleButton",
-      "toggleIcon"
+      "toggleIcon",
+      "bold",
+      "statusDot",
+      "caps",
+      "image"
     ],
     "base": {
       "root": "flex flex-col h-full w-64 bg-default border-r-1 border-default shadow-sm transition-all duration-300",
@@ -247,6 +444,10 @@
       "itemBadge": "ml-auto select-none",
       "itemsContainer": "flex flex-col gap-0.5",
       "itemText": "truncate flex-1",
+      "bold": "font-bold",
+      "statusDot": "inline-block size-2 rounded-full bg-[var(--rl-status)]",
+      "caps": "uppercase",
+      "image": "size-full object-cover",
       "itemSummary": "list-none cursor-pointer flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium text-muted hover:bg-muted hover:text-ink active-item:bg-muted active-item:text-ink transition-colors",
       "itemChevron": "size-3 ml-auto transition-transform open:rotate-90",
       "itemDetails": "",
@@ -270,6 +471,7 @@
         }
       },
       "collapsible": {
+        "none": {},
         "icon": {
           "itemText": "hidden",
           "itemBadge": "hidden",
@@ -277,17 +479,16 @@
         },
         "offcanvas": {
           "root": "-translate-x-full open:translate-x-0"
-        },
-        "none": {}
+        }
       },
       "layout": {
+        "sidebar": {},
         "floating": {
           "root": "m-4 rounded-xl border border-default bg-default/95 backdrop-blur"
         },
         "inset": {
           "root": "bg-muted/40 border-none p-2"
-        },
-        "sidebar": {}
+        }
       }
     },
     "compoundVariants": [],

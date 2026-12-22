@@ -144,6 +144,11 @@ export interface RadioGroupProps {
    */
   ariaLabel?: string | undefined;
   /**
+   * True while the component holds keyboard focus.
+   * @default false
+   */
+  hasFocus?: boolean | undefined;
+  /**
    * Fires when the selection changes.
    */
   onUpdateValue?: ((value: string) => void) | undefined;

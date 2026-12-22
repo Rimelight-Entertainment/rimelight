@@ -3,7 +3,7 @@
   "category": "layout",
   "platforms": {
     "web": true,
-    "slint": false
+    "slint": true
   },
   "excluded": null,
   "files": {
@@ -14,19 +14,19 @@
     "slint": ["packages/ui/rimelight_ui/ui/components/splitter.slint"]
   },
   "story": "components/splitter",
-  "description": "Resizable panels separated by drag handles, with min and max sizes, collapsible panels and keyboard resizing. Slint: ResizablePanel covers one edge; the two-pane SplitPane in the shell is the same feature and merges into Splitter.",
+  "description": "Resizable panels separated by drag handles, with min and max sizes, collapsible panels and keyboard resizing. The Splitter places no content itself: the caller puts each panel's content where it wants, from the layout values the Splitter gives (sizes, offsets, percentages, collapsed) through the `content` slot. Any number of panels. Slint: the same layout API, with the sizing maths in the SplitterModel global; ResizablePanel and the two-pane SplitPane in the shell are this component.",
   "props": [
     {
       "name": "panels",
       "type": "[SplitterPanel]",
       "default": [],
-      "description": "Panels, in order. Content goes in the panel slot."
+      "description": "Panel rules, in order: limits, resizable, collapsible and the collapsed state. Any number of panels; a panel with no rule takes the defaults."
     },
     {
       "name": "value",
       "type": "[lengthOrPercent]",
       "default": [],
-      "description": "Panel sizes, px or NN%. Controlled: bind with `onUpdateValue`."
+      "description": "Panel sizes, px or NN%. An empty entry shares what is left. After a drag the Splitter writes the new sizes here as percentages, so panels keep their shares when the container resizes; `updateValue` reports them in px. Controlled: bind with `onUpdateValue`."
     },
     {
       "name": "orientation",
@@ -38,9 +38,9 @@
     },
     {
       "name": "keyboardDelta",
-      "type": "lengthOrPercent",
+      "type": "string",
       "default": "10%",
-      "description": "Step for arrow keys on a focused handle."
+      "description": "Step for arrow keys on a focused handle: a length in px ('16px') or a percent of the container ('10%')."
     },
     {
       "name": "action",
@@ -57,6 +57,12 @@
       "description": "Icon on the handle. Empty uses grip-vertical or grip-horizontal."
     },
     {
+      "name": "ariaLabel",
+      "type": "string",
+      "default": "",
+      "description": "Accessible name of the handles. Empty uses the shared `resize` string."
+    },
+    {
       "name": "intersection",
       "type": "bool",
       "default": false,
@@ -71,6 +77,46 @@
       "description": "Handle labels.",
       "platforms": ["web"],
       "reason": "Web i18n; use the shared locale table (strings) on both sides (review)."
+    },
+    {
+      "name": "sizes",
+      "type": "[length]",
+      "default": null,
+      "description": "Panel sizes.",
+      "platforms": ["slint"],
+      "reason": "Slint callers read this from the element; the web passes it in the slot context."
+    },
+    {
+      "name": "offsets",
+      "type": "[length]",
+      "default": null,
+      "description": "Panel start positions.",
+      "platforms": ["slint"],
+      "reason": "Slint callers read this from the element; the web passes it in the slot context."
+    },
+    {
+      "name": "percentages",
+      "type": "[float]",
+      "default": null,
+      "description": "Panel sizes as percentages.",
+      "platforms": ["slint"],
+      "reason": "Slint callers read this from the element; the web passes it in the slot context."
+    },
+    {
+      "name": "collapsed",
+      "type": "[bool]",
+      "default": null,
+      "description": "Which panels are collapsed.",
+      "platforms": ["slint"],
+      "reason": "Slint callers read this from the element; the web passes it in the slot context."
+    },
+    {
+      "name": "resizing",
+      "type": "bool",
+      "default": null,
+      "description": "True while a handle is dragged.",
+      "platforms": ["slint"],
+      "reason": "Slint callers read this from the element; the web passes it in the slot context."
     }
   ],
   "model": [
@@ -89,14 +135,15 @@
   ],
   "slots": [
     {
-      "name": "panel",
-      "description": "Content of a panel. Context: size, percentage, collapsed, resizing and index.",
-      "kind": "items",
-      "part": "SplitterPanel"
-    },
-    {
-      "name": "handleControl",
-      "description": "Replaces the grip on a handle. Context: collapsed, dragging, active, index, orientation."
+      "name": "content",
+      "description": "Content of the splitter, placed by the caller for each panel. Context: sizes, offsets, percentages and collapsed (one entry per panel, px and percent of the container), resizing while a handle is dragged.",
+      "context": {
+        "sizes": "[length]",
+        "offsets": "[length]",
+        "percentages": "[float]",
+        "collapsed": "[bool]",
+        "resizing": "bool"
+      }
     }
   ],
   "events": [
@@ -158,13 +205,13 @@
       "default": []
     }
   ],
-  "parts": ["SplitterPanel (model)", "Handle (shared drag grip, see Handle)"],
+  "parts": ["Handle"],
   "theme": {
     "slots": ["root", "panel", "handle", "handleControl", "handleIcon", "intersection"],
     "base": {
       "root": "flex w-full h-full overflow-hidden relative select-none",
       "panel": "relative overflow-auto min-w-0 min-h-0 shrink-0 transitioning:transition-[flex-basis,width,height] transitioning:duration-200 transitioning:ease-out",
-      "handle": "relative shrink-0 flex items-center justify-center bg-muted hover:bg-primary/50 selected:bg-primary/60 dragging:bg-primary transition-colors select-none touch-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 z-10",
+      "handle": "shrink-0 flex items-center justify-center bg-muted hover:bg-primary/50 selected:bg-primary/60 dragging:bg-primary transition-colors select-none touch-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 z-10",
       "handleControl": "flex items-center justify-center rounded-sm text-muted/70 hover:text-ink selected:text-ink dragging:text-primary transition-colors z-10",
       "handleIcon": "size-3.5 text-muted/60",
       "intersection": "absolute z-20 hidden pointer-events-none opacity-0 hover:opacity-100 cross:opacity-100 intersecting:block intersecting:pointer-events-auto transition-opacity"
@@ -175,14 +222,14 @@
         "horizontal": {
           "panel": "[flex-basis:var(--rl-panel-size)] [width:var(--rl-panel-size)]",
           "root": "flex-row",
-          "handle": "w-1.5 h-full cursor-col-resize border-x-1 border-default/40",
+          "handle": "absolute top-0 bottom-0 left-[var(--rl-handle-edge)] -translate-x-1/2 w-1.5 h-full cursor-col-resize border-x-1 border-default/40",
           "handleControl": "w-3.5 h-7 -mx-1",
           "intersection": "left-1/2 -translate-x-1/2 w-4 h-4 cursor-move edge-start:top-0 edge-end:bottom-0"
         },
         "vertical": {
           "panel": "[flex-basis:var(--rl-panel-size)] [height:var(--rl-panel-size)]",
           "root": "flex-col",
-          "handle": "h-1.5 w-full cursor-row-resize border-y-1 border-default/40",
+          "handle": "absolute left-0 right-0 top-[var(--rl-handle-edge)] -translate-y-1/2 h-1.5 w-full cursor-row-resize border-y-1 border-default/40",
           "handleControl": "h-3.5 w-7 -my-1",
           "intersection": "top-1/2 -translate-y-1/2 w-4 h-4 cursor-move edge-start:left-0 edge-end:right-0"
         }
@@ -204,16 +251,14 @@
   },
   "seed": {
     "slintProps": [
-      "ratio",
-      "vertical",
-      "min-first",
-      "min-second",
-      "size",
-      "min-size",
-      "max-size",
-      "edge",
+      "panels",
+      "value",
+      "orientation",
+      "keyboard-delta",
+      "action",
+      "handle-icon",
       "accessible-name"
     ],
-    "notes": "Web splitter has collapse and expand; Slint is ratio only.\n\nWeb dashboard panel and resize handle merged here. Slint handle is one Tab stop."
+    "notes": "Layout API on both platforms: the caller places each panel's content from the `content` slot readouts. The Slint sizing, drag, keyboard and collapse maths is the SplitterModel global (rimelight_ui_kit splitter.rs), ported from the web RLSplitter."
   }
 }

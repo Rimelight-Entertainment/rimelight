@@ -32,7 +32,7 @@ export interface ChatProps {
    * Request state of the conversation. `submitted` and `streaming` set `aria-busy`.
    * @default "ready"
    */
-  status?: string | undefined;
+  status?: "ready" | "submitted" | "streaming" | "error" | undefined;
   /**
    * Accessible name for the conversation region.
    * @default "Conversation"

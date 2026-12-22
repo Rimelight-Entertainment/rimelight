@@ -3,7 +3,7 @@
   "category": "input",
   "platforms": {
     "web": true,
-    "slint": false
+    "slint": true
   },
   "excluded": null,
   "files": {
@@ -80,6 +80,12 @@
       "default": null,
       "description": "Element id that describes the thumb.",
       "tsType": "string | undefined"
+    }
+  ],
+  "slots": [
+    {
+      "name": "children",
+      "description": "Content rendered after the area and thumb."
     }
   ],
   "events": [

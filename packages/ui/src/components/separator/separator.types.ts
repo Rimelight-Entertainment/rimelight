@@ -1,6 +1,5 @@
 import type { SlotRenderer } from "../../types";
 import type { InferThemeProps } from "../../resolver";
-import type { RLAvatarProps } from "../avatar/avatar.types";
 import type { RLSeparatorTheme } from "../../themes.generated";
 
 /**
@@ -26,10 +25,10 @@ export type RLSeparatorProps = InferThemeProps<typeof RLSeparatorTheme> & {
   icon?: string | undefined;
 
   /**
-   * Avatar props, or an image URL, rendered in the middle of the separator.
+   * Picture in the middle of the rule, round-cropped.
    * @default undefined
    */
-  avatar?: RLAvatarProps | string | undefined;
+  avatar?: string | undefined;
 
   /**
    * Replaces the avatar with custom JSX.
@@ -71,7 +70,7 @@ export interface SeparatorProps {
    */
   icon?: string | undefined;
   /**
-   * Image URL in the middle of the rule.
+   * Picture in the middle of the rule, round-cropped.
    * @default ""
    */
   avatar?: string | undefined;

@@ -46,6 +46,10 @@ export interface PageStateProps {
    * @default "Try again"
    */
   retryLabel?: string | undefined;
+  /**
+   * Page content for the state, placed by the caller. The web part layout is not written yet.
+   */
+  children?: import("@solidjs/web").JSX.Element | undefined;
   onRetry?: (() => void) | undefined;
 }
 // END GENERATED from spec/components/PageState.json

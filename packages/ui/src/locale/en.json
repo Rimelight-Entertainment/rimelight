@@ -32,7 +32,8 @@
     "input": "Search commands"
   },
   "color-picker": {
-    "label": "Color picker"
+    "label": "Color picker",
+    "hex": "Hex colour"
   },
   "dock": {
     "label": "Toolbar"
@@ -127,7 +128,15 @@
   },
   "sidebar": {
     "toggle": "Toggle sidebar",
-    "collapse": "Collapse sidebar"
+    "collapse": "Collapse sidebar",
+    "back": "Back",
+    "createProject": "Create project",
+    "status": {
+      "ok": "OK",
+      "attention": "Attention",
+      "failed": "Failed",
+      "idle": "Idle"
+    }
   },
   "search": {
     "placeholder": "Search...",
@@ -210,14 +219,26 @@
     "exportCsv": "Export as CSV",
     "exportJson": "Export as JSON",
     "columns": "Columns",
-    "empty": "No data available"
+    "empty": "No data available",
+    "sortBy": "Sort by",
+    "resizeColumn": "Resize column",
+    "expand": "Expand",
+    "collapse": "Collapse",
+    "moreActions": "More actions",
+    "rowActions": "Row actions",
+    "edit": "Edit"
   },
   "toc": {
     "heading": "On this page"
   },
   "tabs": {
     "more": "more",
-    "moreTabs": "More tabs"
+    "moreTabs": "More tabs",
+    "label": "Tabs",
+    "close": "Close tab"
+  },
+  "view-switcher": {
+    "label": "View"
   },
   "theme": {
     "toggle": "Toggle theme",

@@ -3,7 +3,7 @@
   "category": "media",
   "platforms": {
     "web": true,
-    "slint": false
+    "slint": true
   },
   "excluded": null,
   "files": {
@@ -43,7 +43,7 @@
     },
     {
       "name": "artwork",
-      "type": "string",
+      "type": "image",
       "default": null,
       "description": "Album artwork or thumbnail image URL."
     },
@@ -90,7 +90,9 @@
     },
     {
       "name": "progressVariant",
-      "type": "string",
+      "type": {
+        "enum": ["bar", "waveform"]
+      },
       "default": "bar",
       "description": "Progress bar visual variant: 'bar' (standard linear bar) or 'waveform' (soundwave bars).",
       "tsType": "AudioProgressVariant | undefined"
@@ -144,14 +146,14 @@
     },
     {
       "name": "icons",
-      "type": "string",
+      "type": "AudioIconOverrides",
       "default": null,
       "description": "Custom icon overrides for the player control buttons.",
       "tsType": "AudioIconOverrides | undefined"
     },
     {
       "name": "progressColor",
-      "type": "string",
+      "type": "palette",
       "default": null,
       "description": "Color token specifically for the progress bar / waveform (e.g. 'primary', 'success', 'secondary', 'warning')."
     },
@@ -254,6 +256,24 @@
       "type": "size",
       "default": "md",
       "description": ""
+    },
+    {
+      "name": "playing",
+      "type": "bool",
+      "default": false,
+      "description": "Whether playback is running. The engine drives it; play and pause events report changes."
+    },
+    {
+      "name": "currentTime",
+      "type": "float",
+      "default": 0,
+      "description": "Playhead position of the active track, in seconds. The engine drives it."
+    },
+    {
+      "name": "duration",
+      "type": "float",
+      "default": 0,
+      "description": "Length of the active track, in seconds. The engine drives it."
     }
   ],
   "model": [
@@ -372,6 +392,25 @@
           "description": "Bitrate label."
         }
       ]
+    },
+    {
+      "name": "AudioIconOverrides",
+      "fields": [
+        ["play", "string", "", "Play icon, empty keeps the default."],
+        ["pause", "string", "", "Pause icon, empty keeps the default."],
+        ["skipBack", "string", "", "Skip-back icon, empty keeps the default."],
+        ["skipForward", "string", "", "Skip-forward icon, empty keeps the default."],
+        ["prevTrack", "string", "", "Previous-track icon, empty keeps the default."],
+        ["nextTrack", "string", "", "Next-track icon, empty keeps the default."],
+        ["repeat", "string", "", "Repeat-all icon, empty keeps the default."],
+        ["repeatOne", "string", "", "Repeat-one icon, empty keeps the default."],
+        ["repeatOff", "string", "", "Repeat-off icon, empty keeps the default."],
+        ["volumeHigh", "string", "", "High-volume icon, empty keeps the default."],
+        ["volumeLow", "string", "", "Low-volume icon, empty keeps the default."],
+        ["volumeMuted", "string", "", "Muted icon, empty keeps the default."],
+        ["download", "string", "", "Download icon, empty keeps the default."],
+        ["externalLink", "string", "", "External-link icon, empty keeps the default."]
+      ]
     }
   ],
   "slots": [
@@ -463,6 +502,36 @@
         }
       ],
       "description": "Called when the repeat mode is cycled."
+    },
+    {
+      "name": "seek",
+      "args": [
+        {
+          "name": "time",
+          "type": "number"
+        }
+      ],
+      "description": "Called when the user moves the playhead to a time, in seconds."
+    },
+    {
+      "name": "download",
+      "args": [
+        {
+          "name": "src",
+          "type": "string"
+        }
+      ],
+      "description": "Called by the download button with the active track's source."
+    },
+    {
+      "name": "openExternal",
+      "args": [
+        {
+          "name": "href",
+          "type": "string"
+        }
+      ],
+      "description": "Called by the external-link button with the link to open."
     }
   ],
   "controlled": [

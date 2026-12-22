@@ -59,5 +59,9 @@ export interface MeterProps {
    * @default ""
    */
   ui?: import("../../types").ThemeUI | undefined;
+  /**
+   * Content rendered after the meter bar.
+   */
+  children?: import("@solidjs/web").JSX.Element | undefined;
 }
 // END GENERATED from spec/components/Meter.json

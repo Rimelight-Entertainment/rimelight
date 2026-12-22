@@ -11,16 +11,19 @@ import {
   type ThemePreference,
 } from "../../theme";
 
-const OMIT_KEYS = ["mode", "onUpdateValue", "color", "size"] as const;
+const OMIT_KEYS = ["mode", "value", "onUpdateValue", "color", "size"] as const;
 
 export const RLThemeSelector: Component<RLThemeSelectorProps> = (props) => {
   const { Tag, children, classes, rest, theme } = RLThemeSelectorTheme.setup(props, {
     omit: OMIT_KEYS,
   });
 
-  const [currentPreference, setCurrentPreference] = createSignal<ThemePreference>(
+  // Controlled by `value` when given; otherwise the selector keeps the choice itself.
+  const [internalPreference, setInternalPreference] = createSignal<ThemePreference>(
     getThemePreference() ?? "system",
   );
+  const currentPreference = (): ThemePreference => props.value ?? internalPreference();
+  const setCurrentPreference = (next: ThemePreference) => setInternalPreference(next);
 
   const themeItems = () => [
     { label: uiT("theme.system"), value: "system", icon: "laptop" },

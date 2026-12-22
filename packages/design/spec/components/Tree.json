@@ -3,7 +3,7 @@
   "category": "navigation",
   "platforms": {
     "web": true,
-    "slint": false
+    "slint": true
   },
   "excluded": null,
   "files": {
@@ -45,6 +45,18 @@
       "type": "[string]",
       "default": [],
       "description": "Chosen node ids when `multiple` is on (controlled: bind with `updateSelected`)."
+    },
+    {
+      "name": "dropTarget",
+      "type": "string",
+      "default": "",
+      "description": "The node a drag is over. Drawn as chosen. Empty means none. The caller sets it while a drag is over the tree."
+    },
+    {
+      "name": "accessibleName",
+      "type": "string",
+      "default": "",
+      "description": "Accessible name of the tree (aria-label on the root)."
     },
     {
       "name": "itemClass",
@@ -132,9 +144,19 @@
           "description": "Picture of the Avatar (see `avatar`)."
         },
         {
+          "name": "avatarImage",
+          "type": "image",
+          "description": "Slint only: a picture already in memory, drawn by the Avatar when `avatarSrc` is empty (the org chart's photos). Web uses `avatarSrc`."
+        },
+        {
           "name": "detail",
           "type": "string",
           "description": "A muted note at the row's right edge (a count, say). Empty draws none."
+        },
+        {
+          "name": "hasChildren",
+          "type": "bool",
+          "description": "The node has children even when they are not in the list (a folder whose subfolders are not loaded yet). Draws the chevron. Listed children draw it too."
         },
         {
           "name": "depth",

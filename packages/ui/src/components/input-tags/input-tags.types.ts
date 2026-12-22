@@ -98,6 +98,10 @@ export interface InputTagsProps {
    */
   ariaLabel?: string | undefined;
   /**
+   * Shown in place of the tags while there are none.
+   */
+  children?: import("@solidjs/web").JSX.Element | undefined;
+  /**
    * Fires when the user adds a tag.
    */
   onAdd?: ((tag: string) => void) | undefined;

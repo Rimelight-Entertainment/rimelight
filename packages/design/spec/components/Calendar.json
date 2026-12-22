@@ -3,7 +3,7 @@
   "category": "input",
   "platforms": {
     "web": true,
-    "slint": false
+    "slint": true
   },
   "excluded": null,
   "files": {
@@ -52,7 +52,13 @@
       "name": "multiple",
       "type": "bool",
       "default": false,
-      "description": "Select several dates."
+      "description": "Select several dates. The picked dates are in `values`."
+    },
+    {
+      "name": "values",
+      "type": "[date]",
+      "default": [],
+      "description": "Picked dates when `multiple` is on. A click on a date adds it or takes it out. Controlled with `updateValues`."
     },
     {
       "name": "preventDeselect",
@@ -287,6 +293,16 @@
       "description": "Selection changed."
     },
     {
+      "name": "updateValues",
+      "args": [
+        {
+          "name": "values",
+          "type": "[date]"
+        }
+      ],
+      "description": "The multiple selection changed."
+    },
+    {
       "name": "rangeChange",
       "args": [
         {
@@ -316,6 +332,11 @@
       "prop": "value",
       "event": "updateValue",
       "default": ""
+    },
+    {
+      "prop": "values",
+      "event": "updateValues",
+      "default": []
     },
     {
       "prop": "placeholder",

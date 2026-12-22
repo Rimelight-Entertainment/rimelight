@@ -47,6 +47,15 @@ export type RLCalendarProps = Omit<
    */
   onUpdateValue?: (value: CalendarModelValue | undefined) => void;
   /**
+   * Picked dates when `multiple` is on. A click on a date adds it or takes it out. Controlled with `updateValues`.
+   * @default []
+   */
+  values?: Date[];
+  /**
+   * The multiple selection changed.
+   */
+  onUpdateValues?: (values: Date[]) => void;
+  /**
    * Month/year shown in the calendar. Providing it makes the placeholder controlled.
    * @default undefined
    */
@@ -280,10 +289,15 @@ export interface CalendarProps {
    */
   range?: boolean | undefined;
   /**
-   * Select several dates.
+   * Select several dates. The picked dates are in `values`.
    * @default false
    */
   multiple?: boolean | undefined;
+  /**
+   * Picked dates when `multiple` is on. A click on a date adds it or takes it out. Controlled with `updateValues`.
+   * @default []
+   */
+  values?: string[] | undefined;
   /**
    * A click on the selected date keeps it.
    * @default false
@@ -456,6 +470,10 @@ export interface CalendarProps {
    * Selection changed.
    */
   onUpdateValue?: ((value: string) => void) | undefined;
+  /**
+   * The multiple selection changed.
+   */
+  onUpdateValues?: ((values: string[]) => void) | undefined;
   /**
    * A complete range was picked.
    */

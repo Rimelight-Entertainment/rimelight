@@ -3,7 +3,7 @@
   "category": "shell",
   "platforms": {
     "web": true,
-    "slint": false
+    "slint": true
   },
   "excluded": null,
   "files": {
@@ -31,18 +31,16 @@
     },
     {
       "name": "kbds",
-      "type": "string",
+      "type": "[string]",
       "default": null,
       "description": "Keyboard shortcut hints. A `\"meta\"` key renders as ⌘.",
       "tsType": "Array<string | { value: string }>"
     },
     {
       "name": "collapsed",
-      "type": {
-        "enum": ["true"]
-      },
+      "type": "bool",
       "default": false,
-      "description": ""
+      "description": "Collapses the button to its icon."
     }
   ],
   "slots": [
@@ -51,7 +49,13 @@
       "description": "Replaces the default keyboard shortcut hints."
     }
   ],
-  "events": null,
+  "events": [
+    {
+      "name": "click",
+      "args": [],
+      "description": "Fires when the button is activated. The app sets the search's `open` value from it."
+    }
+  ],
   "controlled": null,
   "parts": null,
   "theme": {

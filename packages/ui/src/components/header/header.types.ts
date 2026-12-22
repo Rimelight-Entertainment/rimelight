@@ -99,6 +99,11 @@ export interface HeaderProps {
    */
   layerType?: "header" | "banner" | undefined;
   /**
+   * Extra classes on the root element.
+   * @default ""
+   */
+  class?: import("../../types").ClassValue | undefined;
+  /**
    * Content rendered in the leading area.
    */
   leadingSlot?: import("@solidjs/web").JSX.Element | undefined;

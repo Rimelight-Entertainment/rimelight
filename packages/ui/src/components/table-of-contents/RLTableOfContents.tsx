@@ -5,7 +5,16 @@ import { RLIcon } from "../icon/RLIcon";
 import { RLLink } from "../link/RLLink";
 import { uiT } from "../../locale";
 
-const OMIT_KEYS = ["headings", "tableOfContents", "collapsible", "ref"] as const;
+const OMIT_KEYS = [
+  "headings",
+  "tableOfContents",
+  "collapsible",
+  "minHeadingLevel",
+  "maxHeadingLevel",
+  "activeSlug",
+  "onSelected",
+  "ref",
+] as const;
 
 export const RLTableOfContents: Component<RLTableOfContentsProps> = (props) => {
   const { Tag, classes, rest, theme } = RLTableOfContentsTheme.setup(props, {
@@ -26,10 +35,13 @@ export const RLTableOfContents: Component<RLTableOfContentsProps> = (props) => {
   const filteredHeadings = createMemo(() => {
     const config = props.tableOfContents;
     if (config === false) return [];
-    const min = config?.minHeadingLevel ?? 2;
-    const max = config?.maxHeadingLevel ?? 3;
+    const min = config?.minHeadingLevel ?? props.minHeadingLevel ?? 2;
+    const max = config?.maxHeadingLevel ?? props.maxHeadingLevel ?? 3;
     return props.headings.filter((h) => h.depth >= min && h.depth <= max);
   });
+
+  // The app's active slug wins; otherwise the heading the scroll position finds.
+  const currentSlug = () => (props.activeSlug ? props.activeSlug : activeId());
 
   onSettled(() => {
     if (props.collapsible === true || !rootRef) return;
@@ -86,7 +98,8 @@ export const RLTableOfContents: Component<RLTableOfContentsProps> = (props) => {
                         class={classes().link}
                         data-slot="link"
                         data-depth={heading.depth}
-                        aria-current={activeId() === heading.slug ? "location" : undefined}
+                        aria-current={currentSlug() === heading.slug ? "location" : undefined}
+                        onClick={() => props.onSelected?.(heading.slug)}
                       >
                         <span class={classes().linkText} data-slot="link-text">
                           {heading.text}
@@ -150,6 +163,7 @@ export const RLTableOfContents: Component<RLTableOfContentsProps> = (props) => {
                       onClick={() => {
                         if (detailsRef) detailsRef.open = false;
                         setOpen(false);
+                        props.onSelected?.(heading.slug);
                       }}
                     >
                       {heading.text}

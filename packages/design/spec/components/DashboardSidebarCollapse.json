@@ -3,7 +3,7 @@
   "category": "shell",
   "platforms": {
     "web": true,
-    "slint": false
+    "slint": true
   },
   "excluded": null,
   "files": {
@@ -21,6 +21,12 @@
       "type": "icon",
       "default": "panel-left",
       "description": "Icon name shown on the collapse button."
+    },
+    {
+      "name": "collapsed",
+      "type": "bool",
+      "default": false,
+      "description": "Whether the sidebar is collapsed. Shows the expand icon instead of `icon`. Web reads it from the sidebar's state."
     }
   ],
   "slots": [
@@ -29,7 +35,13 @@
       "description": "Content of the component."
     }
   ],
-  "events": null,
+  "events": [
+    {
+      "name": "click",
+      "args": [],
+      "description": "Fires when the button is activated. The app sets the sidebar's `collapsed` value from it."
+    }
+  ],
   "controlled": null,
   "parts": null,
   "theme": {

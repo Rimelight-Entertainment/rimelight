@@ -133,10 +133,14 @@ const ApiRows: Component<{ rows: ApiRow[]; columns: ("type" | "default")[] }> = 
   <RLTable
     data={p.rows}
     columns={[
-      { accessorKey: "name", header: "Name" },
-      ...(p.columns.includes("type") ? [{ accessorKey: "type", header: "Type" }] : []),
-      ...(p.columns.includes("default") ? [{ accessorKey: "default", header: "Default" }] : []),
-      { accessorKey: "description", header: "Description" },
+      { id: "name", field: "name", header: "Name", sortable: true },
+      ...(p.columns.includes("type")
+        ? [{ id: "type", field: "type", header: "Type", sortable: true }]
+        : []),
+      ...(p.columns.includes("default")
+        ? [{ id: "default", field: "default", header: "Default", sortable: true }]
+        : []),
+      { id: "description", field: "description", header: "Description", sortable: true },
     ]}
   />
 );
@@ -161,8 +165,8 @@ const ThemeConfig: Component<{ theme: ApiTheme | undefined }> = (props) => {
               <RLTable
                 data={theme().base}
                 columns={[
-                  { accessorKey: "slot", header: "Slot" },
-                  { accessorKey: "classes", header: "Classes" },
+                  { id: "slot", field: "slot", header: "Slot", sortable: true },
+                  { id: "classes", field: "classes", header: "Classes", sortable: true },
                 ]}
               />
             </Show>
@@ -173,9 +177,9 @@ const ThemeConfig: Component<{ theme: ApiTheme | undefined }> = (props) => {
                   <RLTable
                     data={variant.values}
                     columns={[
-                      { accessorKey: "value", header: "Value" },
-                      { accessorKey: "slot", header: "Slot" },
-                      { accessorKey: "classes", header: "Classes" },
+                      { id: "value", field: "value", header: "Value", sortable: true },
+                      { id: "slot", field: "slot", header: "Slot", sortable: true },
+                      { id: "classes", field: "classes", header: "Classes", sortable: true },
                     ]}
                   />
                 </div>
@@ -186,9 +190,9 @@ const ThemeConfig: Component<{ theme: ApiTheme | undefined }> = (props) => {
               <RLTable
                 data={theme().compound}
                 columns={[
-                  { accessorKey: "when", header: "When" },
-                  { accessorKey: "slot", header: "Slot" },
-                  { accessorKey: "classes", header: "Classes" },
+                  { id: "when", field: "when", header: "When", sortable: true },
+                  { id: "slot", field: "slot", header: "Slot", sortable: true },
+                  { id: "classes", field: "classes", header: "Classes", sortable: true },
                 ]}
               />
             </Show>
@@ -197,8 +201,8 @@ const ThemeConfig: Component<{ theme: ApiTheme | undefined }> = (props) => {
               <RLTable
                 data={theme().defaults}
                 columns={[
-                  { accessorKey: "name", header: "Variant" },
-                  { accessorKey: "value", header: "Value" },
+                  { id: "name", field: "name", header: "Variant", sortable: true },
+                  { id: "value", field: "value", header: "Value", sortable: true },
                 ]}
               />
             </Show>

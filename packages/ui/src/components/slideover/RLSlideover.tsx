@@ -1,6 +1,6 @@
 import type { RLSlideoverProps } from "./slideover.types";
 import { RLSlideoverTheme } from "../../themes.generated";
-import { createEffect, createMemo, onSettled, Show, type Component } from "solid-js";
+import { createEffect, createMemo, For, onSettled, Show, type Component } from "solid-js";
 import { Portal } from "@solidjs/web";
 import { RLIcon } from "../icon/RLIcon";
 import { RLButton } from "../button/RLButton";
@@ -17,6 +17,13 @@ const OMIT_KEYS = [
   "unmountOnHide",
   "onUpdateOpen",
   "portal",
+  "ariaLabel",
+  "actions",
+  "onActionClicked",
+  "hostHeight",
+  "hostWidth",
+  "childOpen",
+  "onBackToChild",
 ] as const;
 
 export const RLSlideover: Component<RLSlideoverProps> = (props) => {
@@ -85,7 +92,7 @@ export const RLSlideover: Component<RLSlideoverProps> = (props) => {
               class={classes().close}
               data-slot="close"
               type="button"
-              aria-label={uiT("slideover.close")}
+              aria-label={props.ariaLabel || uiT("slideover.close")}
               onClick={dismiss}
             >
               <RLIcon name="x" class={classes().closeIcon} />
@@ -110,9 +117,25 @@ export const RLSlideover: Component<RLSlideoverProps> = (props) => {
             {children()}
           </div>
 
-          <Show when={footerNode()}>
+          <Show when={footerNode() || (props.actions ?? []).length > 0}>
             <div class={classes().footer} data-slot="footer">
               {footerNode()}
+              <Show when={(props.actions ?? []).length > 0}>
+                <div data-slot="actions" class={classes().actions}>
+                  <For each={props.actions ?? []}>
+                    {(action, index) => (
+                      <RLButton
+                        type="button"
+                        variant={action.variant ?? "solid"}
+                        data-slot="action"
+                        onClick={() => props.onActionClicked?.(index())}
+                      >
+                        {action.text}
+                      </RLButton>
+                    )}
+                  </For>
+                </div>
+              </Show>
             </div>
           </Show>
         </div>

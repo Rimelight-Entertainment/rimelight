@@ -291,6 +291,11 @@ export interface CheckboxProps {
    */
   ui?: import("../../types").ThemeUI | undefined;
   /**
+   * True while the component holds keyboard focus.
+   * @default false
+   */
+  hasFocus?: boolean | undefined;
+  /**
    * Custom label content. Replaces `label`.
    */
   labelSlot?: import("@solidjs/web").JSX.Element | undefined;

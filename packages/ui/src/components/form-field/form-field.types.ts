@@ -97,6 +97,11 @@ export interface FormFieldProps {
    */
   ui?: import("../../types").ThemeUI | undefined;
   /**
+   * Slint only, an output. True while `error` is set; the caller ORs it with its own flag for the child control (`invalid: field.invalid || own-flag`).
+   * @default false
+   */
+  invalid?: boolean | undefined;
+  /**
    * The control.
    */
   children?: import("@solidjs/web").JSX.Element | undefined;

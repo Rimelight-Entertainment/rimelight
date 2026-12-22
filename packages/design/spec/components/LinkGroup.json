@@ -3,7 +3,7 @@
   "category": "navigation",
   "platforms": {
     "web": true,
-    "slint": false
+    "slint": true
   },
   "excluded": null,
   "files": {
@@ -42,10 +42,69 @@
     },
     {
       "name": "links",
-      "type": "string",
+      "type": "[LinkGroupLink]",
       "default": null,
       "description": "The links in the group. Each entry takes the full `RLLink` props.",
       "tsType": "RLLinkProps | RLLinkProps[] | undefined"
+    }
+  ],
+  "model": [
+    {
+      "name": "LinkGroupLink",
+      "fields": [
+        {
+          "name": "label",
+          "type": "string",
+          "default": "",
+          "description": "Visible text of the link."
+        },
+        { "name": "href", "type": "string", "default": "", "description": "Target URL." },
+        { "name": "target", "type": "string", "default": "", "description": "Link target window." },
+        {
+          "name": "external",
+          "type": "bool",
+          "default": false,
+          "description": "Opens outside the app."
+        },
+        { "name": "rel", "type": "string", "default": "", "description": "Link relation." },
+        {
+          "name": "leadingIcon",
+          "type": "icon",
+          "default": "",
+          "description": "Icon before the label."
+        },
+        {
+          "name": "trailingIcon",
+          "type": "icon",
+          "default": "",
+          "description": "Icon after the label."
+        },
+        {
+          "name": "current",
+          "type": "bool",
+          "default": false,
+          "description": "Marks the current page."
+        },
+        {
+          "name": "active",
+          "type": "bool",
+          "default": false,
+          "description": "Marks the active link."
+        },
+        { "name": "disabled", "type": "bool", "default": false, "description": "Not clickable." },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "default": "",
+          "description": "Accessible name of the link."
+        }
+      ]
+    }
+  ],
+  "slots": [
+    {
+      "name": "children",
+      "description": "Replaces the link list when set."
     }
   ],
   "events": null,

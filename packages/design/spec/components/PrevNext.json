@@ -3,7 +3,7 @@
   "category": "navigation",
   "platforms": {
     "web": true,
-    "slint": false
+    "slint": true
   },
   "excluded": null,
   "files": {
@@ -23,6 +23,15 @@
       "description": "Extra classes on the root element."
     }
   ],
+  "slots": [
+    {
+      "name": "children",
+      "description": "Content rendered inside the pager. The web part layout is not written yet."
+    }
+  ],
+  "events": null,
+  "controlled": null,
+  "parts": null,
   "theme": {
     "slots": ["root"]
   },

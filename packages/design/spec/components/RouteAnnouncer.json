@@ -39,6 +39,12 @@
       "description": ""
     }
   ],
+  "slots": [
+    {
+      "name": "children",
+      "description": "Content rendered after the loading indicator."
+    }
+  ],
   "events": null,
   "controlled": null,
   "parts": null,

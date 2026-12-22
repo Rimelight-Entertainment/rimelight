@@ -22,6 +22,18 @@ export type RLLogoProps = Omit<InferThemeProps<typeof RLLogoTheme>, "as"> & {
    */
   src?: string;
   /**
+   * Image URL shown in light colour mode when `mode` is unset. Overrides the set's light asset.
+   *
+   * @default undefined
+   */
+  lightSrc?: string;
+  /**
+   * Image URL shown in dark colour mode when `mode` is unset. Overrides the set's dark asset.
+   *
+   * @default undefined
+   */
+  darkSrc?: string;
+  /**
    * Alt text for the logo image. Also used as the root `aria-label`.
    *
    * @default ""
@@ -58,6 +70,16 @@ export interface LogoProps {
    */
   src?: string | undefined;
   /**
+   * Image URL shown in light colour mode when `mode` is unset. Overrides the set's light asset.
+   * @default null
+   */
+  lightSrc?: string | undefined;
+  /**
+   * Image URL shown in dark colour mode when `mode` is unset. Overrides the set's dark asset.
+   * @default null
+   */
+  darkSrc?: string | undefined;
+  /**
    * Alt text for the logo image. Also used as the root accessible name.
    * @default ""
    */
@@ -67,5 +89,9 @@ export interface LogoProps {
    * @default "/"
    */
   href?: string | undefined;
+  /**
+   * Logomark content, shown when no logo source is set.
+   */
+  children?: import("@solidjs/web").JSX.Element | undefined;
 }
 // END GENERATED from spec/components/Logo.json

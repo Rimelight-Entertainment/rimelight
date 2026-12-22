@@ -85,7 +85,7 @@ export type RLLayoutGridProps = InferThemeProps<typeof RLLayoutGridTheme> & {
    *
    * @default "1440px"
    */
-  maxWidth?: string;
+  containerMaxWidth?: string;
   /**
    * Maximum width of the inner (content) region in px, or a value containing `vw`.
    *
@@ -181,7 +181,7 @@ export interface GridMetricsInput {
   gutter: readonly number[];
   /** Margin in rem per breakpoint, indexed base..xl. */
   margin: readonly number[];
-  maxWidth: string;
+  containerMaxWidth: string;
   innerMaxWidth: string;
   grid: GridLine;
   inner: GridLine;
@@ -197,7 +197,7 @@ export interface GridMetrics {
   gutterPx: number;
   marginPx: number;
   colWidth: number;
-  maxWidth: string;
+  containerMaxWidth: string;
   totalCols: number;
   innerColumns: GridColumnStyle[];
   outerColumns: GridColumnStyle[];
@@ -258,12 +258,12 @@ export interface LayoutGridProps {
    * Gutter between columns in rem, one value per breakpoint or a single value for all.
    * @default null
    */
-  gutter?: string | undefined;
+  gutter?: number[] | undefined;
   /**
    * Outer margin in rem, one value per breakpoint or a single value for all.
    * @default null
    */
-  margin?: string | undefined;
+  margin?: number[] | undefined;
   /**
    * Color of the main column guides.
    * @default "var(--rl-error-500)"
@@ -278,7 +278,7 @@ export interface LayoutGridProps {
    * Maximum width of the main container in px, or a value containing `vw`.
    * @default "1440px"
    */
-  maxWidth?: number | undefined;
+  containerMaxWidth?: number | undefined;
   /**
    * Maximum width of the inner (content) region in px, or a value containing `vw`.
    * @default "768px"
@@ -339,5 +339,10 @@ export interface LayoutGridProps {
    * @default true
    */
   devOnly?: boolean | undefined;
+  /**
+   * Whether the overlay is drawn. Starts hidden. Read and set by the app, which keeps the remembered choice.
+   * @default false
+   */
+  overlayVisible?: boolean | undefined;
 }
 // END GENERATED from spec/components/LayoutGrid.json

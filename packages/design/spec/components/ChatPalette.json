@@ -3,7 +3,7 @@
   "category": "chat",
   "platforms": {
     "web": true,
-    "slint": false
+    "slint": true
   },
   "excluded": null,
   "files": {

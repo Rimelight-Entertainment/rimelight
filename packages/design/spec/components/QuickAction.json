@@ -2,7 +2,7 @@
   "name": "QuickAction",
   "category": "action",
   "platforms": {
-    "web": false,
+    "web": true,
     "slint": true
   },
   "excluded": null,
@@ -32,6 +32,54 @@
       "type": "int",
       "default": 0,
       "description": "Each change opens the menu (AppShell raises it for the Ctrl+Alt+N shortcut). Opening an open menu changes nothing."
+    },
+    {
+      "name": "menuOpen",
+      "type": "bool",
+      "default": false,
+      "description": "True while the menu is shown. Read-only.",
+      "platforms": ["slint"],
+      "reason": "Slint-only read state: the shell reads whether the quick menu is open."
+    },
+    {
+      "name": "tooltipShown",
+      "type": "bool",
+      "default": false,
+      "description": "True while the tooltip is shown. Read-only.",
+      "platforms": ["slint"],
+      "reason": "Slint-only read state: the shell and the tests read whether the tooltip is shown; Slint has no DOM to read it from."
+    },
+    {
+      "name": "testX",
+      "type": "length",
+      "default": 0,
+      "description": "Window x of the trigger, px. Read-only, for the layout tests.",
+      "platforms": ["slint"],
+      "reason": "Slint-only read state: the layout tests place the menu from the trigger's window position; Slint has no element refs to read it from."
+    },
+    {
+      "name": "testY",
+      "type": "length",
+      "default": 0,
+      "description": "Window y of the trigger, px. Read-only, for the layout tests.",
+      "platforms": ["slint"],
+      "reason": "Slint-only read state: the layout tests place the menu from the trigger's window position; Slint has no element refs to read it from."
+    },
+    {
+      "name": "testW",
+      "type": "length",
+      "default": null,
+      "description": "Width of the trigger, px. Read-only, for the layout tests.",
+      "platforms": ["slint"],
+      "reason": "Slint-only read state: the layout tests read the trigger's size; Slint has no element refs to read it from."
+    },
+    {
+      "name": "testH",
+      "type": "length",
+      "default": null,
+      "description": "Height of the trigger, px. Read-only, for the layout tests.",
+      "platforms": ["slint"],
+      "reason": "Slint-only read state: the layout tests read the trigger's size; Slint has no element refs to read it from."
     }
   ],
   "model": [
@@ -83,6 +131,12 @@
       ]
     }
   ],
+  "slots": [
+    {
+      "name": "children",
+      "description": "Content placed by the caller inside the quick action."
+    }
+  ],
   "events": [
     {
       "name": "itemPicked",
@@ -98,7 +152,19 @@
   "controlled": null,
   "parts": null,
   "theme": {
-    "slots": ["root"]
+    "compoundVariants": [],
+    "defaultVariants": {},
+    "slots": ["root", "panel", "category", "item", "itemLabel", "hint", "empty"],
+    "base": {
+      "root": "relative inline-block",
+      "panel": "absolute left-0 top-full z-50 mt-1 max-h-96 w-80 overflow-auto rounded-lg bg-elevated p-1 shadow-lg ring ring-inset ring-accented",
+      "category": "px-2 pb-1 pt-2 text-xs font-medium uppercase text-muted",
+      "item": "flex w-full items-center justify-between gap-2 rounded-md px-2 py-1.5 text-left text-sm text-default hover:bg-muted focus-visible:ring-2 focus-visible:ring-tone outline-none disabled:opacity-50 disabled:cursor-not-allowed",
+      "itemLabel": "truncate",
+      "hint": "text-xs text-muted",
+      "empty": "px-2 py-3 text-sm text-muted"
+    },
+    "variants": {}
   },
   "seed": {
     "slintProps": ["categories", "item-count", "open-request"],

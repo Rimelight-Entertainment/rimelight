@@ -8,8 +8,10 @@ export interface NavigationMenuPanelContext {
   index: number;
 }
 
-export interface NavigationMenuItemContext extends NavigationMenuPanelContext {
-  active: boolean;
+/** Context of the `itemsSlot`: the items in order (a child names its group in `parent`) and the orientation. */
+export interface NavigationMenuItemsContext {
+  items: NavigationMenuItem[];
+  orientation: "horizontal" | "vertical";
 }
 
 export type NavigationMenuPanelRenderer = (context: NavigationMenuPanelContext) => JSX.Element;
@@ -29,9 +31,9 @@ export type RLNavigationMenuProps = InferThemeProps<typeof RLNavigationMenuTheme
    */
   panelSlot?: SlotRenderer<{ item: NavigationMenuItem; index: number }>;
   /**
-   * Custom item renderer. Replaces the link or trigger of an item.
+   * Draws the top-level items in place of the built-in links and triggers. Context: items and orientation.
    */
-  itemSlot?: SlotRenderer<NavigationMenuItemContext>;
+  itemsSlot?: SlotRenderer<NavigationMenuItemsContext>;
 };
 
 // BEGIN GENERATED from spec/components/NavigationMenu.json (packages/design/generate.ts). Do not edit.
@@ -57,13 +59,19 @@ export interface NavigationMenuProps {
    */
   localize?: boolean | undefined;
   /**
+   * Draws the top-level items in place of the built-in links and groups. Context: items (a child names its group in parent) and orientation. Draw a group's panel in the slot with Popover (its @children) on Slint, or with the panel slot on web.
+   */
+  itemsSlot?: (ctx: {
+    items: NavigationMenuItem[];
+    orientation: string;
+  }) => import("@solidjs/web").JSX.Element;
+  /**
    * Mega-menu panel for an item. Context: the item and its index. Shown when the item has children or a panel key.
    */
-  panelSlot?: ((item: NavigationMenuItem) => import("@solidjs/web").JSX.Element) | undefined;
-  /**
-   * Replaces the link or trigger of an item. Context: the item, its index and active.
-   */
-  itemSlot?: ((item: NavigationMenuItem) => import("@solidjs/web").JSX.Element) | undefined;
+  panelSlot?: (ctx: {
+    item: NavigationMenuItem;
+    index: number;
+  }) => import("@solidjs/web").JSX.Element;
   /**
    * A link was chosen.
    */

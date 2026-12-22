@@ -3,7 +3,7 @@
   "category": "marketing",
   "platforms": {
     "web": true,
-    "slint": false
+    "slint": true
   },
   "excluded": null,
   "files": {
@@ -34,13 +34,13 @@
     },
     {
       "name": "highlightColor",
-      "type": "string",
+      "type": "color",
       "default": "currentColor",
       "description": "Fill color for directly highlighted buttons."
     },
     {
       "name": "backgroundColor",
-      "type": "string",
+      "type": "color",
       "default": "transparent",
       "description": "Background color rendered behind the gamepad body."
     }
@@ -71,6 +71,7 @@
       ]
     }
   ],
+  "slots": null,
   "events": null,
   "controlled": null,
   "parts": null,

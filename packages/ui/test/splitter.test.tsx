@@ -3,10 +3,10 @@ import { renderToString } from "@solidjs/web";
 import {
   RLSplitter,
   inferFallbackTotalPx,
-  isPanelItem,
   resolveConstraintPx,
   resolveValuePx,
 } from "../src/components/splitter/RLSplitter";
+import type { SplitterContentContext } from "../src/components/splitter/splitter.types";
 import { cleanHtml } from "./utils/normalize";
 import { mountComponent } from "./utils/browser-render";
 
@@ -30,15 +30,32 @@ describe("RLSplitter Component Test Suite", () => {
     });
   });
 
+  // The Splitter places no content. These draw each panel's layout values, as a caller would.
+  const panels =
+    (...labels: string[]) =>
+    (ctx: SplitterContentContext) =>
+      labels.map((label, index) => (
+        <div
+          data-test-panel={index}
+          data-size={ctx.percentages[index]}
+          data-collapsed={ctx.collapsed[index] ? "" : undefined}
+        >
+          {label}
+        </div>
+      ));
+
+  const sizes = (container: Element) =>
+    Array.from(container.querySelectorAll("[data-test-panel]"), (panel) =>
+      Math.round(Number(panel.getAttribute("data-size"))),
+    );
+
   describe("Structure, Anatomy & Slots", () => {
-    it("renders root, panel, handle, handle-control, and intersection slots", () => {
+    it("renders root, handle, handle-control, intersection and the caller's content", () => {
       const html = render(() => (
         <RLSplitter
           value={["30%", "70%"]}
-          panels={[
-            { min: "20%", children: <div>Sidebar</div> },
-            { min: "30%", children: <div>Content</div> },
-          ]}
+          panels={[{ min: "20%" }, { min: "30%" }]}
+          contentSlot={panels("Sidebar", "Content")}
         />
       ));
 
@@ -46,7 +63,6 @@ describe("RLSplitter Component Test Suite", () => {
       const root = slotTag(html, "root");
       expect(root).not.toBe("");
       expect(root).toContain("data-resizable-root");
-      expect(slotTag(html, "panel")).not.toBe("");
       expect(slotTag(html, "handle")).not.toBe("");
       expect(slotTag(html, "handle-control")).not.toBe("");
       expect(slotTag(html, "intersection")).not.toBe("");
@@ -57,24 +73,14 @@ describe("RLSplitter Component Test Suite", () => {
     });
 
     it("renders polymorphic root element via as prop", () => {
-      const html = render(() => (
-        <RLSplitter as="section">
-          <div>Left</div>
-          <div>Right</div>
-        </RLSplitter>
-      ));
+      const html = render(() => <RLSplitter as="section" panels={[{}, {}]} />);
       expect(html).toMatch(/^<section/);
     });
 
-    it("pairs declarative panel constraints with children fallback", () => {
+    it("puts the panel constraints on the handle", () => {
       const html = render(() => (
-        <RLSplitter value={["32%", "68%"]} panels={[{ min: "25%", max: "45%" }, { min: "35%" }]}>
-          <div>Inspector</div>
-          <div>Viewport</div>
-        </RLSplitter>
+        <RLSplitter value={["32%", "68%"]} panels={[{ min: "25%", max: "45%" }, { min: "35%" }]} />
       ));
-      expect(html).toContain("Inspector");
-      expect(html).toContain("Viewport");
       const handle = slotTag(html, "handle");
       expect(attr(handle, "aria-valuenow")).toBe("32");
       expect(attr(handle, "aria-valuemin")).toBe("25");
@@ -83,48 +89,35 @@ describe("RLSplitter Component Test Suite", () => {
   });
 
   describe("Sizing & Normalization", () => {
-    it("normalizes percentage value and sets flex-basis on panels", () => {
+    it("reports percentage values to the content slot", () => {
       const container = mountComponent(() => (
-        <RLSplitter value={["30%", "70%"]} panels={[{ children: "A" }, { children: "B" }]} />
+        <RLSplitter value={["30%", "70%"]} panels={[{}, {}]} contentSlot={panels("A", "B")} />
       ));
-      const panels = container.querySelectorAll('[data-slot="panel"]');
-      expect(panels.length).toBe(2);
-      expect(panels[0]?.getAttribute("style")).toContain("30%");
-      expect(panels[1]?.getAttribute("style")).toContain("70%");
+      expect(sizes(container)).toEqual([30, 70]);
     });
 
     it("normalizes pixel value array and clamps to min and max constraints", () => {
       const container = mountComponent(() => (
         <RLSplitter
           value={[100, 700]}
-          panels={[
-            { min: 200, children: "Logs" },
-            { min: 150, children: "Output" },
-          ]}
+          panels={[{ min: 200 }, { min: 150 }]}
+          contentSlot={panels("Logs", "Output")}
         />
       ));
-      const panels = container.querySelectorAll('[data-slot="panel"]');
-      expect(panels.length).toBe(2);
       // 100 clamped up to 200 out of 800 total => 25% and 75%
-      expect(panels[0]?.getAttribute("style")).toContain("25%");
-      expect(panels[1]?.getAttribute("style")).toContain("75%");
+      expect(sizes(container)).toEqual([25, 75]);
     });
 
     it("supports multi-column layouts with 3 or more panels", () => {
       const container = mountComponent(() => (
         <RLSplitter
           value={["20%", "35%", "45%"]}
-          panels={[
-            { min: "15%", children: "Mailboxes" },
-            { min: "25%", children: "Threads" },
-            { min: "30%", children: "Reading Pane" },
-          ]}
+          panels={[{ min: "15%" }, { min: "25%" }, { min: "30%" }]}
+          contentSlot={panels("Mailboxes", "Threads", "Reading Pane")}
         />
       ));
-      const panels = container.querySelectorAll('[data-slot="panel"]');
-      const handles = container.querySelectorAll('[data-slot="handle"]');
-      expect(panels.length).toBe(3);
-      expect(handles.length).toBe(2);
+      expect(sizes(container)).toEqual([20, 35, 45]);
+      expect(container.querySelectorAll('[data-slot="handle"]').length).toBe(2);
     });
 
     it("resolves constraints and values across pixels, ratios, and percentages", () => {
@@ -135,53 +128,31 @@ describe("RLSplitter Component Test Suite", () => {
       expect(resolveValuePx("35%", 800)).toBe(280);
       expect(resolveValuePx(280, 800)).toBe(280);
       expect(inferFallbackTotalPx([280, 520], false)).toBe(800);
-      expect(isPanelItem({ min: "20%", children: "Nav" })).toBe(true);
     });
   });
 
   describe("Collapsible Panels & Handle Action", () => {
-    it("marks collapsed panels and collapse handles with data-collapsed and data-collapse", () => {
+    it("marks collapsed panels and collapse handles", () => {
       const container = mountComponent(() => (
         <RLSplitter
           value={["25%", "75%"]}
-          panels={[
-            {
-              collapsible: true,
-              collapsibleMin: 56,
-              collapsed: true,
-              children: (state) => (
-                <span>{state.collapsed ? `Rail:${state.size}px` : "Full Sidebar"}</span>
-              ),
-              handle: {
-                action: "collapse",
-                children: (state) => (
-                  <span data-state-label>{state.collapsed ? "CollapsedIcon" : "ExpandedIcon"}</span>
-                ),
-              },
-            },
-            { min: "30%", children: "Workspace" },
-          ]}
+          action="collapse"
+          panels={[{ collapsible: true, collapsibleMin: 56, collapsed: true }, { min: "30%" }]}
+          contentSlot={panels("Sidebar", "Workspace")}
         />
       ));
 
-      const firstPanel = container.querySelector('[data-resizable-panel="0"]');
+      const firstPanel = container.querySelector('[data-test-panel="0"]');
       const handle = container.querySelector('[data-slot="handle"]');
       expect(firstPanel?.hasAttribute("data-collapsed")).toBe(true);
       expect(handle?.hasAttribute("data-collapse")).toBe(true);
       expect(handle?.hasAttribute("data-collapsed")).toBe(true);
-      expect(container.textContent).toContain("CollapsedIcon");
-      expect(container.textContent).toContain("Rail:56px");
     });
   });
 
   describe("Orientation, Intersection & Disabled State", () => {
     it("renders vertical orientation with horizontal aria-orientation on separator", () => {
-      const html = render(() => (
-        <RLSplitter
-          orientation="vertical"
-          panels={[{ children: "Query Editor" }, { children: "Results" }]}
-        />
-      ));
+      const html = render(() => <RLSplitter orientation="vertical" panels={[{}, {}]} />);
 
       const root = slotTag(html, "root");
       const handle = slotTag(html, "handle");
@@ -190,9 +161,7 @@ describe("RLSplitter Component Test Suite", () => {
     });
 
     it("enables intersection targets when intersection prop is set", () => {
-      const container = mountComponent(() => (
-        <RLSplitter intersection={true} panels={[{ children: "A" }, { children: "B" }]} />
-      ));
+      const container = mountComponent(() => <RLSplitter intersection={true} panels={[{}, {}]} />);
       const startTarget = container.querySelector("[data-edge-start]");
       const endTarget = container.querySelector("[data-edge-end]");
       expect(startTarget).not.toBeNull();
@@ -201,16 +170,12 @@ describe("RLSplitter Component Test Suite", () => {
     });
 
     it("locks handles when disabled is true or adjacent panel has resizable={false}", () => {
-      const disabledHtml = render(() => (
-        <RLSplitter disabled={true} panels={[{ children: "A" }, { children: "B" }]} />
-      ));
+      const disabledHtml = render(() => <RLSplitter disabled={true} panels={[{}, {}]} />);
       expect(slotTag(disabledHtml, "root")).toContain("data-disabled");
       expect(attr(slotTag(disabledHtml, "handle"), "tabindex")).toBe("-1");
       expect(attr(slotTag(disabledHtml, "handle"), "aria-disabled")).toBe("true");
 
-      const lockedHtml = render(() => (
-        <RLSplitter panels={[{ resizable: false, children: "Fixed" }, { children: "Flexible" }]} />
-      ));
+      const lockedHtml = render(() => <RLSplitter panels={[{ resizable: false }, {}]} />);
       expect(attr(slotTag(lockedHtml, "handle"), "tabindex")).toBe("-1");
       expect(attr(slotTag(lockedHtml, "handle"), "aria-disabled")).toBe("true");
     });
@@ -221,18 +186,13 @@ describe("RLSplitter Component Test Suite", () => {
       const html = render(() => (
         <RLSplitter
           class="custom-root"
-          ui={{
-            panel: "custom-panel",
-            handle: "custom-handle",
-            handleControl: "custom-control",
-          }}
+          ui={{ handle: "custom-handle", handleControl: "custom-control" }}
           translations={{ resize: "Custom resize label" }}
-          panels={[{ children: "One" }, { children: "Two" }]}
+          panels={[{}, {}]}
         />
       ));
 
       expect(slotTag(html, "root")).toContain("custom-root");
-      expect(slotTag(html, "panel")).toContain("custom-panel");
       expect(slotTag(html, "handle")).toContain("custom-handle");
       expect(slotTag(html, "handle-control")).toContain("custom-control");
       expect(attr(slotTag(html, "handle"), "aria-label")).toBe("Custom resize label");

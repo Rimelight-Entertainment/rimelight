@@ -3,7 +3,7 @@
   "category": "marketing",
   "platforms": {
     "web": true,
-    "slint": false
+    "slint": true
   },
   "excluded": null,
   "files": {
@@ -68,7 +68,19 @@
       "description": "Managers to show, in order."
     }
   ],
-  "events": null,
+  "slots": null,
+  "events": [
+    {
+      "name": "copy",
+      "args": [
+        {
+          "name": "command",
+          "type": "string"
+        }
+      ],
+      "description": "Called when the copy button is pressed, with the command shown. The native app writes it to the clipboard."
+    }
+  ],
   "controlled": null,
   "parts": null,
   "theme": {

@@ -135,6 +135,14 @@
       "type": "ui",
       "default": "",
       "description": "Per-slot class overrides, merged over the theme. On Slint, the `CheckboxUi` struct of strings, one per theme slot."
+    },
+    {
+      "name": "hasFocus",
+      "type": "bool",
+      "default": false,
+      "description": "True while the component holds keyboard focus.",
+      "platforms": ["slint"],
+      "reason": "Slint has no element refs or DOM to read this state from; the Slint tests read it."
     }
   ],
   "slots": [

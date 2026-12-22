@@ -3,7 +3,7 @@
   "category": "layout",
   "platforms": {
     "web": true,
-    "slint": false
+    "slint": true
   },
   "excluded": null,
   "files": {
@@ -72,21 +72,25 @@
     },
     {
       "name": "gutter",
-      "type": "string",
+      "type": {
+        "list": "float"
+      },
       "default": null,
       "description": "Gutter between columns in rem, one value per breakpoint or a single value for all.",
       "tsType": "number | number[]"
     },
     {
       "name": "margin",
-      "type": "string",
+      "type": {
+        "list": "float"
+      },
       "default": null,
       "description": "Outer margin in rem, one value per breakpoint or a single value for all.",
       "tsType": "number | number[]"
     },
     {
       "name": "gridColor",
-      "type": "string",
+      "type": "color",
       "default": "var(--rl-error-500)",
       "description": "Color of the main column guides."
     },
@@ -97,7 +101,7 @@
       "description": "Opacity of the main column guide background."
     },
     {
-      "name": "maxWidth",
+      "name": "containerMaxWidth",
       "type": "length",
       "default": "1440px",
       "description": "Maximum width of the main container in px, or a value containing `vw`."
@@ -110,7 +114,7 @@
     },
     {
       "name": "innerGridColor",
-      "type": "string",
+      "type": "color",
       "default": "var(--rl-success-500)",
       "description": "Color of the columns that fall inside the inner region."
     },
@@ -140,7 +144,7 @@
     },
     {
       "name": "fullWidthGridColor",
-      "type": "string",
+      "type": "color",
       "default": "var(--rl-info-500)",
       "description": "Color of the full-width columns drawn outside the main container."
     },
@@ -173,8 +177,17 @@
       "type": "bool",
       "default": true,
       "description": "Render only in development builds."
+    },
+    {
+      "name": "overlayVisible",
+      "type": "bool",
+      "default": false,
+      "description": "Whether the overlay is drawn. Starts hidden. Read and set by the app, which keeps the remembered choice.",
+      "platforms": ["slint"],
+      "reason": "Slint has no local storage: the app keeps the remembered visibility and sets it on the LayoutGrid element."
     }
   ],
+  "slots": null,
   "events": null,
   "controlled": null,
   "parts": null,

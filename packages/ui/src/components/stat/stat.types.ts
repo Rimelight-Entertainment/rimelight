@@ -30,5 +30,9 @@ export interface StatProps {
    * @default ""
    */
   caption?: string | undefined;
+  /**
+   * Content placed by the caller inside the stat.
+   */
+  children?: import("@solidjs/web").JSX.Element | undefined;
 }
 // END GENERATED from spec/components/Stat.json

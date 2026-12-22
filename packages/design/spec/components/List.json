@@ -32,6 +32,14 @@
       "type": "int",
       "default": 0,
       "description": "The row with the keyboard focus. Two-way, so the caller can read or move it."
+    },
+    {
+      "name": "hasFocus",
+      "type": "bool",
+      "default": false,
+      "description": "True while the component holds keyboard focus.",
+      "platforms": ["slint"],
+      "reason": "Slint has no element refs or DOM to read this state from; the Slint tests read it."
     }
   ],
   "model": [
@@ -51,7 +59,18 @@
       ]
     }
   ],
+  "slots": [
+    {
+      "name": "children",
+      "description": "List items, placed by the caller."
+    }
+  ],
   "events": [
+    {
+      "name": "updateFocusRow",
+      "args": [{ "name": "index", "type": "int" }],
+      "description": "The focus row moved."
+    },
     {
       "name": "picked",
       "args": [
@@ -80,7 +99,23 @@
   ],
   "parts": null,
   "theme": {
-    "slots": ["root"]
+    "slots": ["root", "row", "label"],
+    "base": {
+      "root": "flex flex-col overflow-y-auto min-w-40 outline-none focus-visible:ring-2 focus-visible:ring-tone rounded-md",
+      "row": "flex h-8 shrink-0 items-center rounded-md px-3 cursor-pointer text-sm text-default hover:bg-muted",
+      "label": "min-w-0 flex-1 truncate"
+    },
+    "variants": {
+      "selected": {
+        "true": {
+          "row": "bg-elevated text-ink"
+        }
+      }
+    },
+    "compoundVariants": [],
+    "defaultVariants": {
+      "selected": false
+    }
   },
   "seed": {
     "slintProps": ["rows", "focus-row", "accessible-name", "forced-state"],

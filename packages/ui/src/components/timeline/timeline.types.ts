@@ -2,9 +2,14 @@ import type { SlotRenderer } from "../../types";
 import type { InferThemeProps } from "../../resolver";
 import type { RLTimelineTheme } from "../../themes.generated";
 
-export interface TimelineSlotContext {
-  item: TimelineItem;
-  index: number;
+/** Context of the `entriesSlot`: the entries and the active one. */
+export interface TimelineEntriesContext {
+  /** Entries in source order. With `reverse`, the display position of entry `k` is `items.length - 1 - k`. */
+  items: TimelineItem[];
+  /** Source index of the active entry, -1 when none. */
+  activeIndex: number;
+  /** Whether the entries are laid out newest first. */
+  reverse: boolean;
 }
 
 export type RLTimelineProps = InferThemeProps<typeof RLTimelineTheme> & {
@@ -32,25 +37,9 @@ export type RLTimelineProps = InferThemeProps<typeof RLTimelineTheme> & {
    */
   reverse?: boolean | undefined;
   /**
-   * Custom indicator content per entry. Replaces the avatar and icon.
+   * Draws the entries in place of the built-in indicators, dates, titles and descriptions.
    */
-  indicatorSlot?: SlotRenderer<TimelineSlotContext>;
-  /**
-   * Custom wrapper content per entry. Replaces the date, title and description.
-   */
-  wrapperSlot?: SlotRenderer<TimelineSlotContext>;
-  /**
-   * Custom date content per entry. Falls back to `item.date`.
-   */
-  dateSlot?: SlotRenderer<TimelineSlotContext>;
-  /**
-   * Custom title content per entry. Falls back to `item.title`.
-   */
-  titleSlot?: SlotRenderer<TimelineSlotContext>;
-  /**
-   * Custom description content per entry. Falls back to `item.description`.
-   */
-  descriptionSlot?: SlotRenderer<TimelineSlotContext>;
+  entriesSlot?: SlotRenderer<TimelineEntriesContext>;
 };
 
 // BEGIN GENERATED from spec/components/Timeline.json (packages/design/generate.ts). Do not edit.
@@ -85,25 +74,18 @@ export interface TimelineProps {
    */
   reverse?: boolean | undefined;
   /**
-   * Replaces the avatar or icon. Context: item and index.
+   * Index of the active item, -1 for none.
+   * @default null
    */
-  indicatorSlot?: ((item: TimelineItem) => import("@solidjs/web").JSX.Element) | undefined;
+  activeIndex?: number | undefined;
   /**
-   * Replaces date, title and description. Context: item and index.
+   * Draws the entries in place of the built-in indicators, dates, titles and descriptions. Context: items in source order, activeIndex (source index of the active entry, -1 when none) and reverse. Lay them out newest first when reverse is set: the display position of source entry k is items.length - 1 - k. Entries before the active one in display order are complete.
    */
-  wrapperSlot?: ((item: TimelineItem) => import("@solidjs/web").JSX.Element) | undefined;
-  /**
-   * Replaces the date text. Falls back to item.date.
-   */
-  dateSlot?: ((item: TimelineItem) => import("@solidjs/web").JSX.Element) | undefined;
-  /**
-   * Replaces the title. Falls back to item.title.
-   */
-  titleSlot?: ((item: TimelineItem) => import("@solidjs/web").JSX.Element) | undefined;
-  /**
-   * Replaces the description. Falls back to item.description.
-   */
-  descriptionSlot?: ((item: TimelineItem) => import("@solidjs/web").JSX.Element) | undefined;
+  entriesSlot?: (ctx: {
+    items: TimelineItem[];
+    activeIndex: number;
+    reverse: boolean;
+  }) => import("@solidjs/web").JSX.Element;
 }
 
 export interface TimelineItem {

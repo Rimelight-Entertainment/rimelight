@@ -7,7 +7,15 @@ import { RLButton } from "../button/RLButton";
 import { uiT } from "../../locale";
 import { createControllable } from "../../controllable";
 
-const OMIT_KEYS = ["items", "value", "onUpdateValue", "body", "unmountOnHide", "maxTabs"] as const;
+const OMIT_KEYS = [
+  "items",
+  "value",
+  "onUpdateValue",
+  "body",
+  "unmountOnHide",
+  "maxTabs",
+  "accessibleName",
+] as const;
 
 const itemValue = (item: TabItem, index: number) => item.value ?? String(index);
 
@@ -96,7 +104,13 @@ export const RLTabs: Component<RLTabsProps> = (props) => {
       data-value={currentValue()}
       {...rest}
     >
-      <div ref={(el) => (listRef = el)} class={classes().list} data-slot="list" role="tablist">
+      <div
+        ref={(el) => (listRef = el)}
+        class={classes().list}
+        data-slot="list"
+        role="tablist"
+        aria-label={props.accessibleName || undefined}
+      >
         <div
           class={classes().indicator}
           data-slot="indicator"

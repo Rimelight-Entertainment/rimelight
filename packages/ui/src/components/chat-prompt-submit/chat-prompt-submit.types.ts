@@ -41,20 +41,24 @@ export interface ChatPromptSubmitProps {
    * Request state. `streaming` shows a stop control; `submitted` shows a loading state.
    * @default "ready"
    */
-  status?: string | undefined;
+  status?: "ready" | "submitted" | "streaming" | "error" | undefined;
   /**
    * Disables the button.
    * @default false
    */
   disabled?: boolean | undefined;
   /**
-   * Accessible name for the button.
-   * @default "\"Send message\" (or \"Stop generating\" while streaming)"
+   * Accessible name for the button. Unset names it "Send message", or "Stop generating" while streaming.
+   * @default ""
    */
   ariaLabel?: string | undefined;
   /**
    * Called when the stop control is pressed while `status` is `streaming`.
    */
   onStop?: (() => void) | undefined;
+  /**
+   * Called when the send control is pressed while `status` is not `streaming`. The prompt submits through it on Slint; on the web the form's submit does the same.
+   */
+  onSubmit?: (() => void) | undefined;
 }
 // END GENERATED from spec/components/ChatPromptSubmit.json

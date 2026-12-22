@@ -3,7 +3,7 @@
   "category": "navigation",
   "platforms": {
     "web": true,
-    "slint": false
+    "slint": true
   },
   "excluded": null,
   "files": {
@@ -18,7 +18,7 @@
   "props": [
     {
       "name": "locales",
-      "type": "string",
+      "type": "[LocaleItem]",
       "default": null,
       "description": "Locales to show. Accepts codes (`\"en\"`) or `LocaleItem` objects; labels default to each language's own name.",
       "tsType": "string[] | LocaleItem[]"

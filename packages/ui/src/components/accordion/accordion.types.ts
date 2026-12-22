@@ -119,15 +119,18 @@ export interface AccordionProps {
   /**
    * Content before each label. Context: the item and its index.
    */
-  leadingSlot?: ((item: AccordionItem) => import("@solidjs/web").JSX.Element) | undefined;
+  leadingSlot?: (ctx: { item: AccordionItem; index: number }) => import("@solidjs/web").JSX.Element;
   /**
    * Content after each label. Context: the item and its index.
    */
-  trailingSlot?: ((item: AccordionItem) => import("@solidjs/web").JSX.Element) | undefined;
+  trailingSlot?: (ctx: {
+    item: AccordionItem;
+    index: number;
+  }) => import("@solidjs/web").JSX.Element;
   /**
    * Content of an open item. Context: the item and its index. Default: item.content.
    */
-  bodySlot?: ((item: AccordionItem) => import("@solidjs/web").JSX.Element) | undefined;
+  bodySlot?: (ctx: { item: AccordionItem; index: number }) => import("@solidjs/web").JSX.Element;
   /**
    * The user changed the open items.
    */

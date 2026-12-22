@@ -14,6 +14,10 @@ export interface ActivityFeedProps {
    */
   hasMore?: boolean | undefined;
   /**
+   * Feed entries, placed by the caller.
+   */
+  children?: import("@solidjs/web").JSX.Element | undefined;
+  /**
    * Asks the caller for the next page. Fires on a click, Enter or Space on the button.
    */
   onLoadMore?: (() => void) | undefined;

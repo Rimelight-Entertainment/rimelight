@@ -18,42 +18,22 @@ function attr(tag: string, name: string): string | undefined {
   return match ? (match[1] ?? "") : undefined;
 }
 
-function countMatches(html: string, pattern: RegExp): number {
-  return html.match(pattern)?.length ?? 0;
-}
-
 describe("RLMarquee", () => {
   describe("Structure", () => {
-    it("renders a root with two tracks", () => {
-      const html = render(() => <RLMarquee>Item</RLMarquee>);
+    it("renders one root and hands the children the scroll offset", () => {
+      const html = render(() => <RLMarquee>{(ctx) => <span>Item {ctx.offset}</span>}</RLMarquee>);
       expect(slotTag(html, "root")).not.toBe("");
-      expect(countMatches(html, /data-slot="track"/g)).toBe(2);
+      expect(html).toContain("Item 0");
     });
 
-    it("renders children in both tracks so the loop is seamless", () => {
-      const html = render(() => (
-        <RLMarquee>
-          <span>Logo</span>
-        </RLMarquee>
-      ));
-      expect(countMatches(html, /Logo/g)).toBe(2);
-    });
-
-    it("hides only the duplicate track from assistive tech", () => {
-      const html = render(() => <RLMarquee>Item</RLMarquee>);
-      const [first, second] = html.match(/<div[^>]*data-slot="track"[^>]*>/g) ?? [];
-      expect(attr(first ?? "", "aria-hidden")).toBeUndefined();
-      expect(attr(second ?? "", "aria-hidden")).toBe("true");
-    });
-
-    it("renders empty tracks when there are no children", () => {
-      const html = render(() => <RLMarquee />);
-      expect(countMatches(html, /data-slot="track"/g)).toBe(2);
+    it("renders no track: the caller places the items", () => {
+      const html = render(() => <RLMarquee>{() => <span>Logo</span>}</RLMarquee>);
+      expect(html).not.toContain('data-slot="track"');
     });
 
     it("honours `as` for the root element", () => {
-      expect(render(() => <RLMarquee>Item</RLMarquee>)).toMatch(/^<div/);
-      expect(render(() => <RLMarquee as="section">Item</RLMarquee>)).toMatch(/^<section/);
+      expect(render(() => <RLMarquee>{() => "Item"}</RLMarquee>)).toMatch(/^<div/);
+      expect(render(() => <RLMarquee as="section">{() => "Item"}</RLMarquee>)).toMatch(/^<section/);
     });
 
     it("forwards theme to data-theme and merges class onto the root", () => {
@@ -66,47 +46,19 @@ describe("RLMarquee", () => {
     });
   });
 
-  describe("Speed", () => {
-    it("sets the animation duration from a numeric speed in seconds", () => {
-      const root = slotTag(
-        render(() => <RLMarquee speed={25} />),
-        "root",
-      );
-      expect(attr(root, "style")).toContain("--rl-marquee-speed:25s");
+  describe("Cycle", () => {
+    it("starts still at offset 0 when no cycle is given", () => {
+      const html = render(() => <RLMarquee>{(ctx) => <span>at {ctx.offset}</span>}</RLMarquee>);
+      expect(html).toContain("at 0");
     });
 
-    it("leaves the theme duration in effect when speed is omitted", () => {
+    it("does not leak cycle or speed onto the DOM as attributes", () => {
       const root = slotTag(
-        render(() => <RLMarquee />),
-        "root",
-      );
-      expect(attr(root, "style") ?? "").not.toContain("--rl-marquee-speed");
-    });
-
-    it("does not leak speed onto the DOM as an attribute", () => {
-      const root = slotTag(
-        render(() => <RLMarquee speed={25} />),
+        render(() => <RLMarquee speed={25} cycle={300} />),
         "root",
       );
       expect(attr(root, "speed")).toBeUndefined();
-    });
-  });
-
-  describe("Gap", () => {
-    it("converts a numeric gap to pixels", () => {
-      const root = slotTag(
-        render(() => <RLMarquee gap={16} />),
-        "root",
-      );
-      expect(attr(root, "style")).toContain("--marquee-gap:16px");
-    });
-
-    it("passes a string gap through unchanged", () => {
-      const root = slotTag(
-        render(() => <RLMarquee gap="2rem" />),
-        "root",
-      );
-      expect(attr(root, "style")).toContain("--marquee-gap:2rem");
+      expect(attr(root, "cycle")).toBeUndefined();
     });
   });
 

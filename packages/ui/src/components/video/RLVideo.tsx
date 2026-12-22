@@ -57,7 +57,7 @@ function extractYoutubeVideoId(rawUrl: string): string | null {
   return null;
 }
 
-const OMIT_KEYS = ["src", "title", "icon", "thumbnail"] as const;
+const OMIT_KEYS = ["src", "title", "icon", "thumbnail", "onPlayRequested"] as const;
 
 export const RLVideo: Component<RLVideoProps> = (props) => {
   const { Tag, classes, rest, slots, children, theme } = RLVideoTheme.setup(props, {
@@ -95,7 +95,11 @@ export const RLVideo: Component<RLVideoProps> = (props) => {
                 embedUrl() !== null ? uiT("video.playLabel") : uiT("video.unavailableLabel")
               }
               disabled={embedUrl() === null}
-              onClick={() => setIsPlaying(true)}
+              onClick={() => {
+                const url = embedUrl();
+                if (url !== null) props.onPlayRequested?.(url);
+                setIsPlaying(true);
+              }}
             >
               <RLImage
                 src={props.thumbnail || defaultThumbnail()}

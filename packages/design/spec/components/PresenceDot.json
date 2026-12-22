@@ -2,7 +2,7 @@
   "name": "PresenceDot",
   "category": "data",
   "platforms": {
-    "web": false,
+    "web": true,
     "slint": true
   },
   "excluded": null,
@@ -33,11 +33,43 @@
       "default": ""
     }
   ],
+  "slots": [
+    {
+      "name": "children",
+      "description": "Content placed by the caller inside the presence dot."
+    }
+  ],
   "events": null,
   "controlled": null,
   "parts": null,
   "theme": {
-    "slots": ["root"]
+    "slots": ["root"],
+    "base": {
+      "root": "inline-block size-2 shrink-0 rounded-full"
+    },
+    "variants": {
+      "presence": {
+        "online": {
+          "root": "bg-success"
+        },
+        "away": {
+          "root": "bg-warning"
+        },
+        "busy": {
+          "root": "bg-error"
+        },
+        "offline": {
+          "root": "bg-muted"
+        },
+        "none": {
+          "root": "hidden"
+        }
+      }
+    },
+    "compoundVariants": [],
+    "defaultVariants": {
+      "presence": "online"
+    }
   },
   "seed": {
     "slintProps": ["presence", "accessible-name"],

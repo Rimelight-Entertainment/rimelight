@@ -3,7 +3,7 @@
   "category": "action",
   "platforms": {
     "web": true,
-    "slint": false
+    "slint": true
   },
   "excluded": null,
   "files": {
@@ -29,6 +29,12 @@
       "type": "class",
       "default": "",
       "description": "Extra classes on the root element."
+    },
+    {
+      "name": "url",
+      "type": "string",
+      "default": "",
+      "description": "The link to copy. Empty on the web means the current page address; Slint is given the link by the app."
     },
     {
       "name": "ui",

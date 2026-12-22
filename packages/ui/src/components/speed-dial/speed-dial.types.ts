@@ -26,5 +26,9 @@ export interface SpeedDialProps {
    * @default ""
    */
   class?: import("../../types").ClassValue | undefined;
+  /**
+   * Speed-dial actions, placed by the caller.
+   */
+  children?: import("@solidjs/web").JSX.Element | undefined;
 }
 // END GENERATED from spec/components/SpeedDial.json

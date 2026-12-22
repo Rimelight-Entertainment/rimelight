@@ -1,7 +1,6 @@
 import type { Component } from "solid-js";
 import { RLForm } from "@rimelight/ui/components/form/RLForm.tsx";
 import { RLFormField } from "@rimelight/ui/components/form-field/RLFormField.tsx";
-import { RLFieldGroup } from "@rimelight/ui/components/field-group/RLFieldGroup.tsx";
 import { RLInput } from "@rimelight/ui/components/input/RLInput.tsx";
 import { RLButton } from "@rimelight/ui/components/button/RLButton.tsx";
 
@@ -34,20 +33,21 @@ export const NewsletterSignup: Component<NewsletterSignupProps> = (props) => {
         description={resolvedDescription()}
         class={`${props.rc?.label || ""} ${props.rc?.description || ""}`}
       >
-        <RLFieldGroup class={`pt-2 ${props.rc?.group || ""}`}>
+        {/* The input and the button are joined into one control. */}
+        <div class={`flex w-fit pt-2 ${props.rc?.group || ""}`}>
           <RLInput
             name="email"
             type="email"
             placeholder={props.placeholder || "email@domain.com"}
-            class={props.rc?.input}
+            class={`rounded-r-none ${props.rc?.input || ""}`}
           />
           <RLButton
             type="submit"
             color="primary"
             label={resolvedButtonLabel()}
-            class={props.rc?.button}
+            class={`rounded-l-none ${props.rc?.button || ""}`}
           />
-        </RLFieldGroup>
+        </div>
       </RLFormField>
     </RLForm>
   );

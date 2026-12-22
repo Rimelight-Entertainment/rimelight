@@ -45,9 +45,9 @@
     },
     {
       "name": "avatar",
-      "type": "string",
+      "type": "image",
       "default": "",
-      "description": "Image URL in the middle of the rule."
+      "description": "Picture in the middle of the rule, round-cropped."
     },
     {
       "name": "color",

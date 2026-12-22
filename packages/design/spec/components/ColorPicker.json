@@ -34,8 +34,15 @@
       "default": "Color picker",
       "description": "Accessible name for the picker group.",
       "tsType": "string | undefined"
+    },
+    {
+      "name": "presets",
+      "type": "[color]",
+      "default": [],
+      "description": "Preset hex colours, shown as a small row of ColorSwatch cells. Picking one sets the colour and fires updateValue."
     }
   ],
+  "slots": null,
   "events": [
     {
       "name": "updateValue",
@@ -55,17 +62,88 @@
       "default": "#ff0000"
     }
   ],
-  "parts": [
-    "ColorSwatch: one preset colour cell (Media Swatch). Props: color (string), selected (bool), ariaLabel.",
-    "ColorLoupe: magnifier readout of the colour under the pointer (Media ColourLoupe). Props: color (string)."
-  ],
+  "parts": ["ColorSwatch", "ColorLoupe"],
+  "partProps": {
+    "ColorSwatch": [
+      {
+        "name": "color",
+        "type": "string",
+        "default": "",
+        "description": "The preset colour, as a hex string."
+      },
+      {
+        "name": "selected",
+        "type": "bool",
+        "default": false,
+        "description": "True when this preset is the chosen colour."
+      },
+      {
+        "name": "ariaLabel",
+        "type": "string",
+        "default": "",
+        "description": "Accessible name of the swatch."
+      }
+    ],
+    "ColorLoupe": [
+      {
+        "name": "color",
+        "type": "string",
+        "default": "",
+        "description": "The colour under the pointer, as a hex string."
+      },
+      {
+        "name": "source",
+        "type": "image",
+        "default": "",
+        "description": "The picture the pixels come from."
+      },
+      {
+        "name": "pixelX",
+        "type": "int",
+        "default": 0,
+        "description": "The pixel column under the pointer."
+      },
+      {
+        "name": "pixelY",
+        "type": "int",
+        "default": 0,
+        "description": "The pixel row under the pointer."
+      },
+      {
+        "name": "pointerX",
+        "type": "length",
+        "default": 0,
+        "description": "The pointer x position in the window."
+      },
+      {
+        "name": "pointerY",
+        "type": "length",
+        "default": 0,
+        "description": "The pointer y position in the window."
+      },
+      {
+        "name": "limitW",
+        "type": "length",
+        "default": 0,
+        "description": "Width of the window area the loupe stays in."
+      },
+      {
+        "name": "limitH",
+        "type": "length",
+        "default": 0,
+        "description": "Height of the window area the loupe stays in."
+      }
+    ]
+  },
   "theme": {
-    "slots": ["root", "area", "hue", "field"],
+    "slots": ["root", "area", "hue", "field", "presets", "swatch"],
     "base": {
       "root": "flex w-full flex-col gap-4",
-      "area": "w-full",
-      "hue": "w-full",
-      "field": "w-full"
+      "area": "w-full h-36 rounded overflow-hidden",
+      "hue": "w-full h-3.5 rounded-full",
+      "field": "w-full flex flex-col gap-1",
+      "presets": "flex flex-wrap gap-1.5",
+      "swatch": "size-5 rounded border border-scrim/20 bg-[var(--rl-swatch)] cursor-pointer disabled:cursor-not-allowed"
     },
     "variants": {},
     "compoundVariants": [],

@@ -5,7 +5,20 @@ import { uiT } from "../../locale";
 import { CHART_DEFAULT_HEIGHT, CHART_PALETTE } from "../../constants/chart";
 import { COLOR_BLACK_HEX } from "../../constants/color";
 
-const OMIT_KEYS = ["type", "data", "title", "height", "style"] as const;
+const OMIT_KEYS = [
+  "type",
+  "data",
+  "title",
+  "plotHeight",
+  "style",
+  "colour",
+  "yMin",
+  "yMax",
+  "unit",
+  "xLabelEvery",
+  "emptyText",
+  "accessibleName",
+] as const;
 
 const PRIMARY_SERIES_COLOR = CHART_PALETTE[0] ?? "currentColor";
 
@@ -36,17 +49,27 @@ export const RLChart: Component<RLChartProps> = (props) => {
 
   const data = createMemo(() => props.data ?? []);
   const chartType = () => props.type ?? "bar";
-  const height = () => props.height ?? CHART_DEFAULT_HEIGHT;
+  const height = () => props.plotHeight ?? CHART_DEFAULT_HEIGHT;
 
   const max = createMemo(() => {
     const items = data();
     return items.length > 0 ? Math.max(...items.map((d) => d.value)) : 1;
   });
 
+  // The value range: yMin to yMax, with yMax 0 scaling to the largest value.
+  const rangeLow = () => props.yMin ?? 0;
+  const rangeHigh = () => ((props.yMax ?? 0) > 0 ? (props.yMax as number) : max());
+  const span = () => Math.max(rangeHigh() - rangeLow(), 0) || 1;
+  const fraction = (value: number) => Math.min(1, Math.max(0, (value - rangeLow()) / span()));
+  const labelEvery = () => Math.max(1, props.xLabelEvery ?? 1);
+  const showLabel = (index: number) => index % labelEvery() === 0;
+  const seriesColour = () => props.colour ?? PRIMARY_SERIES_COLOR;
+  const valueText = (item: ChartDataPoint) => `${item.label}: ${item.value}${props.unit ?? ""}`;
+
   const total = createMemo(() => data().reduce((sum, d) => sum + d.value, 0));
 
   const getColor = (item: ChartDataPoint, index: number) =>
-    item.color ?? CHART_PALETTE[index % CHART_PALETTE.length] ?? COLOR_BLACK_HEX;
+    item.color ?? props.colour ?? CHART_PALETTE[index % CHART_PALETTE.length] ?? COLOR_BLACK_HEX;
 
   const pieSlices = createMemo(() => {
     let cursor = 0;
@@ -65,7 +88,7 @@ export const RLChart: Component<RLChartProps> = (props) => {
         data().length < 2
           ? LINE_PAD
           : LINE_PAD + (i / (data().length - 1)) * (LINE_W - LINE_PAD * 2);
-      const y = LINE_H - LINE_PAD - (d.value / (max() || 1)) * (LINE_H - LINE_PAD * 2);
+      const y = LINE_H - LINE_PAD - fraction(d.value) * (LINE_H - LINE_PAD * 2);
       return { x, y, d, i };
     }),
   );
@@ -95,6 +118,7 @@ export const RLChart: Component<RLChartProps> = (props) => {
         data-theme={theme()}
         class={classes().root}
         style={{ "--rl-chart-height": `${height()}px` }}
+        aria-label={props.title ? undefined : props.accessibleName || undefined}
         {...rest}
       >
         <Show when={props.title}>
@@ -109,17 +133,13 @@ export const RLChart: Component<RLChartProps> = (props) => {
           <div class={classes().container} data-slot="container">
             <For each={data()}>
               {(item, i) => {
-                const pct = max() > 0 ? (item.value / max()) * 100 : 0;
+                const pct = fraction(item.value) * 100;
                 return (
                   <div class={classes().barItem} data-slot="bar-item">
                     <span class={classes().barValue} data-slot="bar-value">
                       {item.value}
                     </span>
-                    <div
-                      class={classes().bar}
-                      data-slot="bar"
-                      title={`${item.label}: ${item.value}`}
-                    >
+                    <div class={classes().bar} data-slot="bar" title={valueText(item)}>
                       <svg
                         class={classes().barSvg}
                         data-slot="bar-svg"
@@ -136,7 +156,7 @@ export const RLChart: Component<RLChartProps> = (props) => {
                         />
                       </svg>
                     </div>
-                    <span class={classes().axis}>{item.label}</span>
+                    <span class={classes().axis}>{showLabel(i()) ? item.label : ""}</span>
                   </div>
                 );
               }}
@@ -170,14 +190,14 @@ export const RLChart: Component<RLChartProps> = (props) => {
               </For>
 
               <Show when={chartType() === "area"}>
-                <path d={areaPath()} fill={PRIMARY_SERIES_COLOR} fill-opacity={0.15} />
+                <path d={areaPath()} fill={seriesColour()} fill-opacity={0.15} />
               </Show>
 
               <path
                 d={linePath()}
                 class={classes().line}
                 data-slot="line"
-                stroke={PRIMARY_SERIES_COLOR}
+                stroke={seriesColour()}
                 stroke-width={2.5}
               />
 
@@ -193,7 +213,7 @@ export const RLChart: Component<RLChartProps> = (props) => {
                   >
                     {/* textContent, not children: dynamic children inside an SVG <title> break SSR
                         (the fragment is parsed as an HTML <title>, which can't hold hydration markers). */}
-                    <title textContent={`${p.d.label}: ${p.d.value}`} />
+                    <title textContent={valueText(p.d)} />
                   </circle>
                 )}
               </For>
@@ -201,7 +221,7 @@ export const RLChart: Component<RLChartProps> = (props) => {
               <For each={linePoints()}>
                 {(p) => (
                   <text x={p.x} y={LINE_H - 4} text-anchor="middle" class={classes().axis}>
-                    {p.d.label}
+                    {showLabel(p.i) ? p.d.label : ""}
                   </text>
                 )}
               </For>
@@ -253,6 +273,12 @@ export const RLChart: Component<RLChartProps> = (props) => {
                 )}
               </For>
             </div>
+          </div>
+        </Show>
+
+        <Show when={data().length === 0}>
+          <div class={classes().axis} data-slot="empty">
+            {props.emptyText ?? "No data yet"}
           </div>
         </Show>
 

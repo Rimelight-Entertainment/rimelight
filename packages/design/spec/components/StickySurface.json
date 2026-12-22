@@ -3,7 +3,7 @@
   "category": "layout",
   "platforms": {
     "web": true,
-    "slint": false
+    "slint": true
   },
   "excluded": null,
   "files": {
@@ -39,7 +39,9 @@
       "type": "string",
       "default": null,
       "description": "The root element owns its styling; `style` is not accepted.",
-      "tsType": "never"
+      "tsType": "never",
+      "platforms": ["web"],
+      "reason": "A CSS style object: the root element is styled by the theme, so Slint has no equivalent."
     }
   ],
   "slots": [

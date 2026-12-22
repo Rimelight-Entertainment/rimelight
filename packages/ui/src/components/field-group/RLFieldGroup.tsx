@@ -1,63 +1,74 @@
-import { onSettled, Show, type Component } from "solid-js";
+import { For, Show, type Component } from "solid-js";
 import type { RLFieldGroupProps } from "./field-group.types";
 import { RLFieldGroupTheme } from "../../themes.generated";
-import { renderSlot } from "../../slot";
+import { createControllable } from "../../controllable";
+import { RLButton } from "../button/RLButton";
+import { RLTooltip } from "../tooltip/RLTooltip";
 
-// The group sets the position of each item (SCHEMA: child position is a state set by the parent). Items are the
-// group's children other than the leading and trailing slots. `grouped` marks a group of more than one item.
-function markItems(group: HTMLElement): void {
-  const items = Array.from(group.children).filter((el) => {
-    const slot = (el as HTMLElement).dataset["slot"];
-    return slot !== "leading" && slot !== "trailing";
-  }) as HTMLElement[];
-  const last = items.length - 1;
-  items.forEach((el, i) => {
-    el.toggleAttribute("data-grouped", items.length > 1);
-    el.toggleAttribute("data-first", i === 0);
-    el.toggleAttribute("data-middle", i > 0 && i < last);
-    el.toggleAttribute("data-last", i === last);
-  });
-}
+const OMIT_KEYS = ["items", "value", "onSelect", "fill", "activeVariant"] as const;
 
+// A row or column of attached items, one selected. Each item is a model entry, so the group lays out and joins
+// the edges itself. The joined edges are marked on each item as data-first and data-last.
 export const RLFieldGroup: Component<RLFieldGroupProps> = (props) => {
-  const { Tag, classes, rest, children, slots, theme } = RLFieldGroupTheme.setup(props, {
-    slots: ["leadingSlot", "trailingSlot"] as const,
-  });
+  const { Tag, classes, rest, theme } = RLFieldGroupTheme.setup(props, { omit: OMIT_KEYS });
 
-  const hasLeading = () => Boolean(slots.leadingSlot());
-  const hasTrailing = () => Boolean(slots.trailingSlot());
+  // Theme variants are values, not state: each item takes the variant for its own selection.
+  const activeClasses = RLFieldGroupTheme.use(props, () => ({ active: "true" }));
+  const idleClasses = RLFieldGroupTheme.use(props, () => ({ active: "false" }));
 
-  let group: HTMLElement | undefined;
-  onSettled(() => {
-    const el = group;
-    if (!el) return;
-    markItems(el);
-    const observer = new MutationObserver(() => markItems(el));
-    observer.observe(el, { childList: true });
-    return () => observer.disconnect();
-  });
+  const [current, select] = createControllable<string>(
+    () => props.value,
+    "",
+    (next) => props.onSelect?.(next),
+  );
+
+  const items = () => props.items ?? [];
+  const lastIndex = () => items().length - 1;
 
   return (
     <Tag
-      ref={(el: HTMLElement) => {
-        group = el;
-      }}
       data-slot="root"
       data-theme={theme()}
+      data-orientation={props.orientation ?? "horizontal"}
+      role="group"
+      data-fill={props.fill ? "" : undefined}
       class={classes().root}
       {...rest}
     >
-      <Show when={hasLeading()}>
-        <div class={classes().leading} data-slot="leading">
-          {renderSlot(slots.leadingSlot())}
-        </div>
-      </Show>
-      {children()}
-      <Show when={hasTrailing()}>
-        <div class={classes().trailing} data-slot="trailing">
-          {renderSlot(slots.trailingSlot())}
-        </div>
-      </Show>
+      <For each={items()}>
+        {(item, index) => {
+          const active = () => current() === (item.value ?? "");
+          // Per-item classes: the theme resolved with this item's selection, then the caller's `ui` overrides.
+          const itemClasses = () => (active() ? activeClasses() : idleClasses());
+          const button = (
+            <RLButton
+              type="button"
+              variant={props.variant}
+              size={props.size}
+              fieldGroup={props.orientation ?? "horizontal"}
+              active={active()}
+              activeVariant={props.activeVariant}
+              icon={item.icon || undefined}
+              label={item.label || undefined}
+              ui={{ root: itemClasses().item }}
+              data-slot="item"
+              data-value={item.value}
+              data-active={active() ? "" : undefined}
+              data-first={index() === 0 ? "" : undefined}
+              data-last={index() === lastIndex() ? "" : undefined}
+              aria-pressed={active() ? "true" : "false"}
+              aria-label={item["aria-label"] || undefined}
+              disabled={item.disabled}
+              onClick={() => select(item.value ?? "")}
+            />
+          );
+          return (
+            <Show when={item.tooltip} fallback={button}>
+              <RLTooltip body={item.tooltip}>{button}</RLTooltip>
+            </Show>
+          );
+        }}
+      </For>
     </Tag>
   );
 };

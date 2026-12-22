@@ -247,31 +247,33 @@ export const HomePage: Component = () => {
         bodySlot={
           <div class="w-full mt-12 max-w-7xl mx-auto px-4">
             <RLGrid>
-              <For each={latestPosts() || []}>
-                {(post) => {
-                  const category = post.terms?.find((x) => x.taxonomy === "category")?.label;
-                  const date = post.publishedAt || post.updatedAt;
-                  return (
-                    <RLPost
-                      title={t.localize(post.title)}
-                      description={
-                        t.localize(post.description ?? {}) || post.properties?.["excerpt"] || ""
-                      }
-                      date={date ? new Date(date) : undefined}
-                      image={coverImage(post.properties?.["cover"])}
-                      badge={
-                        category
-                          ? typeof category === "string"
-                            ? category
-                            : t.localize(category)
-                          : undefined
-                      }
-                      href={getLocaleUrl(`/company/blog/${post.slug}/`)}
-                      variant="ghost"
-                    />
-                  );
-                }}
-              </For>
+              {() => (
+                <For each={latestPosts() || []}>
+                  {(post) => {
+                    const category = post.terms?.find((x) => x.taxonomy === "category")?.label;
+                    const date = post.publishedAt || post.updatedAt;
+                    return (
+                      <RLPost
+                        title={t.localize(post.title)}
+                        description={
+                          t.localize(post.description ?? {}) || post.properties?.["excerpt"] || ""
+                        }
+                        date={date ? new Date(date) : undefined}
+                        image={coverImage(post.properties?.["cover"])}
+                        badge={
+                          category
+                            ? typeof category === "string"
+                              ? category
+                              : t.localize(category)
+                            : undefined
+                        }
+                        href={getLocaleUrl(`/company/blog/${post.slug}/`)}
+                        variant="ghost"
+                      />
+                    );
+                  }}
+                </For>
+              )}
             </RLGrid>
 
             <Show when={(latestPosts() || []).length > 0}>

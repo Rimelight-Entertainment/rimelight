@@ -131,6 +131,10 @@ export interface KeyboardProps {
    * @default "transparent"
    */
   backgroundColor?: string | undefined;
+  /**
+   * Content rendered after the key legend.
+   */
+  children?: import("@solidjs/web").JSX.Element | undefined;
 }
 
 export interface KeyboardHighlightGroup {

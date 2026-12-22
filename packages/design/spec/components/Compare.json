@@ -3,7 +3,7 @@
   "category": "media",
   "platforms": {
     "web": true,
-    "slint": false
+    "slint": true
   },
   "excluded": null,
   "files": {
@@ -48,13 +48,13 @@
     },
     {
       "name": "beforeSrc",
-      "type": "string",
+      "type": "image",
       "default": null,
       "description": "Shorthand URL for the before image, used when `beforeLayerSlot` is not provided."
     },
     {
       "name": "afterSrc",
-      "type": "string",
+      "type": "image",
       "default": null,
       "description": "Shorthand URL for the after image, used when `afterLayerSlot` is not provided."
     },

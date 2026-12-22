@@ -148,11 +148,26 @@ export const componentMeta: ComponentMetaMap = {
           "Asks the caller for the next page. Fires on a click, Enter or Space on the button.",
       },
     ],
-    slots: [],
+    slots: [
+      {
+        name: "default",
+        bindings: {},
+        description: "Feed entries, placed by the caller.",
+      },
+    ],
     emits: [],
     theme: {
-      slots: ["root"],
-      base: {},
+      slots: ["root", "row", "avatar", "body", "actor", "action", "when", "more"],
+      base: {
+        root: "flex flex-col gap-3",
+        row: "flex items-start gap-3",
+        avatar: "shrink-0",
+        body: "min-w-0 flex-1 text-sm text-default",
+        actor: "font-medium text-ink",
+        action: "text-default",
+        when: "text-xs text-muted",
+        more: "self-start",
+      },
       variants: {},
       compoundVariants: [],
       defaultVariants: {},
@@ -232,11 +247,24 @@ export const componentMeta: ComponentMetaMap = {
         description: "",
       },
     ],
-    slots: [],
+    slots: [
+      {
+        name: "default",
+        bindings: {},
+        description: "Attachment tiles, placed by the caller.",
+      },
+    ],
     emits: [],
     theme: {
-      slots: ["root"],
-      base: {},
+      slots: ["root", "tile", "thumb", "name", "meta", "actions"],
+      base: {
+        root: "grid gap-3 [grid-template-columns:var(--rl-grid-columns)]",
+        tile: "relative flex flex-col overflow-hidden rounded-lg bg-elevated ring ring-inset ring-accented",
+        thumb: "aspect-square w-full object-cover",
+        name: "truncate px-2 pt-2 text-sm font-medium text-ink",
+        meta: "px-2 pb-2 text-xs text-muted",
+        actions: "absolute right-1 top-1 flex gap-1",
+      },
       variants: {},
       compoundVariants: [],
       defaultVariants: {},
@@ -509,6 +537,46 @@ export const componentMeta: ComponentMetaMap = {
         type: "((mode: AudioRepeatMode) => void) | undefined",
         required: false,
         description: "Called when the repeat mode is cycled.",
+      },
+      {
+        name: "playing",
+        type: "boolean | undefined",
+        required: false,
+        description:
+          "Whether playback is running. The engine drives it; play and pause events report changes.",
+        default: "false",
+      },
+      {
+        name: "currentTime",
+        type: "number | undefined",
+        required: false,
+        description: "Playhead position of the active track, in seconds. The engine drives it.",
+        default: "0",
+      },
+      {
+        name: "duration",
+        type: "number | undefined",
+        required: false,
+        description: "Length of the active track, in seconds. The engine drives it.",
+        default: "0",
+      },
+      {
+        name: "onSeek",
+        type: "((time: number) => void) | undefined",
+        required: false,
+        description: "Called when the user moves the playhead to a time, in seconds.",
+      },
+      {
+        name: "onDownload",
+        type: "((src: string) => void) | undefined",
+        required: false,
+        description: "Called by the download button with the active track's source.",
+      },
+      {
+        name: "onOpenExternal",
+        type: "((href: string) => void) | undefined",
+        required: false,
+        description: "Called by the external-link button with the link to open.",
       },
     ],
     slots: [
@@ -2732,6 +2800,20 @@ export const componentMeta: ComponentMetaMap = {
         default: "undefined",
       },
       {
+        name: "values",
+        type: "Date[]",
+        required: false,
+        description:
+          "Picked dates when `multiple` is on. A click on a date adds it or takes it out. Controlled with `updateValues`.",
+        default: "[]",
+      },
+      {
+        name: "onUpdateValues",
+        type: "(values: Date[]) => void",
+        required: false,
+        description: "The multiple selection changed.",
+      },
+      {
         name: "placeholder",
         type: "Date",
         required: false,
@@ -3660,10 +3742,10 @@ export const componentMeta: ComponentMetaMap = {
       },
       {
         name: "prev",
-        type: "string | undefined",
+        type: 'import("../button/button.types").ButtonProps | undefined',
         required: false,
         description:
-          "Button configuration for the previous arrow. Setting `prev` or `next` also shows the arrows.",
+          "Button configuration for the previous arrow. Setting `prev` or `next` also shows the arrows. Web only: A button props object (variant, colour, size, aria-label). Slint's arrows are the Button component with the carousel's own styling, so the object has no Slint field.",
         default: "null",
       },
       {
@@ -3675,10 +3757,10 @@ export const componentMeta: ComponentMetaMap = {
       },
       {
         name: "next",
-        type: "string | undefined",
+        type: 'import("../button/button.types").ButtonProps | undefined',
         required: false,
         description:
-          "Button configuration for the next arrow. Setting `prev` or `next` also shows the arrows.",
+          "Button configuration for the next arrow. Setting `prev` or `next` also shows the arrows. Web only: A button props object (variant, colour, size, aria-label). Slint's arrows are the Button component with the carousel's own styling, so the object has no Slint field.",
         default: "null",
       },
       {
@@ -3711,24 +3793,50 @@ export const componentMeta: ComponentMetaMap = {
       },
       {
         name: "autoplay",
-        type: "string | undefined",
+        type: "boolean | undefined",
         required: false,
-        description: "Enable autoplay, or pass an options object.",
+        description:
+          "Enable autoplay, or pass an options object. Pauses while the pointer is over the carousel.",
+        default: "false",
+      },
+      {
+        name: "autoplayDelay",
+        type: "number | undefined",
+        required: false,
+        description:
+          "Milliseconds each slide stays on screen when autoplay is on (the `delay` option; the options object wins when it sets one).",
+        default: "2000",
+      },
+      {
+        name: "autoplayStopOnLastSnap",
+        type: "boolean | undefined",
+        required: false,
+        description:
+          "Stop autoplay on the last slide (the `stopOnLastSnap` option). Without it, autoplay returns to the first slide.",
         default: "false",
       },
       {
         name: "autoScroll",
-        type: "string | undefined",
+        type: "boolean | undefined",
         required: false,
-        description: "Enable continuous auto scroll, or pass an options object.",
+        description:
+          "Enable continuous auto scroll, or pass an options object. Pauses while the pointer is over the carousel.",
         default: "false",
       },
       {
-        name: "stateClasses",
-        type: "string | undefined",
+        name: "autoScrollSpeed",
+        type: "number | undefined",
         required: false,
         description:
-          "Add state classes to slides: `snapped` on the active slide and `inView` on visible slides. Pass an object to rename the classes.",
+          "Slides per second when auto scroll is on (the `speed` option; 0.5 is one slide every 2 seconds).",
+        default: "0.5",
+      },
+      {
+        name: "stateClasses",
+        type: "boolean | undefined",
+        required: false,
+        description:
+          "Add state classes to slides: `snapped` on the active slide and `inView` on visible slides. Pass an object to rename the classes. Web only: CSS class names on the slides. Slint styles its slides through the theme slots and reports the selected slide through select.",
         default: "false",
       },
       {
@@ -3946,10 +4054,10 @@ export const componentMeta: ComponentMetaMap = {
           "Title rendered above the chart. Also used as the accessible name of line and area charts.",
       },
       {
-        name: "height",
+        name: "plotHeight",
         type: "number",
         required: false,
-        description: "Height of the chart area in pixels.",
+        description: "Height of the plot area in pixels.",
         default: "280",
       },
       {
@@ -4946,6 +5054,13 @@ export const componentMeta: ComponentMetaMap = {
         default: "false",
       },
       {
+        name: "maxReached",
+        type: "boolean | undefined",
+        required: false,
+        description: "True once `max` values are selected.",
+        default: "null",
+      },
+      {
         name: "onUpdateValue",
         type: "((value: string[]) => void) | undefined",
         required: false,
@@ -4954,9 +5069,10 @@ export const componentMeta: ComponentMetaMap = {
     ],
     slots: [
       {
-        name: "item",
+        name: "items",
         bindings: {},
-        description: "Custom content for each item row.",
+        description:
+          "Draws the rows in place of the built-in checkboxes. Context: items, value (the checked values), max, maxReached (true when the unchecked items are disabled) and the function toggle(value, checked), which reports a toggle as a click on a built-in row does; Slint: toggle-item(value, checked).",
       },
     ],
     emits: [],
@@ -5178,7 +5294,13 @@ export const componentMeta: ComponentMetaMap = {
         description: "Fires when the remove button is activated.",
       },
     ],
-    slots: [],
+    slots: [
+      {
+        name: "default",
+        bindings: {},
+        description: "Content rendered after the label.",
+      },
+    ],
     emits: [],
     theme: {
       slots: ["root", "label", "remove", "removeIcon"],
@@ -5561,6 +5683,14 @@ export const componentMeta: ComponentMetaMap = {
         description: "Increment used by arrow keys and the mouse wheel. Shift multiplies it by 10.",
         default: "1",
       },
+      {
+        name: "presets",
+        type: "string[] | undefined",
+        required: false,
+        description:
+          "Preset hex colours, shown in the swatch's popover under the picker. Picking one sets the colour.",
+        default: "undefined",
+      },
     ],
     slots: [],
     emits: [],
@@ -5568,7 +5698,8 @@ export const componentMeta: ComponentMetaMap = {
       slots: ["root", "swatch", "input", "placeholder"],
       base: {
         root: "relative flex items-center border border-default rounded-lg bg-default shadow-sm px-3 py-1.5 focus-within:ring-2 focus-within:ring-tone/50 focus-within:ring-offset-2",
-        swatch: "[background-color:var(--rl-swatch)]",
+        swatch:
+          "size-4 shrink-0 rounded border border-default bg-[var(--rl-swatch)] cursor-pointer disabled:cursor-not-allowed",
         input:
           "w-full bg-transparent border-0 p-0 text-sm focus:outline-none focus:ring-0 text-ink",
         placeholder: "text-muted",
@@ -5618,12 +5749,15 @@ export const componentMeta: ComponentMetaMap = {
     slots: [],
     emits: [],
     theme: {
-      slots: ["root", "area", "hue", "field"],
+      slots: ["root", "area", "hue", "field", "presets", "swatch"],
       base: {
         root: "flex w-full flex-col gap-4",
-        area: "w-full",
-        hue: "w-full",
-        field: "w-full",
+        area: "w-full h-36 rounded overflow-hidden",
+        hue: "w-full h-3.5 rounded-full",
+        field: "w-full flex flex-col gap-1",
+        presets: "flex flex-wrap gap-1.5",
+        swatch:
+          "size-5 rounded border border-scrim/20 bg-[var(--rl-swatch)] cursor-pointer disabled:cursor-not-allowed",
       },
       variants: {},
       compoundVariants: [],
@@ -5779,8 +5913,33 @@ export const componentMeta: ComponentMetaMap = {
     ],
     emits: [],
     theme: {
-      slots: ["root"],
-      base: {},
+      slots: [
+        "root",
+        "panel",
+        "scrim",
+        "group",
+        "item",
+        "label",
+        "description",
+        "caption",
+        "kbd",
+        "footer",
+        "empty",
+      ],
+      base: {
+        root: "block",
+        panel:
+          "relative block w-full max-w-[30rem] max-h-[22.5rem] rounded-lg border border-default bg-elevated overflow-hidden",
+        scrim: "absolute inset-0 bg-scrim/60",
+        group: "px-3 flex items-center text-xs font-medium uppercase text-muted",
+        item: "flex items-center gap-2 px-3 min-h-[var(--rl-row-height)] rounded-md select-none text-primary highlighted:bg-accent highlighted:text-on-accent disabled:opacity-50",
+        label: "truncate text-sm font-medium",
+        description: "truncate text-xs text-muted",
+        caption: "truncate text-xs text-right text-muted",
+        kbd: "inline-flex items-center rounded border border-default px-1 text-xs text-muted",
+        footer: "px-3 py-2 text-xs text-muted",
+        empty: "py-6 text-center text-sm text-muted",
+      },
       variants: {},
       compoundVariants: [],
       defaultVariants: {},
@@ -6468,6 +6627,21 @@ export const componentMeta: ComponentMetaMap = {
         default: "0",
       },
       {
+        name: "menuWidth",
+        type: "number | undefined",
+        required: false,
+        description:
+          "Minimum width of the panel, px. The panel grows to its widest row, up to `menuMaxWidth`.",
+        default: "220",
+      },
+      {
+        name: "menuMaxWidth",
+        type: "number | undefined",
+        required: false,
+        description: "Maximum width of the panel, px.",
+        default: "360",
+      },
+      {
         name: "size",
         type: "ContextMenuSize | undefined",
         required: false,
@@ -6553,12 +6727,6 @@ export const componentMeta: ComponentMetaMap = {
         description: "Renderer for each menu item.",
       },
       {
-        name: "itemIcon",
-        bindings: {},
-        description:
-          "Leading element of each row without its own `iconSlot` or `icon`. Receives the item.",
-      },
-      {
         name: "trigger",
         bindings: {},
         description: "Trigger element when not using `children`.",
@@ -6609,7 +6777,7 @@ export const componentMeta: ComponentMetaMap = {
         overlay: "fixed inset-0 z-50 bg-transparent",
         positioner:
           "fixed z-50 pointer-events-auto outline-none left-[var(--rl-menu-x,0px)] top-[var(--rl-menu-y,0px)]",
-        body: "rounded-lg border border-default bg-elevated p-1 text-ink shadow-lg ring-1 ring-scrim/5 focus:outline-none flex flex-col gap-0.5 select-none",
+        body: "rounded-lg border border-default bg-elevated p-1 text-ink shadow-lg ring-1 ring-scrim/5 focus:outline-none flex flex-col gap-0.5 select-none [min-width:var(--rl-menu-min-width)] [max-width:var(--rl-menu-max-width)]",
         submenu: "absolute left-full top-0 ml-1 z-50",
         group: "flex flex-col gap-0.5",
         groupLabel: "px-2 py-1 text-xs font-semibold tracking-wider text-muted select-none",
@@ -6793,6 +6961,13 @@ export const componentMeta: ComponentMetaMap = {
         required: false,
         description: "Shows the mobile sidebar toggle button.",
         default: "true",
+      },
+      {
+        name: "onToggleSidebar",
+        type: "() => void",
+        required: false,
+        description:
+          "Fires when the mobile sidebar toggle is pressed. The app opens the sidebar through its `openMobile` value.",
       },
     ],
     slots: [
@@ -7019,6 +7194,13 @@ export const componentMeta: ComponentMetaMap = {
         description: 'Keyboard shortcut hints. A `"meta"` key renders as ⌘.',
         default: '[{ value: "meta" }, { value: "k" }]',
       },
+      {
+        name: "onClick",
+        type: "() => void",
+        required: false,
+        description:
+          "Fires when the button is activated. The app sets the search's `open` value from it.",
+      },
     ],
     slots: [
       {
@@ -7162,6 +7344,20 @@ export const componentMeta: ComponentMetaMap = {
         description: "Icon name shown on the collapse button.",
         default: '"panel-left"',
       },
+      {
+        name: "collapsed",
+        type: "boolean",
+        required: false,
+        description:
+          "Whether the sidebar is collapsed. Shows the expand icon instead of `icon`. Unset, the button follows the sidebar's own state.",
+      },
+      {
+        name: "onClick",
+        type: "() => void",
+        required: false,
+        description:
+          "Fires when the button is activated. The app sets the sidebar's `collapsed` value from it.",
+      },
     ],
     slots: [],
     emits: [],
@@ -7188,6 +7384,13 @@ export const componentMeta: ComponentMetaMap = {
         required: false,
         description: "Icon name shown on the toggle button.",
         default: '"menu"',
+      },
+      {
+        name: "onClick",
+        type: "() => void",
+        required: false,
+        description:
+          "Fires when the toggle is activated. The app sets the sidebar's `openMobile` value from it.",
       },
     ],
     slots: [],
@@ -7535,12 +7738,6 @@ export const componentMeta: ComponentMetaMap = {
         name: "trigger",
         bindings: {},
         description: "Trigger content. Takes precedence over `children`, `label`, and `icon`.",
-      },
-      {
-        name: "itemIcon",
-        bindings: {},
-        description:
-          "Leading element of each row without its own `iconSlot` or `icon`. Receives the item.",
       },
     ],
     emits: [],
@@ -8058,54 +8255,178 @@ export const componentMeta: ComponentMetaMap = {
     name: "FieldGroup",
     solidComponent: "RLFieldGroup.tsx",
     frameworks: ["solid"],
-    props: [],
-    slots: [
+    props: [
       {
-        name: "leading",
-        bindings: {},
-        description: "Content rendered before the grouped field (e.g. an icon or addon text).",
+        name: "items",
+        type: "FieldGroupItem[] | undefined",
+        required: false,
+        description: "The items, in order. The group draws each one as a button.",
+        default: "[]",
       },
       {
-        name: "trailing",
-        bindings: {},
-        description: "Content rendered after the grouped field (e.g. an icon or addon text).",
+        name: "value",
+        type: "string | undefined",
+        required: false,
+        description:
+          "The selected item's value. Controlled with `onSelect`. Empty means nothing is selected.",
+        default: '""',
+      },
+      {
+        name: "orientation",
+        type: '"horizontal" | "vertical" | undefined',
+        required: false,
+        description: "Direction. Sets the joined edges of the items.",
+        default: '"horizontal"',
+      },
+      {
+        name: "size",
+        type: '"xs" | "sm" | "md" | "lg" | "xl" | undefined',
+        required: false,
+        description: "Size of every item.",
+        default: '"md"',
+      },
+      {
+        name: "variant",
+        type: '"solid" | "ghost" | undefined',
+        required: false,
+        description: "Item style. `solid` fills every item with the primary colour.",
+        default: '"ghost"',
+      },
+      {
+        name: "activeVariant",
+        type: '"solid" | "soft" | "subtle" | undefined',
+        required: false,
+        description: "How the selected item is shown.",
+        default: '"soft"',
+      },
+      {
+        name: "fill",
+        type: "boolean | undefined",
+        required: false,
+        description: "Takes the full width of its row. Off, the group hugs its content.",
+        default: "false",
+      },
+      {
+        name: "class",
+        type: 'import("../../types").ClassValue | undefined',
+        required: false,
+        description: "Extra classes on the root element.",
+        default: '""',
+      },
+      {
+        name: "ui",
+        type: 'import("../../types").ThemeUI | undefined',
+        required: false,
+        description:
+          "Per-slot class overrides, merged over the theme. On Slint, the `FieldGroupUi` struct of strings, one per theme slot (root, item, label, icon).",
+        default: '""',
+      },
+      {
+        name: "onSelect",
+        type: "((value: string) => void) | undefined",
+        required: false,
+        description: "Fires when an item is pressed, with its value.",
       },
     ],
+    slots: [],
     emits: [],
     theme: {
-      slots: ["root", "leading", "trailing"],
+      slots: ["root", "item", "label", "icon"],
       base: {
-        root: "relative flex items-stretch w-full rounded-md border border-default bg-default shadow-sm focus-within:ring-2 focus-within:ring-primary focus-within:ring-offset-2 overflow-hidden",
-        leading: "flex items-center bg-muted text-muted border-e-1 border-default",
-        trailing: "flex items-center bg-muted text-muted border-s-1 border-default",
+        root: "relative flex items-stretch rounded-md border border-default bg-default shadow-sm overflow-hidden",
+        item: "flex items-center justify-center gap-1.5 px-3 cursor-pointer select-none transition-colors hover:bg-elevated focus-visible:ring-2 focus-visible:ring-primary disabled:cursor-not-allowed disabled:opacity-50",
+        label: "font-medium text-ink whitespace-nowrap",
+        icon: "shrink-0 text-muted",
       },
       variants: {
+        variant: {
+          solid: {
+            item: "bg-primary text-on-accent",
+          },
+          ghost: {
+            item: "bg-transparent",
+          },
+        },
         size: {
           xs: {
-            leading: "px-2 text-xs",
-            trailing: "px-2 text-xs",
+            item: "h-control-xs px-2",
+            label: "text-xs",
+            icon: "size-3",
           },
           sm: {
-            leading: "px-2.5 text-xs",
-            trailing: "px-2.5 text-xs",
+            item: "h-control-sm px-2.5",
+            label: "text-xs",
+            icon: "size-3.5",
           },
           md: {
-            leading: "px-2.5 text-sm",
-            trailing: "px-2.5 text-sm",
+            item: "h-control-md px-2.5",
+            label: "text-sm",
+            icon: "size-4",
           },
           lg: {
-            leading: "px-3 text-sm",
-            trailing: "px-3 text-sm",
+            item: "h-control-lg px-3",
+            label: "text-sm",
+            icon: "size-4.5",
           },
           xl: {
-            leading: "px-3 text-base",
-            trailing: "px-3 text-base",
+            item: "h-control-xl px-3",
+            label: "text-base",
+            icon: "size-5",
+          },
+        },
+        orientation: {
+          horizontal: {
+            root: "flex-row",
+          },
+          vertical: {
+            root: "flex-col",
+            item: "w-full",
+          },
+        },
+        active: {
+          true: {
+            item: "text-ink",
+          },
+        },
+        fill: {
+          true: {
+            root: "w-full",
+          },
+          false: {
+            root: "w-fit",
           },
         },
       },
-      compoundVariants: [],
+      compoundVariants: [
+        {
+          active: true,
+          activeVariant: "solid",
+          class: {
+            item: "bg-primary text-on-accent",
+          },
+        },
+        {
+          active: true,
+          activeVariant: "soft",
+          class: {
+            item: "bg-primary/10 text-primary",
+          },
+        },
+        {
+          active: true,
+          activeVariant: "subtle",
+          class: {
+            item: "bg-muted text-ink",
+          },
+        },
+      ],
       defaultVariants: {
         size: "md",
+        variant: "ghost",
+        orientation: "horizontal",
+        activeVariant: "soft",
+        active: false,
+        fill: false,
       },
     },
   },
@@ -8158,11 +8479,19 @@ export const componentMeta: ComponentMetaMap = {
         default: '""',
       },
     ],
-    slots: [],
+    slots: [
+      {
+        name: "default",
+        bindings: {},
+        description: "Content rendered inside the tile. The web part layout is not written yet.",
+      },
+    ],
     emits: [],
     theme: {
       slots: ["root"],
-      base: {},
+      base: {
+        root: "flex min-w-0 flex-col overflow-hidden rounded-lg bg-elevated ring ring-inset ring-accented",
+      },
       variants: {},
       compoundVariants: [],
       defaultVariants: {},
@@ -8324,11 +8653,22 @@ export const componentMeta: ComponentMetaMap = {
         description: "",
       },
     ],
-    slots: [],
+    slots: [
+      {
+        name: "default",
+        bindings: {},
+        description: "Filter controls, placed by the caller.",
+      },
+    ],
     emits: [],
     theme: {
-      slots: ["root"],
-      base: {},
+      slots: ["root", "search", "chips", "clear"],
+      base: {
+        root: "flex flex-wrap items-center gap-2",
+        search: "min-w-48 flex-1",
+        chips: "flex flex-wrap items-center gap-1.5",
+        clear: "text-sm",
+      },
       variants: {},
       compoundVariants: [],
       defaultVariants: {},
@@ -8355,7 +8695,13 @@ export const componentMeta: ComponentMetaMap = {
         default: '""',
       },
     ],
-    slots: [],
+    slots: [
+      {
+        name: "default",
+        bindings: {},
+        description: "Action content, placed by the caller.",
+      },
+    ],
     emits: [],
     theme: {
       slots: ["root"],
@@ -8712,13 +9058,19 @@ export const componentMeta: ComponentMetaMap = {
         default: "2",
       },
     ],
-    slots: [],
+    slots: [
+      {
+        name: "default",
+        bindings: {},
+        description:
+          "The cells, placed by the caller. A render function called with the Grid's context.",
+      },
+    ],
     emits: [],
     theme: {
-      slots: ["root", "cell"],
+      slots: ["root"],
       base: {
         root: "grid w-full",
-        cell: "mt-0!",
       },
       variants: {
         cols: {
@@ -8761,17 +9113,11 @@ export const componentMeta: ComponentMetaMap = {
             root: "gap-8 sm:gap-12",
           },
         },
-        stagger: {
-          true: {
-            cell: "even:translate-y-20",
-          },
-        },
       },
       compoundVariants: [],
       defaultVariants: {
         cols: 2,
         gap: "md",
-        stagger: false,
       },
     },
   },
@@ -8809,6 +9155,21 @@ export const componentMeta: ComponentMetaMap = {
         default: '""',
       },
       {
+        name: "keyStep",
+        type: "number | undefined",
+        required: false,
+        description:
+          "Movement of one arrow key press, in px. A key press fires dragStart, one drag and dragEnd.",
+        default: '"16px"',
+      },
+      {
+        name: "class",
+        type: 'import("../../types").ClassValue | undefined',
+        required: false,
+        description: "Extra classes on the root element.",
+        default: '""',
+      },
+      {
         name: "onDragStart",
         type: "(() => void) | undefined",
         required: false,
@@ -8827,7 +9188,13 @@ export const componentMeta: ComponentMetaMap = {
         description: "Fires when dragging or keyboard resizing ends.",
       },
     ],
-    slots: [],
+    slots: [
+      {
+        name: "default",
+        bindings: {},
+        description: "Content rendered inside the handle. The web part layout is not written yet.",
+      },
+    ],
     emits: [],
     theme: {
       slots: ["root"],
@@ -9257,7 +9624,7 @@ export const componentMeta: ComponentMetaMap = {
       },
       {
         name: "metadata",
-        type: "{ size?: number; format?: string; dimensions?: { width: number; height: number }; } | undefined",
+        type: "{ name?: string; size?: number; format?: string; dimensions?: { width: number; height: number }; } | undefined",
         required: false,
         description: "Static metadata shown in the lightbox.",
       },
@@ -9315,6 +9682,12 @@ export const componentMeta: ComponentMetaMap = {
         required: false,
         description: "Show the download button in the lightbox.",
         default: "true",
+      },
+      {
+        name: "onDownload",
+        type: "(() => void) | undefined",
+        required: false,
+        description: "Event fired when the lightbox download control is pressed.",
       },
     ],
     slots: [
@@ -9472,12 +9845,104 @@ export const componentMeta: ComponentMetaMap = {
           "Accessible name of the close control. Empty uses the built-in `image-viewer.close` string.",
         default: '""',
       },
+      {
+        name: "images",
+        type: "ImageViewerItem[] | undefined",
+        required: false,
+        description: "The images, in order.",
+        default: "[]",
+      },
+      {
+        name: "currentIndex",
+        type: "number | undefined",
+        required: false,
+        description:
+          "The image shown. Two-way. Clamped to the list when read, so an out-of-range value shows the nearest image.",
+        default: "0",
+      },
+      {
+        name: "isOpen",
+        type: "boolean | undefined",
+        required: false,
+        description:
+          "Shows the viewer when true. Two-way: read it back to see whether it is shown.",
+        default: "false",
+      },
+      {
+        name: "previousLabel",
+        type: "string | undefined",
+        required: false,
+        description: "Accessible name of the previous control.",
+        default: '"Previous image"',
+      },
+      {
+        name: "nextLabel",
+        type: "string | undefined",
+        required: false,
+        description: "Accessible name of the next control.",
+        default: '"Next image"',
+      },
+      {
+        name: "hostWidth",
+        type: "number | undefined",
+        required: false,
+        description: "Width in px of the window the viewer covers. 0 uses the window size.",
+        default: "0",
+      },
+      {
+        name: "hostHeight",
+        type: "number | undefined",
+        required: false,
+        description: "Height in px of the window the viewer covers. 0 uses the window size.",
+        default: "0",
+      },
+      {
+        name: "shownIndex",
+        type: "number | undefined",
+        required: false,
+        description:
+          "Read only. The image actually shown: currentIndex clamped to the list, -1 when the list is empty.",
+        default: "-1",
+      },
+      {
+        name: "onOpened",
+        type: "(() => void) | undefined",
+        required: false,
+        description: "The viewer opened.",
+      },
+      {
+        name: "onClosed",
+        type: "(() => void) | undefined",
+        required: false,
+        description: "The viewer closed.",
+      },
+      {
+        name: "onIndexChanged",
+        type: "((index: number) => void) | undefined",
+        required: false,
+        description: "The user moved to another image.",
+      },
     ],
-    slots: [],
+    slots: [
+      {
+        name: "default",
+        bindings: {},
+        description: "Content rendered inside the viewer.",
+      },
+    ],
     emits: [],
     theme: {
-      slots: ["root"],
-      base: {},
+      slots: ["root", "stage", "picture", "title", "counter", "close", "previous", "next"],
+      base: {
+        root: "fixed inset-0 m-0 p-0 border-none max-w-none max-h-none w-[var(--rl-host-width)] h-[var(--rl-host-height)]",
+        stage: "absolute inset-0",
+        picture: "absolute inset-3 w-[calc(100%_-_1.5rem)] h-[calc(100%_-_1.5rem)] object-contain",
+        title: "absolute top-3 left-3",
+        counter: "absolute bottom-3 left-1/2 -translate-x-1/2",
+        close: "absolute top-3 right-3",
+        previous: "absolute left-3 top-1/2 -translate-y-1/2",
+        next: "absolute right-3 top-1/2 -translate-y-1/2",
+      },
       variants: {},
       compoundVariants: [],
       defaultVariants: {},
@@ -9579,22 +10044,22 @@ export const componentMeta: ComponentMetaMap = {
         description: "",
       },
       {
-        name: "onBlur",
-        type: "(e: FocusEvent & { currentTarget: HTMLInputElement }) => void",
-        required: false,
-        description: "",
-      },
-      {
-        name: "onFocus",
-        type: "(e: FocusEvent & { currentTarget: HTMLInputElement }) => void",
-        required: false,
-        description: "",
-      },
-      {
         name: "onKeyDown",
         type: "(e: KeyboardEvent & { currentTarget: HTMLInputElement }) => void",
         required: false,
         description: "",
+      },
+      {
+        name: "onFocused",
+        type: "(() => void) | undefined",
+        required: false,
+        description: "The input gained focus.",
+      },
+      {
+        name: "onBlurred",
+        type: "(() => void) | undefined",
+        required: false,
+        description: "The input lost focus.",
       },
       {
         name: "ref",
@@ -9942,6 +10407,12 @@ export const componentMeta: ComponentMetaMap = {
         "item",
         "itemText",
         "itemIcon",
+        "value",
+        "avatar",
+        "badge",
+        "markIcon",
+        "group",
+        "empty",
       ],
       base: {
         root: "relative w-full flex flex-col gap-1.5",
@@ -9955,12 +10426,24 @@ export const componentMeta: ComponentMetaMap = {
         placeholder: "text-muted",
         content:
           "absolute z-50 min-w-[8rem] overflow-hidden rounded-md border bg-elevated p-1 text-ink shadow-md transition-all w-full mt-1 max-h-60 overflow-y-auto",
-        items: "py-1",
+        items: "py-1 max-h-[var(--rl-list-max-height)] overflow-y-auto",
+        value: "inline-flex items-center gap-2",
+        avatar: "size-4 shrink-0",
+        badge:
+          "inline-flex size-4 shrink-0 items-center justify-center rounded border border-current text-[0.6rem] font-semibold",
+        markIcon: "size-4 shrink-0",
+        group: "px-2 pt-2 pb-1 text-xs opacity-70",
+        empty: "p-2 opacity-70",
         item: "relative flex w-full cursor-default select-none items-center rounded-sm outline-none hover:bg-accented hover:text-ink disabled:pointer-events-none disabled:opacity-50",
         itemText: "truncate",
         itemIcon: "ml-auto size-4",
       },
       variants: {
+        side: {
+          top: {
+            content: "top-auto bottom-full mt-0 mb-1",
+          },
+        },
         size: {
           xs: {
             trigger: "text-xs leading-none px-2 h-control-xs",
@@ -10106,25 +10589,23 @@ export const componentMeta: ComponentMetaMap = {
         default: "undefined",
       },
       {
-        name: "onBlur",
-        type: "(e: FocusEvent & { currentTarget: HTMLInputElement }) => void",
-        required: false,
-        description: "Native `blur` event handler.",
-        default: "undefined",
-      },
-      {
-        name: "onFocus",
-        type: "(e: FocusEvent & { currentTarget: HTMLInputElement }) => void",
-        required: false,
-        description: "Native `focus` event handler.",
-        default: "undefined",
-      },
-      {
         name: "onKeyDown",
         type: "(e: KeyboardEvent & { currentTarget: HTMLInputElement }) => void",
         required: false,
         description: "Native `keydown` event handler.",
         default: "undefined",
+      },
+      {
+        name: "onFocused",
+        type: "(() => void) | undefined",
+        required: false,
+        description: "The input gained focus.",
+      },
+      {
+        name: "onBlurred",
+        type: "(() => void) | undefined",
+        required: false,
+        description: "The input lost focus.",
       },
     ],
     slots: [],
@@ -11175,7 +11656,7 @@ export const componentMeta: ComponentMetaMap = {
         default: "0.1",
       },
       {
-        name: "maxWidth",
+        name: "containerMaxWidth",
         type: "string",
         required: false,
         description: "Maximum width of the main container in px, or a value containing `vw`.",
@@ -11580,6 +12061,19 @@ export const componentMeta: ComponentMetaMap = {
         default: "0",
       },
       {
+        name: "hasFocus",
+        type: "boolean | undefined",
+        required: false,
+        description: "True while the component holds keyboard focus.",
+        default: "false",
+      },
+      {
+        name: "onUpdateFocusRow",
+        type: "((index: number) => void) | undefined",
+        required: false,
+        description: "The focus row moved.",
+      },
+      {
         name: "onPicked",
         type: "((index: number, value: boolean, value2: boolean) => void) | undefined",
         required: false,
@@ -11587,48 +12081,76 @@ export const componentMeta: ComponentMetaMap = {
           "Row index, shift, ctrl. Ctrl stands for a toggle (Space). See the header comment.",
       },
     ],
-    slots: [],
+    slots: [
+      {
+        name: "default",
+        bindings: {},
+        description: "List items, placed by the caller.",
+      },
+    ],
     emits: [],
     theme: {
-      slots: ["root"],
-      base: {},
-      variants: {},
+      slots: ["root", "row", "label"],
+      base: {
+        root: "flex flex-col overflow-y-auto min-w-40 outline-none focus-visible:ring-2 focus-visible:ring-tone rounded-md",
+        row: "flex h-8 shrink-0 items-center rounded-md px-3 cursor-pointer text-sm text-default hover:bg-muted",
+        label: "min-w-0 flex-1 truncate",
+      },
+      variants: {
+        selected: {
+          true: {
+            row: "bg-elevated text-ink",
+          },
+        },
+      },
       compoundVariants: [],
-      defaultVariants: {},
+      defaultVariants: {
+        selected: false,
+      },
     },
   },
   listbox: {
     name: "Listbox",
     solidComponent: "RLListbox.tsx",
     frameworks: ["solid"],
-    props: [
-      {
-        name: "items",
-        type: "ListItem[] | undefined",
-        required: false,
-        description: "Rows, in order.",
-      },
-      {
-        name: "value",
-        type: "string[] | undefined",
-        required: false,
-        description: "Selected values.",
-      },
-    ],
+    props: [],
     slots: [
       {
-        name: "item",
+        name: "items",
         bindings: {},
-        description: "Renders one row. Receives the row, its index and whether it is selected.",
+        description:
+          "Draws the rows in place of the built-in rows. Context: items, value, multiple, select and activate.",
       },
     ],
     emits: [],
     theme: {
-      slots: ["root"],
-      base: {},
-      variants: {},
+      slots: ["root", "item", "icon", "body", "label", "description"],
+      base: {
+        root: "flex flex-col overflow-y-auto",
+        item: "flex items-center gap-2 px-3 py-2 rounded-md cursor-pointer select-none hover:bg-muted/50",
+        icon: "size-4 shrink-0",
+        body: "flex min-w-0 flex-col",
+        label: "truncate text-sm font-medium text-ink",
+        description: "truncate text-xs text-muted",
+      },
+      variants: {
+        selected: {
+          true: {
+            item: "bg-tone/10 text-tone",
+            label: "text-tone",
+          },
+        },
+        disabled: {
+          true: {
+            item: "opacity-50 cursor-not-allowed hover:bg-transparent",
+          },
+        },
+      },
       compoundVariants: [],
-      defaultVariants: {},
+      defaultVariants: {
+        selected: false,
+        disabled: false,
+      },
     },
   },
   "locale-selector": {
@@ -11767,6 +12289,22 @@ export const componentMeta: ComponentMetaMap = {
         default: "undefined",
       },
       {
+        name: "lightSrc",
+        type: "string",
+        required: false,
+        description:
+          "Image URL shown in light colour mode when `mode` is unset. Overrides the set's light asset.",
+        default: "undefined",
+      },
+      {
+        name: "darkSrc",
+        type: "string",
+        required: false,
+        description:
+          "Image URL shown in dark colour mode when `mode` is unset. Overrides the set's dark asset.",
+        default: "undefined",
+      },
+      {
         name: "alt",
         type: "string",
         required: false,
@@ -11852,38 +12390,9 @@ export const componentMeta: ComponentMetaMap = {
         name: "orientation",
         type: '"horizontal" | "vertical"',
         required: false,
-        description: "Axis of marquee motion. `horizontal` scrolls along x, `vertical` along y.",
+        description:
+          "Axis of marquee motion. `horizontal` scrolls the offset along x, `vertical` along y.",
         default: '"horizontal"',
-      },
-      {
-        name: "reverse",
-        type: "boolean",
-        required: false,
-        description:
-          "Reverses the motion direction: right-to-left for horizontal, bottom-to-top for vertical.",
-        default: "false",
-      },
-      {
-        name: "speed",
-        type: "number",
-        required: false,
-        description:
-          "Speed of animation in seconds (duration of scroll cycle). Omit to use the theme duration (40s).",
-        default: "40",
-      },
-      {
-        name: "pauseOnHover",
-        type: "boolean",
-        required: false,
-        description: "Whether to pause scroll animation while the marquee is hovered.",
-        default: "true",
-      },
-      {
-        name: "gap",
-        type: "string | number",
-        required: false,
-        description: 'Gap between marquee items (e.g. "1rem" or 16). Omit to use the theme gap.',
-        default: "undefined",
       },
       {
         name: "style",
@@ -11892,66 +12401,33 @@ export const componentMeta: ComponentMetaMap = {
         description: "The root element owns its styling; `style` is not accepted.",
       },
     ],
-    slots: [],
+    slots: [
+      {
+        name: "default",
+        bindings: {},
+        description:
+          "The items, placed by the caller at their position plus `offset`. A render function called with the offset.",
+      },
+    ],
     emits: [],
     theme: {
-      slots: ["root", "track"],
+      slots: ["root"],
       base: {
-        root: "group relative w-full overflow-hidden flex gap-[var(--marquee-gap,1rem)] mask-gradient-to-r",
-        track:
-          "flex shrink-0 gap-4 items-center animate-marquee [animation-duration:var(--rl-marquee-speed,40s)]",
+        root: "group relative w-full overflow-hidden mask-gradient-to-r",
       },
       variants: {
         orientation: {
           horizontal: {
             root: "flex-row",
-            track: "flex-row",
           },
           vertical: {
             root: "flex-col h-80",
-            track: "flex-col",
-          },
-        },
-        pauseOnHover: {
-          true: {
-            track: "group-hover:[animation-play-state:paused]",
           },
         },
       },
-      compoundVariants: [
-        {
-          orientation: "horizontal",
-          reverse: false,
-          class: {
-            track: "animate-marquee-left",
-          },
-        },
-        {
-          orientation: "horizontal",
-          reverse: true,
-          class: {
-            track: "animate-marquee-right",
-          },
-        },
-        {
-          orientation: "vertical",
-          reverse: false,
-          class: {
-            track: "animate-marquee-up",
-          },
-        },
-        {
-          orientation: "vertical",
-          reverse: true,
-          class: {
-            track: "animate-marquee-down",
-          },
-        },
-      ],
+      compoundVariants: [],
       defaultVariants: {
         orientation: "horizontal",
-        reverse: false,
-        pauseOnHover: true,
       },
     },
   },
@@ -12011,7 +12487,13 @@ export const componentMeta: ComponentMetaMap = {
         default: '""',
       },
     ],
-    slots: [],
+    slots: [
+      {
+        name: "default",
+        bindings: {},
+        description: "Content rendered after the meter bar.",
+      },
+    ],
     emits: [],
     theme: {
       slots: ["root", "indicator"],
@@ -12370,9 +12852,10 @@ export const componentMeta: ComponentMetaMap = {
         description: "Fallback panel renderer for items with no matching entry in `panels`.",
       },
       {
-        name: "item",
+        name: "items",
         bindings: {},
-        description: "Custom item renderer. Replaces the link or trigger of an item.",
+        description:
+          "Draws the top-level items in place of the built-in links and triggers. Context: items and orientation.",
       },
     ],
     emits: [],
@@ -12499,6 +12982,13 @@ export const componentMeta: ComponentMetaMap = {
         required: false,
         description: "Managers to show, in order.",
         default: '["npm", "pnpm", "yarn", "deno", "bun", "vp"]',
+      },
+      {
+        name: "onCopy",
+        type: "((command: string) => void) | undefined",
+        required: false,
+        description:
+          "Called when the copy button is pressed, with the command shown. The native app writes it to the clipboard.",
       },
     ],
     slots: [],
@@ -13080,11 +13570,21 @@ export const componentMeta: ComponentMetaMap = {
         description: "",
       },
     ],
-    slots: [],
+    slots: [
+      {
+        name: "default",
+        bindings: {},
+        description:
+          "Page content for the state, placed by the caller. The web part layout is not written yet.",
+      },
+    ],
     emits: [],
     theme: {
-      slots: ["root"],
-      base: {},
+      slots: ["root", "details"],
+      base: {
+        root: "flex flex-col items-center justify-center gap-3 p-8 text-center",
+        details: "max-w-full whitespace-pre-wrap break-all font-mono text-xs text-muted",
+      },
       variants: {},
       compoundVariants: [],
       defaultVariants: {},
@@ -13292,7 +13792,7 @@ export const componentMeta: ComponentMetaMap = {
         root: "relative inline-flex items-center justify-center",
         trigger: "inline-flex items-center justify-center",
         content: [
-          "absolute z-50 rounded-xl border border-default bg-elevated text-ink shadow-xl outline-none pointer-events-none",
+          "absolute z-50 rounded-xl border border-default bg-elevated text-ink shadow-xl outline-none pointer-events-none [width:var(--rl-panel-width,auto)] [translate:var(--rl-shift-x,0px)_var(--rl-shift-y,0px)]",
         ],
       },
       variants: {
@@ -13514,14 +14014,42 @@ export const componentMeta: ComponentMetaMap = {
         default: '""',
       },
     ],
-    slots: [],
+    slots: [
+      {
+        name: "default",
+        bindings: {},
+        description: "Content placed by the caller inside the presence dot.",
+      },
+    ],
     emits: [],
     theme: {
       slots: ["root"],
-      base: {},
-      variants: {},
+      base: {
+        root: "inline-block size-2 shrink-0 rounded-full",
+      },
+      variants: {
+        presence: {
+          online: {
+            root: "bg-success",
+          },
+          away: {
+            root: "bg-warning",
+          },
+          busy: {
+            root: "bg-error",
+          },
+          offline: {
+            root: "bg-muted",
+          },
+          none: {
+            root: "hidden",
+          },
+        },
+      },
       compoundVariants: [],
-      defaultVariants: {},
+      defaultVariants: {
+        presence: "online",
+      },
     },
   },
   "prev-next": {
@@ -13537,7 +14065,13 @@ export const componentMeta: ComponentMetaMap = {
         default: '""',
       },
     ],
-    slots: [],
+    slots: [
+      {
+        name: "default",
+        bindings: {},
+        description: "Content rendered inside the pager. The web part layout is not written yet.",
+      },
+    ],
     emits: [],
     theme: {
       slots: ["root"],
@@ -13698,7 +14232,13 @@ export const componentMeta: ComponentMetaMap = {
         default: '""',
       },
     ],
-    slots: [],
+    slots: [
+      {
+        name: "default",
+        bindings: {},
+        description: "Content rendered after the indicator.",
+      },
+    ],
     emits: [],
     theme: {
       slots: ["root", "indicator"],
@@ -13739,6 +14279,34 @@ export const componentMeta: ComponentMetaMap = {
     frameworks: ["solid"],
     props: [
       {
+        name: "value",
+        type: "number | undefined",
+        required: false,
+        description: "Fraction of the goal, 0 to 1.",
+        default: "0",
+      },
+      {
+        name: "colour",
+        type: "string | undefined",
+        required: false,
+        description: "Arc colour. Unset takes the arc slot's border colour from the theme.",
+        default: "null",
+      },
+      {
+        name: "centreText",
+        type: "string | undefined",
+        required: false,
+        description: 'Text in the middle of the ring, for example "72 %".',
+        default: '""',
+      },
+      {
+        name: "accessibleName",
+        type: "string | undefined",
+        required: false,
+        description: "Accessible name of the ring.",
+        default: '""',
+      },
+      {
         name: "ui",
         type: 'import("../../types").ThemeUI | undefined',
         required: false,
@@ -13754,11 +14322,22 @@ export const componentMeta: ComponentMetaMap = {
         default: '""',
       },
     ],
-    slots: [],
+    slots: [
+      {
+        name: "default",
+        bindings: {},
+        description: "Content placed by the caller inside the ring.",
+      },
+    ],
     emits: [],
     theme: {
-      slots: ["root"],
-      base: {},
+      slots: ["root", "track", "arc", "centre"],
+      base: {
+        root: "text-ink",
+        track: "border-[8px] border-default",
+        arc: "border-[8px] [border-color:var(--rl-arc-colour,var(--rl-primary-500))] [mask-image:conic-gradient(black_var(--rl-arc-deg),transparent_0deg)] [-webkit-mask-image:conic-gradient(black_var(--rl-arc-deg),transparent_0deg)]",
+        centre: "text-lg font-semibold text-ink",
+      },
       variants: {},
       compoundVariants: [],
       defaultVariants: {},
@@ -13881,17 +14460,74 @@ export const componentMeta: ComponentMetaMap = {
         default: "0",
       },
       {
+        name: "menuOpen",
+        type: "boolean | undefined",
+        required: false,
+        description: "True while the menu is shown. Read-only.",
+        default: "false",
+      },
+      {
+        name: "tooltipShown",
+        type: "boolean | undefined",
+        required: false,
+        description: "True while the tooltip is shown. Read-only.",
+        default: "false",
+      },
+      {
+        name: "testX",
+        type: "number | undefined",
+        required: false,
+        description: "Window x of the trigger, px. Read-only, for the layout tests.",
+        default: "0",
+      },
+      {
+        name: "testY",
+        type: "number | undefined",
+        required: false,
+        description: "Window y of the trigger, px. Read-only, for the layout tests.",
+        default: "0",
+      },
+      {
+        name: "testW",
+        type: "number | undefined",
+        required: false,
+        description: "Width of the trigger, px. Read-only, for the layout tests.",
+        default: "null",
+      },
+      {
+        name: "testH",
+        type: "number | undefined",
+        required: false,
+        description: "Height of the trigger, px. Read-only, for the layout tests.",
+        default: "null",
+      },
+      {
         name: "onItemPicked",
         type: "((value: string) => void) | undefined",
         required: false,
         description: "Fired when an item is picked. The menu closes in the markup.",
       },
     ],
-    slots: [],
+    slots: [
+      {
+        name: "default",
+        bindings: {},
+        description: "Content placed by the caller inside the quick action.",
+      },
+    ],
     emits: [],
     theme: {
-      slots: ["root"],
-      base: {},
+      slots: ["root", "panel", "category", "item", "itemLabel", "hint", "empty"],
+      base: {
+        root: "relative inline-block",
+        panel:
+          "absolute left-0 top-full z-50 mt-1 max-h-96 w-80 overflow-auto rounded-lg bg-elevated p-1 shadow-lg ring ring-inset ring-accented",
+        category: "px-2 pb-1 pt-2 text-xs font-medium uppercase text-muted",
+        item: "flex w-full items-center justify-between gap-2 rounded-md px-2 py-1.5 text-left text-sm text-default hover:bg-muted focus-visible:ring-2 focus-visible:ring-tone outline-none disabled:opacity-50 disabled:cursor-not-allowed",
+        itemLabel: "truncate",
+        hint: "text-xs text-muted",
+        empty: "px-2 py-3 text-sm text-muted",
+      },
       variants: {},
       compoundVariants: [],
       defaultVariants: {},
@@ -13970,11 +14606,19 @@ export const componentMeta: ComponentMetaMap = {
         default: '""',
       },
     ],
-    slots: [],
+    slots: [
+      {
+        name: "default",
+        bindings: {},
+        description: "Content rendered inside the chart.",
+      },
+    ],
     emits: [],
     theme: {
       slots: ["root"],
-      base: {},
+      base: {
+        root: "text-ink border-default",
+      },
       variants: {},
       compoundVariants: [],
       defaultVariants: {},
@@ -14110,20 +14754,48 @@ export const componentMeta: ComponentMetaMap = {
         default: "0",
       },
       {
+        name: "class",
+        type: "string | undefined",
+        required: false,
+        description: "Utility classes appended to the root slot.",
+        default: '""',
+      },
+      {
         name: "onActivated",
         type: "((index: number) => void) | undefined",
         required: false,
         description: "",
       },
     ],
-    slots: [],
+    slots: [
+      {
+        name: "default",
+        bindings: {},
+        description: "Rail content, placed by the caller.",
+      },
+    ],
     emits: [],
     theme: {
-      slots: ["root"],
-      base: {},
-      variants: {},
+      slots: ["root", "item", "icon", "badge", "indicator"],
+      base: {
+        root: "flex flex-col w-14 h-full bg-sidebar",
+        item: "relative flex items-center justify-center h-14 hover:bg-sidebar-hover",
+        icon: "size-5 text-sidebar-icon",
+        badge:
+          "absolute top-1 right-1 h-4 min-w-4 rounded-full px-1 bg-primary text-on-accent text-xs font-semibold",
+        indicator: "absolute left-0 top-0 h-full w-0.5 bg-sidebar-selected-indicator",
+      },
+      variants: {
+        selected: {
+          true: {
+            icon: "text-sidebar-selected-text",
+          },
+        },
+      },
       compoundVariants: [],
-      defaultVariants: {},
+      defaultVariants: {
+        selected: "false",
+      },
     },
   },
   rating: {
@@ -14312,6 +14984,28 @@ export const componentMeta: ComponentMetaMap = {
         required: false,
         description: "Whether to render the scroll progress ring.",
         default: "true",
+      },
+      {
+        name: "scrollTop",
+        type: "number | undefined",
+        required: false,
+        description:
+          "How far the page is scrolled, in px. Used with `scrollRange` when the app tracks the scroll itself.",
+        default: "0",
+      },
+      {
+        name: "scrollRange",
+        type: "number | undefined",
+        required: false,
+        description:
+          "How far the page can scroll, in px. Above zero, `scrollTop` over this is the progress; zero reads the window.",
+        default: "0",
+      },
+      {
+        name: "onToTop",
+        type: "(() => void) | undefined",
+        required: false,
+        description: "Fires when the button is pressed, after the window scrolls to the top.",
       },
     ],
     slots: [],
@@ -14841,9 +15535,9 @@ export const componentMeta: ComponentMetaMap = {
       },
       {
         name: "avatar",
-        type: "RLAvatarProps | string | undefined",
+        type: "string | undefined",
         required: false,
-        description: "Avatar props, or an image URL, rendered in the middle of the separator.",
+        description: "Picture in the middle of the rule, round-cropped.",
         default: "undefined",
       },
     ],
@@ -15224,35 +15918,14 @@ export const componentMeta: ComponentMetaMap = {
     frameworks: ["solid"],
     props: [
       {
-        name: "as",
-        type: 'import("@solidjs/web").ValidComponent | undefined',
+        name: "url",
+        type: "string | undefined",
         required: false,
-        description: "Element the root renders as. Web only: DOM tag; no meaning outside the DOM.",
-        default: '"div"',
-      },
-      {
-        name: "class",
-        type: 'import("../../types").ClassValue | undefined',
-        required: false,
-        description: "Extra classes on the root element.",
-        default: '""',
-      },
-      {
-        name: "ui",
-        type: 'import("../../types").ThemeUI | undefined',
-        required: false,
-        description:
-          "Per-slot class overrides, merged over the theme. On Slint, the `ShareUi` struct of strings, one per theme slot.",
+        description: "The link to copy. Empty means the current page address.",
         default: '""',
       },
     ],
-    slots: [
-      {
-        name: "default",
-        bindings: {},
-        description: "Content of the component.",
-      },
-    ],
+    slots: [],
     emits: [],
     theme: {
       slots: ["root"],
@@ -15374,6 +16047,29 @@ export const componentMeta: ComponentMetaMap = {
         default: "[]",
       },
       {
+        name: "open",
+        type: "boolean | undefined",
+        required: false,
+        description: "Whether the dialog is shown. Read-only: show() and close() change it.",
+        default: "false",
+      },
+      {
+        name: "hostWidth",
+        type: "number | undefined",
+        required: false,
+        description:
+          "Width of the window area the dialog covers. 0 means the window size from TooltipBounds, which the window root sets.",
+        default: "0",
+      },
+      {
+        name: "hostHeight",
+        type: "number | undefined",
+        required: false,
+        description:
+          "Height of the window area the dialog covers. 0 means the window size from TooltipBounds, which the window root sets.",
+        default: "0",
+      },
+      {
         name: "onClosed",
         type: "(() => void) | undefined",
         required: false,
@@ -15414,6 +16110,173 @@ export const componentMeta: ComponentMetaMap = {
         required: false,
         description: "Header logo text, shown when no `headerSlot` is given. @default undefined",
       },
+      {
+        name: "depth",
+        type: "number | undefined",
+        required: false,
+        description: "Nesting level of the top-level items.",
+        default: "1",
+      },
+      {
+        name: "itemClasses",
+        type: "string | undefined",
+        required: false,
+        description: "Utility classes appended to every item slot.",
+        default: '""',
+      },
+      {
+        name: "title",
+        type: "string | undefined",
+        required: false,
+        description: "Area title in the header, drawn with `icon` when no logo or header is given.",
+        default: '""',
+      },
+      {
+        name: "icon",
+        type: "string | undefined",
+        required: false,
+        description: "Area icon drawn left of the title in the header.",
+        default: '""',
+      },
+      {
+        name: "selected",
+        type: "number | undefined",
+        required: false,
+        description:
+          "Index of the selected row in `items` (pre-order). `-1` selects nothing; a row marked `active` still shows as current.",
+        default: "-1",
+      },
+      {
+        name: "backRow",
+        type: "boolean | undefined",
+        required: false,
+        description: "Shows a back row above the header.",
+        default: "false",
+      },
+      {
+        name: "showCollapse",
+        type: "boolean | undefined",
+        required: false,
+        description:
+          "Draws the collapse button at the right end of the header when `collapsible` is `icon`.",
+        default: "true",
+      },
+      {
+        name: "switcher",
+        type: "boolean | undefined",
+        required: false,
+        description:
+          "The header's name is a context switcher over `projects`, with `projectKey` as the current item.",
+        default: "false",
+      },
+      {
+        name: "projects",
+        type: "ProjectChoice[] | undefined",
+        required: false,
+        description:
+          "The switcher's list. The app narrows it by the filter text from `onProjectFilterChanged`.",
+        default: "[]",
+      },
+      {
+        name: "projectKey",
+        type: "string | undefined",
+        required: false,
+        description: "Key of the current item of the switcher.",
+        default: '""',
+      },
+      {
+        name: "projectImage",
+        type: "string | undefined",
+        required: false,
+        description:
+          "Picture of the current item, drawn in the switcher's trigger when `projectHasImage` is true.",
+        default: '""',
+      },
+      {
+        name: "projectHasImage",
+        type: "boolean | undefined",
+        required: false,
+        description: "The current item has a picture.",
+        default: "false",
+      },
+      {
+        name: "projectInitials",
+        type: "string | undefined",
+        required: false,
+        description: "Initials drawn in the trigger when the current item has no picture.",
+        default: '""',
+      },
+      {
+        name: "switcherListLabel",
+        type: "string | undefined",
+        required: false,
+        description: "The switcher list's accessible name.",
+        default: '"Projects"',
+      },
+      {
+        name: "switcherFilterLabel",
+        type: "string | undefined",
+        required: false,
+        description: "The switcher's filter field placeholder and accessible name.",
+        default: '"Filter projects"',
+      },
+      {
+        name: "switcherSwitchLabel",
+        type: "string | undefined",
+        required: false,
+        description:
+          "The start of the switcher trigger's accessible label, followed by the current name.",
+        default: '"Switch project"',
+      },
+      {
+        name: "onBackClicked",
+        type: "(() => void) | undefined",
+        required: false,
+        description: "",
+      },
+      {
+        name: "onProjectFilterChanged",
+        type: "((value: string) => void) | undefined",
+        required: false,
+        description: "",
+      },
+      {
+        name: "onProjectPicked",
+        type: "((value: string) => void) | undefined",
+        required: false,
+        description: "",
+      },
+      {
+        name: "onProjectCreateRequested",
+        type: "(() => void) | undefined",
+        required: false,
+        description: "",
+      },
+      {
+        name: "onActivated",
+        type: "((index: number) => void) | undefined",
+        required: false,
+        description: "",
+      },
+      {
+        name: "onOpenedInNewTab",
+        type: "((index: number) => void) | undefined",
+        required: false,
+        description:
+          "A page or conversation row was asked to open in a new tab: Ctrl+click (Cmd+click on macOS) or a middle-button click.",
+      },
+      {
+        name: "onCollapseClicked",
+        type: "(() => void) | undefined",
+        required: false,
+        description: "",
+      },
+      {
+        name: "onToggled",
+        type: "((index: number) => void) | undefined",
+        required: false,
+        description: "A collapsible row (heading, pinned or group) was clicked.",
+      },
     ],
     slots: [
       {
@@ -15452,6 +16315,10 @@ export const componentMeta: ComponentMetaMap = {
         "logoText",
         "toggleButton",
         "toggleIcon",
+        "bold",
+        "statusDot",
+        "caps",
+        "image",
       ],
       base: {
         root: "flex flex-col h-full w-64 bg-default border-r-1 border-default shadow-sm transition-all duration-300",
@@ -15466,6 +16333,10 @@ export const componentMeta: ComponentMetaMap = {
         itemBadge: "ml-auto select-none",
         itemsContainer: "flex flex-col gap-0.5",
         itemText: "truncate flex-1",
+        bold: "font-bold",
+        statusDot: "inline-block size-2 rounded-full bg-[var(--rl-status)]",
+        caps: "uppercase",
+        image: "size-full object-cover",
         itemSummary:
           "list-none cursor-pointer flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium text-muted hover:bg-muted hover:text-ink active-item:bg-muted active-item:text-ink transition-colors",
         itemChevron: "size-3 ml-auto transition-transform open:rotate-90",
@@ -15640,6 +16511,59 @@ export const componentMeta: ComponentMetaMap = {
         required: false,
         description: "Called whenever the open state changes.",
       },
+      {
+        name: "ariaLabel",
+        type: "string | undefined",
+        required: false,
+        description:
+          "Accessible name of the close control. Empty uses the shared `slideover.close` string.",
+        default: '""',
+      },
+      {
+        name: "actions",
+        type: "SlideoverAction[] | undefined",
+        required: false,
+        description:
+          "Footer buttons, right-aligned after the children. Each click reports its index through `onActionClicked`.",
+        default: "[]",
+      },
+      {
+        name: "onActionClicked",
+        type: "((index: number) => void) | undefined",
+        required: false,
+        description: "Fires when a footer action is pressed. `index` is its position in `actions`.",
+      },
+      {
+        name: "hostHeight",
+        type: "number | undefined",
+        required: false,
+        description:
+          "Slint only: height of the window the panel covers. Accepted on the web for parity and unused.",
+        default: "0",
+      },
+      {
+        name: "hostWidth",
+        type: "number | undefined",
+        required: false,
+        description:
+          "Slint only: width of the window the panel covers. Accepted on the web for parity and unused.",
+        default: "0",
+      },
+      {
+        name: "childOpen",
+        type: "boolean | undefined",
+        required: false,
+        description:
+          "Slint only: true while an overlay opened over this panel is open. Accepted on the web for parity and unused.",
+        default: "false",
+      },
+      {
+        name: "onBackToChild",
+        type: "(() => void) | undefined",
+        required: false,
+        description:
+          "Slint only: Android Back was pressed while `childOpen` is true. Accepted on the web for parity and unused.",
+      },
     ],
     slots: [
       {
@@ -15683,6 +16607,7 @@ export const componentMeta: ComponentMetaMap = {
         "footer",
         "close",
         "closeIcon",
+        "actions",
       ],
       base: {
         root: "relative inline-block",
@@ -15697,6 +16622,7 @@ export const componentMeta: ComponentMetaMap = {
         description: "text-sm text-muted leading-relaxed",
         body: "flex flex-col flex-1 gap-2 overflow-y-auto",
         footer: "flex flex-col sm:flex-row sm:justify-end gap-2 mt-6",
+        actions: "flex justify-end gap-2",
         close: [
           "absolute right-4 top-4 rounded-md p-1 opacity-70 transition-opacity hover:opacity-100 text-muted hover:text-ink",
           "focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 disabled:pointer-events-none",
@@ -15720,10 +16646,22 @@ export const componentMeta: ComponentMetaMap = {
               "inset-y-0 right-0 left-auto h-full w-[80%] max-w-sm m-0 max-h-none open:slide-in-from-right closed:slide-out-to-right",
           },
         },
+        size: {
+          sm: {
+            content: "w-[60%] max-w-xs h-[40%]",
+          },
+          md: {
+            content: "w-[80%] max-w-sm h-[60%]",
+          },
+          lg: {
+            content: "w-[90%] max-w-md h-[80%]",
+          },
+        },
       },
       compoundVariants: [],
       defaultVariants: {
         side: "left",
+        size: "md",
       },
     },
   },
@@ -15812,13 +16750,14 @@ export const componentMeta: ComponentMetaMap = {
     slots: [],
     emits: [],
     theme: {
-      slots: ["root", "input", "track", "range", "thumb"],
+      slots: ["root", "input", "track", "range", "band", "thumb"],
       base: {
         root: "relative flex touch-none select-none items-center disabled:pointer-events-none disabled:opacity-50",
         input:
           "absolute inset-0 z-10 h-full w-full cursor-pointer appearance-none opacity-0 disabled:cursor-not-allowed",
         track: "relative overflow-hidden rounded-full bg-muted",
         range: "absolute bg-tone",
+        band: "absolute [background-color:var(--rl-band-color,color-mix(in_oklab,var(--rl-bg)_25%,transparent))]",
         thumb:
           "pointer-events-none absolute block size-4.5 rounded-full border border-default bg-default shadow transition-all hover:border-tone focus-visible:ring-2 focus-visible:ring-tone/50",
       },
@@ -15829,6 +16768,7 @@ export const componentMeta: ComponentMetaMap = {
             track: "h-1.5 w-full",
             range: "left-0 top-0 h-full w-[var(--rl-slider-percent)]",
             thumb: "left-[var(--rl-slider-percent)] top-1/2 -translate-x-1/2 -translate-y-1/2",
+            band: "left-[var(--rl-band-start)] w-[var(--rl-band-size)]",
           },
           vertical: {
             root: "h-full w-5 flex-col",
@@ -15836,6 +16776,15 @@ export const componentMeta: ComponentMetaMap = {
             track: "h-full w-1.5",
             range: "bottom-0 left-0 w-full h-[var(--rl-slider-percent)]",
             thumb: "bottom-[var(--rl-slider-percent)] left-1/2 translate-y-1/2 -translate-x-1/2",
+            band: "bottom-[var(--rl-band-start)] h-[var(--rl-band-size)]",
+          },
+        },
+        onStage: {
+          true: {
+            track: "bg-default/30",
+            range: "bg-default",
+            band: "bg-default/40",
+            thumb: "bg-default border-default",
           },
         },
       },
@@ -15867,7 +16816,13 @@ export const componentMeta: ComponentMetaMap = {
         default: '""',
       },
     ],
-    slots: [],
+    slots: [
+      {
+        name: "default",
+        bindings: {},
+        description: "Speed-dial actions, placed by the caller.",
+      },
+    ],
     emits: [],
     theme: {
       slots: ["root"],
@@ -15912,7 +16867,13 @@ export const componentMeta: ComponentMetaMap = {
         default: '""',
       },
     ],
-    slots: [],
+    slots: [
+      {
+        name: "default",
+        bindings: {},
+        description: "Content placed by the caller inside the spinner.",
+      },
+    ],
     emits: [],
     theme: {
       slots: ["root"],
@@ -15952,37 +16913,30 @@ export const componentMeta: ComponentMetaMap = {
     props: [
       {
         name: "panels",
-        type: "readonly (SplitterPanelItem | JSX.Element)[]",
+        type: "readonly SplitterPanelRule[]",
         required: false,
         description:
-          "Declarative panel configurations (constraints, collapse settings, content, and per-panel handle overrides).",
+          "Panel rules, in order. Any number of panels; a panel with no rule takes the defaults.",
       },
       {
         name: "value",
         type: "readonly SplitterSize[]",
         required: false,
         description:
-          "Controlled panel sizes (pixel numbers like `280` or percentage strings like `'30%'`).",
+          "Panel sizes, px or NN%. An empty entry shares what is left. After a drag the sizes are written back as percentages (see `onUpdateValue`).",
       },
       {
         name: "keyboardDelta",
         type: "SplitterSize",
         required: false,
-        description: "Step delta applied when resizing a focused handle with arrow keys.",
+        description: "Step for arrow keys on a focused handle.",
         default: '"10%"',
-      },
-      {
-        name: "handles",
-        type: "readonly SplitterHandleConfig[]",
-        required: false,
-        description: "Optional per-handle configurations indexed by separator position.",
       },
       {
         name: "action",
         type: "SplitterHandleAction",
         required: false,
-        description:
-          "Default action for all handles unless overridden in `handles` or `panels[i].handle`.",
+        description: "What a handle does by default.",
         default: '"resize"',
       },
       {
@@ -15998,8 +16952,13 @@ export const componentMeta: ComponentMetaMap = {
         type: "string | false",
         required: false,
         description:
-          "Icon name rendered inside the default handle control, or `false` to hide the default icon.",
-        default: '"grip-vertical" (horizontal) or "grip-horizontal" (vertical)',
+          "Icon name on the handle, or `false` to hide it. Empty uses grip-vertical or grip-horizontal.",
+      },
+      {
+        name: "ariaLabel",
+        type: "string",
+        required: false,
+        description: "Accessible name of the handles. Empty uses the shared `resize` string.",
       },
       {
         name: "translations",
@@ -16015,35 +16974,34 @@ export const componentMeta: ComponentMetaMap = {
       },
       {
         name: "onResizeStart",
-        type: "(index: number, sizes: number[]) => void",
+        type: "(index: number) => void",
         required: false,
-        description: "Callback fired when pointer dragging starts on a handle.",
+        description: "A drag started on a handle.",
       },
       {
         name: "onResizeEnd",
-        type: "(index: number, sizes: number[]) => void",
+        type: "(index: number) => void",
         required: false,
-        description: "Callback fired when pointer dragging ends on a handle.",
+        description: "A drag ended on a handle.",
       },
       {
-        name: "onHandleKeyDown",
-        type: "(event: KeyboardEvent, index: number) => void",
+        name: "onCollapse",
+        type: "(index: number) => void",
         required: false,
-        description: "Callback fired when a key is pressed on a focused handle.",
+        description: "A panel collapsed.",
+      },
+      {
+        name: "onExpand",
+        type: "(index: number) => void",
+        required: false,
+        description: "A panel expanded.",
       },
     ],
     slots: [
       {
-        name: "handleControl",
+        name: "content",
         bindings: {},
-        description:
-          "Custom handle grip content, or a render function receiving `{ collapsed, dragging, active, index, orientation }`.",
-      },
-      {
-        name: "panel",
-        bindings: {},
-        description:
-          "Content of a panel that has no `children` of its own. Receives `{ size, percentage, collapsed, resizing, index }`.",
+        description: "Content of the splitter, placed by the caller for each panel.",
       },
     ],
     emits: [],
@@ -16054,7 +17012,7 @@ export const componentMeta: ComponentMetaMap = {
         panel:
           "relative overflow-auto min-w-0 min-h-0 shrink-0 transitioning:transition-[flex-basis,width,height] transitioning:duration-200 transitioning:ease-out",
         handle:
-          "relative shrink-0 flex items-center justify-center bg-muted hover:bg-primary/50 selected:bg-primary/60 dragging:bg-primary transition-colors select-none touch-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 z-10",
+          "shrink-0 flex items-center justify-center bg-muted hover:bg-primary/50 selected:bg-primary/60 dragging:bg-primary transition-colors select-none touch-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 z-10",
         handleControl:
           "flex items-center justify-center rounded-sm text-muted/70 hover:text-ink selected:text-ink dragging:text-primary transition-colors z-10",
         handleIcon: "size-3.5 text-muted/60",
@@ -16066,7 +17024,8 @@ export const componentMeta: ComponentMetaMap = {
           horizontal: {
             panel: "[flex-basis:var(--rl-panel-size)] [width:var(--rl-panel-size)]",
             root: "flex-row",
-            handle: "w-1.5 h-full cursor-col-resize border-x-1 border-default/40",
+            handle:
+              "absolute top-0 bottom-0 left-[var(--rl-handle-edge)] -translate-x-1/2 w-1.5 h-full cursor-col-resize border-x-1 border-default/40",
             handleControl: "w-3.5 h-7 -mx-1",
             intersection:
               "left-1/2 -translate-x-1/2 w-4 h-4 cursor-move edge-start:top-0 edge-end:bottom-0",
@@ -16074,7 +17033,8 @@ export const componentMeta: ComponentMetaMap = {
           vertical: {
             panel: "[flex-basis:var(--rl-panel-size)] [height:var(--rl-panel-size)]",
             root: "flex-col",
-            handle: "h-1.5 w-full cursor-row-resize border-y-1 border-default/40",
+            handle:
+              "absolute left-0 right-0 top-[var(--rl-handle-edge)] -translate-y-1/2 h-1.5 w-full cursor-row-resize border-y-1 border-default/40",
             handleControl: "h-3.5 w-7 -my-1",
             intersection:
               "top-1/2 -translate-y-1/2 w-4 h-4 cursor-move edge-start:left-0 edge-end:right-0",
@@ -16181,14 +17141,40 @@ export const componentMeta: ComponentMetaMap = {
         default: '""',
       },
     ],
-    slots: [],
+    slots: [
+      {
+        name: "default",
+        bindings: {},
+        description: "Content placed by the caller inside the stat.",
+      },
+    ],
     emits: [],
     theme: {
-      slots: ["root"],
-      base: {},
-      variants: {},
+      slots: ["root", "label", "value", "delta", "caption"],
+      base: {
+        root: "flex flex-col gap-1 items-start",
+        label: "text-sm font-medium text-muted",
+        value: "text-3xl font-semibold text-ink",
+        delta: "flex items-center gap-1 text-sm font-medium text-muted",
+        caption: "text-xs text-muted",
+      },
+      variants: {
+        trend: {
+          up: {
+            delta: "text-tone",
+          },
+          down: {
+            delta: "text-error",
+          },
+          flat: {
+            delta: "text-muted",
+          },
+        },
+      },
       compoundVariants: [],
-      defaultVariants: {},
+      defaultVariants: {
+        trend: "flat",
+      },
     },
   },
   "status-dot": {
@@ -16218,11 +17204,21 @@ export const componentMeta: ComponentMetaMap = {
         default: '""',
       },
     ],
-    slots: [],
+    slots: [
+      {
+        name: "default",
+        bindings: {},
+        description: "Content placed by the caller inside the status dot.",
+      },
+    ],
     emits: [],
     theme: {
-      slots: ["root"],
-      base: {},
+      slots: ["root", "dot", "label"],
+      base: {
+        root: "inline-flex min-w-0 items-center gap-1.5 text-sm text-default",
+        dot: "inline-block size-2 shrink-0 rounded-full bg-tone",
+        label: "truncate",
+      },
       variants: {},
       compoundVariants: [],
       defaultVariants: {},
@@ -16632,7 +17628,7 @@ export const componentMeta: ComponentMetaMap = {
     slots: [],
     emits: [],
     theme: {
-      slots: ["root", "input", "track", "thumb", "label"],
+      slots: ["root", "input", "track", "thumb", "labelGroup", "label", "description"],
       base: {
         root: "inline-flex items-center gap-2 cursor-pointer select-none",
         input: "absolute opacity-0 size-0 pointer-events-none",
@@ -16643,7 +17639,9 @@ export const componentMeta: ComponentMetaMap = {
         ],
         thumb:
           "pointer-events-none block rounded-full bg-default shadow-lg ring-0 transition-transform duration-200 focus-visible:ring-2 focus-visible:ring-tone/50 focus-visible:ring-offset-2",
+        labelGroup: "flex flex-col",
         label: "text-ink leading-none",
+        description: "text-muted text-xs",
       },
       variants: {
         size: {
@@ -16651,26 +17649,31 @@ export const componentMeta: ComponentMetaMap = {
             track: "h-3 w-6",
             thumb: "size-2.5",
             label: "text-xs",
+            description: "text-[10px]",
           },
           sm: {
             track: "h-4 w-7",
             thumb: "size-3",
             label: "text-xs",
+            description: "text-[10px]",
           },
           md: {
             track: "h-5 w-9",
             thumb: "size-4",
             label: "text-sm",
+            description: "text-xs",
           },
           lg: {
             track: "h-6 w-11",
             thumb: "size-5",
             label: "text-sm",
+            description: "text-xs",
           },
           xl: {
             track: "h-7 w-13",
             thumb: "size-6",
             label: "text-base",
+            description: "text-sm",
           },
         },
         checked: {
@@ -16710,20 +17713,48 @@ export const componentMeta: ComponentMetaMap = {
         default: "-1",
       },
       {
+        name: "class",
+        type: "string | undefined",
+        required: false,
+        description: "Utility classes appended to the root slot.",
+        default: '""',
+      },
+      {
         name: "onActivated",
         type: "((index: number) => void) | undefined",
         required: false,
         description: "",
       },
     ],
-    slots: [],
+    slots: [
+      {
+        name: "default",
+        bindings: {},
+        description: "Tabs and other bar content, placed by the caller.",
+      },
+    ],
     emits: [],
     theme: {
-      slots: ["root"],
-      base: {},
-      variants: {},
+      slots: ["root", "item", "icon", "label", "indicator"],
+      base: {
+        root: "flex items-stretch h-14 bg-sidebar border-t-1 border-default",
+        item: "relative flex flex-1 flex-col items-center justify-center gap-0.5 hover:bg-sidebar-hover",
+        icon: "size-5 text-sidebar-icon",
+        label: "text-xs font-medium text-sidebar-text truncate",
+        indicator: "absolute top-0 left-0 w-full h-0.5 bg-sidebar-selected-indicator",
+      },
+      variants: {
+        selected: {
+          true: {
+            icon: "text-sidebar-selected-text",
+            label: "text-sidebar-selected-text",
+          },
+        },
+      },
       compoundVariants: [],
-      defaultVariants: {},
+      defaultVariants: {
+        selected: "false",
+      },
     },
   },
   "tab-strip": {
@@ -16733,7 +17764,7 @@ export const componentMeta: ComponentMetaMap = {
     props: [
       {
         name: "tabs",
-        type: 'import("../tabs/tabs.types").TabItem[] | undefined',
+        type: "TabStripItem[] | undefined",
         required: false,
         description: "",
         default: "[]",
@@ -16816,6 +17847,42 @@ export const componentMeta: ComponentMetaMap = {
         default: "0",
       },
       {
+        name: "contentWidth",
+        type: "number | undefined",
+        required: false,
+        description: "Width of all the tabs laid end to end, px. Read-only.",
+        default: "0",
+      },
+      {
+        name: "tabWidth",
+        type: "number | undefined",
+        required: false,
+        description: "Width of an unpinned tab, px (four control heights). Read-only.",
+        default: "null",
+      },
+      {
+        name: "pinnedWidth",
+        type: "number | undefined",
+        required: false,
+        description: "Width of a pinned tab, px (one control height). Read-only.",
+        default: "null",
+      },
+      {
+        name: "tipIndex",
+        type: "number | undefined",
+        required: false,
+        description: "The tab the pinned tooltip shows for, or -1 for none. Read-only.",
+        default: "-1",
+      },
+      {
+        name: "testHoverTick",
+        type: "number | undefined",
+        required: false,
+        description:
+          "Test hook: a change makes the strip report the tab 0 tooltip, as a hover over the pinned tab does.",
+        default: "0",
+      },
+      {
         name: "onActivated",
         type: "((index: number) => void) | undefined",
         required: false,
@@ -16866,11 +17933,26 @@ export const componentMeta: ComponentMetaMap = {
           "The pinned tooltip to show (false to hide), its text and the tab's window rectangle in px.",
       },
     ],
-    slots: [],
+    slots: [
+      {
+        name: "default",
+        bindings: {},
+        description: "Tab content, placed by the caller.",
+      },
+    ],
     emits: [],
     theme: {
-      slots: ["root"],
-      base: {},
+      slots: ["root", "tab", "label", "pinned", "close", "accent-line", "drop-mark", "pinnedTab"],
+      base: {
+        root: "relative flex w-full [height:var(--rl-strip-height,auto)] [background-color:var(--rl-strip-background,var(--rl-color-surface-sunken))]",
+        pinnedTab: "min-w-9 justify-center",
+        tab: "relative h-full min-w-0 rounded-none bg-transparent cursor-pointer px-2.5 gap-1.5 active-item:bg-surface-raised focus-visible:outline-2 focus-visible:outline-focus",
+        label: "truncate text-sm font-medium text-muted active-item:text-primary",
+        pinned: "text-center text-sm font-medium text-muted active-item:text-primary",
+        close: "shrink-0 rounded-none hover:bg-surface-hover active:bg-surface-pressed",
+        "accent-line": "absolute inset-x-0 bottom-0 h-0.5 bg-primary",
+        "drop-mark": "absolute top-0 w-0.5 h-full bg-primary",
+      },
       variants: {},
       compoundVariants: [],
       defaultVariants: {},
@@ -16882,6 +17964,21 @@ export const componentMeta: ComponentMetaMap = {
     frameworks: ["solid"],
     props: [
       {
+        name: "data",
+        type: "TableDataRow[] | undefined",
+        required: false,
+        description: "Data rows. `field` on a column names the row key the cell shows.",
+        default: "[]",
+      },
+      {
+        name: "columns",
+        type: "TableColumn[] | undefined",
+        required: false,
+        description:
+          "Column definitions. When omitted, the columns come from the first row's keys.",
+        default: "[]",
+      },
+      {
         name: "caption",
         type: "string | undefined",
         required: false,
@@ -16889,25 +17986,18 @@ export const componentMeta: ComponentMetaMap = {
         default: '""',
       },
       {
-        name: "sortColumn",
-        type: "string | undefined",
+        name: "sorting",
+        type: "TableSort[] | undefined",
         required: false,
-        description: "Column id being sorted. Controlled with `onUpdateSortColumn`.",
-        default: '""',
-      },
-      {
-        name: "sortDescending",
-        type: "boolean | undefined",
-        required: false,
-        description: "Sort direction.",
-        default: "false",
+        description:
+          "Sort keys in priority order, each a column id with its direction. Shift click adds a key. Controlled with `updateSorting`.",
+        default: "[]",
       },
       {
         name: "selected",
         type: "string[] | undefined",
         required: false,
-        description:
-          "Selected row ids. Controlled with `onUpdateSelected`. Web: rowSelection record.",
+        description: "Selected row ids. Controlled with `onUpdateSelected`.",
         default: "[]",
       },
       {
@@ -16967,6 +18057,14 @@ export const componentMeta: ComponentMetaMap = {
         default: '"Filter table..."',
       },
       {
+        name: "search",
+        type: "string | undefined",
+        required: false,
+        description:
+          "Text of the filter field. Controlled with `updateSearch`. Web also filters the rows by it.",
+        default: '""',
+      },
+      {
         name: "virtualize",
         type: "boolean | undefined",
         required: false,
@@ -16974,75 +18072,146 @@ export const componentMeta: ComponentMetaMap = {
         default: "false",
       },
       {
+        name: "rowMenu",
+        type: "boolean | undefined",
+        required: false,
+        description:
+          "Shows a trailing actions button on every row. A row with `actions` opens them as a menu (picking one calls `rowActionSelected`); the click always calls `rowMenuRequested` with the row id and the button's bottom left.",
+        default: "false",
+      },
+      {
+        name: "rowDraggable",
+        type: "boolean | undefined",
+        required: false,
+        description: "Drag a row onto a row whose `dropTarget` is true. Calls `rowDropped`.",
+        default: "false",
+      },
+      {
         name: "grouping",
         type: "string[] | undefined",
         required: false,
-        description: "Group by column ids. Not on Slint yet.",
+        description:
+          "Group rows by column ids, one level per id: a header row per value, then its rows, nested by depth.",
+        default: "[]",
+      },
+      {
+        name: "collapsedGroups",
+        type: "string[] | undefined",
+        required: false,
+        description:
+          "Values of the grouped rows whose group is collapsed: the group header stays, its rows are hidden. A click on the group header toggles it. Controlled with `updateCollapsedGroups`.",
         default: "[]",
       },
       {
         name: "columnPinning",
-        type: "object | undefined",
+        type: "TableColumnPinning | undefined",
         required: false,
-        description: "Pinned columns. Not on Slint yet.",
+        description:
+          "Column ids pinned to the left and right edges: `left` and `right` lists. Controlled by the caller (web: onColumnPinningChange).",
         default: "{}",
       },
       {
         name: "rowPinning",
-        type: "object | undefined",
+        type: "TableRowPinning | undefined",
         required: false,
-        description: "Pinned rows. Not on Slint yet.",
+        description:
+          "Row ids pinned to the top and bottom: `top` and `bottom` lists. Controlled by the caller (web: onRowPinningChange).",
         default: "{}",
       },
       {
         name: "columnResizing",
         type: "boolean | undefined",
         required: false,
-        description: "Drag column edges. Not on Slint yet.",
+        description:
+          "Drag column edges. Calls `columnResized` with the column id and the new width.",
         default: "false",
+      },
+      {
+        name: "columnOrder",
+        type: "string[] | undefined",
+        required: false,
+        description:
+          "Column ids in display order. Empty keeps the column definition order. Controlled with `updateColumnOrder`.",
+        default: "[]",
       },
       {
         name: "columnReordering",
         type: "boolean | undefined",
         required: false,
-        description: "Drag columns to reorder. Not on Slint yet.",
+        description:
+          "Drag a header cell onto another to reorder the columns. Calls `updateColumnOrder`.",
         default: "false",
       },
       {
         name: "rowReordering",
         type: "boolean | undefined",
         required: false,
-        description: "Drag rows to reorder. Not on Slint yet.",
+        description:
+          "Drag a row onto any row to reorder. Calls `rowDropped`, whatever `rowDraggable` and `dropTarget` say.",
         default: "false",
       },
       {
         name: "editing",
         type: "boolean | undefined",
         required: false,
-        description: "Editable cells. Not on Slint yet.",
+        description:
+          "Editable cells. A cell is edited from a double click, or from F2 on the focus row (web: the cell's own control).",
         default: "false",
+      },
+      {
+        name: "editingCell",
+        type: "TableCellRef | undefined",
+        required: false,
+        description:
+          "The cell being edited (`rowId`, `columnId`; an empty row id for none). Controlled with `updateEditingCell`.",
+        default: "{}",
       },
       {
         name: "exportable",
         type: "boolean | undefined",
         required: false,
-        description: "CSV and JSON export menu. Not on Slint yet.",
+        description:
+          "Shows CSV and JSON export buttons in the toolbar. Each calls `exportRequested` with the format and the file name.",
         default: "false",
       },
       {
-        name: "columnVisibility",
-        type: "object | undefined",
+        name: "exportFilename",
+        type: "string | undefined",
         required: false,
-        description: "Show or hide columns. Not on Slint yet.",
-        default: "{}",
+        description: "File name (without extension) of the exported CSV or JSON.",
+        default: '"export"',
+      },
+      {
+        name: "columnVisibility",
+        type: "string[] | undefined",
+        required: false,
+        description:
+          "Ids of the hidden columns. A column with `hideable` false stays shown. Controlled with `updateColumnVisibility`.",
+        default: "[]",
+      },
+      {
+        name: "columnVisibilityMenu",
+        type: "boolean | undefined",
+        required: false,
+        description:
+          "Shows the Columns toolbar menu, a checkbox per column. On web the menu is there whenever `columnVisibility` is passed.",
+        default: "false",
       },
       {
         name: "pagination",
-        type: "object | undefined",
+        type: "TablePagination | undefined",
         required: false,
         description:
-          "Page index and size. Use the Pagination component beside the table instead. Not on Slint yet.",
+          "Page index and page size (`pageIndex`, `pageSize`). A page size of 0 shows every row. Web: the state of the page. Native: the caller sets it, with the Pagination component beside the table, which reads the table's page count.",
         default: "{}",
+      },
+      {
+        name: "columnFilters",
+        type: "TableColumnFilter[] | undefined",
+        required: false,
+        description:
+          "Per-column text filters: a row stays when the column's text contains the value. Controlled with `updateColumnFilters`.",
+        default: "[]",
       },
       {
         name: "onApi",
@@ -17053,10 +18222,83 @@ export const componentMeta: ComponentMetaMap = {
         default: '""',
       },
       {
+        name: "visibleRows",
+        type: "number[] | undefined",
+        required: false,
+        description:
+          "The rows in display order, for the `rows` slot: a row's index into `data`, or -2 - n for the group header of `groupValues[n]`. Read-only.",
+        default: "null",
+      },
+      {
+        name: "visibleColumns",
+        type: "number[] | undefined",
+        required: false,
+        description:
+          "The visible columns in display order, as indices into `columns`, for the `rows` slot. Read-only.",
+        default: "null",
+      },
+      {
+        name: "columnWidths",
+        type: "number[] | undefined",
+        required: false,
+        description:
+          "Width of each visible column, in display order (see `visibleColumns`). Read-only.",
+        default: "null",
+      },
+      {
+        name: "groupValues",
+        type: "string[] | undefined",
+        required: false,
+        description:
+          "Value of each group, in the order the group headers are drawn (see `visibleRows`). Read-only.",
+        default: "null",
+      },
+      {
+        name: "groupCounts",
+        type: "number[] | undefined",
+        required: false,
+        description: "Row count of each group, in the order of `groupValues`. Read-only.",
+        default: "null",
+      },
+      {
         name: "onSelect",
+        type: "((id: string, shift: boolean, ctrl: boolean) => void) | undefined",
+        required: false,
+        description:
+          "A row was picked. Shift and ctrl (Cmd on macOS) tell the caller how to extend the selection.",
+      },
+      {
+        name: "onRowMenuRequested",
+        type: "((id: string, x: number, y: number) => void) | undefined",
+        required: false,
+        description:
+          "The row's actions button was clicked. x and y are the button's bottom left in the table's coordinates.",
+      },
+      {
+        name: "onExpandToggled",
         type: "((id: string) => void) | undefined",
         required: false,
-        description: "A row was picked.",
+        description: "A row's chevron was clicked, or Left or Right on the focus row.",
+      },
+      {
+        name: "onRowDropped",
+        type: "((from: string, to: string) => void) | undefined",
+        required: false,
+        description: "A dragged row was dropped on a row with dropTarget set.",
+      },
+      {
+        name: "onColumnResized",
+        type: "((column: string, width: number) => void) | undefined",
+        required: false,
+        description:
+          "A column edge was dragged to this width. The caller clamps it and sets the column.",
+      },
+      {
+        name: "onVisibleRangeChanged",
+        type: "((first: number, last: number) => void) | undefined",
+        required: false,
+        description:
+          "The body rows on screen changed (first and last row index, or 0 and -1 for none).",
       },
       {
         name: "onRowActivate",
@@ -17065,10 +18307,70 @@ export const componentMeta: ComponentMetaMap = {
         description: "A row was activated (Enter or double click).",
       },
       {
-        name: "onUpdateSortColumn",
-        type: "((column: string, descending: boolean) => void) | undefined",
+        name: "onUpdateSearch",
+        type: "((search: string) => void) | undefined",
         required: false,
-        description: "The user asked to sort.",
+        description: "The text of the filter field changed.",
+      },
+      {
+        name: "onUpdateSorting",
+        type: "((sorting: TableSort[]) => void) | undefined",
+        required: false,
+        description: "The sort keys changed: a header was clicked (shift click adds a key).",
+      },
+      {
+        name: "onRowActionSelected",
+        type: "((id: string, action: string) => void) | undefined",
+        required: false,
+        description: "An item of the row's actions menu was picked: the row id and the action id.",
+      },
+      {
+        name: "onRowHovered",
+        type: "((id: string, hovered: boolean) => void) | undefined",
+        required: false,
+        description: "The pointer entered (true) or left (false) a row.",
+      },
+      {
+        name: "onRowDragStarted",
+        type: "((id: string) => void) | undefined",
+        required: false,
+        description: "A row with `rowDraggable` started to be dragged.",
+      },
+      {
+        name: "onRowDragOver",
+        type: "((id: string) => void) | undefined",
+        required: false,
+        description: "A dragged row is over a row that can take the drop.",
+      },
+      {
+        name: "onRowDragLeft",
+        type: "((id: string) => void) | undefined",
+        required: false,
+        description: "A dragged row left a row it was over.",
+      },
+      {
+        name: "onUpdateColumnFilters",
+        type: "((filters: TableColumnFilter[]) => void) | undefined",
+        required: false,
+        description: "A column filter changed: the new filters.",
+      },
+      {
+        name: "onUpdateColumnPinning",
+        type: "((pinning: TableColumnPinning) => void) | undefined",
+        required: false,
+        description: "A column was pinned or unpinned: the new left and right lists.",
+      },
+      {
+        name: "onUpdateRowPinning",
+        type: "((pinning: TableRowPinning) => void) | undefined",
+        required: false,
+        description: "A row was pinned or unpinned: the new top and bottom lists.",
+      },
+      {
+        name: "onUpdatePagination",
+        type: "((pagination: TablePagination) => void) | undefined",
+        required: false,
+        description: "The page or the page size changed.",
       },
       {
         name: "onUpdateSelected",
@@ -17077,10 +18379,47 @@ export const componentMeta: ComponentMetaMap = {
         description: "The selection changed.",
       },
       {
-        name: "onContextMenu",
-        type: "((id: string) => void) | undefined",
+        name: "onUpdateColumnOrder",
+        type: "((order: string[]) => void) | undefined",
         required: false,
-        description: "A row was right clicked.",
+        description: "A header cell was dragged onto another: the new column ids in order.",
+      },
+      {
+        name: "onExportRequested",
+        type: "((format: string, filename: string) => void) | undefined",
+        required: false,
+        description:
+          'An export button was clicked: "csv" or "json", and the file name. The caller writes the file.',
+      },
+      {
+        name: "onUpdateColumnVisibility",
+        type: "((hidden: string[]) => void) | undefined",
+        required: false,
+        description: "A column was shown or hidden: the new hidden column ids.",
+      },
+      {
+        name: "onUpdateCollapsedGroups",
+        type: "((collapsed: string[]) => void) | undefined",
+        required: false,
+        description: "A group header was clicked: the new collapsed group values.",
+      },
+      {
+        name: "onUpdateEditingCell",
+        type: "((cell: TableCellRef) => void) | undefined",
+        required: false,
+        description: "The cell being edited changed. An empty row id means none.",
+      },
+      {
+        name: "onCellEdited",
+        type: "((rowId: string, columnId: string, value: string) => void) | undefined",
+        required: false,
+        description: "An edited cell was submitted with its new text.",
+      },
+      {
+        name: "onContextMenu",
+        type: "((id: string, x: number, y: number) => void) | undefined",
+        required: false,
+        description: "A row was right clicked. x and y are the pointer in the table's coordinates.",
       },
     ],
     slots: [
@@ -17100,14 +18439,30 @@ export const componentMeta: ComponentMetaMap = {
         description: "Replaces the loading state.",
       },
       {
-        name: "cell",
+        name: "rows",
         bindings: {},
-        description: "Renders one cell of a column. Context: the row and column.",
+        description:
+          "Replaces the rows of the body: the virtualized list and the pinned rows, which the default draws. Context: visibleRows (every row and group header in display order, after the filter, sort, grouping, pinning and paging), columns (the visible columns, in display order) and table (the imperative API, with selectRow and toggleExpand for the rows). Empty and loading states still show when there are no rows. Slint: the same slot, with the readouts visibleRows, visibleColumns, columnWidths, groupValues and groupCounts, and the public functions select-row and toggle-expand.",
       },
       {
-        name: "expanded",
+        name: "caption",
         bindings: {},
-        description: "Content under an expanded row. Web only until decided (review O-12).",
+        description: "Replaces the caption text.",
+      },
+      {
+        name: "bodyTop",
+        bindings: {},
+        description: "Rows drawn before the data rows, inside the body.",
+      },
+      {
+        name: "bodyBottom",
+        bindings: {},
+        description: "Rows drawn after the data rows, inside the body.",
+      },
+      {
+        name: "footer",
+        bindings: {},
+        description: "Renders one footer cell of a column. Context: the column's footer value.",
       },
     ],
     emits: [],
@@ -17140,6 +18495,7 @@ export const componentMeta: ComponentMetaMap = {
         "actionsCell",
         "actionsTrigger",
         "actionsIcon",
+        "actionsAnchor",
         "toolbarActions",
         "scroller",
         "virtualScroller",
@@ -17166,6 +18522,8 @@ export const componentMeta: ComponentMetaMap = {
         "cell",
         "cellText",
         "cellHeader",
+        "actionsMenu",
+        "actionItem",
       ],
       base: {
         root: "relative block w-full overflow-hidden rounded-lg border border-default shadow-sm outline-primary/25 focus-visible:outline-3",
@@ -17178,8 +18536,8 @@ export const componentMeta: ComponentMetaMap = {
         tbody: "divide-y divide-default/60",
         tfoot: "relative bg-muted/30 border-t-1 border-default font-medium text-xs text-muted",
         tr: "relative transition-colors selected:bg-primary/10 expanded:bg-muted/40",
-        th: "relative w-[var(--rl-col-width,auto)] min-w-[var(--rl-col-min-width,0)] max-w-[var(--rl-col-max-width,none)] px-4 py-3.5 text-xs font-semibold text-muted text-left uppercase tracking-wider border-b-1 border-default selectable:pe-0",
-        td: "p-4 text-sm text-ink align-middle whitespace-nowrap border-b-1 border-default/40 selectable:pe-0 w-[var(--rl-col-width,auto)] min-w-[var(--rl-col-min-width,0)] max-w-[var(--rl-col-max-width,none)]",
+        th: "relative w-[var(--rl-col-width,auto)] min-w-[var(--rl-col-min-width,0)] max-w-[var(--rl-col-max-width,none)] px-4 py-3.5 text-xs font-semibold text-muted [text-align:var(--rl-col-align,start)] uppercase tracking-wider border-b-1 border-default selectable:pe-0",
+        td: "p-4 text-sm text-ink [text-align:var(--rl-col-align,start)] align-middle whitespace-nowrap border-b-1 border-default/40 selectable:pe-0 w-[var(--rl-col-width,auto)] min-w-[var(--rl-col-min-width,0)] max-w-[var(--rl-col-max-width,none)]",
         empty: "py-8 text-center text-sm text-muted",
         loading: "py-8 text-center text-sm text-muted",
         trGroup: "bg-muted/40",
@@ -17202,6 +18560,7 @@ export const componentMeta: ComponentMetaMap = {
         actionsTrigger:
           "aspect-square px-1.5 py-1.5 inline-flex items-center justify-center shrink-0",
         actionsIcon: "size-4",
+        actionsAnchor: "inline-flex",
         toolbarActions: "ml-auto flex items-center gap-2 shrink-0",
         scroller: "overflow-x-auto w-full relative",
         virtualScroller: "overflow-x-auto w-full relative max-h-[400px] overflow-y-auto",
@@ -17226,10 +18585,14 @@ export const componentMeta: ComponentMetaMap = {
         loadingLine: "absolute bottom-0 start-0 z-10 h-0.5 w-full motion-reduce:animate-pulse",
         row: "flex h-10 items-center gap-3",
         rowDivider: "border-b-1 border-default/40",
-        cell: "flex min-w-0 flex-1 items-center gap-2 overflow-hidden",
+        cell: "flex min-w-0 flex-1 items-center gap-2 overflow-hidden ps-[var(--rl-cell-indent,0px)]",
         cellText: "min-w-0 flex-1 truncate text-sm text-ink",
         cellHeader:
           "min-w-0 flex-1 truncate text-xs font-semibold uppercase tracking-wider text-muted",
+        actionsMenu:
+          "absolute z-40 min-w-40 flex flex-col gap-0.5 rounded-md border border-default bg-default p-1 shadow-md",
+        actionItem:
+          "flex items-center gap-2 px-2 py-1.5 rounded text-sm text-ink cursor-pointer select-none hover:bg-muted/40 disabled:opacity-50 disabled:cursor-not-allowed",
       },
       variants: {
         pinned: {
@@ -17403,6 +18766,37 @@ export const componentMeta: ComponentMetaMap = {
           "Render as a collapsible dropdown (`<details>`/`<summary>`) with a scrollable list and a built-in bottom gap. Intended for small-screen / mobile contexts.",
         default: "false",
       },
+      {
+        name: "minHeadingLevel",
+        type: "number | undefined",
+        required: false,
+        description:
+          "Shallowest heading level to list. The `tableOfContents` config wins when it sets one.",
+        default: "2",
+      },
+      {
+        name: "maxHeadingLevel",
+        type: "number | undefined",
+        required: false,
+        description:
+          "Deepest heading level to list. The `tableOfContents` config wins when it sets one.",
+        default: "3",
+      },
+      {
+        name: "activeSlug",
+        type: "string | undefined",
+        required: false,
+        description:
+          "Slug of the heading the reader is at, drawn as the selected row. Empty uses the row the scroll position finds.",
+        default: '""',
+      },
+      {
+        name: "onSelected",
+        type: "((slug: string) => void) | undefined",
+        required: false,
+        description:
+          "A heading was chosen. The anchor link does the scroll itself; this only reports the slug.",
+      },
     ],
     slots: [],
     emits: [],
@@ -17533,6 +18927,13 @@ export const componentMeta: ComponentMetaMap = {
         required: false,
         description: "Size of the tab triggers.",
         default: '"md"',
+      },
+      {
+        name: "accessibleName",
+        type: "string | undefined",
+        required: false,
+        description: "Accessible name of the tab list.",
+        default: '""',
       },
       {
         name: "onUpdateValue",
@@ -17930,11 +19331,23 @@ export const componentMeta: ComponentMetaMap = {
         description: "",
       },
     ],
-    slots: [],
+    slots: [
+      {
+        name: "default",
+        bindings: {},
+        description: "Content placed by the caller inside the tile.",
+      },
+    ],
     emits: [],
     theme: {
-      slots: ["root"],
-      base: {},
+      slots: ["root", "icon", "title", "detail", "keys"],
+      base: {
+        root: "flex flex-col items-start gap-2 rounded-lg border-t-4 border-tone bg-elevated p-4 text-left ring ring-inset ring-accented outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-tone cursor-pointer [border-top-color:var(--rl-tile-accent,var(--rl-border))]",
+        icon: "size-8 text-tone",
+        title: "text-sm font-semibold text-ink",
+        detail: "text-xs text-muted",
+        keys: "font-mono text-xs text-muted",
+      },
       variants: {},
       compoundVariants: [],
       defaultVariants: {},
@@ -17981,29 +19394,10 @@ export const componentMeta: ComponentMetaMap = {
     ],
     slots: [
       {
-        name: "indicator",
+        name: "entries",
         bindings: {},
-        description: "Custom indicator content per entry. Replaces the avatar and icon.",
-      },
-      {
-        name: "wrapper",
-        bindings: {},
-        description: "Custom wrapper content per entry. Replaces the date, title and description.",
-      },
-      {
-        name: "date",
-        bindings: {},
-        description: "Custom date content per entry. Falls back to `item.date`.",
-      },
-      {
-        name: "title",
-        bindings: {},
-        description: "Custom title content per entry. Falls back to `item.title`.",
-      },
-      {
-        name: "description",
-        bindings: {},
-        description: "Custom description content per entry. Falls back to `item.description`.",
+        description:
+          "Draws the entries in place of the built-in indicators, dates, titles and descriptions.",
       },
     ],
     emits: [],
@@ -18344,6 +19738,12 @@ export const componentMeta: ComponentMetaMap = {
         required: false,
         description: "A toast was dismissed; the app removes it from the model.",
       },
+      {
+        name: "onAction",
+        type: "((id: string) => void) | undefined",
+        required: false,
+        description: "A toast's action button was clicked. The toast stays until dismissed.",
+      },
     ],
     slots: [],
     emits: [],
@@ -18382,6 +19782,13 @@ export const componentMeta: ComponentMetaMap = {
         required: false,
         description: "The item that holds the roving focus, two-way.",
         default: "0",
+      },
+      {
+        name: "class",
+        type: 'import("../../types").ClassValue | undefined',
+        required: false,
+        description: "Extra classes on the root element.",
+        default: '""',
       },
       {
         name: "onActivated",
@@ -18771,6 +20178,13 @@ export const componentMeta: ComponentMetaMap = {
         required: false,
         description: "Thumbnail image URL. When omitted, the YouTube thumbnail for `src` is used.",
       },
+      {
+        name: "onPlayRequested",
+        type: "((url: string) => void) | undefined",
+        required: false,
+        description:
+          "Called when the play trigger is pressed, with the embed link to play. The native app opens it in its own session.",
+      },
     ],
     slots: [
       {
@@ -18836,17 +20250,34 @@ export const componentMeta: ComponentMetaMap = {
         default: "0",
       },
       {
+        name: "class",
+        type: 'import("../../types").ClassValue | undefined',
+        required: false,
+        description: "Extra classes on the root element.",
+        default: '""',
+      },
+      {
         name: "onPicked",
         type: "((index: number) => void) | undefined",
         required: false,
         description: "",
       },
     ],
-    slots: [],
+    slots: [
+      {
+        name: "default",
+        bindings: {},
+        description: "View options, placed by the caller.",
+      },
+    ],
     emits: [],
     theme: {
-      slots: ["root"],
-      base: {},
+      slots: ["root", "trigger", "list"],
+      base: {
+        root: "relative inline-block",
+        trigger: "[height:var(--rl-trigger-height,var(--rl-size-control-sm))]",
+        list: "absolute top-full left-0 z-50",
+      },
       variants: {},
       compoundVariants: [],
       defaultVariants: {},

@@ -1,5 +1,4 @@
 import type { JSX } from "@solidjs/web";
-import type { ClassValue, SlotRenderer } from "../../types";
 import type { InferThemeProps } from "../../resolver";
 import type { RLSplitterTheme } from "../../themes.generated";
 
@@ -15,52 +14,6 @@ export interface DragState {
   startSizes: number[];
   moved: boolean;
   cross?: boolean;
-}
-
-export interface SplitterHandleState {
-  /**
-   * Whether the adjacent collapsible panel is currently collapsed.
-   */
-  collapsed: boolean;
-  /**
-   * Whether this handle is currently being dragged.
-   */
-  dragging: boolean;
-  /**
-   * Whether this handle is currently active (focused, hovered, or dragging).
-   */
-  active: boolean;
-  /**
-   * Zero-based index of the handle.
-   */
-  index: number;
-  /**
-   * Active orientation of the splitter.
-   */
-  orientation: "horizontal" | "vertical";
-}
-
-export interface SplitterPanelState {
-  /**
-   * Current size of the panel in pixels.
-   */
-  size: number;
-  /**
-   * Current size of the panel as a percentage (0 to 100).
-   */
-  percentage: number;
-  /**
-   * Whether the panel is currently collapsed.
-   */
-  collapsed: boolean;
-  /**
-   * Whether any handle in the splitter is actively resizing.
-   */
-  resizing: boolean;
-  /**
-   * Zero-based index of the panel.
-   */
-  index: number;
 }
 
 export interface SplitterTranslations {
@@ -79,116 +32,72 @@ export interface SplitterTranslations {
   expand?: string;
 }
 
-export interface SplitterHandleConfig {
+/** Rules for one panel. The Splitter places no content: the caller places each panel from the layout values. */
+export interface SplitterPanelRule {
   /**
-   * Handle interaction mode. Set `"collapse"` so clicking the grip or pressing Enter/Space toggles the nearest collapsible panel.
-   * @default "resize"
-   */
-  action?: SplitterHandleAction;
-  /**
-   * Whether the handle exposes start and end intersection targets for simultaneous two-axis resizing.
-   * @default false
-   */
-  intersection?: boolean;
-  /**
-   * Whether this specific handle is disabled.
-   * @default false
-   */
-  disabled?: boolean;
-  /**
-   * Custom content or render function receiving `{ collapsed, dragging, active, index, orientation }`.
-   */
-  children?: JSX.Element | ((state: SplitterHandleState) => JSX.Element);
-  /**
-   * Additional CSS classes for this handle element.
-   */
-  class?: ClassValue;
-  /**
-   * Accessible label for this handle (`aria-label`).
-   */
-  "aria-label"?: string;
-}
-
-export interface SplitterPanelItem {
-  /**
-   * Optional HTML id for the panel element.
+   * Identifier.
    */
   id?: string;
   /**
-   * Panel content or render function receiving live panel state.
-   */
-  children?: JSX.Element | ((state: SplitterPanelState) => JSX.Element);
-  /**
-   * Minimum size constraint (pixel number like `240` or percentage string like `'20%'`).
-   * @default 0
+   * Minimum size (px, or NN%).
    */
   min?: SplitterSize;
   /**
-   * Maximum size constraint (pixel number like `480`, ratio `1`, or percentage string like `'45%'`).
-   * @default 1
+   * Maximum size (px, or NN%). Unset means no maximum.
    */
   max?: SplitterSize;
   /**
-   * Whether the panel can collapse to `collapsibleMin`.
-   * @default false
-   */
-  collapsible?: boolean;
-  /**
-   * Remaining size when the panel is collapsed (pixel number like `56` or percentage string).
-   * @default 0
-   */
-  collapsibleMin?: SplitterSize;
-  /**
-   * Controlled collapsed state for the panel.
-   */
-  collapsed?: boolean;
-  /**
-   * Callback fired with the panel's pixel size when the panel collapses.
-   */
-  onCollapse?: (size: number) => void;
-  /**
-   * Callback fired with the panel's pixel size when the panel expands.
-   */
-  onExpand?: (size: number) => void;
-  /**
-   * Whether the panel is resizable. When `false`, the panel stays locked at its current size.
-   * @default true
+   * Whether the panel can be dragged. Default true.
    */
   resizable?: boolean;
   /**
-   * Optional handle configuration for the separator immediately following this panel.
+   * Whether the panel can collapse to `collapsibleMin`.
    */
-  handle?: SplitterHandleConfig;
+  collapsible?: boolean;
   /**
-   * Additional CSS classes applied to this panel element.
+   * Size left when the panel is collapsed (px, or NN%).
    */
-  class?: ClassValue;
+  collapsibleMin?: SplitterSize;
+  /**
+   * Controlled collapsed state of the panel.
+   */
+  collapsed?: boolean;
+}
+
+/** Layout values the Splitter hands to `contentSlot`, one entry per panel. */
+export interface SplitterContentContext {
+  /** Size of each panel in px. */
+  sizes: number[];
+  /** Start of each panel from the container's leading edge, in px. */
+  offsets: number[];
+  /** Size of each panel as a percentage (0 to 100) of the container. */
+  percentages: number[];
+  /** Whether each panel is collapsed. */
+  collapsed: boolean[];
+  /** Whether a handle is being dragged. */
+  resizing: boolean;
 }
 
 export type RLSplitterProps = InferThemeProps<typeof RLSplitterTheme> & {
   /**
-   * Declarative panel configurations (constraints, collapse settings, content, and per-panel handle overrides).
+   * Panel rules, in order. Any number of panels; a panel with no rule takes the defaults.
    */
-  panels?: readonly (SplitterPanelItem | JSX.Element)[];
+  panels?: readonly SplitterPanelRule[];
 
   /**
-   * Controlled panel sizes (pixel numbers like `280` or percentage strings like `'30%'`).
+   * Panel sizes, px or NN%. An empty entry shares what is left. After a drag the sizes are written
+   * back as percentages (see `onUpdateValue`).
    */
   value?: readonly SplitterSize[];
 
   /**
-   * Step delta applied when resizing a focused handle with arrow keys.
+   * Step for arrow keys on a focused handle.
    * @default "10%"
    */
   keyboardDelta?: SplitterSize;
 
   /**
-   * Optional per-handle configurations indexed by separator position.
-   */
-  handles?: readonly SplitterHandleConfig[];
-
-  /**
-   * Default action for all handles unless overridden in `handles` or `panels[i].handle`.
+   * What a handle does by default.
    * @default "resize"
    */
   action?: SplitterHandleAction;
@@ -200,20 +109,14 @@ export type RLSplitterProps = InferThemeProps<typeof RLSplitterTheme> & {
   intersection?: boolean;
 
   /**
-   * Custom handle grip content, or a render function receiving `{ collapsed, dragging, active, index, orientation }`.
-   */
-  handleControlSlot?: SlotRenderer<SplitterHandleState>;
-
-  /**
-   * Content of a panel that has no `children` of its own. Receives `{ size, percentage, collapsed, resizing, index }`.
-   */
-  panelSlot?: (state: SplitterPanelState) => JSX.Element;
-
-  /**
-   * Icon name rendered inside the default handle control, or `false` to hide the default icon.
-   * @default "grip-vertical" (horizontal) or "grip-horizontal" (vertical)
+   * Icon name on the handle, or `false` to hide it. Empty uses grip-vertical or grip-horizontal.
    */
   handleIcon?: string | false;
+
+  /**
+   * Accessible name of the handles. Empty uses the shared `resize` string.
+   */
+  ariaLabel?: string;
 
   /**
    * Localized strings override for handle accessibility labels.
@@ -221,24 +124,34 @@ export type RLSplitterProps = InferThemeProps<typeof RLSplitterTheme> & {
   translations?: SplitterTranslations;
 
   /**
+   * Content of the splitter, placed by the caller for each panel.
+   */
+  contentSlot?: (ctx: SplitterContentContext) => JSX.Element;
+
+  /**
    * Callback fired with exact pixel sizes whenever panel sizes change.
    */
   onUpdateValue?: (sizes: number[]) => void;
 
   /**
-   * Callback fired when pointer dragging starts on a handle.
+   * A drag started on a handle.
    */
-  onResizeStart?: (index: number, sizes: number[]) => void;
+  onResizeStart?: (index: number) => void;
 
   /**
-   * Callback fired when pointer dragging ends on a handle.
+   * A drag ended on a handle.
    */
-  onResizeEnd?: (index: number, sizes: number[]) => void;
+  onResizeEnd?: (index: number) => void;
 
   /**
-   * Callback fired when a key is pressed on a focused handle.
+   * A panel collapsed.
    */
-  onHandleKeyDown?: (event: KeyboardEvent, index: number) => void;
+  onCollapse?: (index: number) => void;
+
+  /**
+   * A panel expanded.
+   */
+  onExpand?: (index: number) => void;
 };
 
 export interface CrossDragHook {
@@ -269,12 +182,12 @@ export interface PanelBounds {
  */
 export interface SplitterProps {
   /**
-   * Panels, in order. Content goes in the panel slot.
+   * Panel rules, in order: limits, resizable, collapsible and the collapsed state. Any number of panels; a panel with no rule takes the defaults.
    * @default []
    */
   panels?: SplitterPanel[] | undefined;
   /**
-   * Panel sizes, px or NN%. Controlled: bind with `onUpdateValue`.
+   * Panel sizes, px or NN%. An empty entry shares what is left. After a drag the Splitter writes the new sizes here as percentages, so panels keep their shares when the container resizes; `updateValue` reports them in px. Controlled: bind with `onUpdateValue`.
    * @default []
    */
   value?: (number | `${number}%`)[] | undefined;
@@ -284,10 +197,10 @@ export interface SplitterProps {
    */
   orientation?: "horizontal" | "vertical" | undefined;
   /**
-   * Step for arrow keys on a focused handle.
+   * Step for arrow keys on a focused handle: a length in px ('16px') or a percent of the container ('10%').
    * @default "10%"
    */
-  keyboardDelta?: number | `${number}%` | undefined;
+  keyboardDelta?: string | undefined;
   /**
    * What a handle does by default.
    * @default "resize"
@@ -298,6 +211,11 @@ export interface SplitterProps {
    * @default ""
    */
   handleIcon?: string | undefined;
+  /**
+   * Accessible name of the handles. Empty uses the shared `resize` string.
+   * @default ""
+   */
+  ariaLabel?: string | undefined;
   /**
    * Corner handles that resize both axes.
    * Web only: Corner dragging is not in the Slint spike; planned.
@@ -311,13 +229,40 @@ export interface SplitterProps {
    */
   translations?: object | undefined;
   /**
-   * Content of a panel. Context: size, percentage, collapsed, resizing and index.
+   * Panel sizes.
+   * @default null
    */
-  panelSlot?: ((item: SplitterPanel) => import("@solidjs/web").JSX.Element) | undefined;
+  sizes?: number[] | undefined;
   /**
-   * Replaces the grip on a handle. Context: collapsed, dragging, active, index, orientation.
+   * Panel start positions.
+   * @default null
    */
-  handleControlSlot?: import("@solidjs/web").JSX.Element | undefined;
+  offsets?: number[] | undefined;
+  /**
+   * Panel sizes as percentages.
+   * @default null
+   */
+  percentages?: number[] | undefined;
+  /**
+   * Which panels are collapsed.
+   * @default null
+   */
+  collapsed?: boolean[] | undefined;
+  /**
+   * True while a handle is dragged.
+   * @default null
+   */
+  resizing?: boolean | undefined;
+  /**
+   * Content of the splitter, placed by the caller for each panel. Context: sizes, offsets, percentages and collapsed (one entry per panel, px and percent of the container), resizing while a handle is dragged.
+   */
+  contentSlot?: (ctx: {
+    sizes: number[];
+    offsets: number[];
+    percentages: number[];
+    collapsed: boolean[];
+    resizing: boolean;
+  }) => import("@solidjs/web").JSX.Element;
   /**
    * Panel sizes changed (pixels).
    */

@@ -66,6 +66,12 @@
       "description": "Per-slot class overrides, merged over the theme. On Slint, the `ProgressUi` struct of strings, one per theme slot."
     }
   ],
+  "slots": [
+    {
+      "name": "children",
+      "description": "Content rendered after the indicator."
+    }
+  ],
   "events": null,
   "controlled": null,
   "parts": null,

@@ -2,8 +2,8 @@
   "name": "RadarChart",
   "category": "data",
   "platforms": {
-    "web": false,
-    "slint": false
+    "web": true,
+    "slint": true
   },
   "excluded": null,
   "files": {
@@ -65,11 +65,23 @@
       ]
     }
   ],
+  "slots": [
+    {
+      "name": "children",
+      "description": "Content rendered inside the chart."
+    }
+  ],
   "events": null,
   "controlled": null,
   "parts": null,
   "theme": {
-    "slots": ["root"]
+    "compoundVariants": [],
+    "defaultVariants": {},
+    "slots": ["root"],
+    "base": {
+      "root": "text-ink border-default"
+    },
+    "variants": {}
   },
   "seed": {
     "slintProps": ["axes", "steps", "series", "empty-text", "accessible-name"],

@@ -19,7 +19,13 @@ export type RLShareProps = Omit<
   | "activeColor"
   | "activeVariant"
   | "onClick"
->;
+> & {
+  /**
+   * The link to copy. Empty means the current page address.
+   * @default ""
+   */
+  url?: string | undefined;
+};
 
 // BEGIN GENERATED from spec/components/Share.json (packages/design/generate.ts). Do not edit.
 /**
@@ -38,6 +44,11 @@ export interface ShareProps {
    * @default ""
    */
   class?: import("../../types").ClassValue | undefined;
+  /**
+   * The link to copy. Empty on the web means the current page address; Slint is given the link by the app.
+   * @default ""
+   */
+  url?: string | undefined;
   /**
    * Per-slot class overrides, merged over the theme. On Slint, the `ShareUi` struct of strings, one per theme slot.
    * @default ""

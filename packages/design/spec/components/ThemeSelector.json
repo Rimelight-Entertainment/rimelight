@@ -3,7 +3,7 @@
   "category": "action",
   "platforms": {
     "web": true,
-    "slint": false
+    "slint": true
   },
   "excluded": null,
   "files": {
@@ -23,6 +23,14 @@
   ],
   "props": [
     {
+      "name": "value",
+      "type": {
+        "enum": ["light", "dark", "system"]
+      },
+      "default": "system",
+      "description": "The chosen theme preference. Controlled with `onUpdateValue`. Native apps keep the saved choice here."
+    },
+    {
       "name": "mode",
       "type": {
         "enum": ["select", "icon"]
@@ -32,7 +40,7 @@
     },
     {
       "name": "color",
-      "type": "string",
+      "type": "palette",
       "default": "primary",
       "description": "Color of the trigger.",
       "tsType": "ThemeColor | undefined"
@@ -62,7 +70,13 @@
       "description": "Called with the new preference after it is applied."
     }
   ],
-  "controlled": null,
+  "controlled": [
+    {
+      "prop": "value",
+      "event": "updateValue",
+      "default": "system"
+    }
+  ],
   "parts": null,
   "theme": {
     "slots": ["root", "wrapper"],

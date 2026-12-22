@@ -92,7 +92,8 @@ export const RLTree: Component<RLTreeProps> = (props) => {
 
   const Node: Component<{ item: TreeItem; depth: number }> = (node) => {
     const kind = () => node.item.kind ?? "node";
-    const hasChildren = () => (node.item.children?.length ?? 0) > 0;
+    const hasChildren = () =>
+      node.item.hasChildren === true || (node.item.children?.length ?? 0) > 0;
     const selected = () => isChosen(node.item);
 
     // A section title or the hint under an empty section: text only.
@@ -117,6 +118,7 @@ export const RLTree: Component<RLTreeProps> = (props) => {
           data-slot="row"
           data-disabled={node.item.disabled ? "" : undefined}
           data-current={node.item.current ? "" : undefined}
+          data-drop-target={props.dropTarget === node.item.id ? "" : undefined}
           role="treeitem"
           aria-level={node.depth + 1}
           aria-selected={selected() ? "true" : "false"}
@@ -224,7 +226,14 @@ export const RLTree: Component<RLTreeProps> = (props) => {
   };
 
   return (
-    <Tag data-slot="root" data-theme={theme()} class={classes().root} role="tree" {...rest}>
+    <Tag
+      data-slot="root"
+      data-theme={theme()}
+      class={classes().root}
+      role="tree"
+      aria-label={props.accessibleName || undefined}
+      {...rest}
+    >
       <For each={props.items ?? []}>{(item) => <Node item={item} depth={0} />}</For>
       {renderSlot(slots.afterSlot())}
     </Tag>

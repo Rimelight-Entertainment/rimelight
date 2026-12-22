@@ -25,6 +25,10 @@ export interface TileProps {
    * @default ""
    */
   accent?: string | undefined;
+  /**
+   * Content placed by the caller inside the tile.
+   */
+  children?: import("@solidjs/web").JSX.Element | undefined;
   onClicked?: (() => void) | undefined;
 }
 // END GENERATED from spec/components/Tile.json

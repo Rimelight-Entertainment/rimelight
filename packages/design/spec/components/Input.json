@@ -154,12 +154,12 @@
       "from": "submitted"
     },
     {
-      "name": "focus",
+      "name": "focused",
       "args": [],
       "description": "Fires when the field gains focus."
     },
     {
-      "name": "blur",
+      "name": "blurred",
       "args": [],
       "description": "Fires when the field loses focus."
     }

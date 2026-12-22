@@ -26,7 +26,7 @@ const OMIT_KEYS = [
 export const RLDropdownMenu: Component<RLDropdownMenuProps> = (props) => {
   const { Tag, classes, rest, slots, children, theme } = RLDropdownMenuTheme.setup(props, {
     omit: OMIT_KEYS,
-    slots: ["triggerSlot", "itemIconSlot"] as const,
+    slots: ["triggerSlot"] as const,
   });
 
   const [isOpen, setOpen] = createControllable(() => props.open, false, props.onUpdateOpen);
@@ -209,8 +209,6 @@ export const RLDropdownMenu: Component<RLDropdownMenuProps> = (props) => {
                               />
                             );
                           }
-                          const customIcon = slots.itemIconSlot();
-                          if (customIcon) return renderSlot(customIcon, item);
                           return null;
                         };
 

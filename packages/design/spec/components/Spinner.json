@@ -42,6 +42,12 @@
       "description": "Per-slot class overrides, merged over the theme. On Slint, the `SpinnerUi` struct of strings, one per theme slot."
     }
   ],
+  "slots": [
+    {
+      "name": "children",
+      "description": "Content placed by the caller inside the spinner."
+    }
+  ],
   "events": null,
   "controlled": null,
   "parts": null,

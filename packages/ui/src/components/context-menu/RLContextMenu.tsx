@@ -35,6 +35,8 @@ const OMIT_KEYS = [
   "shift",
   "size",
   "items",
+  "menuWidth",
+  "menuMaxWidth",
   "checkedIcon",
   "submenuIcon",
   "portal",
@@ -309,13 +311,11 @@ const MenuLayer: Component<ContextMenuLayerProps> = (props) => {
       return "menuitem";
     };
 
-    // A row's leading element: its own iconSlot, else its icon name, else the itemIconSlot render function.
-    const hasLeadingIcon = (): boolean =>
-      item.iconSlot !== undefined || Boolean(item.icon) || props.renderIcon !== undefined;
+    // A row's leading element: its own iconSlot, else its icon name.
+    const hasLeadingIcon = (): boolean => item.iconSlot !== undefined || Boolean(item.icon);
 
     const renderLeadingIcon = (): JSX.Element => {
       if (item.iconSlot !== undefined) return item.iconSlot;
-      if (!item.icon && props.renderIcon) return props.renderIcon(item);
       return (
         <RLIcon
           name={item.icon ?? ""}
@@ -452,7 +452,6 @@ const MenuLayer: Component<ContextMenuLayerProps> = (props) => {
                 checkedIcon={props.checkedIcon}
                 submenuIcon={props.submenuIcon}
                 renderItem={props.renderItem}
-                renderIcon={props.renderIcon}
                 isSubmenu={true}
                 closeLayer={() => setSubmenuOpenFor(item, flatIdx, false)}
                 closeRoot={props.closeRoot}
@@ -505,14 +504,7 @@ export const RLContextMenu: Component<RLContextMenuProps> = (props) => {
     theme,
   } = RLContextMenuTheme.setup(props, {
     omit: OMIT_KEYS,
-    slots: [
-      "topSlot",
-      "bottomSlot",
-      "itemSlot",
-      "itemIconSlot",
-      "triggerSlot",
-      "bodySlot",
-    ] as const,
+    slots: ["topSlot", "bottomSlot", "itemSlot", "triggerSlot", "bodySlot"] as const,
     variants: () => ({
       size: props.size ?? "md",
     }),
@@ -726,6 +718,10 @@ export const RLContextMenu: Component<RLContextMenuProps> = (props) => {
           data-side={placement()}
           data-align={align()}
           class={classes().body}
+          style={{
+            "--rl-menu-min-width": `${props.menuWidth ?? 220}px`,
+            "--rl-menu-max-width": `${props.menuMaxWidth ?? 360}px`,
+          }}
           onClick={(e) => e.stopPropagation()}
         >
           {renderSlot(slots.topSlot(), { open: isOpen(), closeMenu })}
@@ -737,7 +733,6 @@ export const RLContextMenu: Component<RLContextMenuProps> = (props) => {
               checkedIcon={checkedIcon}
               submenuIcon={submenuIcon}
               renderItem={slots.itemSlot()}
-              renderIcon={slots.itemIconSlot()}
               closeRoot={closeMenu}
             />
           </Show>

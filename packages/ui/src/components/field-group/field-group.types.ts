@@ -1,19 +1,7 @@
 import type { InferThemeProps } from "../../resolver";
-import type { SlotRenderer } from "../../types";
 import type { RLFieldGroupTheme } from "../../themes.generated";
 
-export type RLFieldGroupProps = InferThemeProps<typeof RLFieldGroupTheme> & {
-  /**
-   * Content rendered before the grouped field (e.g. an icon or addon text).
-   * @default undefined
-   */
-  leadingSlot?: SlotRenderer;
-  /**
-   * Content rendered after the grouped field (e.g. an icon or addon text).
-   * @default undefined
-   */
-  trailingSlot?: SlotRenderer;
-};
+export type RLFieldGroupProps = InferThemeProps<typeof RLFieldGroupTheme> & FieldGroupProps;
 
 // BEGIN GENERATED from spec/components/FieldGroup.json (packages/design/generate.ts). Do not edit.
 /**
@@ -22,26 +10,80 @@ export type RLFieldGroupProps = InferThemeProps<typeof RLFieldGroupTheme> & {
  */
 export interface FieldGroupProps {
   /**
-   * Direction. Sets the attached-edge styling on child Buttons.
+   * The items, in order. The group draws each one as a button.
+   * @default []
+   */
+  items?: FieldGroupItem[] | undefined;
+  /**
+   * The selected item's value. Controlled with `onSelect`. Empty means nothing is selected.
+   * @default ""
+   */
+  value?: string | undefined;
+  /**
+   * Direction. Sets the joined edges of the items.
    * @default "horizontal"
    */
   orientation?: "horizontal" | "vertical" | undefined;
   /**
-   * Size passed to children that do not set their own.
+   * Size of every item.
    * @default "md"
    */
   size?: "xs" | "sm" | "md" | "lg" | "xl" | undefined;
   /**
-   * The attached controls.
+   * Item style. `solid` fills every item with the primary colour.
+   * @default "ghost"
    */
-  children?: import("@solidjs/web").JSX.Element | undefined;
+  variant?: "solid" | "ghost" | undefined;
   /**
-   * Content before the group.
+   * How the selected item is shown.
+   * @default "soft"
    */
-  leadingSlot?: import("@solidjs/web").JSX.Element | undefined;
+  activeVariant?: "solid" | "soft" | "subtle" | undefined;
   /**
-   * Content after the group.
+   * Takes the full width of its row. Off, the group hugs its content.
+   * @default false
    */
-  trailingSlot?: import("@solidjs/web").JSX.Element | undefined;
+  fill?: boolean | undefined;
+  /**
+   * Extra classes on the root element.
+   * @default ""
+   */
+  class?: import("../../types").ClassValue | undefined;
+  /**
+   * Per-slot class overrides, merged over the theme. On Slint, the `FieldGroupUi` struct of strings, one per theme slot (root, item, label, icon).
+   * @default ""
+   */
+  ui?: import("../../types").ThemeUI | undefined;
+  /**
+   * Fires when an item is pressed, with its value.
+   */
+  onSelect?: ((value: string) => void) | undefined;
+}
+
+export interface FieldGroupItem {
+  /**
+   * @default ""
+   */
+  value?: string | undefined;
+  /**
+   * @default ""
+   */
+  label?: string | undefined;
+  /**
+   * @default ""
+   */
+  icon?: string | undefined;
+  /**
+   * @default ""
+   */
+  tooltip?: string | undefined;
+  /**
+   * @default ""
+   */
+  "aria-label"?: string | undefined;
+  /**
+   * @default false
+   */
+  disabled?: boolean | undefined;
 }
 // END GENERATED from spec/components/FieldGroup.json

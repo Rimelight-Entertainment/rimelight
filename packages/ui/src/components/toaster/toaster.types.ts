@@ -1,7 +1,8 @@
 import type { InferThemeProps } from "../../resolver";
 import type { RLToasterTheme } from "../../themes.generated";
 
-export type RLToasterProps = InferThemeProps<typeof RLToasterTheme>;
+export type RLToasterProps = InferThemeProps<typeof RLToasterTheme> &
+  Pick<ToasterProps, "ariaLabel" | "toasts" | "onDismiss" | "onAction">;
 
 // BEGIN GENERATED from spec/components/Toaster.json (packages/design/generate.ts). Do not edit.
 /**
@@ -23,5 +24,9 @@ export interface ToasterProps {
    * A toast was dismissed; the app removes it from the model.
    */
   onDismiss?: ((id: string) => void) | undefined;
+  /**
+   * A toast's action button was clicked. The toast stays until dismissed.
+   */
+  onAction?: ((id: string) => void) | undefined;
 }
 // END GENERATED from spec/components/Toaster.json

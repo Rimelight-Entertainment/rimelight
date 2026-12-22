@@ -17,8 +17,8 @@ const OMIT_KEYS = [
   "trailingIcon",
   "onInput",
   "onChange",
-  "onBlur",
-  "onFocus",
+  "onFocused",
+  "onBlurred",
   "onKeyDown",
   "ref",
 ] as const;
@@ -58,8 +58,8 @@ export const RLInput: Component<RLInputProps> = (props) => {
         data-slot="input"
         onInput={props.onInput}
         onChange={props.onChange}
-        onBlur={props.onBlur}
-        onFocus={props.onFocus}
+        onBlur={() => props.onBlurred?.()}
+        onFocus={() => props.onFocused?.()}
         onKeyDown={props.onKeyDown}
         {...rest}
       />

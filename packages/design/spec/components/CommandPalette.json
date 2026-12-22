@@ -2,8 +2,8 @@
   "name": "CommandPalette",
   "category": "navigation",
   "platforms": {
-    "web": false,
-    "slint": false
+    "web": true,
+    "slint": true
   },
   "excluded": null,
   "files": {
@@ -57,6 +57,20 @@
       "type": "string",
       "default": "Command palette",
       "description": "Accessible name of the dialog."
+    },
+    {
+      "name": "rowHeight",
+      "type": "length",
+      "default": 36,
+      "description": "Height of one row in px. Rows with a description take the taller of this and the control height."
+    },
+    {
+      "name": "listVisibleHeight",
+      "type": "length",
+      "default": null,
+      "description": "Height of the part of the list that is on screen, px. Read-only.",
+      "platforms": ["slint"],
+      "reason": "Slint-only read state: the layout tests read the visible list height; Slint has no element refs to measure it from."
     }
   ],
   "model": [
@@ -67,6 +81,18 @@
         ["label", "string", "", "Visible text."],
         ["icon", "icon", "", "Icon before the label."],
         ["description", "string", "", "Second line."],
+        [
+          "route",
+          "string",
+          "",
+          "Path or location shown at the end of the row (native apps show it on the right)."
+        ],
+        [
+          "category",
+          "string",
+          "",
+          "Caption above the route at the end of the row. Empty means none."
+        ],
         ["group", "string", "", "Heading the item is listed under. Empty means no group."],
         ["kbds", "[string]", [], "Keyboard shortcut keys shown at the end."],
         ["disabled", "bool", false, "Not selectable."]
@@ -88,6 +114,11 @@
     }
   ],
   "events": [
+    {
+      "name": "updateQuery",
+      "args": [{ "name": "query", "type": "string" }],
+      "description": "The search text changed."
+    },
     {
       "name": "select",
       "args": [
@@ -111,10 +142,34 @@
       "default": ""
     }
   ],
-  "parts": ["CommandItemRow: one row of the list (label, description, shortcut keys)."],
+  "parts": ["CommandItemRow"],
   "theme": {
-    "slots": ["root"],
-    "base": {},
+    "slots": [
+      "root",
+      "panel",
+      "scrim",
+      "group",
+      "item",
+      "label",
+      "description",
+      "caption",
+      "kbd",
+      "footer",
+      "empty"
+    ],
+    "base": {
+      "root": "block",
+      "panel": "relative block w-full max-w-[30rem] max-h-[22.5rem] rounded-lg border border-default bg-elevated overflow-hidden",
+      "scrim": "absolute inset-0 bg-scrim/60",
+      "group": "px-3 flex items-center text-xs font-medium uppercase text-muted",
+      "item": "flex items-center gap-2 px-3 min-h-[var(--rl-row-height)] rounded-md select-none text-primary highlighted:bg-accent highlighted:text-on-accent disabled:opacity-50",
+      "label": "truncate text-sm font-medium",
+      "description": "truncate text-xs text-muted",
+      "caption": "truncate text-xs text-right text-muted",
+      "kbd": "inline-flex items-center rounded border border-default px-1 text-xs text-muted",
+      "footer": "px-3 py-2 text-xs text-muted",
+      "empty": "py-6 text-center text-sm text-muted"
+    },
     "variants": {},
     "compoundVariants": [],
     "defaultVariants": {}

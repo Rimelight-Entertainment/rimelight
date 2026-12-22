@@ -3,7 +3,7 @@
   "category": null,
   "platforms": {
     "web": true,
-    "slint": false
+    "slint": true
   },
   "excluded": null,
   "files": {
@@ -93,6 +93,12 @@
       "type": "string",
       "default": "",
       "description": "Accessible name."
+    }
+  ],
+  "slots": [
+    {
+      "name": "children",
+      "description": "Content rendered after the date input."
     }
   ],
   "events": [

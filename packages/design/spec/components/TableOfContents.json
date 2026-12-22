@@ -3,7 +3,7 @@
   "category": "navigation",
   "platforms": {
     "web": true,
-    "slint": false
+    "slint": true
   },
   "excluded": null,
   "files": {
@@ -26,7 +26,7 @@
     },
     {
       "name": "tableOfContents",
-      "type": "string",
+      "type": "bool",
       "default": null,
       "description": "`false` hides the table of contents entirely. An object bounds the heading levels.",
       "tsType": "false | TableOfContentsConfig | undefined"
@@ -36,6 +36,24 @@
       "type": "bool",
       "default": false,
       "description": "Render as a collapsible dropdown (`<details>`/`<summary>`) with a scrollable list and a built-in bottom gap. Intended for small-screen / mobile contexts."
+    },
+    {
+      "name": "minHeadingLevel",
+      "type": "int",
+      "default": 2,
+      "description": "Shallowest heading level to list. The web takes it from the `tableOfContents` config; Slint has it as its own prop."
+    },
+    {
+      "name": "maxHeadingLevel",
+      "type": "int",
+      "default": 3,
+      "description": "Deepest heading level to list. The web takes it from the `tableOfContents` config; Slint has it as its own prop."
+    },
+    {
+      "name": "activeSlug",
+      "type": "string",
+      "default": "",
+      "description": "Slug of the heading the reader is at, drawn as the selected row. The web finds it from the scroll position; Slint is given it by the app."
     }
   ],
   "model": [
@@ -63,7 +81,19 @@
       ]
     }
   ],
-  "events": null,
+  "slots": null,
+  "events": [
+    {
+      "name": "selected",
+      "args": [
+        {
+          "name": "slug",
+          "type": "string"
+        }
+      ],
+      "description": "A heading was chosen. The web's anchor link does this by itself; Slint has no anchors, so the app scrolls to the slug."
+    }
+  ],
   "controlled": null,
   "parts": null,
   "theme": {

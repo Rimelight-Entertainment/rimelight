@@ -1,19 +1,16 @@
 import type {
-  DragState,
   CrossDragHook,
+  DragState,
   HandleElement,
   PanelBounds,
-  SplitterHandleConfig,
-  SplitterPanelItem,
   RLSplitterProps,
+  SplitterContentContext,
   SplitterHandleAction,
-  SplitterHandleState,
   SplitterOrientation,
-  SplitterPanelState,
+  SplitterPanelRule,
   SplitterSize,
 } from "./splitter.types";
 import { RLSplitterTheme } from "../../themes.generated";
-import { renderSlot } from "../../slot";
 import {
   createEffect,
   createMemo,
@@ -33,41 +30,19 @@ const OMIT_KEYS = [
   "disabled",
   "keyboardDelta",
   "panels",
-  "handles",
   "action",
   "intersection",
   "handleIcon",
+  "ariaLabel",
   "translations",
+  "contentSlot",
   "onUpdateValue",
   "onResizeStart",
   "onResizeEnd",
-  "onHandleKeyDown",
-  "id",
-] as const;
-
-const PANEL_ITEM_KEYS = new Set([
-  "id",
-  "children",
-  "min",
-  "max",
-  "collapsible",
-  "collapsibleMin",
-  "collapsed",
   "onCollapse",
   "onExpand",
-  "resizable",
-  "class",
-  "style",
-]);
-
-export function isPanelItem(val: unknown): val is SplitterPanelItem {
-  if (!val || typeof val !== "object" || Array.isArray(val)) return false;
-  if ("nodeType" in val || "t" in val) return false;
-  for (const key of Object.keys(val)) {
-    if (PANEL_ITEM_KEYS.has(key)) return true;
-  }
-  return Object.getPrototypeOf(val) === Object.prototype;
-}
+  "id",
+] as const;
 
 export function resolveConstraintPx(
   size: SplitterSize | undefined,
@@ -147,45 +122,31 @@ export function inferFallbackTotalPx(
   return 1000;
 }
 
+/**
+ * Resizable panels separated by drag handles. The Splitter places no content itself: `contentSlot`
+ * receives the layout values (sizes, offsets, percentages, collapsed) and the caller places each
+ * panel's content with them. The handles are drawn at each panel's trailing edge.
+ */
 export const RLSplitter: Component<RLSplitterProps> = (props) => {
   const effectiveOrientation = (): SplitterOrientation => props.orientation ?? "horizontal";
   const isHorizontal = () => effectiveOrientation() === "horizontal";
   const isDisabled = () => Boolean(props.disabled);
+  const getHandleAction = (): SplitterHandleAction => props.action ?? "resize";
 
-  const { Tag, classes, rest, id, slots, children, theme, ui } = RLSplitterTheme.setup(props, {
+  const { Tag, classes, rest, id, slots, theme } = RLSplitterTheme.setup(props, {
     omit: OMIT_KEYS,
-    slots: ["handleControlSlot", "panelSlot"] as const,
+    slots: ["contentSlot"] as const,
     variants: () => ({
       orientation: effectiveOrientation(),
       disabled: isDisabled(),
     }),
   });
 
-  const slotVariants = () => ({ orientation: effectiveOrientation(), disabled: isDisabled() });
-
-  const normalizedPanels = createMemo<SplitterPanelItem[]>(() => {
-    const kids = [children()]
-      .flat()
-      .filter((kid) => kid !== undefined && kid !== null && kid !== false);
-    const rawPanels = props.panels;
-    if (rawPanels && rawPanels.length > 0) {
-      return rawPanels.map((entry, idx) => {
-        if (isPanelItem(entry)) {
-          return {
-            ...entry,
-            children: entry.children ?? kids[idx],
-          };
-        }
-        return {
-          children: entry,
-        };
-      });
-    }
-    if (kids.length > 0) {
-      return kids.map((kid) => ({ children: kid }));
-    }
-    const count = props.value?.length ?? 2;
-    return Array.from({ length: Math.max(1, count) }, () => ({}));
+  // One rule per panel. With no rules, the count follows `value`, and two panels when that is empty too.
+  const normalizedPanels = createMemo<SplitterPanelRule[]>(() => {
+    const rules = props.panels ?? [];
+    const count = rules.length > 0 ? rules.length : (props.value?.length ?? 2);
+    return Array.from({ length: Math.max(1, count) }, (_, idx) => rules[idx] ?? {});
   });
 
   let rootRef: HTMLDivElement | undefined;
@@ -203,29 +164,13 @@ export const RLSplitter: Component<RLSplitterProps> = (props) => {
 
   const [internalCollapsed, setInternalCollapsed] = createSignal<Record<number, boolean>>({});
   const [savedExpandedRatios, setSavedExpandedRatios] = createSignal<Record<number, number>>({});
-  const [transitioningPanels, setTransitioningPanels] = createSignal<Record<number, boolean>>({});
   const [activeHandle, setActiveHandle] = createSignal<number | null>(null);
   const [hoveredHandle, setHoveredHandle] = createSignal<number | null>(null);
   const [crossActiveHandle, setCrossActiveHandle] = createSignal<number | null>(null);
   const [drag, setDrag] = createSignal<DragState | null>(null);
   let activeCrossPartner: CrossDragHook | null = null;
 
-  const triggerTransition = (indices: number[]) => {
-    const next: Record<number, boolean> = {};
-    for (const idx of indices) next[idx] = true;
-    setTransitioningPanels((prev) => ({ ...prev, ...next }));
-    if (typeof setTimeout !== "undefined") {
-      setTimeout(() => {
-        setTransitioningPanels((prev) => {
-          const copy = { ...prev };
-          for (const idx of indices) delete copy[idx];
-          return copy;
-        });
-      }, 220);
-    }
-  };
-
-  const isPanelCollapsed = (idx: number, panel: SplitterPanelItem): boolean => {
+  const isPanelCollapsed = (idx: number, panel: SplitterPanelRule): boolean => {
     if (!panel.collapsible) return false;
     if (panel.collapsed !== undefined) return panel.collapsed;
     const map = internalCollapsed();
@@ -412,6 +357,15 @@ export const RLSplitter: Component<RLSplitterProps> = (props) => {
     return px.map((v) => (v / totalPx) * 100);
   });
 
+  const currentOffsetsPx = createMemo<number[]>(() => {
+    let acc = 0;
+    return currentSizesPx().map((s) => {
+      const start = acc;
+      acc += s;
+      return start;
+    });
+  });
+
   const commitSizesPx = (nextPx: number[], totalPx: number) => {
     const pcts = nextPx.map((v) => (totalPx > 0 ? (v / totalPx) * 100 : 0));
     if (props.value === undefined) {
@@ -421,7 +375,7 @@ export const RLSplitter: Component<RLSplitterProps> = (props) => {
     props.onUpdateValue?.(rounded);
   };
 
-  const setCollapsedState = (panelIdx: number, collapsed: boolean, reportedPx: number) => {
+  const setCollapsedState = (panelIdx: number, collapsed: boolean) => {
     const panel = normalizedPanels()[panelIdx];
     if (!panel) return;
     const wasCollapsed = isPanelCollapsed(panelIdx, panel);
@@ -429,29 +383,10 @@ export const RLSplitter: Component<RLSplitterProps> = (props) => {
 
     setInternalCollapsed((prev) => ({ ...prev, [panelIdx]: collapsed }));
     if (collapsed) {
-      panel.onCollapse?.(Math.round(reportedPx));
+      props.onCollapse?.(panelIdx);
     } else {
-      panel.onExpand?.(Math.round(reportedPx));
+      props.onExpand?.(panelIdx);
     }
-  };
-
-  const getHandleConfig = (i: number): SplitterHandleConfig => {
-    const fromHandles = props.handles?.[i];
-    const fromPanel = normalizedPanels()[i]?.handle;
-    return {
-      ...fromPanel,
-      ...fromHandles,
-    };
-  };
-
-  const getHandleAction = (i: number): SplitterHandleAction => {
-    const cfg = getHandleConfig(i);
-    return cfg.action ?? props.action ?? "resize";
-  };
-
-  const getHandleIntersection = (i: number): boolean => {
-    const cfg = getHandleConfig(i);
-    return cfg.intersection ?? props.intersection ?? false;
   };
 
   const getCollapsibleTargetIndex = (handleIdx: number): number | null => {
@@ -461,8 +396,15 @@ export const RLSplitter: Component<RLSplitterProps> = (props) => {
     return null;
   };
 
+  const isAdjacentCollapsed = (handleIdx: number): boolean => {
+    const targetIdx = getCollapsibleTargetIndex(handleIdx);
+    if (targetIdx === null) return false;
+    const targetPanel = normalizedPanels()[targetIdx];
+    return targetPanel ? isPanelCollapsed(targetIdx, targetPanel) : false;
+  };
+
   const toggleCollapse = (handleIdx: number) => {
-    if (isDisabled() || getHandleConfig(handleIdx).disabled) return;
+    if (isDisabled()) return;
     const targetIdx = getCollapsibleTargetIndex(handleIdx);
     if (targetIdx === null) return;
 
@@ -491,8 +433,6 @@ export const RLSplitter: Component<RLSplitterProps> = (props) => {
     const neighborBounds = getBoundsList(totalPx)[neighborIdx];
     if (!neighborBounds) return;
 
-    triggerTransition([targetIdx, neighborIdx]);
-
     if (!currentlyCollapsed) {
       const currentTargetPx = currentPx[targetIdx] ?? rawMinPx;
       if (currentTargetPx > collapsibleMinPx) {
@@ -509,7 +449,7 @@ export const RLSplitter: Component<RLSplitterProps> = (props) => {
       const collapsedTargetPx = pairTotal - nextNeighborPx;
       currentPx[targetIdx] = collapsedTargetPx;
       currentPx[neighborIdx] = nextNeighborPx;
-      setCollapsedState(targetIdx, true, collapsedTargetPx);
+      setCollapsedState(targetIdx, true);
       commitSizesPx(currentPx, totalPx);
     } else {
       const savedRatio = savedExpandedRatios()[targetIdx];
@@ -521,7 +461,7 @@ export const RLSplitter: Component<RLSplitterProps> = (props) => {
       const collapsedTargetPx = pairTotal - nextNeighborPx;
       currentPx[targetIdx] = collapsedTargetPx;
       currentPx[neighborIdx] = nextNeighborPx;
-      setCollapsedState(targetIdx, false, collapsedTargetPx);
+      setCollapsedState(targetIdx, false);
       commitSizesPx(currentPx, totalPx);
     }
   };
@@ -637,10 +577,10 @@ export const RLSplitter: Component<RLSplitterProps> = (props) => {
     nextPx[handleIdx + 1] = clampedB;
 
     if (panelA.collapsible) {
-      setCollapsedState(handleIdx, collapseA, clampedA);
+      setCollapsedState(handleIdx, collapseA);
     }
     if (panelB.collapsible) {
-      setCollapsedState(handleIdx + 1, collapseB, clampedB);
+      setCollapsedState(handleIdx + 1, collapseB);
     }
 
     commitSizesPx(nextPx, totalPx);
@@ -679,7 +619,7 @@ export const RLSplitter: Component<RLSplitterProps> = (props) => {
   };
 
   const startHandleDrag = (i: number, e: PointerEvent, cross = false, isPartnerCall = false) => {
-    if (isDisabled() || getHandleConfig(i).disabled) return;
+    if (isDisabled()) return;
     const currentPx = currentSizesPx();
     if (currentPx[i + 1] === undefined) return;
 
@@ -696,7 +636,6 @@ export const RLSplitter: Component<RLSplitterProps> = (props) => {
       }
     }
 
-    const action = getHandleAction(i);
     setActiveHandle(i);
     if (cross) {
       setCrossActiveHandle(i);
@@ -717,11 +656,8 @@ export const RLSplitter: Component<RLSplitterProps> = (props) => {
       cross,
     });
 
-    if (action !== "collapse") {
-      props.onResizeStart?.(
-        i,
-        startSizes.map((v) => Math.round(v)),
-      );
+    if (getHandleAction() !== "collapse") {
+      props.onResizeStart?.(i);
     }
   };
 
@@ -733,15 +669,12 @@ export const RLSplitter: Component<RLSplitterProps> = (props) => {
 
     if (!state.moved && Math.abs(delta) > 3) {
       state.moved = true;
-      if (getHandleAction(i) === "collapse") {
-        props.onResizeStart?.(
-          i,
-          state.startSizes.map((v) => Math.round(v)),
-        );
+      if (getHandleAction() === "collapse") {
+        props.onResizeStart?.(i);
       }
     }
 
-    if (state.moved || getHandleAction(i) !== "collapse") {
+    if (state.moved || getHandleAction() !== "collapse") {
       applyPairDelta(i, delta, state.startSizes, e.altKey);
     }
 
@@ -777,25 +710,20 @@ export const RLSplitter: Component<RLSplitterProps> = (props) => {
     setDrag(null);
     setCrossActiveHandle(null);
 
-    if (!wasMoved && getHandleAction(i) === "collapse") {
+    if (!wasMoved && getHandleAction() === "collapse") {
       toggleCollapse(i);
     } else {
-      props.onResizeEnd?.(
-        i,
-        currentSizesPx().map((v) => Math.round(v)),
-      );
+      props.onResizeEnd?.(i);
     }
   };
 
   const handleKeyDown = (i: number, e: KeyboardEvent) => {
-    props.onHandleKeyDown?.(e, i);
-    if (e.defaultPrevented || isDisabled() || getHandleConfig(i).disabled) return;
+    if (e.defaultPrevented || isDisabled()) return;
 
     const currentPx = currentSizesPx();
     if (currentPx[i + 1] === undefined) return;
 
-    const action = getHandleAction(i);
-    if ((e.key === "Enter" || e.key === " ") && action === "collapse") {
+    if ((e.key === "Enter" || e.key === " ") && getHandleAction() === "collapse") {
       e.preventDefault();
       toggleCollapse(i);
       return;
@@ -819,14 +747,12 @@ export const RLSplitter: Component<RLSplitterProps> = (props) => {
 
     if (e.key === "Home") {
       e.preventDefault();
-      triggerTransition([i, i + 1]);
       applyPairDelta(i, minAllowedA - (currentPx[i] ?? 0), currentPx);
       return;
     }
 
     if (e.key === "End") {
       e.preventDefault();
-      triggerTransition([i, i + 1]);
       applyPairDelta(i, maxAllowedA - (currentPx[i] ?? 0), currentPx);
       return;
     }
@@ -836,7 +762,6 @@ export const RLSplitter: Component<RLSplitterProps> = (props) => {
     if (!isDecrease && !isIncrease) return;
 
     e.preventDefault();
-    triggerTransition([i, i + 1]);
 
     if (e.shiftKey) {
       const targetA = isDecrease ? minAllowedA : maxAllowedA;
@@ -867,42 +792,44 @@ export const RLSplitter: Component<RLSplitterProps> = (props) => {
 
   const isResizing = () => drag() !== null;
 
-  const getHandleAriaLabel = (i: number, collapsed: boolean): string => {
-    const cfg = getHandleConfig(i);
-    if (cfg["aria-label"]) return cfg["aria-label"];
-    if (getHandleAction(i) === "collapse") {
+  const handleIndices = createMemo(() =>
+    Array.from({ length: Math.max(0, normalizedPanels().length - 1) }, (_, i) => i),
+  );
+
+  const getHandleAriaLabel = (collapsed: boolean): string => {
+    if (props.ariaLabel) return props.ariaLabel;
+    if (getHandleAction() === "collapse") {
       if (collapsed && props.translations?.expand) return props.translations.expand;
       if (!collapsed && props.translations?.collapse) return props.translations.collapse;
     }
     return props.translations?.resize ?? uiT("splitter.resize");
   };
 
-  const renderPanelContent = (panel: SplitterPanelItem, idx: number) => {
-    const content = panel.children ?? slots.panelSlot();
-    if (typeof content !== "function") return content;
-    const state: SplitterPanelState = {
-      size: Math.round(currentSizesPx()[idx] ?? 0),
-      percentage: currentPercentages()[idx] ?? 0,
-      collapsed: isPanelCollapsed(idx, panel),
-      resizing: isResizing(),
-      index: idx,
-    };
-    return renderSlot(content, state);
-  };
+  // The layout values handed to `contentSlot`: one entry per panel, in px and percent of the container.
+  const contentContext = (): SplitterContentContext => ({
+    get sizes() {
+      return currentSizesPx();
+    },
+    get offsets() {
+      return currentOffsetsPx();
+    },
+    get percentages() {
+      return currentPercentages();
+    },
+    get collapsed() {
+      return normalizedPanels().map((panel, idx) => isPanelCollapsed(idx, panel));
+    },
+    get resizing() {
+      return isResizing();
+    },
+  });
 
-  const renderHandleInner = (i: number, state: SplitterHandleState) => {
-    const cfg = getHandleConfig(i);
-    const custom = cfg.children ?? slots.handleControlSlot();
-    if (custom !== undefined) return renderSlot(custom, state);
-    if (props.handleIcon === false) return null;
-    const iconName =
-      typeof props.handleIcon === "string"
-        ? props.handleIcon
-        : isHorizontal()
-          ? "grip-vertical"
-          : "grip-horizontal";
-    return <RLIcon name={iconName} class={classes().handleIcon} />;
-  };
+  const handleIconName = () =>
+    typeof props.handleIcon === "string" && props.handleIcon !== ""
+      ? props.handleIcon
+      : isHorizontal()
+        ? "grip-vertical"
+        : "grip-horizontal";
 
   return (
     <Tag
@@ -919,165 +846,116 @@ export const RLSplitter: Component<RLSplitterProps> = (props) => {
       data-theme={theme()}
       {...rest}
     >
-      <For each={normalizedPanels()}>
-        {(panel, i) => {
-          const pct = () => currentPercentages()[i()] ?? 0;
-          const collapsed = () => isPanelCollapsed(i(), panel);
-          const transitioning = () => Boolean(transitioningPanels()[i()]);
-          const panelId = () => panel.id ?? `${id()}-panel-${i()}`;
+      {slots.contentSlot()?.(contentContext())}
 
-          const hasNextPanel = () => i() < normalizedPanels().length - 1;
-          const handleDragging = () => drag()?.i === i();
+      <For each={handleIndices()}>
+        {(i) => {
+          const handleDragging = () => drag()?.i === i;
           const handleActive = () =>
-            handleDragging() || activeHandle() === i() || hoveredHandle() === i();
-          const handleAction = () => getHandleAction(i());
-          const handleIntersection = () => getHandleIntersection(i());
+            handleDragging() || activeHandle() === i || hoveredHandle() === i;
+          const handleAction = () => getHandleAction();
           const handleDisabled = () =>
             isDisabled() ||
-            Boolean(getHandleConfig(i()).disabled) ||
-            panel.resizable === false ||
-            normalizedPanels()[i() + 1]?.resizable === false;
-
-          const adjacentCollapsed = () => {
-            const targetIdx = getCollapsibleTargetIndex(i());
-            if (targetIdx === null) return false;
-            const targetPanel = normalizedPanels()[targetIdx];
-            return targetPanel ? isPanelCollapsed(targetIdx, targetPanel) : false;
-          };
-
-          const handleState = (): SplitterHandleState => ({
-            collapsed: adjacentCollapsed(),
-            dragging: handleDragging(),
-            active: handleActive(),
-            index: i(),
-            orientation: effectiveOrientation(),
-          });
+            normalizedPanels()[i]?.resizable === false ||
+            normalizedPanels()[i + 1]?.resizable === false;
+          const adjacentCollapsed = () => isAdjacentCollapsed(i);
 
           const ariaMinPct = () => {
             const total = getTotalPx();
             if (total <= 0) return 0;
-            const b = getBoundsList(total)[i()];
+            const b = getBoundsList(total)[i];
             return Math.round(((b?.rawMinPx ?? 0) / total) * 100);
           };
 
           const ariaMaxPct = () => {
             const total = getTotalPx();
             if (total <= 0) return 100;
-            const b = getBoundsList(total)[i()];
+            const b = getBoundsList(total)[i];
             return Math.round(((b?.rawMaxPx ?? total) / total) * 100);
           };
 
-          const panelCls = createMemo(
-            () =>
-              RLSplitterTheme(props, {
-                ...slotVariants(),
-                ui: { ...ui(), panel: [ui()?.panel, panel.class] },
-              }).panel,
-          );
-          const handleCls = createMemo(
-            () =>
-              RLSplitterTheme(props, {
-                ...slotVariants(),
-                ui: { ...ui(), handle: [ui()?.handle, getHandleConfig(i()).class] },
-              }).handle,
-          );
-
+          // The handle sits on the boundary after panel i.
+          const edgePx = () => (currentOffsetsPx()[i] ?? 0) + (currentSizesPx()[i] ?? 0);
           return (
-            <>
+            <div
+              ref={(el: HandleElement) => {
+                el.__rlCrossDrag = {
+                  orientation: effectiveOrientation(),
+                  start: (ev) => startHandleDrag(i, ev, true, true),
+                  move: (ev) => moveHandleDrag(i, ev, true),
+                  end: (ev) => endHandleDrag(i, ev, true),
+                };
+              }}
+              class={classes().handle}
+              style={{ "--rl-handle-edge": `${edgePx()}px` }}
+              data-slot="handle"
+              data-resizable-handle={i}
+              data-orientation={effectiveOrientation()}
+              data-selected={handleActive() ? "" : undefined}
+              data-dragging={handleDragging() ? "" : undefined}
+              data-resizing={isResizing() ? "" : undefined}
+              data-collapse={handleAction() === "collapse" ? "" : undefined}
+              data-collapsed={adjacentCollapsed() ? "" : undefined}
+              aria-expanded={adjacentCollapsed() ? "false" : "true"}
+              data-cross={crossActiveHandle() === i ? "" : undefined}
+              data-disabled={handleDisabled() ? "" : undefined}
+              role="separator"
+              aria-orientation={isHorizontal() ? "vertical" : "horizontal"}
+              aria-valuenow={Math.round(currentPercentages()[i] ?? 0)}
+              aria-valuemin={ariaMinPct()}
+              aria-valuemax={ariaMaxPct()}
+              aria-disabled={handleDisabled() ? "true" : undefined}
+              aria-label={getHandleAriaLabel(adjacentCollapsed())}
+              tabindex={handleDisabled() ? -1 : 0}
+              onFocus={() => setActiveHandle(i)}
+              onBlur={() => {
+                if (activeHandle() === i) setActiveHandle(null);
+              }}
+              onPointerEnter={() => setHoveredHandle(i)}
+              onPointerLeave={() => {
+                if (hoveredHandle() === i) setHoveredHandle(null);
+              }}
+              onPointerDown={(e) => startHandleDrag(i, e, false, false)}
+              onPointerMove={(e) => moveHandleDrag(i, e, false)}
+              onPointerUp={(e) => endHandleDrag(i, e, false)}
+              onPointerCancel={(e) => endHandleDrag(i, e, false)}
+              onKeyDown={(e) => handleKeyDown(i, e)}
+            >
               <div
-                id={panelId()}
-                class={panelCls()}
-                style={{ "--rl-panel-size": `${pct()}%` }}
-                data-slot="panel"
-                data-resizable-panel={i()}
-                data-collapsed={collapsed() ? "" : undefined}
-                aria-expanded={collapsed() ? "false" : "true"}
-                data-resizing={isResizing() ? "" : undefined}
-                data-transitioning={transitioning() ? "" : undefined}
+                class={classes().intersection}
+                data-slot="intersection"
+                data-intersecting={props.intersection ? "" : undefined}
+                data-edge-start=""
+                data-cross={crossActiveHandle() === i ? "" : undefined}
+                onPointerDown={(e) => {
+                  if (props.intersection) startHandleDrag(i, e, true, false);
+                }}
+              />
+
+              <div
+                class={classes().handleControl}
+                data-slot="handle-control"
+                data-selected={handleActive() ? "" : undefined}
+                data-dragging={handleDragging() ? "" : undefined}
+                data-collapse={handleAction() === "collapse" ? "" : undefined}
+                data-collapsed={adjacentCollapsed() ? "" : undefined}
               >
-                {renderPanelContent(panel, i())}
+                <Show when={props.handleIcon !== false}>
+                  <RLIcon name={handleIconName()} class={classes().handleIcon} />
+                </Show>
               </div>
 
-              <Show when={hasNextPanel()}>
-                <div
-                  ref={(el: HandleElement) => {
-                    el.__rlCrossDrag = {
-                      orientation: effectiveOrientation(),
-                      start: (ev) => startHandleDrag(i(), ev, true, true),
-                      move: (ev) => moveHandleDrag(i(), ev, true),
-                      end: (ev) => endHandleDrag(i(), ev, true),
-                    };
-                  }}
-                  class={handleCls()}
-                  data-slot="handle"
-                  data-resizable-handle={i()}
-                  data-orientation={effectiveOrientation()}
-                  data-selected={handleActive() ? "" : undefined}
-                  data-dragging={handleDragging() ? "" : undefined}
-                  data-resizing={isResizing() ? "" : undefined}
-                  data-collapse={handleAction() === "collapse" ? "" : undefined}
-                  data-collapsed={adjacentCollapsed() ? "" : undefined}
-                  aria-expanded={adjacentCollapsed() ? "false" : "true"}
-                  data-cross={crossActiveHandle() === i() ? "" : undefined}
-                  data-disabled={handleDisabled() ? "" : undefined}
-                  role="separator"
-                  aria-orientation={isHorizontal() ? "vertical" : "horizontal"}
-                  aria-valuenow={Math.round(pct())}
-                  aria-valuemin={ariaMinPct()}
-                  aria-valuemax={ariaMaxPct()}
-                  aria-controls={panelId()}
-                  aria-disabled={handleDisabled() ? "true" : undefined}
-                  aria-label={getHandleAriaLabel(i(), adjacentCollapsed())}
-                  tabindex={handleDisabled() ? -1 : 0}
-                  onFocus={() => setActiveHandle(i())}
-                  onBlur={() => {
-                    if (activeHandle() === i()) setActiveHandle(null);
-                  }}
-                  onPointerEnter={() => setHoveredHandle(i())}
-                  onPointerLeave={() => {
-                    if (hoveredHandle() === i()) setHoveredHandle(null);
-                  }}
-                  onPointerDown={(e) => startHandleDrag(i(), e, false, false)}
-                  onPointerMove={(e) => moveHandleDrag(i(), e, false)}
-                  onPointerUp={(e) => endHandleDrag(i(), e, false)}
-                  onPointerCancel={(e) => endHandleDrag(i(), e, false)}
-                  onKeyDown={(e) => handleKeyDown(i(), e)}
-                >
-                  <div
-                    class={classes().intersection}
-                    data-slot="intersection"
-                    data-intersecting={handleIntersection() ? "" : undefined}
-                    data-edge-start=""
-                    data-cross={crossActiveHandle() === i() ? "" : undefined}
-                    onPointerDown={(e) => {
-                      if (handleIntersection()) startHandleDrag(i(), e, true, false);
-                    }}
-                  />
-
-                  <div
-                    class={classes().handleControl}
-                    data-slot="handle-control"
-                    data-selected={handleActive() ? "" : undefined}
-                    data-dragging={handleDragging() ? "" : undefined}
-                    data-collapse={handleAction() === "collapse" ? "" : undefined}
-                    data-collapsed={adjacentCollapsed() ? "" : undefined}
-                  >
-                    {renderHandleInner(i(), handleState())}
-                  </div>
-
-                  <div
-                    class={classes().intersection}
-                    data-slot="intersection"
-                    data-intersecting={handleIntersection() ? "" : undefined}
-                    data-edge-end=""
-                    data-cross={crossActiveHandle() === i() ? "" : undefined}
-                    onPointerDown={(e) => {
-                      if (handleIntersection()) startHandleDrag(i(), e, true, false);
-                    }}
-                  />
-                </div>
-              </Show>
-            </>
+              <div
+                class={classes().intersection}
+                data-slot="intersection"
+                data-intersecting={props.intersection ? "" : undefined}
+                data-edge-end=""
+                data-cross={crossActiveHandle() === i ? "" : undefined}
+                onPointerDown={(e) => {
+                  if (props.intersection) startHandleDrag(i, e, true, false);
+                }}
+              />
+            </div>
           );
         }}
       </For>

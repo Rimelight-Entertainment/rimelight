@@ -169,8 +169,7 @@ export interface ConfirmProps {
    */
   size?: "xs" | "sm" | "md" | "lg" | "xl" | undefined;
   /**
-   * Controlled open state. Bind with `onUpdateOpen`.
-   * Web only: `open` is the name of the Slint function that opens it; Slint uses open(), close() and the is-open output.
+   * Controlled open state. Bind with `onUpdateOpen`. Slint: set the `open` property, or call show() and close().
    * @default false
    */
   open?: boolean | undefined;
@@ -181,7 +180,7 @@ export interface ConfirmProps {
   dismissible?: boolean | undefined;
   /**
    * Animates opening and closing.
-   * Not on Slint yet.
+   * Web only: A Slint popup is shown and hidden at once; a native window has no enter or leave transition.
    * @default true
    */
   transition?: boolean | undefined;

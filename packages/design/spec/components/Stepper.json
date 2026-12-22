@@ -53,6 +53,12 @@
       "type": "size",
       "default": "md",
       "description": "Size of the indicators and spacing."
+    },
+    {
+      "name": "doneClickable",
+      "type": "bool",
+      "default": true,
+      "description": "A complete step can be activated to go back to it. False makes complete steps fixed."
     }
   ],
   "model": [

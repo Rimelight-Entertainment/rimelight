@@ -2,8 +2,8 @@
   "name": "ProgressRing",
   "category": "data",
   "platforms": {
-    "web": false,
-    "slint": false
+    "web": true,
+    "slint": true
   },
   "excluded": null,
   "files": {
@@ -16,6 +16,30 @@
   "story": "components/progress-ring",
   "description": "Slint-only: a ring with an arc from the top, for one fraction of a goal.",
   "props": [
+    {
+      "name": "value",
+      "type": "float",
+      "default": 0,
+      "description": "Fraction of the goal, 0 to 1."
+    },
+    {
+      "name": "colour",
+      "type": "color",
+      "default": null,
+      "description": "Arc colour. Unset takes the arc slot's border colour from the theme."
+    },
+    {
+      "name": "centreText",
+      "type": "string",
+      "default": "",
+      "description": "Text in the middle of the ring, for example \"72 %\"."
+    },
+    {
+      "name": "accessibleName",
+      "type": "string",
+      "default": "",
+      "description": "Accessible name of the ring."
+    },
     {
       "name": "ui",
       "type": "ui",
@@ -33,14 +57,29 @@
       "reason": "CSS class; DOM only."
     }
   ],
+  "slots": [
+    {
+      "name": "children",
+      "description": "Content placed by the caller inside the ring."
+    }
+  ],
   "events": null,
   "controlled": null,
   "parts": null,
   "theme": {
-    "slots": ["root"]
+    "compoundVariants": [],
+    "defaultVariants": {},
+    "slots": ["root", "track", "arc", "centre"],
+    "base": {
+      "root": "text-ink",
+      "track": "border-[8px] border-default",
+      "arc": "border-[8px] [border-color:var(--rl-arc-colour,var(--rl-primary-500))] [mask-image:conic-gradient(black_var(--rl-arc-deg),transparent_0deg)] [-webkit-mask-image:conic-gradient(black_var(--rl-arc-deg),transparent_0deg)]",
+      "centre": "text-lg font-semibold text-ink"
+    },
+    "variants": {}
   },
   "seed": {
-    "slintProps": ["value", "colour", "centre-text", "thickness"],
-    "notes": "Slint-only: a ring with an arc from the top, for one fraction of a goal. Lives in chart.slint with the other charts."
+    "slintProps": ["value", "colour", "centre-text", "accessible-name"],
+    "notes": "Slint-only: a ring with an arc from the top, for one fraction of a goal. Lives in chart.slint with the other charts. The thickness is the track's border width from the theme. The arc colour is `colour`, else the arc slot's border colour."
   }
 }

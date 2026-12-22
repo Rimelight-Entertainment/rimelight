@@ -3,7 +3,7 @@
   "category": "input",
   "platforms": {
     "web": true,
-    "slint": false
+    "slint": true
   },
   "excluded": null,
   "files": {
@@ -97,6 +97,14 @@
       "type": "bool",
       "default": false,
       "description": "Blocks interaction."
+    },
+    {
+      "name": "maxReached",
+      "type": "bool",
+      "default": null,
+      "description": "True once `max` values are selected.",
+      "platforms": ["slint"],
+      "reason": "Slint callers read this from the element; the web passes it in the slot context."
     }
   ],
   "model": [
@@ -133,8 +141,14 @@
   ],
   "slots": [
     {
-      "name": "item",
-      "description": "Custom content for each item row."
+      "name": "items",
+      "description": "Draws the rows in place of the built-in checkboxes. Context: items, value (the checked values), max, maxReached (true when the unchecked items are disabled) and the function toggle(value, checked), which reports a toggle as a click on a built-in row does; Slint: toggle-item(value, checked).",
+      "context": {
+        "items": "[CheckboxItem]",
+        "value": "[string]",
+        "max": "int",
+        "maxReached": "bool"
+      }
     }
   ],
   "events": [

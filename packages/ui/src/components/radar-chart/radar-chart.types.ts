@@ -25,6 +25,10 @@ export interface RadarChartProps {
    * @default ""
    */
   accessibleName?: string | undefined;
+  /**
+   * Content rendered inside the chart.
+   */
+  children?: import("@solidjs/web").JSX.Element | undefined;
 }
 
 export interface RadarSeries {

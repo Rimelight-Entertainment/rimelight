@@ -26,15 +26,17 @@ export default function DevIndexPage() {
   return (
     <RLPageSection title={t("page.dev.index.title")} description={t("page.dev.index.description")}>
       <RLGrid cols={3} gap="lg">
-        <For each={dashboardCards}>
-          {(card) => (
-            <RLCard
-              href={getLocaleUrl(card.href)}
-              title={t(card.titleKey)}
-              description={t(card.descriptionKey)}
-            />
-          )}
-        </For>
+        {() => (
+          <For each={dashboardCards}>
+            {(card) => (
+              <RLCard
+                href={getLocaleUrl(card.href)}
+                title={t(card.titleKey)}
+                description={t(card.descriptionKey)}
+              />
+            )}
+          </For>
+        )}
       </RLGrid>
     </RLPageSection>
   );

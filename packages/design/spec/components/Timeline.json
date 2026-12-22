@@ -47,6 +47,14 @@
       "type": "bool",
       "default": false,
       "description": "Lays the entries out newest first."
+    },
+    {
+      "name": "activeIndex",
+      "type": "int",
+      "default": null,
+      "description": "Index of the active item, -1 for none.",
+      "platforms": ["slint"],
+      "reason": "Slint callers read this from the element; the web passes it in the slot context."
     }
   ],
   "model": [
@@ -92,34 +100,13 @@
   ],
   "slots": [
     {
-      "name": "indicator",
-      "description": "Replaces the avatar or icon. Context: item and index.",
-      "kind": "items",
-      "part": "TimelineItem"
-    },
-    {
-      "name": "wrapper",
-      "description": "Replaces date, title and description. Context: item and index.",
-      "kind": "items",
-      "part": "TimelineItem"
-    },
-    {
-      "name": "date",
-      "description": "Replaces the date text. Falls back to item.date.",
-      "kind": "items",
-      "part": "TimelineItem"
-    },
-    {
-      "name": "title",
-      "description": "Replaces the title. Falls back to item.title.",
-      "kind": "items",
-      "part": "TimelineItem"
-    },
-    {
-      "name": "description",
-      "description": "Replaces the description. Falls back to item.description.",
-      "kind": "items",
-      "part": "TimelineItem"
+      "name": "entries",
+      "description": "Draws the entries in place of the built-in indicators, dates, titles and descriptions. Context: items in source order, activeIndex (source index of the active entry, -1 when none) and reverse. Lay them out newest first when reverse is set: the display position of source entry k is items.length - 1 - k. Entries before the active one in display order are complete.",
+      "context": {
+        "items": "[TimelineItem]",
+        "activeIndex": "int",
+        "reverse": "bool"
+      }
     }
   ],
   "events": null,

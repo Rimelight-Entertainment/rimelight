@@ -9,6 +9,7 @@ import { createMemo, createSignal, For, omit, Show } from "solid-js";
 import { RLCheckbox } from "../checkbox/RLCheckbox";
 import type { CheckboxLayout } from "../checkbox/checkbox.types";
 import { renderSlot } from "../../slot";
+import type { CheckboxGroupItemsContext } from "./checkbox-group.types";
 
 const OMIT_KEYS = [
   "id",
@@ -31,7 +32,7 @@ export const RLCheckboxGroup = <T extends CheckboxGroupItem = CheckboxGroupItem>
   props: RLCheckboxGroupProps<T>,
 ) => {
   const { Tag, classes, rest, id, slots, children, theme, ui } = RLCheckboxGroupTheme.setup(props, {
-    slots: ["legendSlot", "labelSlot", "descriptionSlot", "itemSlot"] as const,
+    slots: ["legendSlot", "labelSlot", "descriptionSlot", "itemsSlot"] as const,
     omit: OMIT_KEYS,
   });
 
@@ -86,6 +87,15 @@ export const RLCheckboxGroup = <T extends CheckboxGroupItem = CheckboxGroupItem>
     return omit(groupUi, "root", "fieldset", "legend", "item");
   });
 
+  // The context of `itemsSlot`: the items and the checked values, and `toggle`, which reports a toggle as a built-in row does.
+  const itemsContext = (): CheckboxGroupItemsContext => ({
+    items: normalizedItems(),
+    value: selectedValues(),
+    max: props.max ?? 0,
+    maxReached: isMaxReached(),
+    toggle: (itemVal, checked) => toggleValue(itemVal, checked),
+  });
+
   const toggleValue = (itemVal: CheckboxGroupItemValue, checked: boolean) => {
     const current = selectedValues();
     let next: CheckboxGroupItemValue[];
@@ -126,34 +136,34 @@ export const RLCheckboxGroup = <T extends CheckboxGroupItem = CheckboxGroupItem>
           </legend>
         </Show>
 
-        <Show when={normalizedItems().length > 0} fallback={children()}>
-          <For each={normalizedItems()}>
-            {(item, index) => {
-              const [focusVisible, setFocusVisible] = createSignal(false);
-              const itemSelected = () =>
-                item.value !== undefined && selectedValues().includes(item.value);
-              const itemDisabled = () =>
-                disabled() || Boolean(item.disabled) || (isMaxReached() && !itemSelected());
+        <Show
+          when={slots.itemsSlot()}
+          fallback={
+            <Show when={normalizedItems().length > 0} fallback={children()}>
+              <For each={normalizedItems()}>
+                {(item, index) => {
+                  const [focusVisible, setFocusVisible] = createSignal(false);
+                  const itemSelected = () =>
+                    item.value !== undefined && selectedValues().includes(item.value);
+                  const itemDisabled = () =>
+                    disabled() || Boolean(item.disabled) || (isMaxReached() && !itemSelected());
 
-              return (
-                <div
-                  class={classes().item}
-                  data-slot="item"
-                  data-checked={itemSelected() ? "" : undefined}
-                  data-unchecked={itemSelected() ? undefined : ""}
-                  data-disabled={itemDisabled() ? "" : undefined}
-                  data-first={index() === 0 ? "" : undefined}
-                  data-last={index() === normalizedItems().length - 1 ? "" : undefined}
-                  data-focus-visible={focusVisible() ? "" : undefined}
-                  onFocusIn={(e: FocusEvent) =>
-                    setFocusVisible((e.target as HTMLElement).matches(":focus-visible"))
-                  }
-                  onFocusOut={() => setFocusVisible(false)}
-                  aria-disabled={itemDisabled() ? "true" : undefined}
-                >
-                  <Show
-                    when={slots.itemSlot()}
-                    fallback={
+                  return (
+                    <div
+                      class={classes().item}
+                      data-slot="item"
+                      data-checked={itemSelected() ? "" : undefined}
+                      data-unchecked={itemSelected() ? undefined : ""}
+                      data-disabled={itemDisabled() ? "" : undefined}
+                      data-first={index() === 0 ? "" : undefined}
+                      data-last={index() === normalizedItems().length - 1 ? "" : undefined}
+                      data-focus-visible={focusVisible() ? "" : undefined}
+                      onFocusIn={(e: FocusEvent) =>
+                        setFocusVisible((e.target as HTMLElement).matches(":focus-visible"))
+                      }
+                      onFocusOut={() => setFocusVisible(false)}
+                      aria-disabled={itemDisabled() ? "true" : undefined}
+                    >
                       <RLCheckbox
                         id={item.id}
                         name={props.name}
@@ -185,14 +195,14 @@ export const RLCheckboxGroup = <T extends CheckboxGroupItem = CheckboxGroupItem>
                             : undefined
                         }
                       />
-                    }
-                  >
-                    {renderSlot(slots.itemSlot(), { item })}
-                  </Show>
-                </div>
-              );
-            }}
-          </For>
+                    </div>
+                  );
+                }}
+              </For>
+            </Show>
+          }
+        >
+          {renderSlot(slots.itemsSlot(), itemsContext())}
         </Show>
       </fieldset>
     </Tag>

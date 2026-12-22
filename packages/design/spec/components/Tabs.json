@@ -3,7 +3,7 @@
   "category": "navigation",
   "platforms": {
     "web": true,
-    "slint": false
+    "slint": true
   },
   "excluded": null,
   "files": {
@@ -11,7 +11,7 @@
       "packages/ui/src/components/tabs/RLTabs.tsx",
       "packages/ui/src/components/tabs/tabs.types.ts"
     ],
-    "slint": ["packages/ui/rimelight_ui/ui/components/tabs.slint"]
+    "slint": ["packages/ui/rimelight_ui/ui/components/content-tabs.slint"]
   },
   "story": "components/tabs",
   "description": "Row of tabs with one active panel. Items from the `items` model; panels are the item content or the caller's children. Slint: content-tabs.slint exports Tabs, tabs.slint has TabStrip (closable, draggable, pinned tabs are native tab-bar features and move to TabBar, review O-11).",
@@ -69,6 +69,12 @@
       "type": "size",
       "default": "md",
       "description": "Size of the tab triggers."
+    },
+    {
+      "name": "accessibleName",
+      "type": "string",
+      "default": "",
+      "description": "Accessible name of the tab list."
     }
   ],
   "model": [
@@ -249,7 +255,7 @@
     }
   },
   "seed": {
-    "slintProps": ["tabs", "active", "accessible-name", "forced-state"],
+    "slintProps": ["tabs", "active", "accessible-name"],
     "notes": "Content tabs. Slint roving focus; arrows never activate."
   }
 }

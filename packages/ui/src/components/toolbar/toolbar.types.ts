@@ -19,6 +19,11 @@ export interface ToolbarProps {
    */
   focusIndex?: number | undefined;
   /**
+   * Extra classes on the root element.
+   * @default ""
+   */
+  class?: import("../../types").ClassValue | undefined;
+  /**
    * The toolbar's items, in order.
    */
   children?: import("@solidjs/web").JSX.Element | undefined;

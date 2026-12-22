@@ -70,6 +70,10 @@ export interface ChipProps {
    */
   class?: import("../../types").ClassValue | undefined;
   /**
+   * Content rendered after the label.
+   */
+  children?: import("@solidjs/web").JSX.Element | undefined;
+  /**
    * Fires when the remove button is activated.
    */
   onRemove?: (() => void) | undefined;

@@ -39,6 +39,43 @@ export interface DateProps {
    * `Intl.DateTimeFormat` options used to format the date.
    * @default null
    */
-  options?: string | undefined;
+  options?: DateOptions | undefined;
+  /**
+   * Content rendered inside the date element.
+   */
+  children?: import("@solidjs/web").JSX.Element | undefined;
+}
+
+export interface DateOptions {
+  /**
+   * Weekday: "short", "long" or "narrow"; empty leaves it out.
+   * @default ""
+   */
+  weekday?: string | undefined;
+  /**
+   * Year: "numeric" or "2-digit"; empty leaves it out.
+   * @default ""
+   */
+  year?: string | undefined;
+  /**
+   * Month: "numeric", "2-digit", "short", "long" or "narrow"; empty leaves it out.
+   * @default ""
+   */
+  month?: string | undefined;
+  /**
+   * Day: "numeric" or "2-digit"; empty leaves it out.
+   * @default ""
+   */
+  day?: string | undefined;
+  /**
+   * Hour: "numeric" or "2-digit"; empty leaves it out.
+   * @default ""
+   */
+  hour?: string | undefined;
+  /**
+   * Minute: "numeric" or "2-digit"; empty leaves it out.
+   * @default ""
+   */
+  minute?: string | undefined;
 }
 // END GENERATED from spec/components/Date.json

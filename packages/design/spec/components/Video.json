@@ -3,7 +3,7 @@
   "category": "media",
   "platforms": {
     "web": true,
-    "slint": false
+    "slint": true
   },
   "excluded": null,
   "files": {
@@ -36,7 +36,7 @@
     },
     {
       "name": "thumbnail",
-      "type": "string",
+      "type": "image",
       "default": null,
       "description": "Thumbnail image URL. When omitted, the YouTube thumbnail for `src` is used."
     }
@@ -51,7 +51,18 @@
       "description": "Custom transcript content. Rendered below the player. Takes precedence over `children`."
     }
   ],
-  "events": null,
+  "events": [
+    {
+      "name": "playRequested",
+      "args": [
+        {
+          "name": "url",
+          "type": "string"
+        }
+      ],
+      "description": "Called when the play trigger is pressed, with the embed link to play. The native app opens it in its own session."
+    }
+  ],
   "controlled": null,
   "parts": null,
   "theme": {

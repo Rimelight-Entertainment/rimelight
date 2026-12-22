@@ -22,6 +22,10 @@ export type RLDashboardSearchButtonProps = InferThemeProps<typeof RLDashboardSea
    * Replaces the default keyboard shortcut hints.
    */
   trailingSlot?: JSX.Element;
+  /**
+   * Fires when the button is activated. The app sets the search's `open` value from it.
+   */
+  onClick?: () => void;
 };
 
 // BEGIN GENERATED from spec/components/DashboardSearchButton.json (packages/design/generate.ts). Do not edit.
@@ -44,14 +48,19 @@ export interface DashboardSearchButtonProps {
    * Keyboard shortcut hints. A `"meta"` key renders as ⌘.
    * @default null
    */
-  kbds?: string | undefined;
+  kbds?: string[] | undefined;
   /**
+   * Collapses the button to its icon.
    * @default false
    */
-  collapsed?: "true" | undefined;
+  collapsed?: boolean | undefined;
   /**
    * Replaces the default keyboard shortcut hints.
    */
   trailingSlot?: import("@solidjs/web").JSX.Element | undefined;
+  /**
+   * Fires when the button is activated. The app sets the search's `open` value from it.
+   */
+  onClick?: (() => void) | undefined;
 }
 // END GENERATED from spec/components/DashboardSearchButton.json

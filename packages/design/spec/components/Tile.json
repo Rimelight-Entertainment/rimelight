@@ -2,7 +2,7 @@
   "name": "Tile",
   "category": "navigation",
   "platforms": {
-    "web": false,
+    "web": true,
     "slint": true
   },
   "excluded": null,
@@ -43,6 +43,12 @@
       "default": ""
     }
   ],
+  "slots": [
+    {
+      "name": "children",
+      "description": "Content placed by the caller inside the tile."
+    }
+  ],
   "events": [
     {
       "name": "clicked",
@@ -52,7 +58,17 @@
   "controlled": null,
   "parts": ["FileKindTile"],
   "theme": {
-    "slots": ["root"]
+    "slots": ["root", "icon", "title", "detail", "keys"],
+    "base": {
+      "root": "flex flex-col items-start gap-2 rounded-lg border-t-4 border-tone bg-elevated p-4 text-left ring ring-inset ring-accented outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-tone cursor-pointer [border-top-color:var(--rl-tile-accent,var(--rl-border))]",
+      "icon": "size-8 text-tone",
+      "title": "text-sm font-semibold text-ink",
+      "detail": "text-xs text-muted",
+      "keys": "font-mono text-xs text-muted"
+    },
+    "variants": {},
+    "compoundVariants": [],
+    "defaultVariants": {}
   },
   "seed": {
     "slintProps": ["icon", "title", "detail", "keys", "accent"],

@@ -3,7 +3,7 @@
   "category": "overlay",
   "platforms": {
     "web": true,
-    "slint": false
+    "slint": true
   },
   "excluded": null,
   "files": {
@@ -14,7 +14,7 @@
     "slint": ["packages/ui/rimelight_ui/ui/components/slideover.slint"]
   },
   "story": "components/slideover",
-  "description": "Edge panel that slides in from one side of the window: `side` is left (default), right, top or bottom. On a phone the bottom side draws a grabber. Folds Drawer (2026-12-10). Modal family; uses the Modal parts for its regions.",
+  "description": "Edge panel that slides in from one side of the window: `side` is left (default), right, top or bottom. `size` sets the panel's width (left and right) or height (top and bottom). `title`, `description` and `actions` give the header and footer without composing the parts. On a phone the bottom side draws a grabber. Folds Drawer (2026-12-10). Modal family; uses the Modal parts for its regions.",
   "props": [
     {
       "name": "side",
@@ -22,7 +22,7 @@
         "enum": ["top", "right", "bottom", "left"]
       },
       "default": "left",
-      "description": "Edge the panel slides in from. Width or height comes from `class`."
+      "description": "Edge the panel slides in from."
     },
     {
       "name": "open",
@@ -40,7 +40,59 @@
       "name": "ariaLabel",
       "type": "string",
       "default": "",
-      "description": "Accessible name when no ModalHeader title is used."
+      "description": "Accessible name of the close control. Empty uses the shared `slideover.close` string."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "default": "",
+      "description": "Heading of the panel, shown in a ModalHeader above the children. Empty and no description draws no header."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "default": "",
+      "description": "Text under the title, in the same ModalHeader."
+    },
+    {
+      "name": "size",
+      "type": {
+        "enum": ["sm", "md", "lg"]
+      },
+      "default": "md",
+      "description": "Width of a left or right panel, or height of a top or bottom panel. Each is capped to the window."
+    },
+    {
+      "name": "actions",
+      "type": {
+        "list": "SlideoverAction"
+      },
+      "default": [],
+      "description": "Footer buttons, right-aligned after the children. Each click reports its index through `actionClicked`."
+    },
+    {
+      "name": "hostWidth",
+      "type": "length",
+      "default": 0,
+      "description": "Width of the window the panel covers. 0 uses the window size.",
+      "platforms": ["slint"],
+      "reason": "Slint window clipping: the popup covers the window, so it needs its size. The web fills the viewport."
+    },
+    {
+      "name": "hostHeight",
+      "type": "length",
+      "default": 0,
+      "description": "Height of the window the panel covers. 0 uses the window size.",
+      "platforms": ["slint"],
+      "reason": "Slint window clipping, as hostWidth."
+    },
+    {
+      "name": "childOpen",
+      "type": "bool",
+      "default": false,
+      "description": "True while an overlay opened over this panel (a row menu) is open. Android Back then goes to that overlay (`backToChild`), not to the panel.",
+      "platforms": ["slint"],
+      "reason": "Android Back is a Slint key. The web closes the topmost overlay on Escape."
     },
     {
       "name": "portal",
@@ -57,6 +109,25 @@
       "description": "Removes the panel from the DOM while closed.",
       "platforms": ["web"],
       "reason": "DOM detail."
+    }
+  ],
+  "model": [
+    {
+      "name": "SlideoverAction",
+      "fields": [
+        {
+          "name": "text",
+          "type": "string",
+          "description": "Button label."
+        },
+        {
+          "name": "variant",
+          "type": {
+            "enum": ["solid", "outline", "soft", "subtle", "ghost", "link"]
+          },
+          "description": "Button variant."
+        }
+      ]
     }
   ],
   "slots": [
@@ -86,6 +157,21 @@
       "name": "closed",
       "args": [],
       "description": "The slide-out ended."
+    },
+    {
+      "name": "actionClicked",
+      "args": [
+        {
+          "name": "index",
+          "type": "int"
+        }
+      ],
+      "description": "A footer action was pressed. `index` is its position in `actions`."
+    },
+    {
+      "name": "backToChild",
+      "args": [],
+      "description": "Android Back was pressed while `childOpen` is true. The caller closes the overlay over the panel."
     }
   ],
   "controlled": [
@@ -95,7 +181,7 @@
       "default": false
     }
   ],
-  "parts": ["ModalHeader, ModalBody, ModalFooter (shared with Modal)"],
+  "parts": ["ModalHeader", "ModalBody", "ModalFooter"],
   "theme": {
     "slots": [
       "root",
@@ -109,7 +195,8 @@
       "body",
       "footer",
       "close",
-      "closeIcon"
+      "closeIcon",
+      "actions"
     ],
     "base": {
       "root": "relative inline-block",
@@ -124,6 +211,7 @@
       "description": "text-sm text-muted leading-relaxed",
       "body": "flex flex-col flex-1 gap-2 overflow-y-auto",
       "footer": "flex flex-col sm:flex-row sm:justify-end gap-2 mt-6",
+      "actions": "flex justify-end gap-2",
       "close": [
         "absolute right-4 top-4 rounded-md p-1 opacity-70 transition-opacity hover:opacity-100 text-muted hover:text-ink",
         "focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 disabled:pointer-events-none"
@@ -144,11 +232,23 @@
         "right": {
           "content": "inset-y-0 right-0 left-auto h-full w-[80%] max-w-sm m-0 max-h-none open:slide-in-from-right closed:slide-out-to-right"
         }
+      },
+      "size": {
+        "sm": {
+          "content": "w-[60%] max-w-xs h-[40%]"
+        },
+        "md": {
+          "content": "w-[80%] max-w-sm h-[60%]"
+        },
+        "lg": {
+          "content": "w-[90%] max-w-md h-[80%]"
+        }
       }
     },
     "compoundVariants": [],
     "defaultVariants": {
-      "side": "left"
+      "side": "left",
+      "size": "md"
     }
   },
   "seed": {

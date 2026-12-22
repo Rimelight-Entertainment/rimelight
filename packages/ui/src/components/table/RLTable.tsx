@@ -1,35 +1,44 @@
 import type {
   RLTableProps,
-  WebTableColumn,
-  WebTableRow,
-  TableGroup,
   TableApi,
-  SortingState,
-  ColumnFiltersState,
-  TableColumnPinningState,
-  TableRowPinningState,
-  TablePaginationState,
-  TableVirtualizeOptions,
-  TableColumnSizingState,
-  TableColumnOrderState,
+  TableColumn,
+  TableColumnFilter,
+  TableColumnPinning,
+  TableDataRow,
   TableEditingCellState,
   TableExportOptions,
+  TableFooterContext,
+  TablePagination,
+  TableRowPinning,
+  TableSort,
+  TableCellRef,
+  TableVisibleRow,
   AnyData,
-  GroupedItem,
 } from "./table.types";
 import { RLTableTheme } from "../../themes.generated";
-import { readField } from "./table.helpers";
-import { createMemo, createSignal, For, onSettled, Show, untrack } from "solid-js";
+import { createEffect, createMemo, createSignal, For, onSettled, Show } from "solid-js";
 import { isServer, type JSX } from "@solidjs/web";
-import { RLDropdownMenuTheme } from "../../themes.generated";
 import { RLInput } from "../input/RLInput";
 import { RLDropdownMenu } from "../dropdown-menu/RLDropdownMenu";
-import type { CheckState } from "../dropdown-menu/dropdown-menu.types";
+import type { CheckState, MenuItem } from "../dropdown-menu/dropdown-menu.types";
 import { RLIcon } from "../icon/RLIcon";
 import { RLButton } from "../button/RLButton";
 import { uiT } from "../../locale";
 import { renderSlot } from "../../slot";
+import type { Entry, Item } from "./table.helpers";
 export * from "./table.types";
+
+const DEFAULT_ROW_HEIGHT = 48;
+const DEFAULT_OVERSCAN = 8;
+const DEFAULT_COLUMN_WIDTH = 150;
+const MIN_COLUMN_WIDTH = 40;
+const MAX_COLUMN_WIDTH = 2000;
+/** Indent of one tree level, in rem, on the first cell. */
+const TREE_STEP_REM = 1.5;
+
+function isRowItem<T>(item: Item<T>): item is { kind: "row"; entry: Entry<T> } {
+  return item.kind === "row";
+}
 
 function getNestedValue(obj: AnyData, key: string): any {
   if (!obj || typeof obj !== "object") return undefined;
@@ -41,736 +50,403 @@ function getNestedValue(obj: AnyData, key: string): any {
 
 // Formats a cell value as text. Objects are serialized rather than rendered as "[object Object]".
 function cellText(value: unknown): string {
+  if (value === undefined || value === null) return "";
   if (typeof value === "string") return value;
-  if (typeof value === "object" && value !== null) return JSON.stringify(value);
+  if (typeof value === "object") return JSON.stringify(value);
   return String(value);
+}
+
+function capitalize(text: string): string {
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
+/** Joins the string parts of a class value list; empty parts are dropped. */
+function cls(...parts: unknown[]): string {
+  return parts.filter((p): p is string => typeof p === "string" && p.length > 0).join(" ");
+}
+
+/** Orders two values for sorting. Nulls sort last, whatever the direction. */
+function compareValues(a: unknown, b: unknown): number {
+  if (a === b) return 0;
+  if (a === undefined || a === null) return b === undefined || b === null ? 0 : 1;
+  if (b === undefined || b === null) return -1;
+  if (typeof a === "number" && typeof b === "number") return a - b;
+  if (a instanceof Date && b instanceof Date) return a.getTime() - b.getTime();
+  const na = Number(a);
+  const nb = Number(b);
+  return !isNaN(na) && !isNaN(nb) ? na - nb : String(a).localeCompare(String(b));
+}
+
+/** The numbers of a list of values (numbers and numeric strings). */
+function numbersOf(values: unknown[]): number[] {
+  const result: number[] = [];
+  for (const v of values) {
+    const n =
+      typeof v === "number" ? v : typeof v === "string" && v.trim() !== "" ? Number(v) : NaN;
+    if (!Number.isNaN(n)) result.push(n);
+  }
+  return result;
+}
+
+function formatNumber(n: number): string {
+  return Number.isInteger(n) ? String(n) : n.toFixed(2);
+}
+
+/** The footer value of a column over its rows. `none` and empty columns have no value. */
+function aggregate(kind: string, values: unknown[]): string {
+  if (kind === "count") {
+    return String(values.filter((v) => v !== undefined && v !== null && v !== "").length);
+  }
+  const nums = numbersOf(values);
+  if (nums.length === 0) return "";
+  switch (kind) {
+    case "sum":
+      return formatNumber(nums.reduce((acc, n) => acc + n, 0));
+    case "avg":
+      return formatNumber(nums.reduce((acc, n) => acc + n, 0) / nums.length);
+    case "min":
+      return formatNumber(Math.min(...nums));
+    case "max":
+      return formatNumber(Math.max(...nums));
+    default:
+      return "";
+  }
+}
+
+/** A state the caller controls with its prop. Until the prop is set, the table keeps its own copy. */
+function controlled<V>(get: () => V | undefined, initial: V) {
+  const [internal, setInternal] = createSignal<{ v: V }>({ v: initial });
+  const value = (): V => {
+    const p = get();
+    return p !== undefined ? p : internal().v;
+  };
+  const set = (next: V) => setInternal({ v: next });
+  return [value, set] as const;
 }
 
 const OMIT_KEYS = [
   "data",
   "columns",
   "caption",
-  "meta",
+  "sorting",
+  "search",
+  "searchable",
+  "searchPlaceholder",
+  "selected",
+  "striped",
+  "bordered",
+  "hoverable",
   "sticky",
-  "virtualize",
   "loading",
   "loadingColor",
   "loadingAnimation",
   "empty",
-  "striped",
-  "bordered",
-  "hoverable",
-  "globalFilter",
-  "columnFilters",
-  "columnVisibility",
-  "columnPinning",
-  "sorting",
-  "grouping",
-  "rowPinning",
-  "rowSelection",
-  "expanded",
-  "pagination",
-  "getSubRows",
-  "getRowCanExpand",
-  "getRowId",
-  "onSelect",
-  "onHover",
-  "onContextmenu",
-  "onSortingChange",
-  "onColumnFiltersChange",
-  "onGlobalFilterChange",
-  "onColumnVisibilityChange",
-  "onColumnPinningChange",
-  "onRowSelectionChange",
-  "onUpdateExpanded",
-  "onRowPinningChange",
-  "onPaginationChange",
-  "enableColumnResizing",
-  "columnResizeMode",
-  "columnSizing",
-  "onColumnSizingChange",
-  "enableColumnReordering",
-  "columnOrder",
-  "onColumnOrderChange",
-  "enableRowReordering",
-  "onRowReorder",
+  "virtualize",
+  "rowMenu",
   "rowDraggable",
-  "rowClass",
-  "onRowDragStart",
-  "onRowDragOver",
-  "onRowDragLeave",
-  "onRowDrop",
+  "rowReordering",
+  "grouping",
+  "collapsedGroups",
+  "columnPinning",
+  "rowPinning",
+  "columnResizing",
+  "columnOrder",
+  "columnReordering",
+  "editing",
   "editingCell",
-  "onEditingCellChange",
-  "searchable",
-  "searchPlaceholder",
-  "showColumnsToggle",
   "exportable",
   "exportFilename",
-  "actions",
+  "columnVisibility",
+  "columnVisibilityMenu",
+  "columnFilters",
+  "pagination",
   "onApi",
   "toolbarSlot",
   "captionSlot",
-  "groupHeaderSlot",
-  "expandedSlot",
-  "loadingSlot",
-  "emptySlot",
   "bodyTopSlot",
   "bodyBottomSlot",
-  "cellSlot",
+  "emptySlot",
+  "loadingSlot",
+  "rowsSlot",
+  "footerSlot",
+  "visibleRows",
+  "visibleColumns",
+  "columnWidths",
+  "groupValues",
+  "groupCounts",
+  "onSelect",
+  "onUpdateSearch",
+  "onRowMenuRequested",
+  "onRowActionSelected",
+  "onExpandToggled",
+  "onRowDropped",
+  "onRowHovered",
+  "onRowDragStarted",
+  "onRowDragOver",
+  "onRowDragLeft",
+  "onColumnResized",
+  "onVisibleRangeChanged",
+  "onRowActivate",
+  "onUpdateSorting",
+  "onUpdateCollapsedGroups",
+  "onUpdateSelected",
+  "onUpdateColumnOrder",
+  "onUpdateColumnFilters",
+  "onUpdateColumnPinning",
+  "onUpdateRowPinning",
+  "onUpdatePagination",
+  "onUpdateColumnVisibility",
+  "onUpdateEditingCell",
+  "onCellEdited",
+  "onExportRequested",
+  "onContextMenu",
 ] as const;
 
-export const RLTable = <T = unknown,>(props: RLTableProps<T>): JSX.Element => {
+export const RLTable = <T extends object = TableDataRow>(props: RLTableProps<T>): JSX.Element => {
   let tableElementRef: HTMLTableElement | null = null;
   let containerRef: HTMLDivElement | null = null;
 
-  // ─── Controlled / Uncontrolled State Store ──────────────────────────────────
-  const [internalSorting, setInternalSorting] = createSignal<SortingState>(
-    untrack(() => props.sorting ?? []),
+  // ─── State: each value is the prop when set, else the table's own copy ─────
+  const [sorting, setSortingState] = controlled<TableSort[]>(() => props.sorting, []);
+  const [search, setSearchState] = controlled<string>(() => props.search, "");
+  const [selected, setSelectedState] = controlled<string[]>(() => props.selected, []);
+  const [collapsedGroups, setCollapsedGroupsState] = controlled<string[]>(
+    () => props.collapsedGroups,
+    [],
   );
-  const [internalGlobalFilter, setInternalGlobalFilter] = createSignal<string>(
-    untrack(() => props.globalFilter ?? ""),
+  const [columnOrder, setColumnOrderState] = controlled<string[]>(() => props.columnOrder, []);
+  const [hiddenColumns, setHiddenColumnsState] = controlled<string[]>(
+    () => props.columnVisibility,
+    [],
   );
-  const [internalColumnFilters, setInternalColumnFilters] = createSignal<ColumnFiltersState>(
-    untrack(() => props.columnFilters ?? []),
+  const [columnFilters, setColumnFiltersState] = controlled<TableColumnFilter[]>(
+    () => props.columnFilters,
+    [],
   );
-  const [internalColumnVisibility, setInternalColumnVisibility] = createSignal<
-    Record<string, boolean>
-  >(untrack(() => props.columnVisibility ?? {}));
-  const [internalColumnPinning, setInternalColumnPinning] = createSignal<TableColumnPinningState>(
-    untrack(() => props.columnPinning ?? {}),
+  const [columnPinning, setColumnPinningState] = controlled<TableColumnPinning>(
+    () => props.columnPinning,
+    {},
   );
-  const [internalRowSelection, setInternalRowSelection] = createSignal<Record<string, boolean>>(
-    untrack(() => props.rowSelection ?? {}),
+  const [rowPinning, setRowPinningState] = controlled<TableRowPinning>(() => props.rowPinning, {});
+  const [pagination, setPaginationState] = controlled<TablePagination | undefined>(
+    () => props.pagination,
+    undefined,
   );
-  const [internalExpanded, setInternalExpanded] = createSignal<Record<string, boolean>>(
-    untrack(() => props.expanded ?? {}),
-  );
-  const [internalRowPinning, setInternalRowPinning] = createSignal<TableRowPinningState>(
-    untrack(() => props.rowPinning ?? {}),
-  );
-  const [internalPagination, setInternalPagination] = createSignal<
-    TablePaginationState | undefined
-  >(untrack(() => props.pagination));
-  const [internalColumnSizing, setInternalColumnSizing] = createSignal<TableColumnSizingState>(
-    untrack(() => props.columnSizing ?? {}),
-  );
-  const [internalColumnOrder, setInternalColumnOrder] = createSignal<TableColumnOrderState>(
-    untrack(() => props.columnOrder ?? []),
-  );
-  const [internalEditingCell, setInternalEditingCell] = createSignal<TableEditingCellState>(
-    untrack(() => props.editingCell ?? null),
+  const paginationState = () => {
+    const page = pagination();
+    return page && { pageIndex: page.pageIndex ?? 0, pageSize: page.pageSize ?? 0 };
+  };
+  const [editingCellRef, setEditingCellRefState] = controlled<TableCellRef>(
+    () => props.editingCell,
+    {},
   );
 
-  // Drag & drop indicator states
+  // Drag state
+  const [draggedRowId, setDraggedRowId] = createSignal<string | null>(null);
+  const [dropTargetRow, setDropTargetRow] = createSignal<{
+    id: string;
+    position: "top" | "bottom";
+  } | null>(null);
   const [draggedColId, setDraggedColId] = createSignal<string | null>(null);
   const [dropTargetCol, setDropTargetCol] = createSignal<{
     id: string;
     position: "left" | "right";
   } | null>(null);
+  const [resizingColId, setResizingColId] = createSignal<string | null>(null);
+  let anchorRowId: string | null = null;
 
-  const [draggedRowIndex, setDraggedRowIndex] = createSignal<number | null>(null);
-  const [dropTargetRow, setDropTargetRow] = createSignal<{
-    id: string;
-    index: number;
-    position: "top" | "bottom";
-  } | null>(null);
+  // ─── Columns ────────────────────────────────────────────────────────────────
+  const colId = (col: TableColumn): string => col.id || col.field || "";
+  const colField = (col: TableColumn): string => col.field || col.id || "";
 
-  // Reactive state readers
-  const currentSorting = () => (props.sorting !== undefined ? props.sorting : internalSorting());
-  const currentGlobalFilter = () =>
-    props.globalFilter !== undefined ? props.globalFilter : internalGlobalFilter();
-  const currentColumnFilters = () =>
-    props.columnFilters !== undefined ? props.columnFilters : internalColumnFilters();
-  const currentColumnVisibility = () =>
-    props.columnVisibility !== undefined ? props.columnVisibility : internalColumnVisibility();
-  const currentColumnPinning = () =>
-    props.columnPinning !== undefined ? props.columnPinning : internalColumnPinning();
-  const currentRowSelection = () =>
-    props.rowSelection !== undefined ? props.rowSelection : internalRowSelection();
-  const currentExpanded = () =>
-    props.expanded !== undefined ? props.expanded : internalExpanded();
-  const currentRowPinning = () =>
-    props.rowPinning !== undefined ? props.rowPinning : internalRowPinning();
-  const currentPagination = () =>
-    props.pagination !== undefined ? props.pagination : internalPagination();
-  const currentColumnSizing = () =>
-    props.columnSizing !== undefined ? props.columnSizing : internalColumnSizing();
-  const currentColumnOrder = () =>
-    props.columnOrder !== undefined ? props.columnOrder : internalColumnOrder();
-  const currentEditingCell = () =>
-    props.editingCell !== undefined ? props.editingCell : internalEditingCell();
-
-  const updateSorting = (next: SortingState) => {
-    setInternalSorting(next);
-    props.onSortingChange?.(next);
-  };
-  const updateGlobalFilter = (val: string) => {
-    setInternalGlobalFilter(val);
-    props.onGlobalFilterChange?.(val);
-  };
-  const updateColumnFilters = (next: ColumnFiltersState) => {
-    setInternalColumnFilters(next);
-    props.onColumnFiltersChange?.(next);
-  };
-  const updateColumnVisibility = (next: Record<string, boolean>) => {
-    setInternalColumnVisibility(next);
-    props.onColumnVisibilityChange?.(next);
-  };
-  const updateRowSelection = (next: Record<string, boolean>) => {
-    setInternalRowSelection(next);
-    props.onRowSelectionChange?.(next);
-  };
-  const updateExpanded = (next: Record<string, boolean>) => {
-    setInternalExpanded(next);
-    props.onUpdateExpanded?.(next);
-  };
-  const updateColumnPinning = (next: TableColumnPinningState) => {
-    setInternalColumnPinning(next);
-    props.onColumnPinningChange?.(next);
-  };
-  const updateRowPinning = (next: TableRowPinningState) => {
-    setInternalRowPinning(next);
-    props.onRowPinningChange?.(next);
-  };
-  const updatePagination = (next: TablePaginationState) => {
-    setInternalPagination(next);
-    props.onPaginationChange?.(next);
-  };
-  const updateColumnSizing = (next: TableColumnSizingState) => {
-    setInternalColumnSizing(next);
-    props.onColumnSizingChange?.(next);
-  };
-  const updateColumnOrder = (next: TableColumnOrderState) => {
-    setInternalColumnOrder(next);
-    props.onColumnOrderChange?.(next);
-  };
-  const updateEditingCell = (next: TableEditingCellState) => {
-    setInternalEditingCell(next);
-    props.onEditingCellChange?.(next);
-  };
-
-  // ─── Column resolution & ordering ───────────────────────────────────────────
-  const rawResolvedColumns = createMemo<WebTableColumn<T>[]>(() => {
-    let cols: WebTableColumn<T>[] = [];
-    if (props.columns && props.columns.length > 0) {
-      cols = [...props.columns];
-    } else {
-      const d = props.data;
-      if (d && d.length > 0 && typeof d[0] === "object" && d[0] !== null) {
-        const firstRow = d[0] as AnyData;
-        cols = Object.keys(firstRow).map((key) => ({
-          id: key,
-          accessorKey: key,
-          header: key.charAt(0).toUpperCase() + key.slice(1),
-          enableSorting: true,
-        }));
-      }
+  const columns = createMemo<TableColumn[]>(() => {
+    if (props.columns && props.columns.length > 0) return props.columns;
+    const first = props.data?.[0];
+    if (first && typeof first === "object") {
+      return Object.keys(first).map((key) => ({
+        id: key,
+        field: key,
+        header: capitalize(key),
+        sortable: true,
+      }));
     }
-
-    // If row reordering is enabled and no dedicated reorder column exists, auto-prepend a grip column
-    if (
-      props.enableRowReordering &&
-      !cols.some((c) => c.id === "reorder" || c.id === "dragHandle")
-    ) {
-      const reorderCol: WebTableColumn<T> = {
-        id: "reorder",
-        size: 36,
-        minSize: 36,
-        maxSize: 36,
-        enableSorting: false,
-        enableHiding: false,
-        header: "",
-        cell: (ctx) => (
-          <div class={classes().reorderCell}>
-            <span
-              class={classes().dragHandle}
-              data-slot="drag-handle"
-              draggable="true"
-              onDragStart={(e) => {
-                setDraggedRowIndex(ctx.row.index);
-                e.dataTransfer?.setData("text/plain", String(ctx.row.index));
-                if (e.dataTransfer) {
-                  e.dataTransfer.effectAllowed = "move";
-                }
-              }}
-              onDragEnd={() => {
-                setDraggedRowIndex(null);
-                setDropTargetRow(null);
-              }}
-            >
-              <RLIcon name="grip-vertical" class={classes().reorderIcon} />
-            </span>
-          </div>
-        ),
-      };
-      return [reorderCol, ...cols];
-    }
-
-    // Auto-inject rowActions / actions column if defined on table props and not in columns
-    const actionsDef = props.actions;
-    if (actionsDef && !cols.some((c) => c.id === "actions")) {
-      cols.push({
-        id: "actions",
-        header: "",
-        size: 80,
-        minSize: 60,
-        enableSorting: false,
-        enableHiding: false,
-        meta: {
-          class: {
-            th: "text-right",
-            td: "text-right",
-          },
-        },
-        actions: actionsDef,
-      });
-    }
-
-    // Normalize actions column defaults
-    for (const c of cols) {
-      if (c.id === "actions" || c.actions || c.items) {
-        if (c.enableSorting === undefined) c.enableSorting = false;
-        if (c.header === undefined && c.id === "actions") c.header = "";
-        if (c.size === undefined && c.id === "actions") c.size = 60;
-        if (c.minSize === undefined && c.id === "actions") c.minSize = 60;
-        if (!c.meta?.class?.td && c.id === "actions") {
-          c.meta = {
-            ...c.meta,
-            class: {
-              ...c.meta?.class,
-              th: c.meta?.class?.th || "text-right",
-              td: c.meta?.class?.td || "text-right",
-            },
-          };
-        }
-      }
-    }
-
-    return cols;
+    return [];
   });
 
-  function getCellActions(row: WebTableRow<T>, col: WebTableColumn<T>) {
-    const actionsFn =
-      col.actions ?? col.items ?? (col.id === "actions" ? props.actions : undefined);
-    if (actionsFn) {
-      return typeof actionsFn === "function" ? actionsFn(row) : actionsFn;
-    }
-    return undefined;
-  }
+  const findColumn = (id: string): TableColumn | undefined =>
+    columns().find((c) => colId(c) === id);
 
-  const actionsDropdownMenuClasses = createMemo(() => RLDropdownMenuTheme({ size: "xs" }));
-
-  const renderActionsTrigger = () => {
-    const dmClasses = actionsDropdownMenuClasses();
-    return (
-      <div class={classes().actionsCell}>
-        <div class={dmClasses.root} data-slot="root" data-dropdown-menu>
-          <RLButton
-            type="button"
-            variant="ghost"
-            color="neutral"
-            class={[dmClasses.trigger, classes().actionsTrigger].join(" ")}
-            data-slot="trigger"
-            data-dropdown-trigger
-          >
-            <RLIcon name="ellipsis-vertical" class={classes().actionsIcon} />
-          </RLButton>
-        </div>
-      </div>
-    );
-  };
-
-  function renderCellContent(
-    row: WebTableRow<T>,
-    col: WebTableColumn<T>,
-    cellValue: () => any,
-    isEditing: () => boolean,
-    setEditing: (e: boolean) => void,
-  ) {
-    const actions = getCellActions(row, col);
-    if (Array.isArray(actions) && actions.length > 0) {
-      return renderActionsTrigger();
-    }
-    if (typeof col.cell === "function") {
-      const rendered = col.cell({
-        row,
-        value: cellValue(),
-        editing: isEditing(),
-        renderValue: cellValue,
-        setEditing,
-        column: col,
-        table: tableApi,
-      });
-      if (Array.isArray(rendered) && rendered.length > 0) {
-        return renderActionsTrigger();
-      }
-      return rendered;
-    }
-    const cellSlot = slots.cellSlot();
-    if (typeof cellSlot === "function") {
-      return cellSlot({ row, column: col, value: cellValue(), table: tableApi });
-    }
-    return cellValue() !== undefined && cellValue() !== null ? String(cellValue()) : "—";
-  }
-
-  const resolvedColumns = (): WebTableColumn<T>[] => {
-    const raw = rawResolvedColumns();
-    const order = currentColumnOrder();
-    if (!order || order.length === 0) return raw;
-
-    const ordered: WebTableColumn<T>[] = [];
-    const rawMap = new Map<string, WebTableColumn<T>>();
-    for (const col of raw) {
-      const id = String(col.id || col.accessorKey || "");
-      rawMap.set(id, col);
-    }
-
+  /** Columns in display order: `columnOrder` first, the rest in definition order. */
+  const orderedColumns = createMemo<TableColumn[]>(() => {
+    const cols = columns();
+    const order = columnOrder();
+    if (order.length === 0) return cols;
+    const byId = new Map<string, TableColumn>(cols.map((c) => [colId(c), c]));
+    const result: TableColumn[] = [];
     for (const id of order) {
-      const col = rawMap.get(id);
+      const col = byId.get(id);
       if (col) {
-        ordered.push(col);
-        rawMap.delete(id);
+        result.push(col);
+        byId.delete(id);
       }
     }
-    // Append any columns not explicitly in order
-    for (const remaining of rawMap.values()) {
-      ordered.push(remaining);
-    }
-    return ordered;
-  };
+    for (const col of byId.values()) result.push(col);
+    return result;
+  });
+
+  const orderedColumnIds = (): string[] => orderedColumns().map(colId);
 
   const visibleColumns = createMemo(() => {
-    const visibility = currentColumnVisibility();
-    return resolvedColumns().filter((col) => {
-      const id = (col.id || col.accessorKey || "") as string;
-      if (!id) return true;
-      if (col.enableHiding === false) return true;
-      return visibility[id] !== false;
-    });
+    const hidden = new Set(hiddenColumns());
+    return orderedColumns().filter((col) => !hidden.has(colId(col)));
   });
 
-  // ─── Column Resizing Handler ────────────────────────────────────────────────
-  const [resizingColId, setResizingColId] = createSignal<string | null>(null);
-
-  const startResize = (
-    e: PointerEvent,
-    colId: string,
-    minSize?: number | string,
-    maxSize?: number | string,
-  ) => {
-    e.preventDefault();
-    e.stopPropagation();
-    const startX = e.clientX;
-    const thElement = (e.target as HTMLElement).closest("th");
-    const initialWidth = currentColumnSizing()[colId] ?? thElement?.offsetWidth ?? 150;
-    const minW = typeof minSize === "number" ? minSize : 40;
-    const maxW = typeof maxSize === "number" ? maxSize : 2000;
-    setResizingColId(colId);
-
-    let liveWidth = initialWidth;
-
-    const onPointerMove = (moveEv: PointerEvent) => {
-      const deltaX = moveEv.clientX - startX;
-      liveWidth = Math.max(minW, Math.min(maxW, initialWidth + deltaX));
-      if (props.columnResizeMode !== "onEnd") {
-        updateColumnSizing({
-          ...currentColumnSizing(),
-          [colId]: liveWidth,
-        });
-      }
-    };
-
-    const onPointerUp = () => {
-      if (props.columnResizeMode === "onEnd") {
-        updateColumnSizing({
-          ...currentColumnSizing(),
-          [colId]: liveWidth,
-        });
-      }
-      setResizingColId(null);
-      window.removeEventListener("pointermove", onPointerMove);
-      window.removeEventListener("pointerup", onPointerUp);
-    };
-
-    window.addEventListener("pointermove", onPointerMove);
-    window.addEventListener("pointerup", onPointerUp);
+  const pinWidth = (id: string): number => {
+    const col = findColumn(id);
+    return col && col.width && col.width > 0 ? col.width : DEFAULT_COLUMN_WIDTH;
   };
 
-  // ─── Row Hierarchy Building ──────────────────────────────────────────────────
-  const getAllRowDescendants = (row: WebTableRow<T>): WebTableRow<T>[] => {
-    if (!row.subRows || row.subRows.length === 0) return [];
-    const res: WebTableRow<T>[] = [];
-    for (const child of row.subRows) {
-      res.push(child);
-      res.push(...getAllRowDescendants(child));
+  const columnOffsets = createMemo(() => {
+    const pin = columnPinning();
+    const left: Record<string, number> = {};
+    const right: Record<string, number> = {};
+    let offset = 0;
+    for (const id of pin.left ?? []) {
+      left[id] = offset;
+      offset += pinWidth(id);
     }
-    return res;
-  };
-
-  const getAllFlatRows = (rows: WebTableRow<T>[]): WebTableRow<T>[] => {
-    const flat: WebTableRow<T>[] = [];
-    for (const r of rows) {
-      flat.push(r);
-      if (r.subRows && r.subRows.length > 0) {
-        flat.push(...getAllFlatRows(r.subRows));
-      }
+    offset = 0;
+    for (const id of [...(pin.right ?? [])].reverse()) {
+      right[id] = offset;
+      offset += pinWidth(id);
     }
-    return flat;
+    return { left, right };
+  });
+
+  // ─── Rows ───────────────────────────────────────────────────────────────────
+  const rowIdOf = (row: T, index: number): string => {
+    const id = (row as TableDataRow).id;
+    return id !== undefined && id !== null && id !== "" ? String(id) : String(index);
   };
 
-  const buildRowTree = (rawItems: T[], parentDepth = 0): WebTableRow<T>[] => {
-    return rawItems.map((item, idx) => {
-      const rawId = readField(item, "id");
-      const rId = props.getRowId
-        ? props.getRowId(item, idx)
-        : rawId !== undefined
-          ? cellText(rawId)
-          : String(idx);
+  const entries = createMemo<Entry<T>[]>(() =>
+    (props.data ?? []).map((row, index) => ({
+      id: rowIdOf(row, index),
+      index,
+      row: row as TableDataRow & T,
+    })),
+  );
 
-      let subRowsList: WebTableRow<T>[] | undefined = undefined;
-      if (props.getSubRows) {
-        const children = props.getSubRows(item, idx);
-        if (children && children.length > 0) {
-          subRowsList = buildRowTree(children, parentDepth + 1);
-        }
-      } else {
-        const children = readField(item, "children");
-        if (Array.isArray(children) && children.length > 0) {
-          subRowsList = buildRowTree(children, parentDepth + 1);
-        }
-      }
-
-      const rowObj: WebTableRow<T> = {
-        id: rId,
-        original: item,
-        index: idx,
-        depth: parentDepth,
-        getValue: (key: string) => {
-          const colDef = resolvedColumns().find((c) => (c.id || c.accessorKey) === key);
-          if (colDef && typeof colDef.accessorFn === "function") {
-            return colDef.accessorFn(item);
-          }
-          return getNestedValue(item as AnyData, key);
-        },
-        getIsSelected: () => {
-          const sel = currentRowSelection();
-          if (subRowsList && subRowsList.length > 0) {
-            const descendants = getAllRowDescendants(rowObj);
-            if (descendants.length > 0) {
-              return descendants.every((d) => !!sel[d.id]);
-            }
-          }
-          return !!sel[rId];
-        },
-        getIsSomeSelected: () => {
-          if (!subRowsList || subRowsList.length === 0) return false;
-          const sel = currentRowSelection();
-          const descendants = getAllRowDescendants(rowObj);
-          if (descendants.length === 0) return false;
-          const count = descendants.filter((d) => !!sel[d.id]).length;
-          return count > 0 && count < descendants.length;
-        },
-        toggleSelected: (val?: boolean) => {
-          const isCurrentlySelected = rowObj.getIsSelected();
-          const nextVal = val !== undefined ? val : !isCurrentlySelected;
-          const nextMap = { ...currentRowSelection(), [rId]: nextVal };
-          if (subRowsList) {
-            const descendants = getAllRowDescendants(rowObj);
-            for (const d of descendants) {
-              nextMap[d.id] = nextVal;
-            }
-          }
-          updateRowSelection(nextMap);
-        },
-        getIsExpanded: () => !!currentExpanded()[rId],
-        toggleExpanded: (val?: boolean) => {
-          const nextVal = val !== undefined ? val : !currentExpanded()[rId];
-          updateExpanded({ ...currentExpanded(), [rId]: nextVal });
-        },
-        getToggleExpandedHandler: () => (e?: Event) => {
-          e?.stopPropagation?.();
-          rowObj.toggleExpanded();
-        },
-        getToggleSelectedHandler: () => (e?: Event) => {
-          e?.stopPropagation?.();
-          rowObj.toggleSelected();
-        },
-        getIsPinned: () => {
-          const pin = currentRowPinning();
-          if (pin.top?.includes(rId)) return "top";
-          if (pin.bottom?.includes(rId)) return "bottom";
-          return false;
-        },
-        pin: (position: boolean | "top" | "bottom") => {
-          const current = currentRowPinning();
-          const nextTop = (current.top || []).filter((id) => id !== rId);
-          const nextBottom = (current.bottom || []).filter((id) => id !== rId);
-          if (position === "top") nextTop.push(rId);
-          else if (position === "bottom") nextBottom.push(rId);
-          updateRowPinning({ top: nextTop, bottom: nextBottom });
-        },
-        getIsGrouped: () => false,
-        getCanExpand: () => {
-          if (typeof props.getRowCanExpand === "function") {
-            return props.getRowCanExpand(rowObj);
-          }
-          return !!(subRowsList && subRowsList.length > 0);
-        },
-        ...(subRowsList ? { subRows: subRowsList } : {}),
-      };
-      return rowObj;
-    });
-  };
-
-  // ─── Filter pipeline ─────────────────────────────────────────────────────────
-  const filteredRows = createMemo(() => {
-    let rows = buildRowTree(props.data ?? []);
-    const q = currentGlobalFilter().toLowerCase().trim();
+  /** Rows after the filter field and the column filters. */
+  const filteredEntries = createMemo(() => {
+    let list = entries();
+    const q = search().toLowerCase().trim();
     if (q) {
-      rows = rows.filter((r) => {
-        if (typeof r.original !== "object" || !r.original) {
-          return String(r.original).toLowerCase().includes(q);
-        }
-        return (
-          Object.values(r.original as AnyData).some((val) =>
-            String(val ?? "")
-              .toLowerCase()
-              .includes(q),
-          ) ||
-          resolvedColumns().some((col) => {
-            const v = col.accessorFn
-              ? col.accessorFn(r.original)
-              : r.getValue((col.id || col.accessorKey || "") as string);
-            return String(v ?? "")
-              .toLowerCase()
-              .includes(q);
-          })
-        );
-      });
-    }
-
-    const colFilters = currentColumnFilters();
-    if (colFilters && colFilters.length > 0) {
-      for (const filter of colFilters) {
-        if (
-          !filter.id ||
-          filter.value === undefined ||
-          filter.value === null ||
-          filter.value === ""
-        )
-          continue;
-        const fVal = String(filter.value).toLowerCase();
-        rows = rows.filter((r) =>
-          String(r.getValue(filter.id) ?? "")
+      list = list.filter((e) =>
+        Object.values(e.row as AnyData).some((val) =>
+          String(val ?? "")
             .toLowerCase()
-            .includes(fVal),
-        );
-      }
+            .includes(q),
+        ),
+      );
     }
-    return rows;
+    for (const filter of columnFilters()) {
+      const value = (filter.value ?? "").toLowerCase();
+      if (!filter.column || !value) continue;
+      const col = findColumn(filter.column);
+      const field = col ? colField(col) : filter.column;
+      list = list.filter((e) =>
+        cellText(getNestedValue(e.row as AnyData, field))
+          .toLowerCase()
+          .includes(value),
+      );
+    }
+    return list;
   });
 
-  // ─── Sort pipeline ───────────────────────────────────────────────────────────
-  const sortedRows = createMemo(() => {
-    const sorts = currentSorting();
-    if (!sorts || sorts.length === 0) return filteredRows();
-
-    return [...filteredRows()].sort((a, b) => {
-      for (const { id, desc } of sorts) {
-        const valA = a.getValue(id);
-        const valB = b.getValue(id);
-        if (valA === valB) continue;
-        if (valA === undefined || valA === null) return 1;
-        if (valB === undefined || valB === null) return -1;
-        let cmp: number;
-        if (typeof valA === "number" && typeof valB === "number") {
-          cmp = valA - valB;
-        } else if (valA instanceof Date && valB instanceof Date) {
-          cmp = valA.getTime() - valB.getTime();
-        } else {
-          const numA = Number(valA);
-          const numB = Number(valB);
-          if (!isNaN(numA) && !isNaN(numB)) {
-            cmp = numA - numB;
-          } else {
-            cmp = String(valA).localeCompare(String(valB));
-          }
-        }
+  /** Rows sorted by every sort key in priority order. */
+  const sortedEntries = createMemo(() => {
+    const all = filteredEntries();
+    const specs = sorting()
+      .filter((s) => !!s.column)
+      .map((s) => {
+        const col = findColumn(s.column ?? "");
+        return { field: col ? colField(col) : (s.column ?? ""), desc: !!s.descending };
+      });
+    if (specs.length === 0) return all;
+    return [...all].sort((a, b) => {
+      for (const { field, desc } of specs) {
+        const valA = getNestedValue(a.row as AnyData, field);
+        const valB = getNestedValue(b.row as AnyData, field);
+        const cmp = compareValues(valA, valB);
+        if (cmp === 0) continue;
+        // Nulls sort last whatever the direction.
+        if (valA === undefined || valA === null || valB === undefined || valB === null) return cmp;
         return desc ? -cmp : cmp;
       }
       return 0;
     });
   });
 
-  // ─── Multi-level Grouping pipeline ──────────────────────────────────────────
-  function groupRowsRecursively(
-    rows: WebTableRow<T>[],
+  // ─── Grouping: one level per `grouping` id, nested by depth ─────────────────
+  // A collapsed group keeps its header (with its full row count) and hides its rows and sub-groups.
+  function groupEntries(
+    list: Entry<T>[],
     groupCols: string[],
+    collapsed: string[],
     depth = 0,
     parentPath = "",
-  ): GroupedItem[] {
-    if (depth >= groupCols.length || rows.length === 0) {
-      return rows.map((r) => ({ type: "row", row: r }));
+  ): Item<T>[] {
+    const colKey = groupCols[depth];
+    if (colKey === undefined || list.length === 0) {
+      return list.map((entry): Item<T> => ({ kind: "row", entry }));
     }
-
-    const colId = groupCols[depth] ?? "";
-    const groupMap = new Map<string, WebTableRow<T>[]>();
-    const groupOrder: string[] = [];
-
-    for (const row of rows) {
-      const val = String(row.getValue(colId) ?? "");
-      if (!groupMap.has(val)) {
-        groupMap.set(val, []);
-        groupOrder.push(val);
-      }
-      row.groupingColumnId = colId;
-      row.groupingValue = val;
-      groupMap.get(val)?.push(row);
+    const col = findColumn(colKey);
+    const field = col ? colField(col) : colKey;
+    const groupMap = new Map<string, Entry<T>[]>();
+    for (const entry of list) {
+      const val = cellText(getNestedValue(entry.row as AnyData, field));
+      const bucket = groupMap.get(val);
+      if (bucket) bucket.push(entry);
+      else groupMap.set(val, [entry]);
     }
-
-    const result: GroupedItem[] = [];
-    for (const val of groupOrder) {
-      const subRows = groupMap.get(val) ?? [];
-      const groupId = `group-${parentPath}${colId}-${val}`;
-      const group: TableGroup<T> = {
-        id: groupId,
-        columnId: colId,
-        value: val,
+    const result: Item<T>[] = [];
+    for (const [val, subEntries] of groupMap) {
+      const groupId = `group-${parentPath}${colKey}-${val}`;
+      result.push({
+        kind: "group",
+        group: { columnId: colKey, value: val, depth, count: subEntries.length },
         depth,
-        rows: subRows,
-      };
-      result.push({ type: "group", group, depth });
-      result.push(...groupRowsRecursively(subRows, groupCols, depth + 1, `${groupId}/`));
+        members: subEntries.map((e) => e.row),
+      });
+      if (!collapsed.includes(val)) {
+        result.push(...groupEntries(subEntries, groupCols, collapsed, depth + 1, `${groupId}/`));
+      }
     }
     return result;
   }
 
-  const groupedItems = createMemo<GroupedItem[]>(() => {
-    const sRows = sortedRows();
-    const grp = props.grouping;
-    if (!grp || grp.length === 0) {
-      return sRows.map((r) => ({ type: "row", row: r }));
-    }
-    return groupRowsRecursively(sRows, grp, 0, "");
+  const groupedItems = createMemo<Item<T>[]>(() => {
+    const sorted = sortedEntries();
+    const grp = props.grouping ?? [];
+    if (grp.length === 0) return sorted.map((entry): Item<T> => ({ kind: "row", entry }));
+    return groupEntries(sorted, grp, collapsedGroups());
   });
 
-  // ─── Row Pinning ─────────────────────────────────────────────────────────────
-  const pinnedItems = createMemo<GroupedItem[]>(() => {
+  // ─── Row pinning ────────────────────────────────────────────────────────────
+  const pinnedItems = createMemo<Item<T>[]>(() => {
     const items = groupedItems();
-    const pin = currentRowPinning();
+    const pin = rowPinning();
     if ((!pin.top || pin.top.length === 0) && (!pin.bottom || pin.bottom.length === 0)) {
       return items;
     }
-
-    const topItems: GroupedItem[] = [];
-    const midItems: GroupedItem[] = [];
-    const botItems: GroupedItem[] = [];
-
+    const topItems: Item<T>[] = [];
+    const midItems: Item<T>[] = [];
+    const botItems: Item<T>[] = [];
     for (const item of items) {
-      if (item.type === "row") {
-        if (pin.top?.includes(item.row.id)) topItems.push(item);
-        else if (pin.bottom?.includes(item.row.id)) botItems.push(item);
+      if (isRowItem(item)) {
+        if (pin.top?.includes(item.entry.id)) topItems.push(item);
+        else if (pin.bottom?.includes(item.entry.id)) botItems.push(item);
         else midItems.push(item);
       } else {
         midItems.push(item);
@@ -779,397 +455,440 @@ export const RLTable = <T = unknown,>(props: RLTableProps<T>): JSX.Element => {
     return [...topItems, ...midItems, ...botItems];
   });
 
-  // ─── Pagination ──────────────────────────────────────────────────────────────
-  const paginatedItems = createMemo<GroupedItem[]>(() => {
+  // ─── Pagination: a page size of 0 (or unset) shows every row ────────────────
+  const paginatedItems = createMemo<Item<T>[]>(() => {
     const items = pinnedItems();
-    const pag = currentPagination();
-    if (!pag) return items;
-
-    const { pageIndex, pageSize } = pag;
-    const rowItems = items.filter((i) => i.type === "row") as {
-      type: "row";
-      row: WebTableRow<T>;
-    }[];
+    const pag = pagination();
+    const pageSize = pag?.pageSize ?? 0;
+    if (!pag || pageSize <= 0) return items;
+    const rowItems = items.filter(isRowItem);
+    const lastPage = Math.max(0, Math.ceil(rowItems.length / pageSize) - 1);
+    const pageIndex = Math.min(Math.max(0, pag.pageIndex ?? 0), lastPage);
     const pageRows = rowItems.slice(pageIndex * pageSize, (pageIndex + 1) * pageSize);
-    const pageRowIds = new Set(pageRows.map((i) => i.row.id));
-
-    if (props.grouping && props.grouping.length > 0) {
-      const result: GroupedItem[] = [];
-      for (const item of items) {
-        if (item.type === "group") {
-          if (item.group.rows.some((r: WebTableRow<T>) => pageRowIds.has(r.id))) result.push(item);
-        } else if (pageRowIds.has(item.row.id)) {
-          result.push(item);
-        }
-      }
-      return result;
+    if ((props.grouping ?? []).length > 0) {
+      const pageObjects = new Set<TableDataRow & T>(pageRows.map((i) => i.entry.row));
+      return items.filter((item) =>
+        item.kind === "group"
+          ? item.members.some((r) => pageObjects.has(r))
+          : pageObjects.has(item.entry.row),
+      );
     }
     return pageRows;
   });
 
-  // ─── Virtualization Windowing ────────────────────────────────────────────────
+  /** Row ids in the order they are on the page, for shift-click ranges. */
+  const pageRowIds = (): string[] =>
+    paginatedItems()
+      .filter(isRowItem)
+      .map((i) => i.entry.id);
+
+  /** Every drawn item in display order, for the `rows` slot: the paged rows and group headers, not virtualized. */
+  const visibleRows = createMemo<TableVisibleRow<T>[]>(() =>
+    paginatedItems().map((item): TableVisibleRow<T> =>
+      item.kind === "row"
+        ? {
+            kind: "row",
+            id: item.entry.id,
+            index: item.entry.index,
+            depth: item.entry.row.depth ?? 0,
+            row: item.entry.row as T,
+          }
+        : {
+            kind: "group",
+            depth: item.depth,
+            collapsed: collapsedGroups().includes(item.group.value ?? ""),
+            group: item.group,
+          },
+    ),
+  );
+
+  // ─── Virtualization ─────────────────────────────────────────────────────────
   const [scrollTop, setScrollTop] = createSignal(0);
-  const isVirtual = () => !!props.virtualize;
-  const virtualOpts = (): TableVirtualizeOptions =>
-    typeof props.virtualize === "object" ? props.virtualize : {};
-
-  const estimateRowHeight = () => {
-    const opt = virtualOpts().estimateSize;
-    if (typeof opt === "number") return opt;
-    return 48;
-  };
-
-  const overscan = () => virtualOpts().overscan ?? 8;
 
   const virtualizedView = createMemo(() => {
     const items = paginatedItems();
-    if (!isVirtual()) {
-      return {
-        items,
-        padTop: 0,
-        padBottom: 0,
-        startIndex: 0,
-      };
-    }
-
-    const rowH = estimateRowHeight();
-    const scrollPos = scrollTop();
+    if (!props.virtualize) return { items, padTop: 0, padBottom: 0, startIndex: 0 };
+    const rowH = DEFAULT_ROW_HEIGHT;
     const containerHeight = containerRef?.clientHeight || 400;
     const totalCount = items.length;
-
-    const rawStart = Math.floor(scrollPos / rowH);
-    const startIndex = Math.max(0, rawStart - overscan());
-    const visibleCount = Math.ceil(containerHeight / rowH) + overscan() * 2;
+    const startIndex = Math.max(0, Math.floor(scrollTop() / rowH) - DEFAULT_OVERSCAN);
+    const visibleCount = Math.ceil(containerHeight / rowH) + DEFAULT_OVERSCAN * 2;
     const endIndex = Math.min(totalCount, startIndex + visibleCount);
-
-    const padTop = startIndex * rowH;
-    const padBottom = Math.max(0, (totalCount - endIndex) * rowH);
-    const sliced = items.slice(startIndex, endIndex);
-
     return {
-      items: sliced,
-      padTop,
-      padBottom,
+      items: items.slice(startIndex, endIndex),
+      padTop: startIndex * rowH,
+      padBottom: Math.max(0, (totalCount - endIndex) * rowH),
       startIndex,
     };
   });
+
+  createEffect(
+    () => (props.virtualize ? virtualizedView() : undefined),
+    (view) => {
+      if (!view) return;
+      if (view.items.length === 0) props.onVisibleRangeChanged?.(0, -1);
+      else props.onVisibleRangeChanged?.(view.startIndex, view.startIndex + view.items.length - 1);
+    },
+  );
 
   // Unconditional on purpose. Solid's server onSettled only reserves a hydration child id
   // (it never runs the callback), and the client onSettled also reserves one. Calling it
   // only on the client desyncs ids and causes "Hydration key miss" after the table root.
   onSettled(() => {
-    if (isVirtual()) {
-      const scrollEl = virtualOpts().getScrollElement?.() || containerRef;
-      if (scrollEl) {
-        const handleScroll = () => setScrollTop(scrollEl.scrollTop);
-        scrollEl.addEventListener("scroll", handleScroll, { passive: true });
-        return () => scrollEl.removeEventListener("scroll", handleScroll);
-      }
+    if (props.virtualize && containerRef) {
+      const scrollEl = containerRef;
+      const handleScroll = () => setScrollTop(scrollEl.scrollTop);
+      scrollEl.addEventListener("scroll", handleScroll, { passive: true });
+      return () => scrollEl.removeEventListener("scroll", handleScroll);
     }
     return undefined;
   });
 
-  // ─── Column offsets ──────────────────────────────────────────────────────────
-  const getColSizeNumber = (col: WebTableColumn<T>): number => {
-    const colId = String(col.id || col.accessorKey || "");
-    const sized = currentColumnSizing()[colId];
-    if (typeof sized === "number") return sized;
-    if (typeof col.size === "number") return col.size;
-    return 150;
+  // ─── Sorting, selection, search, filters ────────────────────────────────────
+  // A click on a group header collapses or expands that group (its value is the key), and reports the new list.
+  const toggleGroup = (value: string) => {
+    const current = collapsedGroups();
+    const next = current.includes(value) ? current.filter((v) => v !== value) : [...current, value];
+    setCollapsedGroupsState(next);
+    props.onUpdateCollapsedGroups?.(next);
   };
 
-  const columnOffsets = createMemo(() => {
-    const cols = resolvedColumns();
-    const pin = currentColumnPinning();
-    const left: Record<string, number> = {};
-    const right: Record<string, number> = {};
+  const setSorting = (next: TableSort[]) => {
+    setSortingState(next);
+    props.onUpdateSorting?.(next);
+  };
 
-    if (pin.left && pin.left.length > 0) {
-      let offset = 0;
-      for (const colId of pin.left) {
-        left[colId] = offset;
-        const col = cols.find((c) => (c.id || c.accessorKey) === colId);
-        offset += col ? getColSizeNumber(col) : 150;
-      }
-    }
-
-    if (pin.right && pin.right.length > 0) {
-      let offset = 0;
-      for (const colId of [...pin.right].reverse()) {
-        right[colId] = offset;
-        const col = cols.find((c) => (c.id || c.accessorKey) === colId);
-        offset += col ? getColSizeNumber(col) : 150;
-      }
-    }
-
-    return { left, right };
-  });
-
-  const toggleSort = (colId: string, isMulti = false) => {
-    const current = currentSorting();
-    const existing = current.find((s) => s.id === colId);
-
-    let next: SortingState;
+  /** Header click: none → ascending → descending → none. Shift adds or advances a key. */
+  const toggleSort = (id: string, multi: boolean) => {
+    const current = sorting();
+    const existing = current.find((s) => s.column === id);
+    let next: TableSort[];
     if (!existing) {
-      const newItem = { id: colId, desc: false };
-      next = isMulti ? [...current, newItem] : [newItem];
-    } else if (!existing.desc) {
-      const updated = { id: colId, desc: true };
-      next = isMulti ? current.map((s) => (s.id === colId ? updated : s)) : [updated];
+      const item: TableSort = { column: id, descending: false };
+      next = multi ? [...current, item] : [item];
+    } else if (!existing.descending) {
+      const item: TableSort = { column: id, descending: true };
+      next = multi ? current.map((s) => (s.column === id ? item : s)) : [item];
     } else {
-      next = isMulti ? current.filter((s) => s.id !== colId) : [];
+      next = multi ? current.filter((s) => s.column !== id) : [];
     }
-    updateSorting(next);
+    setSorting(next);
   };
 
-  // ─── Expose TableApi ─────────────────────────────────────────────────────────
-  const getPageRows = () => {
-    return paginatedItems()
-      .filter((i) => i.type === "row")
-      .map((i) => (i as { type: "row"; row: WebTableRow<T> }).row);
+  const setSelection = (ids: string[]) => {
+    setSelectedState(ids);
+    props.onUpdateSelected?.(ids);
   };
 
+  /** Ids of the rows under a tree row: the following rows with a greater depth. */
+  const descendantIds = (entry: Entry<T>): string[] => {
+    const all = entries();
+    const depth = entry.row.depth ?? 0;
+    const ids: string[] = [];
+    for (let i = entry.index + 1; i < all.length; i++) {
+      const next = all[i];
+      if (!next || (next.row.depth ?? 0) <= depth) break;
+      ids.push(next.id);
+    }
+    return ids;
+  };
+
+  const pickRow = (
+    entry: Entry<T>,
+    e: { shiftKey: boolean; ctrlKey: boolean; metaKey: boolean },
+  ) => {
+    if (entry.row.disabled) return;
+    const shift = e.shiftKey;
+    const ctrl = e.ctrlKey || e.metaKey;
+    props.onSelect?.(entry.id, shift, ctrl);
+
+    const current = selected();
+    const family = [entry.id, ...descendantIds(entry)];
+    let next: string[];
+    if (shift && anchorRowId !== null) {
+      const ids = pageRowIds();
+      const from = ids.indexOf(anchorRowId);
+      const to = ids.indexOf(entry.id);
+      const range =
+        from === -1 || to === -1 ? family : ids.slice(Math.min(from, to), Math.max(from, to) + 1);
+      next = ctrl ? [...new Set([...current, ...range])] : range;
+    } else if (ctrl) {
+      next = current.includes(entry.id)
+        ? current.filter((id) => !family.includes(id))
+        : [...new Set([...current, ...family])];
+    } else {
+      next = family;
+    }
+    anchorRowId = entry.id;
+    setSelection(next);
+  };
+
+  const setSearch = (value: string) => {
+    setSearchState(value);
+    props.onUpdateSearch?.(value);
+  };
+
+  const setColumnFilter = (column: string, value: string) => {
+    const rest = columnFilters().filter((f) => f.column !== column);
+    const next = value ? [...rest, { column, value }] : rest;
+    setColumnFiltersState(next);
+    props.onUpdateColumnFilters?.(next);
+  };
+
+  // ─── Visibility, pinning, order, sizing, pagination ─────────────────────────
+  const setColumnVisibility = (id: string, visible: boolean) => {
+    if (findColumn(id)?.hideable === false) return;
+    const hidden = new Set(hiddenColumns());
+    if (visible) hidden.delete(id);
+    else hidden.add(id);
+    const next = [...hidden];
+    setHiddenColumnsState(next);
+    props.onUpdateColumnVisibility?.(next);
+  };
+
+  const setColumnPinning = (pinning: TableColumnPinning) => {
+    const pinnable = (ids?: string[]) =>
+      (ids ?? []).filter((id) => findColumn(id)?.pinnable !== false);
+    const next: TableColumnPinning = {
+      left: pinnable(pinning.left),
+      right: pinnable(pinning.right),
+    };
+    setColumnPinningState(next);
+    props.onUpdateColumnPinning?.(next);
+  };
+
+  const setRowPinning = (pinning: TableRowPinning) => {
+    setRowPinningState(pinning);
+    props.onUpdateRowPinning?.(pinning);
+  };
+
+  const setColumnOrder = (order: string[]) => {
+    setColumnOrderState(order);
+    props.onUpdateColumnOrder?.(order);
+  };
+
+  const setPagination = (next: TablePagination | undefined) => {
+    setPaginationState(next);
+    props.onUpdatePagination?.(next ?? { pageIndex: 0, pageSize: 0 });
+  };
+
+  // ─── Editing ────────────────────────────────────────────────────────────────
+  const editingCell = (): TableEditingCellState => {
+    const ref = editingCellRef();
+    return ref.rowId ? { rowId: ref.rowId, columnId: ref.columnId ?? "" } : null;
+  };
+
+  const setEditingCell = (cell: TableEditingCellState) => {
+    const ref: TableCellRef = cell
+      ? { rowId: cell.rowId, columnId: cell.columnId }
+      : { rowId: "", columnId: "" };
+    setEditingCellRefState(ref);
+    props.onUpdateEditingCell?.(ref);
+  };
+
+  const setCellEditing = (rowId: string, columnId: string, editing: boolean) => {
+    if (!props.editing) return;
+    setEditingCell(editing ? { rowId, columnId } : null);
+  };
+
+  const commitEdit = (rowId: string, columnId: string, text: string) => {
+    props.onCellEdited?.(rowId, columnId, text);
+    setCellEditing(rowId, columnId, false);
+  };
+
+  // ─── Column resizing ────────────────────────────────────────────────────────
+  const startResize = (e: PointerEvent, col: TableColumn) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const id = colId(col);
+    const startX = e.clientX;
+    const thElement = (e.target as HTMLElement).closest("th");
+    const initialWidth =
+      col.width && col.width > 0 ? col.width : (thElement?.offsetWidth ?? DEFAULT_COLUMN_WIDTH);
+    const min = col.minWidth && col.minWidth > 0 ? col.minWidth : MIN_COLUMN_WIDTH;
+    const max = col.maxWidth && col.maxWidth > 0 ? col.maxWidth : MAX_COLUMN_WIDTH;
+    setResizingColId(id);
+
+    const onPointerMove = (moveEv: PointerEvent) => {
+      const width = Math.max(min, Math.min(max, initialWidth + (moveEv.clientX - startX)));
+      props.onColumnResized?.(id, width);
+    };
+    const onPointerUp = () => {
+      setResizingColId(null);
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerup", onPointerUp);
+    };
+    window.addEventListener("pointermove", onPointerMove);
+    window.addEventListener("pointerup", onPointerUp);
+  };
+
+  // ─── Export ─────────────────────────────────────────────────────────────────
+  const exportColumns = (options?: TableExportOptions) =>
+    visibleColumns().filter((col) => {
+      if (options?.columns && options.columns.length > 0)
+        return options.columns.includes(colId(col));
+      return true;
+    });
+
+  const exportRows = (options?: TableExportOptions): T[] => {
+    const ids = new Set(selected());
+    return sortedEntries()
+      .filter((e) => !options?.selectedOnly || ids.has(e.id))
+      .map((e) => e.row as T);
+  };
+
+  const download = (content: string, type: string, filename: string, ext: string) => {
+    if (isServer) return;
+    const blob = new Blob([content], { type });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = filename.endsWith(ext) ? filename : `${filename}${ext}`;
+    link.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const exportToCsv = (options?: TableExportOptions): string => {
+    const cols = exportColumns(options);
+    const escapeCsv = (val: unknown): string => {
+      const str = cellText(val);
+      if (str.includes(",") || str.includes('"') || str.includes("\n") || str.includes("\r")) {
+        return `"${str.replace(/"/g, '""')}"`;
+      }
+      return str;
+    };
+    const lines: string[] = [cols.map((c) => escapeCsv(c.header ?? colId(c))).join(",")];
+    for (const row of exportRows(options)) {
+      lines.push(cols.map((c) => escapeCsv(getNestedValue(row as AnyData, colField(c)))).join(","));
+    }
+    const content = lines.join("\r\n");
+    if (options?.filename) {
+      download(content, "text/csv;charset=utf-8;", options.filename, ".csv");
+    }
+    return content;
+  };
+
+  const exportToJson = (options?: TableExportOptions): string => {
+    const cols = exportColumns(options);
+    const jsonArray = exportRows(options).map((row) => {
+      const obj: Record<string, unknown> = {};
+      for (const col of cols) {
+        obj[colId(col)] = getNestedValue(row as AnyData, colField(col));
+      }
+      return obj;
+    });
+    const content = JSON.stringify(jsonArray, null, 2);
+    if (options?.filename) {
+      download(content, "application/json;charset=utf-8;", options.filename, ".json");
+    }
+    return content;
+  };
+
+  /** The toolbar buttons. The caller gets `onExportRequested`; without it the table downloads the file. */
+  const requestExport = (format: "csv" | "json") => {
+    const filename = props.exportFilename ?? "export";
+    if (props.onExportRequested) {
+      props.onExportRequested(format, filename);
+      return;
+    }
+    if (format === "csv") exportToCsv({ filename });
+    else exportToJson({ filename });
+  };
+
+  // ─── Footer ─────────────────────────────────────────────────────────────────
+  const footerValue = (col: TableColumn): string => {
+    if (col.footer) return col.footer;
+    const kind = col.aggregation ?? "none";
+    if (kind === "none") return "";
+    const values = filteredEntries().map((e) => getNestedValue(e.row as AnyData, colField(col)));
+    return aggregate(kind, values);
+  };
+
+  // ─── Imperative API ─────────────────────────────────────────────────────────
   const tableApi: TableApi<T> = {
     get tableRef() {
       return tableElementRef;
     },
-    getFilteredRows: () => filteredRows(),
-    getFlatRows: () => getAllFlatRows(filteredRows()),
-    getSortedRows: () => sortedRows(),
-    getSelectedRows: () => getAllFlatRows(filteredRows()).filter((r) => r.getIsSelected()),
-    getFilteredSelectedRowModel: () => {
-      const flatSelected = getAllFlatRows(filteredRows()).filter((r) => r.getIsSelected());
-      return {
-        rows: filteredRows().filter((r) => r.getIsSelected()),
-        flatRows: flatSelected,
-      };
+    getFilteredRows: () => filteredEntries().map((e) => e.row as T),
+    getSortedRows: () => sortedEntries().map((e) => e.row as T),
+    getSelectedRows: () => {
+      const ids = new Set(selected());
+      return entries()
+        .filter((e) => ids.has(e.id))
+        .map((e) => e.row as T);
     },
-    getFilteredRowModel: () => ({
-      rows: filteredRows(),
-      flatRows: getAllFlatRows(filteredRows()),
-    }),
-    getAllColumns: () => resolvedColumns(),
-    getColumn: (id: string) => resolvedColumns().find((c) => (c.id || c.accessorKey) === id),
-    getIsAllRowsSelected: () => {
-      const flat = getAllFlatRows(filteredRows());
-      if (flat.length === 0) return false;
-      return flat.every((r) => r.getIsSelected());
+    getColumns: () => columns(),
+    getVisibleColumns: () => visibleColumns(),
+    getColumn: (id: string) => findColumn(id),
+    toggleAllRowsSelected: (value?: boolean) => {
+      const selectable = filteredEntries().filter((e) => !e.row.disabled);
+      const all = selectable.length > 0 && selectable.every((e) => selected().includes(e.id));
+      const target = value !== undefined ? value : !all;
+      setSelection(target ? selectable.map((e) => e.id) : []);
     },
-    getIsSomeRowsSelected: () => {
-      const flat = getAllFlatRows(filteredRows());
-      if (flat.length === 0) return false;
-      const selCount = flat.filter((r) => r.getIsSelected()).length;
-      return selCount > 0 && selCount < flat.length;
-    },
-    toggleAllRowsSelected: (selected?: boolean) => {
-      const flat = getAllFlatRows(filteredRows());
-      const isAll = flat.length > 0 && flat.every((r) => r.getIsSelected());
-      const targetState = selected !== undefined ? selected : !isAll;
-      const nextMap = { ...currentRowSelection() };
-      for (const r of flat) {
-        nextMap[r.id] = targetState;
-      }
-      updateRowSelection(nextMap);
-    },
-    getIsAllPageRowsSelected: () => {
-      const rows = getPageRows();
-      const flat = getAllFlatRows(rows);
-      if (flat.length === 0) return false;
-      return flat.every((r) => r.getIsSelected());
-    },
-    getIsSomePageRowsSelected: () => {
-      const rows = getPageRows();
-      const flat = getAllFlatRows(rows);
-      if (flat.length === 0) return false;
-      const selCount = flat.filter((r) => r.getIsSelected()).length;
-      return selCount > 0 && selCount < flat.length;
-    },
-    toggleAllPageRowsSelected: (selected?: boolean) => {
-      const rows = getPageRows();
-      const flat = getAllFlatRows(rows);
-      const isAll = flat.length > 0 && flat.every((r) => r.getIsSelected());
-      const targetState = selected !== undefined ? selected : !isAll;
-      const nextMap = { ...currentRowSelection() };
-      for (const r of flat) {
-        nextMap[r.id] = targetState;
-      }
-      updateRowSelection(nextMap);
-    },
-    setGlobalFilter: (val: string) => updateGlobalFilter(val),
-    setColumnFilter: (id: string, val: any) => {
-      const current = currentColumnFilters().filter((f) => f.id !== id);
-      if (val !== undefined && val !== null && val !== "") {
-        current.push({ id, value: val });
-      }
-      updateColumnFilters(current);
-    },
-    setColumnVisibility: (id: string, visible: boolean) => {
-      updateColumnVisibility({ ...currentColumnVisibility(), [id]: visible });
-    },
-    setColumnPinning: (pinning: TableColumnPinningState) => updateColumnPinning(pinning),
-    setRowPinning: (pinning: TableRowPinningState) => updateRowPinning(pinning),
-    setSorting: (st: SortingState) => updateSorting(st),
-    setPagination: (pag: TablePaginationState) => updatePagination(pag),
+    setSearch,
+    setSorting,
+    setColumnFilter,
+    setColumnVisibility,
+    setColumnPinning,
+    setRowPinning,
+    setColumnOrder,
+    setColumnSizing: (column: string, width: number) => props.onColumnResized?.(column, width),
+    setPagination,
     setPageIndex: (pageIndex: number) => {
-      const cur = currentPagination() || { pageIndex: 0, pageSize: 10 };
-      updatePagination({ ...cur, pageIndex });
+      const cur = pagination() ?? { pageIndex: 0, pageSize: 0 };
+      setPagination({ ...cur, pageIndex });
     },
     setPageSize: (pageSize: number) => {
-      const cur = currentPagination() || { pageIndex: 0, pageSize: 10 };
-      updatePagination({ ...cur, pageSize });
+      const cur = pagination() ?? { pageIndex: 0, pageSize: 0 };
+      setPagination({ ...cur, pageSize });
     },
-    // Resizing & Ordering
-    setColumnSizing: (id: string, size: number) => {
-      updateColumnSizing({ ...currentColumnSizing(), [id]: size });
-    },
-    resetColumnSizing: () => updateColumnSizing({}),
-    setColumnOrder: (order: TableColumnOrderState) => updateColumnOrder(order),
-    resetColumnOrder: () => updateColumnOrder([]),
-    // Exporting
-    exportToCsv: (options?: TableExportOptions) => {
-      const targetRows = options?.selectedOnly
-        ? tableApi.getSelectedRows()
-        : tableApi.getFlatRows();
-      const colsToExport = resolvedColumns().filter((col) => {
-        const id = String(col.id || col.accessorKey || "");
-        if (id === "select" || id === "actions" || id === "reorder" || id === "dragHandle")
-          return false;
-        if (options?.columns && options.columns.length > 0) {
-          return options.columns.includes(id);
-        }
-        return currentColumnVisibility()[id] !== false;
-      });
-
-      const escapeCsv = (val: unknown): string => {
-        if (val === undefined || val === null) return "";
-        const str = cellText(val);
-        if (str.includes(",") || str.includes('"') || str.includes("\n") || str.includes("\r")) {
-          return `"${str.replace(/"/g, '""')}"`;
-        }
-        return str;
-      };
-
-      const headers = colsToExport.map((c) => {
-        const label = typeof c.header === "string" ? c.header : String(c.id || c.accessorKey || "");
-        return escapeCsv(label);
-      });
-
-      const lines: string[] = [headers.join(",")];
-
-      for (const row of targetRows) {
-        const rowVals = colsToExport.map((col) => {
-          let val: any;
-          if (typeof col.accessorFn === "function") {
-            val = col.accessorFn(row.original);
-          } else {
-            const key = String(col.accessorKey || col.id || "");
-            val = row.getValue(key);
-          }
-          return escapeCsv(val);
-        });
-        lines.push(rowVals.join(","));
-      }
-
-      const csvContent = lines.join("\r\n");
-
-      if (!isServer && options?.filename) {
-        const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement("a");
-        link.href = url;
-        link.download = options.filename.endsWith(".csv")
-          ? options.filename
-          : `${options.filename}.csv`;
-        link.click();
-        URL.revokeObjectURL(url);
-      }
-
-      return csvContent;
-    },
-    exportToJson: (options?: TableExportOptions) => {
-      const targetRows = options?.selectedOnly
-        ? tableApi.getSelectedRows()
-        : tableApi.getFlatRows();
-      const colsToExport = resolvedColumns().filter((col) => {
-        const id = String(col.id || col.accessorKey || "");
-        if (id === "select" || id === "actions" || id === "reorder" || id === "dragHandle")
-          return false;
-        if (options?.columns && options.columns.length > 0) {
-          return options.columns.includes(id);
-        }
-        return currentColumnVisibility()[id] !== false;
-      });
-
-      const jsonArray = targetRows.map((row) => {
-        const obj: Record<string, any> = {};
-        for (const col of colsToExport) {
-          const key = String(col.id || col.accessorKey || "");
-          let val: any;
-          if (typeof col.accessorFn === "function") {
-            val = col.accessorFn(row.original);
-          } else {
-            val = row.getValue(key);
-          }
-          obj[key] = val;
-        }
-        return obj;
-      });
-
-      const jsonContent = JSON.stringify(jsonArray, null, 2);
-
-      if (!isServer && options?.filename) {
-        const blob = new Blob([jsonContent], { type: "application/json;charset=utf-8;" });
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement("a");
-        link.href = url;
-        link.download = options.filename.endsWith(".json")
-          ? options.filename
-          : `${options.filename}.json`;
-        link.click();
-        URL.revokeObjectURL(url);
-      }
-
-      return jsonContent;
-    },
-    // Faceted statistics
+    exportToCsv,
+    exportToJson,
     getFacetedUniqueValues: (columnId: string) => {
-      const map = new Map<any, number>();
-      const rows = getAllFlatRows(filteredRows());
-      for (const r of rows) {
-        const val = r.getValue(columnId);
+      const col = findColumn(columnId);
+      const field = col ? colField(col) : columnId;
+      const map = new Map<unknown, number>();
+      for (const e of filteredEntries()) {
+        const val = getNestedValue(e.row as AnyData, field);
         map.set(val, (map.get(val) || 0) + 1);
       }
       return map;
     },
     getFacetedMinMaxValues: (columnId: string) => {
-      const rows = getAllFlatRows(filteredRows());
-      let min: number | undefined;
-      let max: number | undefined;
-      for (const r of rows) {
-        const val = r.getValue(columnId);
-        if (typeof val === "number" && !isNaN(val)) {
-          if (min === undefined || val < min) min = val;
-          if (max === undefined || val > max) max = val;
-        }
-      }
-      return min !== undefined && max !== undefined ? [min, max] : undefined;
+      const col = findColumn(columnId);
+      const field = col ? colField(col) : columnId;
+      const nums = numbersOf(filteredEntries().map((e) => getNestedValue(e.row as AnyData, field)));
+      return nums.length > 0
+        ? ([Math.min(...nums), Math.max(...nums)] as [number, number])
+        : undefined;
     },
-    // Inline editing support
-    setEditingCell: (cell: TableEditingCellState) => updateEditingCell(cell),
-    getEditingCell: () => currentEditingCell(),
+    setEditingCell,
+    getEditingCell: () => editingCell(),
+    selectRow: (id: string, options?: { shift?: boolean; ctrl?: boolean }) => {
+      const entry = entries().find((e) => e.id === id);
+      if (!entry) return;
+      pickRow(entry, {
+        shiftKey: options?.shift ?? false,
+        ctrlKey: options?.ctrl ?? false,
+        metaKey: false,
+      });
+    },
+    toggleExpand: (id: string) => props.onExpandToggled?.(id),
     getState: () => ({
-      sorting: currentSorting(),
-      globalFilter: currentGlobalFilter(),
-      columnFilters: currentColumnFilters(),
-      columnVisibility: currentColumnVisibility(),
-      columnPinning: currentColumnPinning(),
-      columnSizing: currentColumnSizing(),
-      columnOrder: currentColumnOrder(),
-      rowSelection: currentRowSelection(),
-      expanded: currentExpanded(),
-      rowPinning: currentRowPinning(),
-      pagination: currentPagination() || { pageIndex: 0, pageSize: 10 },
-      editingCell: currentEditingCell(),
+      sorting: sorting(),
+      search: search(),
+      selected: selected(),
+      columnFilters: columnFilters(),
+      columnVisibility: Object.fromEntries(hiddenColumns().map((id) => [id, false])),
+      columnPinning: {
+        left: columnPinning().left ?? [],
+        right: columnPinning().right ?? [],
+      },
+      rowPinning: { top: rowPinning().top ?? [], bottom: rowPinning().bottom ?? [] },
+      columnOrder: columnOrder(),
+      pagination: paginationState(),
+      editingCell: editingCell(),
     }),
   };
 
@@ -1177,93 +896,80 @@ export const RLTable = <T = unknown,>(props: RLTableProps<T>): JSX.Element => {
     props.onApi(tableApi);
   }
 
-  // ─── Theme Resolution ────────────────────────────────────────────────────────
+  // ─── Theme ──────────────────────────────────────────────────────────────────
+  const stickyVariant = (): boolean | "header" | "footer" => {
+    switch (props.sticky) {
+      case "header":
+        return "header";
+      case "footer":
+        return "footer";
+      case "both":
+        return true;
+      default:
+        return false;
+    }
+  };
+
   const { Tag, classes, rest, slots, theme } = RLTableTheme.setup(props, {
     as: "div",
     omit: OMIT_KEYS,
     slots: [
       "toolbarSlot",
       "captionSlot",
-      "groupHeaderSlot",
-      "expandedSlot",
-      "loadingSlot",
-      "emptySlot",
       "bodyTopSlot",
       "bodyBottomSlot",
-      "cellSlot",
+      "emptySlot",
+      "loadingSlot",
+      "rowsSlot",
+      "footerSlot",
     ] as const,
-    variants: () => ({ externalScroll: false, pinned: false, loadingBar: props.loading }),
+    variants: () => ({
+      externalScroll: false,
+      pinned: false,
+      loadingBar: props.loading,
+      sticky: stickyVariant(),
+    }),
   });
 
-  const showToolbar = createMemo(
-    () => props.searchable || props.showColumnsToggle || props.exportable || !!slots.toolbarSlot(),
+  const hasFooter = createMemo(
+    () =>
+      !!slots.footerSlot() ||
+      visibleColumns().some((c) => !!c.footer || (!!c.aggregation && c.aggregation !== "none")),
   );
 
-  const columnDropdownItems = createMemo(() =>
-    resolvedColumns()
-      .filter((col) => col.enableHiding !== false && col.id !== "reorder")
+  const showToolbar = createMemo(
+    () =>
+      props.searchable || props.exportable || props.columnVisibilityMenu || !!slots.toolbarSlot(),
+  );
+
+  const columnMenuItems = createMemo<MenuItem[]>(() =>
+    columns()
+      .filter((col) => col.hideable !== false)
       .map((col) => {
-        const colId = (col.id || col.accessorKey || "") as string;
-        const rawLabel = typeof col.header === "string" ? col.header : colId;
+        const id = colId(col);
         return {
-          id: colId,
-          label: rawLabel.charAt(0).toUpperCase() + rawLabel.slice(1),
+          id,
+          label: capitalize(col.header ?? id),
           kind: "checkbox" as const,
-          checked: (currentColumnVisibility()[colId] !== false
-            ? "checked"
-            : "unchecked") as CheckState,
-          onUpdateChecked: (checked: CheckState) => {
-            tableApi.setColumnVisibility(colId, checked === "checked");
-          },
+          checked: (hiddenColumns().includes(id) ? "unchecked" : "checked") as CheckState,
+          onUpdateChecked: (checked: CheckState) => setColumnVisibility(id, checked === "checked"),
         };
       }),
   );
 
-  const exportDropdownItems = createMemo(() => [
-    {
-      id: "csv",
-      label: uiT("table.exportCsv"),
-      icon: "file-spreadsheet",
-      onSelect: () => {
-        tableApi.exportToCsv({ filename: props.exportFilename ?? "export" });
-      },
-    },
-    {
-      id: "json",
-      label: uiT("table.exportJson"),
-      icon: "file-json",
-      onSelect: () => {
-        tableApi.exportToJson({ filename: props.exportFilename ?? "export" });
-      },
-    },
-  ]);
-
-  const hasFooters = createMemo(() =>
-    visibleColumns().some((col) => typeof col.footer === "function" || !!col.footer),
-  );
-
-  const colWidth = (col: WebTableColumn<T>, colId: string) => {
-    const sizeVal = currentColumnSizing()[colId] ?? col.size;
-    return typeof sizeVal === "number" ? `${sizeVal}px` : sizeVal || undefined;
-  };
-  const colMinWidth = (col: WebTableColumn<T>) =>
-    col.minSize
-      ? typeof col.minSize === "number"
-        ? `${col.minSize}px`
-        : String(col.minSize)
-      : undefined;
-  const colMaxWidth = (col: WebTableColumn<T>) =>
-    col.maxSize
-      ? typeof col.maxSize === "number"
-        ? `${col.maxSize}px`
-        : String(col.maxSize)
-      : undefined;
-  const pinLeft = (colId: string) =>
-    colId in columnOffsets().left ? `${columnOffsets().left[colId]}px` : undefined;
-  const pinRight = (colId: string) =>
-    colId in columnOffsets().left || !(colId in columnOffsets().right)
+  const colWidth = (col: TableColumn) =>
+    col.width && col.width > 0 ? `${col.width}px` : undefined;
+  const colMinWidth = (col: TableColumn) =>
+    col.minWidth && col.minWidth > 0 ? `${col.minWidth}px` : undefined;
+  const colMaxWidth = (col: TableColumn) =>
+    col.maxWidth && col.maxWidth > 0 ? `${col.maxWidth}px` : undefined;
+  const pinLeft = (id: string) =>
+    id in columnOffsets().left ? `${columnOffsets().left[id]}px` : undefined;
+  const pinRight = (id: string) =>
+    id in columnOffsets().left || !(id in columnOffsets().right)
       ? undefined
-      : `${columnOffsets().right[colId]}px`;
+      : `${columnOffsets().right[id]}px`;
+  const isPinned = (id: string) => id in columnOffsets().left || id in columnOffsets().right;
 
   // Drop position is a state on the row or header cell, and a line element carries it too.
   const dropAttrs = (pos?: string) => ({
@@ -1272,76 +978,248 @@ export const RLTable = <T = unknown,>(props: RLTableProps<T>): JSX.Element => {
     "data-drop-left": pos === "left" ? "" : undefined,
     "data-drop-right": pos === "right" ? "" : undefined,
   });
-  const rowDropFor = (row: WebTableRow<T>) =>
-    dropTargetRow()?.id === row.id && draggedRowIndex() !== null && draggedRowIndex() !== row.index
-      ? dropTargetRow()?.position
-      : undefined;
 
-  const renderBodyCells = (row: WebTableRow<T>) => (
-    <For each={visibleColumns()}>
-      {(col, i) => {
-        const colId = () => String(col.id || col.accessorKey || "");
-        const cellValue = () => {
-          if (typeof col.accessorFn === "function") {
-            return col.accessorFn(row.original);
-          }
-          const key = (col.accessorKey || col.id || "") as string;
-          return key ? row.getValue(key) : undefined;
-        };
-        const pinned = () => colId() in columnOffsets().left || colId() in columnOffsets().right;
-        const metaTdClass = () =>
-          typeof col.meta?.class?.td === "function"
-            ? col.meta.class.td(row)
-            : col.meta?.class?.td || "";
-        const colSpanVal = () =>
-          typeof col.meta?.colspan?.td === "function"
-            ? col.meta.colspan.td(row)
-            : col.meta?.colspan?.td;
-        const rowSpanVal = () =>
-          typeof col.meta?.rowspan?.td === "function"
-            ? col.meta.rowspan.td(row)
-            : col.meta?.rowspan?.td;
-        const isEditing = () =>
-          currentEditingCell()?.rowId === row.id && currentEditingCell()?.columnId === colId();
-        const setEditing = (editing: boolean) => {
-          tableApi.setEditingCell(editing ? { rowId: row.id, columnId: colId() } : null);
-        };
+  /** A dragged row can drop here: any row with `rowReordering`, else a row with `dropTarget`. */
+  const rowCanDrop = (entry: Entry<T>) =>
+    draggedRowId() !== null &&
+    draggedRowId() !== entry.id &&
+    (!!props.rowReordering || !!entry.row.dropTarget);
 
-        return (
-          <td
-            class={[classes().td, pinned() ? classes().pinnedCell : "", metaTdClass()]
-              .filter(Boolean)
-              .join(" ")}
-            style={{
-              "--rl-col-width": colWidth(col, colId()),
-              "--rl-col-min-width": colMinWidth(col),
-              "--rl-col-max-width": colMaxWidth(col),
-              "--rl-pin-left": pinLeft(colId()),
-              "--rl-pin-right": pinRight(colId()),
-            }}
-            colspan={colSpanVal()}
-            rowspan={rowSpanVal()}
-            data-slot="td"
-            data-col-id={colId()}
-            data-selectable={colId() === "select" ? "" : undefined}
-            data-even={row.index % 2 === 1 ? "" : undefined}
-          >
-            {renderCellContent(row, col, cellValue, isEditing, setEditing)}
-            <Show when={i() === 0 ? rowDropFor(row) : undefined}>
-              {(pos) => (
-                <span
-                  class={classes().line}
-                  data-slot="line"
-                  aria-hidden="true"
-                  {...dropAttrs(pos())}
-                />
-              )}
-            </Show>
-          </td>
-        );
+  const startRowDrag = (id: string, e: DragEvent) => {
+    setDraggedRowId(id);
+    e.dataTransfer?.setData("text/plain", id);
+    if (e.dataTransfer) e.dataTransfer.effectAllowed = "move";
+    props.onRowDragStarted?.(id);
+  };
+
+  const bodyColSpan = () =>
+    Math.max(1, visibleColumns().length + (props.rowMenu ? 1 : 0) + (props.rowReordering ? 1 : 0));
+
+  const pointerInTable = (el: Element) => {
+    const rect = el.getBoundingClientRect();
+    const tableRect = tableElementRef?.getBoundingClientRect();
+    return {
+      x: rect.left - (tableRect?.left ?? 0),
+      y: rect.bottom - (tableRect?.top ?? 0),
+    };
+  };
+
+  const tableOffset = (clientX: number, clientY: number) => {
+    const rect = tableElementRef?.getBoundingClientRect();
+    return { x: clientX - (rect?.left ?? 0), y: clientY - (rect?.top ?? 0) };
+  };
+
+  const renderEditor = (entry: Entry<T>, id: string, value: unknown) => (
+    <input
+      type="text"
+      class={classes().search}
+      data-slot="editor"
+      aria-label={`${uiT("table.edit")} ${id}`}
+      value={cellText(value)}
+      ref={(el: HTMLInputElement) => queueMicrotask(() => el.focus())}
+      onClick={(e: MouseEvent) => e.stopPropagation()}
+      onKeyDown={(e: KeyboardEvent) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          commitEdit(entry.id, id, (e.currentTarget as HTMLInputElement).value);
+        } else if (e.key === "Escape") {
+          e.preventDefault();
+          setCellEditing(entry.id, id, false);
+        }
       }}
-    </For>
+      onBlur={() => {
+        if (editingCell()?.rowId === entry.id && editingCell()?.columnId === id) {
+          setCellEditing(entry.id, id, false);
+        }
+      }}
+    />
   );
+
+  const renderCell = (entry: Entry<T>, col: TableColumn, first: boolean) => {
+    const id = colId(col);
+    const value = getNestedValue(entry.row as AnyData, colField(col));
+    const isEditing = () => editingCell()?.rowId === entry.id && editingCell()?.columnId === id;
+
+    let content: JSX.Element;
+    if (isEditing()) {
+      content = renderEditor(entry, id, value);
+    } else {
+      content = (
+        <Show when={value !== undefined && value !== null} fallback="—">
+          <span class={classes().cellText}>{cellText(value)}</span>
+        </Show>
+      );
+    }
+
+    return (
+      <div
+        class={classes().cell}
+        style={{
+          "--rl-cell-indent": first ? `${(entry.row.depth ?? 0) * TREE_STEP_REM}rem` : undefined,
+        }}
+      >
+        <Show when={first && entry.row.expandable}>
+          <RLButton
+            type="button"
+            variant="ghost"
+            color="neutral"
+            class={classes().actionsTrigger}
+            aria-label={entry.row.expanded ? uiT("table.collapse") : uiT("table.expand")}
+            aria-expanded={entry.row.expanded ? "true" : "false"}
+            onClick={(e: MouseEvent) => {
+              e.stopPropagation();
+              props.onExpandToggled?.(entry.id);
+            }}
+          >
+            <RLIcon
+              name={entry.row.expanded ? "chevron-down" : "chevron-right"}
+              class={classes().actionsIcon}
+            />
+          </RLButton>
+        </Show>
+        <Show when={first && entry.row.icon}>
+          <RLIcon name={entry.row.icon ?? ""} class={classes().reorderIcon} />
+        </Show>
+        {content}
+      </div>
+    );
+  };
+
+  const renderRowMenu = (entry: Entry<T>) => {
+    const triggerClass = classes().actionsTrigger;
+    const openRequest = (e: MouseEvent) => {
+      e.stopPropagation();
+      const at = pointerInTable(e.currentTarget as Element);
+      props.onRowMenuRequested?.(entry.id, at.x, at.y);
+    };
+    const actions = entry.row.actions ?? [];
+    if (actions.length === 0) {
+      return (
+        <RLButton
+          type="button"
+          variant="ghost"
+          color="neutral"
+          class={triggerClass}
+          data-slot="trigger"
+          aria-label={uiT("table.moreActions")}
+          onClick={openRequest}
+        >
+          <RLIcon name="ellipsis-vertical" class={classes().actionsIcon} />
+        </RLButton>
+      );
+    }
+    const items: MenuItem[] = actions.map((action) => ({
+      id: action.id,
+      label: action.label,
+      icon: action.icon || undefined,
+      disabled: action.disabled,
+      color: action.destructive ? "error" : undefined,
+      onSelect: () => props.onRowActionSelected?.(entry.id, action.id ?? ""),
+    }));
+    let anchor: HTMLSpanElement | undefined;
+    return (
+      <span ref={(el) => (anchor = el)} class={classes().actionsAnchor}>
+        <RLDropdownMenu
+          aria-label={uiT("table.rowActions")}
+          items={items}
+          body={{ align: "end" }}
+          onUpdateOpen={(open) => {
+            if (!open || !anchor) return;
+            const at = pointerInTable(anchor);
+            props.onRowMenuRequested?.(entry.id, at.x, at.y);
+          }}
+        />
+      </span>
+    );
+  };
+
+  const renderBodyCells = (entry: Entry<T>) => (
+    <>
+      <Show when={props.rowReordering}>
+        <td class={classes().td} data-slot="td" data-col-id="reorder">
+          <div class={classes().reorderCell}>
+            <span
+              class={classes().dragHandle}
+              data-slot="drag-handle"
+              draggable="true"
+              onDragStart={(e: DragEvent) => startRowDrag(entry.id, e)}
+              onDragEnd={() => {
+                setDraggedRowId(null);
+                setDropTargetRow(null);
+              }}
+            >
+              <RLIcon name="grip-vertical" class={classes().reorderIcon} />
+            </span>
+          </div>
+        </td>
+      </Show>
+      <For each={visibleColumns()}>
+        {(col, i) => {
+          const id = colId(col);
+          const span = () => entry.row.spans?.find((s) => s.columnId === id);
+          const rowDropPos = () =>
+            dropTargetRow()?.id === entry.id && rowCanDrop(entry)
+              ? dropTargetRow()?.position
+              : undefined;
+          return (
+            <td
+              class={cls(classes().td, isPinned(id) ? classes().pinnedCell : "", col.cellClass)}
+              style={{
+                "--rl-col-width": colWidth(col),
+                "--rl-col-min-width": colMinWidth(col),
+                "--rl-col-max-width": colMaxWidth(col),
+                "--rl-pin-left": pinLeft(id),
+                "--rl-pin-right": pinRight(id),
+                "--rl-col-align": col.align,
+              }}
+              colspan={span()?.colspan}
+              rowspan={span()?.rowspan}
+              data-slot="td"
+              data-col-id={id}
+              onDblClick={() => setCellEditing(entry.id, id, true)}
+            >
+              {renderCell(entry, col, i() === 0)}
+              <Show when={i() === 0 ? rowDropPos() : undefined}>
+                {(pos) => (
+                  <span
+                    class={classes().line}
+                    data-slot="line"
+                    aria-hidden="true"
+                    {...dropAttrs(pos())}
+                  />
+                )}
+              </Show>
+            </td>
+          );
+        }}
+      </For>
+      <Show when={props.rowMenu}>
+        <td class={classes().td} data-slot="td" data-col-id="actions">
+          <div class={classes().actionsCell}>{renderRowMenu(entry)}</div>
+        </td>
+      </Show>
+    </>
+  );
+
+  const renderFooterCell = (col: TableColumn) => {
+    const id = colId(col);
+    const value = footerValue(col);
+    const footerRender = slots.footerSlot();
+    const content =
+      typeof footerRender === "function"
+        ? footerRender({ columnId: id, value, column: col } satisfies TableFooterContext)
+        : value;
+    return (
+      <td
+        class={cls(classes().td, isPinned(id) ? classes().pinnedCell : "")}
+        style={{ "--rl-pin-left": pinLeft(id), "--rl-pin-right": pinRight(id) }}
+        data-slot="td"
+        data-col-id={id}
+      >
+        {content}
+      </td>
+    );
+  };
 
   return (
     <Tag class={classes().root} data-slot="root" data-theme={theme()} {...rest}>
@@ -1353,8 +1231,8 @@ export const RLTable = <T = unknown,>(props: RLTableProps<T>): JSX.Element => {
               placeholder={props.searchPlaceholder ?? uiT("table.searchPlaceholder")}
               leadingIcon="search"
               class={classes().search}
-              value={currentGlobalFilter()}
-              onInput={(e) => updateGlobalFilter(e.currentTarget.value)}
+              value={search()}
+              onInput={(e) => setSearch(e.currentTarget.value)}
             />
           </Show>
 
@@ -1362,20 +1240,32 @@ export const RLTable = <T = unknown,>(props: RLTableProps<T>): JSX.Element => {
 
           <div class={classes().toolbarActions}>
             <Show when={props.exportable}>
-              <RLDropdownMenu
-                label={uiT("table.export")}
-                icon="download"
-                items={exportDropdownItems()}
-                body={{ align: "end" }}
+              <RLButton
+                type="button"
+                variant="ghost"
+                color="neutral"
                 size="sm"
-              />
+                data-slot="export-csv"
+                onClick={() => requestExport("csv")}
+              >
+                {uiT("table.exportCsv")}
+              </RLButton>
+              <RLButton
+                type="button"
+                variant="ghost"
+                color="neutral"
+                size="sm"
+                data-slot="export-json"
+                onClick={() => requestExport("json")}
+              >
+                {uiT("table.exportJson")}
+              </RLButton>
             </Show>
-
-            <Show when={props.showColumnsToggle}>
+            <Show when={props.columnVisibilityMenu}>
               <RLDropdownMenu
                 label={uiT("table.columns")}
                 icon="columns"
-                items={columnDropdownItems()}
+                items={columnMenuItems()}
                 body={{ align: "end" }}
                 size="sm"
               />
@@ -1386,28 +1276,34 @@ export const RLTable = <T = unknown,>(props: RLTableProps<T>): JSX.Element => {
 
       <div
         ref={(el) => (containerRef = el)}
-        class={isVirtual() ? classes().virtualScroller : classes().scroller}
+        class={props.virtualize ? classes().virtualScroller : classes().scroller}
       >
         <table ref={(el) => (tableElementRef = el)} class={classes().base} data-slot="base">
           <colgroup>
+            <Show when={props.rowReordering}>
+              <col style={{ "--rl-col-width": "36px" }} />
+            </Show>
             <For each={visibleColumns()}>
               {(col) => {
-                const colId = () => String(col.id || col.accessorKey || "");
+                const id = colId(col);
                 return (
                   <col
-                    data-col-id={colId()}
+                    data-col-id={id}
                     class={classes().col}
                     style={{
-                      "--rl-col-width": colWidth(col, colId()),
+                      "--rl-col-width": colWidth(col),
                       "--rl-col-min-width": colMinWidth(col),
                       "--rl-col-max-width": colMaxWidth(col),
-                      "--rl-pin-left": pinLeft(colId()),
-                      "--rl-pin-right": pinRight(colId()),
+                      "--rl-pin-left": pinLeft(id),
+                      "--rl-pin-right": pinRight(id),
                     }}
                   />
                 );
               }}
             </For>
+            <Show when={props.rowMenu}>
+              <col style={{ "--rl-col-width": "80px" }} />
+            </Show>
           </colgroup>
 
           <Show when={props.caption || slots.captionSlot()}>
@@ -1422,52 +1318,22 @@ export const RLTable = <T = unknown,>(props: RLTableProps<T>): JSX.Element => {
           <Show when={visibleColumns().length > 0}>
             <thead class={classes().thead} data-slot="thead">
               <tr class={classes().tr} data-slot="tr">
+                <Show when={props.rowReordering}>
+                  <th scope="col" class={classes().th} data-slot="th" />
+                </Show>
                 <For each={visibleColumns()}>
                   {(col) => {
-                    const colId = () => String(col.id || col.accessorKey || "");
-                    const pinned = () =>
-                      colId() in columnOffsets().left || colId() in columnOffsets().right;
-                    const metaThClass = () =>
-                      typeof col.meta?.class?.th === "function"
-                        ? col.meta.class.th(col)
-                        : col.meta?.class?.th || "";
-                    const canSort = () =>
-                      col.enableSorting !== false &&
-                      !!(col.accessorKey || col.id || col.accessorFn) &&
-                      colId() !== "actions" &&
-                      colId() !== "select" &&
-                      colId() !== "reorder" &&
-                      colId() !== "dragHandle";
-
-                    const activeSort = () => currentSorting().find((s) => s.id === colId());
+                    const id = colId(col);
+                    const sortEntry = () => sorting().find((s) => s.column === id);
                     const sortDir = () => {
-                      const sort = activeSort();
-                      return sort ? (sort.desc ? "desc" : "asc") : "none";
+                      const s = sortEntry();
+                      return s ? (s.descending ? "desc" : "asc") : "none";
                     };
-
-                    const isDropTarget = () =>
-                      dropTargetCol()?.id === colId() && draggedColId() !== colId();
-
                     const dropPosition = () =>
-                      isDropTarget() ? dropTargetCol()?.position : undefined;
-
-                    const headerLabel = () => {
-                      if (typeof col.header === "function") {
-                        return col.header({ column: col, table: tableApi });
-                      }
-                      if (col.header !== undefined && col.header !== null) {
-                        return col.header;
-                      }
-                      if (
-                        colId() === "reorder" ||
-                        colId() === "select" ||
-                        colId() === "actions" ||
-                        colId() === "dragHandle"
-                      ) {
-                        return "";
-                      }
-                      return colId().charAt(0).toUpperCase() + colId().slice(1);
-                    };
+                      dropTargetCol()?.id === id && draggedColId() !== id
+                        ? dropTargetCol()?.position
+                        : undefined;
+                    const label = () => col.header ?? capitalize(id);
 
                     return (
                       <th
@@ -1479,82 +1345,66 @@ export const RLTable = <T = unknown,>(props: RLTableProps<T>): JSX.Element => {
                               ? "ascending"
                               : "descending"
                         }
-                        class={[classes().th, pinned() ? classes().pinnedCell : "", metaThClass()]
-                          .filter(Boolean)
-                          .join(" ")}
+                        class={cls(
+                          classes().th,
+                          isPinned(id) ? classes().pinnedCell : "",
+                          col.headerClass,
+                        )}
                         style={{
-                          "--rl-col-width": colWidth(col, colId()),
+                          "--rl-col-width": colWidth(col),
                           "--rl-col-min-width": colMinWidth(col),
                           "--rl-col-max-width": colMaxWidth(col),
-                          "--rl-pin-left": pinLeft(colId()),
-                          "--rl-pin-right": pinRight(colId()),
+                          "--rl-pin-left": pinLeft(id),
+                          "--rl-pin-right": pinRight(id),
+                          "--rl-col-align": col.align,
                         }}
-                        data-col-id={colId()}
+                        data-col-id={id}
                         data-slot="th"
-                        data-selectable={colId() === "select" ? "" : undefined}
                         {...dropAttrs(dropPosition())}
                         onDragOver={(e) => {
-                          if (!props.enableColumnReordering || !draggedColId()) return;
+                          if (!props.columnReordering || !draggedColId()) return;
                           e.preventDefault();
                           const th = e.currentTarget as HTMLElement;
                           const rect = th.getBoundingClientRect();
                           const pos = e.clientX < rect.left + rect.width / 2 ? "left" : "right";
                           const cur = dropTargetCol();
-                          if (!cur || cur.id !== colId() || cur.position !== pos) {
-                            setDropTargetCol({ id: colId(), position: pos });
+                          if (!cur || cur.id !== id || cur.position !== pos) {
+                            setDropTargetCol({ id, position: pos });
                           }
                         }}
                         onDragLeave={() => {
-                          if (dropTargetCol()?.id === colId()) {
-                            setDropTargetCol(null);
-                          }
+                          if (dropTargetCol()?.id === id) setDropTargetCol(null);
                         }}
                         onDrop={(e) => {
                           const sourceId = draggedColId();
-                          if (!props.enableColumnReordering || !sourceId) return;
+                          if (!props.columnReordering || !sourceId) return;
                           e.preventDefault();
                           const target = dropTargetCol();
                           setDraggedColId(null);
                           setDropTargetCol(null);
                           if (!target || sourceId === target.id) return;
-
-                          const cols = Array.from(resolvedColumns(), (c) =>
-                            String(c.id || c.accessorKey || ""),
-                          );
-                          const fromIdx = cols.indexOf(sourceId);
-                          if (fromIdx === -1) return;
-                          const newOrder = [...cols];
-                          newOrder.splice(fromIdx, 1);
-                          let toIdx = newOrder.indexOf(target.id);
-                          if (toIdx === -1) return;
-                          if (target.position === "right") {
-                            toIdx += 1;
-                          }
-                          newOrder.splice(toIdx, 0, sourceId);
-                          updateColumnOrder(newOrder);
+                          const ids = orderedColumnIds();
+                          const fromIdx = ids.indexOf(sourceId);
+                          const toIdx = ids.indexOf(target.id);
+                          if (fromIdx === -1 || toIdx === -1) return;
+                          let dest = toIdx + (target.position === "right" ? 1 : 0);
+                          if (fromIdx < dest) dest -= 1;
+                          const next = [...ids];
+                          next.splice(fromIdx, 1);
+                          next.splice(dest, 0, sourceId);
+                          setColumnOrder(next);
                         }}
                       >
                         <div class={classes().headerContent}>
-                          {/* Column Drag Handle */}
-                          <Show
-                            when={
-                              props.enableColumnReordering &&
-                              colId() !== "reorder" &&
-                              colId() !== "select" &&
-                              colId() !== "actions" &&
-                              colId() !== "dragHandle"
-                            }
-                          >
+                          <Show when={props.columnReordering}>
                             <span
                               class={classes().dragHandle}
                               data-slot="drag-handle"
                               draggable="true"
                               onDragStart={(e) => {
-                                setDraggedColId(colId());
-                                e.dataTransfer?.setData("text/plain", colId());
-                                if (e.dataTransfer) {
-                                  e.dataTransfer.effectAllowed = "move";
-                                }
+                                setDraggedColId(id);
+                                e.dataTransfer?.setData("text/plain", id);
+                                if (e.dataTransfer) e.dataTransfer.effectAllowed = "move";
                               }}
                               onDragEnd={() => {
                                 setDraggedColId(null);
@@ -1566,15 +1416,16 @@ export const RLTable = <T = unknown,>(props: RLTableProps<T>): JSX.Element => {
                           </Show>
 
                           <div class={classes().headerText}>
-                            <Show when={canSort()} fallback={<span>{headerLabel()}</span>}>
+                            <Show when={col.sortable} fallback={<span>{label()}</span>}>
                               <RLButton
                                 type="button"
                                 variant="ghost"
                                 color="neutral"
                                 class={classes().sortButton}
-                                onClick={(e: MouseEvent) => toggleSort(colId(), e.shiftKey)}
+                                aria-label={`${uiT("table.sortBy")} ${label()}`}
+                                onClick={(e: MouseEvent) => toggleSort(id, e.shiftKey)}
                               >
-                                <span>{headerLabel()}</span>
+                                <span>{label()}</span>
                                 <RLIcon
                                   name={
                                     sortDir() === "asc"
@@ -1604,23 +1455,29 @@ export const RLTable = <T = unknown,>(props: RLTableProps<T>): JSX.Element => {
                         </Show>
 
                         {/* Column Resizer Handle */}
-                        <Show when={props.enableColumnResizing}>
+                        <Show when={props.columnResizing}>
                           <div
                             class={classes().resizer}
                             data-slot="resizer"
-                            data-resizing={resizingColId() === colId() ? "" : undefined}
-                            onPointerDown={(e) => startResize(e, colId(), col.minSize, col.maxSize)}
+                            role="separator"
+                            aria-orientation="vertical"
+                            aria-label={uiT("table.resizeColumn")}
+                            data-resizing={resizingColId() === id ? "" : undefined}
+                            onPointerDown={(e) => startResize(e, col)}
                           />
                         </Show>
                       </th>
                     );
                   }}
                 </For>
+                <Show when={props.rowMenu}>
+                  <th scope="col" class={classes().th} data-slot="th" data-col-id="actions" />
+                </Show>
               </tr>
               <Show when={props.loading}>
                 <tr aria-hidden="true">
                   <td
-                    colspan={Math.max(1, visibleColumns().length)}
+                    colspan={bodyColSpan()}
                     class={classes().padRow}
                     style={{ "--rl-pad": "0px" }}
                   >
@@ -1639,11 +1496,7 @@ export const RLTable = <T = unknown,>(props: RLTableProps<T>): JSX.Element => {
               when={!props.loading}
               fallback={
                 <tr>
-                  <td
-                    colspan={Math.max(1, visibleColumns().length)}
-                    class={classes().loading}
-                    data-slot="loading"
-                  >
+                  <td colspan={bodyColSpan()} class={classes().loading} data-slot="loading">
                     <Show
                       when={slots.loadingSlot()}
                       fallback={
@@ -1663,11 +1516,7 @@ export const RLTable = <T = unknown,>(props: RLTableProps<T>): JSX.Element => {
                 when={paginatedItems().length > 0}
                 fallback={
                   <tr>
-                    <td
-                      colspan={Math.max(1, visibleColumns().length)}
-                      class={classes().empty}
-                      data-slot="empty"
-                    >
+                    <td colspan={bodyColSpan()} class={classes().empty} data-slot="empty">
                       <Show
                         when={slots.emptySlot()}
                         fallback={
@@ -1683,210 +1532,192 @@ export const RLTable = <T = unknown,>(props: RLTableProps<T>): JSX.Element => {
                   </tr>
                 }
               >
-                {/* Virtual Top Spacer */}
-                <Show when={isVirtual() && virtualizedView().padTop > 0}>
-                  <tr>
-                    <td
-                      colspan={Math.max(1, visibleColumns().length)}
-                      class={classes().padRow}
-                      style={{ "--rl-pad": `${virtualizedView().padTop}px` }}
-                    />
-                  </tr>
-                </Show>
-
-                <For each={virtualizedView().items}>
-                  {(item) => {
-                    if (item.type === "group") {
-                      const { group, depth } = item;
-                      return (
-                        <tr class={classes().trGroup} data-slot="tr-group" data-depth={depth}>
+                <Show
+                  when={slots.rowsSlot()}
+                  fallback={
+                    <>
+                      {/* Virtual Top Spacer */}
+                      <Show when={props.virtualize && virtualizedView().padTop > 0}>
+                        <tr>
                           <td
-                            colspan={Math.max(1, visibleColumns().length)}
-                            class={classes().tdGroup}
-                            style={{ "--rl-depth-pad": `${depth * 1.5 + 1}rem` }}
-                            data-slot="td-group"
-                          >
-                            <Show
-                              when={slots.groupHeaderSlot()}
-                              fallback={
-                                <span class={classes().groupHeader}>
-                                  <RLIcon name="layers" class={classes().groupIcon} />
-                                  <span class={classes().groupLabel}>{group.columnId}:</span>
-                                  <span class={classes().groupValue}>{String(group.value)}</span>
-                                  <span class={classes().groupCount}>{group.rows.length}</span>
-                                </span>
-                              }
-                            >
-                              {renderSlot(slots.groupHeaderSlot(), {
-                                group,
-                                colSpan: visibleColumns().length,
-                                table: tableApi,
-                              })}
-                            </Show>
-                          </td>
+                            colspan={bodyColSpan()}
+                            class={classes().padRow}
+                            style={{ "--rl-pad": `${virtualizedView().padTop}px` }}
+                          />
                         </tr>
-                      );
-                    }
+                      </Show>
 
-                    const { row } = item;
-                    const trMetaClass = () =>
-                      typeof props.meta?.class?.tr === "function"
-                        ? props.meta.class.tr(row)
-                        : props.meta?.class?.tr || "";
-
-                    const isRowDropTarget = () =>
-                      dropTargetRow()?.id === row.id &&
-                      draggedRowIndex() !== null &&
-                      draggedRowIndex() !== row.index;
-                    const rowDropPos = () =>
-                      isRowDropTarget() ? dropTargetRow()?.position : undefined;
-
-                    return (
-                      <>
-                        <tr
-                          class={[classes().tr, trMetaClass(), props.rowClass?.(row)]
-                            .filter(Boolean)
-                            .join(" ")}
-                          data-slot="tr"
-                          data-row-id={row.id}
-                          aria-selected={row.getIsSelected() ? "true" : "false"}
-                          aria-expanded={
-                            row.getCanExpand()
-                              ? row.getIsExpanded()
-                                ? "true"
-                                : "false"
-                              : undefined
-                          }
-                          data-pinned={row.getIsPinned() || undefined}
-                          data-selected={row.getIsSelected() ? "" : undefined}
-                          data-expanded={row.getCanExpand() && row.getIsExpanded() ? "" : undefined}
-                          data-even={row.index % 2 === 1 ? "" : undefined}
-                          {...dropAttrs(rowDropPos())}
-                          draggable={props.rowDraggable?.(row) ? "true" : undefined}
-                          onDragStart={(e) => props.onRowDragStart?.(e, row)}
-                          onDragOver={(e) => {
-                            props.onRowDragOver?.(e, row);
-                            if (!props.enableRowReordering || draggedRowIndex() === null) return;
-                            e.preventDefault();
-                            const tr = e.currentTarget as HTMLElement;
-                            const rect = tr.getBoundingClientRect();
-                            const pos = e.clientY < rect.top + rect.height / 2 ? "top" : "bottom";
-                            const cur = dropTargetRow();
-                            if (!cur || cur.id !== row.id || cur.position !== pos) {
-                              setDropTargetRow({ id: row.id, index: row.index, position: pos });
-                            }
-                          }}
-                          onDragLeave={(e) => {
-                            props.onRowDragLeave?.(e, row);
-                            if (dropTargetRow()?.id === row.id) {
-                              setDropTargetRow(null);
-                            }
-                          }}
-                          onDrop={(e) => {
-                            props.onRowDrop?.(e, row);
-                            const fromIdx = draggedRowIndex();
-                            if (!props.enableRowReordering || fromIdx === null || !props.data)
-                              return;
-                            e.preventDefault();
-                            const target = dropTargetRow();
-                            setDraggedRowIndex(null);
-                            setDropTargetRow(null);
-                            if (!target || fromIdx === target.index) return;
-
-                            const newData = [...props.data];
-                            const [movedItem] = newData.splice(fromIdx, 1);
-                            if (movedItem !== undefined) {
-                              let toIdx = target.index;
-                              if (fromIdx < target.index && target.position === "top") {
-                                toIdx = target.index - 1;
-                              } else if (fromIdx > target.index && target.position === "bottom") {
-                                toIdx = target.index + 1;
-                              }
-                              toIdx = Math.max(0, Math.min(newData.length, toIdx));
-                              newData.splice(toIdx, 0, movedItem);
-                              props.onRowReorder?.(newData, fromIdx, toIdx);
-                            }
-                          }}
-                          onClick={(e) => {
-                            const target = e.target as HTMLElement;
-                            if (target.closest("a, button, input, select, textarea, [role=button]"))
-                              return;
-                            props.onSelect?.(e, row);
-                          }}
-                          onMouseEnter={(e) => props.onHover?.(e, row)}
-                          onMouseLeave={(e) => props.onHover?.(e, null)}
-                          onContextMenu={(e) => props.onContextmenu?.(e, row)}
-                        >
-                          {renderBodyCells(row)}
-                        </tr>
-
-                        {/* Expanded sub-row content */}
-                        <Show
-                          when={row.getCanExpand() && row.getIsExpanded() && slots.expandedSlot()}
-                        >
-                          <tr class={classes().trExpanded} data-slot="tr-expanded">
-                            <td
-                              colspan={Math.max(1, visibleColumns().length)}
-                              class={classes().tdExpanded}
-                              data-slot="td-expanded"
-                            >
-                              {renderSlot(slots.expandedSlot(), { row, table: tableApi })}
-                            </td>
-                          </tr>
-                        </Show>
-
-                        {/* Tree / Sub-rows */}
-                        <Show when={row.getIsExpanded() && row.subRows && row.subRows.length > 0}>
-                          <For each={row.subRows}>
-                            {(subRow) => {
-                              const subMetaClass = () =>
-                                typeof props.meta?.class?.tr === "function"
-                                  ? props.meta.class.tr(subRow)
-                                  : props.meta?.class?.tr || "";
-
-                              return (
-                                <tr
-                                  class={[classes().tr, subMetaClass()].filter(Boolean).join(" ")}
-                                  data-slot="tr"
-                                  data-row-id={subRow.id}
-                                  data-depth={subRow.depth}
-                                  aria-selected={subRow.getIsSelected() ? "true" : "false"}
-                                  data-selected={subRow.getIsSelected() ? "" : undefined}
-                                  data-even={subRow.index % 2 === 1 ? "" : undefined}
-                                  onClick={(e) => {
-                                    const target = e.target as HTMLElement;
-                                    if (
-                                      target.closest(
-                                        "a, button, input, select, textarea, [role=button]",
-                                      )
-                                    )
-                                      return;
-                                    props.onSelect?.(e, subRow);
-                                  }}
-                                  onMouseEnter={(e) => props.onHover?.(e, subRow)}
-                                  onMouseLeave={(e) => props.onHover?.(e, null)}
-                                  onContextMenu={(e) => props.onContextmenu?.(e, subRow)}
+                      <For each={virtualizedView().items}>
+                        {(item) => {
+                          if (item.kind === "group") {
+                            const { group, depth } = item;
+                            const isCollapsed = () => collapsedGroups().includes(group.value ?? "");
+                            return (
+                              <tr
+                                class={classes().trGroup}
+                                data-slot="tr-group"
+                                data-depth={depth}
+                                data-collapsed={isCollapsed() ? "" : undefined}
+                              >
+                                <td
+                                  colspan={bodyColSpan()}
+                                  class={classes().tdGroup}
+                                  style={{ "--rl-depth-pad": `${depth * 1.5 + 1}rem` }}
+                                  data-slot="td-group"
+                                  onClick={() => toggleGroup(group.value ?? "")}
                                 >
-                                  {renderBodyCells(subRow)}
-                                </tr>
-                              );
-                            }}
-                          </For>
-                        </Show>
-                      </>
-                    );
-                  }}
-                </For>
+                                  <span
+                                    class={classes().groupHeader}
+                                    role="button"
+                                    tabindex={0}
+                                    aria-expanded={isCollapsed() ? "false" : "true"}
+                                    aria-label={`${isCollapsed() ? uiT("table.expand") : uiT("table.collapse")} ${group.value}`}
+                                    onKeyDown={(e: KeyboardEvent) => {
+                                      if (e.key === "Enter" || e.key === " ") {
+                                        e.preventDefault();
+                                        toggleGroup(group.value ?? "");
+                                      }
+                                    }}
+                                  >
+                                    <RLIcon
+                                      name={isCollapsed() ? "chevron-right" : "chevron-down"}
+                                      class={classes().groupIcon}
+                                    />
+                                    <RLIcon name="layers" class={classes().groupIcon} />
+                                    <span class={classes().groupLabel}>{group.columnId}:</span>
+                                    <span class={classes().groupValue}>{group.value}</span>
+                                    <span class={classes().groupCount}>{group.count}</span>
+                                  </span>
+                                </td>
+                              </tr>
+                            );
+                          }
 
-                {/* Virtual Bottom Spacer */}
-                <Show when={isVirtual() && virtualizedView().padBottom > 0}>
-                  <tr>
-                    <td
-                      colspan={Math.max(1, visibleColumns().length)}
-                      class={classes().padRow}
-                      style={{ "--rl-pad": `${virtualizedView().padBottom}px` }}
-                    />
-                  </tr>
+                          const { entry } = item;
+                          const { row } = entry;
+                          const rowDropPos = () =>
+                            dropTargetRow()?.id === entry.id && rowCanDrop(entry)
+                              ? dropTargetRow()?.position
+                              : undefined;
+                          const isSelected = () => selected().includes(entry.id);
+                          const pinState = () =>
+                            rowPinning().top?.includes(entry.id)
+                              ? "top"
+                              : rowPinning().bottom?.includes(entry.id)
+                                ? "bottom"
+                                : undefined;
+
+                          return (
+                            <>
+                              <tr
+                                class={cls(classes().tr, row.class)}
+                                data-slot="tr"
+                                data-row-id={entry.id}
+                                data-depth={row.depth ?? 0}
+                                data-disabled={row.disabled ? "" : undefined}
+                                aria-selected={isSelected() ? "true" : "false"}
+                                aria-expanded={
+                                  row.expandable ? (row.expanded ? "true" : "false") : undefined
+                                }
+                                data-pinned={pinState()}
+                                data-selected={isSelected() ? "" : undefined}
+                                data-expanded={row.expandable && row.expanded ? "" : undefined}
+                                data-even={entry.index % 2 === 1 ? "" : undefined}
+                                tabindex={
+                                  props.onRowActivate || props.onExpandToggled ? 0 : undefined
+                                }
+                                {...dropAttrs(rowDropPos())}
+                                draggable={props.rowDraggable && !row.disabled ? "true" : undefined}
+                                onDragStart={(e) => {
+                                  if (!props.rowDraggable || row.disabled) return;
+                                  startRowDrag(entry.id, e);
+                                }}
+                                onDragOver={(e) => {
+                                  if (!rowCanDrop(entry)) return;
+                                  e.preventDefault();
+                                  props.onRowDragOver?.(entry.id);
+                                  const tr = e.currentTarget as HTMLElement;
+                                  const rect = tr.getBoundingClientRect();
+                                  const pos =
+                                    e.clientY < rect.top + rect.height / 2 ? "top" : "bottom";
+                                  const cur = dropTargetRow();
+                                  if (!cur || cur.id !== entry.id || cur.position !== pos) {
+                                    setDropTargetRow({ id: entry.id, position: pos });
+                                  }
+                                }}
+                                onDragLeave={() => {
+                                  props.onRowDragLeft?.(entry.id);
+                                  if (dropTargetRow()?.id === entry.id) setDropTargetRow(null);
+                                }}
+                                onDragEnd={() => {
+                                  setDraggedRowId(null);
+                                  setDropTargetRow(null);
+                                }}
+                                onDrop={(e) => {
+                                  const from = draggedRowId();
+                                  if (from === null || !rowCanDrop(entry)) return;
+                                  e.preventDefault();
+                                  setDraggedRowId(null);
+                                  setDropTargetRow(null);
+                                  props.onRowDropped?.(from, entry.id);
+                                }}
+                                onClick={(e) => {
+                                  const target = e.target as HTMLElement;
+                                  if (
+                                    target.closest(
+                                      "a, button, input, select, textarea, [role=button]",
+                                    )
+                                  )
+                                    return;
+                                  pickRow(entry, e);
+                                }}
+                                onDblClick={() => props.onRowActivate?.(entry.id)}
+                                onMouseEnter={() => props.onRowHovered?.(entry.id, true)}
+                                onMouseLeave={() => props.onRowHovered?.(entry.id, false)}
+                                onKeyDown={(e) => {
+                                  if (e.key === "Enter") props.onRowActivate?.(entry.id);
+                                  else if (e.key === "F2" && props.editing) {
+                                    const first = visibleColumns()[0];
+                                    if (first) setCellEditing(entry.id, colId(first), true);
+                                  } else if (
+                                    e.key === "ArrowRight" &&
+                                    row.expandable &&
+                                    !row.expanded
+                                  )
+                                    props.onExpandToggled?.(entry.id);
+                                  else if (e.key === "ArrowLeft" && row.expandable && row.expanded)
+                                    props.onExpandToggled?.(entry.id);
+                                }}
+                                onContextMenu={(e) => {
+                                  const at = tableOffset(e.clientX, e.clientY);
+                                  props.onContextMenu?.(entry.id, at.x, at.y);
+                                }}
+                              >
+                                {renderBodyCells(entry)}
+                              </tr>
+                            </>
+                          );
+                        }}
+                      </For>
+
+                      {/* Virtual Bottom Spacer */}
+                      <Show when={props.virtualize && virtualizedView().padBottom > 0}>
+                        <tr>
+                          <td
+                            colspan={bodyColSpan()}
+                            class={classes().padRow}
+                            style={{ "--rl-pad": `${virtualizedView().padBottom}px` }}
+                          />
+                        </tr>
+                      </Show>
+                    </>
+                  }
+                >
+                  {slots.rowsSlot()?.({
+                    visibleRows: visibleRows(),
+                    columns: visibleColumns(),
+                    table: tableApi,
+                  })}
                 </Show>
               </Show>
             </Show>
@@ -1895,18 +1726,16 @@ export const RLTable = <T = unknown,>(props: RLTableProps<T>): JSX.Element => {
           </tbody>
 
           {/* ── tfoot ── */}
-          <Show when={hasFooters()}>
+          <Show when={hasFooter()}>
             <tfoot class={classes().tfoot} data-slot="tfoot">
               <tr class={classes().tr} data-slot="tr">
-                <For each={visibleColumns()}>
-                  {(col) => {
-                    return (
-                      <td class={classes().td} data-slot="td">
-                        {renderSlot(col.footer ?? "", { column: col, table: tableApi })}
-                      </td>
-                    );
-                  }}
-                </For>
+                <Show when={props.rowReordering}>
+                  <td class={classes().td} data-slot="td" />
+                </Show>
+                <For each={visibleColumns()}>{(col) => renderFooterCell(col)}</For>
+                <Show when={props.rowMenu}>
+                  <td class={classes().td} data-slot="td" />
+                </Show>
               </tr>
             </tfoot>
           </Show>

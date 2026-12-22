@@ -56,6 +56,8 @@ const OMIT_KEYS = [
   "locale",
   "value",
   "onUpdateValue",
+  "values",
+  "onUpdateValues",
   "placeholder",
   "onUpdatePlaceholder",
   "range",
@@ -123,6 +125,16 @@ export const RLCalendar: Component<RLCalendarProps> = (props) => {
   const commitValue = (next: CalendarModelValue | null | undefined) =>
     setCurrentValue(next ?? undefined);
 
+  // The picks of `multiple`. Kept apart from `value`, which holds one date, a range or nothing.
+  const [currentValues, setCurrentValues] = createControllable<Date[]>(
+    () => props.values,
+    [],
+    (next) => props.onUpdateValues?.(next),
+  );
+  // The selection the grid marks: the picks when `multiple` is on, else `value`.
+  const modelValue = (): CalendarModelValue | undefined =>
+    props.multiple ? currentValues() : currentValue();
+
   const [placeholder, setPlaceholderValue] = createControllable<Date>(
     () => props.placeholder,
     resolveInitialPlaceholder(
@@ -149,7 +161,7 @@ export const RLCalendar: Component<RLCalendarProps> = (props) => {
   const currentToday = createMemo(() => today());
 
   const isInvalid = createMemo(() => {
-    const v = currentValue();
+    const v = modelValue();
     if (!v) return false;
     const dates = Array.isArray(v)
       ? v
@@ -174,8 +186,8 @@ export const RLCalendar: Component<RLCalendarProps> = (props) => {
           ? { start: rs, end: re }
           : rs
             ? null
-            : currentValue()
-        : currentValue(),
+            : modelValue()
+        : modelValue(),
       month: placeholder(),
       today: today(),
       weekStartsOn: weekStartsOn(),
@@ -271,14 +283,12 @@ export const RLCalendar: Component<RLCalendarProps> = (props) => {
     }
 
     if (props.multiple) {
-      commitValue(
+      setCurrentValues(
         toggleMultiValue(
-          Array.isArray(untrack(() => currentValue()))
-            ? (untrack(() => currentValue()) as unknown as Date[])
-            : undefined,
+          untrack(() => currentValues()),
           day,
           props.preventDeselect,
-        ) ?? null,
+        ) ?? [],
       );
       return;
     }
@@ -336,14 +346,12 @@ export const RLCalendar: Component<RLCalendarProps> = (props) => {
   const commitDay = (day: Date, _month: Date) => {
     if (props.range) return;
     if (props.multiple) {
-      commitValue(
+      setCurrentValues(
         toggleMultiValue(
-          Array.isArray(untrack(() => currentValue()))
-            ? (untrack(() => currentValue()) as unknown as Date[])
-            : undefined,
+          untrack(() => currentValues()),
           day,
           props.preventDeselect,
-        ) ?? null,
+        ) ?? [],
       );
       return;
     }
@@ -466,7 +474,7 @@ export const RLCalendar: Component<RLCalendarProps> = (props) => {
 
   onSettled(() => {
     if (!props.initialFocus) return;
-    const sel = firstDateOf(untrack(() => currentValue()));
+    const sel = firstDateOf(untrack(() => modelValue()));
     const target = sel && isSameMonth(sel, placeholder()) ? sel : today();
     queueMicrotask(() => {
       const el = rootEl?.querySelector<HTMLElement>(`[data-value="${dateKey(target)}"]`);
@@ -586,7 +594,7 @@ export const RLCalendar: Component<RLCalendarProps> = (props) => {
   );
 
   const monthSelected = (m: Date) => {
-    const v = currentValue();
+    const v = modelValue();
     if (!v) return false;
     if (Array.isArray(v)) return v.some((d) => isSameMonth(d, m));
     if (v instanceof Date) return isSameMonth(v, m);
@@ -597,7 +605,7 @@ export const RLCalendar: Component<RLCalendarProps> = (props) => {
   };
 
   const yearSelected = (y: Date) => {
-    const v = currentValue();
+    const v = modelValue();
     if (!v) return false;
     const has = (d?: Date | null) => d instanceof Date && d.getFullYear() === y.getFullYear();
     if (Array.isArray(v)) return v.some(has);

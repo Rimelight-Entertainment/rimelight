@@ -121,8 +121,17 @@
       "description": "UTF-8 byte offset of the selection anchor. Read-only on Slint; equal to cursorOffset when nothing is selected.",
       "platforms": ["slint"],
       "reason": "Read with cursorOffset by the mail composer's format buttons."
+    },
+    {
+      "name": "visibleRows",
+      "type": "int",
+      "default": null,
+      "description": "Number of text rows currently shown.",
+      "platforms": ["slint"],
+      "reason": "Slint has no DOM to read this state from."
     }
   ],
+  "slots": null,
   "events": [
     {
       "name": "updateValue",
@@ -138,6 +147,18 @@
       "name": "cancel",
       "args": [],
       "description": "Fires on Escape."
+    },
+    {
+      "name": "keyChord",
+      "args": [
+        "text: string",
+        "key: string",
+        "ctrl: bool",
+        "alt: bool",
+        "shift: bool",
+        "meta: bool"
+      ],
+      "description": "Slint only. Asked on every key press before Enter and Escape are handled. Returns true to take the key (the field then does nothing more with it), for an app's keymap."
     }
   ],
   "controlled": [

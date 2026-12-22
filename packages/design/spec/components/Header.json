@@ -3,7 +3,7 @@
   "category": "shell",
   "platforms": {
     "web": true,
-    "slint": false
+    "slint": true
   },
   "excluded": null,
   "files": {
@@ -53,6 +53,12 @@
       },
       "default": "header",
       "description": "Layer role: a regular header or a banner stacked above it."
+    },
+    {
+      "name": "class",
+      "type": "class",
+      "default": "",
+      "description": "Extra classes on the root element."
     }
   ],
   "slots": [

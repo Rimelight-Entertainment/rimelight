@@ -15,14 +15,12 @@ describe("root elements own their runtime styling", () => {
     expect(html).toContain("--rl-sticky-z:20");
   });
 
-  it("marquee sets its gap and speed variables", () => {
+  it("marquee renders its root with the items it is given", () => {
     const html = renderSolid(RLMarquee, {
-      gap: "2rem",
-      speed: 20,
       children: () => <span>Item</span>,
     });
 
-    expect(html).toContain("--marquee-gap:2rem");
-    expect(html).toContain("--rl-marquee-speed:20s");
+    expect(html).toContain('data-slot="root"');
+    expect(html).toContain("Item");
   });
 });

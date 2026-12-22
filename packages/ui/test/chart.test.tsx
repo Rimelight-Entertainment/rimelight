@@ -53,8 +53,8 @@ describe("RLChart", () => {
       expect(html).toMatch(/--rl-chart-height:\s*280px/);
     });
 
-    it("uses the height prop", () => {
-      const html = render(() => <RLChart data={sales} height={320} />);
+    it("uses the plotHeight prop", () => {
+      const html = render(() => <RLChart data={sales} plotHeight={320} />);
       expect(html).toMatch(/--rl-chart-height:\s*320px/);
     });
   });

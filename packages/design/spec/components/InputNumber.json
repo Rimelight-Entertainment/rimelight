@@ -87,6 +87,28 @@
       "type": "string",
       "default": "",
       "description": "Accessible name."
+    },
+    {
+      "name": "hasFocus",
+      "type": "bool",
+      "default": null,
+      "description": "True while the component holds keyboard focus.",
+      "platforms": ["slint"],
+      "reason": "Slint has no element refs or DOM to read this state from; the Slint tests read it."
+    },
+    {
+      "name": "text",
+      "type": "string",
+      "default": null,
+      "description": "The text shown in the field, as the user sees it.",
+      "platforms": ["slint"],
+      "reason": "Slint has no element refs or DOM to read this state from; the Slint tests read it."
+    }
+  ],
+  "slots": [
+    {
+      "name": "children",
+      "description": "Content rendered after the number input."
     }
   ],
   "events": [
@@ -96,12 +118,12 @@
       "description": "Fires when the value changes by typing, stepping or blur."
     },
     {
-      "name": "blur",
+      "name": "blurred",
       "args": [],
       "description": "Fires when the field loses focus."
     },
     {
-      "name": "focus",
+      "name": "focused",
       "args": [],
       "description": "Fires when the field gains focus."
     }

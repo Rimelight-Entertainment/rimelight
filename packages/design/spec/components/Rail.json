@@ -2,7 +2,7 @@
   "name": "Rail",
   "category": "shell",
   "platforms": {
-    "web": false,
+    "web": true,
     "slint": true
   },
   "excluded": null,
@@ -31,6 +31,12 @@
       "name": "selected",
       "type": "int",
       "default": 0
+    },
+    {
+      "name": "class",
+      "type": "string",
+      "default": "",
+      "description": "Utility classes appended to the root slot."
     }
   ],
   "model": [
@@ -70,6 +76,12 @@
       ]
     }
   ],
+  "slots": [
+    {
+      "name": "children",
+      "description": "Rail content, placed by the caller."
+    }
+  ],
   "events": [
     {
       "name": "activated",
@@ -90,7 +102,26 @@
   ],
   "parts": null,
   "theme": {
-    "slots": ["root"]
+    "slots": ["root", "item", "icon", "badge", "indicator"],
+    "base": {
+      "root": "flex flex-col w-14 h-full bg-sidebar",
+      "item": "relative flex items-center justify-center h-14 hover:bg-sidebar-hover",
+      "icon": "size-5 text-sidebar-icon",
+      "badge": "absolute top-1 right-1 h-4 min-w-4 rounded-full px-1 bg-primary text-on-accent text-xs font-semibold",
+      "indicator": "absolute left-0 top-0 h-full w-0.5 bg-sidebar-selected-indicator"
+    },
+    "variants": {
+      "selected": {
+        "true": {
+          "icon": "text-sidebar-selected-text"
+        },
+        "false": {}
+      }
+    },
+    "compoundVariants": [],
+    "defaultVariants": {
+      "selected": "false"
+    }
   },
   "seed": {
     "slintProps": ["items", "selected", "badges"],

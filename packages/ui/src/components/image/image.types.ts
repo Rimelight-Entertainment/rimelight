@@ -111,6 +111,7 @@ export type RLImageProps = InferThemeProps<typeof RLImageTheme> & {
    */
   metadata?:
     | {
+        name?: string;
         size?: number;
         format?: string;
         dimensions?: { width: number; height: number };
@@ -163,6 +164,11 @@ export type RLImageProps = InferThemeProps<typeof RLImageTheme> & {
    * @default true
    */
   metaDownload?: boolean | undefined;
+
+  /**
+   * Event fired when the lightbox download control is pressed.
+   */
+  onDownload?: (() => void) | undefined;
 
   /**
    * Custom JSX replacing the default trigger.
@@ -318,11 +324,11 @@ export interface ImageProps {
   /**
    * @default "none"
    */
-  colorLayer?: "light" | "dark" | undefined;
+  colorLayer?: "none" | "light" | "dark" | undefined;
   /**
    * @default "off"
    */
-  modalZoom?: "on" | undefined;
+  modalZoom?: "off" | "on" | undefined;
   /**
    * Custom JSX replacing the default trigger.
    */
@@ -335,5 +341,9 @@ export interface ImageProps {
    * Event fired when the lightbox opens or closes.
    */
   onUpdateOpen?: ((open: boolean) => void) | undefined;
+  /**
+   * Event fired when the lightbox download control is pressed.
+   */
+  onDownload?: (() => void) | undefined;
 }
 // END GENERATED from spec/components/Image.json

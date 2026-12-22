@@ -84,9 +84,11 @@ export type RLInputProps = Omit<
    */
   onInput?: (e: InputEvent & { currentTarget: HTMLInputElement }) => void;
   onChange?: (e: Event & { currentTarget: HTMLInputElement }) => void;
-  onBlur?: (e: FocusEvent & { currentTarget: HTMLInputElement }) => void;
-  onFocus?: (e: FocusEvent & { currentTarget: HTMLInputElement }) => void;
   onKeyDown?: (e: KeyboardEvent & { currentTarget: HTMLInputElement }) => void;
+  /** The input gained focus. */
+  onFocused?: (() => void) | undefined;
+  /** The input lost focus. */
+  onBlurred?: (() => void) | undefined;
   ref?: HTMLInputElement | ((el: HTMLInputElement) => void);
 };
 
@@ -206,10 +208,10 @@ export interface InputProps {
   /**
    * Fires when the field gains focus.
    */
-  onFocus?: (() => void) | undefined;
+  onFocused?: (() => void) | undefined;
   /**
    * Fires when the field loses focus.
    */
-  onBlur?: (() => void) | undefined;
+  onBlurred?: (() => void) | undefined;
 }
 // END GENERATED from spec/components/Input.json

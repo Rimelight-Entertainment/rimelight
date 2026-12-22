@@ -64,5 +64,9 @@ export interface ProgressProps {
    * @default ""
    */
   ui?: import("../../types").ThemeUI | undefined;
+  /**
+   * Content rendered after the indicator.
+   */
+  children?: import("@solidjs/web").JSX.Element | undefined;
 }
 // END GENERATED from spec/components/Progress.json

@@ -134,6 +134,11 @@ export interface CalloutProps {
    */
   avatar?: string | undefined;
   /**
+   * Action buttons under the content (vertical) or beside the close control (horizontal). Each is a button; pressing one fires `action` with its `value`. The `actions` slot replaces them.
+   * @default []
+   */
+  actions?: import("../banner/banner.types").ActionButton[] | undefined;
+  /**
    * Intent colour.
    * @default "primary"
    */
@@ -194,6 +199,10 @@ export interface CalloutProps {
    * Replaces the title, between title and description.
    */
   headerSlot?: import("@solidjs/web").JSX.Element | undefined;
+  /**
+   * Replaces the action buttons.
+   */
+  actionsSlot?: import("@solidjs/web").JSX.Element | undefined;
   /**
    * Replaces the close control.
    */

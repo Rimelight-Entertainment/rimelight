@@ -3,7 +3,7 @@
   "category": "feedback",
   "platforms": {
     "web": true,
-    "slint": false
+    "slint": true
   },
   "excluded": null,
   "files": {
@@ -29,6 +29,7 @@
       "description": "Toasts to show. Slint: required. Web: default source is the store (review O-7)."
     }
   ],
+  "slots": null,
   "events": [
     {
       "name": "dismiss",
@@ -39,10 +40,26 @@
         }
       ],
       "description": "A toast was dismissed; the app removes it from the model."
+    },
+    {
+      "name": "action",
+      "args": [
+        {
+          "name": "id",
+          "type": "string"
+        }
+      ],
+      "description": "A toast's action button was clicked. The toast stays until dismissed."
     }
   ],
   "controlled": null,
   "parts": null,
+  "keyboard": [
+    {
+      "keys": "F6",
+      "action": "focus-newest: moves focus to the newest toast's action, or its close control"
+    }
+  ],
   "theme": {
     "slots": ["root"],
     "base": {

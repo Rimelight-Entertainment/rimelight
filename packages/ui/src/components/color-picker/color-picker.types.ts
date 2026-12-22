@@ -5,7 +5,7 @@ import type { RLColorPickerTheme } from "../../themes.generated";
  * Props for `RLColorPicker`. Combines a color area, a hue slider, and a hex field around one color.
  */
 export type RLColorPickerProps = InferThemeProps<typeof RLColorPickerTheme> &
-  Pick<ColorPickerProps, "onUpdateValue"> & {
+  Pick<ColorPickerProps, "onUpdateValue" | "presets"> & {
     /**
      * Controlled hex color. Leave undefined to let the picker manage its own color.
      * @default undefined
@@ -49,6 +49,11 @@ export interface ColorPickerProps {
    * @default "Color picker"
    */
   ariaLabel?: string | undefined;
+  /**
+   * Preset hex colours, shown as a small row of ColorSwatch cells. Picking one sets the colour and fires updateValue.
+   * @default []
+   */
+  presets?: string[] | undefined;
   /**
    * Called with the new hex color on every change.
    */

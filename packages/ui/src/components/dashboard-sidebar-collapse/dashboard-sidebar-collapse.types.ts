@@ -9,6 +9,14 @@ export type RLDashboardSidebarCollapseProps = InferThemeProps<
    * @default "panel-left"
    */
   icon?: string;
+  /**
+   * Whether the sidebar is collapsed. Shows the expand icon instead of `icon`. Unset, the button follows the sidebar's own state.
+   */
+  collapsed?: boolean;
+  /**
+   * Fires when the button is activated. The app sets the sidebar's `collapsed` value from it.
+   */
+  onClick?: () => void;
 };
 
 // BEGIN GENERATED from spec/components/DashboardSidebarCollapse.json (packages/design/generate.ts). Do not edit.
@@ -23,8 +31,17 @@ export interface DashboardSidebarCollapseProps {
    */
   icon?: string | undefined;
   /**
+   * Whether the sidebar is collapsed. Shows the expand icon instead of `icon`. Web reads it from the sidebar's state.
+   * @default false
+   */
+  collapsed?: boolean | undefined;
+  /**
    * Content of the component.
    */
   children?: import("@solidjs/web").JSX.Element | undefined;
+  /**
+   * Fires when the button is activated. The app sets the sidebar's `collapsed` value from it.
+   */
+  onClick?: (() => void) | undefined;
 }
 // END GENERATED from spec/components/DashboardSidebarCollapse.json

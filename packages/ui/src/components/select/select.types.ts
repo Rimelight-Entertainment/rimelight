@@ -208,6 +208,26 @@ export interface SelectProps {
    */
   ui?: import("../../types").ThemeUI | undefined;
   /**
+   * True while the component holds keyboard focus.
+   * @default null
+   */
+  hasFocus?: boolean | undefined;
+  /**
+   * The row the keyboard highlights in the open menu, or -1.
+   * @default -1
+   */
+  highlight?: number | undefined;
+  /**
+   * True while the menu is shown.
+   * @default false
+   */
+  menuOpen?: boolean | undefined;
+  /**
+   * The index of the chosen item, or -1.
+   * @default null
+   */
+  selectedIndex?: number | undefined;
+  /**
    * Custom content before the label. Replaces `leadingIcon`.
    */
   leadingSlot?: import("@solidjs/web").JSX.Element | undefined;

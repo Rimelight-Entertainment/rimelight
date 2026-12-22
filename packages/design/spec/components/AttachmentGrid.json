@@ -2,8 +2,8 @@
   "name": "AttachmentGrid",
   "category": "input",
   "platforms": {
-    "web": false,
-    "slint": false
+    "web": true,
+    "slint": true
   },
   "excluded": null,
   "files": {
@@ -65,6 +65,12 @@
       ]
     }
   ],
+  "slots": [
+    {
+      "name": "children",
+      "description": "Attachment tiles, placed by the caller."
+    }
+  ],
   "events": [
     {
       "name": "open",
@@ -97,7 +103,18 @@
   "controlled": null,
   "parts": ["AttachmentTile"],
   "theme": {
-    "slots": ["root"]
+    "slots": ["root", "tile", "thumb", "name", "meta", "actions"],
+    "base": {
+      "root": "grid gap-3 [grid-template-columns:var(--rl-grid-columns)]",
+      "tile": "relative flex flex-col overflow-hidden rounded-lg bg-elevated ring ring-inset ring-accented",
+      "thumb": "aspect-square w-full object-cover",
+      "name": "truncate px-2 pt-2 text-sm font-medium text-ink",
+      "meta": "px-2 pb-2 text-xs text-muted",
+      "actions": "absolute right-1 top-1 flex gap-1"
+    },
+    "variants": {},
+    "compoundVariants": [],
+    "defaultVariants": {}
   },
   "seed": {
     "slintProps": ["items", "columns", "tile-width"],

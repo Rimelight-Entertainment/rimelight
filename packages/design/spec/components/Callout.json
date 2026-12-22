@@ -3,7 +3,7 @@
   "category": "feedback",
   "platforms": {
     "web": true,
-    "slint": false
+    "slint": true
   },
   "excluded": null,
   "files": {
@@ -30,9 +30,15 @@
     },
     {
       "name": "avatar",
-      "type": "string",
+      "type": "image",
       "default": "",
       "description": "Image URL shown at the start instead of the icon."
+    },
+    {
+      "name": "actions",
+      "type": "[ActionButton]",
+      "default": [],
+      "description": "Action buttons under the content (vertical) or beside the close control (horizontal). Each is a button; pressing one fires `action` with its `value`. The `actions` slot replaces them."
     },
     {
       "name": "color",
@@ -97,6 +103,10 @@
     {
       "name": "header",
       "description": "Replaces the title, between title and description."
+    },
+    {
+      "name": "actions",
+      "description": "Replaces the action buttons."
     },
     {
       "name": "close",

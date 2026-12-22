@@ -22,8 +22,8 @@ const OMIT_KEYS = [
   "aria-labelledby",
   "aria-describedby",
   "onInput",
-  "onBlur",
-  "onFocus",
+  "onFocused",
+  "onBlurred",
   "onKeyDown",
   "onUpdateValue",
 ] as const;
@@ -111,8 +111,11 @@ export const RLInputNumber: Component<RLInputNumberProps> = (props) => {
           class={inputClasses().input}
           data-slot="input"
           onInput={props.onInput}
-          onBlur={commit}
-          onFocus={props.onFocus}
+          onBlur={() => {
+            commit();
+            props.onBlurred?.();
+          }}
+          onFocus={() => props.onFocused?.()}
           onKeyDown={handleKeyDown}
           onWheel={handleWheel}
         />

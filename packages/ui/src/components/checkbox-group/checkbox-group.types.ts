@@ -20,6 +20,20 @@ export type CheckboxGroupItem = CheckboxGroupItemValue | CheckboxGroupItemObject
 export type CheckboxGroupOrientation = "horizontal" | "vertical";
 export type CheckboxGroupLayout = "list" | "card" | "table";
 
+/** Context of the `itemsSlot`: the normalized items, the checked values, the limit, and the toggle the rows call. */
+export interface CheckboxGroupItemsContext {
+  /** Items, normalized, in order. */
+  items: CheckboxGroupItemObject[];
+  /** Checked values. */
+  value: CheckboxGroupItemValue[];
+  /** Maximum number of checked values; 0 means no limit. */
+  max: number;
+  /** True when the unchecked items are disabled. */
+  maxReached: boolean;
+  /** Reports a toggle of the item with this value to `checked`, as a click on a built-in row does. */
+  toggle: (value: CheckboxGroupItemValue, checked: boolean) => void;
+}
+
 export type RLCheckboxGroupProps<T extends CheckboxGroupItem = CheckboxGroupItem> = Omit<
   InferThemeProps<typeof RLCheckboxGroupTheme>,
   "onChange" | "highlight" | "disabled"
@@ -151,9 +165,9 @@ export type RLCheckboxGroupProps<T extends CheckboxGroupItem = CheckboxGroupItem
   descriptionSlot?: SlotRenderer<{ item: CheckboxGroupItemObject }>;
 
   /**
-   * Replaces the checkbox of each item row. Receives the normalized item.
+   * Draws the rows in place of the built-in checkboxes. Context: items, value, max, maxReached and toggle(value, checked).
    */
-  itemSlot?: SlotRenderer<{ item: CheckboxGroupItemObject }>;
+  itemsSlot?: SlotRenderer<CheckboxGroupItemsContext>;
 };
 
 // BEGIN GENERATED from spec/components/CheckboxGroup.json (packages/design/generate.ts). Do not edit.
@@ -240,9 +254,19 @@ export interface CheckboxGroupProps {
    */
   disabled?: boolean | undefined;
   /**
-   * Custom content for each item row.
+   * True once `max` values are selected.
+   * @default null
    */
-  itemSlot?: import("@solidjs/web").JSX.Element | undefined;
+  maxReached?: boolean | undefined;
+  /**
+   * Draws the rows in place of the built-in checkboxes. Context: items, value (the checked values), max, maxReached (true when the unchecked items are disabled) and the function toggle(value, checked), which reports a toggle as a click on a built-in row does; Slint: toggle-item(value, checked).
+   */
+  itemsSlot?: (ctx: {
+    items: CheckboxItem[];
+    value: string[];
+    max: number;
+    maxReached: boolean;
+  }) => import("@solidjs/web").JSX.Element;
   /**
    * Fires when the checked values change.
    */

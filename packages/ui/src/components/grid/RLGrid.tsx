@@ -1,34 +1,35 @@
-import { For, type Component } from "solid-js";
-import type { RLGridProps } from "./grid.types";
+import type { Component } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import type { RLGridContext, RLGridProps } from "./grid.types";
 import { RLGridTheme } from "../../themes.generated";
 
-const OMIT_KEYS = ["cols", "gap", "stagger"] as const;
+const OMIT_KEYS = [
+  "count",
+  "cols",
+  "gap",
+  "stagger",
+  "staggerOffset",
+  "cellHeight",
+  "children",
+] as const;
 
 export const RLGrid: Component<RLGridProps> = (props) => {
   const { Tag, classes, rest, children, theme } = RLGridTheme.setup(props, { omit: OMIT_KEYS });
 
-  // Each child is a cell. The cell carries the position state (`even` on every second cell), which a
-  // native :nth-child cannot give without counting the other children.
-  const cells = () => {
-    const value = children();
-    return (Array.isArray(value) ? value : [value]).filter(
-      (child) => child !== undefined && child !== null && child !== false,
-    );
+  // The cells flow in the theme's CSS grid (its columns follow the breakpoints). The caller places each cell with
+  // `cellStyle`, which gives the stagger: every second cell (index 1, 3, ...) is lowered by `staggerOffset`.
+  const cellStyle = (index: number): JSX.CSSProperties => {
+    const offset = props.stagger === true && index % 2 === 1 ? (props.staggerOffset ?? 80) : 0;
+    return offset === 0 ? {} : { transform: `translateY(${offset}px)` };
   };
 
+  const context = (): RLGridContext => ({ count: props.count ?? 0, cellStyle });
+
   return (
-    <Tag class={classes().root} data-slot="root" data-theme={theme()} {...rest}>
-      <For each={cells()}>
-        {(child, index) => (
-          <div
-            class={classes().cell}
-            data-slot="cell"
-            data-even={index() % 2 === 1 ? "" : undefined}
-          >
-            {child}
-          </div>
-        )}
-      </For>
+    <Tag data-slot="root" data-theme={theme()} class={classes().root} {...rest}>
+      {typeof children() === "function"
+        ? (children() as (ctx: RLGridContext) => JSX.Element)(context())
+        : children()}
     </Tag>
   );
 };

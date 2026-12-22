@@ -125,6 +125,10 @@ export interface InputPinProps {
    */
   ariaLabel?: string | undefined;
   /**
+   * Content rendered after the pin cells.
+   */
+  children?: import("@solidjs/web").JSX.Element | undefined;
+  /**
    * Fires on each edit.
    */
   onUpdateValue?: ((value: string) => void) | undefined;

@@ -3,7 +3,7 @@
   "category": "action",
   "platforms": {
     "web": true,
-    "slint": false
+    "slint": true
   },
   "excluded": null,
   "files": {
@@ -35,6 +35,18 @@
       "description": "Whether to render the scroll progress ring."
     },
     {
+      "name": "scrollTop",
+      "type": "length",
+      "default": 0,
+      "description": "How far the page is scrolled, px. The web reads the window; Slint is given it by the app."
+    },
+    {
+      "name": "scrollRange",
+      "type": "length",
+      "default": 0,
+      "description": "How far the page can scroll, px: the content height less the viewport height. The progress ring is `scrollTop` over this."
+    },
+    {
       "name": "ui",
       "type": "ui",
       "default": "",
@@ -51,7 +63,19 @@
       "reason": "CSS class; DOM only."
     }
   ],
-  "events": null,
+  "slots": [
+    {
+      "name": "children",
+      "description": "Icon content, in place of the default arrow-up icon."
+    }
+  ],
+  "events": [
+    {
+      "name": "toTop",
+      "args": [],
+      "description": "The button was pressed. The web scrolls the window to the top itself; Slint has no window scroll, so the app does."
+    }
+  ],
   "controlled": null,
   "parts": null,
   "theme": {

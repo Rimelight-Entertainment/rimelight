@@ -3,7 +3,7 @@
   "category": "action",
   "platforms": {
     "web": true,
-    "slint": false
+    "slint": true
   },
   "excluded": null,
   "files": {
@@ -31,6 +31,12 @@
       "description": "Extra classes on the root element.",
       "platforms": ["web"],
       "reason": "CSS class; DOM only."
+    }
+  ],
+  "slots": [
+    {
+      "name": "children",
+      "description": "Action content, placed by the caller."
     }
   ],
   "events": null,

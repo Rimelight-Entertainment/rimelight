@@ -182,6 +182,18 @@ export type RLContextMenuProps = Omit<InferThemeProps<typeof RLContextMenuTheme>
    */
   shift?: number | undefined;
   /**
+   * Minimum width of the panel, px. The panel grows to its widest row, up to `menuMaxWidth`.
+   *
+   * @default 220
+   */
+  menuWidth?: number | undefined;
+  /**
+   * Maximum width of the panel, px.
+   *
+   * @default 360
+   */
+  menuMaxWidth?: number | undefined;
+  /**
    * Visual size of menu items.
    *
    * @default "md"
@@ -215,10 +227,6 @@ export type RLContextMenuProps = Omit<InferThemeProps<typeof RLContextMenuTheme>
    * Renderer for each menu item.
    */
   itemSlot?: ((args: ContextMenuItemRenderArgs) => JSX.Element) | undefined;
-  /**
-   * Leading element of each row without its own `iconSlot` or `icon`. Receives the item.
-   */
-  itemIconSlot?: ((item: MenuItem) => JSX.Element) | undefined;
   /**
    * Trigger element when not using `children`.
    */
@@ -286,10 +294,6 @@ export type ContextMenuLayerProps = {
    */
   renderItem?: ((args: ContextMenuItemRenderArgs) => JSX.Element) | undefined;
   /**
-   * Leading element of each row without its own `iconSlot` or `icon`.
-   */
-  renderIcon?: ((item: MenuItem) => JSX.Element) | undefined;
-  /**
    * Whether this layer is a submenu.
    */
   isSubmenu?: boolean | undefined;
@@ -355,10 +359,35 @@ export interface ContextMenuProps {
    */
   submenuIcon?: string | undefined;
   /**
+   * Minimum width of the panel, px. The panel grows to its widest row, up to menuMaxWidth.
+   * @default 220
+   */
+  menuWidth?: number | undefined;
+  /**
+   * Maximum width of the panel, px.
+   * @default 360
+   */
+  menuMaxWidth?: number | undefined;
+  /**
    * Accessible name of the region.
    * @default ""
    */
   ariaLabel?: string | undefined;
+  /**
+   * Index of the keyboard-highlighted row, or -1. Read-only for tests and hosts.
+   * @default -1
+   */
+  highlight?: number | undefined;
+  /**
+   * True while the menu is shown. Read-only; open and updateOpen carry the controlled state.
+   * @default false
+   */
+  menuOpen?: boolean | undefined;
+  /**
+   * True while the trigger region has keyboard focus. Read-only.
+   * @default false
+   */
+  targetHasFocus?: boolean | undefined;
   /**
    * Gap between anchor and menu. Floating-ui positioning detail.
    * Web only: Floating-ui positioning detail; Slint positions at the pointer.
@@ -414,10 +443,6 @@ export interface ContextMenuProps {
    * Content in the popup, after the rows, for content that is not a row.
    */
   children?: import("@solidjs/web").JSX.Element | undefined;
-  /**
-   * Leading element of each row that has no `iconSlot` and no `icon`. Context: the item.
-   */
-  itemIconSlot?: ((item: MenuItem) => import("@solidjs/web").JSX.Element) | undefined;
   /**
    * A row was chosen.
    */

@@ -2,7 +2,7 @@
   "name": "ImageViewer",
   "category": "media",
   "platforms": {
-    "web": false,
+    "web": true,
     "slint": true
   },
   "excluded": null,
@@ -14,21 +14,127 @@
     "slint": ["packages/ui/rimelight_ui/ui/components/image-viewer.slint"]
   },
   "story": "components/image-viewer",
-  "description": "Slint-only lightbox.",
+  "description": "Lightbox that shows one image of a list at a time.",
   "props": [
     {
       "name": "ariaLabel",
       "type": "string",
       "default": "",
       "description": "Accessible name of the close control. Empty uses the built-in `image-viewer.close` string."
+    },
+    {
+      "name": "images",
+      "type": "[ImageViewerItem]",
+      "default": [],
+      "description": "The images, in order."
+    },
+    {
+      "name": "currentIndex",
+      "type": "int",
+      "default": 0,
+      "description": "The image shown. Two-way. Clamped to the list when read, so an out-of-range value shows the nearest image."
+    },
+    {
+      "name": "isOpen",
+      "type": "bool",
+      "default": false,
+      "description": "Shows the viewer when true. Two-way: read it back to see whether it is shown."
+    },
+    {
+      "name": "previousLabel",
+      "type": "string",
+      "default": "Previous image",
+      "description": "Accessible name of the previous control."
+    },
+    {
+      "name": "nextLabel",
+      "type": "string",
+      "default": "Next image",
+      "description": "Accessible name of the next control."
+    },
+    {
+      "name": "hostWidth",
+      "type": "number",
+      "default": 0,
+      "description": "Width in px of the window the viewer covers. 0 uses the window size."
+    },
+    {
+      "name": "hostHeight",
+      "type": "number",
+      "default": 0,
+      "description": "Height in px of the window the viewer covers. 0 uses the window size."
+    },
+    {
+      "name": "shownIndex",
+      "type": "int",
+      "default": -1,
+      "description": "Read only. The image actually shown: currentIndex clamped to the list, -1 when the list is empty."
     }
   ],
-  "events": null,
+  "model": [
+    {
+      "name": "ImageViewerItem",
+      "fields": [
+        {
+          "name": "image",
+          "type": "image",
+          "description": "The decoded picture."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "default": "",
+          "description": "Shown above the picture, for example the file name."
+        }
+      ]
+    }
+  ],
+  "slots": [
+    {
+      "name": "children",
+      "description": "Content rendered inside the viewer."
+    }
+  ],
+  "events": [
+    {
+      "name": "opened",
+      "args": [],
+      "description": "The viewer opened."
+    },
+    {
+      "name": "closed",
+      "args": [],
+      "description": "The viewer closed."
+    },
+    {
+      "name": "indexChanged",
+      "args": [
+        {
+          "name": "index",
+          "type": "int"
+        }
+      ],
+      "description": "The user moved to another image."
+    }
+  ],
   "controlled": null,
   "parts": null,
   "strings": ["image-viewer.close"],
   "theme": {
-    "slots": ["root"]
+    "slots": ["root", "stage", "picture", "title", "counter", "close", "previous", "next"],
+    "base": {
+      "root": "fixed inset-0 m-0 p-0 border-none max-w-none max-h-none w-[var(--rl-host-width)] h-[var(--rl-host-height)]",
+      "stage": "absolute inset-0",
+      "picture": "absolute inset-3 w-[calc(100%_-_1.5rem)] h-[calc(100%_-_1.5rem)] object-contain",
+      "title": "absolute top-3 left-3",
+      "counter": "absolute bottom-3 left-1/2 -translate-x-1/2",
+      "close": "absolute top-3 right-3",
+      "previous": "absolute left-3 top-1/2 -translate-y-1/2",
+      "next": "absolute right-3 top-1/2 -translate-y-1/2"
+    },
+    "variants": {},
+    "compoundVariants": [],
+    "defaultVariants": {}
   },
   "seed": {
     "slintProps": [
@@ -39,6 +145,6 @@
       "previous-label",
       "close-label"
     ],
-    "notes": "Slint-only lightbox. Web gallery is a separate grid."
+    "notes": "Lightbox over a list of images. Web gallery is a separate grid."
   }
 }

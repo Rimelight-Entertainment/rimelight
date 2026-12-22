@@ -2,7 +2,7 @@
   "name": "Stat",
   "category": "data",
   "platforms": {
-    "web": false,
+    "web": true,
     "slint": true
   },
   "excluded": null,
@@ -50,11 +50,41 @@
       "description": "Empty hides the caption."
     }
   ],
+  "slots": [
+    {
+      "name": "children",
+      "description": "Content placed by the caller inside the stat."
+    }
+  ],
   "events": null,
   "controlled": null,
   "parts": null,
   "theme": {
-    "slots": ["root"]
+    "compoundVariants": [],
+    "defaultVariants": {
+      "trend": "flat"
+    },
+    "slots": ["root", "label", "value", "delta", "caption"],
+    "base": {
+      "root": "flex flex-col gap-1 items-start",
+      "label": "text-sm font-medium text-muted",
+      "value": "text-3xl font-semibold text-ink",
+      "delta": "flex items-center gap-1 text-sm font-medium text-muted",
+      "caption": "text-xs text-muted"
+    },
+    "variants": {
+      "trend": {
+        "up": {
+          "delta": "text-tone"
+        },
+        "down": {
+          "delta": "text-error"
+        },
+        "flat": {
+          "delta": "text-muted"
+        }
+      }
+    }
   },
   "seed": {
     "slintProps": ["label", "value", "delta", "trend", "caption"],

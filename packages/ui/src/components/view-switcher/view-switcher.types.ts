@@ -21,6 +21,15 @@ export interface ViewSwitcherProps {
    * @default 0
    */
   triggerHeight?: number | undefined;
+  /**
+   * Extra classes on the root element.
+   * @default ""
+   */
+  class?: import("../../types").ClassValue | undefined;
+  /**
+   * View options, placed by the caller.
+   */
+  children?: import("@solidjs/web").JSX.Element | undefined;
   onPicked?: ((index: number) => void) | undefined;
 }
 

@@ -3,7 +3,7 @@
   "category": "overlay",
   "platforms": {
     "web": true,
-    "slint": false
+    "slint": true
   },
   "excluded": null,
   "files": {
@@ -22,7 +22,7 @@
         "enum": ["click", "hover", "both"]
       },
       "default": "both",
-      "description": "Interactions that open the popover. Slint implements click only until the owner decides on hover (review O-3)."
+      "description": "Interactions that open the popover: a press (click), the pointer over the trigger (hover), or both."
     },
     {
       "name": "open",
@@ -44,7 +44,7 @@
         "enum": ["top", "bottom", "left", "right"]
       },
       "default": "bottom",
-      "description": "Side of the trigger the panel opens on. Slint flips when there is no room."
+      "description": "Side of the trigger the panel opens on. A bottom or right panel flips to the other side when the window has no room, and the panel stays inside the window on both axes."
     },
     {
       "name": "sideOffset",
@@ -53,10 +53,38 @@
       "description": "Gap between trigger and panel, px. Web default not documented in the source; 4 chosen (review)."
     },
     {
+      "name": "size",
+      "type": "size",
+      "default": "md",
+      "description": "Panel padding and gap, from the theme's size variant (xs to xl)."
+    },
+    {
+      "name": "panelWidth",
+      "type": "length",
+      "default": 0,
+      "description": "Width of the panel, px. 0 fits the panel to its content."
+    },
+    {
       "name": "ariaLabel",
       "type": "string",
       "default": "",
       "description": "Accessible name of the panel when it has no visible heading."
+    },
+    {
+      "name": "contentPadding",
+      "type": "length",
+      "default": -1,
+      "description": "Padding of the panel, px. Negative uses the theme's padding for the size.",
+      "platforms": ["slint"],
+      "reason": "Slint-only: a host whose rows bring their own inset overrides the theme padding. The web panel is styled by the theme and class."
+    },
+    {
+      "name": "contentSpacing",
+      "type": "length",
+      "default": -1,
+      "description": "Gap between the panel's children, px. Negative uses the theme's gap for the size.",
+      "platforms": ["slint"],
+      "reason": "Slint-only: a host whose rows bring their own gap overrides the theme gap. The web panel is styled by the theme and class."
     }
   ],
   "slots": [
@@ -100,7 +128,7 @@
       "root": "relative inline-flex items-center justify-center",
       "trigger": "inline-flex items-center justify-center",
       "content": [
-        "absolute z-50 rounded-xl border border-default bg-elevated text-ink shadow-xl outline-none pointer-events-none"
+        "absolute z-50 rounded-xl border border-default bg-elevated text-ink shadow-xl outline-none pointer-events-none [width:var(--rl-panel-width,auto)] [translate:var(--rl-shift-x,0px)_var(--rl-shift-y,0px)]"
       ]
     },
     "variants": {

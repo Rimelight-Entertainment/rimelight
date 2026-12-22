@@ -16,5 +16,9 @@ export interface PresenceDotProps {
    * @default ""
    */
   accessibleName?: string | undefined;
+  /**
+   * Content placed by the caller inside the presence dot.
+   */
+  children?: import("@solidjs/web").JSX.Element | undefined;
 }
 // END GENERATED from spec/components/PresenceDot.json

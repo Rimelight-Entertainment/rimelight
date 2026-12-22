@@ -150,6 +150,10 @@ export interface InputRatingProps {
    */
   hoverable?: boolean | undefined;
   /**
+   * Content rendered after the rating control.
+   */
+  children?: import("@solidjs/web").JSX.Element | undefined;
+  /**
    * Called with the next value when the user changes the rating.
    */
   onUpdateValue?: ((value: number) => void) | undefined;

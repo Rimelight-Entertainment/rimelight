@@ -67,6 +67,68 @@ export interface LinkGroupProps {
    * The links in the group. Each entry takes the full `RLLink` props.
    * @default null
    */
-  links?: string | undefined;
+  links?: LinkGroupLink[] | undefined;
+  /**
+   * Replaces the link list when set.
+   */
+  children?: import("@solidjs/web").JSX.Element | undefined;
+}
+
+export interface LinkGroupLink {
+  /**
+   * Visible text of the link.
+   * @default ""
+   */
+  label?: string | undefined;
+  /**
+   * Target URL.
+   * @default ""
+   */
+  href?: string | undefined;
+  /**
+   * Link target window.
+   * @default ""
+   */
+  target?: string | undefined;
+  /**
+   * Opens outside the app.
+   * @default false
+   */
+  external?: boolean | undefined;
+  /**
+   * Link relation.
+   * @default ""
+   */
+  rel?: string | undefined;
+  /**
+   * Icon before the label.
+   * @default ""
+   */
+  leadingIcon?: string | undefined;
+  /**
+   * Icon after the label.
+   * @default ""
+   */
+  trailingIcon?: string | undefined;
+  /**
+   * Marks the current page.
+   * @default false
+   */
+  current?: boolean | undefined;
+  /**
+   * Marks the active link.
+   * @default false
+   */
+  active?: boolean | undefined;
+  /**
+   * Not clickable.
+   * @default false
+   */
+  disabled?: boolean | undefined;
+  /**
+   * Accessible name of the link.
+   * @default ""
+   */
+  "aria-label"?: string | undefined;
 }
 // END GENERATED from spec/components/LinkGroup.json

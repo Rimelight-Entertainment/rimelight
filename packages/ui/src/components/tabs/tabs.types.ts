@@ -21,6 +21,11 @@ export type RLTabsProps<T extends TabItem = TabItem> = InferThemeProps<typeof RL
    */
   onUpdateValue?: ((value: string) => void) | undefined;
   /**
+   * Accessible name of the tab list.
+   * @default ""
+   */
+  accessibleName?: string | undefined;
+  /**
    * Whether to render the panel body automatically from each item's `content`. Set to false for the
    * tab bar only.
    * @default true
@@ -87,6 +92,11 @@ export interface TabsProps {
    * @default "md"
    */
   size?: "xs" | "sm" | "md" | "lg" | "xl" | undefined;
+  /**
+   * Accessible name of the tab list.
+   * @default ""
+   */
+  accessibleName?: string | undefined;
   /**
    * Replaces the default trigger of each tab. Context: the item, its index and whether it is active.
    */

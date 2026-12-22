@@ -3,7 +3,7 @@
   "category": "action",
   "platforms": {
     "web": true,
-    "slint": false
+    "slint": true
   },
   "excluded": null,
   "files": {
@@ -23,13 +23,6 @@
       "description": "Raw markdown content copied to the clipboard."
     },
     {
-      "name": "onClick",
-      "type": "string",
-      "default": null,
-      "description": "Click handler. Runs after the markdown is copied, so a consumer handler cannot replace the copy.",
-      "tsType": "ButtonClickHandler | undefined"
-    },
-    {
       "name": "ui",
       "type": "ui",
       "default": "",
@@ -46,7 +39,19 @@
       "reason": "CSS class; DOM only."
     }
   ],
-  "events": null,
+  "slots": [
+    {
+      "name": "children",
+      "description": "Button content, in place of the default copy label."
+    }
+  ],
+  "events": [
+    {
+      "name": "click",
+      "args": [],
+      "description": "Runs after the markdown is copied, so a consumer handler cannot replace the copy."
+    }
+  ],
   "controlled": null,
   "parts": null,
   "theme": {

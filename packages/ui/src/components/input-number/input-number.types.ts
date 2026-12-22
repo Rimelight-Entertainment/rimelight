@@ -82,20 +82,14 @@ export type RLInputNumberProps = Omit<
    */
   onInput?: (e: InputEvent & { currentTarget: HTMLInputElement }) => void;
   /**
-   * Native `blur` event handler.
-   * @default undefined
-   */
-  onBlur?: (e: FocusEvent & { currentTarget: HTMLInputElement }) => void;
-  /**
-   * Native `focus` event handler.
-   * @default undefined
-   */
-  onFocus?: (e: FocusEvent & { currentTarget: HTMLInputElement }) => void;
-  /**
    * Native `keydown` event handler.
    * @default undefined
    */
   onKeyDown?: (e: KeyboardEvent & { currentTarget: HTMLInputElement }) => void;
+  /** The input gained focus. */
+  onFocused?: (() => void) | undefined;
+  /** The input lost focus. */
+  onBlurred?: (() => void) | undefined;
 };
 
 // BEGIN GENERATED from spec/components/InputNumber.json (packages/design/generate.ts). Do not edit.
@@ -165,16 +159,30 @@ export interface InputNumberProps {
    */
   ariaLabel?: string | undefined;
   /**
+   * True while the component holds keyboard focus.
+   * @default null
+   */
+  hasFocus?: boolean | undefined;
+  /**
+   * The text shown in the field, as the user sees it.
+   * @default null
+   */
+  text?: string | undefined;
+  /**
+   * Content rendered after the number input.
+   */
+  children?: import("@solidjs/web").JSX.Element | undefined;
+  /**
    * Fires when the value changes by typing, stepping or blur.
    */
   onUpdateValue?: ((value: number) => void) | undefined;
   /**
    * Fires when the field loses focus.
    */
-  onBlur?: (() => void) | undefined;
+  onBlurred?: (() => void) | undefined;
   /**
    * Fires when the field gains focus.
    */
-  onFocus?: (() => void) | undefined;
+  onFocused?: (() => void) | undefined;
 }
 // END GENERATED from spec/components/InputNumber.json

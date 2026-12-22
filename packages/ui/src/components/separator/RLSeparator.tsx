@@ -24,7 +24,7 @@ export const RLSeparator: Component<RLSeparatorProps> = (props) => {
 
   const avatarProps = createMemo(() => {
     if (hasAvatarSlot() || !props.avatar) return undefined;
-    return typeof props.avatar === "string" ? { src: props.avatar } : props.avatar;
+    return { src: props.avatar };
   });
   const iconName = createMemo(() => (hasIconSlot() ? undefined : props.icon));
 

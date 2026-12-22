@@ -32,6 +32,12 @@
       "type": "int",
       "default": 0,
       "description": "The item that holds the roving focus, two-way."
+    },
+    {
+      "name": "class",
+      "type": "class",
+      "default": "",
+      "description": "Extra classes on the root element."
     }
   ],
   "model": [

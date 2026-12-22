@@ -38,6 +38,7 @@ const OMIT_KEYS = [
   "metaAlt",
   "metaDownload",
   "onUpdateOpen",
+  "onDownload",
 ] as const;
 
 export const RLImage: Component<RLImageProps> = (props) => {
@@ -131,6 +132,7 @@ export const RLImage: Component<RLImageProps> = (props) => {
   };
 
   const handleDownload = async () => {
+    props.onDownload?.();
     const url = activeModalSrc();
     if (!url) return;
     try {
@@ -366,7 +368,7 @@ export const RLImage: Component<RLImageProps> = (props) => {
                   <div class={classes().infoRow}>
                     <RLIcon name="image" class={classes().infoIcon} aria-hidden="true" />
                     <span class={classes().infoLabel}>{uiT("image.source")}</span>
-                    <span class={classes().infoSource}>{fileName()}</span>
+                    <span class={classes().infoSource}>{props.metadata?.name ?? fileName()}</span>
                   </div>
                 </Show>
                 <Show when={props.metaFormat !== false}>

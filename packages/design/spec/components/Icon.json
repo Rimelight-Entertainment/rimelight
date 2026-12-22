@@ -33,6 +33,7 @@
       "description": "Icon size token."
     }
   ],
+  "slots": null,
   "events": null,
   "controlled": null,
   "parts": null,

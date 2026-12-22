@@ -3,7 +3,7 @@
   "category": "navigation",
   "platforms": {
     "web": true,
-    "slint": false
+    "slint": true
   },
   "excluded": null,
   "files": {
@@ -43,6 +43,12 @@
     {
       "name": "NavigationMenuItem",
       "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "description": "Unique within the list. Slint: a child names its group in `parent` by this id.",
+          "platforms": ["slint"]
+        },
         {
           "name": "label",
           "type": "string",
@@ -85,23 +91,36 @@
           "type": {
             "list": "NavigationMenuItem"
           },
-          "description": "Child links. A child that has its own children renders as a titled group."
+          "description": "Child links. A child that has its own children renders as a titled group.",
+          "platforms": ["web"]
+        },
+        {
+          "name": "parent",
+          "type": "string",
+          "description": "Slint: the `id` of the group this item belongs to, or empty for a top-level item. Web uses `children`.",
+          "platforms": ["slint"]
         }
       ]
     }
   ],
   "slots": [
     {
-      "name": "panel",
-      "description": "Mega-menu panel for an item. Context: the item and its index. Shown when the item has children or a panel key.",
-      "kind": "items",
-      "part": "NavigationMenuItem"
+      "name": "items",
+      "description": "Draws the top-level items in place of the built-in links and groups. Context: items (a child names its group in parent) and orientation. Draw a group's panel in the slot with Popover (its @children) on Slint, or with the panel slot on web.",
+      "context": {
+        "items": "[NavigationMenuItem]",
+        "orientation": "string"
+      }
     },
     {
-      "name": "item",
-      "description": "Replaces the link or trigger of an item. Context: the item, its index and active.",
-      "kind": "items",
-      "part": "NavigationMenuItem"
+      "name": "panel",
+      "description": "Mega-menu panel for an item. Context: the item and its index. Shown when the item has children or a panel key.",
+      "context": {
+        "item": "NavigationMenuItem",
+        "index": "int"
+      },
+      "platforms": ["web"],
+      "reason": "Slint draws a group's panel in a PopupWindow, where only @children can go. The caller draws each item's panel itself in the items slot: a Popover with its panel as @children."
     }
   ],
   "events": [

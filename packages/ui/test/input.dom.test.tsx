@@ -118,10 +118,10 @@ describe("RLInput", () => {
       expect(fired).toBe(1);
     });
 
-    it("calls onFocus and onBlur when the input gains and loses focus", () => {
+    it("calls onFocused and onBlurred when the input gains and loses focus", () => {
       const events: string[] = [];
       const root = mount(() => (
-        <RLInput onFocus={() => events.push("focus")} onBlur={() => events.push("blur")} />
+        <RLInput onFocused={() => events.push("focus")} onBlurred={() => events.push("blur")} />
       ));
       dispatch(input(root), new Event("focus", { bubbles: true }));
       dispatch(input(root), new Event("blur", { bubbles: true }));

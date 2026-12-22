@@ -74,7 +74,56 @@ export type RLSlideoverProps = Omit<
    * Called whenever the open state changes.
    */
   onUpdateOpen?: ((open: boolean) => void) | undefined;
+  /**
+   * Accessible name of the close control. Empty uses the shared `slideover.close` string.
+   *
+   * @default ""
+   */
+  ariaLabel?: string | undefined;
+  /**
+   * Footer buttons, right-aligned after the children. Each click reports its index through `onActionClicked`.
+   *
+   * @default []
+   */
+  actions?: SlideoverAction[] | undefined;
+  /**
+   * Fires when a footer action is pressed. `index` is its position in `actions`.
+   */
+  onActionClicked?: ((index: number) => void) | undefined;
+  /**
+   * Slint only: height of the window the panel covers. Accepted on the web for parity and unused.
+   *
+   * @default 0
+   */
+  hostHeight?: number | undefined;
+  /**
+   * Slint only: width of the window the panel covers. Accepted on the web for parity and unused.
+   *
+   * @default 0
+   */
+  hostWidth?: number | undefined;
+  /**
+   * Slint only: true while an overlay opened over this panel is open. Accepted on the web for parity and unused.
+   *
+   * @default false
+   */
+  childOpen?: boolean | undefined;
+  /**
+   * Slint only: Android Back was pressed while `childOpen` is true. Accepted on the web for parity and unused.
+   */
+  onBackToChild?: (() => void) | undefined;
 };
+
+export interface SlideoverAction {
+  /**
+   * Button label.
+   */
+  text?: string | undefined;
+  /**
+   * Button variant.
+   */
+  variant?: "solid" | "outline" | "soft" | "subtle" | "ghost" | "link" | undefined;
+}
 
 // BEGIN GENERATED from spec/components/Slideover.json (packages/design/generate.ts). Do not edit.
 /**
@@ -83,7 +132,7 @@ export type RLSlideoverProps = Omit<
  */
 export interface SlideoverProps {
   /**
-   * Edge the panel slides in from. Width or height comes from `class`.
+   * Edge the panel slides in from.
    * @default "left"
    */
   side?: "top" | "right" | "bottom" | "left" | undefined;
@@ -98,10 +147,45 @@ export interface SlideoverProps {
    */
   dismissible?: boolean | undefined;
   /**
-   * Accessible name when no ModalHeader title is used.
+   * Accessible name of the close control. Empty uses the shared `slideover.close` string.
    * @default ""
    */
   ariaLabel?: string | undefined;
+  /**
+   * Heading of the panel, shown in a ModalHeader above the children. Empty and no description draws no header.
+   * @default ""
+   */
+  title?: string | undefined;
+  /**
+   * Text under the title, in the same ModalHeader.
+   * @default ""
+   */
+  description?: string | undefined;
+  /**
+   * Width of a left or right panel, or height of a top or bottom panel. Each is capped to the window.
+   * @default "md"
+   */
+  size?: "sm" | "md" | "lg" | undefined;
+  /**
+   * Footer buttons, right-aligned after the children. Each click reports its index through `actionClicked`.
+   * @default []
+   */
+  actions?: SlideoverAction[] | undefined;
+  /**
+   * Width of the window the panel covers. 0 uses the window size.
+   * @default 0
+   */
+  hostWidth?: number | undefined;
+  /**
+   * Height of the window the panel covers. 0 uses the window size.
+   * @default 0
+   */
+  hostHeight?: number | undefined;
+  /**
+   * True while an overlay opened over this panel (a row menu) is open. Android Back then goes to that overlay (`backToChild`), not to the panel.
+   * @default false
+   */
+  childOpen?: boolean | undefined;
   /**
    * Renders into a portal.
    * Web only: DOM portal.
@@ -136,5 +220,24 @@ export interface SlideoverProps {
    * The slide-out ended.
    */
   onClosed?: (() => void) | undefined;
+  /**
+   * A footer action was pressed. `index` is its position in `actions`.
+   */
+  onActionClicked?: ((index: number) => void) | undefined;
+  /**
+   * Android Back was pressed while `childOpen` is true. The caller closes the overlay over the panel.
+   */
+  onBackToChild?: (() => void) | undefined;
+}
+
+export interface SlideoverAction {
+  /**
+   * Button label.
+   */
+  text?: string | undefined;
+  /**
+   * Button variant.
+   */
+  variant?: "solid" | "outline" | "soft" | "subtle" | "ghost" | "link" | undefined;
 }
 // END GENERATED from spec/components/Slideover.json

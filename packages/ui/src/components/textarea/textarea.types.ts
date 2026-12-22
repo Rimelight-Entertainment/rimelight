@@ -160,6 +160,11 @@ export interface TextareaProps {
    */
   anchorOffset?: number | undefined;
   /**
+   * Number of text rows currently shown.
+   * @default null
+   */
+  visibleRows?: number | undefined;
+  /**
    * Fires on each edit.
    */
   onUpdateValue?: ((value: string) => void) | undefined;
@@ -171,5 +176,18 @@ export interface TextareaProps {
    * Fires on Escape.
    */
   onCancel?: (() => void) | undefined;
+  /**
+   * Slint only. Asked on every key press before Enter and Escape are handled. Returns true to take the key (the field then does nothing more with it), for an app's keymap.
+   */
+  onKeyChord?:
+    | ((
+        text: string,
+        key: string,
+        ctrl: boolean,
+        alt: boolean,
+        shift: boolean,
+        meta: boolean,
+      ) => void)
+    | undefined;
 }
 // END GENERATED from spec/components/Textarea.json

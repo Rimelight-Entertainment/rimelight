@@ -19,6 +19,40 @@ export interface QuickActionProps {
    */
   openRequest?: number | undefined;
   /**
+   * True while the menu is shown. Read-only.
+   * @default false
+   */
+  menuOpen?: boolean | undefined;
+  /**
+   * True while the tooltip is shown. Read-only.
+   * @default false
+   */
+  tooltipShown?: boolean | undefined;
+  /**
+   * Window x of the trigger, px. Read-only, for the layout tests.
+   * @default 0
+   */
+  testX?: number | undefined;
+  /**
+   * Window y of the trigger, px. Read-only, for the layout tests.
+   * @default 0
+   */
+  testY?: number | undefined;
+  /**
+   * Width of the trigger, px. Read-only, for the layout tests.
+   * @default null
+   */
+  testW?: number | undefined;
+  /**
+   * Height of the trigger, px. Read-only, for the layout tests.
+   * @default null
+   */
+  testH?: number | undefined;
+  /**
+   * Content placed by the caller inside the quick action.
+   */
+  children?: import("@solidjs/web").JSX.Element | undefined;
+  /**
    * Fired when an item is picked. The menu closes in the markup.
    */
   onItemPicked?: ((value: string) => void) | undefined;

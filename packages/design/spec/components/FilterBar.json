@@ -2,7 +2,7 @@
   "name": "FilterBar",
   "category": "data",
   "platforms": {
-    "web": false,
+    "web": true,
     "slint": true
   },
   "excluded": null,
@@ -62,6 +62,12 @@
       ]
     }
   ],
+  "slots": [
+    {
+      "name": "children",
+      "description": "Filter controls, placed by the caller."
+    }
+  ],
   "events": [
     {
       "name": "queryChanged",
@@ -95,7 +101,16 @@
   ],
   "parts": null,
   "theme": {
-    "slots": ["root"]
+    "slots": ["root", "search", "chips", "clear"],
+    "base": {
+      "root": "flex flex-wrap items-center gap-2",
+      "search": "min-w-48 flex-1",
+      "chips": "flex flex-wrap items-center gap-1.5",
+      "clear": "text-sm"
+    },
+    "variants": {},
+    "compoundVariants": [],
+    "defaultVariants": {}
   },
   "seed": {
     "slintProps": ["query", "chips", "placeholder", "search-label", "clear-all-label"],

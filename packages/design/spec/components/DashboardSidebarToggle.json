@@ -3,7 +3,7 @@
   "category": "shell",
   "platforms": {
     "web": true,
-    "slint": false
+    "slint": true
   },
   "excluded": null,
   "files": {
@@ -29,7 +29,13 @@
       "description": "Content of the component."
     }
   ],
-  "events": null,
+  "events": [
+    {
+      "name": "click",
+      "args": [],
+      "description": "Fires when the toggle is activated. The app sets the sidebar's `openMobile` value from it."
+    }
+  ],
   "controlled": null,
   "parts": null,
   "theme": {

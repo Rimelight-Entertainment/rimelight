@@ -2,7 +2,7 @@ import type {
   RLNavigationMenuProps,
   NavigationMenuItem,
   NavigationMenuPanelContext,
-  NavigationMenuItemContext,
+  NavigationMenuItemsContext,
 } from "./navigation-menu.types";
 import { RLNavigationMenuTheme } from "../../themes.generated";
 import { createMemo, createSignal, For, Show, onSettled, type Component } from "solid-js";
@@ -30,7 +30,7 @@ export const RLNavigationMenu: Component<RLNavigationMenuProps> = (props) => {
   const { Tag, classes, rest, slots, children, theme } = RLNavigationMenuTheme.setup(props, {
     as: "nav",
     omit: OMIT_KEYS,
-    slots: ["panelSlot", "itemSlot"] as const,
+    slots: ["panelSlot", "itemsSlot"] as const,
   });
 
   let navRef: HTMLElement | undefined;
@@ -41,6 +41,12 @@ export const RLNavigationMenu: Component<RLNavigationMenuProps> = (props) => {
   const items = createMemo(() => props.items ?? []);
   // The theme defaults `orientation` to "horizontal"; any value other than "vertical" is horizontal.
   const isHorizontal = () => props.orientation !== "vertical";
+
+  // The context of `itemsSlot`: the items in order and the orientation.
+  const itemsContext = (): NavigationMenuItemsContext => ({
+    items: items(),
+    orientation: isHorizontal() ? "horizontal" : "vertical",
+  });
   const orientation = () => (isHorizontal() ? "horizontal" : "vertical");
   // Trigger carries the `link` slot too, so one `ui.link` override styles both.
   const triggerClass = createMemo(() => `${classes().link} ${classes().trigger}`);
@@ -192,26 +198,26 @@ export const RLNavigationMenu: Component<RLNavigationMenuProps> = (props) => {
       {...rest}
     >
       <ul class={classes().list} data-slot="list" role="list">
-        <For each={items()}>
-          {(item, i) => {
-            const isOpen = () => openIndex() === i();
-            const isActive = () => isItemActive(item);
+        <Show
+          when={slots.itemsSlot()}
+          fallback={
+            <For each={items()}>
+              {(item, i) => {
+                const isOpen = () => openIndex() === i();
+                const isActive = () => isItemActive(item);
 
-            return (
-              <li
-                class={classes().item}
-                data-slot="item"
-                data-nav-item
-                data-index={i()}
-                onMouseEnter={() => {
-                  if (!isHorizontal()) return;
-                  if (hasPanel(item)) openItem(i());
-                  else scheduleClose();
-                }}
-              >
-                <Show
-                  when={slots.itemSlot()}
-                  fallback={
+                return (
+                  <li
+                    class={classes().item}
+                    data-slot="item"
+                    data-nav-item
+                    data-index={i()}
+                    onMouseEnter={() => {
+                      if (!isHorizontal()) return;
+                      if (hasPanel(item)) openItem(i());
+                      else scheduleClose();
+                    }}
+                  >
                     <Show
                       when={hasPanel(item)}
                       fallback={
@@ -257,35 +263,29 @@ export const RLNavigationMenu: Component<RLNavigationMenuProps> = (props) => {
                         />
                       </RLButton>
                     </Show>
-                  }
-                >
-                  {(renderer) =>
-                    renderSlot(renderer(), {
-                      item,
-                      index: i(),
-                      active: isActive(),
-                    } satisfies NavigationMenuItemContext)
-                  }
-                </Show>
 
-                {/* Vertical: inline accordion. Uses the item's slot panel when one exists,
+                    {/* Vertical: inline accordion. Uses the item's slot panel when one exists,
                     otherwise the item's own links. */}
-                <Show when={!isHorizontal() && hasChildren(item)}>
-                  <div
-                    class={classes().content}
-                    data-slot="content"
-                    data-nav-content
-                    data-item-index={i()}
-                    data-open={isOpen() ? "" : undefined}
-                    role="region"
-                  >
-                    {renderPanel(item, i())}
-                  </div>
-                </Show>
-              </li>
-            );
-          }}
-        </For>
+                    <Show when={!isHorizontal() && hasChildren(item)}>
+                      <div
+                        class={classes().content}
+                        data-slot="content"
+                        data-nav-content
+                        data-item-index={i()}
+                        data-open={isOpen() ? "" : undefined}
+                        role="region"
+                      >
+                        {renderPanel(item, i())}
+                      </div>
+                    </Show>
+                  </li>
+                );
+              }}
+            </For>
+          }
+        >
+          {renderSlot(slots.itemsSlot(), itemsContext())}
+        </Show>
       </ul>
 
       {children()}

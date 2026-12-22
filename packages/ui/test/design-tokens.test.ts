@@ -37,11 +37,13 @@ describe("built-in palettes come from @rimelight/design", () => {
 
   it("every built-in shade matches the design ramp exactly once", async () => {
     const css = await preflight();
+    // The [data-theme] blocks declare the colours again, so only :root is counted.
+    const root = /:root \{([\s\S]*?)\n\}/.exec(css)![1]!;
     for (const name of BUILT_IN) {
       for (const s of SHADES) {
         const { light, dark } = DESIGN[`ramp.${name}.${s}`]!.$value;
         const decl = `--rl-${name}-${s}: light-dark(${lc(light)}, ${lc(dark)});`;
-        expect(css.split(decl).length - 1, decl).toBe(1);
+        expect(root.split(decl).length - 1, decl).toBe(1);
       }
     }
   });
@@ -66,7 +68,7 @@ describe("role variables are emitted in the preflight", () => {
     const css = await preflight();
     expect(css).toContain("--rl-color-accent-default: light-dark(#0d7fff, #4da0ff);");
     expect(css).toContain("--rl-radius-control: 6px;");
-    expect(css).toContain("--rl-size-sidebar-width: 240px;");
+    expect(css).toContain("--rl-size-sidebar-width: 256px;");
     expect(css).toContain("--rl-motion-base: 200ms;");
     expect(css).toContain("--rl-motion-ease-standard: cubic-bezier(0.2, 0, 0, 1);");
     expect(css).toContain("--rl-type-body-font-size: 14px;");

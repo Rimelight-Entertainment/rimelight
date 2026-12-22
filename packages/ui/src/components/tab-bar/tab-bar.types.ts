@@ -12,6 +12,15 @@ export interface TabBarProps {
    * @default -1
    */
   selected?: number | undefined;
+  /**
+   * Utility classes appended to the root slot.
+   * @default ""
+   */
+  class?: string | undefined;
+  /**
+   * Tabs and other bar content, placed by the caller.
+   */
+  children?: import("@solidjs/web").JSX.Element | undefined;
   onActivated?: ((index: number) => void) | undefined;
 }
 // END GENERATED from spec/components/TabBar.json

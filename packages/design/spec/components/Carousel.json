@@ -3,7 +3,7 @@
   "category": "media",
   "platforms": {
     "web": true,
-    "slint": false
+    "slint": true
   },
   "excluded": null,
   "files": {
@@ -33,10 +33,14 @@
     },
     {
       "name": "prev",
-      "type": "string",
+      "type": {
+        "props": "Button"
+      },
       "default": null,
       "description": "Button configuration for the previous arrow. Setting `prev` or `next` also shows the arrows.",
-      "tsType": "Omit<RLButtonProps, \"href\" | \"to\"> | undefined"
+      "tsType": "Omit<RLButtonProps, \"href\" | \"to\"> | undefined",
+      "platforms": ["web"],
+      "reason": "A button props object (variant, colour, size, aria-label). Slint's arrows are the Button component with the carousel's own styling, so the object has no Slint field."
     },
     {
       "name": "prevIcon",
@@ -46,10 +50,14 @@
     },
     {
       "name": "next",
-      "type": "string",
+      "type": {
+        "props": "Button"
+      },
       "default": null,
       "description": "Button configuration for the next arrow. Setting `prev` or `next` also shows the arrows.",
-      "tsType": "Omit<RLButtonProps, \"href\" | \"to\"> | undefined"
+      "tsType": "Omit<RLButtonProps, \"href\" | \"to\"> | undefined",
+      "platforms": ["web"],
+      "reason": "A button props object (variant, colour, size, aria-label). Slint's arrows are the Button component with the carousel's own styling, so the object has no Slint field."
     },
     {
       "name": "nextIcon",
@@ -79,24 +87,44 @@
     },
     {
       "name": "autoplay",
-      "type": "string",
+      "type": "bool",
       "default": false,
-      "description": "Enable autoplay, or pass an options object.",
+      "description": "Enable autoplay, or pass an options object. Pauses while the pointer is over the carousel.",
       "tsType": "boolean | CarouselAutoplayOptions | undefined"
     },
     {
-      "name": "autoScroll",
-      "type": "string",
+      "name": "autoplayDelay",
+      "type": "float",
+      "default": 2000,
+      "description": "Milliseconds each slide stays on screen when autoplay is on (the `delay` option; the options object wins when it sets one)."
+    },
+    {
+      "name": "autoplayStopOnLastSnap",
+      "type": "bool",
       "default": false,
-      "description": "Enable continuous auto scroll, or pass an options object.",
+      "description": "Stop autoplay on the last slide (the `stopOnLastSnap` option). Without it, autoplay returns to the first slide."
+    },
+    {
+      "name": "autoScroll",
+      "type": "bool",
+      "default": false,
+      "description": "Enable continuous auto scroll, or pass an options object. Pauses while the pointer is over the carousel.",
       "tsType": "boolean | CarouselAutoScrollOptions | undefined"
     },
     {
+      "name": "autoScrollSpeed",
+      "type": "float",
+      "default": 0.5,
+      "description": "Slides per second when auto scroll is on (the `speed` option; 0.5 is one slide every 2 seconds)."
+    },
+    {
       "name": "stateClasses",
-      "type": "string",
+      "type": "bool",
       "default": false,
       "description": "Add state classes to slides: `snapped` on the active slide and `inView` on visible slides. Pass an object to rename the classes.",
-      "tsType": "boolean | CarouselStateClassesOptions | undefined"
+      "tsType": "boolean | CarouselStateClassesOptions | undefined",
+      "platforms": ["web"],
+      "reason": "CSS class names on the slides. Slint styles its slides through the theme slots and reports the selected slide through select."
     },
     {
       "name": "fade",

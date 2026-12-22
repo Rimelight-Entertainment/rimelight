@@ -3,7 +3,7 @@
   "category": "chat",
   "platforms": {
     "web": true,
-    "slint": false
+    "slint": true
   },
   "excluded": null,
   "files": {
@@ -18,7 +18,9 @@
   "props": [
     {
       "name": "status",
-      "type": "string",
+      "type": {
+        "enum": ["ready", "submitted", "streaming", "error"]
+      },
       "default": "ready",
       "description": "Request state. `streaming` shows a stop control; `submitted` shows a loading state.",
       "tsType": "RLChatStatus | undefined"
@@ -32,16 +34,22 @@
     {
       "name": "ariaLabel",
       "type": "string",
-      "default": "\"Send message\" (or \"Stop generating\" while streaming)",
-      "description": "Accessible name for the button.",
+      "default": "",
+      "description": "Accessible name for the button. Unset names it \"Send message\", or \"Stop generating\" while streaming.",
       "tsType": "string | undefined"
     }
   ],
+  "slots": null,
   "events": [
     {
       "name": "stop",
       "args": [],
       "description": "Called when the stop control is pressed while `status` is `streaming`."
+    },
+    {
+      "name": "submit",
+      "args": [],
+      "description": "Called when the send control is pressed while `status` is not `streaming`. The prompt submits through it on Slint; on the web the form's submit does the same."
     }
   ],
   "controlled": null,

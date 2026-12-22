@@ -123,9 +123,10 @@ export interface PostProps {
   href?: string | undefined;
   /**
    * Localize an internal link for the current locale. Pass a locale code to target that locale, or `false` to keep the href as-is.
+   * Web only: Web routing only; the native app routes its own locale. A union maps to string on Slint.
    * @default true
    */
-  localize?: string | undefined;
+  localize?: boolean | string | undefined;
   /**
    * Badge label displayed on the post.
    * @default null
@@ -135,7 +136,19 @@ export interface PostProps {
    * Badge color scheme.
    * @default "primary"
    */
-  badgeColor?: string | undefined;
+  badgeColor?:
+    | "neutral"
+    | "primary"
+    | "secondary"
+    | "info"
+    | "success"
+    | "warning"
+    | "error"
+    | "commentary"
+    | "ideation"
+    | "source"
+    | (string & {})
+    | undefined;
   /**
    * @default "vertical"
    */

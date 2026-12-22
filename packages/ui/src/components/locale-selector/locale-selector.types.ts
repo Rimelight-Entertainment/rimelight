@@ -74,7 +74,7 @@ export interface LocaleSelectorProps {
    * Locales to show. Accepts codes (`"en"`) or `LocaleItem` objects; labels default to each language's own name.
    * @default null
    */
-  locales?: string | undefined;
+  locales?: LocaleItem[] | undefined;
   /**
    * Active locale code, pre-selected in the dropdown.
    * @default null

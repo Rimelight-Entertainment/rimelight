@@ -3,7 +3,7 @@
   "category": "media",
   "platforms": {
     "web": true,
-    "slint": false
+    "slint": true
   },
   "excluded": null,
   "files": {
@@ -18,35 +18,35 @@
   "props": [
     {
       "name": "src",
-      "type": "string",
+      "type": "image",
       "default": null,
       "description": "Image source URL or metadata object.",
       "tsType": "string | ImageMetadata | undefined"
     },
     {
       "name": "lightSrc",
-      "type": "string",
+      "type": "image",
       "default": null,
       "description": "Source displayed in light color mode.",
       "tsType": "string | ImageMetadata | undefined"
     },
     {
       "name": "darkSrc",
-      "type": "string",
+      "type": "image",
       "default": null,
       "description": "Source displayed in dark color mode.",
       "tsType": "string | ImageMetadata | undefined"
     },
     {
       "name": "mobileSrc",
-      "type": "string",
+      "type": "image",
       "default": null,
       "description": "Source displayed below the breakpoint.",
       "tsType": "string | ImageMetadata | undefined"
     },
     {
       "name": "desktopSrc",
-      "type": "string",
+      "type": "image",
       "default": null,
       "description": "Source displayed at or above the breakpoint.",
       "tsType": "string | ImageMetadata | undefined"
@@ -143,10 +143,10 @@
     },
     {
       "name": "metadata",
-      "type": "string",
+      "type": "ImageMetadata",
       "default": null,
       "description": "Static metadata shown in the lightbox.",
-      "tsType": "| { size?: number; format?: string; dimensions?: { width: number; height: number }; } | undefined"
+      "tsType": "| { name?: string; size?: number; format?: string; dimensions?: { width: number; height: number }; } | undefined"
     },
     {
       "name": "open",
@@ -201,7 +201,7 @@
     {
       "name": "colorLayer",
       "type": {
-        "enum": ["light", "dark"]
+        "enum": ["none", "light", "dark"]
       },
       "default": "none",
       "description": ""
@@ -209,10 +209,22 @@
     {
       "name": "modalZoom",
       "type": {
-        "enum": ["on"]
+        "enum": ["off", "on"]
       },
       "default": "off",
       "description": ""
+    }
+  ],
+  "model": [
+    {
+      "name": "ImageMetadata",
+      "fields": [
+        ["name", "string", "", "File name shown as the source."],
+        ["size", "int", -1, "File size in bytes; -1 when unknown."],
+        ["format", "string", "", "File format, for example \"png\"; empty when unknown."],
+        ["width", "int", 0, "Width in pixels; 0 when unknown."],
+        ["height", "int", 0, "Height in pixels; 0 when unknown."]
+      ]
     }
   ],
   "slots": [
@@ -235,6 +247,11 @@
         }
       ],
       "description": "Event fired when the lightbox opens or closes."
+    },
+    {
+      "name": "download",
+      "args": [],
+      "description": "Event fired when the lightbox download control is pressed."
     }
   ],
   "controlled": [

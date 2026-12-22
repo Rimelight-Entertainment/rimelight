@@ -3,7 +3,7 @@
   "category": "layout",
   "platforms": {
     "web": true,
-    "slint": false
+    "slint": true
   },
   "excluded": null,
   "files": {
@@ -14,13 +14,19 @@
     "slint": ["packages/ui/rimelight_ui/ui/components/grid.slint"]
   },
   "story": "components/grid",
-  "description": "Web grid folder is merged here.",
+  "description": "A grid of cells. The Grid places no content itself: the caller puts each cell where it wants, from the layout values the Grid gives for the cell index (`count` cells, `cols` columns, a `gap`, and `stagger` lowering every second cell). Web: the cells flow in a CSS grid, and `cellStyle(index)` gives each cell its stagger. Slint: `cell-width`, `cell-x(index)` and `cell-y(index)` give each cell its position, from `cell-height`.",
   "props": [
     {
+      "name": "count",
+      "type": "int",
+      "default": 0,
+      "description": "Number of cells the caller places. The Grid gives each cell its position from its index."
+    },
+    {
       "name": "cols",
-      "type": "string",
+      "type": "int",
       "default": 2,
-      "description": "Number of columns at the largest breakpoint.",
+      "description": "Number of columns at the largest breakpoint. Web: fewer below, by breakpoint. Slint: always this many.",
       "tsType": "1 | 2 | 3 | 4 | 5 | 6"
     },
     {
@@ -35,23 +41,52 @@
       "name": "stagger",
       "type": "bool",
       "default": false,
-      "description": ""
+      "description": "Lowers every second cell by `staggerOffset`."
+    },
+    {
+      "name": "staggerOffset",
+      "type": "float",
+      "default": 80,
+      "description": "How far a staggered (every second) cell is lowered, in px (80 is the web's former 5rem)."
+    },
+    {
+      "name": "cellHeight",
+      "type": "length",
+      "default": 0,
+      "description": "Height of one cell: the row step. Slint places cells absolutely, so it needs this; the web sizes rows from the cell content.",
+      "platforms": ["slint"],
+      "reason": "Slint positions cells by row; the web lays rows out in its CSS grid."
+    },
+    {
+      "name": "cellWidth",
+      "type": "length",
+      "default": null,
+      "description": "Width of one cell, from the Grid element: the width less the padding and the gaps, shared by the columns. Read-only.",
+      "platforms": ["slint"],
+      "reason": "Slint positions cells absolutely: the caller reads the cell width from the Grid element."
+    },
+    {
+      "name": "rows",
+      "type": "int",
+      "default": 0,
+      "description": "Number of rows the cells take, from the Grid element. Read-only.",
+      "platforms": ["slint"],
+      "reason": "Slint positions cells absolutely: the caller reads the row count from the Grid element."
     }
   ],
   "slots": [
     {
       "name": "children",
-      "description": "Content of the component."
+      "description": "The cells, placed by the caller. Web: a render function called with `{ count, cellStyle(index) }`; `cellStyle(index)` is the cell's style (its stagger). Slint: the plain children, placed with `cell-x(index)`, `cell-y(index)` and `cell-width`."
     }
   ],
   "events": null,
   "controlled": null,
   "parts": null,
   "theme": {
-    "slots": ["root", "cell"],
+    "slots": ["root"],
     "base": {
-      "root": "grid w-full",
-      "cell": "mt-0!"
+      "root": "grid w-full"
     },
     "variants": {
       "cols": {
@@ -93,22 +128,16 @@
         "xl": {
           "root": "gap-8 sm:gap-12"
         }
-      },
-      "stagger": {
-        "true": {
-          "cell": "even:translate-y-20"
-        }
       }
     },
     "compoundVariants": [],
     "defaultVariants": {
       "cols": 2,
-      "gap": "md",
-      "stagger": false
+      "gap": "md"
     }
   },
   "seed": {
-    "slintProps": [],
-    "notes": "Web grid folder is merged here. Slint has no grid layout component."
+    "slintProps": ["count", "cols", "gap", "stagger", "stagger-offset", "cell-height"],
+    "notes": "Caller-places API on both platforms. Slint: the position maths is in the component (cell-width, cell-x, cell-y); the gap and padding come from the theme root box."
   }
 }

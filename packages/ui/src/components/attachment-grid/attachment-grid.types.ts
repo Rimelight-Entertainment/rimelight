@@ -17,6 +17,10 @@ export interface AttachmentGridProps {
    * @default 160
    */
   tileWidth?: number | undefined;
+  /**
+   * Attachment tiles, placed by the caller.
+   */
+  children?: import("@solidjs/web").JSX.Element | undefined;
   onOpen?: ((index: number) => void) | undefined;
   onDownload?: ((index: number) => void) | undefined;
   onDelete?: ((index: number) => void) | undefined;

@@ -119,6 +119,7 @@ export interface PageSectionProps {
    */
   hasTitle?: boolean | undefined;
   /**
+   * Web only: A CSS style object: the root element is styled by the theme, so Slint has no equivalent.
    * @default null
    */
   style?: string | undefined;

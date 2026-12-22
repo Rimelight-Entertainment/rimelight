@@ -164,6 +164,10 @@ export interface ColorAreaProps {
    */
   "aria-describedby"?: string | undefined;
   /**
+   * Content rendered after the area and thumb.
+   */
+  children?: import("@solidjs/web").JSX.Element | undefined;
+  /**
    * Called with the new hex color on every change.
    */
   onUpdateValue?: ((value: string) => void) | undefined;

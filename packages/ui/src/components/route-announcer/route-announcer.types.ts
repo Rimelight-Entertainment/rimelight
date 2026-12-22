@@ -65,5 +65,9 @@ export interface RouteAnnouncerProps {
    * @default "md"
    */
   size?: "xs" | "sm" | "md" | "lg" | "xl" | undefined;
+  /**
+   * Content rendered after the loading indicator.
+   */
+  children?: import("@solidjs/web").JSX.Element | undefined;
 }
 // END GENERATED from spec/components/RouteAnnouncer.json
