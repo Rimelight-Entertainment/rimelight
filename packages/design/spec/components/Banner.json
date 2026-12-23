@@ -14,7 +14,7 @@
     "slint": ["packages/ui/rimelight_ui/ui/components/banner.slint"]
   },
   "story": "components/banner",
-  "description": "Full-width strip with a message and optional actions, dismissible. Inline in the page; placement (sticky, fixed, hide on scroll) belongs to the app shell. Slint: banner.slint.",
+  "description": "Full-width strip with a message and optional actions, dismissible. Inline in the page; sticky, fixed and hideOnScroll pin it as a stacked layer (stackIndex orders the stack). On Slint a pinned strip nested inside other elements needs `z: 1` on each wrapper up to the scrolled column, or later content covers it. Slint: banner.slint.",
   "props": [
     {
       "name": "title",
@@ -74,33 +74,25 @@
       "name": "sticky",
       "type": "bool",
       "default": false,
-      "description": "Sticks to the top of the viewport.",
-      "platforms": ["web"],
-      "reason": "Page placement belongs to the app shell."
+      "description": "Sticks to the top of the viewport."
     },
     {
       "name": "fixed",
       "type": "bool",
       "default": false,
-      "description": "Fixed to the top of the viewport.",
-      "platforms": ["web"],
-      "reason": "Page placement belongs to the app shell."
+      "description": "Fixed to the top of the viewport."
     },
     {
       "name": "hideOnScroll",
       "type": "bool",
       "default": false,
-      "description": "Hides on scroll down.",
-      "platforms": ["web"],
-      "reason": "Page placement belongs to the app shell."
+      "description": "Hides on scroll down."
     },
     {
       "name": "stackIndex",
       "type": "int",
       "default": 0,
-      "description": "Position in the header stack.",
-      "platforms": ["web"],
-      "reason": "Page placement belongs to the app shell."
+      "description": "Position in the header stack."
     },
     {
       "name": "external",

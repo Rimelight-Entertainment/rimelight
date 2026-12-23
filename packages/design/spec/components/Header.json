@@ -14,7 +14,7 @@
     "slint": ["packages/ui/rimelight_ui/ui/components/header.slint"]
   },
   "story": "components/header",
-  "description": "Web dashboard-navbar is merged here.",
+  "description": "Web dashboard-navbar is merged here. On Slint a stacked header (sticky or fixed) is a layer of the window's LayerStack, ordered by stackIndex then registration; a header nested inside other elements needs `z: 1` on each wrapper up to the scrolled column, or later content covers it.",
   "props": [
     {
       "name": "contain",

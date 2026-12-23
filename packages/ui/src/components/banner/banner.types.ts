@@ -240,25 +240,21 @@ export interface BannerProps {
   contain?: boolean | undefined;
   /**
    * Sticks to the top of the viewport.
-   * Web only: Page placement belongs to the app shell.
    * @default false
    */
   sticky?: boolean | undefined;
   /**
    * Fixed to the top of the viewport.
-   * Web only: Page placement belongs to the app shell.
    * @default false
    */
   fixed?: boolean | undefined;
   /**
    * Hides on scroll down.
-   * Web only: Page placement belongs to the app shell.
    * @default false
    */
   hideOnScroll?: boolean | undefined;
   /**
    * Position in the header stack.
-   * Web only: Page placement belongs to the app shell.
    * @default 0
    */
   stackIndex?: number | undefined;

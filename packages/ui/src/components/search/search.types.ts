@@ -117,7 +117,7 @@ export interface SearchProps {
    */
   triggerSlot?: import("@solidjs/web").JSX.Element | undefined;
   /**
-   * Shown when the query has no results.
+   * Shown when the query has no results. Slint takes it as the Search's children (not a named slot), placed in the dialog; with no children the default no-results text is shown.
    */
   emptySlot?: import("@solidjs/web").JSX.Element | undefined;
   /**

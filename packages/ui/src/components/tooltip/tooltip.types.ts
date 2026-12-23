@@ -89,7 +89,7 @@ export interface TooltipProps {
     restoreFocus: () => void;
   }) => import("@solidjs/web").JSX.Element;
   /**
-   * Rich content in place of the `body` text. Renamed from `body`, which is the prop name.
+   * Rich content in place of the `body` text. Renamed from `body`, which is the prop name. On Slint the children are drawn in the in-place bubble, and show on hover as well as when open.
    */
   contentSlot?: import("@solidjs/web").JSX.Element | undefined;
   /**

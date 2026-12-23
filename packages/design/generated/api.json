@@ -2086,7 +2086,7 @@
     {
       "id": "components/banner",
       "name": "Banner",
-      "description": "Full-width strip with a message and optional actions, dismissible. Inline in the page; placement (sticky, fixed, hide on scroll) belongs to the app shell. Slint: banner.slint.",
+      "description": "Full-width strip with a message and optional actions, dismissible. Inline in the page; sticky, fixed and hideOnScroll pin it as a stacked layer (stackIndex orders the stack). On Slint a pinned strip nested inside other elements needs `z: 1` on each wrapper up to the scrolled column, or later content covers it. Slint: banner.slint.",
       "props": [
         {
           "name": "title",
@@ -12553,7 +12553,7 @@
     {
       "id": "components/header",
       "name": "Header",
-      "description": "Web dashboard-navbar is merged here.",
+      "description": "Web dashboard-navbar is merged here. On Slint a stacked header (sticky or fixed) is a layer of the window's LayerStack, ordered by stackIndex then registration; a header nested inside other elements needs `z: 1` on each wrapper up to the scrolled column, or later content covers it.",
       "props": [
         {
           "name": "contain",
@@ -20383,7 +20383,7 @@
           "name": "empty",
           "type": "",
           "default": "",
-          "description": "Shown when the query has no results. Slint cannot place a slot inside a popup (the dialog), so the dialog draws the default no-results text."
+          "description": "Shown when the query has no results. Slint takes it as the Search's children (not a named slot), placed in the dialog; with no children the default no-results text is shown."
         }
       ],
       "events": [
@@ -27117,7 +27117,7 @@
           "name": "content",
           "type": "",
           "default": "",
-          "description": "Rich content in place of the `body` text. Renamed from `body`, which is the prop name. Custom DOM content; Slint takes the body text."
+          "description": "Rich content in place of the `body` text. Renamed from `body`, which is the prop name. On Slint the children are drawn in the in-place bubble, and show on hover as well as when open."
         }
       ],
       "events": [

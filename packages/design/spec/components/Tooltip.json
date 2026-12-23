@@ -69,9 +69,7 @@
     },
     {
       "name": "content",
-      "description": "Rich content in place of the `body` text. Renamed from `body`, which is the prop name.",
-      "platforms": ["web"],
-      "reason": "Custom DOM content; Slint takes the body text."
+      "description": "Rich content in place of the `body` text. Renamed from `body`, which is the prop name. On Slint the children are drawn in the in-place bubble, and show on hover as well as when open."
     }
   ],
   "events": [
