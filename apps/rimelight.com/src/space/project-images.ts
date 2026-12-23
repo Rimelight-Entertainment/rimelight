@@ -1,6 +1,6 @@
 /**
- * Rimelight Space project picture routes on the website Worker. The bytes live in the R2 bucket bound as env.BLOB
- * under "space/projects/"; projects.image_key holds the full object key, or NULL when there is no picture.
+ * Rimelight Space project picture routes on the website Worker. The bytes live in the R2 bucket bound as
+ * env.SPACE_BLOB (private) under "space/projects/"; projects.image_key holds the full object key, or NULL when there is no picture.
  * Upload rules match the avatars (avatars.ts): PNG, JPEG or WebP by magic bytes, at most 5 MiB.
  */
 import { Hono, type Context } from "hono";
@@ -22,7 +22,7 @@ const IMAGE_MAX_BYTES = 5 * 1024 * 1024;
 /** Object key prefix in the R2 bucket. */
 const R2_PREFIX = "space/projects/";
 
-const blobs = (env as unknown as { BLOB: R2Bucket }).BLOB;
+const blobs = (env as unknown as { SPACE_BLOB: R2Bucket }).SPACE_BLOB;
 
 const apiError = (status: number, error: string, message: string) =>
   Response.json({ error, message }, { status, headers: { "Cache-Control": "no-store" } });

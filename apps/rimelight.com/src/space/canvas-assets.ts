@@ -1,7 +1,7 @@
 /**
  * Rimelight Space canvas asset routes on the website Worker (CV.1/CV.2, decision 0045): upload, import from an
  * https URL, the original bytes (streamed, with Range for video seeking) and the thumbnails. Videos (CV-V,
- * decision 0046) go up in parts through an R2 multipart upload, since a request body is at most 100 MB. Bytes live in the R2 bucket (env.BLOB) under
+ * decision 0046) go up in parts through an R2 multipart upload, since a request body is at most 100 MB. Bytes live in the private R2 bucket (env.SPACE_BLOB) under
  * space/canvases/{canvas}/assets and space/canvases/{canvas}/thumbs. Mounted under /v1 by the Space API.
  */
 import { Hono } from "hono";
@@ -51,13 +51,13 @@ import {
 } from "./canvas-image.ts";
 import { auditFor } from "./audit.ts";
 
-type BlobBindings = { BLOB: R2Bucket };
+type BlobBindings = { SPACE_BLOB: R2Bucket };
 
 const THUMB_MAX_BYTES = 2 * 1024 * 1024;
 const NO_IMAGE = "There is no such image.";
 const NO_THUMB = "There is no such thumbnail.";
 
-const blobBucket = (): R2Bucket => (env as unknown as BlobBindings).BLOB;
+const blobBucket = (): R2Bucket => (env as unknown as BlobBindings).SPACE_BLOB;
 
 /** The Content-Length header as a number, or 0 when it is missing or not a number. */
 function declaredLength(c: Context): number {

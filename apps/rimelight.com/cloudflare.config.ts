@@ -80,9 +80,14 @@ export default defineConfig({
         worker: "rimelight-dot-com",
         exportName: "DocRoom",
       }),
-      // Private bucket for Space mail. The site bucket (BLOB) is public through cdn.rimelight.com.
+      // Two buckets only. BLOB is public through cdn.rimelight.com: site media and the app installers. Everything else
+      // goes in the private one, each kind under its own folder, bound here once per use: canvases, project pictures and
+      // avatars (SPACE_BLOB), mail and audit archives (MAIL_BLOB) and Drive (DRIVE_BUCKET, below).
+      SPACE_BLOB: bindings.r2({
+        name: "rimelight-private",
+      }),
       MAIL_BLOB: bindings.r2({
-        name: "rimelight-space-mail",
+        name: "rimelight-private",
       }),
       INBOX: bindings.durableObject({
         worker: "rimelight-dot-com",
@@ -96,13 +101,13 @@ export default defineConfig({
         worker: "rimelight-dot-com",
         exportName: "MailTicketRoom",
       }),
-      // Drive: the DO per drive, and the same bucket as BLOB (the drive keeps its objects under drive/ and drive-thumbs/).
+      // Drive: the DO per drive, and the private bucket (the drive keeps its objects under drive/ and drive-thumbs/).
       DRIVE_DO: bindings.durableObject({
         worker: "rimelight-dot-com",
         exportName: "DriveDO",
       }),
       DRIVE_BUCKET: bindings.r2({
-        name: "rimelight-dot-com",
+        name: "rimelight-private",
       }),
       EMAIL: bindings.sendEmail(),
       // Sending stays off until it is switched on deliberately.

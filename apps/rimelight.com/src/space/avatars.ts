@@ -1,6 +1,6 @@
 /**
  * Rimelight Space avatar routes on the website Worker (port of the avatar parts of people_service.rs,
- * blob.rs and pg_people.rs). Avatars live in the R2 bucket bound as env.BLOB under the "space/avatars/" prefix.
+ * blob.rs and pg_people.rs). Avatars live in the R2 bucket bound as env.SPACE_BLOB (private) under the "space/avatars/" prefix.
  */
 import { Hono } from "hono";
 import { env } from "cloudflare:workers";
@@ -21,7 +21,7 @@ const MAX_KEY_LEN = 120;
 /** Object key prefix in the R2 bucket (blob.rs R2_PREFIX). */
 const R2_PREFIX = "space/avatars/";
 
-const blobs = (env as unknown as { BLOB: R2Bucket }).BLOB;
+const blobs = (env as unknown as { SPACE_BLOB: R2Bucket }).SPACE_BLOB;
 
 const serverError = () =>
   Response.json(

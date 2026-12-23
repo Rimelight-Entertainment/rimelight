@@ -37,7 +37,7 @@ import { requestMeta } from "@rimelight/audit";
 
 const NO_PERSON = "There is no such person.";
 const NO_SHARE = "That person has no access.";
-const blobBucket = (): R2Bucket => (env as unknown as { BLOB: R2Bucket }).BLOB;
+const blobBucket = (): R2Bucket => (env as unknown as { SPACE_BLOB: R2Bucket }).SPACE_BLOB;
 
 /** The canvas as the caller sees it, with a status (201 after a create). */
 async function viewOf(

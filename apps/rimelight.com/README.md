@@ -96,7 +96,10 @@ Defined in `cloudflare.config.ts`:
 | ------------------ | ---------- | ------------------------------- |
 | `ASSETS`           | Assets     | Static assets                   |
 | `IMAGES`           | Images     | Image transformation            |
-| `BLOB`             | R2 bucket  | Media storage                   |
+| `BLOB`             | R2 bucket  | Public site media, installers   |
+| `SPACE_BLOB`       | R2 bucket  | Private Space files             |
+| `MAIL_BLOB`        | R2 bucket  | The same private bucket, mail   |
+| `DRIVE_BUCKET`     | R2 bucket  | The same private bucket, Drive  |
 | `HYPERDRIVE`       | Hyperdrive | Pooled connection to PostgreSQL |
 | `RATE_LIMIT`       | Rate limit | General request limiting        |
 | `RATE_LIMIT_LOGIN` | Rate limit | Stricter limit for sign-in      |
