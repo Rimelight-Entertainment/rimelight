@@ -261,8 +261,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages/i18n
       '@rimelight/mail':
-        specifier: github:Rimelight-Entertainment/rimelight-native#d3d6242e7ecd066e373c1e2fd97762dd596cdff0&path:/packages/mail
-        version: https://codeload.github.com/Rimelight-Entertainment/rimelight-native/tar.gz/d3d6242e7ecd066e373c1e2fd97762dd596cdff0#path:/packages/mail
+        specifier: github:Rimelight-Entertainment/rimelight-native#edba75f8816f35030f3d7c1ff00762a433c0b0f5&path:/packages/mail
+        version: https://codeload.github.com/Rimelight-Entertainment/rimelight-native/tar.gz/edba75f8816f35030f3d7c1ff00762a433c0b0f5#path:/packages/mail
       '@rimelight/security':
         specifier: workspace:*
         version: link:../../packages/security
@@ -1481,8 +1481,8 @@ packages:
     resolution: {gitHosted: true, integrity: sha512-WO6bFdm2d4FesvutjL895gTrwSXwdFJCVmVj+aD5PQbM0kcelpoCaYdHJxxYWuujoLO4YpxB1PwCZdls4LYAHw==, path: /packages/drive, tarball: https://codeload.github.com/Rimelight-Entertainment/rimelight-native/tar.gz/ab05d35c8af784f2023f92d4ec76d29cb9115aec}
     version: 0.1.0
 
-  '@rimelight/mail@https://codeload.github.com/Rimelight-Entertainment/rimelight-native/tar.gz/d3d6242e7ecd066e373c1e2fd97762dd596cdff0#path:/packages/mail':
-    resolution: {gitHosted: true, integrity: sha512-W3DG+215vKTVO3MwAgANrbBkVP1bRAeQlyD+GUq0lOJ8EooSLrcfootaYBystcTkH9U8JCEGAog4P2RQKmFdIQ==, path: /packages/mail, tarball: https://codeload.github.com/Rimelight-Entertainment/rimelight-native/tar.gz/d3d6242e7ecd066e373c1e2fd97762dd596cdff0}
+  '@rimelight/mail@https://codeload.github.com/Rimelight-Entertainment/rimelight-native/tar.gz/edba75f8816f35030f3d7c1ff00762a433c0b0f5#path:/packages/mail':
+    resolution: {gitHosted: true, integrity: sha512-pHXfyAP189FFG5W8bG9VF0OIB9D3OfJYMoKsmbd+WSgAxHSG7MxxB4nnRsB0ET1w2J++12AwjZtwq2jgnQ4hgA==, path: /packages/mail, tarball: https://codeload.github.com/Rimelight-Entertainment/rimelight-native/tar.gz/edba75f8816f35030f3d7c1ff00762a433c0b0f5}
     version: 0.1.0
 
   '@rolldown/binding-android-arm-eabi@1.2.19':
@@ -3884,7 +3884,7 @@ snapshots:
       hono: 5.0.0-rc.1
       zod: 4.6.7
 
-  '@rimelight/mail@https://codeload.github.com/Rimelight-Entertainment/rimelight-native/tar.gz/d3d6242e7ecd066e373c1e2fd97762dd596cdff0#path:/packages/mail':
+  '@rimelight/mail@https://codeload.github.com/Rimelight-Entertainment/rimelight-native/tar.gz/edba75f8816f35030f3d7c1ff00762a433c0b0f5#path:/packages/mail':
     dependencies:
       hono: 5.0.0-rc.1
       postal-mime: 4.2.1

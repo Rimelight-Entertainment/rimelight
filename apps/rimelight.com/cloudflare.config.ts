@@ -18,14 +18,8 @@ export default defineConfig({
       enabled: true,
     },
     domains: ["rimelight.com", "www.rimelight.com"],
-    triggers: [
-      // Scheduled mail: sends the due drafts of every active inbox (src/fetch.ts scheduled).
-      triggers.scheduled({ schedule: "*/5 * * * *" }),
-      // Daily trash purge: pages, notes and notebooks in the trash for 30 days (src/fetch.ts scheduled).
-      triggers.scheduled({ schedule: "0 4 * * *" }),
-      // Daily audit jobs: the audit log retention purge and chain checks (src/fetch.ts scheduled).
-      triggers.scheduled({ schedule: "30 3 * * *" }),
-    ],
+    // One daily cron for every job (the free plan allows 5 per account; src/fetch.ts scheduled).
+    triggers: [triggers.scheduled({ schedule: "30 3 * * *" })],
     // Canvases live room, one per canvas (Space CV.3, decision 0045).
     exports: {
       CanvasRoom: workerExports.durableObject({ storage: "sqlite" }),

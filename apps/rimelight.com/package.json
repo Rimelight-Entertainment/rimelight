@@ -56,7 +56,7 @@
     "@rimelight/design": "workspace:*",
     "@rimelight/drive": "github:Rimelight-Entertainment/rimelight-native#ab05d35c8af784f2023f92d4ec76d29cb9115aec&path:/packages/drive",
     "@rimelight/i18n": "workspace:*",
-    "@rimelight/mail": "github:Rimelight-Entertainment/rimelight-native#d3d6242e7ecd066e373c1e2fd97762dd596cdff0&path:/packages/mail",
+    "@rimelight/mail": "github:Rimelight-Entertainment/rimelight-native#edba75f8816f35030f3d7c1ff00762a433c0b0f5&path:/packages/mail",
     "@rimelight/security": "workspace:*",
     "@rimelight/seo": "workspace:*",
     "@rimelight/ui": "workspace:*",
