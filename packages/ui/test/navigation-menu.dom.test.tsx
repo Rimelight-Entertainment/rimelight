@@ -50,14 +50,14 @@ describe("RLNavigationMenu", () => {
     expect(trigger(root)?.getAttribute("aria-expanded")).toBe("false");
   });
 
-  it("uses a keyed panel from `panels` for the item that names it", () => {
+  it("draws the panel of an item that has a panel key with panelSlot", () => {
     const root = mount(() => (
-      <RLNavigationMenu items={items} panels={{ docs: () => <span>Docs panel</span> }} />
+      <RLNavigationMenu items={items} panelSlot={() => <span>Docs panel</span>} />
     ));
     expect(root.textContent).toContain("Docs panel");
   });
 
-  it("uses the generic panelSlot for items with children and no keyed panel", () => {
+  it("keeps the built-in links for items without a panel key", () => {
     const root = mount(() => (
       <RLNavigationMenu
         items={[
@@ -67,7 +67,8 @@ describe("RLNavigationMenu", () => {
         panelSlot={() => <span>Generic panel</span>}
       />
     ));
-    expect(root.textContent).toContain("Generic panel");
+    expect(root.textContent).toContain("Guide");
+    expect(root.textContent).not.toContain("Generic panel");
   });
 
   it("renders the default panel links for children when no panel renderer exists", () => {

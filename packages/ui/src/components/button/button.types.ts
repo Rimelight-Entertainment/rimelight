@@ -260,12 +260,6 @@ export interface ButtonProps {
    */
   inactiveClass?: import("../../types").ClassValue | undefined;
   /**
-   * Position in a button group: `horizontal` or `vertical`. Empty for a standalone button.
-   * Web only: Grouped corners are a CSS composition; native groups are laid out by the container.
-   * @default ""
-   */
-  fieldGroup?: string | undefined;
-  /**
    * Extra classes on the root element.
    * @default ""
    */

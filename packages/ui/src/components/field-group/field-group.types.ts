@@ -55,7 +55,7 @@ export interface FieldGroupProps {
    */
   ui?: import("../../types").ThemeUI | undefined;
   /**
-   * Fires when an item is pressed, with its value.
+   * Fires when an item is pressed, or a row of its menu is chosen, with the value.
    */
   onSelect?: ((value: string) => void) | undefined;
 }
@@ -85,5 +85,15 @@ export interface FieldGroupItem {
    * @default false
    */
   disabled?: boolean | undefined;
+  /**
+   * Makes the item a link to this address. Pressing it opens the address.
+   * @default ""
+   */
+  href?: string | undefined;
+  /**
+   * Rows of a dropdown menu (see MenuItem) the item opens when pressed. Choosing a row fires `select` with the row's id.
+   * @default []
+   */
+  menu?: import("../dropdown-menu/dropdown-menu.types").MenuItem[] | undefined;
 }
 // END GENERATED from spec/components/FieldGroup.json

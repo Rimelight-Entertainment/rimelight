@@ -110,6 +110,18 @@
           "name": "disabled",
           "type": "bool",
           "default": false
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "default": "",
+          "description": "Makes the item a link to this address. Pressing it opens the address."
+        },
+        {
+          "name": "menu",
+          "type": "[MenuItem]",
+          "default": [],
+          "description": "Rows of a dropdown menu (see MenuItem) the item opens when pressed. Choosing a row fires `select` with the row's id."
         }
       ]
     }
@@ -119,7 +131,7 @@
     {
       "name": "select",
       "args": ["value: string"],
-      "description": "Fires when an item is pressed, with its value."
+      "description": "Fires when an item is pressed, or a row of its menu is chosen, with the value."
     }
   ],
   "controlled": [
@@ -135,7 +147,7 @@
     "slots": ["root", "item", "label", "icon"],
     "base": {
       "root": "relative flex items-stretch rounded-md border border-default bg-default shadow-sm overflow-hidden",
-      "item": "flex items-center justify-center gap-1.5 px-3 cursor-pointer select-none transition-colors hover:bg-elevated focus-visible:ring-2 focus-visible:ring-primary disabled:cursor-not-allowed disabled:opacity-50",
+      "item": "flex items-center justify-center gap-1.5 rounded-none px-3 cursor-pointer select-none transition-colors hover:bg-elevated focus-visible:ring-2 focus-visible:ring-primary disabled:cursor-not-allowed disabled:opacity-50",
       "label": "font-medium text-ink whitespace-nowrap",
       "icon": "shrink-0 text-muted"
     },

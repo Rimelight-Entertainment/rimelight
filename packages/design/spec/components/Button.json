@@ -262,14 +262,6 @@
       "reason": "CSS class; native styling comes from the theme."
     },
     {
-      "name": "fieldGroup",
-      "type": "string",
-      "default": "",
-      "description": "Position in a button group: `horizontal` or `vertical`. Empty for a standalone button.",
-      "platforms": ["web"],
-      "reason": "Grouped corners are a CSS composition; native groups are laid out by the container."
-    },
-    {
       "name": "class",
       "type": "class",
       "default": "",
@@ -348,14 +340,6 @@
     },
     "variants": {
       "color": "auto",
-      "fieldGroup": {
-        "horizontal": {
-          "root": "grouped:first:rounded-e-none grouped:last:rounded-s-none grouped:middle:rounded-none grouped:middle:-ms-px grouped:last:-ms-px focus-visible:z-[1]"
-        },
-        "vertical": {
-          "root": "grouped:first:rounded-b-none grouped:last:rounded-t-none grouped:middle:rounded-none grouped:middle:-mt-px grouped:last:-mt-px focus-visible:z-[1]"
-        }
-      },
       "variant": {
         "solid": {
           "root": "bg-tone text-on-accent hover:bg-tone-hover active:bg-tone-hover disabled:bg-tone focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tone"

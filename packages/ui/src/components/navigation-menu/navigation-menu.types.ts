@@ -1,4 +1,3 @@
-import type { JSX } from "@solidjs/web";
 import type { SlotRenderer } from "../../types";
 import type { InferThemeProps } from "../../resolver";
 import type { RLNavigationMenuTheme } from "../../themes.generated";
@@ -14,20 +13,14 @@ export interface NavigationMenuItemsContext {
   orientation: "horizontal" | "vertical";
 }
 
-export type NavigationMenuPanelRenderer = (context: NavigationMenuPanelContext) => JSX.Element;
-
 export type RLNavigationMenuProps = InferThemeProps<typeof RLNavigationMenuTheme> & {
   /**
    * Main menu navigation links.
    */
   items?: NavigationMenuItem[] | undefined;
   /**
-   * Named mega-menu panels, matched by each item's `panel` key.
-   * Horizontal menus show these as mega-menu panels; vertical menus render them inline in the accordion.
-   */
-  panels?: Record<string, NavigationMenuPanelRenderer> | undefined;
-  /**
-   * Fallback panel renderer for items with no matching entry in `panels`.
+   * Draws the panel of an item that has a `panel` key. Horizontal menus show it as a mega-menu panel; vertical menus
+   * render it inline in the accordion.
    */
   panelSlot?: SlotRenderer<{ item: NavigationMenuItem; index: number }>;
   /**
@@ -59,14 +52,14 @@ export interface NavigationMenuProps {
    */
   localize?: boolean | undefined;
   /**
-   * Draws the top-level items in place of the built-in links and groups. Context: items (a child names its group in parent) and orientation. Draw a group's panel in the slot with Popover (its @children) on Slint, or with the panel slot on web.
+   * Draws the top-level items in place of the built-in links and groups. Context: items (a child names its group in parent) and orientation.
    */
   itemsSlot?: (ctx: {
     items: NavigationMenuItem[];
     orientation: string;
   }) => import("@solidjs/web").JSX.Element;
   /**
-   * Mega-menu panel for an item. Context: the item and its index. Shown when the item has children or a panel key.
+   * The custom panel of an item that has a `panel` key, in place of its built-in links. Web: a function of the item and its index. Slint: the menu's children, which choose by the `open-panel` readout.
    */
   panelSlot?: (ctx: {
     item: NavigationMenuItem;

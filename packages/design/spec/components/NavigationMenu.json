@@ -97,7 +97,7 @@
   "slots": [
     {
       "name": "items",
-      "description": "Draws the top-level items in place of the built-in links and groups. Context: items (a child names its group in parent) and orientation. Draw a group's panel in the slot with Popover (its @children) on Slint, or with the panel slot on web.",
+      "description": "Draws the top-level items in place of the built-in links and groups. Context: items (a child names its group in parent) and orientation.",
       "context": {
         "items": "[NavigationMenuItem]",
         "orientation": "string"
@@ -105,13 +105,11 @@
     },
     {
       "name": "panel",
-      "description": "Mega-menu panel for an item. Context: the item and its index. Shown when the item has children or a panel key.",
+      "description": "The custom panel of an item that has a `panel` key, in place of its built-in links. Web: a function of the item and its index. Slint: the menu's children, which choose by the `open-panel` readout.",
       "context": {
         "item": "NavigationMenuItem",
         "index": "int"
-      },
-      "platforms": ["web"],
-      "reason": "Slint draws a group's panel in a PopupWindow, where only @children can go. The caller draws each item's panel itself in the items slot: a Popover with its panel as @children."
+      }
     }
   ],
   "events": [

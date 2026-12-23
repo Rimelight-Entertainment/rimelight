@@ -62,6 +62,14 @@ export type RLDropdownMenuProps = InferThemeProps<typeof RLDropdownMenuTheme> & 
    */
   triggerSlot?: SlotRenderer | undefined;
   /**
+   * Content above the items.
+   */
+  headerSlot?: SlotRenderer | undefined;
+  /**
+   * Content below the items.
+   */
+  footerSlot?: SlotRenderer | undefined;
+  /**
    * Accessible name of the trigger button.
    */
   "aria-label"?: string | undefined;
@@ -147,6 +155,14 @@ export interface DropdownMenuProps {
    */
   highlight?: number | undefined;
   /**
+   * Content above the items. Slint: a `DropdownMenuHeader` child.
+   */
+  headerSlot?: import("@solidjs/web").JSX.Element | undefined;
+  /**
+   * Content below the items. Slint: a `DropdownMenuFooter` child.
+   */
+  footerSlot?: import("@solidjs/web").JSX.Element | undefined;
+  /**
    * Element that opens the menu, placed inside the menu. Required on Slint (typed slot has no default). Replaces the web label, icon and children trigger props. Typed read-only state (`focused`, `hovered`, `pressed`); the menu opens on the press edge and on Down.
    */
   triggerSlot?: (ctx: {
@@ -181,10 +197,6 @@ export interface MenuItem {
    * Icon name before the label.
    */
   icon?: string | undefined;
-  /**
-   * Custom element at the start of the row, shown instead of `icon`. Slint renders the `itemIcon` slot.
-   */
-  iconSlot?: import("@solidjs/web").JSX.Element | undefined;
   /**
    * Avatar before the label.
    */

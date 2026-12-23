@@ -49,6 +49,11 @@ export interface StickySurfaceProps {
    */
   zIndex?: number | undefined;
   /**
+   * Window position of the top of the scroll area, when it is below the stacked headers.
+   * @default 0
+   */
+  stickAt?: number | undefined;
+  /**
    * The root element owns its styling; `style` is not accepted.
    * Web only: A CSS style object: the root element is styled by the theme, so Slint has no equivalent.
    * @default null

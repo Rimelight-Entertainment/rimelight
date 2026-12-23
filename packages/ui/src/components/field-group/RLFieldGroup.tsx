@@ -1,11 +1,22 @@
 import { For, Show, type Component } from "solid-js";
-import type { RLFieldGroupProps } from "./field-group.types";
+import type { FieldGroupItem, RLFieldGroupProps } from "./field-group.types";
 import { RLFieldGroupTheme } from "../../themes.generated";
 import { createControllable } from "../../controllable";
 import { RLButton } from "../button/RLButton";
 import { RLTooltip } from "../tooltip/RLTooltip";
+import { RLDropdownMenu } from "../dropdown-menu/RLDropdownMenu";
 
 const OMIT_KEYS = ["items", "value", "onSelect", "fill", "activeVariant"] as const;
+
+// An item's menu rows: each reports its id to the group when chosen, after its own handler.
+const menuRows = (menu: NonNullable<FieldGroupItem["menu"]>, select: (value: string) => void) =>
+  menu.map((row) => ({
+    ...row,
+    onSelect: (e: Event) => {
+      row.onSelect?.(e as never);
+      select(row.id || row.value || "");
+    },
+  }));
 
 // A row or column of attached items, one selected. Each item is a model entry, so the group lays out and joins
 // the edges itself. The joined edges are marked on each item as data-first and data-last.
@@ -40,12 +51,26 @@ export const RLFieldGroup: Component<RLFieldGroupProps> = (props) => {
           const active = () => current() === (item.value ?? "");
           // Per-item classes: the theme resolved with this item's selection, then the caller's `ui` overrides.
           const itemClasses = () => (active() ? activeClasses() : idleClasses());
-          const button = (
+          // A menu item is the dropdown's own trigger button; choosing a row reports its id as a press would.
+          const rows = () => menuRows(item.menu ?? [], select);
+          const menu = () => (
+            <RLDropdownMenu
+              items={rows()}
+              icon={item.icon || undefined}
+              label={item.label || undefined}
+              aria-label={item["aria-label"] || undefined}
+              disabled={item.disabled}
+              ui={{ trigger: `${itemClasses().item} border-0 shadow-none` }}
+              data-slot="item"
+              data-value={item.value}
+            />
+          );
+          const button = () => (
             <RLButton
-              type="button"
+              type={item.href ? undefined : "button"}
+              href={item.href || undefined}
               variant={props.variant}
               size={props.size}
-              fieldGroup={props.orientation ?? "horizontal"}
               active={active()}
               activeVariant={props.activeVariant}
               icon={item.icon || undefined}
@@ -62,9 +87,10 @@ export const RLFieldGroup: Component<RLFieldGroupProps> = (props) => {
               onClick={() => select(item.value ?? "")}
             />
           );
+          const control = () => (item.menu?.length ? menu() : button());
           return (
-            <Show when={item.tooltip} fallback={button}>
-              <RLTooltip body={item.tooltip}>{button}</RLTooltip>
+            <Show when={item.tooltip} fallback={control()}>
+              <RLTooltip body={item.tooltip}>{control()}</RLTooltip>
             </Show>
           );
         }}

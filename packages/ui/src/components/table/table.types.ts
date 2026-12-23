@@ -616,6 +616,11 @@ export interface TableDataRow {
    */
   icon?: string | undefined;
   /**
+   * Colour of the row's icon. Unset, the icon takes the text colour.
+   * @default ""
+   */
+  iconColor?: string | undefined;
+  /**
    * Tree depth (0 at the top). The first cell moves right by the tree step per level.
    * @default 0
    */

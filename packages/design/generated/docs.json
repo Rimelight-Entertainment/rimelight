@@ -3375,14 +3375,6 @@
           "reason": "CSS class; native styling comes from the theme."
         },
         {
-          "name": "fieldGroup",
-          "type": "string",
-          "default": "",
-          "description": "Position in a button group: `horizontal` or `vertical`. Empty for a standalone button.",
-          "platforms": ["web"],
-          "reason": "Grouped corners are a CSS composition; native groups are laid out by the container."
-        },
-        {
           "name": "class",
           "type": "class",
           "default": "",
@@ -3462,14 +3454,6 @@
         },
         "variants": {
           "color": "auto",
-          "fieldGroup": {
-            "horizontal": {
-              "root": "grouped:first:rounded-e-none grouped:last:rounded-s-none grouped:middle:rounded-none grouped:middle:-ms-px grouped:last:-ms-px focus-visible:z-[1]"
-            },
-            "vertical": {
-              "root": "grouped:first:rounded-b-none grouped:last:rounded-t-none grouped:middle:rounded-none grouped:middle:-mt-px grouped:last:-mt-px focus-visible:z-[1]"
-            }
-          },
           "variant": {
             "solid": {
               "root": "bg-tone text-on-accent hover:bg-tone-hover active:bg-tone-hover disabled:bg-tone focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tone"
@@ -10508,12 +10492,6 @@
               "description": "Icon name before the label."
             },
             {
-              "name": "iconSlot",
-              "type": "element",
-              "description": "Custom element at the start of the row, shown instead of `icon`. Slint renders the `itemIcon` slot.",
-              "platforms": ["web"]
-            },
-            {
               "name": "avatar",
               "type": {
                 "props": "Avatar"
@@ -10651,6 +10629,14 @@
         }
       ],
       "slots": [
+        {
+          "name": "header",
+          "description": "Content above the items. Slint: a `DropdownMenuHeader` child."
+        },
+        {
+          "name": "footer",
+          "description": "Content below the items. Slint: a `DropdownMenuFooter` child."
+        },
         {
           "name": "trigger",
           "description": "Element that opens the menu, placed inside the menu. Required on Slint (typed slot has no default). Replaces the web label, icon and children trigger props. Typed read-only state (`focused`, `hovered`, `pressed`); the menu opens on the press edge and on Down.",
@@ -11501,6 +11487,18 @@
               "name": "disabled",
               "type": "bool",
               "default": false
+            },
+            {
+              "name": "href",
+              "type": "string",
+              "default": "",
+              "description": "Makes the item a link to this address. Pressing it opens the address."
+            },
+            {
+              "name": "menu",
+              "type": "[MenuItem]",
+              "default": [],
+              "description": "Rows of a dropdown menu (see MenuItem) the item opens when pressed. Choosing a row fires `select` with the row's id."
             }
           ]
         }
@@ -11510,7 +11508,7 @@
         {
           "name": "select",
           "args": ["value: string"],
-          "description": "Fires when an item is pressed, with its value."
+          "description": "Fires when an item is pressed, or a row of its menu is chosen, with the value."
         }
       ],
       "controlled": [
@@ -11526,7 +11524,7 @@
         "slots": ["root", "item", "label", "icon"],
         "base": {
           "root": "relative flex items-stretch rounded-md border border-default bg-default shadow-sm overflow-hidden",
-          "item": "flex items-center justify-center gap-1.5 px-3 cursor-pointer select-none transition-colors hover:bg-elevated focus-visible:ring-2 focus-visible:ring-primary disabled:cursor-not-allowed disabled:opacity-50",
+          "item": "flex items-center justify-center gap-1.5 rounded-none px-3 cursor-pointer select-none transition-colors hover:bg-elevated focus-visible:ring-2 focus-visible:ring-primary disabled:cursor-not-allowed disabled:opacity-50",
           "label": "font-medium text-ink whitespace-nowrap",
           "icon": "shrink-0 text-muted"
         },
@@ -18234,7 +18232,7 @@
       "slots": [
         {
           "name": "items",
-          "description": "Draws the top-level items in place of the built-in links and groups. Context: items (a child names its group in parent) and orientation. Draw a group's panel in the slot with Popover (its @children) on Slint, or with the panel slot on web.",
+          "description": "Draws the top-level items in place of the built-in links and groups. Context: items (a child names its group in parent) and orientation.",
           "context": {
             "items": "[NavigationMenuItem]",
             "orientation": "string"
@@ -18242,13 +18240,11 @@
         },
         {
           "name": "panel",
-          "description": "Mega-menu panel for an item. Context: the item and its index. Shown when the item has children or a panel key.",
+          "description": "The custom panel of an item that has a `panel` key, in place of its built-in links. Web: a function of the item and its index. Slint: the menu's children, which choose by the `open-panel` readout.",
           "context": {
             "item": "NavigationMenuItem",
             "index": "int"
-          },
-          "platforms": ["web"],
-          "reason": "Slint draws a group's panel in a PopupWindow, where only @children can go. The caller draws each item's panel itself in the items slot: a Popover with its panel as @children."
+          }
         }
       ],
       "events": [
@@ -25690,7 +25686,7 @@
         "slint": ["packages/ui/rimelight_ui/ui/components/sticky-surface.slint"]
       },
       "story": "components/sticky-surface",
-      "description": "Web-only sticky container.",
+      "description": "Container that stays at the top of its scroll area once it reaches it, with a shadow while stuck.",
       "props": [
         {
           "name": "stuckShadow",
@@ -25709,6 +25705,15 @@
           "type": "int",
           "default": 10,
           "description": "Z-index layer depth."
+        },
+        {
+          "name": "stickAt",
+          "type": "length",
+          "default": 0,
+          "description": "Window position of the top of the scroll area, when it is below the stacked headers.",
+          "platforms": ["slint"],
+          "exempt": "window",
+          "reason": "The web finds the scroll container itself; a Slint element cannot see the scroll area around it."
         },
         {
           "name": "style",
@@ -26838,6 +26843,12 @@
               "string",
               "",
               "Icon name drawn before the first cell's text. Empty draws none."
+            ],
+            [
+              "iconColor",
+              "color",
+              "",
+              "Colour of the row's icon. Unset, the icon takes the text colour."
             ],
             [
               "depth",

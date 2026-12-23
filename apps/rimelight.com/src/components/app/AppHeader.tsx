@@ -837,7 +837,7 @@ export const AppHeader: Component<AppHeaderProps> = (props) => {
             <RLLogo variant="logomark" class="h-10 w-auto" mode="color" />
             <RLNavigationMenu
               items={leftLinks()}
-              panels={leftSlots()}
+              panelSlot={({ item }) => leftSlots()[item.panel as keyof typeof leftMobileSlots]()}
               ui={{
                 link: "text-white transition-colors duration-200 hover:text-primary-400 data-[state=open]:text-primary-400 aria-[current]:text-primary-400",
               }}
@@ -861,7 +861,9 @@ export const AppHeader: Component<AppHeaderProps> = (props) => {
             >
               <RLNavigationMenu
                 items={leftLinks()}
-                panels={leftMobileSlots}
+                panelSlot={({ item }) =>
+                  leftMobileSlots[item.panel as keyof typeof leftMobileSlots]()
+                }
                 orientation="vertical"
                 ui={{
                   link: "flex justify-start items-center w-full text-left py-2 text-lg transition-colors duration-200 hover:text-primary-400 data-[state=open]:text-primary-400 aria-[current]:text-primary-400",

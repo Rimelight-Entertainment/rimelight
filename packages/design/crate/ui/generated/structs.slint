@@ -295,7 +295,9 @@ export struct FieldGroupItem {
     icon: string,
     tooltip: string,
     aria-label: string,
-    disabled: bool
+    disabled: bool,
+    href: string,
+    menu: [MenuItem]
 }
 
 export struct FieldGroupUi {
@@ -780,6 +782,7 @@ export struct TableDataRow {
     cells: [string],
     disabled: bool,
     icon: string,
+    icon-color: color,
     depth: int,
     expandable: bool,
     expanded: bool,

@@ -321,6 +321,12 @@
         ["disabled", "bool", false, "Row cannot be selected."],
         ["icon", "string", "", "Icon name drawn before the first cell's text. Empty draws none."],
         [
+          "iconColor",
+          "color",
+          "",
+          "Colour of the row's icon. Unset, the icon takes the text colour."
+        ],
+        [
           "depth",
           "int",
           0,

@@ -126,7 +126,6 @@ export const RLButton: Component<ButtonWebProps> = (props) => {
     justify: props.justify,
     block: props.block,
     shape: props.shape ?? (!props.label && childrenAccessor() === undefined ? "square" : undefined),
-    fieldGroup: props.fieldGroup,
     leading: isLeadingPosition(s),
     trailing: isTrailingPosition(s),
     loading: isLoading(),

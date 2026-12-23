@@ -1111,7 +1111,11 @@ export const RLTable = <T extends object = TableDataRow>(props: RLTableProps<T>)
           </RLButton>
         </Show>
         <Show when={first && entry.row.icon}>
-          <RLIcon name={entry.row.icon ?? ""} class={classes().reorderIcon} />
+          <RLIcon
+            name={entry.row.icon ?? ""}
+            class={classes().reorderIcon}
+            {...(entry.row.iconColor ? { style: { color: entry.row.iconColor } } : {})}
+          />
         </Show>
         {content}
       </div>

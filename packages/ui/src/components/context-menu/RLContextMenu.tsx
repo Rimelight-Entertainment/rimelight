@@ -328,11 +328,9 @@ const MenuLayer: Component<ContextMenuLayerProps> = (props) => {
       return "menuitem";
     };
 
-    // A row's leading element: its own iconSlot, else its icon name.
-    const hasLeadingIcon = (): boolean => item.iconSlot !== undefined || Boolean(item.icon);
+    const hasLeadingIcon = (): boolean => Boolean(item.icon);
 
     const renderLeadingIcon = (): JSX.Element => {
-      if (item.iconSlot !== undefined) return item.iconSlot;
       return (
         <RLIcon
           name={item.icon ?? ""}

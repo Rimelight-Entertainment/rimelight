@@ -735,14 +735,6 @@ export const RLButtonTheme = defineTheme("button", {
   },
   variants: {
     color: "auto",
-    fieldGroup: {
-      horizontal: {
-        root: "grouped:first:rounded-e-none grouped:last:rounded-s-none grouped:middle:rounded-none grouped:middle:-ms-px grouped:last:-ms-px focus-visible:z-[1]",
-      },
-      vertical: {
-        root: "grouped:first:rounded-b-none grouped:last:rounded-t-none grouped:middle:rounded-none grouped:middle:-mt-px grouped:last:-mt-px focus-visible:z-[1]",
-      },
-    },
     variant: {
       solid: {
         root: "bg-tone text-on-accent hover:bg-tone-hover active:bg-tone-hover disabled:bg-tone focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tone",
@@ -2327,7 +2319,7 @@ export const RLFieldGroupTheme = defineTheme("field-group", {
   slots: ["root", "item", "label", "icon"],
   base: {
     root: "relative flex items-stretch rounded-md border border-default bg-default shadow-sm overflow-hidden",
-    item: "flex items-center justify-center gap-1.5 px-3 cursor-pointer select-none transition-colors hover:bg-elevated focus-visible:ring-2 focus-visible:ring-primary disabled:cursor-not-allowed disabled:opacity-50",
+    item: "flex items-center justify-center gap-1.5 rounded-none px-3 cursor-pointer select-none transition-colors hover:bg-elevated focus-visible:ring-2 focus-visible:ring-primary disabled:cursor-not-allowed disabled:opacity-50",
     label: "font-medium text-ink whitespace-nowrap",
     icon: "shrink-0 text-muted",
   },

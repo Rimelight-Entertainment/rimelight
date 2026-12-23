@@ -14,7 +14,7 @@
     "slint": ["packages/ui/rimelight_ui/ui/components/sticky-surface.slint"]
   },
   "story": "components/sticky-surface",
-  "description": "Web-only sticky container.",
+  "description": "Container that stays at the top of its scroll area once it reaches it, with a shadow while stuck.",
   "props": [
     {
       "name": "stuckShadow",
@@ -33,6 +33,15 @@
       "type": "int",
       "default": 10,
       "description": "Z-index layer depth."
+    },
+    {
+      "name": "stickAt",
+      "type": "length",
+      "default": 0,
+      "description": "Window position of the top of the scroll area, when it is below the stacked headers.",
+      "platforms": ["slint"],
+      "exempt": "window",
+      "reason": "The web finds the scroll container itself; a Slint element cannot see the scroll area around it."
     },
     {
       "name": "style",

@@ -2445,14 +2445,6 @@ export const componentMeta: ComponentMetaMap = {
         default: '""',
       },
       {
-        name: "fieldGroup",
-        type: "string | undefined",
-        required: false,
-        description:
-          "Position in a button group: `horizontal` or `vertical`. Empty for a standalone button. Web only: Grouped corners are a CSS composition; native groups are laid out by the container.",
-        default: '""',
-      },
-      {
         name: "class",
         type: 'import("../../types").ClassValue | undefined',
         required: false,
@@ -2514,14 +2506,6 @@ export const componentMeta: ComponentMetaMap = {
         externalHint: "sr-only",
       },
       variants: {
-        fieldGroup: {
-          horizontal: {
-            root: "grouped:first:rounded-e-none grouped:last:rounded-s-none grouped:middle:rounded-none grouped:middle:-ms-px grouped:last:-ms-px focus-visible:z-[1]",
-          },
-          vertical: {
-            root: "grouped:first:rounded-b-none grouped:last:rounded-t-none grouped:middle:rounded-none grouped:middle:-mt-px grouped:last:-mt-px focus-visible:z-[1]",
-          },
-        },
         variant: {
           solid: {
             root: "bg-tone text-on-accent hover:bg-tone-hover active:bg-tone-hover disabled:bg-tone focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tone",
@@ -7743,6 +7727,16 @@ export const componentMeta: ComponentMetaMap = {
         bindings: {},
         description: "Trigger content. Takes precedence over `children`, `label`, and `icon`.",
       },
+      {
+        name: "header",
+        bindings: {},
+        description: "Content above the items.",
+      },
+      {
+        name: "footer",
+        bindings: {},
+        description: "Content below the items.",
+      },
     ],
     emits: [],
     theme: {
@@ -8329,7 +8323,8 @@ export const componentMeta: ComponentMetaMap = {
         name: "onSelect",
         type: "((value: string) => void) | undefined",
         required: false,
-        description: "Fires when an item is pressed, with its value.",
+        description:
+          "Fires when an item is pressed, or a row of its menu is chosen, with the value.",
       },
     ],
     slots: [],
@@ -8338,7 +8333,7 @@ export const componentMeta: ComponentMetaMap = {
       slots: ["root", "item", "label", "icon"],
       base: {
         root: "relative flex items-stretch rounded-md border border-default bg-default shadow-sm overflow-hidden",
-        item: "flex items-center justify-center gap-1.5 px-3 cursor-pointer select-none transition-colors hover:bg-elevated focus-visible:ring-2 focus-visible:ring-primary disabled:cursor-not-allowed disabled:opacity-50",
+        item: "flex items-center justify-center gap-1.5 rounded-none px-3 cursor-pointer select-none transition-colors hover:bg-elevated focus-visible:ring-2 focus-visible:ring-primary disabled:cursor-not-allowed disabled:opacity-50",
         label: "font-medium text-ink whitespace-nowrap",
         icon: "shrink-0 text-muted",
       },
@@ -12864,19 +12859,13 @@ export const componentMeta: ComponentMetaMap = {
         required: false,
         description: "Main menu navigation links.",
       },
-      {
-        name: "panels",
-        type: "Record<string, NavigationMenuPanelRenderer> | undefined",
-        required: false,
-        description:
-          "Named mega-menu panels, matched by each item's `panel` key. Horizontal menus show these as mega-menu panels; vertical menus render them inline in the accordion.",
-      },
     ],
     slots: [
       {
         name: "panel",
         bindings: {},
-        description: "Fallback panel renderer for items with no matching entry in `panels`.",
+        description:
+          "Draws the panel of an item that has a `panel` key. Horizontal menus show it as a mega-menu panel; vertical menus render it inline in the accordion.",
       },
       {
         name: "items",

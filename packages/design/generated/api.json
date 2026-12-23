@@ -3473,12 +3473,6 @@
           "description": "Extra CSS classes applied while not `active`."
         },
         {
-          "name": "fieldGroup",
-          "type": "string",
-          "default": "",
-          "description": "Position in a button group: `horizontal` or `vertical`. Empty for a standalone button."
-        },
-        {
           "name": "class",
           "type": "class",
           "default": "",
@@ -3558,21 +3552,6 @@
           }
         ],
         "variants": [
-          {
-            "name": "fieldGroup",
-            "values": [
-              {
-                "value": "horizontal",
-                "slot": "root",
-                "classes": "grouped:first:rounded-e-none grouped:last:rounded-s-none grouped:middle:rounded-none grouped:middle:-ms-px grouped:last:-ms-px focus-visible:z-[1]"
-              },
-              {
-                "value": "vertical",
-                "slot": "root",
-                "classes": "grouped:first:rounded-b-none grouped:last:rounded-t-none grouped:middle:rounded-none grouped:middle:-mt-px grouped:last:-mt-px focus-visible:z-[1]"
-              }
-            ]
-          },
           {
             "name": "variant",
             "values": [
@@ -10242,6 +10221,18 @@
       ],
       "slots": [
         {
+          "name": "header",
+          "type": "",
+          "default": "",
+          "description": "Content above the items. Slint: a `DropdownMenuHeader` child."
+        },
+        {
+          "name": "footer",
+          "type": "",
+          "default": "",
+          "description": "Content below the items. Slint: a `DropdownMenuFooter` child."
+        },
+        {
           "name": "trigger",
           "type": "",
           "default": "",
@@ -11162,7 +11153,7 @@
           "name": "select",
           "type": "(value: string)",
           "default": "",
-          "description": "Fires when an item is pressed, with its value."
+          "description": "Fires when an item is pressed, or a row of its menu is chosen, with the value."
         }
       ],
       "controlled": ["value is set from select"],
@@ -11178,7 +11169,7 @@
           },
           {
             "slot": "item",
-            "classes": "flex items-center justify-center gap-1.5 px-3 cursor-pointer select-none transition-colors hover:bg-elevated focus-visible:ring-2 focus-visible:ring-primary disabled:cursor-not-allowed disabled:opacity-50"
+            "classes": "flex items-center justify-center gap-1.5 rounded-none px-3 cursor-pointer select-none transition-colors hover:bg-elevated focus-visible:ring-2 focus-visible:ring-primary disabled:cursor-not-allowed disabled:opacity-50"
           },
           {
             "slot": "label",
@@ -17308,13 +17299,13 @@
           "name": "items",
           "type": "",
           "default": "",
-          "description": "Draws the top-level items in place of the built-in links and groups. Context: items (a child names its group in parent) and orientation. Draw a group's panel in the slot with Popover (its @children) on Slint, or with the panel slot on web."
+          "description": "Draws the top-level items in place of the built-in links and groups. Context: items (a child names its group in parent) and orientation."
         },
         {
           "name": "panel",
           "type": "",
           "default": "",
-          "description": "Mega-menu panel for an item. Context: the item and its index. Shown when the item has children or a panel key. Slint draws a group's panel in a PopupWindow, where only @children can go. The caller draws each item's panel itself in the items slot: a Popover with its panel as @children."
+          "description": "The custom panel of an item that has a `panel` key, in place of its built-in links. Web: a function of the item and its index. Slint: the menu's children, which choose by the `open-panel` readout."
         }
       ],
       "events": [
@@ -23906,7 +23897,7 @@
     {
       "id": "components/sticky-surface",
       "name": "StickySurface",
-      "description": "Web-only sticky container.",
+      "description": "Container that stays at the top of its scroll area once it reaches it, with a shadow while stuck.",
       "props": [
         {
           "name": "stuckShadow",
@@ -23925,6 +23916,12 @@
           "type": "int",
           "default": "10",
           "description": "Z-index layer depth."
+        },
+        {
+          "name": "stickAt",
+          "type": "length",
+          "default": "0",
+          "description": "Window position of the top of the scroll area, when it is below the stacked headers."
         },
         {
           "name": "style",

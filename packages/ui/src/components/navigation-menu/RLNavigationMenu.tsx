@@ -13,7 +13,7 @@ import { RLLink } from "../link/RLLink";
 import { localizeHref } from "../link/link.helpers";
 import { renderSlot } from "../../slot";
 
-const OMIT_KEYS = ["items", "panels"] as const;
+const OMIT_KEYS = ["items"] as const;
 
 const LOCALE_PREFIX = /^\/[a-z]{2}(?:-[a-zA-Z]{2})?(?=\/|$)/;
 const normalizePath = (p: string) => p.replace(LOCALE_PREFIX, "").replace(/\/+$/, "") || "/";
@@ -54,12 +54,10 @@ export const RLNavigationMenu: Component<RLNavigationMenuProps> = (props) => {
   // Trigger carries the `link` slot too, so one `ui.link` override styles both.
   const triggerClass = createMemo(() => `${classes().link} ${classes().trigger}`);
 
-  /** `panels[item.panel]` wins over the generic `panelSlot`. Returns the renderer, never calls it. */
-  const customPanel = (item: NavigationMenuItem) =>
-    item.panel ? props.panels?.[item.panel] : undefined;
+  /** An item with a `panel` key is drawn by `panelSlot`. */
+  const hasCustomPanel = (item: NavigationMenuItem) => !!item.panel && !!slots.panelSlot();
 
-  const hasPanel = (item: NavigationMenuItem) =>
-    hasChildren(item) || !!customPanel(item) || !!slots.panelSlot();
+  const hasPanel = (item: NavigationMenuItem) => hasChildren(item) || hasCustomPanel(item);
 
   const isItemActive = (item: NavigationMenuItem) => {
     if (item.active !== undefined) return !!item.active;
@@ -180,10 +178,7 @@ export const RLNavigationMenu: Component<RLNavigationMenuProps> = (props) => {
    *  read it does is tracked by the compiled expression's computation. */
   const renderPanel = (item: NavigationMenuItem, index: number): JSX.Element => {
     const context: NavigationMenuPanelContext = { item, index };
-    const custom = customPanel(item);
-    if (custom) return custom(context);
-    const fallback = slots.panelSlot();
-    if (fallback) return renderSlot(fallback, context);
+    if (hasCustomPanel(item)) return renderSlot(slots.panelSlot(), context);
     return <DefaultPanel item={item} />;
   };
 
@@ -269,7 +264,7 @@ export const RLNavigationMenu: Component<RLNavigationMenuProps> = (props) => {
 
                     {/* Vertical: inline accordion. Uses the item's slot panel when one exists,
                     otherwise the item's own links. */}
-                    <Show when={!isHorizontal() && hasChildren(item)}>
+                    <Show when={!isHorizontal() && hasPanel(item)}>
                       <div
                         class={classes().content}
                         data-slot="content"

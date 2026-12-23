@@ -122,12 +122,6 @@
           "description": "Icon name before the label."
         },
         {
-          "name": "iconSlot",
-          "type": "element",
-          "description": "Custom element at the start of the row, shown instead of `icon`. Slint renders the `itemIcon` slot.",
-          "platforms": ["web"]
-        },
-        {
           "name": "avatar",
           "type": {
             "props": "Avatar"
@@ -265,6 +259,14 @@
     }
   ],
   "slots": [
+    {
+      "name": "header",
+      "description": "Content above the items. Slint: a `DropdownMenuHeader` child."
+    },
+    {
+      "name": "footer",
+      "description": "Content below the items. Slint: a `DropdownMenuFooter` child."
+    },
     {
       "name": "trigger",
       "description": "Element that opens the menu, placed inside the menu. Required on Slint (typed slot has no default). Replaces the web label, icon and children trigger props. Typed read-only state (`focused`, `hovered`, `pressed`); the menu opens on the press edge and on Down.",
