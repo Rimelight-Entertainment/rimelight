@@ -5,7 +5,7 @@
 
 import type { LoroText } from "#loro";
 import { normalizeNodes, textNode } from "./normalize";
-import { CANON_MARKS, EXPAND_AFTER_MARKS, ICON_CHAR } from "./values";
+import { CANON_MARKS, EXPAND_AFTER_MARKS, ICON_CHAR, VALUE_CHAR } from "./values";
 
 type Json = Record<string, any>;
 
@@ -62,6 +62,13 @@ export function importRich(text: LoroText, nodes: readonly unknown[]): void {
         text.mark({ start, end: text.length }, "icon", value);
         break;
       }
+      case "value": {
+        const start = text.length;
+        text.insert(start, VALUE_CHAR);
+        const value = { record: strField(node, "record"), field: strField(node, "field") };
+        text.mark({ start, end: text.length }, "value", value);
+        break;
+      }
       default:
         throw new Error(`unknown inline node type: ${String(node["type"])}`);
     }
@@ -95,6 +102,10 @@ export function exportRich(text: LoroText): Json[] {
     } else if (attrs["icon"] !== undefined) {
       for (const ch of insert) {
         if (ch === ICON_CHAR) raw.push({ ...attrs["icon"], type: "icon" });
+      }
+    } else if (attrs["value"] !== undefined) {
+      for (const ch of insert) {
+        if (ch === VALUE_CHAR) raw.push({ ...attrs["value"], type: "value" });
       }
     } else if (attrs["emoji"] !== undefined) {
       const node: Json = { type: "emoji", emoji: insert };

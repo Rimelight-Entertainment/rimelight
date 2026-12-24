@@ -100,6 +100,9 @@ function normalizeNode(node: unknown): Json | undefined {
       if (obj["label"] !== undefined) out["label"] = obj["label"];
       return out;
     }
+    case "value":
+      // The text is delivery-only and is dropped here.
+      return { type: "value", record: obj["record"] ?? "", field: obj["field"] ?? "" };
     default:
       return { ...obj };
   }

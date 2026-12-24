@@ -135,6 +135,7 @@ const HASHES = [
   "rules_pack",
   "public_pack",
   "staff_pack",
+  "web_pack",
 ] as const;
 
 /** Reads what the compiler reported, and checks that its packs and images were uploaded. */
@@ -205,13 +206,13 @@ async function insertRelease(
   const h = compiled.hashes;
   const rows =
     await tx`INSERT INTO gc_releases (title, version, rc, status, class, reasons, base_id, restores_id, types_hash,
-      content_hash, server_fingerprint, client_fingerprint, server_pack, client_pack, rules_pack, public_pack, staff_pack, compiler, created_by,
+      content_hash, server_fingerprint, client_fingerprint, server_pack, client_pack, rules_pack, public_pack, staff_pack, web_pack, compiler, created_by,
       approved_by, approved_at)
     VALUES (${call.title}, ${version},
       (SELECT COALESCE(MAX(rc), 0) + 1 FROM gc_releases WHERE title = ${call.title} AND version = ${version}),
       ${restores === null ? "candidate" : "approved"}, ${compiled.class}, ${compiled.reasons},
       ${live?.id ?? null}::int, ${restores}::int, ${typesHash}, ${h.content_hash}, ${h.server_fingerprint},
-      ${h.client_fingerprint}, ${h.server_pack}, ${h.client_pack}, ${h.rules_pack}, ${h.public_pack}, ${h.staff_pack}, ${compiled.compiler},
+      ${h.client_fingerprint}, ${h.server_pack}, ${h.client_pack}, ${h.rules_pack}, ${h.public_pack}, ${h.staff_pack}, ${h.web_pack}, ${compiled.compiler},
       ${call.userId}::text::uuid, ${restores === null ? null : call.userId}::text::uuid,
       ${restores === null ? null : new Date().toISOString()}::text::timestamptz)
     RETURNING id::text AS id, rc`;

@@ -35,7 +35,20 @@ export interface InlineIcon {
   label?: string;
 }
 
-export type InlineNode = InlineText | InlineLink | InlineMention | InlineEmoji | InlineIcon;
+/** The live value of a field of a game record. */
+export interface InlineValue {
+  type: "value";
+  record: string;
+  field: string;
+}
+
+export type InlineNode =
+  | InlineText
+  | InlineLink
+  | InlineMention
+  | InlineEmoji
+  | InlineIcon
+  | InlineValue;
 
 export interface Block {
   id: string;

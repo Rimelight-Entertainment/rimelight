@@ -24,6 +24,8 @@ export function inlinesToMarkdown(value: unknown, locale = "en"): string {
           return `[${node.title || node.slug}](${entryHref(undefined, node)})`;
         case "emoji":
           return node.emoji;
+        case "value":
+          return node.text ?? "";
         default:
           return "";
       }

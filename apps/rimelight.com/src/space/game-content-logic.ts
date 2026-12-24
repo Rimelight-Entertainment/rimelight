@@ -4,8 +4,8 @@
  */
 import { canonicalJson } from "./game-content-values.ts";
 
-/** Largest type file or record, in characters. */
-export const BODY_MAX = 64 * 1024;
+/** Largest type file or record, in characters. The largest are pages with a lot of text. */
+export const BODY_MAX = 512 * 1024;
 /** Largest image. */
 export const IMAGE_MAX = 5 * 1024 * 1024;
 /** Largest pack. */
@@ -52,7 +52,23 @@ export type TypeFacts = {
   codes: { from: number; to: number } | null;
   /** Its records are still made in the game's editor. Space shows copies of them, which only an import changes. */
   preview: boolean;
+  /** The fields of a page that are written together, by several people at once. Null for any other type. */
+  page: PageFields | null;
 };
+
+/** The ids of a page's fields: its name, the words under it, and its text. */
+export type PageFields = { title: string; summary: string | null; blocks: string };
+
+function pageFields(type: Record<string, unknown>): PageFields | null {
+  if (type["class"] !== "page" || !Array.isArray(type["field"])) return null;
+  const fields = type["field"] as Record<string, unknown>[];
+  const idOf = (found: Record<string, unknown> | undefined): string | null =>
+    typeof found?.["id"] === "string" ? found["id"] : null;
+  const words = (name: string) =>
+    idOf(fields.find((f) => f["name"] === name && f["translated"] === true));
+  const [title, blocks] = [words("title"), idOf(fields.find((f) => f["kind"] === "blocks"))];
+  return title === null || blocks === null ? null : { title, summary: words("summary"), blocks };
+}
 
 /** The parts of a type file the server needs. */
 export function typeFacts(body: string, id: string): TypeFacts | null {
@@ -65,10 +81,11 @@ export function typeFacts(body: string, id: string): TypeFacts | null {
   const { name, key = "", codes, preview = false } = value ?? {};
   if (value?.["id"] !== id || typeof name !== "string" || typeof key !== "string") return null;
   if (typeof preview !== "boolean") return null;
-  if (codes === undefined) return { name, key, codes: null, preview };
+  const page = pageFields(value);
+  if (codes === undefined) return { name, key, codes: null, preview, page };
   const { from, to } = codes as { from?: unknown; to?: unknown };
   if (!Number.isInteger(from) || !Number.isInteger(to)) return null;
-  return { name, key, codes: { from: from as number, to: to as number }, preview };
+  return { name, key, codes: { from: from as number, to: to as number }, preview, page };
 }
 
 /**
@@ -165,11 +182,11 @@ type Json = Record<string, unknown>;
 const isObject = (value: unknown): value is Json =>
   typeof value === "object" && value !== null && !Array.isArray(value);
 
-/** The ids of what someone can't see: records, fields of a record, and items of its lists. */
+/** The ids of what someone can't see: records, fields of a record, items of its lists, and blocks of its text. */
 export type Hidden = Set<string>;
 
 /** Whether contents may hold a role limit. Most don't, and then they needn't be read. */
-export const mayLimit = (body: string): boolean => /"(roles|limits)":/.test(body);
+export const mayLimit = (body: string): boolean => /"(roles|limits|allowedRoles)":/.test(body);
 
 /** Adds to `into` the ids in a record that are limited to roles the person has none of. */
 export function hiddenIn(body: string, roles: readonly string[], into: Hidden = new Set()): Hidden {
@@ -179,7 +196,8 @@ export function hiddenIn(body: string, roles: readonly string[], into: Hidden = 
   const look = (value: unknown): void => {
     if (Array.isArray(value)) return value.forEach(look);
     if (!isObject(value)) return;
-    if (typeof value["id"] === "string" && limited(value["roles"])) into.add(value["id"]);
+    const { id, roles: some, allowedRoles } = value;
+    if (typeof id === "string" && (limited(some) || limited(allowedRoles))) into.add(id);
     Object.values(value).forEach(look);
   };
   const record = JSON.parse(body) as Json;

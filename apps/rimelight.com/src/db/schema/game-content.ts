@@ -3,6 +3,7 @@ import {
   bigint,
   bigserial,
   boolean,
+  customType,
   index,
   integer,
   pgTable,
@@ -84,6 +85,21 @@ export const gcDrafts = pgTable("gc_drafts", {
   updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
 });
 
+const bytea = customType<{ data: Uint8Array }>({ dataType: () => "bytea" });
+
+/**
+ * The live document of a page's text, so what several people write at once keeps merging after its room was closed. The text
+ * itself is in the draft: without this row, the room starts from there.
+ */
+export const gcPageRooms = pgTable("gc_page_rooms", {
+  recordId: uuid("record_id")
+    .notNull()
+    .primaryKey()
+    .references(() => gcRecords.id, { onDelete: "cascade" }),
+  loro: bytea("loro").notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+});
+
 /** Builds made from drafts. The game names one as `dev-<id>`. */
 export const gcDevBuilds = pgTable(
   "gc_dev_builds",
@@ -104,7 +120,7 @@ export const gcDevBuilds = pgTable(
   (t) => [index("gc_dev_builds_title_branch_idx").on(t.title, t.branch, t.id)],
 );
 
-/** Contents that are or were in a release or a candidate. A row never changes. */
+/** Contents that are or were in a release or a candidate, and older texts of pages. A row never changes. */
 export const gcRevisions = pgTable(
   "gc_revisions",
   {
@@ -160,6 +176,8 @@ export const gcReleases = pgTable(
     /** What anyone may know. Only staff can get it until the website and the companion app open. */
     publicPack: text("public_pack").notNull(),
     staffPack: text("staff_pack").notNull(),
+    /** What the public website shows, with its pages. */
+    webPack: text("web_pack").notNull(),
     compiler: text("compiler").notNull(),
     createdBy: uuid("created_by").notNull(),
     createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),

@@ -104,6 +104,8 @@ function renderInlineNode(node: InlineNode): JSX.Element {
           {node.emoji}
         </span>
       );
+    case "value":
+      return <span class="content-value font-medium">{node.text ?? ""}</span>;
     case "icon":
       return (
         <span

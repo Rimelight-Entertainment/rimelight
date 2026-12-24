@@ -1,0 +1,153 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "0fa21141-937a-4ad4-9c08-68766e9aeb7c",
+  "prevIds": ["89127fe8-5a6a-4af9-b09d-5656e7b61b14"],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "gc_page_rooms"],
+      "writes": [
+        "s|tbl|public.gc_page_rooms",
+        "n|tbl|public.gc_page_rooms",
+        "e|tbl|public.gc_page_rooms",
+        "n|rel|public.gc_page_rooms",
+        "n|type|public.gc_page_rooms",
+        "n|rel|public.gc_page_rooms_pkey"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": ["column", "public", "gc_releases", "web_pack"],
+      "writes": [
+        "s|col|public.gc_releases.web_pack",
+        "n|col|public.gc_releases.web_pack",
+        "e|col|public.gc_releases.web_pack"
+      ],
+      "reads": ["n|tbl|public.gc_releases", "n|sch|public"]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "gc_page_rooms"],
+      "writes": [
+        "s|fk|public.gc_page_rooms.gc_page_rooms_record_id_gc_records_id_fkey",
+        "n|fk|public.gc_page_rooms.gc_page_rooms_record_id_gc_records_id_fkey",
+        "e|fk|public.gc_page_rooms.gc_page_rooms_record_id_gc_records_id_fkey",
+        "n|con|public.gc_page_rooms.gc_page_rooms_record_id_gc_records_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.gc_page_rooms",
+        "n|sch|public",
+        "n|tbl|public.gc_records",
+        "n|sch|public",
+        "n|col|public.gc_page_rooms.record_id",
+        "n|col|public.gc_records.id",
+        "e|uniqueness|public.gc_records.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "gc_page_rooms",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "gc_page_rooms",
+        "name": "record_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "gc_page_rooms",
+        "name": "loro",
+        "type": "bytea",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "gc_page_rooms",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "gc_releases",
+        "name": "web_pack",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "gc_page_rooms",
+        "name": "gc_page_rooms_record_id_gc_records_id_fkey",
+        "nameExplicit": false,
+        "columns": ["record_id"],
+        "schemaTo": "public",
+        "tableTo": "gc_records",
+        "columnsTo": ["id"],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "gc_page_rooms",
+        "name": "gc_page_rooms_pkey",
+        "columns": ["record_id"],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    }
+  ]
+}

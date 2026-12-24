@@ -8,6 +8,9 @@ import { env as workerEnv } from "cloudflare:workers";
 import { getSql } from "#db/index.ts";
 import { isTitleSlug } from "#api/titles.ts";
 import { auditFor } from "./audit.ts";
+import { docRoomStub, issueRoomTicket } from "./content/content-live.ts";
+import { roomName } from "./content/doc-room-logic.ts";
+import { canonicalJson } from "./game-content-values.ts";
 import { caller, isResponse } from "./session.ts";
 import {
   BODY_MAX,
@@ -144,7 +147,7 @@ export async function hiddenFrom(call: Call): Promise<Map<string, Hidden>> {
     const rows = await call.sql`SELECT r.id::text AS id, d.body, v.body AS live FROM gc_records r
       JOIN gc_drafts d ON d.record_id = r.id LEFT JOIN gc_live_items l ON l.record_id = r.id
       LEFT JOIN gc_revisions v ON v.record_id = l.record_id AND v.hash = l.hash
-      WHERE r.title = ${call.title} AND (d.body ~ '"(roles|limits)":' OR v.body ~ '"(roles|limits)":')`;
+      WHERE r.title = ${call.title} AND (d.body ~ '"(roles|limits|allowedRoles)":' OR v.body ~ '"(roles|limits|allowedRoles)":')`;
     for (const row of rows) {
       const ids: Hidden = new Set();
       for (const body of [row["body"], row["live"]]) {
@@ -334,6 +337,7 @@ gameContent.get("/game-content/:title/records", (c) =>
   }),
 );
 
+/** `version` is empty for an older text of a page that was in no release, and `live_at` is then when it was kept. */
 export type Version = { version: string; live_at: string; made_by: string | null; body: string };
 
 /** The versions in which a record changed, newest first. */
@@ -343,7 +347,12 @@ export async function historyOf(call: Call, id: string): Promise<{ versions: Ver
     FROM gc_release_items i JOIN gc_releases g ON g.id = i.release_id AND g.title = ${title} AND g.status = 'live'
     JOIN gc_revisions v ON v.record_id = i.record_id AND v.hash = i.hash
     LEFT JOIN employees e ON e.id = v.created_by
-    WHERE i.record_id = ${id}::text::uuid ORDER BY g.position DESC LIMIT ${PAGE}`;
+    WHERE i.record_id = ${id}::text::uuid
+    UNION ALL SELECT '', v.created_at, e.name, v.body FROM gc_revisions v JOIN gc_page_rooms p USING (record_id)
+    JOIN gc_records r ON r.id = v.record_id AND r.title = ${title} LEFT JOIN employees e ON e.id = v.created_by
+    WHERE v.record_id = ${id}::text::uuid AND NOT EXISTS (SELECT 1 FROM gc_release_items i
+      WHERE i.record_id = v.record_id AND i.hash = v.hash)
+    ORDER BY 2 DESC LIMIT ${PAGE}`;
   const versions: Version[] = [];
   for (const row of rows as unknown as Version[]) {
     const seen = await seenBy(call, id, { body: row.body, hash: "" });
@@ -362,11 +371,17 @@ gameContent.get("/game-content/:title/records/:id/history", (c) =>
   }),
 );
 
-type Created = { id: string; key: string; code: number | null; revision: number; body: null };
+type Created = {
+  id: string;
+  key: string;
+  code: number | null;
+  revision: number;
+  body: string | null;
+};
 
 /**
  * Creates a record with an empty draft. The server hands out the player code: the next one after the highest used in the
- * type's range. Choosing the id or the code, for an import, needs the right to change types.
+ * type's range. A page starts internal, so nothing of it is published before someone says so. Choosing the id or the code, for an import, needs the right to change types.
  */
 export async function createRecord(call: Call, given: Record<string, unknown>): Promise<Created> {
   const { sql, title, userId, rights } = call;
@@ -409,8 +424,21 @@ export async function createRecord(call: Call, given: Record<string, unknown>): 
           VALUES (COALESCE(${id as string | null}::text::uuid, gen_random_uuid()), ${title}, ${type}::text::uuid, ${key},
             ${next}::int, ${userId}::text::uuid) RETURNING id::text AS id`;
       const recordId = String(made[0]!["id"]);
-      await tx`INSERT INTO gc_drafts (record_id, updated_by) VALUES (${recordId}::text::uuid, ${userId}::text::uuid)`;
-      return { id: recordId, key, code: next, revision: 0, body: null };
+      const body =
+        facts.page === null
+          ? null
+          : canonicalJson({
+              id: recordId,
+              type,
+              key,
+              code: next ?? undefined,
+              mark: "internal",
+              values: {},
+            });
+      const hash = body === null ? null : await sha256Hex(new TextEncoder().encode(body));
+      await tx`INSERT INTO gc_drafts (record_id, body, hash, updated_by)
+        VALUES (${recordId}::text::uuid, ${body}, ${hash}, ${userId}::text::uuid)`;
+      return { id: recordId, key, code: next, revision: 0, body };
     });
   } catch (err) {
     if (isUnique(err, "gc_records_title_key_key")) {
@@ -430,6 +458,40 @@ gameContent.post("/game-content/:title/records", (c) =>
 
 const PREVIEW =
   "This is a copy. It is still made in the game's editor, and can be changed here once its type moves.";
+
+/** Lets the open room of a page save its text, or take in what was saved outside it. The save itself doesn't depend on it. */
+async function settleRoom(sql: Sql, id: string): Promise<void> {
+  const rows = await sql`SELECT 1 FROM gc_page_rooms WHERE record_id = ${id}::text::uuid`;
+  if (rows.length === 0) return;
+  await docRoomStub(roomName("game", id))
+    .settle()
+    .catch((err: unknown) => console.error("game page room not settled", id, err));
+}
+
+/**
+ * POST records/:id/live-ticket: a single-use ticket for the room where a page's text is written. It is read-only for someone
+ * who can't change records. The room holds the whole text, so someone who can't see all of it can't join.
+ */
+gameContent.post("/game-content/:title/records/:id/live-ticket", (c) =>
+  handle(c, "read", async (call) => {
+    const { sql, title, userId, rights } = call;
+    const id = c.req.param("id") ?? "";
+    const hidden = (await hiddenFrom(call)).get(id);
+    if (!UUID.test(id) || hidden?.has(id)) refuse(404, "not_found", "There is no such page.");
+    if (hidden) {
+      refuse(403, "hidden", "This page has parts you can't see, so you can only read it.");
+    }
+    const rows =
+      await sql`SELECT r.type_id::text AS type, t.body, (SELECT name FROM employees WHERE id = ${userId}::text::uuid) AS name
+        FROM gc_records r JOIN gc_types t ON t.title = r.title AND t.id = r.type_id
+        WHERE r.title = ${title} AND r.id = ${id}::text::uuid AND r.discarded_at IS NULL`;
+    const facts = rows[0] ? typeFacts(String(rows[0]["body"]), String(rows[0]["type"])) : null;
+    if (!facts?.page) return refuse(404, "not_found", "There is no such page.");
+    const who = { id: userId, display_name: String(rows[0]!["name"] ?? "") };
+    const readonly = !rights.has("edit") || facts.preview;
+    return issueRoomTicket(roomName("game", id), { kind: "game", pageId: id }, who, readonly);
+  }),
+);
 
 /** Whether a candidate that may still go live contains the record. */
 const inCandidate = (tx: Sql, id: string) =>
@@ -456,6 +518,7 @@ export async function saveDraft(
   if (claimed === null) return invalid("The contents aren't a record.");
   const hidden = (await hiddenFrom(call)).get(id) ?? new Set<string>();
   if (hidden.has(id)) refuse(404, "not_found", "There is no such record.");
+  await settleRoom(sql, id);
   try {
     const saved = await sql.begin(async (tx) => {
       const rows =
@@ -518,6 +581,7 @@ export async function saveDraft(
       return { revision: (revision as number) + 1 };
     });
     await keepCopy(title, `drafts/${id}/${saved.revision}`, { body, hash, ready, by: userId });
+    await settleRoom(sql, id);
     return saved;
   } catch (err) {
     if (isUnique(err, "gc_records_title_key_key")) {
@@ -546,7 +610,8 @@ gameContent.delete("/game-content/:title/records/:id/draft", (c) =>
       refuse(409, "hidden", "It has parts you can't see. Ask someone who sees them to discard it.");
     }
     const revision = Number(c.req.query("revision"));
-    return sql.begin(async (tx) => {
+    await settleRoom(sql, id);
+    const discarded = await sql.begin(async (tx) => {
       const rows =
         await tx`SELECT r.first_live, r.type_id::text AS type, t.body AS type_body, d.revision::text AS revision
         FROM gc_records r JOIN gc_drafts d ON d.record_id = r.id
@@ -574,6 +639,8 @@ gameContent.delete("/game-content/:title/records/:id/draft", (c) =>
         WHERE record_id = ${id}::text::uuid`;
       return { revision: revision + 1 };
     });
+    await settleRoom(sql, id);
+    return discarded;
   }),
 );
 

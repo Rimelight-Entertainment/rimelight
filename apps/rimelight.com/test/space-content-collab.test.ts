@@ -9,6 +9,7 @@ import {
   exportPage,
   forkDraft,
   importPage,
+  matchPage,
   mergeDraft,
   normalizePage,
 } from "../src/space/content/collab/index.ts";
@@ -174,5 +175,66 @@ describe("collab: Loro bytes from both languages", () => {
       }
     }
     expect(checked).toBeGreaterThan(0);
+  });
+});
+
+describe("collab: matching a page", () => {
+  const text = (en: string) => ({ text: { en: [{ type: "text", text: en }] } });
+  const block = (id: string, en: string, children?: any[]) => ({
+    id,
+    type: "ParagraphBlock",
+    props: text(en),
+    ...(children && { children }),
+  });
+  const page = (blocks: any[], title: Record<string, string> = { en: "Page" }) => ({
+    meta: { title },
+    content: { blocks, properties: {} },
+  });
+
+  it("turns any fixture into any other", () => {
+    for (const from of fixtureFiles) {
+      for (const to of fixtureFiles) {
+        const [doc, wanted] = [importPage(readFixture(from)), readFixture(to)];
+        matchPage(doc, wanted);
+        expect(exportPage(doc).content["blocks"], `${from} to ${to}`).toEqual(
+          normalizePage(wanted).content.blocks,
+        );
+        expect(exportPage(doc).meta["title"]).toEqual(wanted.meta.title);
+      }
+    }
+  });
+
+  it("moves blocks in and out of each other", () => {
+    const doc = importPage(page([block("a", "A", [block("b", "B")]), block("c", "C")]));
+    const wanted = page([block("b", "B", [block("c", "C"), block("a", "A")]), block("d", "D")]);
+    matchPage(doc, wanted);
+    expect(exportPage(doc).content["blocks"]).toEqual(wanted.content.blocks);
+  });
+
+  it("changes nothing when it already is that page", () => {
+    for (const name of fixtureFiles) {
+      const doc = importPage(readFixture(name));
+      const before = doc.frontiers();
+      matchPage(doc, readFixture(name));
+      expect(doc.frontiers(), name).toEqual(before);
+    }
+  });
+
+  it("keeps what someone else writes at the same time", () => {
+    const start = page([block("a", "A"), block("b", "B"), block("c", "C")], { en: "Page" });
+    const room = importPage(start);
+    const outside = forkDraft(room);
+    // In the room: a new title and another text for the last block.
+    matchPage(room, page([block("a", "A"), block("b", "B"), block("c", "C2")], { en: "Page 2" }));
+    // Outside it: the first block goes, the second changes, and there is a new one.
+    matchPage(outside, page([block("b", "B2"), block("c", "C"), block("d", "D")], { en: "Page" }));
+    mergeDraft(room, outside);
+    expect(exportPage(room)).toEqual({
+      meta: { title: { en: "Page 2" } },
+      content: {
+        blocks: [block("b", "B2"), block("c", "C2"), block("d", "D")],
+        properties: {},
+      },
+    });
   });
 });

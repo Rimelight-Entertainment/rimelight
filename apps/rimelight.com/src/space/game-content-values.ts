@@ -4,6 +4,9 @@
  * both ways. Whether a value may be released is checked by the Rust core in Space and `gtc`, not here.
  */
 
+import { importPage, isLocaleCode, normalizePage } from "./content/collab/index.ts";
+import type { PageFields } from "./game-content-logic.ts";
+
 export type ContentField = {
   id: string;
   name: string;
@@ -49,15 +52,23 @@ export class ValueError extends Error {}
 const isObject = (value: unknown): value is Json =>
   typeof value === "object" && value !== null && !Array.isArray(value);
 
+/** Orders texts as their UTF-8 bytes would be. Plain comparison puts some characters, such as emoji, elsewhere. */
+function byCodePoint(a: string, b: string): number {
+  const [left, right] = [Array.from(a), Array.from(b)];
+  const at = left.findIndex((char, i) => char !== right[i]);
+  if (at < 0) return left.length - right.length;
+  return right[at] === undefined ? 1 : left[at]!.codePointAt(0)! - right[at].codePointAt(0)!;
+}
+
 /** The one exact text of a value, as the Rust core writes it: sorted keys, no spaces, and whole numbers only. */
 export function canonicalJson(value: unknown): string {
   if (Array.isArray(value)) return `[${value.map(canonicalJson).join(",")}]`;
   if (isObject(value)) {
     const keys = Object.keys(value).filter((key) => value[key] !== undefined);
-    for (const key of keys) {
-      if (!/^[\x20-\x7e]*$/.test(key)) throw new ValueError(`"${key}" can't be a name.`);
+    if (!keys.every((key) => key.isWellFormed())) {
+      throw new ValueError("A name has a broken character.");
     }
-    keys.sort((a, b) => (a < b ? -1 : 1));
+    keys.sort(byCodePoint);
     return `{${keys.map((key) => `${JSON.stringify(key)}:${canonicalJson(value[key])}`).join(",")}}`;
   }
   if (typeof value === "number" && !Number.isSafeInteger(value)) {
@@ -129,7 +140,11 @@ export function readFields(
 const SOURCE = "en";
 
 /** The texts of a translated field after a change. New English marks the translations it leaves as they are. */
-function writeText(field: ContentField, value: unknown, old: unknown): unknown {
+export function writeText(
+  field: { name: string },
+  value: unknown,
+  old: unknown,
+): { text: Record<string, string>; check?: string[] } {
   const given = typeof value === "string" ? { [SOURCE]: value } : value;
   if (!isObject(given)) throw new ValueError(`${field.name}: give a text for each language.`);
   const before = isObject(old) ? old : {};
@@ -149,6 +164,71 @@ function writeText(field: ContentField, value: unknown, old: unknown): unknown {
   }
   const left = [...check].filter((language) => text[language] !== undefined).sort();
   return left.length > 0 ? { text, check: left } : { text };
+}
+
+/** The blocks of a page as they are stored: in one form, each with an id of its own, and with whole numbers. */
+export function pageText(value: unknown): Json[] {
+  if (!Array.isArray(value)) throw new ValueError("give a list of blocks");
+  const ids = new Set<unknown>();
+  const whole = (part: unknown): unknown => {
+    if (typeof part === "number") return Math.round(part);
+    if (Array.isArray(part)) return part.map(whole);
+    if (!isObject(part)) return part;
+    return Object.fromEntries(Object.entries(part).map(([key, inner]) => [key, whole(inner)]));
+  };
+  const known = (block: unknown): unknown => {
+    if (!isObject(block)) return block;
+    const { id, children, props = {}, ...rest } = block;
+    const own = typeof id === "string" && BLOCK_ID.test(id) && !ids.has(id);
+    const mine = own ? id : crypto.randomUUID();
+    ids.add(mine);
+    const inner = Array.isArray(children) ? { children: children.map(known) } : {};
+    return { ...rest, id: mine, props: whole(props), ...inner };
+  };
+  const page = { meta: {}, content: { blocks: value.map(known), properties: {} } };
+  importPage(page);
+  return normalizePage(page).content.blocks as Json[];
+}
+
+const BLOCK_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+
+type PageJson = { meta: Json; content: Json };
+
+/** What the live document of a page holds: its title, the summary as the description, and its blocks. */
+export function pageOf(record: Contents, fields: PageFields): PageJson {
+  const words = (id: string): Json => {
+    const text = (record.values[id] as Json | undefined)?.["text"];
+    return isObject(text) && Object.keys(text).length > 0 ? text : { [SOURCE]: "" };
+  };
+  const { title, summary, blocks } = fields;
+  return {
+    meta: { title: words(title), ...(summary !== null && { description: words(summary) }) },
+    content: { blocks: record.values[blocks] ?? [], properties: {} },
+  };
+}
+
+/** The record with what the live document holds now. What didn't change stays exactly as it is stored. */
+export function withPage(record: Contents, fields: PageFields, page: PageJson): Contents {
+  const values = { ...record.values };
+  const put = (id: string, given: unknown): void => {
+    const old = values[id] as { text?: Record<string, string> } | undefined;
+    const [was, now] = [old?.text ?? {}, isObject(given) ? given : {}];
+    const languages = [...new Set([...Object.keys(was), ...Object.keys(now)])].filter(isLocaleCode);
+    const changed = languages.filter((language) => (was[language] ?? "") !== (now[language] ?? ""));
+    if (changed.length === 0) return;
+    const texts = Object.fromEntries(changed.map((language) => [language, now[language] ?? ""]));
+    const next = writeText({ name: "text" }, texts, old);
+    if (Object.keys(next.text).length > 0) values[id] = next;
+    else delete values[id];
+  };
+  put(fields.title, page.meta["title"]);
+  if (fields.summary !== null) put(fields.summary, page.meta["description"]);
+  const blocks = pageText(page.content["blocks"]);
+  if (blocks.length === 0) delete values[fields.blocks];
+  else if (canonicalJson(blocks) !== canonicalJson(values[fields.blocks])) {
+    values[fields.blocks] = blocks;
+  }
+  return { ...record, values };
 }
 
 function writeOne(names: Names, field: ContentField, value: unknown, old: unknown): unknown {
@@ -198,6 +278,12 @@ function writeOne(names: Names, field: ContentField, value: unknown, old: unknow
         : typeof value === "string"
           ? value
           : fail("give the id of an item");
+    case "blocks":
+      try {
+        return pageText(value);
+      } catch (err) {
+        return fail(err instanceof Error ? err.message : "give a list of blocks");
+      }
     default:
       if (field.translated) return writeText(field, value, old);
       return typeof value === "string" ? value : fail("give a text");

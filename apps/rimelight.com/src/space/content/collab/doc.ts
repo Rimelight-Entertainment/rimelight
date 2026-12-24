@@ -6,8 +6,9 @@
 import { LoroDoc, LoroList, LoroMap, LoroText } from "#loro";
 import type { LoroTreeNode } from "#loro";
 import { exportPlain, exportRich, importPlain, importRich } from "./richtext";
+import { normalizePage } from "./normalize";
 import { textKind } from "./registry";
-import { isLocaleCode, isPlain, isRich, localizedMap } from "./values";
+import { deepEqual, isLocaleCode, isPlain, isRich, localizedMap } from "./values";
 
 type Json = Record<string, any>;
 
@@ -32,6 +33,7 @@ export function configure(doc: LoroDoc): void {
     mention: { expand: "none" },
     emoji: { expand: "none" },
     icon: { expand: "none" },
+    value: { expand: "none" },
   });
 }
 
@@ -84,12 +86,117 @@ export function replaceContent(doc: LoroDoc, content: Json): void {
   importPage({ meta: {}, content });
 
   doc.commit();
-  const metaMap = doc.getMap("meta");
-  const tree = doc.getTree("blocks");
-  for (const root of tree.roots()) tree.delete(root.id);
-  writeProperties(metaMap, content["properties"] as Json);
-  writeBlocks(tree, content["blocks"]);
+  writeProperties(doc.getMap("meta"), content["properties"] as Json);
+  matchBlocks(doc.getTree("blocks"), content["blocks"]);
   doc.commit();
+}
+
+/**
+ * Turns a document into `page` (its title, description and blocks) with as few changes as it can, so what others write at
+ * the same time stays. A block is the same one when its id and type are.
+ */
+export function matchPage(doc: LoroDoc, page: { meta: Json; content: Json }): void {
+  importPage(page);
+
+  doc.commit();
+  const metaMap = doc.getMap("meta");
+  for (const key of ["title", "description"]) {
+    const texts = localizedStrings(page.meta[key]) ?? {};
+    for (const known of metaMap.keys()) {
+      if (known.startsWith(`${key}:`) && texts[known.slice(key.length + 1)] === undefined) {
+        metaMap.delete(known);
+      }
+    }
+    for (const [locale, text] of Object.entries(texts)) {
+      const known = metaMap.get(`${key}:${locale}`);
+      if (!(known instanceof LoroText)) {
+        importPlain(metaMap.setContainer(`${key}:${locale}`, new LoroText()), text);
+      } else if (exportPlain(known) !== text) {
+        known.update(text);
+      }
+    }
+  }
+  matchBlocks(doc.getTree("blocks"), page.content["blocks"]);
+  doc.commit();
+}
+
+/** Moves, changes, adds and removes blocks until the tree holds `blocks`. */
+function matchBlocks(tree: ReturnType<LoroDoc["getTree"]>, blocks: unknown[]): void {
+  const target = normalizePage({ content: { blocks } }).content.blocks as Json[];
+  const nodes: LoroTreeNode[] = [];
+  const byId = new Map<unknown, LoroTreeNode>();
+  const collect = (level: LoroTreeNode[]): void => {
+    for (const node of level) {
+      nodes.push(node);
+      const id = node.data.get("id");
+      if (!byId.has(id)) byId.set(id, node);
+      collect(node.children() ?? []);
+    }
+  };
+  collect(tree.roots());
+
+  const used = new Set<LoroTreeNode["id"]>();
+  // From the top down and in order, so everything before a block is already in its place.
+  const place = (parent: LoroTreeNode["id"] | undefined, level: Json[]): void => {
+    for (const [index, block] of level.entries()) {
+      let node = byId.get(block["id"]);
+      if (node && !used.has(node.id) && node.data.get("type") === block["type"]) {
+        if (node.parent()?.id !== parent || node.index() !== index) {
+          tree.move(node.id, parent, index);
+        }
+        matchData(node.data, block);
+      } else {
+        node = tree.createNode(parent, index);
+        writeData(node.data, block);
+      }
+      used.add(node.id);
+      place(node.id, block["children"] ?? []);
+    }
+  };
+  place(undefined, target);
+  for (const { id } of nodes) {
+    if (!used.has(id) && !tree.isNodeDeleted(id)) tree.delete(id);
+  }
+}
+
+/** Changes the parts of a block that differ. */
+function matchData(meta: LoroMap, block: Json): void {
+  const now = exportData(meta);
+  for (const key of BLOCK_LOCK_KEYS) {
+    if (deepEqual(now[key], block[key])) continue;
+    if (block[key] === undefined) meta.delete(key);
+    else setPlain(meta, key, block[key]);
+  }
+  const next = block["props"] as Json;
+  for (const key of new Set([...Object.keys(now["props"]), ...Object.keys(next)])) {
+    const [was, value] = [now["props"][key], next[key]];
+    if (deepEqual(was, value)) continue;
+    const text = meta.get(`t:${key}`);
+    const kind = textKind(block["type"], key);
+    if (kind === "plain" && typeof value === "string" && text instanceof LoroText) {
+      text.update(value);
+      continue;
+    }
+    const [before, after] = [localizedMap(was), localizedMap(value)];
+    if (kind === "rich" && before && after && isRich(value) && isRich(was)) {
+      for (const locale of new Set([...Object.keys(before), ...Object.keys(after)])) {
+        if (deepEqual(before[locale], after[locale])) continue;
+        const at = `t:${key}:${locale}`;
+        if (after[locale] === undefined) meta.delete(at);
+        else importRich(meta.setContainer(at, new LoroText()), after[locale]);
+      }
+      continue;
+    }
+    for (const at of meta.keys()) {
+      const rest = at.slice(2);
+      const holds =
+        at === `p:${key}` ||
+        (at.startsWith("t:") && (rest === key || splitLocale(rest)?.prop === key)) ||
+        (at === "rows" && key === "rows");
+      if (holds) meta.delete(at);
+    }
+    if (value !== undefined) importProp(meta, block["type"], key, value);
+  }
 }
 
 /** The properties child map of meta, rebuilt from the JSON (MAPPING section 2). */
@@ -185,17 +292,21 @@ function importBlock(
   }
 
   const node = tree.createNode(parent);
-  const meta = node.data;
-  setPlain(meta, "id", id);
-  setPlain(meta, "type", blockType);
-  for (const key of BLOCK_LOCK_KEYS) {
-    if (obj[key] !== undefined) setPlain(meta, key, obj[key]);
-  }
-  for (const [key, value] of Object.entries(props as Json)) {
-    importProp(meta, blockType, key, value);
-  }
+  writeData(node.data, { ...obj, id, type: blockType, props });
   if (Array.isArray(obj["children"])) {
     for (const child of obj["children"]) importBlock(tree, node.id, child);
+  }
+}
+
+/** Writes a new block's data: everything but its children. */
+function writeData(meta: LoroMap, block: Json): void {
+  setPlain(meta, "id", block["id"]);
+  setPlain(meta, "type", block["type"]);
+  for (const key of BLOCK_LOCK_KEYS) {
+    if (block[key] !== undefined) setPlain(meta, key, block[key]);
+  }
+  for (const [key, value] of Object.entries(block["props"] as Json)) {
+    importProp(meta, block["type"], key, value);
   }
 }
 
@@ -261,7 +372,14 @@ function rowsOk(value: unknown): boolean {
 }
 
 function exportBlock(node: LoroTreeNode): Json {
-  const meta = node.data;
+  const block = exportData(node.data);
+  const children = (node.children() ?? []).map(exportBlock);
+  if (children.length > 0) block["children"] = children;
+  return block;
+}
+
+/** A block without its children. */
+function exportData(meta: LoroMap): Json {
   const block: Json = {};
   const props: Json = {};
   // (prop, locale, text) for every `t:` key.
@@ -300,9 +418,7 @@ function exportBlock(node: LoroTreeNode): Json {
     }
   }
 
-  const children = (node.children() ?? []).map(exportBlock);
   block["props"] = props;
-  if (children.length > 0) block["children"] = children;
   return block;
 }
 

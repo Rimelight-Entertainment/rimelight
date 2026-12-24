@@ -1,7 +1,7 @@
 /**
  * The live room for one Rimelight Space content document (Space CMS.3, decision 0049). A Durable Object, one room per
- * name: `main:<pageId>` (the page's main document) or `draft:<draftId>` (one author's draft). Same pattern as
- * CanvasRoom: sockets use the WebSocket hibernation API, and the room is the authority while it is alive.
+ * name: `main:<pageId>` (the page's main document), `draft:<draftId>` (one author's draft) or `game:<recordId>` (the text
+ * of a page of game content, which is a record: Space's PROJECT.md, 5.8). Same pattern as CanvasRoom: sockets use the WebSocket hibernation API, and the room is the authority while it is alive.
  *
  * The room holds the Loro document in memory and writes its latest snapshot to its SQLite storage on every change, so
  * a room that hibernates or restarts reloads without Postgres. Postgres gets the document from an alarm 30 s after the
@@ -18,11 +18,20 @@ import {
   exportPage,
   forkDraft,
   importPage,
+  matchPage,
   replaceContent as replaceDocContent,
 } from "./collab/index.ts";
 import { getSql } from "#db/index.ts";
 import { allowedDriveUris, CMS_SCOPE, englishText } from "#space/drive-logic.ts";
 import { driveEnv, syncDriveRefs } from "#space/drive.ts";
+import { backupKey, BODY_MAX, sha256Hex, typeFacts } from "#space/game-content-logic.ts";
+import {
+  canonicalJson,
+  type Contents,
+  pageOf,
+  ValueError,
+  withPage,
+} from "#space/game-content-values.ts";
 import {
   FRAME,
   type FrameType,
@@ -35,7 +44,15 @@ import {
   ticketIsValid,
 } from "./doc-room-logic.ts";
 
+/** `pageId` is the record's id for a game page. */
 type RoomInit = { kind: RoomKind; pageId: string; draftId?: string };
+
+/** Where a room's drive references are registered, by its kind. */
+const REF_SOURCES: Record<RoomKind, string> = {
+  main: "content-page",
+  draft: "content-draft",
+  game: "game-page",
+};
 
 /** What the Worker stores with a ticket. A read-only socket may read and share presence, never write. */
 type TicketData = { user_id: string; name: string; readonly: boolean };
@@ -141,6 +158,57 @@ async function loadDraftDoc(draftId: string): Promise<LoroDoc> {
   return doc;
 }
 
+type GamePage = {
+  title: string;
+  record: Contents;
+  /** The hash of its draft, and of what is live. Null when there is none. */
+  draft: string | null;
+  live: string | null;
+  fields: NonNullable<NonNullable<ReturnType<typeof typeFacts>>["page"]>;
+};
+
+/** A page's record as it is stored now, locked until the transaction ends. Throws "page_gone" when there is none. */
+async function gamePage(tx: Pg, id: string): Promise<GamePage> {
+  const rows = await tx`SELECT r.title, r.key, r.code, r.type_id::text AS type, t.body AS type_body,
+      COALESCE(d.body, v.body) AS body, d.hash AS draft, l.hash AS live
+    FROM gc_records r JOIN gc_drafts d ON d.record_id = r.id
+    JOIN gc_types t ON t.title = r.title AND t.id = r.type_id
+    LEFT JOIN gc_live_items l ON l.record_id = r.id
+    LEFT JOIN gc_revisions v ON v.record_id = l.record_id AND v.hash = l.hash
+    WHERE r.id = ${id}::text::uuid AND r.discarded_at IS NULL FOR UPDATE OF r, d`;
+  const row = rows[0] as Record<string, string | number | null> | undefined;
+  const fields = row && typeFacts(String(row["type_body"]), String(row["type"]))?.page;
+  if (!row || !fields) throw new Error("page_gone");
+  const [type, key] = [String(row["type"]), String(row["key"])];
+  const empty = { id, type, key, ...(row["code"] !== null && { code: row["code"] }), values: {} };
+  return {
+    title: String(row["title"]),
+    record: (row["body"] === null ? empty : JSON.parse(String(row["body"]))) as Contents,
+    draft: row["draft"] as string | null,
+    live: row["live"] as string | null,
+    fields,
+  };
+}
+
+/** The document of a game page: the one its room kept, or a new one made from the record's text. */
+async function loadGameDoc(id: string): Promise<LoroDoc> {
+  return withPg(async (sql) => {
+    const saved = await sql`SELECT loro FROM gc_page_rooms WHERE record_id = ${id}::text::uuid`;
+    const bytes = saved[0]?.["loro"] as Uint8Array | undefined;
+    if (bytes) return docFromBytes(bytes);
+    return sql.begin(async (tx) => {
+      const { record, fields } = await gamePage(tx as unknown as Pg, id);
+      return importPage(pageOf(record, fields) as unknown as Parameters<typeof importPage>[0]);
+    });
+  });
+}
+
+/** Every role limit in a record: its own, and those of its fields and blocks. */
+const limitsOf = (body: string): string =>
+  JSON.stringify(body.match(/"(?:roles|allowedRoles)":\[[^\]]*\]|"limits":\{[^}]*\}/g) ?? []);
+
+const isGone = (err: unknown): boolean => err instanceof Error && err.message === "page_gone";
+
 export class DocRoom extends DurableObject {
   private doc: LoroDoc | null = null;
   private loading: Promise<LoroDoc> | null = null;
@@ -148,6 +216,8 @@ export class DocRoom extends DurableObject {
   private changes = 0;
   /** The document version already persisted in SQLite (snapshot plus the appended updates). */
   private savedVersion: VersionVector | null = null;
+  /** The last write of a game page. They run one after another. */
+  private writing: Promise<unknown> = Promise.resolve();
 
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
@@ -279,7 +349,7 @@ export class DocRoom extends DurableObject {
 
   /** Records which document this room is and loads it. Idempotent; a different document is refused. */
   async init(p: RoomInit): Promise<void> {
-    if (p.kind !== "main" && p.kind !== "draft") throw new Error("bad room kind");
+    if (!Object.hasOwn(REF_SOURCES, p.kind)) throw new Error("bad room kind");
     const draftId = p.kind === "draft" ? p.draftId : undefined;
     if (p.kind === "draft" && typeof draftId !== "string") {
       throw new Error("a draft room needs a draft id");
@@ -297,6 +367,25 @@ export class DocRoom extends DurableObject {
       throw new Error("room_mismatch");
     }
     await this.ensureLoaded();
+    // The record may have been saved elsewhere since the room was last open.
+    if (p.kind === "game" && this.meta("closed") !== "1") await this.writeGame();
+  }
+
+  /**
+   * Called around a save of a game page's record outside this room: first the room writes what it holds, and afterwards it
+   * takes in what was saved. A room nobody is in has nothing to do.
+   */
+  async settle(): Promise<void> {
+    if (this.meta("kind") !== "game" || this.meta("closed") === "1") return;
+    if (this.meta("dirty") !== "1" && this.ctx.getWebSockets().length === 0) return;
+    await this.ready();
+    try {
+      await this.writeGame();
+    } catch (err) {
+      if (!isGone(err)) throw err;
+      this.setMeta("dirty", "0");
+      await this.close("discarded");
+    }
   }
 
   /** The state vector, so a client can ask for exactly the updates it lacks. */
@@ -371,13 +460,14 @@ export class DocRoom extends DurableObject {
       }
     }
     await this.flush();
-    // A closed draft (published or discarded) stops counting as a user of its drive files.
-    if (this.meta("kind") === "draft" && this.priorRefs().length > 0) {
+    // A closed draft (published or discarded) stops counting as a user of its drive files, and so does a discarded page.
+    const kind = this.meta("kind") as RoomKind | null;
+    if (kind !== null && kind !== "main" && this.priorRefs().length > 0) {
       try {
         await syncDriveRefs(
           driveEnv(),
-          "content-draft",
-          this.requireMeta("draft_id"),
+          REF_SOURCES[kind],
+          this.requireMeta(kind === "draft" ? "draft_id" : "page_id"),
           "",
           this.priorRefs(),
           [],
@@ -396,14 +486,14 @@ export class DocRoom extends DurableObject {
    * If the drive references cannot be released, this throws and keeps the storage, so the purge can be retried.
    */
   async purge(): Promise<void> {
-    const kind = this.meta("kind");
-    if (kind === "main" || kind === "draft") {
+    const kind = this.meta("kind") as RoomKind | null;
+    if (kind !== null) {
       const refs = this.priorRefs();
       if (refs.length > 0) {
         await syncDriveRefs(
           driveEnv(),
-          kind === "main" ? "content-page" : "content-draft",
-          this.requireMeta(kind === "main" ? "page_id" : "draft_id"),
+          REF_SOURCES[kind],
+          this.requireMeta(kind === "draft" ? "draft_id" : "page_id"),
           "",
           refs,
           [],
@@ -464,6 +554,7 @@ export class DocRoom extends DurableObject {
       }
       const doc = await this.ready();
       doc.import(frame.payload);
+      this.setMeta("editor", conn.user_id);
       this.noteChange();
       this.relay(ws, FRAME.UPDATE, frame.payload);
       await this.scheduleFlush();
@@ -556,9 +647,15 @@ export class DocRoom extends DurableObject {
     const doc =
       kind === "main"
         ? await loadMainDoc(this.requireMeta("page_id"), true)
-        : await loadDraftDoc(this.requireMeta("draft_id"));
+        : kind === "game"
+          ? await loadGameDoc(this.requireMeta("page_id"))
+          : await loadDraftDoc(this.requireMeta("draft_id"));
     this.doc = doc;
     this.saveSnapshot();
+    if (kind === "game") {
+      this.setMeta("base", JSON.stringify(doc.frontiers()));
+      this.setMeta("hash", "");
+    }
     this.setMeta("dirty", "0");
   }
 
@@ -581,6 +678,10 @@ export class DocRoom extends DurableObject {
   private noteChange(): void {
     this.changes += 1;
     this.setMeta("dirty", "1");
+    this.keepUpdate();
+  }
+
+  private keepUpdate(): void {
     const doc = this.doc;
     if (doc === null) return;
     if (this.savedVersion === null) {
@@ -602,6 +703,16 @@ export class DocRoom extends DurableObject {
     const doc = this.doc;
     if (doc === null || this.meta("dirty") !== "1") return;
     const kind = this.meta("kind");
+    if (kind === "game") {
+      try {
+        await this.writeGame();
+      } catch (err) {
+        if (isGone(err)) return this.setMeta("dirty", "0");
+        console.error("doc room flush failed", kind, this.meta("page_id"), err);
+        await this.ctx.storage.setAlarm(retryAlarmAt(Date.now()));
+      }
+      return;
+    }
     const id = kind === "draft" ? this.meta("draft_id") : this.meta("page_id");
     if (kind !== "main" && kind !== "draft") return;
     if (id === null) return;
@@ -638,17 +749,136 @@ export class DocRoom extends DurableObject {
   }
 
   /**
+   * Brings a game page's record and this room together: takes in what was saved outside the room since the last time, then
+   * saves the text as the record's draft if someone here changed it.
+   */
+  private writeGame(): Promise<void> {
+    const next = this.writing.then(() => this.writeGameNow());
+    this.writing = next.catch(() => undefined);
+    return next;
+  }
+
+  private async writeGameNow(): Promise<void> {
+    const doc = this.requireDoc();
+    const id = this.requireMeta("page_id");
+    let captured = this.changes;
+    const saved = await withPg((sql) =>
+      sql.begin(async (begun) => {
+        const tx = begun as unknown as Pg;
+        const { title, record, draft, live, fields } = await gamePage(tx, id);
+        const stored = draft ?? live;
+        if ((stored ?? "") !== this.meta("hash")) {
+          this.takeIn(pageOf(record, fields));
+          this.setMeta("hash", stored ?? "");
+        }
+        const keep = (): Promise<unknown> =>
+          tx`INSERT INTO gc_page_rooms (record_id, loro) VALUES (${id}::text::uuid, ${doc.export({ mode: "snapshot" })})
+            ON CONFLICT (record_id) DO UPDATE SET loro = EXCLUDED.loro, updated_at = now()`;
+        if (this.meta("dirty") !== "1") {
+          await keep();
+          return { limits: limitsOf(canonicalJson(record)) };
+        }
+        // Nothing may change between these three lines, so what is saved is one state of the document.
+        captured = this.changes;
+        const base = JSON.stringify(doc.frontiers());
+        const next = withPage(record, fields, exportPage(doc) as Parameters<typeof withPage>[2]);
+        await keep();
+        const body = canonicalJson(next);
+        if (body.length > BODY_MAX) throw new ValueError("This page is too long to save.");
+        const hash = await sha256Hex(new TextEncoder().encode(body));
+        const limits = limitsOf(body);
+        if (hash === stored) return { base, hash, limits };
+        const same = hash === live;
+        const rows =
+          await tx`UPDATE gc_drafts SET revision = revision + 1, body = ${same ? null : body}, hash = ${same ? null : hash},
+              base_hash = CASE WHEN ${same}::boolean THEN NULL WHEN body IS NULL THEN ${live} ELSE base_hash END,
+              ready = false, needs_build = needs_build AND NOT ${same}::boolean,
+              updated_by = COALESCE(${this.meta("editor")}::text::uuid, updated_by), updated_at = now()
+            WHERE record_id = ${id}::text::uuid RETURNING revision::text AS revision, updated_by::text AS by`;
+        return {
+          base,
+          hash,
+          limits,
+          body,
+          title,
+          revision: rows[0]!["revision"],
+          by: rows[0]!["by"],
+        };
+      }),
+    ).catch((err: unknown) => {
+      if (!(err instanceof ValueError)) throw err;
+      // Trying again would not help. The text stays in the room until someone makes it fit.
+      this.broadcast(encodeEventFrame({ type: "error", message: err.message }));
+      return null;
+    });
+    if (saved === null) return;
+    // Someone may no longer be allowed to see all of it, so everyone comes back with a new ticket.
+    const before = this.meta("limits");
+    this.setMeta("limits", saved.limits);
+    if (before !== null && before !== saved.limits) {
+      for (const ws of this.ctx.getWebSockets()) ws.close(4003, "access changed");
+    }
+    if (saved.base === undefined) return;
+    this.setMeta("base", saved.base);
+    this.setMeta("hash", saved.hash);
+    this.saveSnapshot();
+    if (this.changes === captured) this.setMeta("dirty", "0");
+    else await this.scheduleFlush();
+    if (saved.body === undefined) return;
+    this.setMeta("unkept", "1");
+    const { title, revision, by, body, hash } = saved;
+    await this.env.SPACE_BLOB.put(
+      backupKey(title, `drafts/${id}/${String(revision)}`),
+      JSON.stringify({ body, hash, ready: false, by }),
+      { httpMetadata: { contentType: "application/json" } },
+    ).catch((err: unknown) => console.error("doc room copy failed", id, err));
+    await this.syncRefs("game", id, doc).catch((err: unknown) =>
+      console.error("doc room drive references not registered", id, err),
+    );
+  }
+
+  /** Merges a text that was saved outside this room into the document, as changes to the one both last had. */
+  private takeIn(page: ReturnType<typeof pageOf>): void {
+    const doc = this.requireDoc();
+    const other = doc.forkAt(
+      JSON.parse(this.requireMeta("base")) as ReturnType<LoroDoc["frontiers"]>,
+    );
+    configure(other);
+    const [from, before] = [other.oplogVersion(), JSON.stringify(other.frontiers())];
+    matchPage(other, page);
+    const base = JSON.stringify(other.frontiers());
+    if (base !== before) {
+      const bytes = other.export({ mode: "update", from });
+      doc.import(bytes);
+      this.keepUpdate();
+      this.broadcast(encodeFrame(FRAME.UPDATE, bytes));
+    }
+    this.setMeta("base", base);
+  }
+
+  /** Keeps the text a session ended with, so a page has a history besides its releases. */
+  private async keepText(): Promise<void> {
+    if (this.meta("kind") !== "game" || this.meta("unkept") !== "1") return;
+    await withPg(
+      (sql) => sql`INSERT INTO gc_revisions (record_id, hash, body, created_by)
+        SELECT record_id, hash, body, updated_by FROM gc_drafts
+        WHERE record_id = ${this.requireMeta("page_id")}::text::uuid AND body IS NOT NULL ON CONFLICT DO NOTHING`,
+    );
+    this.setMeta("unkept", "0");
+  }
+
+  /**
    * Registers the org drive references the document now uses, so a referenced file cannot be deleted under it. Drafts
-   * count too (source content-draft); the main document is the page (content-page). Only org references are kept: a
+   * count too (source content-draft); the main document is the page (content-page), and a game page is its own. Only org references are kept: a
    * socket cannot be refused, so the others are dropped here. The references kept last time are the old set.
    */
-  private async syncRefs(kind: "main" | "draft", id: string, doc: LoroDoc): Promise<void> {
+  private async syncRefs(kind: RoomKind, id: string, doc: LoroDoc): Promise<void> {
     const page = exportPage(doc);
     const prior = this.priorRefs();
     const next = allowedDriveUris(CMS_SCOPE, page.content);
     await syncDriveRefs(
       driveEnv(),
-      kind === "main" ? "content-page" : "content-draft",
+      REF_SOURCES[kind],
       id,
       englishText((page.meta as { title?: unknown }).title),
       prior,
@@ -668,6 +898,7 @@ export class DocRoom extends DurableObject {
   private async flushIfLastSocket(ws: WebSocket): Promise<void> {
     if (this.ctx.getWebSockets().some((other) => other !== ws)) return;
     await this.flush();
+    await this.keepText().catch((err: unknown) => console.error("doc room text not kept", err));
   }
 
   /* ---------- helpers ---------- */

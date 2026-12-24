@@ -56,12 +56,22 @@ export interface IconInlineNode {
   label?: string;
 }
 
+/** The live value of a field of a game record, such as a price. */
+export interface ValueInlineNode {
+  type: "value";
+  record: string;
+  field: string;
+  /** What it shows, written by the content compiler (never stored). */
+  text?: string;
+}
+
 export type InlineNode =
   | TextInlineNode
   | LinkInlineNode
   | MentionInlineNode
   | EmojiInlineNode
-  | IconInlineNode;
+  | IconInlineNode
+  | ValueInlineNode;
 
 export type InlineNodeType = InlineNode["type"];
 

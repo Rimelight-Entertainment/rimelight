@@ -4,6 +4,9 @@
 /** The character stored for an inline icon (one object replacement character). */
 export const ICON_CHAR = "￼";
 
+/** The character stored for a live value of a game record. What it shows is looked up, never stored. */
+export const VALUE_CHAR = "\u25C6";
+
 /** Marks in canonical order (the order of the normal form and of exported `marks`). */
 export const CANON_MARKS = ["bold", "italic", "underline", "strikethrough", "code"] as const;
 
@@ -34,7 +37,7 @@ export function localizedMap(value: unknown): Record<string, any> | undefined {
 
 function isKnownNode(node: unknown): boolean {
   if (!isPlainObject(node)) return false;
-  return ["text", "link", "mention", "emoji", "icon"].includes(node["type"]);
+  return ["text", "link", "mention", "emoji", "icon", "value"].includes(node["type"]);
 }
 
 /** Whether `value` is an array whose every node has a known inline type. */

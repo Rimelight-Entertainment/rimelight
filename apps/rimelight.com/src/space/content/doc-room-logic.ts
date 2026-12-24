@@ -28,10 +28,10 @@ export const FLUSH_RETRY_MS = 5_000;
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-export type RoomKind = "main" | "draft";
+export type RoomKind = "main" | "draft" | "game";
 export type RoomRef = { kind: RoomKind; id: string };
 
-/** `main:<pageId>` or `draft:<draftId>`. */
+/** `main:<pageId>`, `draft:<draftId>`, or `game:<recordId>` for the text of a game page. */
 export function roomName(kind: RoomKind, id: string): string {
   return `${kind}:${id}`;
 }
@@ -43,7 +43,7 @@ export function pageRoomNames(pageId: string, draftIds: readonly string[]): stri
 
 /** The room a name points at, or null when the name is not a valid room name. */
 export function parseRoomName(name: string): RoomRef | null {
-  const match = /^(main|draft):(.+)$/.exec(name);
+  const match = /^(main|draft|game):(.+)$/.exec(name);
   if (match === null) return null;
   const kind = match[1] as RoomKind;
   const id = match[2] ?? "";

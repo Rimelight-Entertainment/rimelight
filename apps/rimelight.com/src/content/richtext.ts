@@ -5,7 +5,7 @@ import type { InlineNode, LocalizedRichText, RichText } from "./types/inline";
  * shared by the renderers, the table of contents and the Markdown export.
  */
 
-const INLINE_TYPES = new Set(["text", "link", "mention", "emoji", "icon"]);
+const INLINE_TYPES = new Set(["text", "link", "mention", "emoji", "icon", "value"]);
 
 const isInlineNode = (v: unknown): v is InlineNode =>
   !!v && typeof v === "object" && INLINE_TYPES.has((v as any).type);
@@ -58,6 +58,8 @@ function inlineToPlainText(nodes: readonly InlineNode[]): string {
           return n.title || n.slug || "";
         case "emoji":
           return n.emoji ?? "";
+        case "value":
+          return n.text ?? "";
         default:
           return "";
       }

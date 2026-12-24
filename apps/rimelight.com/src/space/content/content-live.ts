@@ -1,7 +1,7 @@
 /**
  * Live content routes on the website Worker (Space CMS.3, decision 0049): the tickets that open a live socket on a
  * page's main document or on one author draft, the socket itself, and notifyDoc, which tells an open room about a
- * change made through the REST routes. Mounted under /v1 by the Space API (api.ts registers the default export).
+ * change made through the REST routes. Tickets for a page of game content are issued by game-content.ts. Mounted under /v1 by the Space API (api.ts registers the default export).
  *
  * As for canvases, the browser cannot set headers on a WebSocket, so the ticket is the credential: single use, 60 s.
  * Access is checked when the ticket is issued, not when the socket connects.
@@ -19,7 +19,7 @@ import {
   loadPage,
 } from "./content-access.ts";
 import { caller, isResponse } from "#space/session.ts";
-import { parseRoomName, roomName } from "./doc-room-logic.ts";
+import { parseRoomName, type RoomKind, roomName } from "./doc-room-logic.ts";
 
 const NO_ROOM = "There is no such room.";
 
@@ -37,7 +37,8 @@ export type PageJson = { meta: Record<string, unknown>; content: Record<string, 
  */
 export interface DocRoomRpc {
   fetch(input: RequestInfo | URL, init?: RequestInit): Promise<Response>;
-  init(p: { kind: "main" | "draft"; pageId: string; draftId?: string }): Promise<void>;
+  init(p: { kind: RoomKind; pageId: string; draftId?: string }): Promise<void>;
+  settle(): Promise<void>;
   versionVector(): Promise<Uint8Array>;
   exportUpdatesSince(vv: Uint8Array | null): Promise<Uint8Array>;
   importUpdates(bytes: Uint8Array): Promise<void>;
@@ -59,9 +60,11 @@ export function docRoomStub(name: string): DocRoomRpc {
 const live = new Hono();
 
 /** Opens a room for the document, then issues a ticket on it. The caller has already checked access. */
-async function issueRoomTicket(
+export async function issueRoomTicket(
   name: string,
-  init: { kind: "main"; pageId: string } | { kind: "draft"; pageId: string; draftId: string },
+  init:
+    | { kind: "main" | "game"; pageId: string }
+    | { kind: "draft"; pageId: string; draftId: string },
   who: { id: string; display_name: string },
   readonly: boolean,
 ): Promise<Response> {

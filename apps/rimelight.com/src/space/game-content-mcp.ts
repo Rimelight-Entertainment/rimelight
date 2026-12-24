@@ -41,7 +41,7 @@ import {
 
 const FOUND_MAX = 50;
 const VALUES_HINT =
-  "Values are by field name: decimals and percents as decimals, durations in seconds, enum options and cases by name, other records by key. A translated text is { en, pt-BR, es }. A list is [{ id, value }], where a new item has no id. A variant is { case, ...fields }.";
+  "Values are by field name: decimals and percents as decimals, durations in seconds, enum options and cases by name, other records by key. A translated text is { en, pt-BR, es }. A list is [{ id, value }], where a new item has no id. A variant is { case, ...fields }. The text of a page is a list of blocks, { type, props, children }, where a new block has no id.";
 
 type Row = Awaited<ReturnType<typeof recordRows>>["records"][number];
 

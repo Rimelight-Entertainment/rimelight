@@ -4,6 +4,7 @@ export { importRich, exportRich } from "./richtext";
 export {
   configure,
   importPage,
+  matchPage,
   exportPage,
   forkDraft,
   mergeDraft,
@@ -23,4 +24,5 @@ export type {
   PageContent,
   PageMeta,
 } from "./types";
+export { isLocaleCode } from "./values";
 export type { TextKind } from "./registry";

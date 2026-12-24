@@ -15,8 +15,12 @@ import {
 } from "../src/space/game-content-logic.ts";
 import {
   canonicalJson,
+  type Contents,
   type ContentType,
+  pageOf,
+  pageText,
   readFields,
+  withPage,
   writeFields,
 } from "../src/space/game-content-values.ts";
 
@@ -60,12 +64,14 @@ describe("game content", () => {
       key: "fruit",
       codes: { from: 1, to: 9 },
       preview: false,
+      page: null,
     });
     expect(typeFacts('{"id":"a","name":"Gate","class":"variant"}', "a")).toEqual({
       name: "Gate",
       key: "",
       codes: null,
       preview: false,
+      page: null,
     });
     expect(typeFacts(JSON.stringify(type), "b")).toBeNull();
     expect(typeFacts(JSON.stringify({ ...type, codes: { from: "1" } }), "a")).toBeNull();
@@ -134,6 +140,21 @@ describe("game content", () => {
       expect(saved.values.notes).toBe("The moon");
       expect(saved.limits).toEqual({ notes: ["writer", "lead"] });
       expect(saved.marks).toEqual({ notes: "internal" });
+    });
+
+    it("covers the blocks of a page", () => {
+      const block = (id: string, more = {}) => ({ id, type: "ParagraphBlock", props: {}, ...more });
+      const page = canonicalJson({
+        id: "r",
+        key: "page.moon",
+        values: { text: [block("x"), block("y", { allowedRoles: ["writer"] }), block("z")] },
+      });
+      const ids = hiddenIn(page, ["game_editor"]);
+      expect([...ids]).toEqual(["y"]);
+      const shown = JSON.parse(withoutHidden(page, ids)!);
+      expect(shown.values.text.map((b: { id: string }) => b.id)).toEqual(["x", "z"]);
+      expect(withHidden(page, canonicalJson(shown), ids)).toBe(page);
+      expect([...hiddenIn(page, ["writer"])]).toEqual([]);
     });
 
     it("refuses to remove what holds a hidden part", () => {
@@ -269,5 +290,80 @@ describe("game content by name", () => {
       '{"a":{"A":"","z":"Maçã \\"x\\"\\n\\u0001"},"b":[1,0,true,null]}',
     );
     expect(() => canonicalJson({ a: 1.5 })).toThrow(/whole number/);
+    // Ordered as their UTF-8 bytes: the last one is stored as two units that would sort before the one in the middle.
+    expect(canonicalJson({ "\u{1F525}": 1, "\uFF21": 2, Ação: 3 })).toBe(
+      '{"Ação":3,"\uFF21":2,"\u{1F525}":1}',
+    );
+  });
+});
+
+describe("the text of a game page", () => {
+  const fields = { title: "t", summary: "s", blocks: "b" };
+  const words = (text: string) => [{ type: "text", text }];
+  const block = (n: number, text: string) => ({
+    id: `00000000-0000-4000-8000-00000000000${n}`,
+    type: "ParagraphBlock",
+    props: { text: { en: words(text) } },
+  });
+  const record: Contents = {
+    id: "r",
+    type: "p",
+    key: "page.moon",
+    mark: "internal",
+    values: {
+      t: { text: { en: "Moon", es: "Luna" } },
+      s: { text: { en: "A rock" } },
+      e: "other",
+      b: [block(1, "One"), block(2, "Two")],
+    },
+  };
+
+  it("knows the fields of a page type", () => {
+    const type = {
+      id: "p",
+      name: "Page",
+      class: "page",
+      field: [
+        { id: "t", name: "title", kind: "text", translated: true },
+        { id: "s", name: "summary", kind: "text", translated: true },
+        { id: "b", name: "text", kind: "blocks" },
+      ],
+    };
+    expect(typeFacts(JSON.stringify(type), "p")?.page).toEqual(fields);
+    const plain = { ...type, field: type.field.slice(0, 2) };
+    expect(typeFacts(JSON.stringify(plain), "p")?.page).toBeNull();
+  });
+
+  it("leaves the record as it is when nothing was written", () => {
+    expect(canonicalJson(withPage(record, fields, pageOf(record, fields)))).toBe(
+      canonicalJson(record),
+    );
+    const empty = { ...record, values: {} };
+    expect(withPage(empty, fields, pageOf(empty, fields)).values).toEqual({});
+  });
+
+  it("marks translations when the English title changes, and drops empty text", () => {
+    const page = pageOf(record, fields);
+    page.meta = { title: { en: "The Moon", es: "Luna" }, description: { en: "" } };
+    page.content = { blocks: [] };
+    expect(withPage(record, fields, page).values).toEqual({
+      t: { text: { en: "The Moon", es: "Luna" }, check: ["es"] },
+      e: "other",
+    });
+  });
+
+  it("stores blocks in one form, each with its own id", () => {
+    const one = block(1, "One");
+    const [a, b, c] = pageText([
+      one,
+      { ...one, props: { size: 1.4 } },
+      { type: "ParagraphBlock", children: [] },
+    ]) as Record<string, any>[];
+    expect(a).toEqual(one);
+    expect(b!["id"]).not.toBe(one.id);
+    expect(b!["props"]).toEqual({ size: 1 });
+    expect(c).toEqual({ id: c!["id"], type: "ParagraphBlock", props: {} });
+    expect(() => pageText("text")).toThrow(/list of blocks/);
+    expect(() => pageText([{ props: {} }])).toThrow(/type/);
   });
 });
