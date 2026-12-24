@@ -5,8 +5,7 @@ import { titleCurrencies } from "#db/schema/title-currencies";
 import { titleLedgerBatches, titleLedgerEntries } from "#db/schema/title-ledger";
 import { type } from "arktype";
 import { t } from "@rimelight/i18n";
-import { clampBalance, currencyCapsFor } from "#api/title-currencies";
-import { itemCapsFor } from "#api/title-items";
+import { clampBalance } from "#api/title-currencies";
 import { decideLedgerRequest, isSameStoredRequest, netBatch } from "#api/title-ledger";
 import { LedgerRefusal, writeLedgerChanges } from "#api/title-ledger-write";
 import { proficiencyIdsFor } from "#api/title-proficiencies";
@@ -68,8 +67,7 @@ ledgerServerRoutes.post("/titles/:title/ledger/server/apply", requireGameServer,
   const gameServerId = c.var.gameServerId;
 
   // Each entry must name a currency or item the title has a cap for, so nothing is written for an unknown id.
-  const currencyCaps = currencyCapsFor(title as TitleSlug);
-  const itemCaps = itemCapsFor(title as TitleSlug);
+  const { currencies: currencyCaps, items: itemCaps } = c.var.caps;
   const caps: Record<string, number> = {};
   for (const entry of entries) {
     const cap = entry.kind === "currency" ? currencyCaps[entry.id] : itemCaps[entry.id];
@@ -183,7 +181,7 @@ ledgerServerRoutes.post(
     }
     const gameServerId = c.var.gameServerId;
     const { requestId, proficiency, delta, engramCurrency, engram } = parsed;
-    const engramCap = currencyCapsFor(title as TitleSlug)[engramCurrency];
+    const engramCap = c.var.caps.currencies[engramCurrency];
     if (engramCap === undefined) {
       return c.json({ error: "Bad Request", message: t("api.message.ledger-unknown") }, 400);
     }

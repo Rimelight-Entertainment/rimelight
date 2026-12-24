@@ -5,8 +5,6 @@ import { titleLedgerBatches } from "#db/schema/title-ledger";
 import { titleMail } from "#db/schema/title-mail";
 import { type } from "arktype";
 import { t } from "@rimelight/i18n";
-import { currencyCapsFor } from "#api/title-currencies";
-import { itemCapsFor } from "#api/title-items";
 import { netBatch } from "#api/title-ledger";
 import { LedgerRefusal, writeLedgerChanges } from "#api/title-ledger-write";
 import {
@@ -22,7 +20,7 @@ import {
   type MailContent,
   type MailSendRefusal,
 } from "#api/title-mail";
-import { isTitleSlug, type TitleSlug } from "#api/titles";
+import { isTitleSlug } from "#api/titles";
 import type { ClientVariables } from "./middleware";
 import { requireGameServer, type GameServerVariables } from "./game-server-auth";
 import { playerExists, serverPlayerSchema } from "./server-player";
@@ -152,8 +150,7 @@ mailServerRoutes.post("/titles/:title/mail/server/send", requireGameServer, asyn
   const mail = parsed;
 
   // Every attachment must name a currency or item the title has a cap for, so nothing can be claimed that the wallet does not know.
-  const currencyCaps = currencyCapsFor(title as TitleSlug);
-  const itemCaps = itemCapsFor(title as TitleSlug);
+  const { currencies: currencyCaps, items: itemCaps } = c.var.caps;
   const unknownAttachment =
     mail.items.some((stack) => itemCaps[stack.item] === undefined) ||
     mail.currency.some((stack) => currencyCaps[stack.currency] === undefined);
@@ -301,8 +298,7 @@ mailServerRoutes.post("/titles/:title/mail/server/claim", requireGameServer, asy
       }
 
       // Each attachment must name a currency or item the title has a cap for, as the wallet's batch rules require.
-      const currencyCaps = currencyCapsFor(title as TitleSlug);
-      const itemCaps = itemCapsFor(title as TitleSlug);
+      const { currencies: currencyCaps, items: itemCaps } = c.var.caps;
       const caps: Record<string, number> = {};
       for (const stack of letter.items) {
         const cap = itemCaps[stack.item];

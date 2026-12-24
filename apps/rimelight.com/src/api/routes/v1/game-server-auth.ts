@@ -2,6 +2,7 @@ import { createMiddleware } from "hono/factory";
 import { and, eq, isNull } from "drizzle-orm";
 import { t } from "@rimelight/i18n";
 import { getDb } from "#db";
+import type { TitleCaps } from "#space/game-content-logic.ts";
 import { gameServerCredentials } from "#db/schema/game-server-credentials";
 import {
   hashGameServerSecret,
@@ -9,7 +10,7 @@ import {
   sameSecretHash,
 } from "#api/game-server-credentials";
 
-export type GameServerVariables = { gameServerId: string };
+export type GameServerVariables = { gameServerId: string; caps: TitleCaps };
 
 /**
  * Lets only a game server through to the write routes, which are mounted at `/server/v1`, outside the client router. The server

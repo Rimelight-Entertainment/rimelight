@@ -1,6 +1,6 @@
 # rimelight.com
 
-The company website for Rimelight Entertainment. It hosts company pages, the documentation site, the Grand Tale franchise hub (wiki, guides, news, leaderboards), the store, forums, and events. Content is managed through `@rimelight/cms`, with custom screenplay blocks for franchise content.
+The company website for Rimelight Entertainment. It hosts company pages, the documentation site, the Grand Tale franchise hub (wiki, guides, news, leaderboards), the store, forums, and events. Content is written in the Rimelight Space app and shown here, with custom screenplay blocks for franchise content.
 
 ## Features
 
@@ -12,7 +12,7 @@ The company website for Rimelight Entertainment. It hosts company pages, the doc
 - **Authentication**: sign-in, sign-up, and sign-out through Auth0.
 - **Localization**: English, Portuguese, and Spanish.
 - **Developer showcase**: localization, security, and SEO pages under `/dev`.
-- **CMS blocks**: screenplay blocks are built into `@rimelight/cms`; `cms.config.ts` supplies the site renderers for the API documentation and live preview blocks.
+- **Content blocks**: `src/content` renders every block of the Space editor, including the screenplay, live preview and component reference blocks.
 
 ## Stack
 
@@ -21,7 +21,7 @@ The company website for Rimelight Entertainment. It hosts company pages, the doc
 - Hono on Cloudflare Workers
 - PostgreSQL (Neon) through Cloudflare Hyperdrive, with Drizzle ORM
 - Cloudflare R2 for media, and Rate Limiting
-- Rimelight packages: `@rimelight/cms`, `@rimelight/i18n`, `@rimelight/security`, `@rimelight/seo`, `@rimelight/ui`
+- Rimelight packages: `@rimelight/i18n`, `@rimelight/security`, `@rimelight/seo`, `@rimelight/ui`
 
 ## Project Structure
 
@@ -32,16 +32,16 @@ The company website for Rimelight Entertainment. It hosts company pages, the doc
 │   ├── api/                # Hono API routes, mounted under /api
 │   ├── auth/               # Auth0 integration and permissions
 │   ├── components/         # UI components, grouped by feature
+│   ├── content/            # Block renderers, docs navigation, Markdown, and the content client
 │   ├── db/                 # Drizzle schema and client
 │   ├── docs/               # Docs extraction and Vite plugin
-│   ├── i18n/               # en.json, es.json, pt.json
+│   ├── i18n/               # en.json, es.json, pt-BR.json
 │   ├── routes/[locale]/    # File-based routes, prefixed with the locale
 │   ├── App.tsx             # Root component
 │   ├── Document.tsx        # HTML shell
 │   └── fetch.ts            # Worker entry: middleware chain and SSR handler
 ├── .dev.vars.example
 ├── cloudflare.config.ts    # Worker name, bindings, routes
-├── cms.config.ts           # CMS locales and site block renderers
 ├── drizzle.config.ts
 ├── vite.config.ts
 ├── package.json
@@ -109,6 +109,7 @@ Defined in `cloudflare.config.ts`:
 | Command               | Action                                                               |
 | --------------------- | -------------------------------------------------------------------- |
 | `pnpm dev`            | Start the local dev server (`vp dev`)                                |
+| `pnpm run local`      | Run the site on its own Postgres and storage, never the live ones    |
 | `pnpm build`          | Build every `@rimelight/*` package, then the site                    |
 | `pnpm preview`        | Preview the production build                                         |
 | `pnpm deploy`         | Deploy the Worker with `cf deploy`                                   |

@@ -1,0 +1,365 @@
+/**
+ * Game content for Rimelight Space and `gtc` (Space's PROJECT.md, "Grand Tale content platform"): types, records with their
+ * drafts, packs, and builds pulled from drafts. Staff only, under /v1/game-content/:title.
+ */
+import type { Context } from "hono";
+import { Hono } from "hono";
+import { env as workerEnv } from "cloudflare:workers";
+import { getSql } from "#db/index.ts";
+import { isTitleSlug } from "#api/titles.ts";
+import { auditFor } from "./audit.ts";
+import { caller, isResponse } from "./session.ts";
+import {
+  allows,
+  bodyProblem,
+  type ContentRole,
+  contentRole,
+  HASH,
+  identityOf,
+  KEY,
+  PACK_MAX,
+  packKey,
+  typeFacts,
+} from "./game-content-logic.ts";
+
+type Sql = ReturnType<typeof getSql>;
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+const PAGE = 500;
+const NO_STORE = { "Cache-Control": "no-store" };
+
+/** Ends a handler with an error response. */
+class Refusal extends Error {
+  readonly status: number;
+  readonly code: string;
+  constructor(status: number, code: string, message: string) {
+    super(message);
+    this.status = status;
+    this.code = code;
+  }
+}
+
+const refuse = (status: number, code: string, message: string): never => {
+  throw new Refusal(status, code, message);
+};
+const invalid = (message: string): never => refuse(422, "invalid_field", message);
+
+const gameContent = new Hono();
+gameContent.use("/game-content/*", auditFor("game-content"));
+
+type Call = { sql: Sql; title: string; userId: string; role: ContentRole };
+
+/** Checks the session, the title and the role, runs the handler, and closes the connection. */
+async function handle(
+  c: Context,
+  needs: ContentRole,
+  run: (call: Call) => Promise<unknown>,
+): Promise<Response> {
+  const who = await caller(c);
+  if (isResponse(who)) return who;
+  const title = c.req.param("title") ?? "";
+  const sql = getSql();
+  try {
+    if (!isTitleSlug(title)) return refuse(404, "not_found", "There is no such game.");
+    const rows = await sql`SELECT role FROM user_roles WHERE user_id = ${who.id}::text::uuid`;
+    const role = contentRole(rows.map((r) => String(r["role"])));
+    if (!allows(role, needs)) refuse(403, "forbidden", "You don't have permission to do this.");
+    return Response.json(await run({ sql, title, userId: who.id, role }), { headers: NO_STORE });
+  } catch (err) {
+    if (err instanceof Refusal) {
+      return Response.json(
+        { error: err.code, message: err.message },
+        { status: err.status, headers: NO_STORE },
+      );
+    }
+    console.error(`game content failed ${c.req.method} ${c.req.path}`, err);
+    return Response.json(
+      { error: "server_error", message: "Something went wrong. Try again in a moment." },
+      { status: 500, headers: NO_STORE },
+    );
+  } finally {
+    await sql.end({ timeout: 5 }).catch(() => undefined);
+  }
+}
+
+async function jsonBody(c: Context): Promise<Record<string, unknown>> {
+  const value: unknown = await c.req.json().catch(() => null);
+  if (typeof value !== "object" || value === null) return invalid("The request must be JSON.");
+  return value as Record<string, unknown>;
+}
+
+const isUnique = (err: unknown, constraint: string): boolean =>
+  (err as { code?: string }).code === "23505" &&
+  (err as { constraint_name?: string }).constraint_name === constraint;
+
+const typeRows = async ({ sql, title }: Call): Promise<unknown[]> => {
+  const rows = await sql`SELECT body FROM gc_types WHERE title = ${title} ORDER BY name`;
+  return rows.map((r) => JSON.parse(String(r["body"])) as unknown);
+};
+
+/** GET types: every type, as data, and whether the person may change records. */
+gameContent.get("/game-content/:title/types", (c) =>
+  handle(c, "viewer", async (call) => ({
+    types: await typeRows(call),
+    canEdit: allows(call.role, "editor"),
+  })),
+);
+
+/** PUT types: the whole set of type files. A type that has records can't be left out. */
+gameContent.put("/game-content/:title/types", (c) =>
+  handle(c, "manager", async ({ sql, title, userId }) => {
+    const { types } = await jsonBody(c);
+    if (!Array.isArray(types) || types.length === 0) return invalid("There are no types.");
+    const rows: { id: string; name: string; body: string; hash: string }[] = [];
+    for (const entry of types as Record<string, unknown>[]) {
+      const { id, body, hash } = entry ?? {};
+      if (typeof id !== "string" || !UUID.test(id)) return invalid("A type has no valid id.");
+      const problem = await bodyProblem(body, hash);
+      if (problem !== null) return invalid(problem);
+      const facts = typeFacts(body as string, id);
+      if (facts === null) return invalid("A type file isn't valid.");
+      rows.push({ id, name: facts.name, body: body as string, hash: hash as string });
+    }
+    return sql.begin(async (tx) => {
+      const ids = rows.map((r) => r.id);
+      const missing = await tx`SELECT t.name FROM gc_types t WHERE t.title = ${title}
+        AND NOT (t.id::text = ANY(string_to_array(${ids.join(",")}::text, ',')))
+        AND EXISTS (SELECT 1 FROM gc_records r WHERE r.title = t.title AND r.type_id = t.id) LIMIT 1`;
+      if (missing[0]) {
+        refuse(409, "in_use", `${String(missing[0]["name"])} still has records.`);
+      }
+      const before =
+        await tx`DELETE FROM gc_types WHERE title = ${title} RETURNING id::text AS id, hash, body,
+        name, updated_by::text AS updated_by, updated_at`;
+      const old = new Map(before.map((r) => [String(r["id"]), r]));
+      let changed = before.length - rows.filter((r) => old.has(r.id)).length;
+      for (const row of rows) {
+        const same = old.get(row.id);
+        const kept = same !== undefined && same["hash"] === row.hash;
+        if (!kept) changed++;
+        await tx`INSERT INTO gc_types (title, id, name, body, hash, updated_by, updated_at)
+          VALUES (${title}, ${row.id}::text::uuid, ${row.name}, ${row.body}, ${row.hash},
+            ${kept ? String(same["updated_by"]) : userId}::text::uuid,
+            ${kept ? new Date(same["updated_at"] as string).toISOString() : new Date().toISOString()}::timestamptz)`;
+      }
+      return { changed };
+    });
+  }),
+);
+
+/**
+ * GET records?type=&key=&after=: records with their drafts, by key. `after` is the last key of the previous page.
+ */
+gameContent.get("/game-content/:title/records", (c) =>
+  handle(c, "viewer", async ({ sql, title }) => {
+    const type = c.req.query("type") ?? null;
+    if (type !== null && !UUID.test(type)) invalid("type: not an id");
+    const key = c.req.query("key") ?? null;
+    const after = c.req.query("after") ?? "";
+    const rows =
+      await sql`SELECT r.id::text AS id, r.type_id::text AS type, r.key, r.code, d.revision::text AS revision,
+        d.body, d.ready, d.updated_at, e.name AS updated_by
+      FROM gc_records r JOIN gc_drafts d ON d.record_id = r.id LEFT JOIN employees e ON e.id = d.updated_by
+      WHERE r.title = ${title} AND (${type}::text IS NULL OR r.type_id = ${type}::text::uuid)
+        AND (${key}::text IS NULL OR r.key = ${key}::text) AND r.key COLLATE "C" > ${after}::text
+      ORDER BY r.key COLLATE "C" LIMIT ${PAGE + 1}`;
+    const records = rows
+      .slice(0, PAGE)
+      .map((r) => Object.assign({}, r, { revision: Number(r["revision"]) }));
+    return { records, next: rows.length > PAGE ? records.at(-1)!["key" as never] : null };
+  }),
+);
+
+/**
+ * POST records: body { type, key, id?, code? }. Creates a record with an empty draft. The server hands out the player code:
+ * the next one after the highest used in the type's range. Only a manager may choose the id or the code, for an import.
+ */
+gameContent.post("/game-content/:title/records", (c) =>
+  handle(c, "editor", async ({ sql, title, userId, role }) => {
+    const { type, key, id = null, code = null } = await jsonBody(c);
+    if (typeof type !== "string" || !UUID.test(type)) return invalid("type: not an id");
+    if (typeof key !== "string" || !KEY.test(key) || key.length > 120) {
+      return invalid('key: use lowercase words with dots, such as "item.ore.copper"');
+    }
+    if (id !== null || code !== null) {
+      if (!allows(role, "manager")) {
+        refuse(403, "forbidden", "Only a release manager can choose an id or a player code.");
+      }
+      if (id !== null && (typeof id !== "string" || !UUID.test(id)))
+        return invalid("id: not an id");
+      if (code !== null && !Number.isInteger(code)) return invalid("code: not a whole number");
+    }
+    const found =
+      await sql`SELECT body FROM gc_types WHERE title = ${title} AND id = ${type}::text::uuid`;
+    const facts = found[0] ? typeFacts(String(found[0]["body"]), type) : null;
+    if (facts === null) return invalid("type: there is no such type");
+    if (!key.startsWith(`${facts.key}.`)) return invalid(`key: must start with "${facts.key}."`);
+    const { codes } = facts;
+    if (
+      code !== null &&
+      (codes === null || (code as number) < codes.from || (code as number) > codes.to)
+    ) {
+      return invalid(`code: outside the range of ${facts.name}`);
+    }
+    try {
+      return await sql.begin(async (tx) => {
+        let next = code as number | null;
+        if (next === null && codes !== null) {
+          // One at a time per game, so two people creating at once don't get the same code.
+          await tx`SELECT pg_advisory_xact_lock(hashtext(${`gc_codes:${title}`}))`;
+          const top =
+            await tx`SELECT COALESCE(MAX(code), ${codes.from - 1}::int) + 1 AS next FROM gc_records
+            WHERE title = ${title} AND code BETWEEN ${codes.from}::int AND ${codes.to}::int`;
+          next = Number(top[0]!["next"]);
+          if (next > codes.to) refuse(409, "no_codes", `${facts.name} has no player codes left.`);
+        }
+        const made = await tx`INSERT INTO gc_records (id, title, type_id, key, code, created_by)
+          VALUES (COALESCE(${id as string | null}::text::uuid, gen_random_uuid()), ${title}, ${type}::text::uuid, ${key},
+            ${next}::int, ${userId}::text::uuid) RETURNING id::text AS id`;
+        const recordId = String(made[0]!["id"]);
+        await tx`INSERT INTO gc_drafts (record_id, updated_by) VALUES (${recordId}::text::uuid, ${userId}::text::uuid)`;
+        return { id: recordId, key, code: next, revision: 0, body: null };
+      });
+    } catch (err) {
+      if (isUnique(err, "gc_records_title_key_key")) {
+        return refuse(409, "conflict", `Another record already has the key ${key}.`);
+      }
+      if (isUnique(err, "gc_records_title_code_key") || isUnique(err, "gc_records_pkey")) {
+        return refuse(409, "conflict", "Another record already has this id or player code.");
+      }
+      throw err;
+    }
+  }),
+);
+
+/**
+ * PUT records/:id/draft: body { revision, body, hash, ready }. Saves the draft if `revision` is still the current one. The
+ * contents may carry a new key; the id, type and player code can't change.
+ */
+gameContent.put("/game-content/:title/records/:id/draft", (c) =>
+  handle(c, "editor", async ({ sql, title, userId }) => {
+    const id = c.req.param("id") ?? "";
+    if (!UUID.test(id)) refuse(404, "not_found", "There is no such record.");
+    const { revision, body, hash, ready } = await jsonBody(c);
+    if (!Number.isInteger(revision)) return invalid("revision: not a whole number");
+    const problem = await bodyProblem(body, hash);
+    if (problem !== null) return invalid(problem);
+    const claimed = identityOf(body as string);
+    if (claimed === null) return invalid("The contents aren't a record.");
+    try {
+      return await sql.begin(async (tx) => {
+        const rows =
+          await tx`SELECT r.type_id::text AS type, r.key, r.code, d.revision::text AS revision, t.body AS type_body
+          FROM gc_records r JOIN gc_drafts d ON d.record_id = r.id
+          LEFT JOIN gc_types t ON t.title = r.title AND t.id = r.type_id
+          WHERE r.title = ${title} AND r.id = ${id}::text::uuid FOR UPDATE OF r, d`;
+        const row = rows[0];
+        if (!row) return refuse(404, "not_found", "There is no such record.");
+        if (Number(row["revision"]) !== revision) {
+          return refuse(409, "stale", "Someone else changed this record. Load it again first.");
+        }
+        const code = row["code"] as number | null;
+        if (claimed.id !== id || claimed.type !== row["type"] || claimed.code !== code) {
+          return invalid("The contents belong to another record.");
+        }
+        if (claimed.key !== row["key"]) {
+          const facts = typeFacts(String(row["type_body"]), claimed.type);
+          if (!KEY.test(claimed.key) || !facts || !claimed.key.startsWith(`${facts.key}.`)) {
+            return invalid(`key: must start with "${facts?.key ?? ""}."`);
+          }
+          await tx`UPDATE gc_records SET key = ${claimed.key} WHERE id = ${id}::text::uuid`;
+        }
+        await tx`UPDATE gc_drafts SET revision = revision + 1, body = ${body as string}, hash = ${hash as string},
+            ready = ${ready === true}, updated_by = ${userId}::text::uuid, updated_at = now()
+          WHERE record_id = ${id}::text::uuid`;
+        return { revision: (revision as number) + 1 };
+      });
+    } catch (err) {
+      if (isUnique(err, "gc_records_title_key_key")) {
+        return refuse(409, "conflict", `Another record already has the key ${claimed.key}.`);
+      }
+      throw err;
+    }
+  }),
+);
+
+/**
+ * GET contents?from=drafts&after=: everything a compile reads, a page of records at a time, by id. Records without contents
+ * yet are left out.
+ */
+gameContent.get("/game-content/:title/contents", (c) =>
+  handle(c, "viewer", async (call) => {
+    const { sql, title } = call;
+    if (c.req.query("from") !== "drafts") return invalid('from: only "drafts" exists so far');
+    const after = c.req.query("after") ?? null;
+    if (after !== null && !UUID.test(after)) invalid("after: not an id");
+    const rows =
+      await sql`SELECT r.id::text AS id, d.body, d.hash FROM gc_records r JOIN gc_drafts d ON d.record_id = r.id
+      WHERE r.title = ${title} AND d.body IS NOT NULL AND (${after}::text IS NULL OR r.id > ${after}::text::uuid)
+      ORDER BY r.id LIMIT ${PAGE + 1}`;
+    const records = rows.slice(0, PAGE).map((r) => ({ body: r["body"], hash: r["hash"] }));
+    return {
+      types: await typeRows(call),
+      // English is always on. Others can be switched on once releases carry the language settings.
+      languages: [],
+      records,
+      next: rows.length > PAGE ? rows[PAGE - 1]!["id"] : null,
+    };
+  }),
+);
+
+/** PUT packs/:hash: stores a pack. The bucket refuses bytes that don't match the hash. */
+gameContent.put("/game-content/:title/packs/:hash", (c) =>
+  handle(c, "editor", async () => {
+    const hash = c.req.param("hash") ?? "";
+    if (!HASH.test(hash)) return invalid("The hash isn't valid.");
+    const size = Number(c.req.header("Content-Length") ?? 0);
+    if (size > PACK_MAX) refuse(413, "too_large", "The pack is too large.");
+    if ((await workerEnv.SPACE_BLOB.head(packKey(hash))) === null) {
+      const bytes = await c.req.arrayBuffer();
+      if (bytes.byteLength > PACK_MAX) refuse(413, "too_large", "The pack is too large.");
+      try {
+        await workerEnv.SPACE_BLOB.put(packKey(hash), bytes, {
+          sha256: hash,
+          httpMetadata: { contentType: "application/json" },
+        });
+      } catch (err) {
+        console.error("game content pack refused", hash, err);
+        return invalid("The pack doesn't match its hash.");
+      }
+    }
+    return { hash };
+  }),
+);
+
+/** POST dev-builds: registers a build pulled from drafts, so the game API knows its rules. */
+gameContent.post("/game-content/:title/dev-builds", (c) =>
+  handle(c, "editor", async ({ sql, title, userId }) => {
+    const body = await jsonBody(c);
+    const hash = (name: string): string => {
+      const value = body[name];
+      return typeof value === "string" && HASH.test(value)
+        ? value
+        : invalid(`${name}: not a valid hash`);
+    };
+    const branch = body["branch"];
+    if (typeof branch !== "string" || branch === "" || branch.length > 200) {
+      return invalid("branch: enter a name");
+    }
+    const packs = [hash("server_pack"), hash("client_pack"), hash("rules_pack")];
+    for (const pack of packs) {
+      if ((await workerEnv.SPACE_BLOB.head(packKey(pack))) === null) {
+        refuse(409, "missing_pack", "Upload the packs first.");
+      }
+    }
+    const rows =
+      await sql`INSERT INTO gc_dev_builds (title, branch, content_hash, server_fingerprint, client_fingerprint,
+        server_pack, client_pack, rules_pack, created_by)
+      VALUES (${title}, ${branch}, ${hash("content_hash")}, ${hash("server_fingerprint")}, ${hash("client_fingerprint")},
+        ${packs[0]!}, ${packs[1]!}, ${packs[2]!}, ${userId}::text::uuid)
+      RETURNING id::text AS id`;
+    return { release: `dev-${String(rows[0]!["id"])}` };
+  }),
+);
+
+export default gameContent;

@@ -1,3 +1,4 @@
+import type { TitleCaps } from "#space/game-content-logic.ts";
 import { createMiddleware } from "hono/factory";
 import { verifyAuth0Jwt } from "#auth/jwt";
 import { getDb } from "#db";
@@ -5,7 +6,7 @@ import type { AppUser } from "#db/schema/users";
 import { ProvisionConflictError, provisionUser } from "./provision";
 import { t } from "@rimelight/i18n";
 
-export type ClientVariables = { jwtPayload: Record<string, any>; user: AppUser };
+export type ClientVariables = { jwtPayload: Record<string, any>; user: AppUser; caps: TitleCaps };
 
 export const requireClientToken = createMiddleware<{ Bindings: Env; Variables: ClientVariables }>(
   async (c, next) => {

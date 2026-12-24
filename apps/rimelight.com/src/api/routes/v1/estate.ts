@@ -10,7 +10,7 @@ import { titleLedgerBatches } from "#db/schema/title-ledger";
 import { titleCurrencies } from "#db/schema/title-currencies";
 import { type, type ArkErrors } from "arktype";
 import { t } from "@rimelight/i18n";
-import { currencyCapsFor } from "#api/title-currencies";
+import type { TitleCaps } from "#space/game-content-logic.ts";
 import {
   ESTATE_MIN_TIER,
   canStartResearch,
@@ -180,10 +180,12 @@ async function applyEstateChange(
     title: string;
     requestId: string;
     request: Record<string, unknown>;
+    /** The most a player can hold of each currency. */
+    caps: TitleCaps["currencies"];
   },
   apply: () => Promise<EstateEffect>,
 ): Promise<Record<string, unknown>> {
-  const { gameServerId, userId, title, requestId, request } = scope;
+  const { gameServerId, userId, title, requestId, request, caps } = scope;
   if (!(await playerExists(tx, userId))) {
     throw new EstateRefusal(409, t("api.message.player-unknown"));
   }
@@ -214,7 +216,6 @@ async function applyEstateChange(
   const effect = await apply();
   const net = netBatch(effect.entries);
   if (net === null) throw new EstateRefusal(409, t("api.message.estate-invalid"));
-  const caps = currencyCapsFor(title as TitleSlug);
   for (const id of net.keys()) {
     if (caps[id] === undefined) {
       throw new EstateRefusal(409, t("api.message.estate-unknown-currency"));
@@ -258,7 +259,12 @@ async function readBody<T>(
  * read of either refuses rather than passes. A currency balance can fall under a concurrent spend, so a balance read may lag it
  * by a moment.
  */
-async function readGateState(tx: Tx, userId: string, title: string): Promise<GateState> {
+async function readGateState(
+  tx: Tx,
+  userId: string,
+  title: string,
+  caps: TitleCaps["currencies"],
+): Promise<GateState> {
   const facilityRows = await tx
     .select()
     .from(titleEstateFacilities)
@@ -281,7 +287,7 @@ async function readGateState(tx: Tx, userId: string, title: string): Promise<Gat
   // so a gate on it is refused as unknown.
   const held = new Map(currencyRows.map((row): [string, number] => [row.currencyId, row.amount]));
   const balances = new Map<string, number>();
-  for (const currencyId of Object.keys(currencyCapsFor(title as TitleSlug))) {
+  for (const currencyId of Object.keys(caps)) {
     balances.set(currencyId, held.get(currencyId) ?? 0);
   }
   return {
@@ -301,9 +307,10 @@ async function checkGate(
   userId: string,
   title: string,
   conditions: readonly GateCondition[],
+  caps: TitleCaps["currencies"],
 ): Promise<void> {
   if (conditions.length === 0) return;
-  const result = evaluateGate(conditions, await readGateState(tx, userId, title));
+  const result = evaluateGate(conditions, await readGateState(tx, userId, title, caps));
   if (!result.passed) throw new EstateRefusal(409, gateMessage(result.reason, result.kind));
 }
 
@@ -399,13 +406,20 @@ estateServerRoutes.post(
       const response = await getDb().transaction((tx) =>
         applyEstateChange(
           tx,
-          { gameServerId: c.var.gameServerId, userId, title, requestId, request },
+          {
+            gameServerId: c.var.gameServerId,
+            userId,
+            title,
+            requestId,
+            request,
+            caps: c.var.caps.currencies,
+          },
           async () => {
             const current = await lockFacilityTier(tx, userId, title, facility);
             if (current !== tier - 1) {
               throw new EstateRefusal(409, t("api.message.estate-tier-out-of-date"));
             }
-            await checkGate(tx, userId, title, conditions);
+            await checkGate(tx, userId, title, conditions, c.var.caps.currencies);
             await tx
               .update(titleEstateFacilities)
               .set({ tier, updatedAt: new Date() })
@@ -486,7 +500,14 @@ estateServerRoutes.post(
       const response = await getDb().transaction((tx) =>
         applyEstateChange(
           tx,
-          { gameServerId: c.var.gameServerId, userId, title, requestId, request },
+          {
+            gameServerId: c.var.gameServerId,
+            userId,
+            title,
+            requestId,
+            request,
+            caps: c.var.caps.currencies,
+          },
           async () => {
             if (kind === "expedition") {
               const facilityTier = await lockFacilityTier(tx, userId, title, facility!);
@@ -507,7 +528,7 @@ estateServerRoutes.post(
               if (!canStartResearch(running[0]?.count ?? 0)) {
                 throw new EstateRefusal(409, t("api.message.estate-research-slots-full"));
               }
-              await checkGate(tx, userId, title, conditions);
+              await checkGate(tx, userId, title, conditions, c.var.caps.currencies);
             }
             const inserted = await tx
               .insert(titleEstateExpeditions)
@@ -570,7 +591,14 @@ estateServerRoutes.post(
       const response = await getDb().transaction((tx) =>
         applyEstateChange(
           tx,
-          { gameServerId: c.var.gameServerId, userId, title, requestId, request },
+          {
+            gameServerId: c.var.gameServerId,
+            userId,
+            title,
+            requestId,
+            request,
+            caps: c.var.caps.currencies,
+          },
           async () => {
             const [run] = await tx
               .select()
@@ -625,7 +653,14 @@ estateServerRoutes.post(
       const response = await getDb().transaction((tx) =>
         applyEstateChange(
           tx,
-          { gameServerId: c.var.gameServerId, userId, title, requestId, request },
+          {
+            gameServerId: c.var.gameServerId,
+            userId,
+            title,
+            requestId,
+            request,
+            caps: c.var.caps.currencies,
+          },
           async () => {
             const [run] = await tx
               .select()

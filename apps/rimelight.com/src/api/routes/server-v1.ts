@@ -1,5 +1,6 @@
 import { Hono } from "hono";
 import { t } from "@rimelight/i18n";
+import { titleCaps } from "#api/title-content";
 import { isTitleSlug } from "#api/titles";
 import type { GameServerVariables } from "./v1/game-server-auth";
 import { estateServerRoutes } from "./v1/estate";
@@ -13,9 +14,15 @@ import { mailServerRoutes } from "./v1/mail";
 const serverV1 = new Hono<{ Bindings: Env; Variables: GameServerVariables }>();
 
 serverV1.use("/titles/:title/*", async (c, next) => {
-  if (!isTitleSlug(c.req.param("title"))) {
+  const title = c.req.param("title");
+  if (!isTitleSlug(title)) {
     return c.json({ error: "Not Found", message: t("api.message.unknown-title") }, 404);
   }
+  const caps = await titleCaps(c.env, title, c.req.header("X-Content-Release"));
+  if (caps === null) {
+    return c.json({ error: "Conflict", message: t("api.message.unknown-release") }, 409);
+  }
+  c.set("caps", caps);
   return next();
 });
 
