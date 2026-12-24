@@ -9,6 +9,10 @@ export const GrandTaleHeader: Component = () => {
     { label: t("app.text.news"), to: "/franchises/grand-tale/news" },
     { label: t("app.text.about"), to: "/franchises/grand-tale/about" },
     { label: t("app.text.wiki"), to: "/franchises/grand-tale/wiki" },
+    {
+      label: t("app.header.link-groups.center.grand-tale.main.guides"),
+      to: "/franchises/grand-tale/guides",
+    },
     { label: t("app.text.forums"), to: "/franchises/grand-tale/forums" },
     { label: t("app.text.leaderboards"), to: "/franchises/grand-tale/leaderboards" },
   ];
