@@ -89,3 +89,33 @@ export function capsOfRules(rules: RulesPack): TitleCaps {
     );
   return { currencies: caps("Currency"), items: caps("Item") };
 }
+
+export type ReleaseClass = "text" | "data" | "game";
+export const isReleaseClass = (value: unknown): value is ReleaseClass =>
+  value === "text" || value === "data" || value === "game";
+
+const VERSION = /^(0|[1-9]\d{0,5})\.(0|[1-9]\d{0,5})\.(0|[1-9]\d{0,5})$/;
+
+/** The version after `live`: a minor one when a new build is needed, a patch otherwise. The first is 0.1.0. */
+export function nextVersion(live: string | null, change: ReleaseClass, major = false): string {
+  const [, a, b, c] = (live === null ? null : VERSION.exec(live)) ?? [];
+  if (a === undefined) return major ? "1.0.0" : "0.1.0";
+  if (major) return `${Number(a) + 1}.0.0`;
+  return change === "game" ? `${a}.${Number(b) + 1}.0` : `${a}.${b}.${Number(c) + 1}`;
+}
+
+export type ReleaseName = { dev: string } | { version: string; rc: number | null };
+
+/** Reads a release name: `dev-12`, `0.4.0` or `0.4.0-rc.2`. */
+export function releaseName(name: string): ReleaseName | null {
+  const dev = /^dev-([1-9]\d{0,14})$/.exec(name)?.[1];
+  if (dev !== undefined) return { dev };
+  const [version, rc, ...rest] = name.split("-rc.");
+  if (version === undefined || rest.length > 0 || !VERSION.test(version)) return null;
+  if (rc === undefined) return { version, rc: null };
+  return /^[1-9]\d{0,5}$/.test(rc) ? { version, rc: Number(rc) } : null;
+}
+
+/** Where a copy of each save and release is kept, apart from the database. */
+export const backupKey = (title: string, name: string): string =>
+  `game-content/backup/${title}/${name}.json`;

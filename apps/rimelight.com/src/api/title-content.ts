@@ -1,5 +1,11 @@
 import { getSql } from "#db";
-import { capsOfRules, packKey, type RulesPack, type TitleCaps } from "#space/game-content-logic.ts";
+import {
+  capsOfRules,
+  packKey,
+  releaseName,
+  type RulesPack,
+  type TitleCaps,
+} from "#space/game-content-logic.ts";
 import { currencyCapsFor } from "./title-currencies";
 import { itemCapsFor } from "./title-items";
 import type { TitleSlug } from "./titles";
@@ -16,13 +22,21 @@ async function capsOfRelease(
   const name = `${title}/${release}`;
   const known = cache.get(name);
   if (known) return known;
-  // Only builds pulled from drafts exist so far. They are for the local copy, so the live API doesn't know them.
-  const id = /^dev-([1-9]\d{0,14})$/.exec(release)?.[1];
-  if (id === undefined || env.GAME_CONTENT_DEV_BUILDS !== "true") return null;
+  const wanted = releaseName(release);
+  if (wanted === null) return null;
+  // Unreleased content is for the local copy only, until there is a test database for it.
+  const unreleased = env.GAME_CONTENT_DEV_BUILDS === "true";
+  if ("dev" in wanted && !unreleased) return null;
   const sql = getSql();
   try {
+    // A candidate counts once it was in the test slot. After it went live, its own name still works, because a build may have it.
     const rows =
-      await sql`SELECT rules_pack FROM gc_dev_builds WHERE title = ${title} AND id = ${id}::text::bigint`;
+      "dev" in wanted
+        ? await sql`SELECT rules_pack FROM gc_dev_builds WHERE title = ${title} AND id = ${wanted.dev}::text::bigint`
+        : await sql`SELECT g.rules_pack FROM gc_releases g WHERE g.title = ${title} AND g.version = ${wanted.version}
+            AND (${wanted.rc}::int IS NULL OR g.rc = ${wanted.rc}::int)
+            AND (g.status = 'live' OR (${unreleased}::bool AND ${wanted.rc}::int IS NOT NULL AND EXISTS (
+              SELECT 1 FROM gc_channel_history h WHERE h.release_id = g.id AND h.channel = 'test')))`;
     const pack = rows[0] ? await env.SPACE_BLOB.get(packKey(String(rows[0]["rules_pack"]))) : null;
     if (pack === null) return null;
     const caps = capsOfRules(await pack.json<RulesPack>());

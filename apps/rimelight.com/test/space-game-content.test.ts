@@ -5,6 +5,8 @@ import {
   capsOfRules,
   contentRole,
   identityOf,
+  nextVersion,
+  releaseName,
   sha256Hex,
   typeFacts,
 } from "../src/space/game-content-logic.ts";
@@ -55,5 +57,22 @@ describe("game content", () => {
   it("takes the caps from a rules pack, and skips records without one", () => {
     const rules = { types: { Item: { a: { max_amount: 5 }, b: {} } } };
     expect(capsOfRules(rules)).toEqual({ currencies: {}, items: { a: 5 } });
+  });
+
+  it("numbers a release by how much it changes", () => {
+    expect(nextVersion(null, "game")).toBe("0.1.0");
+    expect(nextVersion("0.4.2", "text")).toBe("0.4.3");
+    expect(nextVersion("0.4.9", "data")).toBe("0.4.10");
+    expect(nextVersion("0.4.2", "game")).toBe("0.5.0");
+    expect(nextVersion("0.4.2", "text", true)).toBe("1.0.0");
+  });
+
+  it("reads the name of a release", () => {
+    expect(releaseName("dev-12")).toEqual({ dev: "12" });
+    expect(releaseName("0.4.0")).toEqual({ version: "0.4.0", rc: null });
+    expect(releaseName("0.4.0-rc.2")).toEqual({ version: "0.4.0", rc: 2 });
+    for (const bad of ["", "dev-0", "0.4", "00.4.0", "0.4.0-rc.0", "0.4.0-rc.1-rc.2", "live"]) {
+      expect(releaseName(bad), bad).toBeNull();
+    }
   });
 });
