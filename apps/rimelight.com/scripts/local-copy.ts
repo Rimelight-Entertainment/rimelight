@@ -15,6 +15,8 @@ const FOLDER = join(import.meta.dirname, "..", ".cache", "local-copy");
 const DATABASE = join(FOLDER, "database");
 const DATABASE_PORT = 5434;
 const DATABASE_URL = `postgres://postgres:postgres@127.0.0.1:${DATABASE_PORT}/postgres?sslmode=disable`;
+/** The game's test environment: the same tables, for player state only. */
+const TEST_DATABASE_URL = DATABASE_URL.replace("/postgres?", "/game_test?");
 const PORT = process.env["PORT"] ?? "4330";
 
 /** The tables that Space's own migrations create. The rest come from the schema files. */
@@ -38,7 +40,12 @@ function schemaSql(): string {
 }
 
 async function create(sql: postgres.Sql): Promise<void> {
-  await sql.unsafe(schemaSql());
+  const schema = schemaSql();
+  await sql.unsafe("CREATE DATABASE game_test");
+  const test = postgres(TEST_DATABASE_URL, { max: 1, onnotice: () => undefined });
+  await test.unsafe(schema);
+  await test.end();
+  await sql.unsafe(schema);
   await sql.unsafe(SPACE_TABLES);
   for (const name of AUDIT_MIGRATIONS) {
     const file = join(import.meta.dirname, "..", "drizzle", name, "migration.sql");
@@ -102,6 +109,7 @@ const site = spawn(`pnpm exec vp build && pnpm exec vp preview --port ${PORT} --
   env: {
     ...process.env,
     LOCAL_COPY: "true",
+    TEST_DATABASE_URL,
     CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE: DATABASE_URL,
   },
 });

@@ -1243,6 +1243,8 @@
       "credentials-required": "Username/email and password are required.",
       "refresh-token-required": "Refresh token is required.",
       "unknown-title": "Unknown title.",
+      "unknown-environment": "This build of the game doesn't name an environment this server has.",
+      "testers-only": "Only testers can use the test environment.",
       "unknown-release": "This build of the game uses content the server doesn't know. Update the game.",
       "body-too-large": "Body exceeds 16 KB.",
       "body-must-be-json": "Body must be JSON.",

@@ -1,6 +1,6 @@
 /**
  * Creates a game server credential for one title and prints it once. The secret is shown only here: the database keeps its
- * SHA-256 and nothing else. Set the printed values on that game server instance as GT_SERVER_ID and GT_SERVER_SECRET.
+ * SHA-256 and nothing else. A test server's credential goes in the test database, and works only there. Set the printed values on that game server instance as GT_SERVER_ID and GT_SERVER_SECRET.
  *
  * Usage: DATABASE_URL=<connection string> vpx ./scripts/create-game-server-credential.ts <title-slug> <label>
  */

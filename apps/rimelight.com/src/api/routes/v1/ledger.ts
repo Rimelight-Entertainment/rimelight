@@ -1,6 +1,6 @@
 import { Hono } from "hono";
 import { and, eq } from "drizzle-orm";
-import { getDb } from "#db";
+import { getPlayerDb } from "#db";
 import { titleCurrencies } from "#db/schema/title-currencies";
 import { titleLedgerBatches, titleLedgerEntries } from "#db/schema/title-ledger";
 import { type } from "arktype";
@@ -61,7 +61,7 @@ ledgerServerRoutes.post("/titles/:title/ledger/server/apply", requireGameServer,
   }
   const { requestId, entries, player } = parsed;
   const userId = player;
-  if (!(await playerExists(getDb(), userId))) {
+  if (!(await playerExists(getPlayerDb(c.var.environment), userId))) {
     return c.json({ error: "Conflict", message: t("api.message.player-unknown") }, 409);
   }
   const gameServerId = c.var.gameServerId;
@@ -83,7 +83,7 @@ ledgerServerRoutes.post("/titles/:title/ledger/server/apply", requireGameServer,
     return c.json({ error: "Bad Request", message: t("api.message.ledger-invalid") }, 400);
   }
 
-  const db = getDb();
+  const db = getPlayerDb(c.var.environment);
 
   try {
     const balances = await db.transaction(async (tx) => {
@@ -176,7 +176,7 @@ ledgerServerRoutes.post(
       return c.json({ error: "Bad Request", message: t("api.message.proficiency-unknown") }, 400);
     }
     const userId = parsed.player;
-    if (!(await playerExists(getDb(), userId))) {
+    if (!(await playerExists(getPlayerDb(c.var.environment), userId))) {
       return c.json({ error: "Conflict", message: t("api.message.player-unknown") }, 409);
     }
     const gameServerId = c.var.gameServerId;
@@ -189,7 +189,7 @@ ledgerServerRoutes.post(
     const request = { proficiency, delta, engramCurrency, engram };
     let result: { experience: number; balance: number | null };
     try {
-      result = await getDb().transaction(async (tx) => {
+      result = await getPlayerDb(c.var.environment).transaction(async (tx) => {
         const inserted = await tx
           .insert(titleLedgerBatches)
           .values({ userId, title, requestId, gameServerId, request })
@@ -333,7 +333,7 @@ ledgerServerRoutes.post("/titles/:title/heroes/server/grant", requireGameServer,
   if (parsed instanceof type.errors || !isHeroExperienceAmount(parsed.amount)) {
     return c.json({ error: "Bad Request", message: t("api.message.hero-experience-invalid") }, 400);
   }
-  const [known] = await getDb()
+  const [known] = await getPlayerDb(c.var.environment)
     .select({ heroId: titleHeroCatalogue.heroId })
     .from(titleHeroCatalogue)
     .where(and(eq(titleHeroCatalogue.title, title), eq(titleHeroCatalogue.heroId, parsed.heroId)))
@@ -343,7 +343,7 @@ ledgerServerRoutes.post("/titles/:title/heroes/server/grant", requireGameServer,
   }
 
   const userId = parsed.player;
-  if (!(await playerExists(getDb(), userId))) {
+  if (!(await playerExists(getPlayerDb(c.var.environment), userId))) {
     return c.json({ error: "Conflict", message: t("api.message.player-unknown") }, 409);
   }
   const gameServerId = c.var.gameServerId;
@@ -357,7 +357,7 @@ ledgerServerRoutes.post("/titles/:title/heroes/server/grant", requireGameServer,
 
   let experience: number;
   try {
-    experience = await getDb().transaction(async (tx) => {
+    experience = await getPlayerDb(c.var.environment).transaction(async (tx) => {
       const inserted = await tx
         .insert(titleLedgerBatches)
         .values({ userId, title, requestId, gameServerId, request })

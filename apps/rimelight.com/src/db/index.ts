@@ -10,10 +10,32 @@ import { relations } from "./schema/relations.ts";
 export function getDb() {
   const connectionString =
     env.HYPERDRIVE?.connectionString || env.DATABASE_URL || process.env["DATABASE_URL"] || "";
+  return connect(connectionString);
+}
+
+function connect(connectionString: string) {
   return drizzle({
     client: postgres(connectionString, { prepare: false, max: 5 }),
     relations,
   });
+}
+
+/** Where a game client or server plays. The two never share player state. */
+export type GameEnvironment = "live" | "test";
+
+/** Whether this website has the environment's database. Only the test one can be missing. */
+export function hasEnvironment(environment: GameEnvironment): boolean {
+  return environment === "live" || Boolean(env.TEST_DATABASE_URL);
+}
+
+/**
+ * The database that holds player state for `environment`. It never falls back to the other one. Accounts, staff and content
+ * are always in the live one, which `getDb` opens.
+ */
+export function getPlayerDb(environment: GameEnvironment) {
+  if (environment === "live") return getDb();
+  if (!env.TEST_DATABASE_URL) throw new Error("This website has no test database.");
+  return connect(env.TEST_DATABASE_URL);
 }
 
 /**

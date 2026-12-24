@@ -1,6 +1,6 @@
 import { Hono } from "hono";
 import { and, desc, eq } from "drizzle-orm";
-import { getDb } from "#db";
+import { getPlayerDb } from "#db";
 import { titleLedgerBatches } from "#db/schema/title-ledger";
 import { titleMail } from "#db/schema/title-mail";
 import { type } from "arktype";
@@ -117,7 +117,7 @@ mailRoutes.get("/titles/:title/mail", async (c) => {
     return c.json({ error: "Not Found", message: t("api.message.unknown-title") }, 404);
   }
 
-  const rows = await getDb()
+  const rows = await getPlayerDb(c.var.environment)
     .select()
     .from(titleMail)
     .where(and(eq(titleMail.recipientId, c.var.user.id), eq(titleMail.title, title)))
@@ -178,7 +178,7 @@ mailServerRoutes.post("/titles/:title/mail/server/send", requireGameServer, asyn
   }
 
   try {
-    const letter = await getDb().transaction(async (tx) => {
+    const letter = await getPlayerDb(c.var.environment).transaction(async (tx) => {
       const refusal = mailSendRefusal({
         recipient: await playerExists(tx, mail.recipient),
         sender: mail.sender === null ? null : await playerExists(tx, mail.sender),
@@ -277,7 +277,7 @@ mailServerRoutes.post("/titles/:title/mail/server/claim", requireGameServer, asy
   const claimant = parsed.player;
   const gameServerId = c.var.gameServerId;
   try {
-    const claimed = await getDb().transaction(async (tx) => {
+    const claimed = await getPlayerDb(c.var.environment).transaction(async (tx) => {
       const [mail] = await tx
         .select()
         .from(titleMail)

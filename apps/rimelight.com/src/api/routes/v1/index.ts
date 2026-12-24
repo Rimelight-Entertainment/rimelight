@@ -1,6 +1,6 @@
 import { Hono } from "hono";
 import { and, eq, sql } from "drizzle-orm";
-import { getDb } from "#db";
+import { getPlayerDb } from "#db";
 import { titleSettings } from "#db/schema/title-settings";
 import { titlePresets } from "#db/schema/title-presets";
 import { titleCurrencies } from "#db/schema/title-currencies";
@@ -16,7 +16,7 @@ import { titleHeroes } from "#db/schema/title-heroes";
 import { estateRoutes } from "./estate";
 import { mailRoutes } from "./mail";
 import { isTitleSlug } from "#api/titles";
-import { requireClientToken, type ClientVariables } from "./middleware";
+import { requireClientToken, requireEnvironment, type ClientVariables } from "./middleware";
 import { t } from "@rimelight/i18n";
 import {
   byteLength,
@@ -41,7 +41,7 @@ class PayloadTooLargeError extends Error {}
  */
 const v1 = new Hono<{ Bindings: Env; Variables: ClientVariables }>();
 
-v1.use("*", requireClientToken);
+v1.use("*", requireEnvironment, requireClientToken);
 
 v1.get("/profile", (c) => {
   const user = c.var.user;
@@ -59,7 +59,7 @@ v1.use("/titles/:title/*", async (c, next) => {
   if (!isTitleSlug(title)) {
     return c.json({ error: "Not Found", message: t("api.message.unknown-title") }, 404);
   }
-  const caps = await titleCaps(c.env, title, c.req.header("X-Content-Release"));
+  const caps = await titleCaps(c.env, title, c.req.header("X-Content-Release"), c.var.environment);
   if (caps === null) {
     return c.json({ error: "Conflict", message: t("api.message.unknown-release") }, 409);
   }
@@ -68,7 +68,7 @@ v1.use("/titles/:title/*", async (c, next) => {
 });
 
 v1.get("/titles/:title/settings", async (c) => {
-  const db = getDb();
+  const db = getPlayerDb(c.var.environment);
   const [row] = await db
     .select()
     .from(titleSettings)
@@ -98,7 +98,7 @@ v1.put("/titles/:title/settings", async (c) => {
     return c.json({ error: "Bad Request", message: t("api.message.settings-invalid") }, 400);
   }
 
-  const db = getDb();
+  const db = getPlayerDb(c.var.environment);
   const userId = c.var.user.id;
   const key = and(eq(titleSettings.userId, userId), eq(titleSettings.title, title));
 
@@ -137,7 +137,7 @@ v1.put("/titles/:title/settings", async (c) => {
 
 /** The five settings presets of the title, index 0 = slot 1. An empty slot reads as null. */
 v1.get("/titles/:title/presets", async (c) => {
-  const db = getDb();
+  const db = getPlayerDb(c.var.environment);
   const rows = await db
     .select()
     .from(titlePresets)
@@ -173,7 +173,7 @@ v1.put("/titles/:title/presets/:slot", async (c) => {
   }
   const { name, settings } = parsed;
 
-  const db = getDb();
+  const db = getPlayerDb(c.var.environment);
   const [row] = await db
     .insert(titlePresets)
     .values({
@@ -205,7 +205,7 @@ v1.delete("/titles/:title/presets/:slot", async (c) => {
     return c.json({ error: "Bad Request", message: t("api.message.preset-slot-invalid") }, 400);
   }
 
-  const db = getDb();
+  const db = getPlayerDb(c.var.environment);
   await db
     .delete(titlePresets)
     .where(
@@ -225,7 +225,7 @@ v1.get("/titles/:title/currencies", async (c) => {
     return c.json({ error: "Not Found", message: t("api.message.unknown-title") }, 404);
   }
 
-  const db = getDb();
+  const db = getPlayerDb(c.var.environment);
   const rows = await db
     .select()
     .from(titleCurrencies)
@@ -244,7 +244,7 @@ v1.get("/titles/:title/items", async (c) => {
     return c.json({ error: "Not Found", message: t("api.message.unknown-title") }, 404);
   }
 
-  const db = getDb();
+  const db = getPlayerDb(c.var.environment);
   const rows = await db
     .select()
     .from(titleItems)
@@ -264,7 +264,7 @@ v1.get("/titles/:title/proficiencies", async (c) => {
     return c.json({ error: "Not Found", message: t("api.message.unknown-title") }, 404);
   }
 
-  const db = getDb();
+  const db = getPlayerDb(c.var.environment);
   const rows = await db
     .select()
     .from(titleProficiencies)
@@ -283,7 +283,7 @@ v1.get("/titles/:title/heroes", async (c) => {
     return c.json({ error: "Not Found", message: t("api.message.unknown-title") }, 404);
   }
 
-  const db = getDb();
+  const db = getPlayerDb(c.var.environment);
   const catalogue = await db
     .select({ heroId: titleHeroCatalogue.heroId })
     .from(titleHeroCatalogue)
@@ -309,12 +309,12 @@ const proficiencySetSchema = type({
 
 /** Stores an experience total for one proficiency, creating its row on first use. The total is never below zero. */
 async function storeProficiencyExperience(
+  db: ReturnType<typeof getPlayerDb>,
   userId: string,
   title: string,
   proficiency: string,
   compute: (previous: number) => number,
 ) {
-  const db = getDb();
   const key = and(
     eq(titleProficiencies.userId, userId),
     eq(titleProficiencies.title, title),
@@ -362,6 +362,7 @@ v1.post("/titles/:title/proficiencies/set", async (c) => {
   }
 
   const stored = await storeProficiencyExperience(
+    getPlayerDb(c.var.environment),
     c.var.user.id,
     title,
     proficiency,

@@ -5,6 +5,8 @@
 
 /** Largest type file or record, in characters. */
 export const BODY_MAX = 64 * 1024;
+/** Largest image. */
+export const IMAGE_MAX = 5 * 1024 * 1024;
 /** Largest pack. */
 export const PACK_MAX = 50 * 1024 * 1024;
 
@@ -42,9 +44,16 @@ export function identityOf(body: string): Identity | null {
   return { id, type, key, code: code as number | null };
 }
 
-export type TypeFacts = { name: string; key: string; codes: { from: number; to: number } | null };
+export type TypeFacts = {
+  name: string;
+  /** Empty for a type that only describes a part of a record, which has no records of its own. */
+  key: string;
+  codes: { from: number; to: number } | null;
+  /** Its records are still made in the game's editor. Space shows copies of them, which only an import changes. */
+  preview: boolean;
+};
 
-/** The parts of a type file the server needs: its name, key prefix and code range. */
+/** The parts of a type file the server needs. */
 export function typeFacts(body: string, id: string): TypeFacts | null {
   let value: Record<string, unknown>;
   try {
@@ -52,12 +61,13 @@ export function typeFacts(body: string, id: string): TypeFacts | null {
   } catch {
     return null;
   }
-  const { name, key, codes } = value ?? {};
+  const { name, key = "", codes, preview = false } = value ?? {};
   if (value?.["id"] !== id || typeof name !== "string" || typeof key !== "string") return null;
-  if (codes === undefined) return { name, key, codes: null };
+  if (typeof preview !== "boolean") return null;
+  if (codes === undefined) return { name, key, codes: null, preview };
   const { from, to } = codes as { from?: unknown; to?: unknown };
   if (!Number.isInteger(from) || !Number.isInteger(to)) return null;
-  return { name, key, codes: { from: from as number, to: to as number } };
+  return { name, key, codes: { from: from as number, to: to as number }, preview };
 }
 
 export type ContentRole = "none" | "viewer" | "editor" | "manager";
@@ -70,6 +80,20 @@ export function contentRole(roles: readonly string[]): ContentRole {
 
 const RANK: Record<ContentRole, number> = { none: 0, viewer: 1, editor: 2, manager: 3 };
 export const allows = (has: ContentRole, needs: ContentRole): boolean => RANK[has] >= RANK[needs];
+
+/** Where an image is kept in the private bucket, by the hash of its bytes. */
+export const IMAGES = "game-content/images/";
+
+const startsWith = (bytes: Uint8Array, at: number, text: string): boolean =>
+  String.fromCharCode(...bytes.subarray(at, at + text.length)) === text;
+
+/** What kind of picture the bytes are, read from the bytes themselves. Null for anything else. */
+export function imageType(bytes: Uint8Array): "image/png" | "image/jpeg" | "image/webp" | null {
+  if (startsWith(bytes, 0, "\x89PNG\r\n\x1a\n")) return "image/png";
+  if (startsWith(bytes, 0, "\xff\xd8\xff")) return "image/jpeg";
+  if (startsWith(bytes, 0, "RIFF") && startsWith(bytes, 8, "WEBP")) return "image/webp";
+  return null;
+}
 
 /** Where a pack is kept in the private bucket. Packs are named by their hash, so one never changes. */
 export const packKey = (hash: string): string => `game-content/packs/${hash}.json`;

@@ -112,10 +112,10 @@ export default defineConfig({
       EMAIL: bindings.sendEmail(),
       // Sending stays off until it is switched on deliberately.
       SENDING_ENABLED: bindings.text("false"),
-      // Builds pulled from content drafts work with the local copy only (scripts/local-copy.ts).
-      GAME_CONTENT_DEV_BUILDS: bindings.text(
-        process.env["LOCAL_COPY"] === "true" ? "true" : "false",
-      ),
+      // The game's test environment. The local copy (scripts/local-copy.ts) has one, and the live website has none yet.
+      ...(process.env["LOCAL_COPY"] === "true" && {
+        TEST_DATABASE_URL: bindings.text(process.env["TEST_DATABASE_URL"]!),
+      }),
     },
   },
 });

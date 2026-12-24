@@ -4,7 +4,10 @@ import serverV1 from "../src/api/routes/server-v1";
 
 const db = vi.hoisted(() => ({ current: undefined as unknown }));
 
-vi.mock("#db", () => ({ getDb: () => db.current }));
+vi.mock("#db", () => ({
+  hasEnvironment: (environment: string) => environment === "live",
+  getPlayerDb: () => db.current,
+}));
 
 const GAME_SERVER_ID = "c13f3bd2-2c20-47bd-a26e-4f3ae3f7b29c";
 const SECRET = "A".repeat(43);
@@ -40,7 +43,7 @@ function applyCall(body: unknown, headers: Record<string, string> = {}) {
     "/titles/grand-tale/ledger/server/apply",
     {
       method: "POST",
-      headers: { "content-type": "application/json", ...headers },
+      headers: { "content-type": "application/json", "X-Game-Environment": "live", ...headers },
       body: JSON.stringify(body),
     },
     {} as Env,
@@ -54,6 +57,15 @@ const validBody = {
 };
 
 describe("server routes", () => {
+  it("refuse an environment this website doesn't have, before looking up the credential", async () => {
+    db.current = undefined;
+    const credential = { "X-Game-Server": `${GAME_SERVER_ID}.${SECRET}` };
+    for (const environment of ["test", "", "Live"]) {
+      const res = await applyCall(validBody, { ...credential, "X-Game-Environment": environment });
+      expect(res.status).toBe(400);
+    }
+  });
+
   it("refuse a request with no game-server credential, even when it carries a player bearer", async () => {
     db.current = fakeDb([]);
     const res = await applyCall(validBody, { Authorization: "Bearer player-token" });
@@ -83,6 +95,7 @@ describe("server routes", () => {
   it("refuse an estate state read for an unknown player with 409 and a body without a player with 400", async () => {
     const headers = {
       "content-type": "application/json",
+      "X-Game-Environment": "live",
       "X-Game-Server": `${GAME_SERVER_ID}.${SECRET}`,
     };
     db.current = fakeDb([[credentialRow], []]);

@@ -17,6 +17,9 @@ import {
   contentRole,
   HASH,
   identityOf,
+  IMAGE_MAX,
+  IMAGES,
+  imageType,
   KEY,
   PACK_MAX,
   packKey,
@@ -50,7 +53,10 @@ gameContent.use("/game-content/*", auditFor("game-content"));
 
 export type Call = { sql: Sql; title: string; userId: string; role: ContentRole };
 
-/** Checks the session, the title and the role, runs the handler, and closes the connection. */
+/**
+ * Checks the session, the title and the role, runs the handler, and closes the connection. A handler answers with data for a
+ * JSON response, or with a whole response.
+ */
 export async function handle(
   c: Context,
   needs: ContentRole,
@@ -65,7 +71,8 @@ export async function handle(
     const rows = await sql`SELECT role FROM user_roles WHERE user_id = ${who.id}::text::uuid`;
     const role = contentRole(rows.map((r) => String(r["role"])));
     if (!allows(role, needs)) refuse(403, "forbidden", "You don't have permission to do this.");
-    return Response.json(await run({ sql, title, userId: who.id, role }), { headers: NO_STORE });
+    const answer = await run({ sql, title, userId: who.id, role });
+    return answer instanceof Response ? answer : Response.json(answer, { headers: NO_STORE });
   } catch (err) {
     if (err instanceof Refusal) {
       return Response.json(
@@ -213,7 +220,8 @@ gameContent.post("/game-content/:title/records", (c) =>
     const found =
       await sql`SELECT body FROM gc_types WHERE title = ${title} AND id = ${type}::text::uuid`;
     const facts = found[0] ? typeFacts(String(found[0]["body"]), type) : null;
-    if (facts === null) return invalid("type: there is no such type");
+    if (facts === null || facts.key === "") return invalid("type: there is no such type");
+    if (facts.preview && !allows(role, "manager")) refuse(409, "preview", PREVIEW);
     if (!key.startsWith(`${facts.key}.`)) return invalid(`key: must start with "${facts.key}."`);
     const { codes } = facts;
     if (
@@ -253,6 +261,9 @@ gameContent.post("/game-content/:title/records", (c) =>
   }),
 );
 
+const PREVIEW =
+  "This is a copy. It is still made in the game's editor, and can be changed here once its type moves.";
+
 /** Whether a candidate that may still go live contains the record. */
 const inCandidate = (tx: Sql, id: string) =>
   tx`SELECT 1 FROM gc_release_items i JOIN gc_releases g ON g.id = i.release_id
@@ -264,10 +275,10 @@ const inCandidate = (tx: Sql, id: string) =>
  * code can't change. Saving also accepts whatever is live now as the draft's base.
  */
 gameContent.put("/game-content/:title/records/:id/draft", (c) =>
-  handle(c, "editor", async ({ sql, title, userId }) => {
+  handle(c, "editor", async ({ sql, title, userId, role }) => {
     const id = c.req.param("id") ?? "";
     if (!UUID.test(id)) refuse(404, "not_found", "There is no such record.");
-    const { revision, body, hash, ready, needs_build } = await jsonBody(c);
+    const { revision, body, hash, ready, needs_build, preview } = await jsonBody(c);
     if (!Number.isInteger(revision)) return invalid("revision: not a whole number");
     const problem = await bodyProblem(body, hash);
     if (problem !== null) return invalid(problem);
@@ -285,6 +296,11 @@ gameContent.put("/game-content/:title/records/:id/draft", (c) =>
         if (Number(row["revision"]) !== revision) {
           return refuse(409, "stale", "Someone else changed this record. Load it again first.");
         }
+        const facts = typeFacts(String(row["type_body"]), String(row["type"]));
+        // `preview` is what an import says when it copies such a record again.
+        if (facts?.preview && (preview !== true || ready === true || !allows(role, "manager"))) {
+          refuse(409, "preview", PREVIEW);
+        }
         const code = row["code"] as number | null;
         if (claimed.id !== id || claimed.type !== row["type"] || claimed.code !== code) {
           return invalid("The contents belong to another record.");
@@ -294,7 +310,6 @@ gameContent.put("/game-content/:title/records/:id/draft", (c) =>
           if ((await inCandidate(tx as unknown as Sql, id)).length > 0) {
             refuse(409, "in_use", "A release candidate has this record, so its key can't change.");
           }
-          const facts = typeFacts(String(row["type_body"]), claimed.type);
           if (!KEY.test(claimed.key) || !facts || !claimed.key.startsWith(`${facts.key}.`)) {
             return invalid(`key: must start with "${facts?.key ?? ""}."`);
           }
@@ -327,18 +342,26 @@ gameContent.put("/game-content/:title/records/:id/draft", (c) =>
  * with it: its key is free again, but its id and player code are never used for another.
  */
 gameContent.delete("/game-content/:title/records/:id/draft", (c) =>
-  handle(c, "editor", async ({ sql, title, userId }) => {
+  handle(c, "editor", async ({ sql, title, userId, role }) => {
     const id = c.req.param("id") ?? "";
     if (!UUID.test(id)) refuse(404, "not_found", "There is no such record.");
     const revision = Number(c.req.query("revision"));
     return sql.begin(async (tx) => {
-      const rows = await tx`SELECT r.first_live, d.revision::text AS revision
+      const rows =
+        await tx`SELECT r.first_live, r.type_id::text AS type, t.body AS type_body, d.revision::text AS revision
         FROM gc_records r JOIN gc_drafts d ON d.record_id = r.id
+        LEFT JOIN gc_types t ON t.title = r.title AND t.id = r.type_id
         WHERE r.title = ${title} AND r.id = ${id}::text::uuid AND r.discarded_at IS NULL FOR UPDATE OF r, d`;
       const row = rows[0];
       if (!row) return refuse(404, "not_found", "There is no such record.");
       if (Number(row["revision"]) !== revision) {
         return refuse(409, "stale", "Someone else changed this record. Load it again first.");
+      }
+      if (
+        typeFacts(String(row["type_body"]), String(row["type"]))?.preview &&
+        !allows(role, "manager")
+      ) {
+        refuse(409, "preview", PREVIEW);
       }
       if (row["first_live"] === null) {
         if ((await inCandidate(tx as unknown as Sql, id)).length > 0) {
@@ -427,6 +450,68 @@ gameContent.put("/game-content/:title/packs/:hash", (c) =>
   }),
 );
 
+/** PUT images/:hash: stores a PNG, JPEG or WebP image under the hash of its bytes. */
+gameContent.put("/game-content/:title/images/:hash", (c) =>
+  handle(c, "editor", async () => {
+    const hash = c.req.param("hash") ?? "";
+    if (!HASH.test(hash)) return invalid("The hash isn't valid.");
+    const tooLarge = () => refuse(413, "too_large", "The image is larger than 5 MB.");
+    if (Number(c.req.header("Content-Length") ?? 0) > IMAGE_MAX) tooLarge();
+    if ((await workerEnv.SPACE_BLOB.head(IMAGES + hash)) === null) {
+      const bytes = await c.req.arrayBuffer();
+      if (bytes.byteLength > IMAGE_MAX) tooLarge();
+      const type = imageType(new Uint8Array(bytes));
+      if (type === null) return invalid("Choose a PNG, JPEG or WebP image.");
+      try {
+        await workerEnv.SPACE_BLOB.put(IMAGES + hash, bytes, {
+          sha256: hash,
+          httpMetadata: { contentType: type },
+        });
+      } catch (err) {
+        console.error("game content image refused", hash, err);
+        return invalid("The image doesn't match its hash.");
+      }
+    }
+    return { hash };
+  }),
+);
+
+/** GET images/:hash: a stored image. */
+gameContent.get("/game-content/:title/images/:hash", (c) =>
+  handle(c, "viewer", async () => {
+    const hash = c.req.param("hash") ?? "";
+    const image = HASH.test(hash) ? await workerEnv.SPACE_BLOB.get(IMAGES + hash) : null;
+    if (image === null) return refuse(404, "not_found", "There is no such image.");
+    return new Response(image.body, {
+      headers: {
+        "Content-Type": image.httpMetadata?.contentType ?? "application/octet-stream",
+        "Cache-Control": "private, max-age=31536000, immutable",
+        "X-Content-Type-Options": "nosniff",
+      },
+    });
+  }),
+);
+
+/** Refuses a build whose packs or images aren't all stored. `images` is the list the compiler reported. */
+export async function needFiles(packs: readonly string[], images: unknown): Promise<void> {
+  if (!Array.isArray(images) || !images.every((i) => typeof i === "string" && HASH.test(i))) {
+    return invalid("images: not a valid list");
+  }
+  for (const pack of packs) {
+    if ((await workerEnv.SPACE_BLOB.head(packKey(pack))) === null) {
+      refuse(409, "missing_pack", "Upload the packs first.");
+    }
+  }
+  const missing = new Set(images as string[]);
+  let from: { cursor?: string } | null = {};
+  while (missing.size > 0 && from !== null) {
+    const page: R2Objects = await workerEnv.SPACE_BLOB.list({ prefix: IMAGES, ...from });
+    for (const object of page.objects) missing.delete(object.key.slice(IMAGES.length));
+    from = page.truncated ? { cursor: page.cursor } : null;
+  }
+  if (missing.size > 0) refuse(409, "missing_image", "An image isn't uploaded. Choose it again.");
+}
+
 /** POST dev-builds: registers a build pulled from drafts, so the game API knows its rules. */
 gameContent.post("/game-content/:title/dev-builds", (c) =>
   handle(c, "editor", async ({ sql, title, userId }) => {
@@ -442,11 +527,7 @@ gameContent.post("/game-content/:title/dev-builds", (c) =>
       return invalid("branch: enter a name");
     }
     const packs = [hash("server_pack"), hash("client_pack"), hash("rules_pack")];
-    for (const pack of packs) {
-      if ((await workerEnv.SPACE_BLOB.head(packKey(pack))) === null) {
-        refuse(409, "missing_pack", "Upload the packs first.");
-      }
-    }
+    await needFiles(packs, body["images"]);
     const rows =
       await sql`INSERT INTO gc_dev_builds (title, branch, content_hash, server_fingerprint, client_fingerprint,
         server_pack, client_pack, rules_pack, created_by)

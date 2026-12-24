@@ -21,6 +21,7 @@ import {
   invalid,
   jsonBody,
   keepCopy,
+  needFiles,
   PAGE,
   refuse,
   type Sql,
@@ -74,7 +75,7 @@ const HASHES = [
   "rules_pack",
 ] as const;
 
-/** Reads what the compiler reported, and checks that its packs were uploaded. */
+/** Reads what the compiler reported, and checks that its packs and images were uploaded. */
 async function compiledIn(body: Record<string, unknown>): Promise<Compiled> {
   const { class: change, reasons, compiler } = body;
   if (!isReleaseClass(change)) return invalid("class: must be text, data or game");
@@ -89,11 +90,7 @@ async function compiledIn(body: Record<string, unknown>): Promise<Compiled> {
     if (typeof value !== "string" || !HASH.test(value)) return invalid(`${name}: not a valid hash`);
     hashes[name] = value;
   }
-  for (const pack of [hashes.server_pack, hashes.client_pack, hashes.rules_pack]) {
-    if ((await workerEnv.SPACE_BLOB.head(packKey(pack))) === null) {
-      refuse(409, "missing_pack", "Upload the packs first.");
-    }
-  }
+  await needFiles([hashes.server_pack, hashes.client_pack, hashes.rules_pack], body["images"]);
   return { class: change, reasons: reasons.join("\n"), hashes, compiler };
 }
 

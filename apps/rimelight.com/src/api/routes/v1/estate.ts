@@ -1,6 +1,6 @@
 import { Hono } from "hono";
 import { and, eq, sql } from "drizzle-orm";
-import { getDb } from "#db";
+import { getPlayerDb } from "#db";
 import {
   titleEstateExpeditions,
   titleEstateFacilities,
@@ -34,7 +34,7 @@ import { playerExists, serverPlayerSchema } from "./server-player";
  * against its stored state, and stores the change in one transaction. It prices nothing itself. A player reads their estate here.
  * Every write carries a `requestId` and is recorded as one ledger batch under it, so a retry replays and never applies twice.
  */
-type Tx = Parameters<Parameters<ReturnType<typeof getDb>["transaction"]>[0]>[0];
+type Tx = Parameters<Parameters<ReturnType<typeof getPlayerDb>["transaction"]>[0]>[0];
 
 /** A change the estate refuses, such as a facility that is not one tier below the new level. Thrown inside a transaction, so nothing it wrote is kept. */
 class EstateRefusal extends Error {
@@ -363,7 +363,7 @@ estateRoutes.get("/titles/:title/estate", async (c) => {
   if (!isTitleSlug(title)) {
     return c.json({ error: "Not Found", message: t("api.message.unknown-title") }, 404);
   }
-  return c.json(await estateState(getDb(), c.var.user.id, title));
+  return c.json(await estateState(getPlayerDb(c.var.environment), c.var.user.id, title));
 });
 
 const stateSchema = type({ player: serverPlayerSchema });
@@ -376,7 +376,7 @@ estateServerRoutes.post("/titles/:title/estate/server/state", requireGameServer,
   }
   const body = await readBody(c.req, stateSchema);
   if (!body.ok) return c.json({ error: body.error, message: body.message }, 400);
-  const db = getDb();
+  const db = getPlayerDb(c.var.environment);
   if (!(await playerExists(db, body.data.player))) {
     return c.json({ error: "Conflict", message: t("api.message.player-unknown") }, 409);
   }
@@ -403,7 +403,7 @@ estateServerRoutes.post(
     }
 
     try {
-      const response = await getDb().transaction((tx) =>
+      const response = await getPlayerDb(c.var.environment).transaction((tx) =>
         applyEstateChange(
           tx,
           {
@@ -497,7 +497,7 @@ estateServerRoutes.post(
     }
 
     try {
-      const response = await getDb().transaction((tx) =>
+      const response = await getPlayerDb(c.var.environment).transaction((tx) =>
         applyEstateChange(
           tx,
           {
@@ -588,7 +588,7 @@ estateServerRoutes.post(
     const { expedition, refund, goldCurrency } = request;
 
     try {
-      const response = await getDb().transaction((tx) =>
+      const response = await getPlayerDb(c.var.environment).transaction((tx) =>
         applyEstateChange(
           tx,
           {
@@ -650,7 +650,7 @@ estateServerRoutes.post(
     const { expedition, rewardCurrency } = request;
 
     try {
-      const response = await getDb().transaction((tx) =>
+      const response = await getPlayerDb(c.var.environment).transaction((tx) =>
         applyEstateChange(
           tx,
           {

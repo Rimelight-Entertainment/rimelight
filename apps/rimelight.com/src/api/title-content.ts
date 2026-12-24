@@ -1,4 +1,4 @@
-import { getSql } from "#db";
+import { getSql, type GameEnvironment } from "#db";
 import {
   capsOfRules,
   packKey,
@@ -18,14 +18,15 @@ async function capsOfRelease(
   env: Env,
   title: TitleSlug,
   release: string,
+  environment: GameEnvironment,
 ): Promise<TitleCaps | null> {
-  const name = `${title}/${release}`;
+  const name = `${environment}/${title}/${release}`;
   const known = cache.get(name);
   if (known) return known;
   const wanted = releaseName(release);
   if (wanted === null) return null;
-  // Unreleased content is for the local copy only, until there is a test database for it.
-  const unreleased = env.GAME_CONTENT_DEV_BUILDS === "true";
+  // Unreleased content never touches live player state.
+  const unreleased = environment === "test";
   if ("dev" in wanted && !unreleased) return null;
   const sql = getSql();
   try {
@@ -56,9 +57,10 @@ export async function titleCaps(
   env: Env,
   title: TitleSlug,
   release: string | undefined,
+  environment: GameEnvironment,
 ): Promise<TitleCaps | null> {
   if (release === undefined) {
     return { currencies: currencyCapsFor(title), items: itemCapsFor(title) };
   }
-  return capsOfRelease(env, title, release);
+  return capsOfRelease(env, title, release, environment);
 }

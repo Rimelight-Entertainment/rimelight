@@ -1,12 +1,55 @@
 import type { TitleCaps } from "#space/game-content-logic.ts";
 import { createMiddleware } from "hono/factory";
 import { verifyAuth0Jwt } from "#auth/jwt";
-import { getDb } from "#db";
-import type { AppUser } from "#db/schema/users";
+import { getDb, getPlayerDb, hasEnvironment, type GameEnvironment } from "#db";
+import { users, type AppUser } from "#db/schema/users";
 import { ProvisionConflictError, provisionUser } from "./provision";
 import { t } from "@rimelight/i18n";
 
-export type ClientVariables = { jwtPayload: Record<string, any>; user: AppUser; caps: TitleCaps };
+export type EnvironmentVariables = { environment: GameEnvironment };
+export type ClientVariables = EnvironmentVariables & {
+  jwtPayload: Record<string, any>;
+  user: AppUser;
+  caps: TitleCaps;
+};
+
+/** The player roles that may use the test environment. */
+const TEST_ROLES = new Set(["tester", "staff", "admin", "owner"]);
+
+/**
+ * Reads the required `X-Game-Environment` header, `live` or `test`, of a game client or server. It picks the database that
+ * holds player state, so a caller that doesn't name one is refused rather than sent to a default.
+ */
+export const requireEnvironment = createMiddleware<{
+  Bindings: Env;
+  Variables: EnvironmentVariables;
+}>(async (c, next) => {
+  const environment = c.req.header("X-Game-Environment");
+  if ((environment !== "live" && environment !== "test") || !hasEnvironment(environment)) {
+    return c.json({ error: "Bad Request", message: t("api.message.unknown-environment") }, 400);
+  }
+  c.set("environment", environment);
+  return next();
+});
+
+/**
+ * Lets a tester in to the test environment and gives them a row there, with the same id as their live account and no
+ * personal data but the name.
+ */
+async function joinTest(user: AppUser): Promise<boolean> {
+  if (!TEST_ROLES.has(user.role)) return false;
+  await getPlayerDb("test")
+    .insert(users)
+    .values({
+      id: user.id,
+      auth0Id: `test|${user.id}`,
+      email: `${user.id}@test.invalid`,
+      name: user.name,
+      tag: user.tag,
+    })
+    .onConflictDoNothing();
+  return true;
+}
 
 export const requireClientToken = createMiddleware<{ Bindings: Env; Variables: ClientVariables }>(
   async (c, next) => {
@@ -50,6 +93,10 @@ export const requireClientToken = createMiddleware<{ Bindings: Env; Variables: C
         return c.json({ error: "Conflict", message: err.message }, 409);
       }
       throw err;
+    }
+
+    if (c.var.environment === "test" && !(await joinTest(c.var.user))) {
+      return c.json({ error: "Forbidden", message: t("api.message.testers-only") }, 403);
     }
 
     c.set("jwtPayload", payload);

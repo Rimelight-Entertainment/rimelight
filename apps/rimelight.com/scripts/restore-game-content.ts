@@ -1,12 +1,12 @@
 /**
- * Puts a full export made with `gtc backup` into an empty database: every table of it, then the packs through the site's API.
+ * Puts a full export made with `gtc backup` into an empty database: every table of it, then the packs and images through the site's API.
  * It refuses a database that already has content for the game.
  *
  * Usage: DATABASE_URL=<connection string> GTC_SERVER=<site> GTC_TOKEN=<Space session>
  *   vpx ./scripts/restore-game-content.ts <title-slug> <folder>
  */
-import { readdirSync, readFileSync } from "node:fs";
-import { basename, join } from "node:path";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import postgres from "postgres";
 
 const [title, folder] = process.argv.slice(2);
@@ -61,14 +61,20 @@ try {
   await sql.end();
 }
 
-const packs = readdirSync(join(folder, "packs"));
-for (const file of packs) {
-  const hash = basename(file, ".json");
-  const answer = await fetch(`${site}/v1/game-content/${title}/packs/${hash}`, {
-    method: "PUT",
-    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-    body: readFileSync(join(folder, "packs", file)),
-  });
-  if (!answer.ok) throw new Error(`pack ${hash}: ${answer.status} ${await answer.text()}`);
+/** Uploads every file of a folder under its hash, which is its name without the ending. */
+async function upload(kind: "packs" | "images"): Promise<void> {
+  const files = existsSync(join(folder!, kind)) ? readdirSync(join(folder!, kind)) : [];
+  for (const file of files) {
+    const hash = file.slice(0, file.indexOf("."));
+    const answer = await fetch(`${site}/v1/game-content/${title}/${kind}/${hash}`, {
+      method: "PUT",
+      headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/octet-stream" },
+      body: readFileSync(join(folder!, kind, file)),
+    });
+    if (!answer.ok) throw new Error(`${kind} ${hash}: ${answer.status} ${await answer.text()}`);
+  }
+  console.log(`${kind}: ${files.length}`);
 }
-console.log(`packs: ${packs.length}`);
+
+await upload("packs");
+await upload("images");

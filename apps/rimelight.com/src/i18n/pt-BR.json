@@ -1243,6 +1243,8 @@
       "credentials-required": "São obrigatórios o usuário ou e-mail e a senha.",
       "refresh-token-required": "O token de atualização é obrigatório.",
       "unknown-title": "Título desconhecido.",
+      "unknown-environment": "Esta versão do jogo não indica um ambiente que este servidor tenha.",
+      "testers-only": "Só testadores podem usar o ambiente de testes.",
       "unknown-release": "Esta versão do jogo usa conteúdo que o servidor não conhece. Atualize o jogo.",
       "body-too-large": "O corpo excede 16 KB.",
       "body-must-be-json": "O corpo deve ser JSON.",

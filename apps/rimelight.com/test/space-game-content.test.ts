@@ -5,6 +5,7 @@ import {
   capsOfRules,
   contentRole,
   identityOf,
+  imageType,
   nextVersion,
   releaseName,
   sha256Hex,
@@ -19,6 +20,16 @@ describe("game content", () => {
     expect(await bodyProblem(body, await hashOf(body))).toBeNull();
     expect(await bodyProblem(`${body} `, await hashOf(body))).toMatch(/hash/);
     expect(await bodyProblem(undefined, "")).toMatch(/missing/);
+  });
+
+  it("knows a picture by its bytes, not its name", () => {
+    const bytes = (text: string) => Uint8Array.from(text, (char) => char.charCodeAt(0));
+    expect(imageType(bytes("\x89PNG\r\n\x1a\n...."))).toBe("image/png");
+    expect(imageType(bytes("\xff\xd8\xff\xe0"))).toBe("image/jpeg");
+    expect(imageType(bytes("RIFF1234WEBPVP8 "))).toBe("image/webp");
+    expect(imageType(bytes("RIFF1234WAVE"))).toBeNull();
+    expect(imageType(bytes("<svg onload=alert(1)>"))).toBeNull();
+    expect(imageType(new Uint8Array())).toBeNull();
   });
 
   it("reads who a record claims to be", () => {
@@ -40,6 +51,13 @@ describe("game content", () => {
       name: "Fruit",
       key: "fruit",
       codes: { from: 1, to: 9 },
+      preview: false,
+    });
+    expect(typeFacts('{"id":"a","name":"Gate","class":"variant"}', "a")).toEqual({
+      name: "Gate",
+      key: "",
+      codes: null,
+      preview: false,
     });
     expect(typeFacts(JSON.stringify(type), "b")).toBeNull();
     expect(typeFacts(JSON.stringify({ ...type, codes: { from: "1" } }), "a")).toBeNull();
