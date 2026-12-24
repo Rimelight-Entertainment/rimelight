@@ -11,6 +11,7 @@ import { titleRules } from "#api/title-content";
 import { titleProficiencies } from "#db/schema/title-proficiencies";
 import { heroExperienceFor } from "#api/title-heroes";
 import { titleHeroes } from "#db/schema/title-heroes";
+import { contentRoutes } from "./content";
 import { estateRoutes } from "./estate";
 import { mailRoutes } from "./mail";
 import { uuidSchema } from "./server-player";
@@ -52,6 +53,9 @@ v1.get("/profile", (c) => {
     created_at: user.createdAt,
   });
 });
+
+// A client asks these for its release, so they come before the check of the release it names.
+v1.route("/", contentRoutes);
 
 v1.use("/titles/:title/*", async (c, next) => {
   const title = c.req.param("title");

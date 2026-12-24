@@ -13,6 +13,8 @@ import {
 
 export type GameServerVariables = EnvironmentVariables & {
   gameServerId: string;
+  /** Its name, the test slot it plays, and the hash of its secret. */
+  gameServer: { label: string; slot: string | null; secretHash: string };
   rules: TitleRules;
   /** The release the game server plays by, as it named it. */
   release: string | null;
@@ -35,7 +37,12 @@ export const requireGameServer = createMiddleware<{
   if (!credential) return unauthorized();
 
   const [row] = await getPlayerDb(c.var.environment)
-    .select({ id: gameServerCredentials.id, secretHash: gameServerCredentials.secretHash })
+    .select({
+      id: gameServerCredentials.id,
+      label: gameServerCredentials.label,
+      slot: gameServerCredentials.slot,
+      secretHash: gameServerCredentials.secretHash,
+    })
     .from(gameServerCredentials)
     .where(
       and(
@@ -50,5 +57,6 @@ export const requireGameServer = createMiddleware<{
   }
 
   c.set("gameServerId", row.id);
+  c.set("gameServer", { label: row.label, slot: row.slot, secretHash: row.secretHash });
   return next();
 });

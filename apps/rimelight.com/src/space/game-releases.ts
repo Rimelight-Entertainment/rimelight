@@ -13,6 +13,7 @@ import {
   isSlot,
   nextVersion,
   packKey,
+  releaseName,
   type ReleaseClass,
   type Right,
   type Slot,
@@ -31,9 +32,12 @@ import {
   type Sql,
   UUID,
 } from "./game-content.ts";
+import { gameServers } from "./game-servers.ts";
 import { lock, showRelease, writePublic } from "./game-public.ts";
 
 const RECORDS_MAX = 5000;
+/** The longest time a server can be given to finish, in minutes. */
+const FINISH_MAX = 24 * 60;
 
 const gameReleases = new Hono();
 
@@ -51,6 +55,15 @@ async function liveRelease(tx: Sql, title: string): Promise<Live | null> {
     position: Number(row["position"]),
     typesHash: String(row["types_hash"]),
   };
+}
+
+/** Tells the running game servers that a channel may hold another release. A failure only delays them until they restart. */
+async function tellServers(title: string): Promise<void> {
+  try {
+    await gameServers(workerEnv.GAME_SERVERS, title).moved();
+  } catch (err) {
+    console.error("game servers not told", title, err);
+  }
 }
 
 /** Puts a release in a channel. */
@@ -412,6 +425,7 @@ gameReleases.post("/game-content/:title/releases", (c) =>
       await carryOver(tx, call, live, next.id);
       return next;
     });
+    await tellServers(title);
     await keepCopy(title, `releases/${made.release}`, {
       ...made,
       ...compiled,
@@ -529,6 +543,7 @@ const step = (
         return run(tx, call, { ...(row as unknown as Row), id }, body);
       });
       await after?.(call);
+      if (path !== "approve") await tellServers(call.title);
       return answer;
     }),
   );
@@ -661,6 +676,8 @@ const EXPORTS: Record<
     sql`SELECT to_jsonb(t) AS row FROM gc_records t WHERE title = ${title} ORDER BY created_at, id LIMIT ${PAGE} OFFSET ${skip}`,
   gc_types: (sql, title, skip) =>
     sql`SELECT to_jsonb(t) AS row FROM gc_types t WHERE title = ${title} ORDER BY id LIMIT ${PAGE} OFFSET ${skip}`,
+  gc_game_builds: (sql, title, skip) =>
+    sql`SELECT to_jsonb(t) AS row FROM gc_game_builds t WHERE title = ${title} ORDER BY id LIMIT ${PAGE} OFFSET ${skip}`,
   gc_dev_builds: (sql, title, skip) =>
     sql`SELECT to_jsonb(t) AS row FROM gc_dev_builds t WHERE title = ${title} ORDER BY id LIMIT ${PAGE} OFFSET ${skip}`,
 };
@@ -697,6 +714,62 @@ gameReleases.post("/game-content/:title/backups", (c) =>
     const rows =
       await sql`INSERT INTO gc_backups (title, created_by) VALUES (${title}, ${userId}::text::uuid) RETURNING created_at`;
     return { at: rows[0]!["created_at"] };
+  }),
+);
+
+/** GET servers: the running game servers and the release each one plays, and the newest registered builds. */
+gameReleases.get("/game-content/:title/servers", (c) =>
+  handle(c, "read", async ({ sql, title, rights }) => ({
+    can_finish: rights.has("release"),
+    servers: await gameServers(workerEnv.GAME_SERVERS, title).list(),
+    builds: await sql`SELECT b.release, b.created_at, e.name AS created_by FROM gc_game_builds b
+      LEFT JOIN employees e ON e.id = b.created_by WHERE b.title = ${title} ORDER BY b.id DESC LIMIT 20`,
+  })),
+);
+
+/**
+ * POST servers/:id/finish: body { minutes }. The server lets nobody else in, tells its players, and stops when it is empty or
+ * the time is up. Whatever runs it starts it again, and it then picks the newest release.
+ */
+gameReleases.post("/game-content/:title/servers/:id/finish", (c) =>
+  handle(c, "release", async ({ title }) => {
+    const { minutes } = await jsonBody(c);
+    if (!Number.isInteger(minutes) || Number(minutes) < 0 || Number(minutes) > FINISH_MAX) {
+      return invalid(`minutes: must be a whole number up to ${FINISH_MAX}`);
+    }
+    const by = Date.now() + Number(minutes) * 60_000;
+    const known = await gameServers(workerEnv.GAME_SERVERS, title).finish(
+      c.req.param("id") ?? "",
+      by,
+    );
+    if (!known) refuse(404, "not_found", "That server isn't running any more.");
+    return { finish_by: by };
+  }),
+);
+
+/** POST builds: body { release, server_fingerprint, client_fingerprint }. Lets a build made with a release play on live. */
+gameReleases.post("/game-content/:title/builds", (c) =>
+  handle(c, "release", async ({ sql, title, userId }) => {
+    const body = await jsonBody(c);
+    const name = releaseName(String(body["release"]));
+    if (name === null || "dev" in name) {
+      return invalid("release: a build can only be registered with a release or a candidate");
+    }
+    const { server_fingerprint: server, client_fingerprint: client } = body;
+    if (typeof server !== "string" || typeof client !== "string") {
+      return invalid("fingerprint: missing");
+    }
+    const rows =
+      await sql`SELECT server_fingerprint = ${server} AND client_fingerprint = ${client} AS fits FROM gc_releases
+      WHERE title = ${title} AND version = ${name.version} AND status IN ('approved', 'live')
+        AND (rc = ${name.rc}::int OR (${name.rc}::int IS NULL AND status = 'live'))`;
+    if (!rows[0]) refuse(409, "not_approved", "Approve the release first.");
+    if (rows[0]!["fits"] !== true) {
+      refuse(409, "other_code", "The game's code was made for other types than the release.");
+    }
+    await sql`INSERT INTO gc_game_builds (title, release, server_fingerprint, client_fingerprint, created_by)
+      VALUES (${title}, ${String(body["release"])}, ${server}, ${client}, ${userId}::text::uuid) ON CONFLICT DO NOTHING`;
+    return { release: body["release"] };
   }),
 );
 

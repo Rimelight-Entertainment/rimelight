@@ -121,6 +121,24 @@ export const gcDevBuilds = pgTable(
   (t) => [index("gc_dev_builds_title_branch_idx").on(t.title, t.branch, t.id)],
 );
 
+/** Game builds that were registered with `gtc build register`. Only these can play on live. */
+export const gcGameBuilds = pgTable(
+  "gc_game_builds",
+  {
+    id: bigserial("id", { mode: "number" }).primaryKey(),
+    title: text("title").notNull(),
+    /** The release or approved candidate in its lock file. */
+    release: text("release").notNull(),
+    serverFingerprint: text("server_fingerprint").notNull(),
+    clientFingerprint: text("client_fingerprint").notNull(),
+    createdBy: uuid("created_by").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    unique("gc_game_builds_key").on(t.title, t.release, t.serverFingerprint, t.clientFingerprint),
+  ],
+);
+
 /** Contents that are or were in a release or a candidate, and older texts of pages. A row never changes. */
 export const gcRevisions = pgTable(
   "gc_revisions",

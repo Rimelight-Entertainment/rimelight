@@ -4,6 +4,7 @@ import { titleRules } from "#api/title-content";
 import { isTitleSlug } from "#api/titles";
 import type { GameServerVariables } from "./v1/game-server-auth";
 import { requireEnvironment } from "./v1/middleware";
+import { contentServerRoutes } from "./v1/content";
 import { estateServerRoutes } from "./v1/estate";
 import { ledgerServerRoutes } from "./v1/ledger";
 import { mailServerRoutes } from "./v1/mail";
@@ -15,6 +16,9 @@ import { mailServerRoutes } from "./v1/mail";
 const serverV1 = new Hono<{ Bindings: Env; Variables: GameServerVariables }>();
 
 serverV1.use("*", requireEnvironment);
+
+// A starting server asks these for its release, so they come before the check of the release it names.
+serverV1.route("/", contentServerRoutes);
 
 serverV1.use("/titles/:title/*", async (c, next) => {
   const title = c.req.param("title");

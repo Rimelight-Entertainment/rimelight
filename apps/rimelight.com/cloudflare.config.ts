@@ -30,6 +30,8 @@ export default defineConfig({
       MailEventsDO: workerExports.durableObject({ storage: "sqlite" }),
       // Single-use tickets for the mail events socket (live-ticket.ts, mail-tickets.ts).
       MailTicketRoom: workerExports.durableObject({ storage: "sqlite" }),
+      // The running game servers, one object per title (game-servers.ts).
+      GameServerRoom: workerExports.durableObject({ storage: "sqlite" }),
       // Drive: one DriveDO per drive (metadata in SQLite; the bytes are in R2). See @rimelight/drive.
       DriveDO: workerExports.durableObject({ storage: "sqlite" }),
     },
@@ -100,6 +102,10 @@ export default defineConfig({
       MAIL_TICKETS: bindings.durableObject({
         worker: "rimelight-dot-com",
         exportName: "MailTicketRoom",
+      }),
+      GAME_SERVERS: bindings.durableObject({
+        worker: "rimelight-dot-com",
+        exportName: "GameServerRoom",
       }),
       // Drive: the DO per drive, and the private bucket (the drive keeps its objects under drive/ and drive-thumbs/).
       DRIVE_DO: bindings.durableObject({

@@ -266,6 +266,19 @@ export function nextVersion(live: string | null, change: ReleaseClass, major = f
   return change === "game" ? `${a}.${Number(b) + 1}.0` : `${a}.${b}.${Number(c) + 1}`;
 }
 
+/**
+ * Whether a build is older than the last release that needed a new one. `build` is the release in its lock file. A build made
+ * from a candidate counts as that version, because it stays valid when the candidate is made again.
+ */
+export function isOutdated(build: string, lastGameUpdate: string | null): boolean {
+  const name = releaseName(build);
+  if (name === null || "dev" in name || lastGameUpdate === null) return false;
+  const last = lastGameUpdate.split(".").map(Number);
+  const own = name.version.split(".").map(Number);
+  const differs = own.findIndex((part, i) => part !== last[i]);
+  return differs >= 0 && own[differs]! < last[differs]!;
+}
+
 export type ReleaseName = { dev: string } | { version: string; rc: number | null };
 
 /** Reads a release name: `dev-12`, `0.4.0` or `0.4.0-rc.2`. */

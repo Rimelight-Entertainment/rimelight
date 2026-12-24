@@ -9,6 +9,8 @@ export const gameServerCredentials = pgTable("game_server_credentials", {
   id: uuid("id").defaultRandom().notNull().primaryKey(),
   title: text("title").notNull(),
   label: text("label").notNull(),
+  /** The test slot whose releases the server plays, hotfix or next. Empty for a live server. */
+  slot: text("slot"),
   secretHash: text("secret_hash").notNull(),
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
   revokedAt: timestamp("revoked_at", { withTimezone: true }),

@@ -85,6 +85,27 @@ describe("server routes", () => {
     expect(await res.json()).toMatchObject({ error: "Conflict" });
   });
 
+  it("give a release or a pack only to a game server, whatever release the caller names", async () => {
+    const headers = { "content-type": "application/json", "X-Game-Environment": "live" };
+    const start = (more: Record<string, string>, body: unknown) =>
+      serverV1.request(
+        "/titles/grand-tale/content/servers",
+        { method: "POST", headers: { ...headers, ...more }, body: JSON.stringify(body) },
+        {} as Env,
+      );
+    db.current = fakeDb([]);
+    expect((await start({ "X-Content-Release": "dev-1" }, {})).status).toBe(401);
+    const pack = await serverV1.request(
+      `/titles/grand-tale/content/packs/${"a".repeat(64)}`,
+      { headers },
+      {} as Env,
+    );
+    expect(pack.status).toBe(401);
+    db.current = fakeDb([[credentialRow]]);
+    const credential = { "X-Game-Server": `${GAME_SERVER_ID}.${SECRET}` };
+    expect((await start(credential, { build: "0.1.0" })).status).toBe(400);
+  });
+
   it("refuse a body that does not name a player with 400, not 401", async () => {
     db.current = fakeDb([[credentialRow]]);
     const { player: _player, ...withoutPlayer } = validBody;
