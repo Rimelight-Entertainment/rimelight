@@ -605,7 +605,32 @@ gameContent.post("/game-content/:title/dev-builds", (c) =>
       VALUES (${title}, ${branch}, ${hash("content_hash")}, ${hash("server_fingerprint")}, ${hash("client_fingerprint")},
         ${packs[0]!}, ${packs[1]!}, ${packs[2]!}, ${userId}::text::uuid)
       RETURNING id::text AS id`;
+    // The dev channel and each branch use their newest build. The ones before it are kept for a week.
+    await sql`DELETE FROM gc_dev_builds d WHERE title = ${title} AND created_at < now() - interval '7 days'
+      AND EXISTS (SELECT 1 FROM gc_dev_builds n WHERE n.title = d.title AND n.branch IS NOT DISTINCT FROM d.branch
+        AND n.id > d.id)`;
     return { release: `dev-${String(rows[0]!["id"])}` };
+  }),
+);
+
+/** GET pins: the build each Git branch uses. */
+gameContent.get("/game-content/:title/pins", (c) =>
+  handle(c, "read", async ({ sql, title }) => ({
+    pins: await sql`SELECT DISTINCT ON (d.branch) d.branch, 'dev-' || d.id AS release, d.created_at,
+        e.name AS created_by
+      FROM gc_dev_builds d LEFT JOIN employees e ON e.id = d.created_by
+      WHERE d.title = ${title} AND d.branch IS NOT NULL ORDER BY d.branch, d.id DESC`,
+  })),
+);
+
+/** DELETE pins?branch=: forgets the builds of a branch that is gone. The game API then refuses them. */
+gameContent.delete("/game-content/:title/pins", (c) =>
+  handle(c, "edit", async ({ sql, title }) => {
+    const branch = c.req.query("branch") ?? "";
+    const gone =
+      await sql`DELETE FROM gc_dev_builds WHERE title = ${title} AND branch = ${branch} RETURNING id`;
+    if (gone.length === 0) refuse(404, "not_found", "That branch has no build.");
+    return { removed: gone.length };
   }),
 );
 
