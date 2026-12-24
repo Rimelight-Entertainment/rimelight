@@ -1,7 +1,7 @@
 export * from "./employees.ts";
 export * from "./users.ts";
 export * from "./auth/index.ts";
-export * from "@rimelight/cms/schema";
+export * from "./content.ts";
 export * from "./projects/index.ts";
 export * from "./title-settings.ts";
 export * from "./title-presets.ts";
@@ -14,3 +14,4 @@ export * from "./title-estate.ts";
 export * from "./title-ledger.ts";
 export * from "./title-mail.ts";
 export * from "./game-server-credentials.ts";
+export * from "./game-content.ts";
