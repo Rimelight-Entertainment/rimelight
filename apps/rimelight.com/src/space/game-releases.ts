@@ -324,8 +324,14 @@ gameReleases.get("/game-content/:title/releases", (c) =>
       await sql`SELECT 'dev-' || d.id AS release, d.created_at, e.name AS created_by FROM gc_dev_builds d
       LEFT JOIN employees e ON e.id = d.created_by WHERE d.title = ${title} AND d.branch IS NULL
       ORDER BY d.id DESC LIMIT 1`;
+    const now = await openMaintenance(sql, title);
     return {
       live,
+      maintenance: now && {
+        release: now.releaseId,
+        switched: now.switched,
+        minutes_left: Math.max(0, Math.ceil((now.finishBy - Date.now()) / 60_000)),
+      },
       hotfix: held("hotfix"),
       next: held("next"),
       dev: dev[0] ?? null,
@@ -911,27 +917,16 @@ gameReleases.post("/game-content/:title/blocks/:id/lift", (c) =>
   }),
 );
 
-/** GET emergency: the maintenance that is going on, the blocks, and the release each running server plays. */
-gameReleases.get("/game-content/:title/emergency", (c) =>
-  handle(c, "read", async ({ sql, title, rights }) => {
-    const maintenance =
-      await sql`SELECT now(), m.release_id::int AS release, g.version, m.finish_by, m.started_at,
-        m.switched_at, e.name AS started_by
-      FROM gc_maintenance m LEFT JOIN gc_releases g ON g.id = m.release_id LEFT JOIN employees e ON e.id = m.started_by
-      WHERE m.title = ${title} AND m.ended_at IS NULL`;
-    const blocks =
-      await sql`SELECT now(), k.id::int AS id, g.version AS release, r.key AS record, k.reason,
-        k.created_at, e.name AS created_by
+/** GET blocks: the blocks that still hold, newest first. */
+gameReleases.get("/game-content/:title/blocks", (c) =>
+  handle(c, "read", async ({ sql, title }) => ({
+    blocks:
+      await sql`SELECT now(), k.id::int AS id, g.version AS release, r.key AS record, k.reason, k.created_at,
+        e.name AS created_by
       FROM gc_blocks k LEFT JOIN gc_releases g ON g.id = k.release_id LEFT JOIN gc_records r ON r.id = k.record_id
       LEFT JOIN employees e ON e.id = k.created_by
-      WHERE k.title = ${title} AND k.lifted_at IS NULL ORDER BY k.id DESC`;
-    return {
-      can_act: rights.has("release"),
-      maintenance: maintenance[0] ?? null,
-      blocks,
-      servers: await gameServers(workerEnv.GAME_SERVERS, title).list(),
-    };
-  }),
+      WHERE k.title = ${title} AND k.lifted_at IS NULL ORDER BY k.id DESC`,
+  })),
 );
 
 /**
