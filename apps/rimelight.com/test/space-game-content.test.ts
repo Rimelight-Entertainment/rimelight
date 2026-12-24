@@ -5,13 +5,15 @@ import {
   identityOf,
   imageType,
   nextVersion,
+  notesIn,
   releaseName,
   rightsOf,
+  rulesOfPack,
+  searchQuery,
   sha256Hex,
   typeFacts,
   withHidden,
   withoutHidden,
-  rulesOfPack,
 } from "../src/space/game-content-logic.ts";
 import {
   canonicalJson,
@@ -383,5 +385,24 @@ describe("the text of a game page", () => {
     expect(c).toEqual({ id: c!["id"], type: "ParagraphBlock", props: {} });
     expect(() => pageText("text")).toThrow(/list of blocks/);
     expect(() => pageText([{ props: {} }])).toThrow(/type/);
+  });
+});
+
+describe("the wiki", () => {
+  it("reads patch notes", () => {
+    const id = "00000000-0000-4000-8000-000000000001";
+    expect(notesIn({ text: { en: " Hi ", es: " " }, leave_out: [id, id] })).toEqual({
+      text: { en: "Hi" },
+      leave_out: [id],
+    });
+    expect(notesIn({ text: { english: "Hi" }, leave_out: [] })).toBeTypeOf("string");
+    expect(notesIn({ text: {}, leave_out: ["apple"] })).toBeTypeOf("string");
+  });
+
+  it("searches without accents, and by the start of the last word", () => {
+    expect(searchQuery("Poção de Vid")).toBe("'pocao' & 'de' & 'vid':*");
+    // Nothing a person types is read as an operator.
+    expect(searchQuery("a' | !b:*")).toBe("'a' & 'b':*");
+    expect(searchQuery(" ?! ")).toBeNull();
   });
 });

@@ -390,3 +390,46 @@ export function withHidden(stored: string, given: string, hidden: Hidden): strin
   }
   return canonicalJson(now);
 }
+
+/** What people wrote for the patch notes of a release. */
+export type ReleaseNotes = { text?: Record<string, string>; leave_out?: string[] };
+
+const LANGUAGE = /^[a-z]{2}(-[A-Z]{2})?$/;
+const ID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
+
+/** Reads patch notes. Says what is wrong with them otherwise. */
+export function notesIn(value: Json): ReleaseNotes | string {
+  const { text, leave_out: out } = value;
+  if (!isObject(text)) return "text: must be a text for each language";
+  const texts: Record<string, string> = {};
+  for (const [language, words] of Object.entries(text)) {
+    if (!LANGUAGE.test(language) || typeof words !== "string" || words.length > 10_000) {
+      return "text: must be a text for each language, of 10,000 characters at most";
+    }
+    if (words.trim() !== "") texts[language] = words.trim();
+  }
+  if (!Array.isArray(out) || !out.every((id) => typeof id === "string" && ID.test(id))) {
+    return "leave_out: must be a list of records";
+  }
+  return { text: texts, leave_out: [...new Set(out as string[])].sort() };
+}
+
+/** A text as the wiki's search compares it: in lower case and without accents. */
+export const searchable = (text: string): string =>
+  text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+
+/** What to look for, as Postgres reads it: every word, and the last one may be unfinished. Null without words. */
+export function searchQuery(text: string): string | null {
+  const words = searchable(text.slice(0, 200)).match(/[\p{L}\p{N}]+/gu) ?? [];
+  if (words.length === 0) return null;
+  const query = words.slice(0, 10).map((word) => `'${word}'`);
+  return `${query.join(" & ")}:*`;
+}
+
+/** What staff can make of a suggestion. A release makes an accepted one `released`. */
+export const SUGGESTION_STEPS: Record<string, readonly string[]> = {
+  new: ["in_review", "accepted", "declined"],
+  in_review: ["new", "accepted", "declined"],
+  accepted: ["in_review", "declined"],
+  declined: ["in_review"],
+};

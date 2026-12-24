@@ -138,6 +138,8 @@ describe("relative locale urls", () => {
 
   it("preserves query strings and hashes", () => {
     expect(getLocaleUrl("/about?page=2#top")).toBe("/en/about?page=2#top");
+    expect(getLocaleUrl("/changes/0.1.1")).toBe("/en/changes/0.1.1");
+    expect(getLocaleUrl("/files/song.mp3")).toBe("/files/song.mp3");
   });
 
   it("handles root paths", () => {

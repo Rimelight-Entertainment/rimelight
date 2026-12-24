@@ -52,54 +52,12 @@ export const AppHeader: Component<AppHeaderProps> = (props) => {
         href: getLocaleUrl("/franchises/grand-tale/wiki"),
       },
       {
-        label: t("app.header.link-groups.center.grand-tale.main.guides"),
-        href: getLocaleUrl("/franchises/grand-tale/guides"),
-      },
-      {
         label: t("app.header.link-groups.center.grand-tale.main.forums"),
         href: getLocaleUrl("/franchises/grand-tale/forums"),
       },
       {
         label: t("app.header.link-groups.center.grand-tale.main.leaderboards"),
         href: getLocaleUrl("/franchises/grand-tale/leaderboards"),
-      },
-    ],
-  });
-
-  const grandTaleSeriesLinkGroup = (): RLLinkGroupProps => ({
-    label: t("app.header.link-groups.center.grand-tale.series.title"),
-    links: [
-      {
-        label: t("app.header.link-groups.center.grand-tale.series.children-of-the-light"),
-        href: getLocaleUrl("/franchises/grand-tale/wiki/series/children-of-the-light"),
-      },
-      {
-        label: t("app.header.link-groups.center.grand-tale.series.grand-academy"),
-        href: getLocaleUrl("/franchises/grand-tale/wiki/series/grand-academy"),
-      },
-      {
-        label: t("app.header.link-groups.center.grand-tale.series.goldy-adventures"),
-        href: getLocaleUrl("/franchises/grand-tale/wiki/series/goldy-adventures"),
-      },
-    ],
-  });
-
-  const grandTaleBooksLinkGroup = (): RLLinkGroupProps => ({
-    label: t("app.header.link-groups.center.grand-tale.books.title"),
-    links: [
-      {
-        label: t("app.header.link-groups.center.grand-tale.books.the-first-tale"),
-        href: getLocaleUrl("/franchises/grand-tale/wiki/books/the-first-tale"),
-      },
-    ],
-  });
-
-  const grandTaleComicsLinkGroup = (): RLLinkGroupProps => ({
-    label: t("app.header.link-groups.center.grand-tale.comics.title"),
-    links: [
-      {
-        label: t("app.header.link-groups.center.grand-tale.comics.ori-friends"),
-        href: getLocaleUrl("/franchises/grand-tale/wiki/comics/ori-and-friends"),
       },
     ],
   });
@@ -692,11 +650,7 @@ export const AppHeader: Component<AppHeaderProps> = (props) => {
           <div class="flex flex-col gap-sm flex-2">
             <div class="grid grid-cols-2 gap-xl gap-y-4">
               <RLLinkGroup {...grandTaleLinkGroup()} ui={{ title: "!text-primary-500" }} />
-              <div class="flex flex-col gap-lg">
-                <RLLinkGroup {...grandTaleSeriesLinkGroup()} ui={{ title: "!text-primary-500" }} />
-                <RLLinkGroup {...grandTaleBooksLinkGroup()} ui={{ title: "!text-primary-500" }} />
-                <RLLinkGroup {...grandTaleComicsLinkGroup()} ui={{ title: "!text-primary-500" }} />
-              </div>
+              <div class="flex flex-col gap-lg"></div>
             </div>
           </div>
         </div>
@@ -793,14 +747,7 @@ export const AppHeader: Component<AppHeaderProps> = (props) => {
   const leftMobileSlots = {
     "grand-tale": mobilePanel(
       "https://cdn.rimelight.com/images/placeholder_header_grand-tale.webp",
-      [
-        grandTaleLinkGroup,
-        grandTaleSeriesLinkGroup,
-        grandTaleBooksLinkGroup,
-        grandTaleComicsLinkGroup,
-        grandTaleResourcesGroup,
-        grandTaleSocialsGroup,
-      ],
+      [grandTaleLinkGroup, grandTaleResourcesGroup, grandTaleSocialsGroup],
     ),
     community: mobilePanel("https://cdn.rimelight.com/images/placeholder_header_community.webp", [
       commForumsGroup,

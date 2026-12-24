@@ -1,0 +1,1172 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "9605653d-e6d1-41bf-9217-bd8bf777c6a2",
+  "prevIds": ["0a993afe-fd1a-4696-b73e-589020207ac5"],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "gc_public"],
+      "writes": [
+        "s|tbl|public.gc_public",
+        "n|tbl|public.gc_public",
+        "e|tbl|public.gc_public",
+        "n|rel|public.gc_public",
+        "n|type|public.gc_public",
+        "n|rel|public.gc_public_pkey"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "gc_public_changes"],
+      "writes": [
+        "s|tbl|public.gc_public_changes",
+        "n|tbl|public.gc_public_changes",
+        "e|tbl|public.gc_public_changes",
+        "n|rel|public.gc_public_changes",
+        "n|type|public.gc_public_changes",
+        "n|rel|public.gc_public_changes_pkey"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "gc_public_files"],
+      "writes": [
+        "s|tbl|public.gc_public_files",
+        "n|tbl|public.gc_public_files",
+        "e|tbl|public.gc_public_files",
+        "n|rel|public.gc_public_files",
+        "n|type|public.gc_public_files",
+        "n|rel|public.gc_public_files_pkey"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "gc_redirects"],
+      "writes": [
+        "s|tbl|public.gc_redirects",
+        "n|tbl|public.gc_redirects",
+        "e|tbl|public.gc_redirects",
+        "n|rel|public.gc_redirects",
+        "n|type|public.gc_redirects",
+        "n|rel|public.gc_redirects_pkey"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "gc_suggestions"],
+      "writes": [
+        "s|tbl|public.gc_suggestions",
+        "n|tbl|public.gc_suggestions",
+        "e|tbl|public.gc_suggestions",
+        "n|rel|public.gc_suggestions",
+        "n|type|public.gc_suggestions",
+        "n|rel|public.gc_suggestions_pkey"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": ["column", "public", "gc_releases", "notes"],
+      "writes": [
+        "s|col|public.gc_releases.notes",
+        "n|col|public.gc_releases.notes",
+        "e|col|public.gc_releases.notes"
+      ],
+      "reads": ["n|tbl|public.gc_releases", "n|sch|public"]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "public", "gc_public_files", "gc_public_files_search_idx"],
+      "writes": [
+        "s|idx|public.gc_public_files_search_idx",
+        "n|idx|public.gc_public_files_search_idx",
+        "e|idx|public.gc_public_files_search_idx",
+        "n|rel|public.gc_public_files_search_idx"
+      ],
+      "reads": [
+        "n|tbl|public.gc_public_files",
+        "n|sch|public",
+        "n|col|public.gc_public_files.search"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "public", "gc_public_files", "gc_public_files_live_idx"],
+      "writes": [
+        "s|idx|public.gc_public_files_live_idx",
+        "n|idx|public.gc_public_files_live_idx",
+        "e|idx|public.gc_public_files_live_idx",
+        "n|rel|public.gc_public_files_live_idx"
+      ],
+      "reads": [
+        "n|tbl|public.gc_public_files",
+        "n|sch|public",
+        "n|col|public.gc_public_files.title",
+        "n|col|public.gc_public_files.record_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "public", "gc_suggestions", "gc_suggestions_title_status_idx"],
+      "writes": [
+        "s|idx|public.gc_suggestions_title_status_idx",
+        "n|idx|public.gc_suggestions_title_status_idx",
+        "e|idx|public.gc_suggestions_title_status_idx",
+        "n|rel|public.gc_suggestions_title_status_idx"
+      ],
+      "reads": [
+        "n|tbl|public.gc_suggestions",
+        "n|sch|public",
+        "n|col|public.gc_suggestions.title",
+        "n|col|public.gc_suggestions.status",
+        "n|col|public.gc_suggestions.created_at"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "public", "gc_suggestions", "gc_suggestions_user_idx"],
+      "writes": [
+        "s|idx|public.gc_suggestions_user_idx",
+        "n|idx|public.gc_suggestions_user_idx",
+        "e|idx|public.gc_suggestions_user_idx",
+        "n|rel|public.gc_suggestions_user_idx"
+      ],
+      "reads": [
+        "n|tbl|public.gc_suggestions",
+        "n|sch|public",
+        "n|col|public.gc_suggestions.user_id",
+        "n|col|public.gc_suggestions.created_at"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "gc_public"],
+      "writes": [
+        "s|fk|public.gc_public.gc_public_release_id_gc_releases_id_fkey",
+        "n|fk|public.gc_public.gc_public_release_id_gc_releases_id_fkey",
+        "e|fk|public.gc_public.gc_public_release_id_gc_releases_id_fkey",
+        "n|con|public.gc_public.gc_public_release_id_gc_releases_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.gc_public",
+        "n|sch|public",
+        "n|tbl|public.gc_releases",
+        "n|sch|public",
+        "n|col|public.gc_public.release_id",
+        "n|col|public.gc_releases.id",
+        "e|uniqueness|public.gc_releases.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "gc_public_changes"],
+      "writes": [
+        "s|fk|public.gc_public_changes.gc_public_changes_release_id_gc_releases_id_fkey",
+        "n|fk|public.gc_public_changes.gc_public_changes_release_id_gc_releases_id_fkey",
+        "e|fk|public.gc_public_changes.gc_public_changes_release_id_gc_releases_id_fkey",
+        "n|con|public.gc_public_changes.gc_public_changes_release_id_gc_releases_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.gc_public_changes",
+        "n|sch|public",
+        "n|tbl|public.gc_releases",
+        "n|sch|public",
+        "n|col|public.gc_public_changes.release_id",
+        "n|col|public.gc_releases.id",
+        "e|uniqueness|public.gc_releases.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "gc_suggestions"],
+      "writes": [
+        "s|fk|public.gc_suggestions.gc_suggestions_user_id_users_id_fkey",
+        "n|fk|public.gc_suggestions.gc_suggestions_user_id_users_id_fkey",
+        "e|fk|public.gc_suggestions.gc_suggestions_user_id_users_id_fkey",
+        "n|con|public.gc_suggestions.gc_suggestions_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.gc_suggestions",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.gc_suggestions.user_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "gc_suggestions"],
+      "writes": [
+        "s|fk|public.gc_suggestions.gc_suggestions_record_id_gc_records_id_fkey",
+        "n|fk|public.gc_suggestions.gc_suggestions_record_id_gc_records_id_fkey",
+        "e|fk|public.gc_suggestions.gc_suggestions_record_id_gc_records_id_fkey",
+        "n|con|public.gc_suggestions.gc_suggestions_record_id_gc_records_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.gc_suggestions",
+        "n|sch|public",
+        "n|tbl|public.gc_records",
+        "n|sch|public",
+        "n|col|public.gc_suggestions.record_id",
+        "n|col|public.gc_records.id",
+        "e|uniqueness|public.gc_records.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "gc_suggestions"],
+      "writes": [
+        "s|fk|public.gc_suggestions.gc_suggestions_draft_id_gc_records_id_fkey",
+        "n|fk|public.gc_suggestions.gc_suggestions_draft_id_gc_records_id_fkey",
+        "e|fk|public.gc_suggestions.gc_suggestions_draft_id_gc_records_id_fkey",
+        "n|con|public.gc_suggestions.gc_suggestions_draft_id_gc_records_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.gc_suggestions",
+        "n|sch|public",
+        "n|tbl|public.gc_records",
+        "n|sch|public",
+        "n|col|public.gc_suggestions.draft_id",
+        "n|col|public.gc_records.id",
+        "e|uniqueness|public.gc_records.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "gc_public",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "gc_public_changes",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "gc_public_files",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "gc_redirects",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "gc_suggestions",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "gc_public",
+        "name": "title",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "gc_public",
+        "name": "release_id",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "gc_public",
+        "name": "opened_by",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "gc_public",
+        "name": "opened_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "gc_public_changes",
+        "name": "release_id",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "gc_public_changes",
+        "name": "record_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "gc_public_changes",
+        "name": "body",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "gc_public_files",
+        "name": "title",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "gc_public_files",
+        "name": "hash",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "gc_public_files",
+        "name": "record_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "gc_public_files",
+        "name": "language",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "gc_public_files",
+        "name": "address",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "gc_public_files",
+        "name": "name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "gc_public_files",
+        "name": "label",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "gc_public_files",
+        "name": "intro",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "gc_public_files",
+        "name": "search_name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "gc_public_files",
+        "name": "search_text",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "gc_public_files",
+        "name": "search",
+        "type": "tsvector",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": {
+          "as": "setweight(to_tsvector('simple'::regconfig, coalesce(search_name, '')), 'A') || setweight(to_tsvector('simple'::regconfig, coalesce(search_text, '')), 'B')",
+          "type": "stored"
+        },
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "gc_public_files",
+        "name": "live",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "gc_redirects",
+        "name": "title",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "gc_redirects",
+        "name": "address",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "gc_redirects",
+        "name": "record_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "gc_releases",
+        "name": "notes",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'{}'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "gc_suggestions",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "gc_suggestions",
+        "name": "title",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "gc_suggestions",
+        "name": "user_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "gc_suggestions",
+        "name": "record_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "gc_suggestions",
+        "name": "version",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "gc_suggestions",
+        "name": "language",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "gc_suggestions",
+        "name": "part",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "gc_suggestions",
+        "name": "seen",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "gc_suggestions",
+        "name": "text",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "gc_suggestions",
+        "name": "status",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'new'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "gc_suggestions",
+        "name": "reason",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "gc_suggestions",
+        "name": "draft_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "gc_suggestions",
+        "name": "released_in",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "gc_suggestions",
+        "name": "decided_by",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "gc_suggestions",
+        "name": "decided_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "gc_suggestions",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "gc_public_files",
+        "name": "gc_public_files_search_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "search",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": "\"live\"",
+        "with": "",
+        "method": "gin",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "gc_public_files",
+        "name": "gc_public_files_live_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "title",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "record_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": "\"live\"",
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "gc_suggestions",
+        "name": "gc_suggestions_title_status_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "title",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "status",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "created_at",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "gc_suggestions",
+        "name": "gc_suggestions_user_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "user_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "created_at",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "gc_public",
+        "name": "gc_public_release_id_gc_releases_id_fkey",
+        "nameExplicit": false,
+        "columns": ["release_id"],
+        "schemaTo": "public",
+        "tableTo": "gc_releases",
+        "columnsTo": ["id"],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "gc_public_changes",
+        "name": "gc_public_changes_release_id_gc_releases_id_fkey",
+        "nameExplicit": false,
+        "columns": ["release_id"],
+        "schemaTo": "public",
+        "tableTo": "gc_releases",
+        "columnsTo": ["id"],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "gc_suggestions",
+        "name": "gc_suggestions_user_id_users_id_fkey",
+        "nameExplicit": false,
+        "columns": ["user_id"],
+        "schemaTo": "public",
+        "tableTo": "users",
+        "columnsTo": ["id"],
+        "onUpdate": "NO ACTION",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "gc_suggestions",
+        "name": "gc_suggestions_record_id_gc_records_id_fkey",
+        "nameExplicit": false,
+        "columns": ["record_id"],
+        "schemaTo": "public",
+        "tableTo": "gc_records",
+        "columnsTo": ["id"],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "gc_suggestions",
+        "name": "gc_suggestions_draft_id_gc_records_id_fkey",
+        "nameExplicit": false,
+        "columns": ["draft_id"],
+        "schemaTo": "public",
+        "tableTo": "gc_records",
+        "columnsTo": ["id"],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "gc_public_changes",
+        "name": "gc_public_changes_pkey",
+        "columns": ["release_id", "record_id"],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "gc_public_files",
+        "name": "gc_public_files_pkey",
+        "columns": ["title", "hash"],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "gc_redirects",
+        "name": "gc_redirects_pkey",
+        "columns": ["title", "address"],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "gc_public",
+        "name": "gc_public_pkey",
+        "columns": ["title"],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "gc_suggestions",
+        "name": "gc_suggestions_pkey",
+        "columns": ["id"],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    }
+  ]
+}

@@ -364,7 +364,7 @@ export const security = (): MiddlewareHandler => async (c, next) => {
 
       if (!isGate) {
         return finalize(
-          /\.[a-z0-9]{1,16}$/i.test(path)
+          /\.(?=\d*[a-z])[a-z0-9]{1,16}$/i.test(path)
             ? c.notFound()
             : c.redirect(
                 `${constructionPath}?redirect=${encodeURIComponent(path + new URL(c.req.url).search)}`,

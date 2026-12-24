@@ -330,9 +330,9 @@ export const setCurrentLocale = (locale: string): void => {
   currentLocale = locale;
 };
 
-/** Whether a pathname is left out of locale handling (API, internals, files). Shared with the middleware. */
+/** Whether a pathname is left out of locale handling (API, internals, files). A version such as `0.1.1` isn't a file. Shared with the middleware. */
 export const isSkippedPath = (pathname: string): boolean =>
-  /\.[a-z0-9]{1,16}$/i.test(pathname) ||
+  /\.(?=\d*[a-z])[a-z0-9]{1,16}$/i.test(pathname) ||
   activeConfig.skipPaths.some((p) => `${pathname}/`.startsWith(`${p}/`));
 
 /** Generates a localized relative URL path. External, hash, skipped and file paths are returned unchanged. */

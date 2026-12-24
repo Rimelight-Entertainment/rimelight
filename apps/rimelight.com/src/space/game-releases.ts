@@ -31,14 +31,11 @@ import {
   type Sql,
   UUID,
 } from "./game-content.ts";
+import { lock, showRelease, writePublic } from "./game-public.ts";
 
 const RECORDS_MAX = 5000;
 
 const gameReleases = new Hono();
-
-/** One release change at a time per game. */
-const lock = (tx: Sql, title: string) =>
-  tx`SELECT pg_advisory_xact_lock(hashtext(${`gc_releases:${title}`}))`;
 
 type Live = { id: number; version: string; position: number; typesHash: string };
 
@@ -93,7 +90,8 @@ async function freezeTypes(tx: Sql, title: string, compiled: unknown): Promise<s
  */
 async function carryOver(tx: Sql, call: Call, live: Live | null, id: number): Promise<void> {
   if (!live) return;
-  const rows = await tx`SELECT o.id::text AS id, o.approved_by::text AS approved_by, h.channel,
+  const rows =
+    await tx`SELECT o.id::text AS id, o.approved_by::text AS approved_by, o.notes, h.channel,
       NOT EXISTS (SELECT 1 FROM gc_releases p WHERE p.title = o.title AND p.position > b.position
         AND p.class <> 'text') AS only_text
     FROM gc_releases o JOIN gc_releases n ON n.id = ${id}::int LEFT JOIN gc_releases b ON b.id = o.base_id
@@ -113,7 +111,7 @@ async function carryOver(tx: Sql, call: Call, live: Live | null, id: number): Pr
   const old = rows[0];
   if (!old) return;
   await tx`UPDATE gc_releases SET status = 'approved', approved_by = ${String(old["approved_by"])}::text::uuid,
-    approved_at = now() WHERE id = ${id}::int`;
+    approved_at = now(), notes = ${String(old["notes"])} WHERE id = ${id}::int`;
   await tx`UPDATE gc_releases SET status = 'dropped' WHERE id = ${Number(old["id"])}::int`;
   const slot = old["channel"];
   await leaveSlots(tx, call.title, Number(old["id"]));
@@ -125,6 +123,7 @@ type Compiled = {
   reasons: string;
   hashes: Record<(typeof HASHES)[number], string>;
   compiler: string;
+  changes: { id: string; body: string }[];
 };
 const HASHES = [
   "content_hash",
@@ -154,8 +153,26 @@ async function compiledIn(body: Record<string, unknown>): Promise<Compiled> {
     hashes[name] = value;
   }
   const packs = HASHES.filter((name) => name.endsWith("_pack")).map((name) => hashes[name]);
-  await needFiles(packs, body["images"]);
-  return { class: change, reasons: reasons.join("\n"), hashes, compiler };
+  const parts = body["web_parts"];
+  if (!Array.isArray(parts) || !parts.every((p) => typeof p === "string" && HASH.test(p))) {
+    return invalid("web_parts: not a valid list");
+  }
+  await needFiles([...packs, ...(parts as string[])], body["images"]);
+  const changes = body["public_changes"];
+  const fits = (change: Record<string, unknown> | null): boolean =>
+    typeof change?.["id"] === "string" &&
+    UUID.test(change["id"]) &&
+    typeof change["body"] === "string";
+  if (!Array.isArray(changes) || changes.length > RECORDS_MAX || !changes.every(fits)) {
+    return invalid("public_changes: not a valid list");
+  }
+  return {
+    class: change,
+    reasons: reasons.join("\n"),
+    hashes,
+    compiler,
+    changes: changes as Compiled["changes"],
+  };
 }
 
 type Item = { id: string; hash: string };
@@ -206,18 +223,22 @@ async function insertRelease(
   const h = compiled.hashes;
   const rows =
     await tx`INSERT INTO gc_releases (title, version, rc, status, class, reasons, base_id, restores_id, types_hash,
-      content_hash, server_fingerprint, client_fingerprint, server_pack, client_pack, rules_pack, public_pack, staff_pack, web_pack, compiler, created_by,
+      content_hash, server_fingerprint, client_fingerprint, server_pack, client_pack, rules_pack, public_pack, staff_pack, web_pack, compiler, notes, created_by,
       approved_by, approved_at)
     VALUES (${call.title}, ${version},
       (SELECT COALESCE(MAX(rc), 0) + 1 FROM gc_releases WHERE title = ${call.title} AND version = ${version}),
       ${restores === null ? "candidate" : "approved"}, ${compiled.class}, ${compiled.reasons},
       ${live?.id ?? null}::int, ${restores}::int, ${typesHash}, ${h.content_hash}, ${h.server_fingerprint},
       ${h.client_fingerprint}, ${h.server_pack}, ${h.client_pack}, ${h.rules_pack}, ${h.public_pack}, ${h.staff_pack}, ${h.web_pack}, ${compiled.compiler},
+      COALESCE((SELECT notes FROM gc_releases WHERE title = ${call.title} AND version = ${version} ORDER BY rc DESC LIMIT 1), '{}'),
       ${call.userId}::text::uuid, ${restores === null ? null : call.userId}::text::uuid,
       ${restores === null ? null : new Date().toISOString()}::text::timestamptz)
     RETURNING id::text AS id, rc`;
   const id = Number(rows[0]!["id"]);
   await tx`INSERT INTO gc_release_items (release_id, record_id, hash) SELECT ${id}::int, c.id, c.hash FROM ${list} c`;
+  await tx`INSERT INTO gc_public_changes (release_id, record_id, body)
+    SELECT ${id}::int, (x->>'id')::uuid, x->>'body'
+    FROM jsonb_array_elements(${JSON.stringify(compiled.changes)}::text::jsonb) x`;
   return { id, release: `${version}-rc.${String(rows[0]!["rc"])}` };
 }
 
@@ -258,7 +279,7 @@ gameReleases.get("/game-content/:title/releases", (c) =>
   handle(c, "read", async ({ sql, title, rights }) => {
     const rows =
       await sql`SELECT g.id::text AS id, g.version, g.rc, g.status, g.class, g.reasons, g.base_id::text AS base_id,
-        r.version AS restores, g.position, g.server_fingerprint, g.client_fingerprint, g.compiler, g.created_at,
+        r.version AS restores, g.position, g.server_fingerprint, g.client_fingerprint, g.compiler, g.notes, g.created_at,
         g.approved_at, g.live_at, a.name AS created_by, b.name AS approved_by, l.name AS live_by,
         (SELECT COUNT(*)::int FROM gc_release_items i WHERE i.release_id = g.id) AS records
       FROM gc_releases g LEFT JOIN gc_releases r ON r.id = g.restores_id
@@ -274,6 +295,9 @@ gameReleases.get("/game-content/:title/releases", (c) =>
     const live = held("live");
     const backup =
       await sql`SELECT created_at FROM gc_backups WHERE title = ${title} ORDER BY created_at DESC LIMIT 1`;
+    const opened =
+      await sql`SELECT g.version FROM gc_public p JOIN gc_releases g ON g.id = p.release_id
+      WHERE p.title = ${title}`;
     const dev =
       await sql`SELECT 'dev-' || d.id AS release, d.created_at, e.name AS created_by FROM gc_dev_builds d
       LEFT JOIN employees e ON e.id = d.created_by WHERE d.title = ${title} AND d.branch IS NULL
@@ -287,12 +311,14 @@ gameReleases.get("/game-content/:title/releases", (c) =>
       can_approve: rights.has("approve"),
       can_release: rights.has("release"),
       can_make: rights.has("release") && rights.has("all"),
+      opened: opened[0]?.["version"] ?? null,
       last_backup: backup[0]?.["created_at"] ?? null,
       releases: rows.map((r) => {
         const base = r["base_id"] === null ? null : Number(r["base_id"]);
         return Object.assign({}, r, {
           id: Number(r["id"]),
           base_id: base,
+          notes: JSON.parse(String(r["notes"])) as unknown,
           reasons: String(r["reasons"]).split("\n").filter(Boolean),
           // Live moved since it was made, so it can't go live any more.
           outdated: ["candidate", "approved"].includes(String(r["status"])) && base !== live,
@@ -466,6 +492,8 @@ type Row = {
   status: string;
   class: string;
   restores: boolean;
+  web_pack: string;
+  public_pack: string;
   /** Whether its types differ from the live ones. */
   types: boolean;
 };
@@ -475,18 +503,19 @@ const step = (
   path: string,
   right: Right,
   run: (tx: Sql, call: Call, row: Row, body: Record<string, unknown>) => Promise<unknown>,
+  after?: (call: Call) => Promise<void>,
 ) =>
   gameReleases.post(`/game-content/:title/releases/:id/${path}`, (c) =>
     handle(c, right, async (call) => {
       const id = idIn(c.req.param("id"));
       const body = await jsonBody(c);
-      return call.sql.begin(async (begun) => {
+      const answer = await call.sql.begin(async (begun) => {
         const tx = begun as unknown as Sql;
         await lock(tx, call.title);
         const live = await liveRelease(tx, call.title);
         const rows =
           await tx`SELECT version, status, class, base_id::text AS base_id, restores_id IS NOT NULL AS restores,
-            types_hash IS DISTINCT FROM ${live?.typesHash ?? null}::text AS types
+            web_pack, public_pack, types_hash IS DISTINCT FROM ${live?.typesHash ?? null}::text AS types
           FROM gc_releases WHERE title = ${call.title} AND id = ${id}::int FOR UPDATE`;
         const row = rows[0];
         if (!row) return refuse(404, "not_found", "There is no such release.");
@@ -499,6 +528,8 @@ const step = (
         }
         return run(tx, call, { ...(row as unknown as Row), id }, body);
       });
+      await after?.(call);
+      return answer;
     }),
   );
 
@@ -540,41 +571,55 @@ step("drop", "release", async (tx, { title }, row) => {
   return { status: "dropped" };
 });
 
-/** POST releases/:id/live: body { version }, typed by the person as a confirmation. Nothing is compiled again. */
-step("live", "release", async (tx, call, row, body) => {
-  const { title, userId } = call;
-  if (row.status !== "approved") refuse(409, "not_approved", "Approve it first.");
-  if (body["version"] !== row.version) invalid(`version: type ${row.version} to confirm`);
-  if (row.class !== "text" && !row.restores) {
-    const slot =
-      await tx`SELECT 1 FROM gc_channels WHERE title = ${title} AND channel IN ('hotfix', 'next')
+/**
+ * POST releases/:id/live: body { version }, typed by the person as a confirmation. Nothing is compiled again. While the wiki is
+ * open, the public files of the release have to be copied first.
+ */
+step(
+  "live",
+  "release",
+  async (tx, call, row, body) => {
+    const { title, userId } = call;
+    if (row.status !== "approved") refuse(409, "not_approved", "Approve it first.");
+    if (body["version"] !== row.version) invalid(`version: type ${row.version} to confirm`);
+    if (row.class !== "text" && !row.restores) {
+      const slot =
+        await tx`SELECT 1 FROM gc_channels WHERE title = ${title} AND channel IN ('hotfix', 'next')
       AND release_id = ${row.id}::int`;
-    if (!slot[0]) refuse(409, "not_tested", "Put it in a test slot first.");
-  }
-  await tx`UPDATE gc_releases SET status = 'live', live_by = ${userId}::text::uuid, live_at = now(),
+      if (!slot[0]) refuse(409, "not_tested", "Put it in a test slot first.");
+    }
+    await tx`UPDATE gc_releases SET status = 'live', live_by = ${userId}::text::uuid, live_at = now(),
       position = (SELECT COALESCE(MAX(position), 0) + 1 FROM gc_releases WHERE title = ${title})
     WHERE id = ${row.id}::int`;
-  await tx`INSERT INTO gc_live_items (record_id, title, hash)
+    await tx`INSERT INTO gc_live_items (record_id, title, hash)
     SELECT record_id, ${title}, hash FROM gc_release_items WHERE release_id = ${row.id}::int
     ON CONFLICT (record_id) DO UPDATE SET hash = EXCLUDED.hash`;
-  await tx`UPDATE gc_records SET first_live = ${row.version}
+    await tx`UPDATE gc_records SET first_live = ${row.version}
     WHERE first_live IS NULL AND id IN (SELECT record_id FROM gc_release_items WHERE release_id = ${row.id}::int)`;
-  // A draft that is now live is closed. One edited since stays open, on top of the new live contents.
-  await tx`UPDATE gc_drafts d SET body = NULL, hash = NULL, base_hash = NULL, ready = false, needs_build = false,
+    // A draft that is now live is closed. One edited since stays open, on top of the new live contents.
+    await tx`UPDATE gc_drafts d SET body = NULL, hash = NULL, base_hash = NULL, ready = false, needs_build = false,
       revision = d.revision + 1
     FROM gc_release_items i WHERE i.release_id = ${row.id}::int AND i.record_id = d.record_id AND i.hash = d.hash`;
-  if (row.restores) {
-    // Someone has to choose between such a draft and what was brought back.
-    await tx`UPDATE gc_drafts SET ready = false WHERE body IS NOT NULL
+    if (row.restores) {
+      // Someone has to choose between such a draft and what was brought back.
+      await tx`UPDATE gc_drafts SET ready = false WHERE body IS NOT NULL
       AND record_id IN (SELECT record_id FROM gc_release_items WHERE release_id = ${row.id}::int)`;
-  } else {
-    await tx`UPDATE gc_drafts d SET base_hash = i.hash FROM gc_release_items i
+    } else {
+      await tx`UPDATE gc_drafts d SET base_hash = i.hash FROM gc_release_items i
       WHERE i.release_id = ${row.id}::int AND i.record_id = d.record_id AND d.body IS NOT NULL`;
-  }
-  await leaveSlots(tx, title, row.id);
-  await place(tx, call, "live", row.id);
-  return { release: row.version };
-});
+    }
+    await leaveSlots(tx, title, row.id);
+    await place(tx, call, "live", row.id);
+    await showRelease(tx, title, {
+      id: row.id,
+      version: row.version,
+      webPack: row.web_pack,
+      publicPack: row.public_pack,
+    });
+    return { release: row.version };
+  },
+  ({ sql, title }) => writePublic(sql, title, false),
+);
 
 /**
  * The tables of a full export. Tables that point to others come first, so nothing they point to is missing when someone saves
@@ -584,6 +629,15 @@ const EXPORTS: Record<
   string,
   (sql: Sql, title: string, skip: number) => Promise<readonly unknown[]>
 > = {
+  gc_suggestions: (sql, title, skip) =>
+    sql`SELECT to_jsonb(t) AS row FROM gc_suggestions t WHERE title = ${title} ORDER BY created_at, id LIMIT ${PAGE} OFFSET ${skip}`,
+  gc_redirects: (sql, title, skip) =>
+    sql`SELECT to_jsonb(t) AS row FROM gc_redirects t WHERE title = ${title} ORDER BY address LIMIT ${PAGE} OFFSET ${skip}`,
+  gc_public: (sql, title, skip) =>
+    sql`SELECT to_jsonb(t) AS row FROM gc_public t WHERE title = ${title} LIMIT ${PAGE} OFFSET ${skip}`,
+  gc_public_changes: (sql, title, skip) =>
+    sql`SELECT to_jsonb(t) AS row FROM gc_public_changes t WHERE release_id IN (SELECT id FROM gc_releases WHERE title = ${title})
+      ORDER BY release_id, record_id LIMIT ${PAGE} OFFSET ${skip}`,
   gc_channels: (sql, title, skip) =>
     sql`SELECT to_jsonb(t) AS row FROM gc_channels t WHERE title = ${title} ORDER BY channel LIMIT ${PAGE} OFFSET ${skip}`,
   gc_channel_history: (sql, title, skip) =>

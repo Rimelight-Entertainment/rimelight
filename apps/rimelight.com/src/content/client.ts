@@ -37,7 +37,7 @@ export interface PublicTerm {
  * Absolute form of a relative API URL. In the browser relative URLs just work; during SSR
  * there is no page origin, so resolve against the incoming request.
  */
-function absolute(url: string): string | null {
+export function absolute(url: string): string | null {
   if (/^https?:\/\//.test(url)) return url;
   if (typeof window !== "undefined") return url;
   try {

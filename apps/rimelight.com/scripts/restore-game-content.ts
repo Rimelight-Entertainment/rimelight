@@ -1,6 +1,6 @@
 /**
  * Puts a full export made with `gtc backup` into an empty database: every table of it, then the packs and images through the site's API.
- * It refuses a database that already has content for the game.
+ * It refuses a database that already has content for the game. If the wiki was open, `gtc open` then copies its files again.
  *
  * Usage: DATABASE_URL=<connection string> GTC_SERVER=<site> GTC_TOKEN=<Space session>
  *   vpx ./scripts/restore-game-content.ts <title-slug> <folder>
@@ -33,6 +33,10 @@ const TABLES = [
   "gc_channels",
   "gc_channel_history",
   "gc_dev_builds",
+  "gc_public_changes",
+  "gc_public",
+  "gc_redirects",
+  "gc_suggestions",
 ];
 const COUNTED = ["gc_releases", "gc_channel_history", "gc_dev_builds"];
 const BATCH = 200;
@@ -44,7 +48,16 @@ try {
       await tx`SELECT 1 FROM gc_records WHERE title = ${title} UNION ALL SELECT 1 FROM gc_types WHERE title = ${title} LIMIT 1`;
     if (found[0]) throw new Error("This database already has content for the game.");
     for (const table of TABLES) {
-      const rows = JSON.parse(readFileSync(join(folder, `${table}.json`), "utf8")) as unknown[];
+      const rows = JSON.parse(readFileSync(join(folder, `${table}.json`), "utf8")) as Record<
+        string,
+        unknown
+      >[];
+      if (table === "gc_suggestions") {
+        // Player accounts aren't in the export, so a suggestion only keeps one that is already here.
+        const players = await tx`SELECT id::text AS id FROM users`;
+        const known = new Set(players.map((p) => p["id"]));
+        for (const row of rows) if (!known.has(row["user_id"])) row["user_id"] = null;
+      }
       for (let i = 0; i < rows.length; i += BATCH) {
         const part = JSON.stringify(rows.slice(i, i + BATCH));
         await tx`INSERT INTO ${tx(table)}

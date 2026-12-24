@@ -14,6 +14,7 @@ import {
   uniqueIndex,
   uuid,
 } from "drizzle-orm/pg-core";
+import { users } from "./users.ts";
 
 /**
  * Versioned game content, edited in Rimelight Space and compiled into packs by the Space app or `gtc`. The `body` columns
@@ -173,12 +174,14 @@ export const gcReleases = pgTable(
     serverPack: text("server_pack").notNull(),
     clientPack: text("client_pack").notNull(),
     rulesPack: text("rules_pack").notNull(),
-    /** What anyone may know. Only staff can get it until the website and the companion app open. */
+    /** What anyone may know. Only staff can get it until the wiki is open. */
     publicPack: text("public_pack").notNull(),
     staffPack: text("staff_pack").notNull(),
-    /** What the public website shows, with its pages. */
+    /** The list of the website's files, and of the parts they were uploaded in. */
     webPack: text("web_pack").notNull(),
     compiler: text("compiler").notNull(),
+    /** What people wrote for the patch notes, as JSON: `{ text: { <language>: "" }, leave_out: [<record>] }`. */
+    notes: text("notes").default("{}").notNull(),
     createdBy: uuid("created_by").notNull(),
     createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
     approvedBy: uuid("approved_by"),
@@ -255,4 +258,110 @@ export const gcBackups = pgTable(
     createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
   },
   (t) => [index("gc_backups_title_idx").on(t.title, t.createdAt)],
+);
+
+/** What readers of the website notice of each release, written by the compiler from public contents only. */
+export const gcPublicChanges = pgTable(
+  "gc_public_changes",
+  {
+    releaseId: bigint("release_id", { mode: "number" })
+      .notNull()
+      .references(() => gcReleases.id, { onDelete: "cascade" }),
+    recordId: uuid("record_id").notNull(),
+    body: text("body").notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.releaseId, t.recordId] })],
+);
+
+/** Since when anyone can read a game's wiki, and from which release on it has a history. No row means it is closed. */
+export const gcPublic = pgTable("gc_public", {
+  title: text("title").notNull().primaryKey(),
+  releaseId: bigint("release_id", { mode: "number" })
+    .notNull()
+    .references(() => gcReleases.id),
+  openedBy: uuid("opened_by").notNull(),
+  openedAt: timestamp("opened_at", { withTimezone: true }).defaultNow().notNull(),
+});
+
+const tsvector = customType<{ data: string }>({ dataType: () => "tsvector" });
+
+/**
+ * The files in the public bucket, by hash. A page also has what the website's search needs, and is `live` while the live
+ * release has it. A file is never changed, and stays for the day an older version is brought back.
+ */
+export const gcPublicFiles = pgTable(
+  "gc_public_files",
+  {
+    title: text("title").notNull(),
+    hash: text("hash").notNull(),
+    recordId: uuid("record_id"),
+    language: text("language"),
+    address: text("address"),
+    name: text("name"),
+    /** The name of its type. */
+    label: text("label"),
+    intro: text("intro"),
+    /** The name and the text in lower case and without accents. */
+    searchName: text("search_name"),
+    searchText: text("search_text"),
+    search: tsvector("search").generatedAlwaysAs(
+      sql`setweight(to_tsvector('simple'::regconfig, coalesce(search_name, '')), 'A') || setweight(to_tsvector('simple'::regconfig, coalesce(search_text, '')), 'B')`,
+    ),
+    live: boolean("live").default(false).notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.title, t.hash] }),
+    index("gc_public_files_search_idx")
+      .using("gin", t.search)
+      .where(sql`${t.live}`),
+    index("gc_public_files_live_idx")
+      .on(t.title, t.recordId)
+      .where(sql`${t.live}`),
+  ],
+);
+
+/** Old addresses of the wiki's pages. */
+export const gcRedirects = pgTable(
+  "gc_redirects",
+  {
+    title: text("title").notNull(),
+    address: text("address").notNull(),
+    recordId: uuid("record_id").notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.title, t.address] })],
+);
+
+/** What players say is wrong on the wiki. */
+export const gcSuggestions = pgTable(
+  "gc_suggestions",
+  {
+    id: uuid("id").defaultRandom().notNull().primaryKey(),
+    title: text("title").notNull(),
+    /** Empty once the account is deleted. */
+    userId: uuid("user_id").references(() => users.id, { onDelete: "set null" }),
+    recordId: uuid("record_id")
+      .notNull()
+      .references(() => gcRecords.id),
+    /** The version and language the player was reading. */
+    version: text("version").notNull(),
+    language: text("language").notNull(),
+    /** The fact or block it is about, and what that said. Empty for the page as a whole. */
+    part: text("part"),
+    seen: text("seen"),
+    text: text("text").notNull(),
+    /** new, in_review, accepted, released or declined. */
+    status: text("status").default("new").notNull(),
+    /** Why it was declined. The player reads it. */
+    reason: text("reason"),
+    /** The record whose draft has the fix. */
+    draftId: uuid("draft_id").references(() => gcRecords.id),
+    releasedIn: text("released_in"),
+    decidedBy: uuid("decided_by"),
+    decidedAt: timestamp("decided_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    index("gc_suggestions_title_status_idx").on(t.title, t.status, t.createdAt),
+    index("gc_suggestions_user_idx").on(t.userId, t.createdAt),
+  ],
 );

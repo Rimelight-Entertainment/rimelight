@@ -63,7 +63,7 @@ export const MentionView: Component<{ node: MentionInlineNode }> = (props) => {
         <span
           class="content-mention font-medium"
           style={{ color: color() }}
-          title={props.node.collection}
+          title={props.node.collection === "game-content" ? undefined : props.node.collection}
         >
           {label()}
         </span>
@@ -72,7 +72,7 @@ export const MentionView: Component<{ node: MentionInlineNode }> = (props) => {
       <a
         href={href()}
         data-collection={props.node.collection}
-        title={props.node.collection}
+        title={props.node.collection === "game-content" ? undefined : props.node.collection}
         class="content-mention font-medium no-underline decoration-current/40 underline-offset-2 hover:underline"
         style={{ color: color() }}
       >
