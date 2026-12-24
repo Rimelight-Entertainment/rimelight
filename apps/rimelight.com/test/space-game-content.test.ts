@@ -2,6 +2,7 @@ import { describe, expect, it } from "vite-plus/test";
 import {
   bodyProblem,
   capsOfRules,
+  hiddenIn,
   identityOf,
   imageType,
   nextVersion,
@@ -9,6 +10,8 @@ import {
   rightsOf,
   sha256Hex,
   typeFacts,
+  withHidden,
+  withoutHidden,
 } from "../src/space/game-content-logic.ts";
 import {
   canonicalJson,
@@ -74,7 +77,70 @@ describe("game content", () => {
     expect(rights("game_editor")).toEqual(["edit"]);
     expect(rights("game_schema_editor")).toEqual(["edit", "types"]);
     expect(rights("game_reviewer", "release_manager")).toEqual(["approve", "release"]);
-    expect(rights("admin")).toEqual(["approve", "edit", "release", "types"]);
+    expect(rights("game_see_all")).toEqual(["all"]);
+    expect(rights("admin")).toEqual(["all", "approve", "edit", "release", "types"]);
+  });
+
+  describe("role limits", () => {
+    const item = (id: string, value: unknown, more = {}) => ({ id, value, ...more });
+    const writers = { mark: "internal", roles: ["writer"] };
+    const whole = canonicalJson({
+      id: "r",
+      key: "story.open",
+      values: {
+        name: "Once",
+        notes: "The moon",
+        parts: [
+          item("a", { text: "A" }),
+          item("b", { text: "Twist" }, writers),
+          item("c", { inner: [item("d", 1), item("e", 2, writers)] }),
+        ],
+      },
+      marks: { notes: "internal" },
+      limits: { notes: ["writer", "lead"] },
+    });
+    const hidden = hiddenIn(whole, ["game_editor"]);
+    const seen = () => JSON.parse(withoutHidden(whole, hidden)!);
+    const save = (change: (record: any) => void) => {
+      const record = seen();
+      change(record);
+      const saved = withHidden(whole, canonicalJson(record), hidden);
+      return saved === null ? null : JSON.parse(saved);
+    };
+
+    it("leaves out what a person has no role for", () => {
+      expect([...hidden].sort()).toEqual(["b", "e", "notes"]);
+      expect([...hiddenIn(whole, ["writer"])]).toEqual([]);
+      expect([...hiddenIn(whole, ["lead"])].sort()).toEqual(["b", "e"]);
+      expect(JSON.stringify(seen())).not.toMatch(/moon|Twist|"e"/);
+      // The form can still say that there is something.
+      expect(seen().limits).toEqual({ notes: ["writer", "lead"] });
+      const record = canonicalJson({ id: "r", roles: ["writer"], values: {} });
+      expect(withoutHidden(record, hiddenIn(record, []))).toBeNull();
+    });
+
+    it("keeps it when that person saves", () => {
+      expect(withHidden(whole, canonicalJson(seen()), hidden)).toBe(whole);
+      const saved = save((r) => {
+        r.values.name = "Twice";
+        r.values.parts = [r.values.parts[1], item("n", { text: "New" }), r.values.parts[0]];
+        delete r.limits;
+        delete r.marks;
+        r.values.notes = "Overwritten";
+      });
+      expect(saved.values.name).toBe("Twice");
+      expect(saved.values.parts.map((p: { id: string }) => p.id)).toEqual(["c", "n", "a", "b"]);
+      expect(saved.values.parts[0].value.inner[1].id).toBe("e");
+      expect(saved.values.notes).toBe("The moon");
+      expect(saved.limits).toEqual({ notes: ["writer", "lead"] });
+      expect(saved.marks).toEqual({ notes: "internal" });
+    });
+
+    it("refuses to remove what holds a hidden part", () => {
+      expect(save((r) => r.values.parts.pop())).toBeNull();
+      expect(save((r) => delete r.values.parts)).toBeNull();
+      expect(save((r) => r.values.parts.shift())).not.toBeNull();
+    });
   });
 
   it("takes the caps from a rules pack, and skips records without one", () => {

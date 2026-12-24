@@ -49,7 +49,7 @@ CREATE INDEX "gc_dev_builds_title_branch_idx" ON "gc_dev_builds" ("title","branc
 CREATE UNIQUE INDEX "gc_records_title_code_key" ON "gc_records" ("title","code") WHERE "code" IS NOT NULL;--> statement-breakpoint
 CREATE INDEX "gc_records_title_type_idx" ON "gc_records" ("title","type_id");--> statement-breakpoint
 ALTER TABLE "gc_drafts" ADD CONSTRAINT "gc_drafts_record_id_gc_records_id_fkey" FOREIGN KEY ("record_id") REFERENCES "gc_records"("id") ON DELETE CASCADE;--> statement-breakpoint
--- Editors change drafts of game content. Release managers also upload types and make releases. Admins can do both.
+-- The roles for game content. src/space/game-content-logic.ts says what each may do. Admins have every right.
 ALTER TABLE "user_roles" DROP CONSTRAINT IF EXISTS "user_roles_role_check";--> statement-breakpoint
 ALTER TABLE "user_roles" ADD CONSTRAINT "user_roles_role_check"
-  CHECK ("role" IN ('admin', 'hr', 'content_editor', 'game_editor', 'release_manager'));
+  CHECK ("role" IN ('admin', 'hr', 'content_editor', 'game_editor', 'game_schema_editor', 'game_reviewer', 'release_manager', 'game_see_all'));

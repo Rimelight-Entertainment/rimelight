@@ -26,7 +26,8 @@ CREATE TABLE sessions (
   created_at timestamptz NOT NULL DEFAULT now(), last_used_at timestamptz NOT NULL DEFAULT now(),
   expires_at timestamptz NOT NULL, revoked_at timestamptz);
 CREATE TABLE user_roles (
-  user_id uuid NOT NULL REFERENCES employees (id), role text NOT NULL, granted_at timestamptz NOT NULL DEFAULT now(),
+  user_id uuid NOT NULL REFERENCES employees (id), granted_at timestamptz NOT NULL DEFAULT now(),
+  role text NOT NULL CHECK (role IN ('admin', 'hr', 'content_editor', 'game_editor', 'game_schema_editor', 'game_reviewer', 'release_manager', 'game_see_all')),
   PRIMARY KEY (user_id, role));`;
 const AUDIT_MIGRATIONS = ["20261204120000_space_audit", "20261207120000_space_audit_v2"];
 

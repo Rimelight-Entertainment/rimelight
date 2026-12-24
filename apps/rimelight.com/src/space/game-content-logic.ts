@@ -2,6 +2,7 @@
  * Rules of the game content routes that need no database (test/space-game-content.test.ts). The Rust core checks the
  * contents themselves; the server only checks that the bytes are the ones that were hashed and belong to the record.
  */
+import { canonicalJson } from "./game-content-values.ts";
 
 /** Largest type file or record, in characters. */
 export const BODY_MAX = 64 * 1024;
@@ -72,18 +73,22 @@ export function typeFacts(body: string, id: string): TypeFacts | null {
 
 /**
  * What someone may do besides reading, which every employee may: change drafts, upload types and choose ids, approve
- * candidates, and make, test, publish and restore releases.
+ * candidates, make, test, publish and restore releases, and see what is limited to roles they don't have.
  */
-export type Right = "edit" | "types" | "approve" | "release";
+export type Right = "edit" | "types" | "approve" | "release" | "all";
 export type Rights = ReadonlySet<Right>;
 
 const ROLE_RIGHTS: Record<string, readonly Right[]> = {
-  admin: ["edit", "types", "approve", "release"],
+  admin: ["edit", "types", "approve", "release", "all"],
   game_editor: ["edit"],
   game_schema_editor: ["edit", "types"],
   game_reviewer: ["approve"],
   release_manager: ["release"],
+  game_see_all: ["all"],
 };
+
+/** The roles for game content that an admin can give. */
+export const GAME_ROLES = Object.keys(ROLE_RIGHTS).filter((role) => role !== "admin");
 
 /** What a person's roles allow. */
 export const rightsOf = (roles: readonly string[]): Rights =>
@@ -155,3 +160,111 @@ export function releaseName(name: string): ReleaseName | null {
 /** Where a copy of each save and release is kept, apart from the database. */
 export const backupKey = (title: string, name: string): string =>
   `game-content/backup/${title}/${name}.json`;
+
+type Json = Record<string, unknown>;
+const isObject = (value: unknown): value is Json =>
+  typeof value === "object" && value !== null && !Array.isArray(value);
+
+/** The ids of what someone can't see: records, fields of a record, and items of its lists. */
+export type Hidden = Set<string>;
+
+/** Whether contents may hold a role limit. Most don't, and then they needn't be read. */
+export const mayLimit = (body: string): boolean => /"(roles|limits)":/.test(body);
+
+/** Adds to `into` the ids in a record that are limited to roles the person has none of. */
+export function hiddenIn(body: string, roles: readonly string[], into: Hidden = new Set()): Hidden {
+  if (!mayLimit(body)) return into;
+  const limited = (needs: unknown): boolean =>
+    Array.isArray(needs) && needs.length > 0 && !needs.some((role) => roles.includes(role));
+  const look = (value: unknown): void => {
+    if (Array.isArray(value)) return value.forEach(look);
+    if (!isObject(value)) return;
+    if (typeof value["id"] === "string" && limited(value["roles"])) into.add(value["id"]);
+    Object.values(value).forEach(look);
+  };
+  const record = JSON.parse(body) as Json;
+  look(record);
+  for (const [field, needs] of Object.entries((record["limits"] as Json | undefined) ?? {})) {
+    if (limited(needs)) into.add(field);
+  }
+  return into;
+}
+
+const isHidden = (item: unknown, hidden: Hidden): boolean =>
+  isObject(item) && hidden.has(String(item["id"]));
+
+/** A record without what is hidden, or null when all of it is. A hidden field keeps its limit, so a form can say so. */
+export function withoutHidden(body: string, hidden: Hidden): string | null {
+  const strip = (value: unknown): unknown => {
+    if (Array.isArray(value)) return value.filter((item) => !isHidden(item, hidden)).map(strip);
+    if (!isObject(value)) return value;
+    return Object.fromEntries(Object.entries(value).map(([key, part]) => [key, strip(part)]));
+  };
+  const record = JSON.parse(body) as Json;
+  if (hidden.has(String(record["id"]))) return null;
+  const values = Object.entries((record["values"] as Json | undefined) ?? {});
+  const seen = Object.fromEntries(values.filter(([field]) => !hidden.has(field)));
+  return canonicalJson({ ...record, values: strip(seen) });
+}
+
+/**
+ * What `given`, saved by someone who can't see `hidden`, means for the whole record `stored`: their changes, with the hidden
+ * parts as they were. Null when they removed something that has a hidden part.
+ */
+export function withHidden(stored: string, given: string, hidden: Hidden): string | null {
+  let lost = false;
+  const holds = (value: unknown): boolean =>
+    Array.isArray(value)
+      ? value.some((item) => isHidden(item, hidden) || holds(item))
+      : isObject(value) && Object.values(value).some(holds);
+  const weave = (was: unknown, now: unknown): unknown => {
+    if (!holds(was)) return now;
+    if (Array.isArray(was) && Array.isArray(now)) {
+      const isList = was.every((item) => isObject(item) && typeof item["id"] === "string");
+      if (!isList) {
+        if (was.some((row, i) => i >= now.length && holds(row))) lost = true;
+        return now.map((row, i) => weave(was[i], row));
+      }
+      const idOf = (item: unknown): unknown => (item as Json)["id"];
+      const old = new Map(was.map((item) => [idOf(item), item as unknown]));
+      const out = now.map((item: unknown) => weave(old.get(idOf(item)), item));
+      for (const [i, item] of was.entries()) {
+        const kept = out.some((o) => idOf(o) === idOf(item));
+        if (!isHidden(item, hidden)) {
+          if (!kept && holds(item)) lost = true;
+          continue;
+        }
+        // Back where it was: after the nearest item before it that is still there.
+        let at = 0;
+        for (let before = i - 1; before >= 0 && at === 0; before--) {
+          at = out.findIndex((o) => idOf(o) === idOf(was[before])) + 1;
+        }
+        out.splice(at, 0, item);
+      }
+      return out;
+    }
+    if (isObject(was) && isObject(now)) {
+      const out: Json = { ...now };
+      for (const [key, part] of Object.entries(was)) out[key] = weave(part, now[key]);
+      return Object.fromEntries(Object.entries(out).filter(([, part]) => part !== undefined));
+    }
+    lost = true;
+    return now;
+  };
+  const was = JSON.parse(stored) as Json;
+  const seen = withoutHidden(given, hidden);
+  if (seen === null) return null;
+  const now = JSON.parse(seen) as Json;
+  const parts = (record: Json, name: string): Json => ({ ...(record[name] as Json | undefined) });
+  const visible = (values: Json): Json =>
+    Object.fromEntries(Object.entries(values).filter(([field]) => !hidden.has(field)));
+  now["values"] = weave(visible(parts(was, "values")), parts(now, "values"));
+  if (lost) return null;
+  for (const name of ["values", "marks", "limits"]) {
+    const [before, after] = [parts(was, name), visible(parts(now, name))];
+    for (const field of Object.keys(before)) if (hidden.has(field)) after[field] = before[field];
+    if (name === "values" || Object.keys(after).length > 0) now[name] = after;
+    else delete now[name];
+  }
+  return canonicalJson(now);
+}

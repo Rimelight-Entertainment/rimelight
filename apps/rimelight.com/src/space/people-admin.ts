@@ -19,6 +19,7 @@ import {
   managementToken,
   temporaryPassword,
 } from "./auth0-management.ts";
+import { GAME_ROLES } from "./game-content-logic.ts";
 import { caller, isResponse } from "./session.ts";
 import type { Caller } from "./session.ts";
 
@@ -33,7 +34,7 @@ export type Body = any;
 
 export const ROLE_ADMIN = "admin";
 const ROLE_HR = "hr";
-const ROLES = [ROLE_ADMIN, ROLE_HR];
+const ROLES = [ROLE_ADMIN, ROLE_HR, ...GAME_ROLES];
 
 const SEAT_OPEN = "open";
 const SEAT_FILLED = "filled";

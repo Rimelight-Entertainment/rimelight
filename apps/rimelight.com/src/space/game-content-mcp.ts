@@ -19,6 +19,7 @@ import {
   type Call,
   createRecord,
   handle,
+  hiddenFrom,
   historyOf,
   jsonBody,
   need,
@@ -47,9 +48,11 @@ type Row = Awaited<ReturnType<typeof recordRows>>["records"][number];
 async function namesOf(call: Call): Promise<Names> {
   const rows = await call.sql`SELECT id::text AS id, key FROM gc_records
     WHERE title = ${call.title} AND discarded_at IS NULL`;
+  const hidden = await hiddenFrom(call);
+  const seen = rows.map((r) => [String(r["id"]), String(r["key"])] as const);
   return {
     types: (await typeRows(call)) as ContentType[],
-    keys: new Map(rows.map((r) => [String(r["id"]), String(r["key"])])),
+    keys: new Map(seen.filter(([id]) => !hidden.get(id)?.has(id))),
   };
 }
 
@@ -131,6 +134,12 @@ const tools = (call: Call): McpTool[] => [
         revision: row.revision,
         retired: contents.retired === true,
         values: readFields(names, typeById(names, row.type).field, contents.values),
+        // Limited to roles the person doesn't have. A save leaves these as they are.
+        ...(row.hidden.length > 0 && {
+          hidden_fields: (typeById(names, row.type).field ?? [])
+            .filter((field) => row.hidden.includes(field.id))
+            .map((field) => field.name),
+        }),
       };
     },
   },

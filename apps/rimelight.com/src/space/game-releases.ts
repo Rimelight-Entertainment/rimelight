@@ -27,6 +27,7 @@ import {
   needFiles,
   PAGE,
   refuse,
+  seenBy,
   type Sql,
   UUID,
 } from "./game-content.ts";
@@ -281,9 +282,10 @@ gameReleases.get("/game-content/:title/releases", (c) =>
       hotfix: held("hotfix"),
       next: held("next"),
       dev: dev[0] ?? null,
-      can_build: rights.has("edit"),
+      can_build: rights.has("edit") && rights.has("all"),
       can_approve: rights.has("approve"),
       can_release: rights.has("release"),
+      can_make: rights.has("release") && rights.has("all"),
       last_backup: backup[0]?.["created_at"] ?? null,
       releases: rows.map((r) => {
         const base = r["base_id"] === null ? null : Number(r["base_id"]);
@@ -301,7 +303,8 @@ gameReleases.get("/game-content/:title/releases", (c) =>
 
 /** GET releases/:id/contents?after=: every record of a release or candidate, by id. */
 gameReleases.get("/game-content/:title/releases/:id/contents", (c) =>
-  handle(c, "read", async ({ sql, title }) => {
+  handle(c, "read", async (call) => {
+    const { sql, title } = call;
     const id = idIn(c.req.param("id"));
     const after = c.req.query("after") ?? null;
     if (after !== null && !UUID.test(after)) invalid("after: not an id");
@@ -318,10 +321,18 @@ gameReleases.get("/game-content/:title/releases/:id/contents", (c) =>
     const types = await sql`SELECT s.body FROM gc_releases g
       JOIN gc_type_sets s ON s.title = g.title AND s.hash = g.types_hash WHERE g.title = ${title} AND g.id = ${id}::int`;
     if (!types[0]) return refuse(404, "not_found", "There is no such release.");
+    const [records, unseen]: [unknown[], unknown[]] = [[], []];
+    for (const r of rows.slice(0, PAGE)) {
+      const stored = { body: String(r["body"]), hash: String(r["hash"]) };
+      const seen = await seenBy(call, String(r["id"]), stored);
+      if (seen) records.push(seen);
+      else unseen.push({ id: r["id"], live: r["hash"], draft: null });
+    }
     return {
       types: JSON.parse(String(types[0]["body"])) as unknown,
       languages: [],
-      records: rows.slice(0, PAGE).map((r) => ({ body: r["body"], hash: r["hash"] })),
+      records,
+      unseen,
       next: rows.length > PAGE ? rows[PAGE - 1]!["id"] : null,
     };
   }),
@@ -334,6 +345,7 @@ gameReleases.get("/game-content/:title/releases/:id/contents", (c) =>
  */
 gameReleases.post("/game-content/:title/releases", (c) =>
   handle(c, "release", async (call) => {
+    need(call, "all");
     const { sql, title } = call;
     const body = await jsonBody(c);
     const items = itemsIn(body["records"]);
@@ -389,6 +401,7 @@ gameReleases.post("/game-content/:title/releases", (c) =>
  */
 gameReleases.post("/game-content/:title/restores", (c) =>
   handle(c, "release", async (call) => {
+    need(call, "all");
     const { sql, title, userId } = call;
     const body = await jsonBody(c);
     const items = itemsIn(body["records"]);
@@ -488,11 +501,23 @@ const step = (
     }),
   );
 
-/** POST releases/:id/approve. One that changes types also needs the right to change them. */
+/** POST releases/:id/approve. One that changes types also needs the right to change them. Nobody approves what they can't see. */
 step("approve", "approve", async (tx, call, row) => {
   const { userId } = call;
   if (row.types) need(call, "types");
   if (row.status !== "candidate") refuse(409, "conflict", "It is already approved.");
+  const items = await tx`SELECT i.record_id::text AS id, v.body, v.hash FROM gc_release_items i
+    JOIN gc_revisions v ON v.record_id = i.record_id AND v.hash = i.hash WHERE i.release_id = ${row.id}::int`;
+  for (const item of items) {
+    const stored = { body: String(item["body"]), hash: String(item["hash"]) };
+    if ((await seenBy(call, String(item["id"]), stored))?.body !== stored.body) {
+      refuse(
+        403,
+        "hidden",
+        "It changes something you can't see. Someone who sees everything must approve it.",
+      );
+    }
+  }
   await tx`UPDATE gc_releases SET status = 'approved', approved_by = ${userId}::text::uuid, approved_at = now()
     WHERE id = ${row.id}::int`;
   return { status: "approved" };
@@ -587,12 +612,17 @@ const EXPORTS: Record<
 
 /** GET backup: the tables of a full export, in the order to fetch them. */
 gameReleases.get("/game-content/:title/backup", (c) =>
-  handle(c, "release", async () => ({ tables: Object.keys(EXPORTS) })),
+  handle(c, "release", async (call) => {
+    need(call, "all");
+    return { tables: Object.keys(EXPORTS) };
+  }),
 );
 
 /** GET backup/:table?skip=: rows of a table, exactly as stored. */
 gameReleases.get("/game-content/:title/backup/:table", (c) =>
-  handle(c, "release", async ({ sql, title }) => {
+  handle(c, "release", async (call) => {
+    need(call, "all");
+    const { sql, title } = call;
     const read = Object.hasOwn(EXPORTS, c.req.param("table") ?? "")
       ? EXPORTS[c.req.param("table") ?? ""]!
       : refuse(404, "not_found", "There is no such table.");
@@ -617,7 +647,8 @@ gameReleases.post("/game-content/:title/backups", (c) =>
 
 /** GET packs/:hash: a stored pack. */
 gameReleases.get("/game-content/:title/packs/:hash", (c) =>
-  handle(c, "release", async () => {
+  handle(c, "release", async (call) => {
+    need(call, "all");
     const hash = c.req.param("hash") ?? "";
     const pack = HASH.test(hash) ? await workerEnv.SPACE_BLOB.get(packKey(hash)) : null;
     if (pack === null) return refuse(404, "not_found", "There is no such pack.");

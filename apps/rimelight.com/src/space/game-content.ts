@@ -10,20 +10,28 @@ import { isTitleSlug } from "#api/titles.ts";
 import { auditFor } from "./audit.ts";
 import { caller, isResponse } from "./session.ts";
 import {
+  BODY_MAX,
   backupKey,
   bodyProblem,
+  GAME_ROLES,
   HASH,
+  type Hidden,
+  hiddenIn,
   identityOf,
   IMAGE_MAX,
   IMAGES,
   imageType,
   KEY,
+  mayLimit,
   PACK_MAX,
   packKey,
   type Right,
   type Rights,
   rightsOf,
+  sha256Hex,
   typeFacts,
+  withHidden,
+  withoutHidden,
 } from "./game-content-logic.ts";
 
 export type Sql = ReturnType<typeof getSql>;
@@ -51,7 +59,15 @@ export const invalid = (message: string): never => refuse(422, "invalid_field", 
 const gameContent = new Hono();
 gameContent.use("/game-content/*", auditFor("game-content"));
 
-export type Call = { sql: Sql; title: string; userId: string; rights: Rights };
+export type Call = {
+  sql: Sql;
+  title: string;
+  userId: string;
+  rights: Rights;
+  roles: string[];
+  /** What the person can't see, by record, once it was looked up. */
+  hidden?: Map<string, Hidden>;
+};
 
 /** Refuses a person without the right. */
 export const need = ({ rights }: Call, right: Right): void => {
@@ -74,8 +90,8 @@ export async function handle(
   try {
     if (!isTitleSlug(title)) return refuse(404, "not_found", "There is no such game.");
     const rows = await sql`SELECT role FROM user_roles WHERE user_id = ${who.id}::text::uuid`;
-    const rights = rightsOf(rows.map((r) => String(r["role"])));
-    const call = { sql, title, userId: who.id, rights };
+    const roles = rows.map((r) => String(r["role"]));
+    const call: Call = { sql, title, userId: who.id, rights: rightsOf(roles), roles };
     if (needs !== "read") need(call, needs);
     const answer = await run(call);
     return answer instanceof Response ? answer : Response.json(answer, { headers: NO_STORE });
@@ -117,16 +133,65 @@ export async function keepCopy(title: string, name: string, value: unknown): Pro
   }
 }
 
+/**
+ * What the person can't see, by record: everything the draft or the live contents limit to roles they don't have. Older
+ * versions follow the same limits, so a new limit also covers what was written before it.
+ */
+export async function hiddenFrom(call: Call): Promise<Map<string, Hidden>> {
+  if (call.hidden) return call.hidden;
+  const hidden = new Map<string, Hidden>();
+  if (!call.rights.has("all")) {
+    const rows = await call.sql`SELECT r.id::text AS id, d.body, v.body AS live FROM gc_records r
+      JOIN gc_drafts d ON d.record_id = r.id LEFT JOIN gc_live_items l ON l.record_id = r.id
+      LEFT JOIN gc_revisions v ON v.record_id = l.record_id AND v.hash = l.hash
+      WHERE r.title = ${call.title} AND (d.body ~ '"(roles|limits)":' OR v.body ~ '"(roles|limits)":')`;
+    for (const row of rows) {
+      const ids: Hidden = new Set();
+      for (const body of [row["body"], row["live"]]) {
+        if (body !== null) hiddenIn(String(body), call.roles, ids);
+      }
+      if (ids.size > 0) hidden.set(String(row["id"]), ids);
+    }
+  }
+  call.hidden = hidden;
+  return hidden;
+}
+
+/** What the person can't see in some contents of a record: what is limited now, and what was limited then. */
+async function hiddenOf(call: Call, id: string, body: string): Promise<Hidden> {
+  const now = (await hiddenFrom(call)).get(id);
+  if (call.rights.has("all") || (!now && !mayLimit(body))) return new Set();
+  return hiddenIn(body, call.roles, new Set(now));
+}
+
+/**
+ * Contents of a record as the person may see them, or null when they may not. `whole` is the hash of all of it, when
+ * something was left out.
+ */
+export async function seenBy(
+  call: Call,
+  id: string,
+  stored: { body: string; hash: string },
+): Promise<{ body: string; hash: string; whole?: string } | null> {
+  const hidden = await hiddenOf(call, id, stored.body);
+  if (hidden.size === 0) return stored;
+  const body = withoutHidden(stored.body, hidden);
+  if (body === null) return null;
+  const hash = await sha256Hex(new TextEncoder().encode(body));
+  return hash === stored.hash ? stored : { body, hash, whole: stored.hash };
+}
+
 export const typeRows = async ({ sql, title }: Call): Promise<unknown[]> => {
   const rows = await sql`SELECT body FROM gc_types WHERE title = ${title} ORDER BY name`;
   return rows.map((r) => JSON.parse(String(r["body"])) as unknown);
 };
 
-/** GET types: every type, as data, and whether the person may change records. */
+/** GET types: every type, as data, whether the person may change records, and the roles content can be limited to. */
 gameContent.get("/game-content/:title/types", (c) =>
   handle(c, "read", async (call) => ({
     types: await typeRows(call),
     canEdit: call.rights.has("edit"),
+    roles: GAME_ROLES,
   })),
 );
 
@@ -185,6 +250,8 @@ export type RecordRow = {
   needs_build: boolean;
   live: boolean;
   draft: boolean;
+  /** The ids of the fields and list items the person can't see. */
+  hidden: string[];
 };
 type Wanted = {
   type: string | null;
@@ -194,11 +261,43 @@ type Wanted = {
   text?: string | null;
 };
 
-/** Records by key, each with its draft, or its live contents when it has none. `text` is looked for in keys and contents. */
+/**
+ * Records by key, each with its draft, or its live contents when it has none. `text` is looked for in keys and contents. What
+ * the person can't see is left out, and isn't found either.
+ */
 export async function recordRows(
+  call: Call,
+  wanted: Wanted,
+): Promise<{ records: RecordRow[]; next: string | null }> {
+  const hidden = await hiddenFrom(call);
+  const found: RecordRow[] = [];
+  const text = wanted.text?.toLowerCase();
+  let { after } = wanted;
+  for (;;) {
+    const page = await storedRows(call, { ...wanted, after, limit: wanted.limit + 1 });
+    for (const row of page) {
+      const ids = hidden.get(row.id);
+      if (ids) {
+        row.body = row.body === null ? null : withoutHidden(row.body, ids);
+        if (ids.has(row.id)) continue;
+        const words = `${row.key}\n${row.body ?? ""}`.toLowerCase();
+        if (text !== undefined && !words.includes(text)) continue;
+        row.hidden = [...ids];
+      }
+      found.push(row);
+    }
+    // A page may hold only records the person can't see, so it goes on until there are enough.
+    if (page.length <= wanted.limit || found.length > wanted.limit) break;
+    after = page.at(-1)!.key;
+  }
+  const records = found.slice(0, wanted.limit);
+  return { records, next: found.length > wanted.limit ? records.at(-1)!.key : null };
+}
+
+async function storedRows(
   { sql, title }: Call,
   { type, key, after, limit, text = null }: Wanted,
-): Promise<{ records: RecordRow[]; next: string | null }> {
+): Promise<RecordRow[]> {
   const like = text === null ? null : `%${text.replace(/[\\%_]/g, (m) => `\\${m}`)}%`;
   const rows =
     await sql`SELECT r.id::text AS id, r.type_id::text AS type, r.key, r.code, d.revision::text AS revision,
@@ -212,11 +311,14 @@ export async function recordRows(
       AND (${type}::text IS NULL OR r.type_id = ${type}::text::uuid)
       AND (${like}::text IS NULL OR r.key ILIKE ${like}::text OR COALESCE(d.body, v.body) ILIKE ${like}::text)
       AND (${key}::text IS NULL OR r.key = ${key}::text) AND r.key COLLATE "C" > ${after}::text
-    ORDER BY r.key COLLATE "C" LIMIT ${limit + 1}`;
-  const records = rows
-    .slice(0, limit)
-    .map((r) => Object.assign({}, r, { revision: Number(r["revision"]) }) as unknown as RecordRow);
-  return { records, next: rows.length > limit ? records.at(-1)!.key : null };
+    ORDER BY r.key COLLATE "C" LIMIT ${limit}`;
+  return rows.map(
+    (r) =>
+      Object.assign({}, r, {
+        revision: Number(r["revision"]),
+        hidden: [],
+      }) as unknown as RecordRow,
+  );
 }
 
 /**
@@ -235,16 +337,19 @@ gameContent.get("/game-content/:title/records", (c) =>
 export type Version = { version: string; live_at: string; made_by: string | null; body: string };
 
 /** The versions in which a record changed, newest first. */
-export async function historyOf(
-  { sql, title }: Call,
-  id: string,
-): Promise<{ versions: Version[] }> {
+export async function historyOf(call: Call, id: string): Promise<{ versions: Version[] }> {
+  const { sql, title } = call;
   const rows = await sql`SELECT g.version, g.live_at, e.name AS made_by, v.body
     FROM gc_release_items i JOIN gc_releases g ON g.id = i.release_id AND g.title = ${title} AND g.status = 'live'
     JOIN gc_revisions v ON v.record_id = i.record_id AND v.hash = i.hash
     LEFT JOIN employees e ON e.id = v.created_by
     WHERE i.record_id = ${id}::text::uuid ORDER BY g.position DESC LIMIT ${PAGE}`;
-  return { versions: rows as unknown as Version[] };
+  const versions: Version[] = [];
+  for (const row of rows as unknown as Version[]) {
+    const seen = await seenBy(call, id, { body: row.body, hash: "" });
+    if (seen) versions.push({ ...row, body: seen.body });
+  }
+  return { versions };
 }
 
 /** GET records/:id/history. */
@@ -333,26 +438,33 @@ const inCandidate = (tx: Sql, id: string) =>
 
 /**
  * Saves a draft, from { revision, body, hash, ready, needs_build }, if `revision` is still the current one. The contents may carry a new key until the record is in a candidate or has been live; the id, type and player
- * code can't change. Saving also accepts whatever is live now as the draft's base.
+ * code can't change. Saving also accepts whatever is live now as the draft's base. Parts the person can't see stay as they are.
  */
 export async function saveDraft(
-  { sql, title, userId, rights }: Call,
+  call: Call,
   id: string,
   given: Record<string, unknown>,
 ): Promise<{ revision: number }> {
   if (!UUID.test(id)) refuse(404, "not_found", "There is no such record.");
-  const { revision, body, hash, ready, needs_build, preview } = given;
+  const { sql, title, userId, rights } = call;
+  const { revision, ready, needs_build, preview } = given;
+  let { body, hash } = given;
   if (!Number.isInteger(revision)) return invalid("revision: not a whole number");
   const problem = await bodyProblem(body, hash);
   if (problem !== null) return invalid(problem);
   const claimed = identityOf(body as string);
   if (claimed === null) return invalid("The contents aren't a record.");
+  const hidden = (await hiddenFrom(call)).get(id) ?? new Set<string>();
+  if (hidden.has(id)) refuse(404, "not_found", "There is no such record.");
   try {
     const saved = await sql.begin(async (tx) => {
       const rows =
-        await tx`SELECT r.type_id::text AS type, r.key, r.code, r.first_live, d.revision::text AS revision, t.body AS type_body
+        await tx`SELECT r.type_id::text AS type, r.key, r.code, r.first_live, d.revision::text AS revision, t.body AS type_body,
+            COALESCE(d.body, v.body) AS body
           FROM gc_records r JOIN gc_drafts d ON d.record_id = r.id
           LEFT JOIN gc_types t ON t.title = r.title AND t.id = r.type_id
+          LEFT JOIN gc_live_items l ON l.record_id = r.id
+          LEFT JOIN gc_revisions v ON v.record_id = l.record_id AND v.hash = l.hash
           WHERE r.title = ${title} AND r.id = ${id}::text::uuid AND r.discarded_at IS NULL FOR UPDATE OF r, d`;
       const row = rows[0];
       if (!row) return refuse(404, "not_found", "There is no such record.");
@@ -367,6 +479,22 @@ export async function saveDraft(
       const code = row["code"] as number | null;
       if (claimed.id !== id || claimed.type !== row["type"] || claimed.code !== code) {
         return invalid("The contents belong to another record.");
+      }
+      if (hidden.size > 0) {
+        body = withHidden(String(row["body"]), body as string, hidden);
+        if (body === null) {
+          return refuse(
+            409,
+            "hidden",
+            "You removed something with parts you can't see. Ask someone who sees them.",
+          );
+        }
+        if ((body as string).length > BODY_MAX) invalid("The contents are too large.");
+        hash = await sha256Hex(new TextEncoder().encode(body as string));
+      }
+      const lost = rights.has("all") ? new Set<string>() : hiddenIn(body as string, call.roles);
+      if ([...lost].some((part) => !hidden.has(part))) {
+        invalid("You would limit something to roles you don't have, and couldn't see it any more.");
       }
       if (claimed.key !== row["key"]) {
         if (row["first_live"] !== null) invalid("key: it has been live, so it can't change");
@@ -409,9 +537,14 @@ gameContent.put("/game-content/:title/records/:id/draft", (c) =>
  * with it: its key is free again, but its id and player code are never used for another.
  */
 gameContent.delete("/game-content/:title/records/:id/draft", (c) =>
-  handle(c, "edit", async ({ sql, title, userId, rights }) => {
+  handle(c, "edit", async (call) => {
+    const { sql, title, userId, rights } = call;
     const id = c.req.param("id") ?? "";
-    if (!UUID.test(id)) refuse(404, "not_found", "There is no such record.");
+    const hidden = (await hiddenFrom(call)).get(id);
+    if (!UUID.test(id) || hidden?.has(id)) refuse(404, "not_found", "There is no such record.");
+    if (hidden) {
+      refuse(409, "hidden", "It has parts you can't see. Ask someone who sees them to discard it.");
+    }
     const revision = Number(c.req.query("revision"));
     return sql.begin(async (tx) => {
       const rows =
@@ -446,7 +579,8 @@ gameContent.delete("/game-content/:title/records/:id/draft", (c) =>
 
 /**
  * GET contents?after=: everything a compile reads, a page of records at a time, by id: each record's live contents and its
- * draft. `types` are the uploaded type files; `live` has the live version and the types it was made with.
+ * draft. `types` are the uploaded type files; `live` has the live version and the types it was made with. `unseen` lists the
+ * records the person can't see, with their hashes, so a build of the rest still knows what content it was made from.
  */
 gameContent.get("/game-content/:title/contents", (c) =>
   handle(c, "read", async (call) => {
@@ -461,18 +595,24 @@ gameContent.get("/game-content/:title/contents", (c) =>
       WHERE r.title = ${title} AND r.discarded_at IS NULL AND (d.body IS NOT NULL OR v.body IS NOT NULL)
         AND (${after}::text IS NULL OR r.id > ${after}::text::uuid)
       ORDER BY r.id LIMIT ${PAGE + 1}`;
-    const records = rows.slice(0, PAGE).map((r) => ({
-      live: r["live_body"] === null ? null : { body: r["live_body"], hash: r["live_hash"] },
-      draft:
-        r["body"] === null
-          ? null
-          : {
-              body: r["body"],
-              hash: r["hash"],
-              ready: r["ready"],
-              needs_build: r["needs_build"],
-            },
-    }));
+    const [records, unseen]: [unknown[], unknown[]] = [[], []];
+    for (const r of rows.slice(0, PAGE)) {
+      const id = String(r["id"]);
+      const part = async (body: unknown, hash: unknown) =>
+        typeof body === "string" ? seenBy(call, id, { body, hash: String(hash) }) : null;
+      const [seenLive, seenDraft] = [
+        await part(r["live_body"], r["live_hash"]),
+        await part(r["body"], r["hash"]),
+      ];
+      if (seenLive === null && seenDraft === null) {
+        unseen.push({ id, live: r["live_hash"], draft: r["hash"] });
+        continue;
+      }
+      records.push({
+        live: seenLive,
+        draft: seenDraft && { ...seenDraft, ready: r["ready"], needs_build: r["needs_build"] },
+      });
+    }
     const live = await sql`SELECT g.id::text AS id, g.version, s.body FROM gc_channels h
       JOIN gc_releases g ON g.id = h.release_id JOIN gc_type_sets s ON s.title = g.title AND s.hash = g.types_hash
       WHERE h.title = ${title} AND h.channel = 'live'`;
@@ -488,6 +628,7 @@ gameContent.get("/game-content/:title/contents", (c) =>
       // English is always on. Others can be switched on once releases carry the language settings.
       languages: [],
       records,
+      unseen,
       next: rows.length > PAGE ? rows[PAGE - 1]!["id"] : null,
     };
   }),
@@ -582,10 +723,11 @@ export async function needFiles(packs: readonly string[], images: unknown): Prom
 
 /**
  * POST dev-builds: registers a build of the drafts, so the game API knows its rules. One with a `branch` was pulled into the
- * repository. One without is what the dev channel holds from now on.
+ * repository. One without is what the dev channel holds from now on, and is made by someone who sees everything.
  */
 gameContent.post("/game-content/:title/dev-builds", (c) =>
-  handle(c, "edit", async ({ sql, title, userId }) => {
+  handle(c, "edit", async (call) => {
+    const { sql, title, userId } = call;
     const body = await jsonBody(c);
     const hash = (name: string): string => {
       const value = body[name];
@@ -597,6 +739,7 @@ gameContent.post("/game-content/:title/dev-builds", (c) =>
     if (branch !== null && (typeof branch !== "string" || branch === "" || branch.length > 200)) {
       return invalid("branch: enter a name");
     }
+    if (branch === null) need(call, "all");
     const packs = [hash("server_pack"), hash("client_pack"), hash("rules_pack")];
     await needFiles(packs, body["images"]);
     const rows =
