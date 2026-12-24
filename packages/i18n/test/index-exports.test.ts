@@ -42,9 +42,9 @@ describe("index exports", () => {
   });
 
   it("shares live state between namespace and named access", () => {
-    i18n.setCurrentLocale("pt");
-    expect(i18n.getCurrentLocale()).toBe("pt");
-    expect(getCurrentLocale()).toBe("pt");
+    i18n.setCurrentLocale("pt-BR");
+    expect(i18n.getCurrentLocale()).toBe("pt-BR");
+    expect(getCurrentLocale()).toBe("pt-BR");
     i18n.setCurrentLocale("en");
     expect(getCurrentLocale()).toBe("en");
     expect(setCurrentLocale).toBe(i18n.setCurrentLocale);

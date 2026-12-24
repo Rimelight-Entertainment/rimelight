@@ -2,7 +2,7 @@ import { Hono } from "hono";
 import { afterEach, beforeEach, describe, expect, it } from "vite-plus/test";
 import { i18n } from "../src/middleware";
 import { getCurrentLocale, getLocaleUrl } from "../src/index";
-import { activeConfig, matchLocale } from "../src/runtime";
+import { activeConfig, matchLanguage, matchLocale } from "../src/runtime";
 
 describe("locale matching", () => {
   let snapshot: Partial<typeof activeConfig>;
@@ -21,6 +21,14 @@ describe("locale matching", () => {
     expect(matchLocale("pt")).toBeUndefined();
     expect(matchLocale(undefined)).toBeUndefined();
     expect(matchLocale("")).toBeUndefined();
+  });
+
+  it("gives a reader of any variant of a language its configured one", () => {
+    Object.assign(activeConfig, { locales: ["en", "pt-BR"] });
+    expect(matchLanguage("pt")).toBe("pt-BR");
+    expect(matchLanguage("pt-PT")).toBe("pt-BR");
+    expect(matchLanguage("en-GB")).toBe("en");
+    expect(matchLanguage("fr")).toBeUndefined();
   });
 
   it("rebuilds its index when the locale list is replaced", () => {
@@ -44,7 +52,7 @@ describe("explicit locale resolver registration", () => {
   beforeEach(() => {
     snapshot = { ...activeConfig };
     Object.assign(activeConfig, {
-      locales: ["en", "pt", "pt-BR"],
+      locales: ["en", "es", "es-MX"],
       defaultLocale: "en",
       prefixDefaultLocale: false,
     });
@@ -55,14 +63,14 @@ describe("explicit locale resolver registration", () => {
   });
 
   it("resolves the request locale once i18n() is mounted", async () => {
-    const app = new Hono().use(i18n()).get("/pt/hello", (c) => c.text(getCurrentLocale()));
-    const res = await app.request("/pt/hello");
-    expect(await res.text()).toBe("pt");
+    const app = new Hono().use(i18n()).get("/es/hello", (c) => c.text(getCurrentLocale()));
+    const res = await app.request("/es/hello");
+    expect(await res.text()).toBe("es");
   });
 
   it("prefers the full Accept-Language tag over its base", async () => {
     const app = new Hono().use(i18n()).get("/hello", (c) => c.text(getCurrentLocale()));
-    const res = await app.request("/hello", { headers: { "accept-language": "pt-BR,en;q=0.5" } });
-    expect(await res.text()).toBe("pt-BR");
+    const res = await app.request("/hello", { headers: { "accept-language": "es-MX,en;q=0.5" } });
+    expect(await res.text()).toBe("es-MX");
   });
 });

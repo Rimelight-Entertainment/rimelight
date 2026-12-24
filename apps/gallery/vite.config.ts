@@ -8,7 +8,7 @@ import { fillShell, type RenderedPage } from "./scripts/shell.ts";
 
 // The gallery's own strings are none: ui's built-in strings come from @rimelight/ui, so the
 // i18n plugin only needs the locale codes (the same two the story toolbar offers).
-const LOCALES = ["en", "pt"];
+const LOCALES = ["en", "pt-BR"];
 
 interface EntryServer {
   render: (url: string) => RenderedPage;

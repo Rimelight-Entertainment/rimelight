@@ -1970,7 +1970,7 @@ function uiDataFiles(root: any, specDir: string): Map<string, string> {
 //   web:   ../ui/src/components/<dir>/<dir>.types.ts. A generated block (props, models, events, slots) is appended
 //          after the hand-written types, or replaced in place; the rest of the file is kept as it is.
 //   slint: crate/ui/generated/{enums,structs,slots,ui-strings}.slint
-//   rust:  UI_STRINGS in crate/src/ui_data.rs (en and pt values), appended to the UI data file.
+//   rust:  UI_STRINGS in crate/src/ui_data.rs (en and pt-BR values), appended to the UI data file.
 // ---------------------------------------------------------------------------
 
 // A spec type: a name ("string", "[Item]", a model), an enum, a list of a name, a union of types, or a callback.
@@ -2718,18 +2718,18 @@ function uiStringsSlint(skipped: string[], comps: SpecComponent[]): string {
   ].join("\n");
 }
 
-// The locale table as Rust data: (key, en, pt). Appended to crate/src/ui_data.rs.
+// The locale table as Rust data: (key, en, pt-BR). Appended to crate/src/ui_data.rs.
 function uiStringsRust(): string {
   const en = uiLocaleEntries("en");
-  const pt = new Map(uiLocaleEntries("pt"));
+  const pt = new Map(uiLocaleEntries("pt-BR"));
   const rows = en.map(([k, v]) => {
     const p = pt.get(k);
-    if (p === undefined) fail(`locale: pt is missing ${k}`);
+    if (p === undefined) fail(`locale: pt-BR is missing ${k}`);
     return `    (${rs(k)}, ${rs(v)}, ${rs(p)}),`;
   });
   return [
     "",
-    "/// Built-in UI strings from `packages/ui/src/locale`: (dotted key, en, pt). An app sets the value for its locale.",
+    "/// Built-in UI strings from `packages/ui/src/locale`: (dotted key, en, pt-BR). An app sets the value for its locale.",
     "pub const UI_STRINGS: &[(&str, &str, &str)] = &[",
     ...rows,
     "];",

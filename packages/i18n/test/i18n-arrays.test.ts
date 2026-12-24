@@ -31,7 +31,7 @@ describe("@rimelight/i18n array, object, and deep path support", () => {
         },
       },
     },
-    pt: {
+    "pt-BR": {
       resume: {
         title: "Currículo",
         tags: ["TypeScript", "SolidJS", "Unreal Engine"],
@@ -58,7 +58,7 @@ describe("@rimelight/i18n array, object, and deep path support", () => {
   it("retrieves flat translations as strings via t()", () => {
     setCurrentLocale("en");
     expect(t("resume.title")).toBe("Resume");
-    setCurrentLocale("pt");
+    setCurrentLocale("pt-BR");
     expect(t("resume.title")).toBe("Currículo");
   });
 
@@ -69,7 +69,7 @@ describe("@rimelight/i18n array, object, and deep path support", () => {
     expect(t("resume.experiences.0.details.location")).toBe("Curitiba");
     expect(t("resume.settings.nested.deep")).toBe("Found value");
 
-    setCurrentLocale("pt");
+    setCurrentLocale("pt-BR");
     expect(t("resume.experiences.0.role")).toBe("Programador de Jogos");
     expect(t("resume.experiences.0.bullets.0")).toBe("Treinamento na Unreal Engine");
   });
@@ -90,7 +90,7 @@ describe("@rimelight/i18n array, object, and deep path support", () => {
     expect(exp.length).toBe(2);
     expect(exp[0].role).toBe("Game Programmer");
 
-    setCurrentLocale("pt");
+    setCurrentLocale("pt-BR");
     const expPt = t.raw<any[]>("resume.experiences");
     expect(expPt.length).toBe(1);
     expect(expPt[0].role).toBe("Programador de Jogos");

@@ -60,11 +60,11 @@ describe("@rimelight/i18n middleware", () => {
   });
 
   it("negotiates the redirect target from the Accept-Language header", async () => {
-    config({ locales: ["en", "pt"] });
+    config({ locales: ["en", "pt-BR"] });
     const result = await runMiddleware("/about", {
       headers: { "accept-language": "pt-BR,pt;q=0.9,en;q=0.8" },
     });
-    expect(result.location).toBe("/pt/about");
+    expect(result.location).toBe("/pt-BR/about");
   });
 
   it("serves locale-prefixed paths as-is, matching the prefix case-insensitively", async () => {
@@ -87,16 +87,16 @@ describe("@rimelight/i18n middleware", () => {
   });
 
   it("strips the default locale prefix when prefixDefaultLocale is false", async () => {
-    config({ prefixDefaultLocale: false, locales: ["en", "pt"] });
+    config({ prefixDefaultLocale: false, locales: ["en", "pt-BR"] });
 
     // Redundant default-locale prefix is stripped
     const resEn = await runMiddleware("/en/about");
     expect(resEn.location).toBe("/about");
 
     // Non-default locale is served as-is
-    const resPt = await runMiddleware("/pt/about");
+    const resPt = await runMiddleware("/pt-BR/about");
     expect(resPt.nextCalled).toBe(true);
-    expect(resPt.activeLocale).toBe("pt");
+    expect(resPt.activeLocale).toBe("pt-BR");
 
     // Unprefixed path resolves to the default locale
     const resUnprefixed = await runMiddleware("/about");
@@ -127,10 +127,10 @@ describe("@rimelight/i18n middleware", () => {
 
   it("serves /locales/:locale.json directly for external consumers", async () => {
     config({
-      locales: ["en", "pt"],
+      locales: ["en", "pt-BR"],
       translations: {
         en: { greeting: "Hello" },
-        pt: { greeting: "Olá" },
+        "pt-BR": { greeting: "Olá" },
       },
     });
 

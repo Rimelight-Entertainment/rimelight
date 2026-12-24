@@ -20,22 +20,22 @@ describe("RLLocaleSelector", () => {
     const values = Array.from(container.querySelectorAll('[data-slot="option"]')).map((option) =>
       option.getAttribute("value"),
     );
-    expect(values).toEqual(["en", "pt"]);
+    expect(values).toEqual(["en", "pt-BR"]);
   });
 
   it("lists only the given locales when they are supplied as objects", () => {
     const container = mountComponent(() => (
-      <RLLocaleSelector locales={[{ code: "pt", label: "Português" }]} />
+      <RLLocaleSelector locales={[{ code: "pt-BR", label: "Português" }]} />
     ));
     const options = Array.from(container.querySelectorAll('[data-slot="option"]'));
-    expect(options.map((option) => option.getAttribute("value"))).toEqual(["pt"]);
+    expect(options.map((option) => option.getAttribute("value"))).toEqual(["pt-BR"]);
     expect(container.innerHTML).toContain("Português");
   });
 
   it("pre-selects currentLocale over the active locale", () => {
-    const container = mountComponent(() => <RLLocaleSelector currentLocale="pt" />);
+    const container = mountComponent(() => <RLLocaleSelector currentLocale="pt-BR" />);
     const selected = container.querySelector('[data-slot="option"][selected]');
-    expect(selected?.getAttribute("value")).toBe("pt");
+    expect(selected?.getAttribute("value")).toBe("pt-BR");
   });
 
   it("switches to icon mode and shows the default globe icon", () => {

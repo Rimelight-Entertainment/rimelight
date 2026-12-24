@@ -7,7 +7,7 @@ vi.mock("virtual:rimelight-ui", () => ({
 
 vi.mock("virtual:rimelight-i18n", () => ({
   config: {
-    locales: ["en", "pt"],
+    locales: ["en", "pt-BR"],
     defaultLocale: "en",
     // No prefix for the default locale, so existing href assertions stay unchanged.
     prefixDefaultLocale: false,

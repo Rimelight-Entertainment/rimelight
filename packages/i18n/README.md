@@ -36,7 +36,7 @@ Translations live in one JSON file per locale, in `src/i18n` by default:
 
 ```
 src/i18n/en.json   # base locale: defines every key
-src/i18n/pt.json
+src/i18n/pt-BR.json
 ```
 
 **Vite plugin.** Loads the files and generates the typed keys. Set `types` to choose where the typed keys go:
@@ -68,11 +68,11 @@ import { t, getLocaleUrl, getCurrentLocale, getLocaleInfo } from "@rimelight/i18
 t("nav.home"); // "Home"
 t("auth.welcome", { name: "Ana" }); // "Welcome, Ana!"
 t("modals.items", { count: 3 }); // picks the plural branch for `count`
-t.localize({ en: "Hello", pt: "Olá" }); // resolves a content object for the current locale
+t.localize({ en: "Hello", "pt-BR": "Olá" }); // resolves a content object for the current locale
 t.raw("some.namespace"); // untyped lookup of any value, objects included
 
-getLocaleUrl("/about"); // "/pt/about" when pt is current
-getCurrentLocale(); // "pt"
+getLocaleUrl("/about"); // "/pt-BR/about" when pt-BR is current
+getCurrentLocale(); // "pt-BR"
 getLocaleInfo().tag; // "pt-BR", for <html lang>
 ```
 
@@ -159,7 +159,7 @@ Requirements and limits:
 
 ## External consumers
 
-The middleware serves each dictionary as JSON at `/locales/<locale>.json`, with a one-hour cache. Each file is the whole locale: its own keys, plus the default locale's value for every key it lacks. So a `pt.json` has every key the default locale has, and some of them are in English.
+The middleware serves each dictionary as JSON at `/locales/<locale>.json`, with a one-hour cache. Each file is the whole locale: its own keys, plus the default locale's value for every key it lacks. So a `pt-BR.json` has every key the default locale has, and some of them are in English.
 
 ## Development
 

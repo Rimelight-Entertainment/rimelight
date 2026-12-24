@@ -19,7 +19,7 @@ vi.mock("virtual:rimelight-seo", () => ({
 
 vi.mock("virtual:rimelight-i18n", () => ({
   config: {
-    locales: ["en", "pt"],
+    locales: ["en", "pt-BR"],
     defaultLocale: "en",
     prefixDefaultLocale: false,
   },

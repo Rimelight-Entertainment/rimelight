@@ -9,7 +9,7 @@ export interface I18nLintConfig {
 }
 
 export interface LocaleOptions {
-  /** BCP 47 tag for hreflang, `og:locale`, `<html lang>` and formatting. Default: derived, e.g. `pt` → `pt-BR`. */
+  /** BCP 47 tag for hreflang, `og:locale`, `<html lang>` and formatting. Default: derived, e.g. `en` → `en-US`. */
   tag?: string;
   /** Display name. Default: the language's own name, e.g. "Português". */
   label?: string;
@@ -27,7 +27,7 @@ export interface LocaleInfo {
 export interface I18nConfig {
   /**
    * Locale codes (URL prefixes / JSON file names). Defaults to the JSON files found.
-   * Use an object to override derived info, e.g. `{ en: {}, pt: { tag: "pt-PT" } }` or `{ pt: "pt-PT" }`.
+   * Use an object to override derived info, e.g. `{ en: { tag: "en-GB" }, es: {} }` or `{ en: "en-GB" }`.
    */
   locales?: readonly string[] | Record<string, string | LocaleOptions>;
   defaultLocale?: string;

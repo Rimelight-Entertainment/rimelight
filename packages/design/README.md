@@ -73,7 +73,7 @@ the usage and the result match.
 | D12 | The design package stays in the web monorepo. `rimelight-native` keeps the pinned git dependency, with an xtask command for the `rev` bump.                                                                                                                                                                                                                                                                                       |
 | D13 | The Rimelight Iconify collection lives inside this package (`icons/`) and is published with it.                                                                                                                                                                                                                                                                                                                                   |
 | D14 | Custom icons follow Lucide's drawing rules, checked by the build. Brand logos are exempt and marked multicolour.                                                                                                                                                                                                                                                                                                                  |
-| D15 | Every component in the spec gets an automatic docs page. CMS entries only add prose around it.                                                                                                                                                                                                                                                                                                                                    |
+| D15 | Every component in the spec gets an automatic docs page. Docs pages written in Space only add prose around it.                                                                                                                                                                                                                                                                                                                    |
 
 **Owner decisions (2026-12-10)**
 
@@ -425,7 +425,7 @@ this is a documented platform gap, tracked until Slint adds the role.
 ### 4.7 Built-in strings and locale
 
 Strings a component draws itself (close, loading, no results, pagination labels) come from a shared locale table in
-the spec with `en` and `pt`. The web reads it from `src/locale`; Slint gets a generated `UiStrings` global whose
+the spec with `en` and `pt-BR`. The web reads it from `src/locale`; Slint gets a generated `UiStrings` global whose
 values the app sets for the current locale. Today Slint takes them as props (`close-label`); those props go.
 
 ### 4.8 Surfaces and scoped looks (no flags)
@@ -592,7 +592,7 @@ in the browser. A client-only gallery would never see a hydration error.
 
 - The same frame as the native gallery: sidebar of stories by section (Foundations, Components, Templates, Shell),
   toolbar with theme, locale, viewport (desktop/tablet/phone), text scale (100–200 %) and reduced motion.
-- The URL state: `?story=components/button&variant=loading&theme=dark&locale=pt&viewport=phone&scale=125&motion=reduced`.
+- The URL state: `?story=components/button&variant=loading&theme=dark&locale=pt-BR&viewport=phone&scale=125&motion=reduced`.
 - A Foundations section driven by `tokens.json`: ramps, roles, contrast, type, spacing, radius, shadows, icons.
 - Hot reload through Vite.
 

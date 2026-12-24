@@ -2327,7 +2327,7 @@ pub const KEYWORDS: &[(&str, Keyword)] = &[
     ("origin-bottom-right", Keyword::Origin([1.0, 1.0])),
 ];
 
-/// Built-in UI strings from `packages/ui/src/locale`: (dotted key, en, pt). An app sets the value for its locale.
+/// Built-in UI strings from `packages/ui/src/locale`: (dotted key, en, pt-BR). An app sets the value for its locale.
 pub const UI_STRINGS: &[(&str, &str, &str)] = &[
     ("chat.label", "Conversation", "Conversa"),
     ("chat-messages.label", "Messages", "Mensagens"),

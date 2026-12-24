@@ -1,7 +1,7 @@
 import type { JSX } from "@solidjs/web";
 import { getCurrentLocale, t } from "@rimelight/i18n";
 import en from "./en.json";
-import pt from "./pt.json";
+import ptBR from "./pt-BR.json";
 import es from "./es.json";
 
 // Locale files are nested like every other Rimelight project; lookups use dotted keys.
@@ -16,7 +16,7 @@ const flatten = (dict: Dictionary, prefix = ""): Record<string, string> =>
 
 const messages: Record<string, Record<string, string>> = {
   en: flatten(en),
-  pt: flatten(pt),
+  "pt-BR": flatten(ptBR),
   es: flatten(es),
 };
 

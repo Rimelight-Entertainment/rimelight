@@ -10,8 +10,8 @@ describe("@rimelight/i18n advanced runtime & edge cases", () => {
     expect(t.plural(5, "en")).toBe("other");
 
     // Portuguese
-    expect(t.plural(1, "pt")).toBe("one");
-    expect(t.plural(2, "pt")).toBe("other");
+    expect(t.plural(1, "pt-BR")).toBe("one");
+    expect(t.plural(2, "pt-BR")).toBe("other");
 
     expect(t.plural(1, "pt-BR")).toBe("one");
     expect(t.plural(2, "pt-BR")).toBe("other");
@@ -20,7 +20,7 @@ describe("@rimelight/i18n advanced runtime & edge cases", () => {
   it("should expose plural categories through t.plural", () => {
     Object.assign(activeConfig, {
       defaultLocale: "en",
-      locales: ["en", "pt"],
+      locales: ["en", "pt-BR"],
       translations: { en: {} },
     });
 
@@ -29,7 +29,7 @@ describe("@rimelight/i18n advanced runtime & edge cases", () => {
     expect(t.plural(1)).toBe("one");
     expect(t.plural(5)).toBe("other");
 
-    setCurrentLocale("pt");
+    setCurrentLocale("pt-BR");
     expect(t.plural(1)).toBe("one");
     expect(t.plural(2)).toBe("other");
 
@@ -102,7 +102,7 @@ describe("@rimelight/i18n advanced runtime & edge cases", () => {
   it("should locale-format the numeric count param during interpolation", () => {
     Object.assign(activeConfig, {
       defaultLocale: "en",
-      locales: ["en", "pt"],
+      locales: ["en", "pt-BR"],
       translations: {
         en: {
           messages: {
@@ -115,7 +115,7 @@ describe("@rimelight/i18n advanced runtime & edge cases", () => {
             rating: "rating: {score}",
           },
         },
-        pt: {
+        "pt-BR": {
           messages: {
             unread: {
               other: "{count} novas mensagens",
@@ -128,7 +128,7 @@ describe("@rimelight/i18n advanced runtime & edge cases", () => {
     // Grouped per locale
     setCurrentLocale("en");
     expect(t("messages.unread", { count: 1234 })).toBe("1,234 new messages");
-    setCurrentLocale("pt");
+    setCurrentLocale("pt-BR");
     expect(t("messages.unread", { count: 1234 })).toBe("1.234 novas mensagens");
 
     // Non-count params are not formatted

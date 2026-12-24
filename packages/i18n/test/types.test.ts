@@ -30,7 +30,7 @@ describe("typed t() keys", () => {
     typed("nav.home", { x: 1 });
     typed("messages.welcome", { user: "Ana" });
     typed("nav.home");
-    typed("nav.home", undefined, "pt");
+    typed("nav.home", undefined, "pt-BR");
   });
 
   it("requires count for plural keys", () => {

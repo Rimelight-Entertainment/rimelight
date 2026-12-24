@@ -5,15 +5,16 @@ import {
   isSkippedPath,
   loadLocale,
   loadPathname,
+  matchLanguage,
   matchLocale,
   registerLocaleResolver,
 } from "./runtime";
 
-/** The first configured locale that an `Accept-Language` header asks for, matching the full tag before the base. */
+/** The first configured locale that an `Accept-Language` header asks for, matching the full tag first. */
 const fromAcceptLanguage = (header = ""): string | undefined => {
   for (const entry of header.split(",")) {
     const tag = entry.split(";")[0]!.trim();
-    const match = matchLocale(tag) ?? matchLocale(tag.split("-")[0]);
+    const match = matchLanguage(tag);
     if (match) return match;
   }
   return undefined;

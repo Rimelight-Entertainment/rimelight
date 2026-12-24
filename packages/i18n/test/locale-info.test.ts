@@ -3,10 +3,10 @@ import { getLocaleInfo } from "../src/index";
 
 describe("getLocaleInfo", () => {
   it("derives tag, label and direction from the locale code", () => {
-    expect(getLocaleInfo("pt")).toEqual({
-      code: "pt",
+    expect(getLocaleInfo("pt-BR")).toEqual({
+      code: "pt-BR",
       tag: "pt-BR",
-      label: "Português",
+      label: "Português (Brasil)",
       dir: "ltr",
     });
     expect(getLocaleInfo("en").tag).toBe("en-US");

@@ -86,6 +86,20 @@ const localeIndex = (): LocaleIndex => {
 export const matchLocale = (value: string | undefined): string | undefined =>
   value ? localeIndex().byLowerCase.get(value.toLowerCase()) : undefined;
 
+/**
+ * The configured locale for a language tag a reader asks for: the tag itself, its base language, then any locale of the
+ * same language (`pt` and `pt-PT` give `pt-BR`). For readers' preferences only; URLs match exactly (`matchLocale`).
+ */
+export const matchLanguage = (tag: string | undefined): string | undefined => {
+  if (!tag) return undefined;
+  const base = tag.split("-")[0]!.toLowerCase();
+  return (
+    matchLocale(tag) ??
+    matchLocale(base) ??
+    activeConfig.locales.find((locale) => locale.split("-")[0]!.toLowerCase() === base)
+  );
+};
+
 const merge = (
   target: Record<string, unknown>,
   source: Record<string, unknown>,
@@ -261,9 +275,9 @@ const resolveBrowserLocale = (): string | undefined => {
       : undefined;
   if (fromPath) return fromPath;
 
-  // `<html lang>` carries the full tag (`pt-BR`); the configured code is its base (`pt`).
+  // `<html lang>` carries the full tag (`en-US`); the configured code may be its base (`en`).
   const lang = typeof document !== "undefined" ? document.documentElement?.lang : undefined;
-  return lang ? (matchLocale(lang) ?? matchLocale(lang.split("-")[0])) : undefined;
+  return matchLanguage(lang);
 };
 
 /** Returns the supported locale codes. */

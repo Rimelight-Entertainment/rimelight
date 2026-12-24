@@ -47,13 +47,13 @@ describe("@rimelight/i18n Vite virtual module plugin", () => {
   it("client config starts with empty dictionaries and one loader per namespace and locale", async () => {
     const root = project({
       en: { page: { home: { title: "Home" } } },
-      pt: { page: { home: { title: "Início" } } },
+      "pt-BR": { page: { home: { title: "Início" } } },
     });
     try {
       const plugin: Plugin = i18n();
       await started(plugin, root);
       const code = (await callHook(plugin.load, RESOLVED_VIRTUAL_ID)) as string;
-      expect(code).toContain('"translations":{"en":{},"pt":{}}');
+      expect(code).toContain('"translations":{"en":{},"pt-BR":{}}');
       expect(code).toContain(
         '"page.home": { "en": () => import("virtual:rimelight-i18n-ns/page.home/en")',
       );
@@ -65,29 +65,29 @@ describe("@rimelight/i18n Vite virtual module plugin", () => {
   it("emits a fallback loader only for the keys a locale lacks", async () => {
     const root = project({
       en: { page: { home: { title: "Home", subtitle: "Sub" } }, error: { retry: "Retry" } },
-      pt: { page: { home: { title: "Início" } }, error: { retry: "Tentar" } },
+      "pt-BR": { page: { home: { title: "Início" } }, error: { retry: "Tentar" } },
     });
     try {
       const plugin: Plugin = i18n();
       await started(plugin, root);
       const code = (await callHook(plugin.load, RESOLVED_VIRTUAL_ID)) as string;
       expect(code).toContain(
-        '"page.home": { "pt": () => import("virtual:rimelight-i18n-ns/page.home/pt/fallback")',
+        '"page.home": { "pt-BR": () => import("virtual:rimelight-i18n-ns/page.home/pt-BR/fallback")',
       );
-      // pt has every error key, so it has no error fallback.
-      expect(code).not.toContain("error/pt/fallback");
+      // pt-BR has every error key, so it has no error fallback.
+      expect(code).not.toContain("error/pt-BR/fallback");
     } finally {
       fs.rmSync(root, { recursive: true, force: true });
     }
   });
 
   it("server config starts empty and loads each namespace on demand, like the client", async () => {
-    const root = project({ en: { hi: "Hi" }, pt: { hi: "Oi" } });
+    const root = project({ en: { hi: "Hi" }, "pt-BR": { hi: "Oi" } });
     try {
       const plugin: Plugin = i18n();
       await started(plugin, root);
       const code = (await callHook(plugin.load, RESOLVED_VIRTUAL_ID, { ssr: true })) as string;
-      expect(code).toContain('"translations":{"en":{},"pt":{}}');
+      expect(code).toContain('"translations":{"en":{},"pt-BR":{}}');
       expect(code).toContain("namespaces:");
       expect(code).not.toContain("const merge");
     } finally {
@@ -186,14 +186,14 @@ describe("@rimelight/i18n Vite virtual module plugin", () => {
   });
 
   describe("client loader", () => {
-    // pt lacks two of en's keys, so its URLs need a fallback chunk for each bucket those keys sit in.
+    // pt-BR lacks two of en's keys, so its URLs need a fallback chunk for each bucket those keys sit in.
     const locales = {
       en: {
         page: { home: { title: "Home", subtitle: "Subtitle" } },
         common: { save: "Save", cancel: "Cancel" },
         error: { retry: "Retry" },
       },
-      pt: {
+      "pt-BR": {
         page: { home: { title: "Início" } },
         common: { save: "Salvar" },
         error: { retry: "Tentar novamente" },
@@ -253,11 +253,11 @@ describe("@rimelight/i18n Vite virtual module plugin", () => {
       const runtime = await client(async (id) => (requested.push(id), serve(id)));
       await runtime.loadPathname("/en/");
       expect(requested.toSorted()).toEqual(["common/en", "page.home/en"]);
-      expect(runtime.activeConfig.translations["pt"]).toEqual({});
+      expect(runtime.activeConfig.translations["pt-BR"]).toEqual({});
 
       // Every namespace of the locale, with its fallbacks: the full dictionary.
-      await runtime.loadLocale("pt");
-      expect(runtime.activeConfig.translations["pt"]).toEqual(ptFull);
+      await runtime.loadLocale("pt-BR");
+      expect(runtime.activeConfig.translations["pt-BR"]).toEqual(ptFull);
     });
 
     it("requests the URL's chunks at once, in its locale only: no waterfall, no default-locale fetch", async () => {
@@ -270,19 +270,19 @@ describe("@rimelight/i18n Vite virtual module plugin", () => {
             pending.push(() => resolve(serve(id)));
           }),
       );
-      expect(runtime.isPathnameLoaded("/pt/")).toBe(false);
-      const done = runtime.loadPathname("/pt/");
+      expect(runtime.isPathnameLoaded("/pt-BR/")).toBe(false);
+      const done = runtime.loadPathname("/pt-BR/");
       // All four were requested before any arrived.
       expect(requested.toSorted()).toEqual([
-        "common/pt",
-        "common/pt/fallback",
-        "page.home/pt",
-        "page.home/pt/fallback",
+        "common/pt-BR",
+        "common/pt-BR/fallback",
+        "page.home/pt-BR",
+        "page.home/pt-BR/fallback",
       ]);
       for (const release of pending) release();
       await done;
-      expect(runtime.isPathnameLoaded("/pt/")).toBe(true);
-      expect(runtime.activeConfig.translations["pt"]).toEqual({
+      expect(runtime.isPathnameLoaded("/pt-BR/")).toBe(true);
+      expect(runtime.activeConfig.translations["pt-BR"]).toEqual({
         page: { home: ptFull.page.home },
         common: ptFull.common,
       });
@@ -292,16 +292,16 @@ describe("@rimelight/i18n Vite virtual module plugin", () => {
     it("takes a server payload in without fetching, and renders the same translations", async () => {
       // The server loads the URL and serializes its payload; the client applies it on hydration.
       const server = await client(serve);
-      await server.loadPathname("/pt/");
-      const payload = JSON.parse(JSON.stringify(server.payloadOf("/pt/")));
+      await server.loadPathname("/pt-BR/");
+      const payload = JSON.parse(JSON.stringify(server.payloadOf("/pt-BR/")));
 
       const requested: string[] = [];
       const runtime = await client(async (id) => (requested.push(id), serve(id)));
-      expect(runtime.isPathnameLoaded("/pt/")).toBe(false);
+      expect(runtime.isPathnameLoaded("/pt-BR/")).toBe(false);
       runtime.applyPayload(payload);
-      expect(runtime.isPathnameLoaded("/pt/")).toBe(true);
+      expect(runtime.isPathnameLoaded("/pt-BR/")).toBe(true);
       expect(requested).toEqual([]);
-      expect(runtime.activeConfig.translations["pt"]).toEqual({
+      expect(runtime.activeConfig.translations["pt-BR"]).toEqual({
         page: { home: ptFull.page.home },
         common: ptFull.common,
       });
@@ -329,8 +329,8 @@ describe("@rimelight/i18n Vite virtual module plugin", () => {
 
     it("matches the locale segment without case", async () => {
       const runtime = await client(serve);
-      await runtime.loadPathname("/PT/");
-      expect(runtime.activeConfig.translations["pt"]).toEqual({
+      await runtime.loadPathname("/PT-BR/");
+      expect(runtime.activeConfig.translations["pt-BR"]).toEqual({
         page: { home: ptFull.page.home },
         common: ptFull.common,
       });

@@ -13,9 +13,15 @@ describe("current locale in the browser", () => {
   });
 
   it("reads a full tag from <html lang> as its configured base locale", async () => {
-    stubDocument("pt-BR");
+    stubDocument("en-GB");
     const { getCurrentLocale } = await import("../src/runtime");
-    expect(getCurrentLocale()).toBe("pt");
+    expect(getCurrentLocale()).toBe("en");
+  });
+
+  it("reads another variant of a configured language as that locale", async () => {
+    stubDocument("pt-PT");
+    const { getCurrentLocale } = await import("../src/runtime");
+    expect(getCurrentLocale()).toBe("pt-BR");
   });
 
   it("falls back to the default locale for a tag it does not support", async () => {

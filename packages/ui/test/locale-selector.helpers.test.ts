@@ -9,18 +9,18 @@ describe("normalizeLocales", () => {
   it("defaults to every configured locale with its own name", () => {
     expect(normalizeLocales()).toEqual([
       { code: "en", label: getLocaleInfo("en").label },
-      { code: "pt", label: getLocaleInfo("pt").label },
+      { code: "pt-BR", label: getLocaleInfo("pt-BR").label },
     ]);
   });
 
   it("keeps a supplied label and falls back to the language name when it is empty", () => {
     expect(
       normalizeLocales([
-        { code: "pt", label: "Português" },
+        { code: "pt-BR", label: "Português" },
         { code: "en", label: "" },
       ]),
     ).toEqual([
-      { code: "pt", label: "Português" },
+      { code: "pt-BR", label: "Português" },
       { code: "en", label: getLocaleInfo("en").label },
     ]);
   });
@@ -31,19 +31,19 @@ describe("normalizeLocales", () => {
 });
 
 describe("selectLocale", () => {
-  const items = normalizeLocales(["en", "pt"]);
+  const items = normalizeLocales(["en", "pt-BR"]);
 
   it("resolves the current page in the chosen locale", () => {
-    expect(selectLocale(items, "pt", "/docs")).toEqual({
-      label: getLocaleInfo("pt").label,
-      code: "pt",
-      href: "/pt/docs",
+    expect(selectLocale(items, "pt-BR", "/docs")).toEqual({
+      label: getLocaleInfo("pt-BR").label,
+      code: "pt-BR",
+      href: "/pt-BR/docs",
     });
   });
 
   it("uses the item's own href over the current page", () => {
-    const custom = [{ code: "pt", label: "Português", href: "https://example.com/pt" }];
-    expect(selectLocale(custom, "pt", "/docs")?.href).toBe("https://example.com/pt");
+    const custom = [{ code: "pt-BR", label: "Português", href: "https://example.com/pt-BR" }];
+    expect(selectLocale(custom, "pt-BR", "/docs")?.href).toBe("https://example.com/pt-BR");
   });
 
   it("returns undefined for a code that is not listed", () => {

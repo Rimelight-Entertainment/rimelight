@@ -38,13 +38,13 @@ describe("PROOF: SSR Concurrency and Race Condition Isolation", () => {
 
   it("PROOF that the NEW i18n middleware and AsyncLocalStorage isolates 10 concurrent async requests", async () => {
     Object.assign(activeConfig, {
-      locales: ["en", "es", "pt", "de", "fr"],
+      locales: ["en", "es", "pt-BR", "de", "fr"],
       defaultLocale: "en",
       prefixDefaultLocale: true,
       translations: {
         en: { title: "Welcome" },
         es: { title: "Bienvenido" },
-        pt: { title: "Bem-vindo" },
+        "pt-BR": { title: "Bem-vindo" },
         de: { title: "Willkommen" },
         fr: { title: "Bienvenue" },
       },
@@ -52,12 +52,12 @@ describe("PROOF: SSR Concurrency and Race Condition Isolation", () => {
 
     const testCases = [
       { path: "/es/home", expectedLocale: "es", expectedTitle: "Bienvenido", delayMs: 45 },
-      { path: "/pt/home", expectedLocale: "pt", expectedTitle: "Bem-vindo", delayMs: 15 },
+      { path: "/pt-BR/home", expectedLocale: "pt-BR", expectedTitle: "Bem-vindo", delayMs: 15 },
       { path: "/de/home", expectedLocale: "de", expectedTitle: "Willkommen", delayMs: 30 },
       { path: "/fr/home", expectedLocale: "fr", expectedTitle: "Bienvenue", delayMs: 10 },
       { path: "/en/home", expectedLocale: "en", expectedTitle: "Welcome", delayMs: 50 },
       { path: "/es/contact", expectedLocale: "es", expectedTitle: "Bienvenido", delayMs: 25 },
-      { path: "/pt/contact", expectedLocale: "pt", expectedTitle: "Bem-vindo", delayMs: 35 },
+      { path: "/pt-BR/contact", expectedLocale: "pt-BR", expectedTitle: "Bem-vindo", delayMs: 35 },
       { path: "/de/contact", expectedLocale: "de", expectedTitle: "Willkommen", delayMs: 5 },
       { path: "/fr/contact", expectedLocale: "fr", expectedTitle: "Bienvenue", delayMs: 40 },
       { path: "/en/contact", expectedLocale: "en", expectedTitle: "Welcome", delayMs: 20 },
@@ -96,12 +96,12 @@ describe("PROOF: SSR Concurrency and Race Condition Isolation", () => {
 
   it("auto-resolves active locale on the client from window.location.pathname and document.documentElement.lang", () => {
     Object.assign(activeConfig, {
-      locales: ["en", "es", "pt"],
+      locales: ["en", "es", "pt-BR"],
       defaultLocale: "en",
       translations: {
         en: { title: "Welcome" },
         es: { title: "Bienvenido" },
-        pt: { title: "Bem-vindo" },
+        "pt-BR": { title: "Bem-vindo" },
       },
     });
 
@@ -112,9 +112,9 @@ describe("PROOF: SSR Concurrency and Race Condition Isolation", () => {
       // Clear any manual override so browser detection runs
       (setCurrentLocale as (l: any) => void)(undefined);
 
-      // 1. Resolves from URL pathname segment (/pt/about -> "pt")
-      globalThis.window = { location: { pathname: "/pt/about" } } as any;
-      expect(getCurrentLocale()).toBe("pt");
+      // 1. Resolves from URL pathname segment (/pt-BR/about -> "pt-BR")
+      globalThis.window = { location: { pathname: "/pt-BR/about" } } as any;
+      expect(getCurrentLocale()).toBe("pt-BR");
       expect(t("title")).toBe("Bem-vindo");
 
       // 2. Navigating to /es/docs immediately updates getCurrentLocale() & t()
@@ -124,8 +124,8 @@ describe("PROOF: SSR Concurrency and Race Condition Isolation", () => {
 
       // 3. Falls back to <html lang="..."> when URL has no locale prefix
       globalThis.window = { location: { pathname: "/about" } } as any;
-      globalThis.document = { documentElement: { lang: "pt" } } as any;
-      expect(getCurrentLocale()).toBe("pt");
+      globalThis.document = { documentElement: { lang: "pt-BR" } } as any;
+      expect(getCurrentLocale()).toBe("pt-BR");
     } finally {
       globalThis.window = origWindow;
       globalThis.document = origDocument;

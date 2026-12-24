@@ -507,6 +507,7 @@
       }
     },
     "text": {
+      "copy-link-to-this-section": "Copiar enlace a esta sección",
       "loading": "Cargando.",
       "accessing-me": "Accediendo a me.",
       "menu": "Menú",
@@ -1242,6 +1243,7 @@
       "credentials-required": "Se requieren el usuario o correo electrónico y la contraseña.",
       "refresh-token-required": "Se requiere el token de actualización.",
       "unknown-title": "Título desconocido.",
+      "unknown-release": "Esta versión del juego usa contenido que el servidor no conoce. Actualiza el juego.",
       "body-too-large": "El cuerpo supera los 16 KB.",
       "body-must-be-json": "El cuerpo debe ser JSON.",
       "settings-invalid": "La estructura de la configuración no es válida.",

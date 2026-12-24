@@ -50,7 +50,7 @@ describe("translation dictionary utils", () => {
   it("verifies dictionaries containing numeric and boolean values without crashing", () => {
     const translations = {
       en: { meta: { founded: 2023, featured: true }, nav: { home: "Home" } },
-      pt: { meta: { founded: 2022, featured: false }, nav: { home: "Início" } },
+      "pt-BR": { meta: { founded: 2022, featured: false }, nav: { home: "Início" } },
     };
 
     const report = verifyTranslations(translations, { defaultLocale: "en" });
@@ -60,12 +60,12 @@ describe("translation dictionary utils", () => {
   it("flags placeholder mismatches while ignoring non-string values", () => {
     const translations = {
       en: { meta: { count: "{count} items" }, nav: { home: "Home" } },
-      pt: { meta: { count: 3 }, nav: { home: "Início" } },
+      "pt-BR": { meta: { count: 3 }, nav: { home: "Início" } },
     };
 
     const report = verifyTranslations(translations, { defaultLocale: "en" });
     expect(report.isValid).toBe(false);
-    expect(report.placeholderMismatches["pt"]).toEqual([
+    expect(report.placeholderMismatches["pt-BR"]).toEqual([
       { key: "meta.count", basePlaceholders: ["count"], targetPlaceholders: [] },
     ]);
   });
@@ -76,7 +76,7 @@ describe("translation dictionary utils", () => {
         nav: { home: "Home", welcome: "Hello {name}" },
         footer: { text: "© 2026" },
       },
-      pt: {
+      "pt-BR": {
         nav: { home: "Início", welcome: "Olá {name}", old_item: "Velho" },
         footer: { text: "" },
       },
@@ -84,8 +84,8 @@ describe("translation dictionary utils", () => {
 
     const report = verifyTranslations(translations, { defaultLocale: "en" });
     expect(report.isValid).toBe(false);
-    expect(report.staleKeys["pt"]).toEqual(["nav.old_item"]);
-    expect(report.emptyKeys["pt"]).toEqual(["footer.text"]);
+    expect(report.staleKeys["pt-BR"]).toEqual(["nav.old_item"]);
+    expect(report.emptyKeys["pt-BR"]).toEqual(["footer.text"]);
 
     const formatted = formatAuditReport(report);
     expect(formatted).toContain("Translation verification failed");
@@ -97,22 +97,22 @@ describe("translation dictionary utils", () => {
       en: {
         nav: { home: "Home", contact: "Contact" },
       },
-      pt: {
+      "pt-BR": {
         nav: { home: "Início", stale_button: "Remover" },
       },
     };
 
     const fixed = fixTranslations(translations, "en");
-    expect((fixed["pt"]?.["nav"] as any)?.["home"]).toBe("Início");
-    expect((fixed["pt"]?.["nav"] as any)?.["contact"]).toBe("Contact");
-    expect((fixed["pt"]?.["nav"] as any)?.["stale_button"]).toBeUndefined();
+    expect((fixed["pt-BR"]?.["nav"] as any)?.["home"]).toBe("Início");
+    expect((fixed["pt-BR"]?.["nav"] as any)?.["contact"]).toBe("Contact");
+    expect((fixed["pt-BR"]?.["nav"] as any)?.["stale_button"]).toBeUndefined();
   });
 });
 
 describe("relative locale urls", () => {
   beforeEach(() => {
     Object.assign(activeConfig, {
-      locales: ["en", "pt"],
+      locales: ["en", "pt-BR"],
       defaultLocale: "en",
       prefixDefaultLocale: true,
     });
@@ -122,18 +122,18 @@ describe("relative locale urls", () => {
   it("prefixes the current locale when prefixDefaultLocale is true", () => {
     setCurrentLocale("en");
     expect(getLocaleUrl("/about")).toBe("/en/about");
-    expect(getLocaleUrl("/about", "pt")).toBe("/pt/about");
+    expect(getLocaleUrl("/about", "pt-BR")).toBe("/pt-BR/about");
   });
 
   it("handles trailing slashes without creating double slashes", () => {
     expect(getLocaleUrl("/about/")).toBe("/en/about/");
-    expect(getLocaleUrl("/pt/about/", "en")).toBe("/en/about/");
-    expect(getLocaleUrl("/pt/about/")).toBe("/en/about/");
+    expect(getLocaleUrl("/pt-BR/about/", "en")).toBe("/en/about/");
+    expect(getLocaleUrl("/pt-BR/about/")).toBe("/en/about/");
   });
 
   it("replaces existing locale prefix when changing locale", () => {
-    expect(getLocaleUrl("/en/about", "pt")).toBe("/pt/about");
-    expect(getLocaleUrl("/pt/about?tab=1", "en")).toBe("/en/about?tab=1");
+    expect(getLocaleUrl("/en/about", "pt-BR")).toBe("/pt-BR/about");
+    expect(getLocaleUrl("/pt-BR/about?tab=1", "en")).toBe("/en/about?tab=1");
   });
 
   it("preserves query strings and hashes", () => {
@@ -142,7 +142,7 @@ describe("relative locale urls", () => {
 
   it("handles root paths", () => {
     expect(getLocaleUrl("/")).toBe("/en/");
-    expect(getLocaleUrl("/", "pt")).toBe("/pt/");
+    expect(getLocaleUrl("/", "pt-BR")).toBe("/pt-BR/");
   });
 
   it("passes external urls through unchanged", () => {
@@ -182,9 +182,9 @@ describe("translation runtime", () => {
 
 describe("t.localize", () => {
   it("resolves the current locale from a dictionary object", () => {
-    Object.assign(activeConfig, { defaultLocale: "en", locales: ["en", "pt", "es"] });
-    setCurrentLocale("pt");
-    expect(t.localize({ en: "Hello", pt: "Olá", es: "Hola" })).toBe("Olá");
+    Object.assign(activeConfig, { defaultLocale: "en", locales: ["en", "pt-BR", "es"] });
+    setCurrentLocale("pt-BR");
+    expect(t.localize({ en: "Hello", "pt-BR": "Olá", es: "Hola" })).toBe("Olá");
   });
 
   it("falls back to defaultLocale when the locale is missing or empty", () => {
@@ -195,7 +195,7 @@ describe("t.localize", () => {
 
   it("supports an explicit locale override", () => {
     setCurrentLocale("en");
-    expect(t.localize({ en: "Hello", pt: "Olá" }, "pt")).toBe("Olá");
+    expect(t.localize({ en: "Hello", "pt-BR": "Olá" }, "pt-BR")).toBe("Olá");
   });
 
   it("returns raw strings and stringifies primitives", () => {

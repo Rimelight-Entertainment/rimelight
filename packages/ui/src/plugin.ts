@@ -27,7 +27,7 @@ export const ui = ({ unocss = {}, ...cfg }: UIConfig = {}): Plugin[] => {
             ...unocss.content?.pipeline,
             include: [
               /\.([jt]sx?|mdx?|html)($|\?)/,
-              /[\\/](@rimelight\/(ui|cms)|packages\/(ui|cms))[\\/]/,
+              /[\\/](@rimelight\/ui|packages\/ui)[\\/]/,
               ...[unocss.content?.pipeline?.include]
                 .flat()
                 .filter((v): v is string | RegExp => Boolean(v)),

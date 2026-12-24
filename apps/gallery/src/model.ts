@@ -202,7 +202,7 @@ export function findRootPath(nodes: NodeSpec[], prefix = ""): string | undefined
 // ---------- URL state (README 5.2) ----------
 
 export const THEMES = ["light", "dark"] as const;
-export const LOCALES = ["en", "pt"] as const;
+export const LOCALES = ["en", "pt-BR"] as const;
 export const VIEWPORTS = ["desktop", "tablet", "phone"] as const;
 export const MOTIONS = ["full", "reduced"] as const;
 

@@ -7,7 +7,7 @@ import {
 } from "../src/sitemap";
 import type { SeoEntry } from "../src/types";
 
-// Locales come from the mocked i18n config: en (default, unprefixed) and pt.
+// Locales come from the mocked i18n config: en (default, unprefixed) and pt-BR.
 describe("buildSitemapUrls", () => {
   const options = { site: "https://example.com" };
 
@@ -16,7 +16,7 @@ describe("buildSitemapUrls", () => {
 
     expect(urls.map((u) => u.loc)).toEqual([
       "https://example.com/about",
-      "https://example.com/pt/about",
+      "https://example.com/pt-BR/about",
     ]);
   });
 
@@ -24,7 +24,7 @@ describe("buildSitemapUrls", () => {
     const urls = buildSitemapUrls([{ path: "/about" }], options);
     const expected = [
       { hreflang: "en-US", href: "https://example.com/about" },
-      { hreflang: "pt-BR", href: "https://example.com/pt/about" },
+      { hreflang: "pt-BR", href: "https://example.com/pt-BR/about" },
       { hreflang: "x-default", href: "https://example.com/about" },
     ];
 
@@ -37,7 +37,7 @@ describe("buildSitemapUrls", () => {
 
     expect(urls.map((u) => u.loc)).toEqual([
       "https://example.com/about/",
-      "https://example.com/pt/about/",
+      "https://example.com/pt-BR/about/",
     ]);
   });
 
