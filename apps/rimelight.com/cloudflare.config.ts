@@ -112,10 +112,11 @@ export default defineConfig({
       EMAIL: bindings.sendEmail(),
       // Sending stays off until it is switched on deliberately.
       SENDING_ENABLED: bindings.text("false"),
-      // The game's test environment. The local copy (scripts/local-copy.ts) has one, and the live website has none yet.
-      ...(process.env["LOCAL_COPY"] === "true" && {
-        TEST_DATABASE_URL: bindings.text(process.env["TEST_DATABASE_URL"]!),
-      }),
+      // The game's test environment: a Neon project of its own, or the local copy's (scripts/local-copy.ts).
+      TEST_DATABASE_URL:
+        process.env["LOCAL_COPY"] === "true"
+          ? bindings.text(process.env["TEST_DATABASE_URL"]!)
+          : bindings.secret(),
     },
   },
 });

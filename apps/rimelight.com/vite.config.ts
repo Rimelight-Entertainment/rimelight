@@ -46,9 +46,16 @@ export default defineConfig({
 
     security({
       domain: "rimelight.com",
-      // The Space app's web-only block embed (/embed/block) is served to the app while the site is in construction mode.
+      // While the site is in construction mode, the Space app still gets its web-only block embed (/embed/block), and the
+      // game its API and the sign-in it uses. Those routes check who is calling themselves.
       construction: {
-        whitelist: ["/embed/"],
+        whitelist: [
+          "/embed/",
+          "/api/v1/",
+          "/api/server/v1/",
+          "/api/auth/login",
+          "/api/auth/refresh",
+        ],
       },
       ratelimit: {
         rules: [

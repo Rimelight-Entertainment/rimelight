@@ -13,7 +13,7 @@ declare namespace Cloudflare {
     RATE_LIMIT_SETTINGS: RateLimit;
     HYPERDRIVE: Hyperdrive;
     DATABASE_URL: string;
-    /** The test environment's database. Missing where there is none. */
+    /** The game's test environment: the database that holds its player state. */
     TEST_DATABASE_URL?: string;
   }
 }
