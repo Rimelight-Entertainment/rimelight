@@ -34,12 +34,21 @@ const TABLES = [
   "gc_channel_history",
   "gc_dev_builds",
   "gc_game_builds",
+  "gc_blocks",
+  "gc_maintenance",
   "gc_public_changes",
   "gc_public",
   "gc_redirects",
   "gc_suggestions",
 ];
-const COUNTED = ["gc_releases", "gc_channel_history", "gc_dev_builds", "gc_game_builds"];
+const COUNTED = [
+  "gc_releases",
+  "gc_channel_history",
+  "gc_dev_builds",
+  "gc_game_builds",
+  "gc_blocks",
+  "gc_maintenance",
+];
 const BATCH = 200;
 
 const sql = postgres(url, { prepare: false, max: 1, onnotice: () => undefined });

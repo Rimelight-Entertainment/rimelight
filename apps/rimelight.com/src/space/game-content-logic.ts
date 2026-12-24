@@ -200,6 +200,33 @@ export type TitleRules = {
   >;
 };
 
+/** The rules without some records, so that nothing can be earned, spent or started with them. */
+export function rulesWithout(rules: TitleRules, records: readonly string[]): TitleRules {
+  if (records.length === 0) return rules;
+  const gone = new Set(records);
+  const kept = <T>(from: Record<string, T>): Record<string, T> =>
+    Object.fromEntries(Object.entries(from).filter(([id]) => !gone.has(id)));
+  return {
+    ...rules,
+    currencies: kept(rules.currencies),
+    items: kept(rules.items),
+    proficiencies: rules.proficiencies.filter((id) => !gone.has(id)),
+    heroes: rules.heroes.filter((id) => !gone.has(id)),
+    facilities: kept(rules.facilities),
+    runs: kept(rules.runs),
+  };
+}
+
+/**
+ * Whether a request names one of the records. The game also names the source of a reward in its reason, and writes ids there
+ * with or without hyphens.
+ */
+export function namesRecord(request: string, records: readonly string[]): boolean {
+  if (records.length === 0) return false;
+  const text = request.toLowerCase().replaceAll("-", "");
+  return records.some((id) => text.includes(id.replaceAll("-", "")));
+}
+
 /** Packs write a curve's numbers without their four decimal places. */
 const CURVE_SCALE = 10_000;
 

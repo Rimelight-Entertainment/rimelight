@@ -2,7 +2,9 @@ import { createMiddleware } from "hono/factory";
 import { and, eq, isNull } from "drizzle-orm";
 import { t } from "@rimelight/i18n";
 import { getPlayerDb } from "#db";
-import type { TitleRules } from "#space/game-content-logic.ts";
+import { blockedRecords } from "#api/title-content";
+import { isTitleSlug } from "#api/titles";
+import { namesRecord, rulesWithout, type TitleRules } from "#space/game-content-logic.ts";
 import { gameServerCredentials } from "#db/schema/game-server-credentials";
 import type { EnvironmentVariables } from "./middleware";
 import {
@@ -25,6 +27,9 @@ export type GameServerVariables = EnvironmentVariables & {
  * sends `X-Game-Server: <id>.<secret>`. The credential must be an unrevoked row for the route's title whose secret hashes to the
  * stored hash. Each environment's database holds its own credentials, so a test server can't write live state or the other way
  * round. The player is named in the request body, so the route checks that the player exists. Sets `gameServerId`.
+ *
+ * A route that writes for a player also refuses what staff blocked: everything under a blocked release, and whatever names a
+ * blocked record. The rest goes on under rules without those records.
  */
 export const requireGameServer = createMiddleware<{
   Bindings: Env;
@@ -58,5 +63,16 @@ export const requireGameServer = createMiddleware<{
 
   c.set("gameServerId", row.id);
   c.set("gameServer", { label: row.label, slot: row.slot, secretHash: row.secretHash });
+
+  // The routes for the server's own release come before the rules are read, and nothing there can be blocked.
+  const title = c.req.param("title") ?? "";
+  const rules = c.get("rules") as TitleRules | undefined;
+  if (rules !== undefined && isTitleSlug(title)) {
+    const blocked = await blockedRecords(title, c.var.release ?? undefined);
+    if (blocked === null || namesRecord(await c.req.text(), blocked)) {
+      return c.json({ error: "blocked", message: t("api.message.write-blocked") }, 409);
+    }
+    c.set("rules", rulesWithout(rules, blocked));
+  }
   return next();
 });

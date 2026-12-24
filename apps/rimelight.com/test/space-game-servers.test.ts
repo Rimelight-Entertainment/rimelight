@@ -1,6 +1,11 @@
 import { DatabaseSync } from "node:sqlite";
 import { beforeEach, describe, expect, it } from "vite-plus/test";
-import { isOutdated } from "../src/space/game-content-logic.ts";
+import {
+  isOutdated,
+  rulesOfPack,
+  type RulesPack,
+  rulesWithout,
+} from "../src/space/game-content-logic.ts";
 import type { TicketSql } from "../src/space/live-ticket.ts";
 import { createServerTable, serverList, SILENT_MS } from "../src/space/game-servers.ts";
 
@@ -52,6 +57,7 @@ describe("the running game servers", () => {
     expect(list.report("server-1", "credential", "hash", report)).toEqual({
       moved: false,
       finish_by: null,
+      stopped: [],
     });
     expect(list.list()[0]).toMatchObject({ label: "Hub", players: 3, silent: false });
   });
@@ -71,6 +77,29 @@ describe("the running game servers", () => {
     expect(list.report("server-1", "credential", "hash", report)?.finish_by).toBe(5);
   });
 
+  it("finish when their release is revoked, also if they come back with it later", () => {
+    list.stopRelease(["0.1.0", "0.1.0-rc.1"], 50);
+    list.stopRelease(["0.1.0"], 90);
+    const orders = list.report("server-1", "credential", "hash", report);
+    expect(orders).toMatchObject({ finish_by: 50, stopped: ["0.1.0", "0.1.0-rc.1"] });
+    expect(
+      list.report("server-1", "credential", "hash", { ...report, release: "0.1.1" })?.finish_by,
+    ).toBeNull();
+    expect(list.start({ ...started, id: "server-2", release: "0.1.1" })).toContain("0.1.0");
+  });
+
+  it("finish for maintenance, unless they finish sooner", () => {
+    list.start({ ...started, id: "server-2" });
+    list.start({ ...started, id: "server-3", environment: "test" });
+    list.finish("server-2", 5);
+    list.finishAll("live", 50);
+    expect(list.list().map((s) => [s.id, s.finish_by])).toEqual([
+      ["server-1", 50],
+      ["server-2", 5],
+      ["server-3", null],
+    ]);
+  });
+
   it("keep an older pack available only while one of them uses it", () => {
     expect(list.uses("live", "pack-a")).toBe(true);
     expect(list.uses("test", "pack-a")).toBe(false);
@@ -80,6 +109,18 @@ describe("the running game servers", () => {
     expect(list.list()[0]?.silent).toBe(true);
     list.stop("server-1", "credential", "hash");
     expect(list.list()).toEqual([]);
+  });
+});
+
+describe("a blocked record", () => {
+  const rules = rulesOfPack({
+    types: { Currency: { a: { max_amount: 5 }, b: { max_amount: 6 } }, Hero: { a: {}, c: {} } },
+  } as RulesPack);
+
+  it("is taken out of the rules, and leaves the others", () => {
+    const left = rulesWithout(rules, ["a"]);
+    expect([left.currencies, left.heroes]).toEqual([{ b: 6 }, ["c"]]);
+    expect(rulesWithout(rules, [])).toBe(rules);
   });
 });
 

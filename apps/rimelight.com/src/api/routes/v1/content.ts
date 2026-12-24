@@ -2,7 +2,13 @@ import { type } from "arktype";
 import { Hono, type Context } from "hono";
 import { t } from "@rimelight/i18n";
 import { hashGameServerSecret, parseGameServerHeader } from "#api/game-server-credentials";
-import { devRelease, fittingRelease, packAccess } from "#api/title-content";
+import {
+  devRelease,
+  fittingRelease,
+  inMaintenance,
+  packAccess,
+  type Refused,
+} from "#api/title-content";
 import { isTitleSlug } from "#api/titles";
 import { HASH, packKey } from "#space/game-content-logic.ts";
 import { gameServers } from "#space/game-servers.ts";
@@ -40,8 +46,8 @@ const unknownTitle = (c: Context) =>
 const unknownPack = (c: Context) =>
   c.json({ error: "Not Found", message: t("api.message.pack-unknown") }, 404);
 
-/** The game reads `error` to know whether to ask the player to update. */
-const refused = (c: Context, why: "outdated" | "unregistered" | "no-release") =>
+/** The game reads `error` to know what to tell the player. */
+const refused = (c: Context, why: Refused) =>
   c.json(
     {
       error: why,
@@ -49,6 +55,8 @@ const refused = (c: Context, why: "outdated" | "unregistered" | "no-release") =>
         outdated: t("api.message.build-outdated"),
         unregistered: t("api.message.build-unregistered"),
         "no-release": t("api.message.build-no-release"),
+        revoked: t("api.message.release-revoked"),
+        maintenance: t("api.message.maintenance"),
       }[why],
     },
     409,
@@ -79,9 +87,10 @@ contentServerRoutes.post("/titles/:title/content/servers", requireGameServer, as
     "server",
     body.fingerprint,
     body.build,
+    true,
   );
   if ("refused" in found) return refused(c, found.refused);
-  await gameServers(c.env.GAME_SERVERS, title).start({
+  const stopped = await gameServers(c.env.GAME_SERVERS, title).start({
     id: body.server,
     environment,
     channel,
@@ -96,6 +105,7 @@ contentServerRoutes.post("/titles/:title/content/servers", requireGameServer, as
     release: found.release,
     server_pack: found.serverPack,
     client_pack: found.clientPack,
+    stopped,
   });
 });
 
@@ -179,12 +189,24 @@ contentRoutes.get("/titles/:title/content", async (c) => {
           side,
           fingerprint,
           build,
+          staff,
         );
   if ("refused" in found) return refused(c, found.refused);
   return c.json({
     release: found.release,
     pack: side === "server" ? found.serverPack : found.clientPack,
   });
+});
+
+/** Who the player is, which a game server asks with the player's own token when they join. Only staff can during maintenance. */
+contentRoutes.get("/titles/:title/content/player", async (c) => {
+  const title = c.req.param("title");
+  if (!isTitleSlug(title)) return unknownTitle(c);
+  const { environment, user } = c.var;
+  if (!STAFF_ROLES.has(user.role) && (await inMaintenance(title, environment))) {
+    return refused(c, "maintenance");
+  }
+  return c.json({ id: user.id });
 });
 
 /** A pack a player may have. Every other one answers as if it didn't exist. */

@@ -3,6 +3,7 @@ import {
   bigint,
   bigserial,
   boolean,
+  check,
   customType,
   index,
   integer,
@@ -206,6 +207,10 @@ export const gcReleases = pgTable(
     approvedAt: timestamp("approved_at", { withTimezone: true }),
     liveBy: uuid("live_by"),
     liveAt: timestamp("live_at", { withTimezone: true }),
+    /** Since when no new server or match may use it, and why. */
+    revokedBy: uuid("revoked_by"),
+    revokedAt: timestamp("revoked_at", { withTimezone: true }),
+    revokeReason: text("revoke_reason"),
   },
   (t) => [
     unique("gc_releases_title_version_rc_key").on(t.title, t.version, t.rc),
@@ -264,6 +269,51 @@ export const gcChannelHistory = pgTable(
     changedAt: timestamp("changed_at", { withTimezone: true }).defaultNow().notNull(),
   },
   (t) => [index("gc_channel_history_release_idx").on(t.releaseId, t.channel)],
+);
+
+/**
+ * What game servers can't write any more: anything under one release, or anything that names one record. A block of a record
+ * covers the releases that have its contents from before the block, so the release that fixes it is free of it.
+ */
+export const gcBlocks = pgTable(
+  "gc_blocks",
+  {
+    id: bigserial("id", { mode: "number" }).primaryKey(),
+    title: text("title").notNull(),
+    releaseId: bigint("release_id", { mode: "number" }).references(() => gcReleases.id),
+    recordId: uuid("record_id").references(() => gcRecords.id),
+    reason: text("reason").notNull(),
+    createdBy: uuid("created_by").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+    liftedBy: uuid("lifted_by"),
+    liftedAt: timestamp("lifted_at", { withTimezone: true }),
+  },
+  (t) => [check("gc_blocks_one_target", sql`(${t.releaseId} IS NULL) <> (${t.recordId} IS NULL)`)],
+);
+
+/** The times the live game was closed to players, with the game update that went live in it, if any. */
+export const gcMaintenance = pgTable(
+  "gc_maintenance",
+  {
+    id: bigserial("id", { mode: "number" }).primaryKey(),
+    title: text("title").notNull(),
+    releaseId: bigint("release_id", { mode: "number" }).references(() => gcReleases.id),
+    /** When the servers that were running have stopped at the latest. */
+    finishBy: timestamp("finish_by", { withTimezone: true }).notNull(),
+    startedBy: uuid("started_by").notNull(),
+    startedAt: timestamp("started_at", { withTimezone: true }).defaultNow().notNull(),
+    /** From here on servers and staff play the release. For everyone else it goes live when the maintenance ends. */
+    switchedAt: timestamp("switched_at", { withTimezone: true }),
+    endedBy: uuid("ended_by"),
+    endedAt: timestamp("ended_at", { withTimezone: true }),
+    /** opened or cancelled. */
+    outcome: text("outcome"),
+  },
+  (t) => [
+    uniqueIndex("gc_maintenance_open_key")
+      .on(t.title)
+      .where(sql`${t.endedAt} IS NULL`),
+  ],
 );
 
 /** Full exports made with `gtc backup`, so Space can say how old the last one is. */

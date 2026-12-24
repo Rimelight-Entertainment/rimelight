@@ -38,8 +38,11 @@ export type ServerReport = {
   finishing: boolean;
 };
 
-/** What it is told. `moved` means that its channel may hold another release than when it last asked. */
-export type ServerOrders = { moved: boolean; finish_by: number | null };
+/**
+ * What it is told. `moved` means that its channel may hold another release than when it last asked. `stopped` names the releases
+ * that no server may start with, so it can keep to that while the API is down.
+ */
+export type ServerOrders = { moved: boolean; finish_by: number | null; stopped: string[] };
 
 export type RunningServer = {
   id: string;
@@ -63,13 +66,24 @@ export function createServerTable(sql: TicketSql): void {
     client_pack TEXT NOT NULL, players INTEGER NOT NULL DEFAULT 0, fallback INTEGER NOT NULL DEFAULT 0,
     finishing INTEGER NOT NULL DEFAULT 0, finish_by INTEGER, moved INTEGER NOT NULL DEFAULT 0,
     started_at INTEGER NOT NULL, seen_at INTEGER NOT NULL)`);
+  sql.exec(
+    "CREATE TABLE IF NOT EXISTS stopped (release TEXT PRIMARY KEY, finish_by INTEGER NOT NULL)",
+  );
 }
 
 /** The list over a SQL handle. `now` is injected so that time can be tested. */
 export function serverList(sql: TicketSql, now: () => number) {
+  const stopped = (): string[] =>
+    sql
+      .exec("SELECT release FROM stopped ORDER BY release")
+      .toArray()
+      .map((row) => String(row["release"]));
   return {
-    /** Adds a server, or notes that a running one asked again. Asking again doesn't cancel an order to finish. */
-    start(s: ServerStart): void {
+    /**
+     * Adds a server, or notes that a running one asked again. Asking again doesn't cancel an order to finish. Returns the
+     * releases that no server may start with.
+     */
+    start(s: ServerStart): string[] {
       sql.exec("DELETE FROM servers WHERE seen_at < ?", now() - FORGET_MS);
       sql.exec(
         `INSERT INTO servers (id, environment, channel, credential, secret_hash, label, build, release, client_pack,
@@ -88,6 +102,7 @@ export function serverList(sql: TicketSql, now: () => number) {
         now(),
         now(),
       );
+      return stopped();
     },
     /** Null when the server isn't on the list, or the credential isn't the one it started with. */
     report(
@@ -112,7 +127,15 @@ export function serverList(sql: TicketSql, now: () => number) {
         )
         .toArray();
       if (row === undefined) return null;
-      return { moved: row["moved"] === 1, finish_by: row["finish_by"] as number | null };
+      const [ended] = sql
+        .exec("SELECT finish_by FROM stopped WHERE release = ?", r.release)
+        .toArray();
+      const times = [row["finish_by"], ended?.["finish_by"]].filter((t) => typeof t === "number");
+      return {
+        moved: row["moved"] === 1,
+        finish_by: times.length > 0 ? Math.min(...times) : null,
+        stopped: stopped(),
+      };
     },
     /** A server that stopped. */
     stop(id: string, credential: string, secretHash: string): void {
@@ -133,6 +156,26 @@ export function serverList(sql: TicketSql, now: () => number) {
         sql.exec("UPDATE servers SET finish_by = ? WHERE id = ? RETURNING id", by, id).toArray()
           .length > 0
       );
+    },
+    /** Tells every server of an environment to finish by a time, unless it finishes sooner. */
+    finishAll(environment: Environment, by: number): void {
+      sql.exec(
+        "UPDATE servers SET finish_by = ? WHERE environment = ? AND (finish_by IS NULL OR finish_by > ?)",
+        by,
+        environment,
+        by,
+      );
+    },
+    /** Lets no server play a release after a time, under any of its names. That also holds for one that comes back later. */
+    stopRelease(names: string[], by: number): void {
+      for (const name of names) {
+        sql.exec(
+          `INSERT INTO stopped (release, finish_by) VALUES (?, ?)
+          ON CONFLICT (release) DO UPDATE SET finish_by = min(finish_by, excluded.finish_by)`,
+          name,
+          by,
+        );
+      }
     },
     /** Whether a running server plays with this client pack, so a player may still need it to join again. */
     uses(environment: Environment, clientPack: string): boolean {
@@ -190,6 +233,8 @@ export function gameServers(ns: DurableObjectNamespace, title: string) {
     stop: call("stop"),
     moved: call("moved"),
     finish: call("finish"),
+    finishAll: call("finishAll"),
+    stopRelease: call("stopRelease"),
     uses: call("uses"),
     list: call("list"),
   };

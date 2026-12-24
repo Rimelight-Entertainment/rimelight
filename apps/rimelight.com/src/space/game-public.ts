@@ -177,16 +177,26 @@ export async function copyFiles(
   return missing.size - rows.length;
 }
 
+/** Refuses until every public file of a release was copied. Returns their hashes. */
+export async function needCopied(
+  tx: Sql,
+  title: string,
+  release: { webPack: string; publicPack: string },
+): Promise<string[]> {
+  const { hashes } = await filesOf(release.webPack, release.publicPack);
+  if ((await missingOf(tx, title, hashes)).size > 0) {
+    refuse(409, "missing_files", "Copy its public files first.");
+  }
+  return hashes;
+}
+
 /** Makes the search find the pages of a release, and leads the addresses it changed to the new ones. */
 async function pointTo(
   tx: Sql,
   title: string,
   release: { webPack: string; publicPack: string },
 ): Promise<void> {
-  const { hashes } = await filesOf(release.webPack, release.publicPack);
-  if ((await missingOf(tx, title, hashes)).size > 0) {
-    refuse(409, "missing_files", "Copy its public files first.");
-  }
+  const hashes = await needCopied(tx, title, release);
   const list = tx`(SELECT jsonb_array_elements_text(${JSON.stringify(hashes)}::text::jsonb))`;
   await tx`INSERT INTO gc_redirects (title, address, record_id)
     SELECT DISTINCT title, address, record_id FROM gc_public_files

@@ -2,11 +2,19 @@ import { describe, expect, it, vi } from "vite-plus/test";
 import { hashGameServerSecret } from "../src/api/game-server-credentials";
 import serverV1 from "../src/api/routes/server-v1";
 
-const db = vi.hoisted(() => ({ current: undefined as unknown }));
+const db = vi.hoisted(() => ({
+  current: undefined as unknown,
+  /** The records that are blocked for the server's release. A null blocks the whole release. */
+  blocked: [] as (string | null)[],
+}));
 
 vi.mock("#db", () => ({
   hasEnvironment: (environment: string) => environment === "live",
   getPlayerDb: () => db.current,
+  getSql: () =>
+    Object.assign(async () => db.blocked.map((record) => ({ record })), {
+      end: async () => undefined,
+    }),
 }));
 
 const GAME_SERVER_ID = "c13f3bd2-2c20-47bd-a26e-4f3ae3f7b29c";
@@ -83,6 +91,25 @@ describe("server routes", () => {
     const res = await applyCall(validBody, { "X-Game-Server": `${GAME_SERVER_ID}.${SECRET}` });
     expect(res.status).toBe(409);
     expect(await res.json()).toMatchObject({ error: "Conflict" });
+  });
+
+  it("refuse whatever names a blocked record, and everything under a blocked release", async () => {
+    const TABLE = "3a4b5c6d-7e8f-4091-a2b3-c4d5e6f70819";
+    const credential = { "X-Game-Server": `${GAME_SERVER_ID}.${SECRET}` };
+    const send = async (blocked: (string | null)[], entry: object) => {
+      db.blocked = blocked;
+      db.current = fakeDb([[credentialRow], []]);
+      const entries = [{ ...validBody.entries[0], ...entry }];
+      const res = await applyCall({ ...validBody, entries }, credential);
+      return ((await res.json()) as { error: string }).error;
+    };
+    // The game writes a loot table's id in capitals and without hyphens.
+    const reason = `loot roll table=${TABLE.replaceAll("-", "").toUpperCase()} roll=1`;
+    expect(await send([TABLE], { reason })).toBe("blocked");
+    expect(await send([CURRENCY], {})).toBe("blocked");
+    expect(await send([null], {})).toBe("blocked");
+    expect(await send([TABLE], {})).toBe("Conflict");
+    db.blocked = [];
   });
 
   it("give a release or a pack only to a game server, whatever release the caller names", async () => {
