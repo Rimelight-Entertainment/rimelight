@@ -70,16 +70,28 @@ export function typeFacts(body: string, id: string): TypeFacts | null {
   return { name, key, codes: { from: from as number, to: to as number }, preview };
 }
 
-export type ContentRole = "none" | "viewer" | "editor" | "manager";
+/**
+ * What someone may do besides reading, which every employee may: change drafts, upload types and choose ids, approve
+ * candidates, and make, test, publish and restore releases.
+ */
+export type Right = "edit" | "types" | "approve" | "release";
+export type Rights = ReadonlySet<Right>;
 
-/** What a person's roles allow. Every employee may read; admins may do everything. */
-export function contentRole(roles: readonly string[]): ContentRole {
-  if (roles.includes("admin") || roles.includes("release_manager")) return "manager";
-  return roles.includes("game_editor") ? "editor" : "viewer";
-}
+const ROLE_RIGHTS: Record<string, readonly Right[]> = {
+  admin: ["edit", "types", "approve", "release"],
+  game_editor: ["edit"],
+  game_schema_editor: ["edit", "types"],
+  game_reviewer: ["approve"],
+  release_manager: ["release"],
+};
 
-const RANK: Record<ContentRole, number> = { none: 0, viewer: 1, editor: 2, manager: 3 };
-export const allows = (has: ContentRole, needs: ContentRole): boolean => RANK[has] >= RANK[needs];
+/** What a person's roles allow. */
+export const rightsOf = (roles: readonly string[]): Rights =>
+  new Set(roles.flatMap((role) => (Object.hasOwn(ROLE_RIGHTS, role) ? ROLE_RIGHTS[role]! : [])));
+
+/** The test slots: one for a fix to what is live, and one for the next bigger version. */
+export type Slot = "hotfix" | "next";
+export const isSlot = (value: unknown): value is Slot => value === "hotfix" || value === "next";
 
 /** Where an image is kept in the private bucket, by the hash of its bytes. */
 export const IMAGES = "game-content/images/";

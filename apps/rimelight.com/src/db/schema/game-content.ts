@@ -84,14 +84,14 @@ export const gcDrafts = pgTable("gc_drafts", {
   updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
 });
 
-/** Builds made from drafts with `gtc pull`. The game names one as `dev-<id>`. */
+/** Builds made from drafts. The game names one as `dev-<id>`. */
 export const gcDevBuilds = pgTable(
   "gc_dev_builds",
   {
     id: bigserial("id", { mode: "number" }).primaryKey(),
     title: text("title").notNull(),
-    /** The Git branch whose lock file uses the build. */
-    branch: text("branch").notNull(),
+    /** The Git branch whose lock file uses the build. Empty for one made for the dev channel, which holds the newest of them. */
+    branch: text("branch"),
     contentHash: text("content_hash").notNull(),
     serverFingerprint: text("server_fingerprint").notNull(),
     clientFingerprint: text("client_fingerprint").notNull(),
@@ -157,6 +157,9 @@ export const gcReleases = pgTable(
     serverPack: text("server_pack").notNull(),
     clientPack: text("client_pack").notNull(),
     rulesPack: text("rules_pack").notNull(),
+    /** What anyone may know. Only staff can get it until the website and the companion app open. */
+    publicPack: text("public_pack").notNull(),
+    staffPack: text("staff_pack").notNull(),
     compiler: text("compiler").notNull(),
     createdBy: uuid("created_by").notNull(),
     createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
@@ -197,7 +200,7 @@ export const gcLiveItems = pgTable("gc_live_items", {
   hash: text("hash").notNull(),
 });
 
-/** What the live channel and the test slot hold now. */
+/** What the live channel and the two test slots, hotfix and next, hold now. */
 export const gcChannels = pgTable(
   "gc_channels",
   {

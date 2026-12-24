@@ -1,16 +1,21 @@
 import { describe, expect, it } from "vite-plus/test";
 import {
-  allows,
   bodyProblem,
   capsOfRules,
-  contentRole,
   identityOf,
   imageType,
   nextVersion,
   releaseName,
+  rightsOf,
   sha256Hex,
   typeFacts,
 } from "../src/space/game-content-logic.ts";
+import {
+  canonicalJson,
+  type ContentType,
+  readFields,
+  writeFields,
+} from "../src/space/game-content-values.ts";
 
 const hashOf = (text: string) => sha256Hex(new TextEncoder().encode(text));
 
@@ -63,13 +68,13 @@ describe("game content", () => {
     expect(typeFacts(JSON.stringify({ ...type, codes: { from: "1" } }), "a")).toBeNull();
   });
 
-  it("lets everyone read, editors write and managers release", () => {
-    expect(contentRole([])).toBe("viewer");
-    expect(contentRole(["hr"])).toBe("viewer");
-    expect(contentRole(["game_editor"])).toBe("editor");
-    expect(contentRole(["release_manager"])).toBe("manager");
-    expect(allows("viewer", "editor")).toBe(false);
-    expect(allows("manager", "editor")).toBe(true);
+  it("gives each role its own rights, and everyone else only reading", () => {
+    const rights = (...roles: string[]) => [...rightsOf(roles)].sort();
+    expect(rights("hr", "constructor")).toEqual([]);
+    expect(rights("game_editor")).toEqual(["edit"]);
+    expect(rights("game_schema_editor")).toEqual(["edit", "types"]);
+    expect(rights("game_reviewer", "release_manager")).toEqual(["approve", "release"]);
+    expect(rights("admin")).toEqual(["approve", "edit", "release", "types"]);
   });
 
   it("takes the caps from a rules pack, and skips records without one", () => {
@@ -92,5 +97,111 @@ describe("game content", () => {
     for (const bad of ["", "dev-0", "0.4", "00.4.0", "0.4.0-rc.0", "0.4.0-rc.1-rc.2", "live"]) {
       expect(releaseName(bad), bad).toBeNull();
     }
+  });
+});
+
+describe("game content by name", () => {
+  const type: ContentType = {
+    id: "t",
+    name: "Fruit",
+    class: "entity",
+    label: "Fruit",
+    field: [
+      { id: "f1", name: "title", label: "Title", kind: "text", translated: true },
+      { id: "f2", name: "weight", label: "Weight", kind: "decimal", places: 2 },
+      {
+        id: "f3",
+        name: "taste",
+        label: "Taste",
+        kind: "enum",
+        option: [{ id: "o1", name: "sour", label: "Sour" }],
+      },
+      { id: "f4", name: "tree", label: "Tree", kind: "ref", to: ["Tree"] },
+      { id: "f5", name: "uses", label: "Uses", kind: "variant", shape: "Use", repeat: "list" },
+      { id: "f6", name: "ripe", label: "Ripe", kind: "duration", repeat: "table" },
+    ],
+  };
+  const use: ContentType = {
+    id: "u",
+    name: "Use",
+    class: "variant",
+    label: "Use",
+    case: [
+      {
+        id: "c1",
+        name: "juice",
+        label: "Juice",
+        field: [{ id: "m1", name: "cups", label: "Cups", kind: "integer" }],
+      },
+    ],
+  };
+  const names = { types: [type, use], keys: new Map([["r1", "tree.apple"]]) };
+  const write = (given: Record<string, unknown>, old: unknown = {}) =>
+    writeFields(names, type.field, given, old);
+
+  it("stores by id what is given by name, and reads it back", () => {
+    const given = {
+      title: { en: "Apple" },
+      weight: 1.15,
+      taste: "sour",
+      tree: "tree.apple",
+      ripe: [1.5, 2],
+    };
+    const stored = write({ ...given, uses: [{ value: { case: "juice", cups: 3 } }] });
+    expect(stored).toMatchObject({
+      f1: { text: { en: "Apple" } },
+      f2: 115,
+      f3: "o1",
+      f4: "r1",
+      f5: [{ value: { case: "c1", values: { m1: 3 } } }],
+      f6: [1500, 2000],
+    });
+    const read = readFields(names, type.field, stored) as { uses: { id: string }[] };
+    expect(read).toMatchObject({ ...given, uses: [{ value: { case: "juice", cups: 3 } }] });
+    expect(write(read, stored)).toEqual(stored);
+  });
+
+  it("keeps what isn't given, and an item's id and mark", () => {
+    const old = {
+      f2: 5,
+      f5: [{ id: "i1", mark: "internal", value: { case: "c1", values: { m1: 3 } } }],
+    };
+    const next = write(
+      { weight: null, uses: [{ id: "i1", value: { case: "juice", cups: 4 } }] },
+      old,
+    );
+    expect(next).toEqual({
+      f5: [{ id: "i1", mark: "internal", value: { case: "c1", values: { m1: 4 } } }],
+    });
+  });
+
+  it("asks for translations to be checked when the English changes", () => {
+    const old = { f1: { text: { en: "Apple", es: "Manzana", "pt-BR": "Maçã" } } };
+    const next = write({ title: { en: "Red apple", es: "Manzana roja" } }, old);
+    expect(next["f1"]).toEqual({
+      text: { en: "Red apple", es: "Manzana roja", "pt-BR": "Maçã" },
+      check: ["pt-BR"],
+    });
+  });
+
+  it("refuses what can't be stored, and says why", () => {
+    for (const [given, reason] of [
+      [{ wight: 1 }, /no field wight/],
+      [{ weight: 1.155 }, /2 decimal places/],
+      [{ taste: "sweet" }, /one of sour/],
+      [{ tree: "tree.pear" }, /no record tree\.pear/],
+      [{ uses: [{ id: "x", value: { case: "juice" } }] }, /no item "x"/],
+    ] as const) {
+      expect(() => write(given)).toThrow(reason);
+    }
+  });
+
+  it("writes the same text as the Rust core", () => {
+    // The same case is in rimelight-native, packages/game_content/tests/release.rs.
+    const value = { b: [1, -0, true, null], a: { z: 'Maçã "x"\n\u0001', A: "" } };
+    expect(canonicalJson(value)).toBe(
+      '{"a":{"A":"","z":"Maçã \\"x\\"\\n\\u0001"},"b":[1,0,true,null]}',
+    );
+    expect(() => canonicalJson({ a: 1.5 })).toThrow(/whole number/);
   });
 });

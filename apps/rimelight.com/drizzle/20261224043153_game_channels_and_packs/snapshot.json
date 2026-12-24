@@ -1,0 +1,77 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "89127fe8-5a6a-4af9-b09d-5656e7b61b14",
+  "prevIds": ["0d9e31b1-7b8b-4473-81b6-0b621dba112b"],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": ["column", "public", "gc_releases", "public_pack"],
+      "writes": [
+        "s|col|public.gc_releases.public_pack",
+        "n|col|public.gc_releases.public_pack",
+        "e|col|public.gc_releases.public_pack"
+      ],
+      "reads": ["n|tbl|public.gc_releases", "n|sch|public"]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": ["column", "public", "gc_releases", "staff_pack"],
+      "writes": [
+        "s|col|public.gc_releases.staff_pack",
+        "n|col|public.gc_releases.staff_pack",
+        "e|col|public.gc_releases.staff_pack"
+      ],
+      "reads": ["n|tbl|public.gc_releases", "n|sch|public"]
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": ["column", "public", "gc_dev_builds", "branch"],
+      "writes": ["s|colprop|public.gc_dev_builds.branch.notNull"],
+      "reads": ["n|tbl|public.gc_dev_builds", "n|sch|public", "n|col|public.gc_dev_builds.branch"],
+      "sqlHash": "631d1e102b5d83a6"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "gc_releases",
+        "name": "public_pack",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "gc_releases",
+        "name": "staff_pack",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"gc_dev_builds\",\"branch\"]",
+      "set": {
+        "notNull": false
+      }
+    }
+  ]
+}

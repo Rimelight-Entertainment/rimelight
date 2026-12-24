@@ -10,11 +10,8 @@ import { isTitleSlug } from "#api/titles.ts";
 import { auditFor } from "./audit.ts";
 import { caller, isResponse } from "./session.ts";
 import {
-  allows,
   backupKey,
   bodyProblem,
-  type ContentRole,
-  contentRole,
   HASH,
   identityOf,
   IMAGE_MAX,
@@ -23,6 +20,9 @@ import {
   KEY,
   PACK_MAX,
   packKey,
+  type Right,
+  type Rights,
+  rightsOf,
   typeFacts,
 } from "./game-content-logic.ts";
 
@@ -33,7 +33,7 @@ export const PAGE = 500;
 const NO_STORE = { "Cache-Control": "no-store" };
 
 /** Ends a handler with an error response. */
-class Refusal extends Error {
+export class Refusal extends Error {
   readonly status: number;
   readonly code: string;
   constructor(status: number, code: string, message: string) {
@@ -51,15 +51,20 @@ export const invalid = (message: string): never => refuse(422, "invalid_field", 
 const gameContent = new Hono();
 gameContent.use("/game-content/*", auditFor("game-content"));
 
-export type Call = { sql: Sql; title: string; userId: string; role: ContentRole };
+export type Call = { sql: Sql; title: string; userId: string; rights: Rights };
+
+/** Refuses a person without the right. */
+export const need = ({ rights }: Call, right: Right): void => {
+  if (!rights.has(right)) refuse(403, "forbidden", "You don't have permission to do this.");
+};
 
 /**
- * Checks the session, the title and the role, runs the handler, and closes the connection. A handler answers with data for a
+ * Checks the session, the title and the right, runs the handler, and closes the connection. A handler answers with data for a
  * JSON response, or with a whole response.
  */
 export async function handle(
   c: Context,
-  needs: ContentRole,
+  needs: Right | "read",
   run: (call: Call) => Promise<unknown>,
 ): Promise<Response> {
   const who = await caller(c);
@@ -69,9 +74,10 @@ export async function handle(
   try {
     if (!isTitleSlug(title)) return refuse(404, "not_found", "There is no such game.");
     const rows = await sql`SELECT role FROM user_roles WHERE user_id = ${who.id}::text::uuid`;
-    const role = contentRole(rows.map((r) => String(r["role"])));
-    if (!allows(role, needs)) refuse(403, "forbidden", "You don't have permission to do this.");
-    const answer = await run({ sql, title, userId: who.id, role });
+    const rights = rightsOf(rows.map((r) => String(r["role"])));
+    const call = { sql, title, userId: who.id, rights };
+    if (needs !== "read") need(call, needs);
+    const answer = await run(call);
     return answer instanceof Response ? answer : Response.json(answer, { headers: NO_STORE });
   } catch (err) {
     if (err instanceof Refusal) {
@@ -111,23 +117,22 @@ export async function keepCopy(title: string, name: string, value: unknown): Pro
   }
 }
 
-const typeRows = async ({ sql, title }: Call): Promise<unknown[]> => {
+export const typeRows = async ({ sql, title }: Call): Promise<unknown[]> => {
   const rows = await sql`SELECT body FROM gc_types WHERE title = ${title} ORDER BY name`;
   return rows.map((r) => JSON.parse(String(r["body"])) as unknown);
 };
 
 /** GET types: every type, as data, and whether the person may change records. */
 gameContent.get("/game-content/:title/types", (c) =>
-  handle(c, "viewer", async (call) => ({
+  handle(c, "read", async (call) => ({
     types: await typeRows(call),
-    canEdit: allows(call.role, "editor"),
-    canRelease: allows(call.role, "manager"),
+    canEdit: call.rights.has("edit"),
   })),
 );
 
 /** PUT types: the whole set of type files. A type that has records can't be left out. */
 gameContent.put("/game-content/:title/types", (c) =>
-  handle(c, "manager", async ({ sql, title, userId }) => {
+  handle(c, "types", async ({ sql, title, userId }) => {
     const { types } = await jsonBody(c);
     if (!Array.isArray(types) || types.length === 0) return invalid("There are no types.");
     const rows: { id: string; name: string; body: string; hash: string }[] = [];
@@ -169,96 +174,153 @@ gameContent.put("/game-content/:title/types", (c) =>
   }),
 );
 
+export type RecordRow = {
+  id: string;
+  type: string;
+  key: string;
+  code: number | null;
+  revision: number;
+  body: string | null;
+  ready: boolean;
+  needs_build: boolean;
+  live: boolean;
+  draft: boolean;
+};
+type Wanted = {
+  type: string | null;
+  key: string | null;
+  after: string;
+  limit: number;
+  text?: string | null;
+};
+
+/** Records by key, each with its draft, or its live contents when it has none. `text` is looked for in keys and contents. */
+export async function recordRows(
+  { sql, title }: Call,
+  { type, key, after, limit, text = null }: Wanted,
+): Promise<{ records: RecordRow[]; next: string | null }> {
+  const like = text === null ? null : `%${text.replace(/[\\%_]/g, (m) => `\\${m}`)}%`;
+  const rows =
+    await sql`SELECT r.id::text AS id, r.type_id::text AS type, r.key, r.code, d.revision::text AS revision,
+      COALESCE(d.body, v.body) AS body, d.ready, d.needs_build, d.updated_at, e.name AS updated_by,
+      l.hash IS NOT NULL AS live, d.body IS NOT NULL OR l.hash IS NULL AS draft,
+      d.body IS NOT NULL AND d.base_hash IS DISTINCT FROM l.hash AS moved
+    FROM gc_records r JOIN gc_drafts d ON d.record_id = r.id LEFT JOIN employees e ON e.id = d.updated_by
+    LEFT JOIN gc_live_items l ON l.record_id = r.id
+    LEFT JOIN gc_revisions v ON v.record_id = l.record_id AND v.hash = l.hash
+    WHERE r.title = ${title} AND r.discarded_at IS NULL
+      AND (${type}::text IS NULL OR r.type_id = ${type}::text::uuid)
+      AND (${like}::text IS NULL OR r.key ILIKE ${like}::text OR COALESCE(d.body, v.body) ILIKE ${like}::text)
+      AND (${key}::text IS NULL OR r.key = ${key}::text) AND r.key COLLATE "C" > ${after}::text
+    ORDER BY r.key COLLATE "C" LIMIT ${limit + 1}`;
+  const records = rows
+    .slice(0, limit)
+    .map((r) => Object.assign({}, r, { revision: Number(r["revision"]) }) as unknown as RecordRow);
+  return { records, next: rows.length > limit ? records.at(-1)!.key : null };
+}
+
 /**
- * GET records?type=&key=&after=: records by key, each with its draft, or its live contents when it has none. `after` is the
- * last key of the previous page. `moved` says that live changed since the draft was started.
+ * GET records?type=&key=&after=: a page of records. `after` is the last key of the previous page. `moved` says that live
+ * changed since the draft was started.
  */
 gameContent.get("/game-content/:title/records", (c) =>
-  handle(c, "viewer", async ({ sql, title }) => {
+  handle(c, "read", async (call) => {
     const type = c.req.query("type") ?? null;
     if (type !== null && !UUID.test(type)) invalid("type: not an id");
     const key = c.req.query("key") ?? null;
-    const after = c.req.query("after") ?? "";
-    const rows =
-      await sql`SELECT r.id::text AS id, r.type_id::text AS type, r.key, r.code, d.revision::text AS revision,
-        COALESCE(d.body, v.body) AS body, d.ready, d.needs_build, d.updated_at, e.name AS updated_by,
-        l.hash IS NOT NULL AS live, d.body IS NOT NULL OR l.hash IS NULL AS draft,
-        d.body IS NOT NULL AND d.base_hash IS DISTINCT FROM l.hash AS moved
-      FROM gc_records r JOIN gc_drafts d ON d.record_id = r.id LEFT JOIN employees e ON e.id = d.updated_by
-      LEFT JOIN gc_live_items l ON l.record_id = r.id
-      LEFT JOIN gc_revisions v ON v.record_id = l.record_id AND v.hash = l.hash
-      WHERE r.title = ${title} AND r.discarded_at IS NULL
-        AND (${type}::text IS NULL OR r.type_id = ${type}::text::uuid)
-        AND (${key}::text IS NULL OR r.key = ${key}::text) AND r.key COLLATE "C" > ${after}::text
-      ORDER BY r.key COLLATE "C" LIMIT ${PAGE + 1}`;
-    const records = rows
-      .slice(0, PAGE)
-      .map((r) => Object.assign({}, r, { revision: Number(r["revision"]) }));
-    return { records, next: rows.length > PAGE ? records.at(-1)!["key" as never] : null };
+    return recordRows(call, { type, key, after: c.req.query("after") ?? "", limit: PAGE });
   }),
 );
 
+export type Version = { version: string; live_at: string; made_by: string | null; body: string };
+
+/** The versions in which a record changed, newest first. */
+export async function historyOf(
+  { sql, title }: Call,
+  id: string,
+): Promise<{ versions: Version[] }> {
+  const rows = await sql`SELECT g.version, g.live_at, e.name AS made_by, v.body
+    FROM gc_release_items i JOIN gc_releases g ON g.id = i.release_id AND g.title = ${title} AND g.status = 'live'
+    JOIN gc_revisions v ON v.record_id = i.record_id AND v.hash = i.hash
+    LEFT JOIN employees e ON e.id = v.created_by
+    WHERE i.record_id = ${id}::text::uuid ORDER BY g.position DESC LIMIT ${PAGE}`;
+  return { versions: rows as unknown as Version[] };
+}
+
+/** GET records/:id/history. */
+gameContent.get("/game-content/:title/records/:id/history", (c) =>
+  handle(c, "read", async (call) => {
+    const id = c.req.param("id") ?? "";
+    return UUID.test(id)
+      ? historyOf(call, id)
+      : refuse(404, "not_found", "There is no such record.");
+  }),
+);
+
+type Created = { id: string; key: string; code: number | null; revision: number; body: null };
+
 /**
- * POST records: body { type, key, id?, code? }. Creates a record with an empty draft. The server hands out the player code:
- * the next one after the highest used in the type's range. Only a manager may choose the id or the code, for an import.
+ * Creates a record with an empty draft. The server hands out the player code: the next one after the highest used in the
+ * type's range. Choosing the id or the code, for an import, needs the right to change types.
  */
-gameContent.post("/game-content/:title/records", (c) =>
-  handle(c, "editor", async ({ sql, title, userId, role }) => {
-    const { type, key, id = null, code = null } = await jsonBody(c);
-    if (typeof type !== "string" || !UUID.test(type)) return invalid("type: not an id");
-    if (typeof key !== "string" || !KEY.test(key) || key.length > 120) {
-      return invalid('key: use lowercase words with dots, such as "item.ore.copper"');
-    }
-    if (id !== null || code !== null) {
-      if (!allows(role, "manager")) {
-        refuse(403, "forbidden", "Only a release manager can choose an id or a player code.");
-      }
-      if (id !== null && (typeof id !== "string" || !UUID.test(id)))
-        return invalid("id: not an id");
-      if (code !== null && !Number.isInteger(code)) return invalid("code: not a whole number");
-    }
-    const found =
-      await sql`SELECT body FROM gc_types WHERE title = ${title} AND id = ${type}::text::uuid`;
-    const facts = found[0] ? typeFacts(String(found[0]["body"]), type) : null;
-    if (facts === null || facts.key === "") return invalid("type: there is no such type");
-    if (facts.preview && !allows(role, "manager")) refuse(409, "preview", PREVIEW);
-    if (!key.startsWith(`${facts.key}.`)) return invalid(`key: must start with "${facts.key}."`);
-    const { codes } = facts;
-    if (
-      code !== null &&
-      (codes === null || (code as number) < codes.from || (code as number) > codes.to)
-    ) {
-      return invalid(`code: outside the range of ${facts.name}`);
-    }
-    try {
-      return await sql.begin(async (tx) => {
-        let next = code as number | null;
-        if (next === null && codes !== null) {
-          // One at a time per game, so two people creating at once don't get the same code.
-          await tx`SELECT pg_advisory_xact_lock(hashtext(${`gc_codes:${title}`}))`;
-          const top =
-            await tx`SELECT COALESCE(MAX(code), ${codes.from - 1}::int) + 1 AS next FROM gc_records
+export async function createRecord(call: Call, given: Record<string, unknown>): Promise<Created> {
+  const { sql, title, userId, rights } = call;
+  const { type, key, id = null, code = null } = given;
+  if (typeof type !== "string" || !UUID.test(type)) return invalid("type: not an id");
+  if (typeof key !== "string" || !KEY.test(key) || key.length > 120) {
+    return invalid('key: use lowercase words with dots, such as "item.ore.copper"');
+  }
+  if (id !== null || code !== null) {
+    need(call, "types");
+    if (id !== null && (typeof id !== "string" || !UUID.test(id))) return invalid("id: not an id");
+    if (code !== null && !Number.isInteger(code)) return invalid("code: not a whole number");
+  }
+  const found =
+    await sql`SELECT body FROM gc_types WHERE title = ${title} AND id = ${type}::text::uuid`;
+  const facts = found[0] ? typeFacts(String(found[0]["body"]), type) : null;
+  if (facts === null || facts.key === "") return invalid("type: there is no such type");
+  if (facts.preview && !rights.has("types")) refuse(409, "preview", PREVIEW);
+  if (!key.startsWith(`${facts.key}.`)) return invalid(`key: must start with "${facts.key}."`);
+  const { codes } = facts;
+  if (
+    code !== null &&
+    (codes === null || (code as number) < codes.from || (code as number) > codes.to)
+  ) {
+    return invalid(`code: outside the range of ${facts.name}`);
+  }
+  try {
+    return await sql.begin(async (tx) => {
+      let next = code as number | null;
+      if (next === null && codes !== null) {
+        // One at a time per game, so two people creating at once don't get the same code.
+        await tx`SELECT pg_advisory_xact_lock(hashtext(${`gc_codes:${title}`}))`;
+        const top =
+          await tx`SELECT COALESCE(MAX(code), ${codes.from - 1}::int) + 1 AS next FROM gc_records
             WHERE title = ${title} AND code BETWEEN ${codes.from}::int AND ${codes.to}::int`;
-          next = Number(top[0]!["next"]);
-          if (next > codes.to) refuse(409, "no_codes", `${facts.name} has no player codes left.`);
-        }
-        const made = await tx`INSERT INTO gc_records (id, title, type_id, key, code, created_by)
+        next = Number(top[0]!["next"]);
+        if (next > codes.to) refuse(409, "no_codes", `${facts.name} has no player codes left.`);
+      }
+      const made = await tx`INSERT INTO gc_records (id, title, type_id, key, code, created_by)
           VALUES (COALESCE(${id as string | null}::text::uuid, gen_random_uuid()), ${title}, ${type}::text::uuid, ${key},
             ${next}::int, ${userId}::text::uuid) RETURNING id::text AS id`;
-        const recordId = String(made[0]!["id"]);
-        await tx`INSERT INTO gc_drafts (record_id, updated_by) VALUES (${recordId}::text::uuid, ${userId}::text::uuid)`;
-        return { id: recordId, key, code: next, revision: 0, body: null };
-      });
-    } catch (err) {
-      if (isUnique(err, "gc_records_title_key_key")) {
-        return refuse(409, "conflict", `Another record already has the key ${key}.`);
-      }
-      if (isUnique(err, "gc_records_title_code_key") || isUnique(err, "gc_records_pkey")) {
-        return refuse(409, "conflict", "Another record already has this id or player code.");
-      }
-      throw err;
+      const recordId = String(made[0]!["id"]);
+      await tx`INSERT INTO gc_drafts (record_id, updated_by) VALUES (${recordId}::text::uuid, ${userId}::text::uuid)`;
+      return { id: recordId, key, code: next, revision: 0, body: null };
+    });
+  } catch (err) {
+    if (isUnique(err, "gc_records_title_key_key")) {
+      return refuse(409, "conflict", `Another record already has the key ${key}.`);
     }
-  }),
+    if (isUnique(err, "gc_records_title_code_key") || isUnique(err, "gc_records_pkey")) {
+      return refuse(409, "conflict", "Another record already has this id or player code.");
+    }
+    throw err;
+  }
+}
+
+/** POST records: body { type, key, id?, code? }. */
+gameContent.post("/game-content/:title/records", (c) =>
+  handle(c, "edit", async (call) => createRecord(call, await jsonBody(c))),
 );
 
 const PREVIEW =
@@ -270,71 +332,76 @@ const inCandidate = (tx: Sql, id: string) =>
     WHERE i.record_id = ${id}::text::uuid AND g.status IN ('candidate', 'approved') LIMIT 1`;
 
 /**
- * PUT records/:id/draft: body { revision, body, hash, ready, needs_build }. Saves the draft if `revision` is still the
- * current one. The contents may carry a new key until the record is in a candidate or has been live; the id, type and player
+ * Saves a draft, from { revision, body, hash, ready, needs_build }, if `revision` is still the current one. The contents may carry a new key until the record is in a candidate or has been live; the id, type and player
  * code can't change. Saving also accepts whatever is live now as the draft's base.
  */
-gameContent.put("/game-content/:title/records/:id/draft", (c) =>
-  handle(c, "editor", async ({ sql, title, userId, role }) => {
-    const id = c.req.param("id") ?? "";
-    if (!UUID.test(id)) refuse(404, "not_found", "There is no such record.");
-    const { revision, body, hash, ready, needs_build, preview } = await jsonBody(c);
-    if (!Number.isInteger(revision)) return invalid("revision: not a whole number");
-    const problem = await bodyProblem(body, hash);
-    if (problem !== null) return invalid(problem);
-    const claimed = identityOf(body as string);
-    if (claimed === null) return invalid("The contents aren't a record.");
-    try {
-      const saved = await sql.begin(async (tx) => {
-        const rows =
-          await tx`SELECT r.type_id::text AS type, r.key, r.code, r.first_live, d.revision::text AS revision, t.body AS type_body
+export async function saveDraft(
+  { sql, title, userId, rights }: Call,
+  id: string,
+  given: Record<string, unknown>,
+): Promise<{ revision: number }> {
+  if (!UUID.test(id)) refuse(404, "not_found", "There is no such record.");
+  const { revision, body, hash, ready, needs_build, preview } = given;
+  if (!Number.isInteger(revision)) return invalid("revision: not a whole number");
+  const problem = await bodyProblem(body, hash);
+  if (problem !== null) return invalid(problem);
+  const claimed = identityOf(body as string);
+  if (claimed === null) return invalid("The contents aren't a record.");
+  try {
+    const saved = await sql.begin(async (tx) => {
+      const rows =
+        await tx`SELECT r.type_id::text AS type, r.key, r.code, r.first_live, d.revision::text AS revision, t.body AS type_body
           FROM gc_records r JOIN gc_drafts d ON d.record_id = r.id
           LEFT JOIN gc_types t ON t.title = r.title AND t.id = r.type_id
           WHERE r.title = ${title} AND r.id = ${id}::text::uuid AND r.discarded_at IS NULL FOR UPDATE OF r, d`;
-        const row = rows[0];
-        if (!row) return refuse(404, "not_found", "There is no such record.");
-        if (Number(row["revision"]) !== revision) {
-          return refuse(409, "stale", "Someone else changed this record. Load it again first.");
+      const row = rows[0];
+      if (!row) return refuse(404, "not_found", "There is no such record.");
+      if (Number(row["revision"]) !== revision) {
+        return refuse(409, "stale", "Someone else changed this record. Load it again first.");
+      }
+      const facts = typeFacts(String(row["type_body"]), String(row["type"]));
+      // `preview` is what an import says when it copies such a record again.
+      if (facts?.preview && (preview !== true || ready === true || !rights.has("types"))) {
+        refuse(409, "preview", PREVIEW);
+      }
+      const code = row["code"] as number | null;
+      if (claimed.id !== id || claimed.type !== row["type"] || claimed.code !== code) {
+        return invalid("The contents belong to another record.");
+      }
+      if (claimed.key !== row["key"]) {
+        if (row["first_live"] !== null) invalid("key: it has been live, so it can't change");
+        if ((await inCandidate(tx as unknown as Sql, id)).length > 0) {
+          refuse(409, "in_use", "A release candidate has this record, so its key can't change.");
         }
-        const facts = typeFacts(String(row["type_body"]), String(row["type"]));
-        // `preview` is what an import says when it copies such a record again.
-        if (facts?.preview && (preview !== true || ready === true || !allows(role, "manager"))) {
-          refuse(409, "preview", PREVIEW);
+        if (!KEY.test(claimed.key) || !facts || !claimed.key.startsWith(`${facts.key}.`)) {
+          return invalid(`key: must start with "${facts?.key ?? ""}."`);
         }
-        const code = row["code"] as number | null;
-        if (claimed.id !== id || claimed.type !== row["type"] || claimed.code !== code) {
-          return invalid("The contents belong to another record.");
-        }
-        if (claimed.key !== row["key"]) {
-          if (row["first_live"] !== null) invalid("key: it has been live, so it can't change");
-          if ((await inCandidate(tx as unknown as Sql, id)).length > 0) {
-            refuse(409, "in_use", "A release candidate has this record, so its key can't change.");
-          }
-          if (!KEY.test(claimed.key) || !facts || !claimed.key.startsWith(`${facts.key}.`)) {
-            return invalid(`key: must start with "${facts?.key ?? ""}."`);
-          }
-          await tx`UPDATE gc_records SET key = ${claimed.key} WHERE id = ${id}::text::uuid`;
-        }
-        const live = await tx`SELECT hash FROM gc_live_items WHERE record_id = ${id}::text::uuid`;
-        const liveHash = live[0] ? String(live[0]["hash"]) : null;
-        // Contents that are the live ones again are no draft.
-        const same = hash === liveHash;
-        await tx`UPDATE gc_drafts SET revision = revision + 1, body = ${same ? null : (body as string)},
+        await tx`UPDATE gc_records SET key = ${claimed.key} WHERE id = ${id}::text::uuid`;
+      }
+      const live = await tx`SELECT hash FROM gc_live_items WHERE record_id = ${id}::text::uuid`;
+      const liveHash = live[0] ? String(live[0]["hash"]) : null;
+      // Contents that are the live ones again are no draft.
+      const same = hash === liveHash;
+      await tx`UPDATE gc_drafts SET revision = revision + 1, body = ${same ? null : (body as string)},
             hash = ${same ? null : (hash as string)}, base_hash = ${same ? null : liveHash},
             ready = ${!same && ready === true}, needs_build = ${!same && needs_build === true},
             updated_by = ${userId}::text::uuid, updated_at = now()
           WHERE record_id = ${id}::text::uuid`;
-        return { revision: (revision as number) + 1 };
-      });
-      await keepCopy(title, `drafts/${id}/${saved.revision}`, { body, hash, ready, by: userId });
-      return saved;
-    } catch (err) {
-      if (isUnique(err, "gc_records_title_key_key")) {
-        return refuse(409, "conflict", `Another record already has the key ${claimed.key}.`);
-      }
-      throw err;
+      return { revision: (revision as number) + 1 };
+    });
+    await keepCopy(title, `drafts/${id}/${saved.revision}`, { body, hash, ready, by: userId });
+    return saved;
+  } catch (err) {
+    if (isUnique(err, "gc_records_title_key_key")) {
+      return refuse(409, "conflict", `Another record already has the key ${claimed.key}.`);
     }
-  }),
+    throw err;
+  }
+}
+
+/** PUT records/:id/draft. */
+gameContent.put("/game-content/:title/records/:id/draft", (c) =>
+  handle(c, "edit", async (call) => saveDraft(call, c.req.param("id") ?? "", await jsonBody(c))),
 );
 
 /**
@@ -342,7 +409,7 @@ gameContent.put("/game-content/:title/records/:id/draft", (c) =>
  * with it: its key is free again, but its id and player code are never used for another.
  */
 gameContent.delete("/game-content/:title/records/:id/draft", (c) =>
-  handle(c, "editor", async ({ sql, title, userId, role }) => {
+  handle(c, "edit", async ({ sql, title, userId, rights }) => {
     const id = c.req.param("id") ?? "";
     if (!UUID.test(id)) refuse(404, "not_found", "There is no such record.");
     const revision = Number(c.req.query("revision"));
@@ -359,7 +426,7 @@ gameContent.delete("/game-content/:title/records/:id/draft", (c) =>
       }
       if (
         typeFacts(String(row["type_body"]), String(row["type"]))?.preview &&
-        !allows(role, "manager")
+        !rights.has("types")
       ) {
         refuse(409, "preview", PREVIEW);
       }
@@ -382,7 +449,7 @@ gameContent.delete("/game-content/:title/records/:id/draft", (c) =>
  * draft. `types` are the uploaded type files; `live` has the live version and the types it was made with.
  */
 gameContent.get("/game-content/:title/contents", (c) =>
-  handle(c, "viewer", async (call) => {
+  handle(c, "read", async (call) => {
     const { sql, title } = call;
     const after = c.req.query("after") ?? null;
     if (after !== null && !UUID.test(after)) invalid("after: not an id");
@@ -428,7 +495,8 @@ gameContent.get("/game-content/:title/contents", (c) =>
 
 /** PUT packs/:hash: stores a pack. The bucket refuses bytes that don't match the hash. */
 gameContent.put("/game-content/:title/packs/:hash", (c) =>
-  handle(c, "editor", async () => {
+  handle(c, "read", async ({ rights }) => {
+    if (rights.size === 0) refuse(403, "forbidden", "You don't have permission to do this.");
     const hash = c.req.param("hash") ?? "";
     if (!HASH.test(hash)) return invalid("The hash isn't valid.");
     const size = Number(c.req.header("Content-Length") ?? 0);
@@ -452,7 +520,7 @@ gameContent.put("/game-content/:title/packs/:hash", (c) =>
 
 /** PUT images/:hash: stores a PNG, JPEG or WebP image under the hash of its bytes. */
 gameContent.put("/game-content/:title/images/:hash", (c) =>
-  handle(c, "editor", async () => {
+  handle(c, "edit", async () => {
     const hash = c.req.param("hash") ?? "";
     if (!HASH.test(hash)) return invalid("The hash isn't valid.");
     const tooLarge = () => refuse(413, "too_large", "The image is larger than 5 MB.");
@@ -478,7 +546,7 @@ gameContent.put("/game-content/:title/images/:hash", (c) =>
 
 /** GET images/:hash: a stored image. */
 gameContent.get("/game-content/:title/images/:hash", (c) =>
-  handle(c, "viewer", async () => {
+  handle(c, "read", async () => {
     const hash = c.req.param("hash") ?? "";
     const image = HASH.test(hash) ? await workerEnv.SPACE_BLOB.get(IMAGES + hash) : null;
     if (image === null) return refuse(404, "not_found", "There is no such image.");
@@ -512,9 +580,12 @@ export async function needFiles(packs: readonly string[], images: unknown): Prom
   if (missing.size > 0) refuse(409, "missing_image", "An image isn't uploaded. Choose it again.");
 }
 
-/** POST dev-builds: registers a build pulled from drafts, so the game API knows its rules. */
+/**
+ * POST dev-builds: registers a build of the drafts, so the game API knows its rules. One with a `branch` was pulled into the
+ * repository. One without is what the dev channel holds from now on.
+ */
 gameContent.post("/game-content/:title/dev-builds", (c) =>
-  handle(c, "editor", async ({ sql, title, userId }) => {
+  handle(c, "edit", async ({ sql, title, userId }) => {
     const body = await jsonBody(c);
     const hash = (name: string): string => {
       const value = body[name];
@@ -522,8 +593,8 @@ gameContent.post("/game-content/:title/dev-builds", (c) =>
         ? value
         : invalid(`${name}: not a valid hash`);
     };
-    const branch = body["branch"];
-    if (typeof branch !== "string" || branch === "" || branch.length > 200) {
+    const branch = body["branch"] ?? null;
+    if (branch !== null && (typeof branch !== "string" || branch === "" || branch.length > 200)) {
       return invalid("branch: enter a name");
     }
     const packs = [hash("server_pack"), hash("client_pack"), hash("rules_pack")];
