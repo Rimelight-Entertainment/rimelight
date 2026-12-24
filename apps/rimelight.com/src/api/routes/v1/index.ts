@@ -7,14 +7,13 @@ import { titleCurrencies } from "#db/schema/title-currencies";
 import { titleItems } from "#db/schema/title-items";
 import { type } from "arktype";
 import { canAdjustCurrency } from "#api/title-currencies";
-import { titleCaps } from "#api/title-content";
-import { proficiencyIdsFor } from "#api/title-proficiencies";
+import { titleRules } from "#api/title-content";
 import { titleProficiencies } from "#db/schema/title-proficiencies";
 import { heroExperienceFor } from "#api/title-heroes";
-import { titleHeroCatalogue } from "#db/schema/title-hero-catalogue";
 import { titleHeroes } from "#db/schema/title-heroes";
 import { estateRoutes } from "./estate";
 import { mailRoutes } from "./mail";
+import { uuidSchema } from "./server-player";
 import { isTitleSlug } from "#api/titles";
 import { requireClientToken, requireEnvironment, type ClientVariables } from "./middleware";
 import { t } from "@rimelight/i18n";
@@ -59,11 +58,17 @@ v1.use("/titles/:title/*", async (c, next) => {
   if (!isTitleSlug(title)) {
     return c.json({ error: "Not Found", message: t("api.message.unknown-title") }, 404);
   }
-  const caps = await titleCaps(c.env, title, c.req.header("X-Content-Release"), c.var.environment);
-  if (caps === null) {
+  const rules = await titleRules(
+    c.env,
+    title,
+    c.req.header("X-Content-Release"),
+    c.var.environment,
+  );
+  if (rules === null) {
     return c.json({ error: "Conflict", message: t("api.message.unknown-release") }, 409);
   }
-  c.set("caps", caps);
+  c.set("rules", rules);
+  c.set("release", c.req.header("X-Content-Release") ?? null);
   return next();
 });
 
@@ -232,7 +237,7 @@ v1.get("/titles/:title/currencies", async (c) => {
     .where(and(eq(titleCurrencies.userId, c.var.user.id), eq(titleCurrencies.title, title)));
 
   const currencies: Record<string, number> = {};
-  for (const id of Object.keys(c.var.caps.currencies)) currencies[id] = 0;
+  for (const id of Object.keys(c.var.rules.currencies)) currencies[id] = 0;
   for (const row of rows) currencies[row.currencyId] = row.amount;
   return c.json({ success: true, currencies });
 });
@@ -251,10 +256,10 @@ v1.get("/titles/:title/items", async (c) => {
     .where(and(eq(titleItems.userId, c.var.user.id), eq(titleItems.title, title)));
 
   const items: Record<string, number> = {};
-  for (const id of Object.keys(c.var.caps.items)) items[id] = 0;
+  for (const id of Object.keys(c.var.rules.items)) items[id] = 0;
   for (const row of rows) items[row.itemId] = row.amount;
   // The caps come from the server, which is the source of truth. The game clamps to these when signed in.
-  return c.json({ success: true, items, caps: c.var.caps.items });
+  return c.json({ success: true, items, caps: c.var.rules.items });
 });
 
 /** Experience in every proficiency of the title. A proficiency the player has never trained reads as zero. */
@@ -271,7 +276,7 @@ v1.get("/titles/:title/proficiencies", async (c) => {
     .where(and(eq(titleProficiencies.userId, c.var.user.id), eq(titleProficiencies.title, title)));
 
   const experience: Record<string, number> = {};
-  for (const id of proficiencyIdsFor(title)) experience[id] = 0;
+  for (const id of c.var.rules.proficiencies) experience[id] = 0;
   for (const row of rows) experience[row.proficiencyId] = row.experience;
   return c.json({ success: true, experience });
 });
@@ -284,10 +289,6 @@ v1.get("/titles/:title/heroes", async (c) => {
   }
 
   const db = getPlayerDb(c.var.environment);
-  const catalogue = await db
-    .select({ heroId: titleHeroCatalogue.heroId })
-    .from(titleHeroCatalogue)
-    .where(eq(titleHeroCatalogue.title, title));
   const rows = await db
     .select()
     .from(titleHeroes)
@@ -295,15 +296,12 @@ v1.get("/titles/:title/heroes", async (c) => {
 
   return c.json({
     success: true,
-    experience: heroExperienceFor(
-      catalogue.map((row) => row.heroId),
-      rows,
-    ),
+    experience: heroExperienceFor(c.var.rules.heroes, rows),
   });
 });
 
 const proficiencySetSchema = type({
-  proficiency: "string.uuid",
+  proficiency: uuidSchema,
   experience: "0 <= number.integer <= 1000000000",
 });
 
@@ -357,7 +355,7 @@ v1.post("/titles/:title/proficiencies/set", async (c) => {
   }
 
   const { proficiency, experience } = parsed;
-  if (!proficiencyIdsFor(title).includes(proficiency)) {
+  if (!c.var.rules.proficiencies.includes(proficiency)) {
     return c.json({ error: "Bad Request", message: t("api.message.proficiency-unknown") }, 400);
   }
 

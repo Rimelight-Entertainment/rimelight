@@ -6,7 +6,7 @@ import {
   MAX_HERO_EXPERIENCE_GRANT,
 } from "../src/api/title-heroes";
 
-// The grand-tale catalogue rows seeded by the title_hero_catalogue migration.
+// Two ids the game made.
 const AENEAS = "3e0c79c3-6b8e-4f6b-056c-c4b002fffd9b";
 const AGNI = "0900d41e-389f-45ad-3861-a79d1bb606d8";
 const UNKNOWN = "11111111-1111-4111-8111-111111111111";

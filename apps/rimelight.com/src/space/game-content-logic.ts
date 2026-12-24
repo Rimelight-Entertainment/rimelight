@@ -132,20 +132,124 @@ export function imageType(bytes: Uint8Array): "image/png" | "image/jpeg" | "imag
 /** Where a pack is kept in the private bucket. Packs are named by their hash, so one never changes. */
 export const packKey = (hash: string): string => `game-content/packs/${hash}.json`;
 
-/** The most a player can hold of each currency and item, by id. An id without a cap doesn't exist. */
-export type TitleCaps = { currencies: Record<string, number>; items: Record<string, number> };
+/** A condition of the game, as packs write it. */
+export type Gate =
+  | { case: "all_of" | "any_of"; conditions?: Gate[] }
+  | { case: "research_done"; research: string }
+  | { case: "facility_tier"; facility: string; at_least: number }
+  | { case: "proficiency_level"; proficiency: string; at_least: number }
+  | { case: "balance"; currency: string; at_least: number };
 
-export type RulesPack = { types: Record<string, Record<string, { max_amount?: number }>> };
+type TierGates = { conditions?: Gate[] }[];
 
-/** The caps in a rules pack. */
-export function capsOfRules(rules: RulesPack): TitleCaps {
-  const caps = (type: string): Record<string, number> =>
+/** What the game API knows of a release: the `rules` pack. Fields with their default value may be missing. */
+export type RulesPack = {
+  types: {
+    Currency?: Record<string, { max_amount?: number }>;
+    Item?: Record<string, { max_amount?: number }>;
+    Curve?: Record<string, { first_level?: number; values?: number[] }>;
+    Proficiency?: Record<string, object>;
+    Hero?: Record<string, object>;
+    Facility?: Record<
+      string,
+      { gold_per_tier?: number[]; blueprints_per_tier?: number[]; conditions_per_tier?: TierGates }
+    >;
+    Expedition?: Record<
+      string,
+      {
+        facility: string;
+        gold_per_tier?: number[];
+        reward_per_tier?: number[];
+        reward_currency: string;
+      }
+    >;
+    Research?: Record<
+      string,
+      {
+        gold_per_tier?: number[];
+        blueprints_per_tier?: number[];
+        reward_currency: string;
+        conditions_per_tier?: TierGates;
+      }
+    >;
+  };
+};
+
+/** The rules of one release, by record id. An id that isn't here doesn't exist in it. */
+export type TitleRules = {
+  /** The most a player can hold of each currency and item. */
+  currencies: Record<string, number>;
+  items: Record<string, number>;
+  /** The number of each level, from the curve's first level on. */
+  curves: Record<string, { first: number; values: number[] }>;
+  proficiencies: string[];
+  heroes: string[];
+  /** In these two, the first entry of a list is for tier 1. */
+  facilities: Record<string, { gold: number[]; blueprints: number[]; gates: Gate[][] }>;
+  runs: Record<
+    string,
+    {
+      kind: "expedition" | "research";
+      /** The facility that must be at least at the run's tier. */
+      facility: string | null;
+      gold: number[];
+      reward: number[];
+      rewardCurrency: string;
+      gates: Gate[][];
+    }
+  >;
+};
+
+/** Packs write a curve's numbers without their four decimal places. */
+const CURVE_SCALE = 10_000;
+
+/** The rules in a rules pack. */
+export function rulesOfPack({ types }: RulesPack): TitleRules {
+  const each = <From, To>(
+    records: Record<string, From> | undefined,
+    to: (record: From) => To,
+  ): Record<string, To> =>
+    Object.fromEntries(Object.entries(records ?? {}).map(([id, record]) => [id, to(record)]));
+  const caps = (records: Record<string, { max_amount?: number }> | undefined) =>
     Object.fromEntries(
-      Object.entries(rules.types[type] ?? {}).flatMap(([id, record]) =>
-        record.max_amount === undefined ? [] : [[id, record.max_amount]],
+      Object.entries(records ?? {}).flatMap(([id, { max_amount }]) =>
+        max_amount === undefined ? [] : [[id, max_amount]],
       ),
     );
-  return { currencies: caps("Currency"), items: caps("Item") };
+  const gates = (tiers: TierGates | undefined) => (tiers ?? []).map((t) => t.conditions ?? []);
+  return {
+    currencies: caps(types.Currency),
+    items: caps(types.Item),
+    curves: each(types.Curve, (r) => ({
+      first: r.first_level ?? 0,
+      values: (r.values ?? []).map((v) => v / CURVE_SCALE),
+    })),
+    proficiencies: Object.keys(types.Proficiency ?? {}),
+    heroes: Object.keys(types.Hero ?? {}),
+    facilities: each(types.Facility, (r) => ({
+      gold: r.gold_per_tier ?? [],
+      blueprints: r.blueprints_per_tier ?? [],
+      gates: gates(r.conditions_per_tier),
+    })),
+    runs: {
+      ...each(types.Expedition, (r) => ({
+        kind: "expedition" as const,
+        facility: r.facility,
+        gold: r.gold_per_tier ?? [],
+        reward: r.reward_per_tier ?? [],
+        rewardCurrency: r.reward_currency,
+        gates: [],
+      })),
+      ...each(types.Research, (r) => ({
+        kind: "research" as const,
+        facility: null,
+        gold: r.gold_per_tier ?? [],
+        reward: r.blueprints_per_tier ?? [],
+        rewardCurrency: r.reward_currency,
+        gates: gates(r.conditions_per_tier),
+      })),
+    },
+  };
 }
 
 export type ReleaseClass = "text" | "data" | "game";

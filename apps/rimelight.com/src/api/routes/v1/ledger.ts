@@ -8,14 +8,12 @@ import { t } from "@rimelight/i18n";
 import { clampBalance } from "#api/title-currencies";
 import { decideLedgerRequest, isSameStoredRequest, netBatch } from "#api/title-ledger";
 import { LedgerRefusal, writeLedgerChanges } from "#api/title-ledger-write";
-import { proficiencyIdsFor } from "#api/title-proficiencies";
 import { titleProficiencies } from "#db/schema/title-proficiencies";
-import { titleHeroCatalogue } from "#db/schema/title-hero-catalogue";
 import { titleHeroes } from "#db/schema/title-heroes";
 import { heroExperienceAdd, isHeroExperienceAmount } from "#api/title-heroes";
-import { isTitleSlug, type TitleSlug } from "#api/titles";
+import { isTitleSlug } from "#api/titles";
 import { requireGameServer, type GameServerVariables } from "./game-server-auth";
-import { playerExists, serverPlayerSchema } from "./server-player";
+import { playerExists, serverPlayerSchema, uuidSchema } from "./server-player";
 
 /**
  * The wallet's batch route. The game server sends a whole batch of currency and item changes for one player; this route applies
@@ -28,13 +26,13 @@ const MAX_ENTRIES = 32;
 const entrySchema = type({
   "+": "delete",
   kind: "'currency' | 'item'",
-  id: "string.uuid",
+  id: uuidSchema,
   delta: "-1000000000 <= number.integer <= 1000000000",
   reason: type("string.trim").to("1 <= string <= 500"),
 });
 const applySchema = type({
   player: serverPlayerSchema,
-  requestId: "string.uuid",
+  requestId: uuidSchema,
   entries: entrySchema.array().atLeastLength(1).atMostLength(MAX_ENTRIES),
 });
 
@@ -67,7 +65,7 @@ ledgerServerRoutes.post("/titles/:title/ledger/server/apply", requireGameServer,
   const gameServerId = c.var.gameServerId;
 
   // Each entry must name a currency or item the title has a cap for, so nothing is written for an unknown id.
-  const { currencies: currencyCaps, items: itemCaps } = c.var.caps;
+  const { currencies: currencyCaps, items: itemCaps } = c.var.rules;
   const caps: Record<string, number> = {};
   for (const entry of entries) {
     const cap = entry.kind === "currency" ? currencyCaps[entry.id] : itemCaps[entry.id];
@@ -89,7 +87,7 @@ ledgerServerRoutes.post("/titles/:title/ledger/server/apply", requireGameServer,
     const balances = await db.transaction(async (tx) => {
       const inserted = await tx
         .insert(titleLedgerBatches)
-        .values({ userId, title, requestId, gameServerId })
+        .values({ userId, title, requestId, gameServerId, release: c.var.release })
         .onConflictDoNothing({
           target: [
             titleLedgerBatches.userId,
@@ -140,10 +138,10 @@ ledgerServerRoutes.post("/titles/:title/ledger/server/apply", requireGameServer,
 
 const grantExperienceSchema = type({
   player: serverPlayerSchema,
-  requestId: "string.uuid",
-  proficiency: "string.uuid",
+  requestId: uuidSchema,
+  proficiency: uuidSchema,
   delta: "-1000000000 <= number.integer <= 1000000000",
-  engramCurrency: "string.uuid",
+  engramCurrency: uuidSchema,
   engram: "0 <= number.integer <= 1000000000",
 });
 
@@ -169,10 +167,7 @@ ledgerServerRoutes.post(
       return c.json({ error: "Bad Request", message: t("api.message.body-must-be-json") }, 400);
     }
     const parsed = grantExperienceSchema(body);
-    if (
-      parsed instanceof type.errors ||
-      !proficiencyIdsFor(title as TitleSlug).includes(parsed.proficiency)
-    ) {
+    if (parsed instanceof type.errors || !c.var.rules.proficiencies.includes(parsed.proficiency)) {
       return c.json({ error: "Bad Request", message: t("api.message.proficiency-unknown") }, 400);
     }
     const userId = parsed.player;
@@ -181,7 +176,7 @@ ledgerServerRoutes.post(
     }
     const gameServerId = c.var.gameServerId;
     const { requestId, proficiency, delta, engramCurrency, engram } = parsed;
-    const engramCap = c.var.caps.currencies[engramCurrency];
+    const engramCap = c.var.rules.currencies[engramCurrency];
     if (engramCap === undefined) {
       return c.json({ error: "Bad Request", message: t("api.message.ledger-unknown") }, 400);
     }
@@ -192,7 +187,7 @@ ledgerServerRoutes.post(
       result = await getPlayerDb(c.var.environment).transaction(async (tx) => {
         const inserted = await tx
           .insert(titleLedgerBatches)
-          .values({ userId, title, requestId, gameServerId, request })
+          .values({ userId, title, requestId, gameServerId, release: c.var.release, request })
           .onConflictDoNothing({
             target: [
               titleLedgerBatches.userId,
@@ -303,19 +298,17 @@ ledgerServerRoutes.post(
 
 const heroExperienceGrantSchema = type({
   player: serverPlayerSchema,
-  requestId: "string.uuid",
-  // The game's hero ids fail strict RFC 4122 uuid checks, so the id is not validated as a uuid here. The game sends
-  // uppercase; the catalogue and stored rows are lowercase.
-  heroId: type("string").pipe((id) => id.toLowerCase()),
+  requestId: uuidSchema,
+  heroId: uuidSchema,
   amount: "-1000000000 <= number.integer <= 1000000000",
-  pointTag: "string >= 1",
+  point: uuidSchema,
 });
 
 /**
  * The game server's grant of experience with one hero, for the player it names in the body. Only a positive whole amount
- * up to the bound is accepted, and the hero must be in the title's catalogue. The grant is one batch under its request id, written in the
+ * up to the bound is accepted, and the hero must be in the release. The grant is one batch under its request id, written in the
  * same transaction as the experience total, so a retry under the same request id writes nothing and returns the stored total.
- * Like the proficiency grant, it journals no currency entry. The point tag names the hero's experience point and is kept on the batch's request.
+ * Like the proficiency grant, it journals no currency entry. The point is the hero's experience point, kept on the batch's request.
  */
 ledgerServerRoutes.post("/titles/:title/heroes/server/grant", requireGameServer, async (c) => {
   const title = c.req.param("title");
@@ -333,12 +326,7 @@ ledgerServerRoutes.post("/titles/:title/heroes/server/grant", requireGameServer,
   if (parsed instanceof type.errors || !isHeroExperienceAmount(parsed.amount)) {
     return c.json({ error: "Bad Request", message: t("api.message.hero-experience-invalid") }, 400);
   }
-  const [known] = await getPlayerDb(c.var.environment)
-    .select({ heroId: titleHeroCatalogue.heroId })
-    .from(titleHeroCatalogue)
-    .where(and(eq(titleHeroCatalogue.title, title), eq(titleHeroCatalogue.heroId, parsed.heroId)))
-    .limit(1);
-  if (!known) {
+  if (!c.var.rules.heroes.includes(parsed.heroId)) {
     return c.json({ error: "Bad Request", message: t("api.message.hero-experience-invalid") }, 400);
   }
 
@@ -347,8 +335,8 @@ ledgerServerRoutes.post("/titles/:title/heroes/server/grant", requireGameServer,
     return c.json({ error: "Conflict", message: t("api.message.player-unknown") }, 409);
   }
   const gameServerId = c.var.gameServerId;
-  const { requestId, heroId, amount, pointTag } = parsed;
-  const request = { heroId, amount, pointTag };
+  const { requestId, heroId, amount, point } = parsed;
+  const request = { heroId, amount, point };
   const key = and(
     eq(titleHeroes.userId, userId),
     eq(titleHeroes.title, title),
@@ -360,7 +348,7 @@ ledgerServerRoutes.post("/titles/:title/heroes/server/grant", requireGameServer,
     experience = await getPlayerDb(c.var.environment).transaction(async (tx) => {
       const inserted = await tx
         .insert(titleLedgerBatches)
-        .values({ userId, title, requestId, gameServerId, request })
+        .values({ userId, title, requestId, gameServerId, release: c.var.release, request })
         .onConflictDoNothing({
           target: [
             titleLedgerBatches.userId,

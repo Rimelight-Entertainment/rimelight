@@ -1,7 +1,7 @@
 import { Hono } from "hono";
 import { beforeEach, describe, expect, it } from "vite-plus/test";
 import { i18n } from "../src/middleware";
-import { getCurrentLocale } from "../src/index";
+import { getCurrentLocale, t } from "../src/index";
 import { activeConfig } from "../src/runtime";
 
 const runMiddleware = async (path: string, init?: RequestInit) => {
@@ -45,6 +45,17 @@ describe("@rimelight/i18n middleware", () => {
     expect((await runMiddleware("/api/users")).nextCalled).toBe(true);
     expect((await runMiddleware("/_assets/entry.js")).nextCalled).toBe(true);
     expect((await runMiddleware("/assets/style.css")).nextCalled).toBe(true);
+  });
+
+  it("loads the translations of the caller's locale for an API route", async () => {
+    config({ locales: ["en", "es"], translations: { en: { no: "No." }, es: { no: "Que no." } } });
+    const app = new Hono();
+    app.use("*", i18n());
+    app.get("/api/users", (c) => c.text(t("no")));
+    const ask = (language: string) =>
+      app.request("/api/users", { headers: { "accept-language": language } });
+    expect(await (await ask("es")).text()).toBe("Que no.");
+    expect(await (await ask("fr")).text()).toBe("No.");
   });
 
   it("resolves locale without redirecting on non-GET requests", async () => {

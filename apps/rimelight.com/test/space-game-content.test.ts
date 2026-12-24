@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
 import {
   bodyProblem,
-  capsOfRules,
   hiddenIn,
   identityOf,
   imageType,
@@ -12,6 +11,7 @@ import {
   typeFacts,
   withHidden,
   withoutHidden,
+  rulesOfPack,
 } from "../src/space/game-content-logic.ts";
 import {
   canonicalJson,
@@ -164,9 +164,27 @@ describe("game content", () => {
     });
   });
 
-  it("takes the caps from a rules pack, and skips records without one", () => {
-    const rules = { types: { Item: { a: { max_amount: 5 }, b: {} } } };
-    expect(capsOfRules(rules)).toEqual({ currencies: {}, items: { a: 5 } });
+  it("reads the rules of a release from its rules pack", () => {
+    const gate = { case: "balance" as const, currency: "gold", at_least: 3 };
+    const rules = rulesOfPack({
+      types: {
+        Item: { a: { max_amount: 5 }, b: {} },
+        Curve: { c: { first_level: 1, values: [10_000, 25_000] } },
+        Hero: { h: {} },
+        Facility: {
+          f: { gold_per_tier: [0, 7], conditions_per_tier: [{}, { conditions: [gate] }] },
+        },
+        Expedition: { e: { facility: "f", reward_per_tier: [4], reward_currency: "gold" } },
+        Research: { r: { blueprints_per_tier: [2], reward_currency: "blueprint" } },
+      },
+    });
+    expect(rules.items).toEqual({ a: 5 });
+    expect(rules.currencies).toEqual({});
+    expect(rules.curves).toEqual({ c: { first: 1, values: [1, 2.5] } });
+    expect([rules.heroes, rules.proficiencies]).toEqual([["h"], []]);
+    expect(rules.facilities).toEqual({ f: { gold: [0, 7], blueprints: [], gates: [[], [gate]] } });
+    expect(rules.runs["e"]).toMatchObject({ kind: "expedition", facility: "f", reward: [4] });
+    expect(rules.runs["r"]).toMatchObject({ kind: "research", facility: null, reward: [2] });
   });
 
   it("numbers a release by how much it changes", () => {

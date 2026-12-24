@@ -1,0 +1,187 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "0a993afe-fd1a-4696-b73e-589020207ac5",
+  "prevIds": ["0fa21141-937a-4ad4-9c08-68766e9aeb7c"],
+  "footprints": [
+    {
+      "statementType": "drop_table",
+      "statementTarget": ["table", "public", "title_hero_catalogue"],
+      "writes": [
+        "s|tbl|public.title_hero_catalogue",
+        "n|tbl|public.title_hero_catalogue",
+        "e|tbl|public.title_hero_catalogue",
+        "n|rel|public.title_hero_catalogue",
+        "n|type|public.title_hero_catalogue"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": ["column", "public", "title_estate_expeditions", "cost"],
+      "writes": [
+        "s|col|public.title_estate_expeditions.cost",
+        "n|col|public.title_estate_expeditions.cost",
+        "e|col|public.title_estate_expeditions.cost"
+      ],
+      "reads": ["n|tbl|public.title_estate_expeditions", "n|sch|public"]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": ["column", "public", "title_estate_expeditions", "cost_currency"],
+      "writes": [
+        "s|col|public.title_estate_expeditions.cost_currency",
+        "n|col|public.title_estate_expeditions.cost_currency",
+        "e|col|public.title_estate_expeditions.cost_currency"
+      ],
+      "reads": ["n|tbl|public.title_estate_expeditions", "n|sch|public"]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": ["column", "public", "title_estate_expeditions", "reward_currency"],
+      "writes": [
+        "s|col|public.title_estate_expeditions.reward_currency",
+        "n|col|public.title_estate_expeditions.reward_currency",
+        "e|col|public.title_estate_expeditions.reward_currency"
+      ],
+      "reads": ["n|tbl|public.title_estate_expeditions", "n|sch|public"]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": ["column", "public", "title_estate_expeditions", "release"],
+      "writes": [
+        "s|col|public.title_estate_expeditions.release",
+        "n|col|public.title_estate_expeditions.release",
+        "e|col|public.title_estate_expeditions.release"
+      ],
+      "reads": ["n|tbl|public.title_estate_expeditions", "n|sch|public"]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": ["column", "public", "title_ledger_batches", "release"],
+      "writes": [
+        "s|col|public.title_ledger_batches.release",
+        "n|col|public.title_ledger_batches.release",
+        "e|col|public.title_ledger_batches.release"
+      ],
+      "reads": ["n|tbl|public.title_ledger_batches", "n|sch|public"]
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": ["column", "public", "title_estate_expeditions", "reward"],
+      "writes": ["s|colprop|public.title_estate_expeditions.reward.notNull"],
+      "reads": [
+        "n|tbl|public.title_estate_expeditions",
+        "n|sch|public",
+        "n|col|public.title_estate_expeditions.reward"
+      ],
+      "sqlHash": "9d62eab70d78cd79"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "title_estate_expeditions",
+        "name": "cost",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "title_estate_expeditions",
+        "name": "cost_currency",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "title_estate_expeditions",
+        "name": "reward_currency",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "title_estate_expeditions",
+        "name": "release",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "title_ledger_batches",
+        "name": "release",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"title_hero_catalogue\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"title_hero_catalogue\",\"title\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"title_hero_catalogue\",\"hero_id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"title_hero_catalogue\",\"title_hero_catalogue_title_hero_id_pk\"]"
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"title_estate_expeditions\",\"reward\"]",
+      "set": {
+        "notNull": true
+      }
+    }
+  ]
+}

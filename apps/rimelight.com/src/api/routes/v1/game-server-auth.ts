@@ -2,7 +2,7 @@ import { createMiddleware } from "hono/factory";
 import { and, eq, isNull } from "drizzle-orm";
 import { t } from "@rimelight/i18n";
 import { getPlayerDb } from "#db";
-import type { TitleCaps } from "#space/game-content-logic.ts";
+import type { TitleRules } from "#space/game-content-logic.ts";
 import { gameServerCredentials } from "#db/schema/game-server-credentials";
 import type { EnvironmentVariables } from "./middleware";
 import {
@@ -11,7 +11,12 @@ import {
   sameSecretHash,
 } from "#api/game-server-credentials";
 
-export type GameServerVariables = EnvironmentVariables & { gameServerId: string; caps: TitleCaps };
+export type GameServerVariables = EnvironmentVariables & {
+  gameServerId: string;
+  rules: TitleRules;
+  /** The release the game server plays by, as it named it. */
+  release: string | null;
+};
 
 /**
  * Lets only a game server through to the write routes, which are mounted at `/server/v1`, outside the client router. The server

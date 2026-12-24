@@ -1,22 +1,18 @@
 import { describe, expect, it } from "vite-plus/test";
 import {
-  ESTATE_MAX_TIER,
+  atTier,
   canStartResearch,
-  evaluateGate,
+  gateFailure,
   hasConcluded,
-  isEstateTier,
-  type GateCondition,
+  proficiencyLevel,
   type GateState,
 } from "../src/api/title-estate";
+import { rulesOfPack, type Gate } from "../src/space/game-content-logic.ts";
 
 describe("estate tiers", () => {
-  it("accepts only whole tiers from 1 to 15", () => {
-    expect(isEstateTier(1)).toBe(true);
-    expect(isEstateTier(ESTATE_MAX_TIER)).toBe(true);
-    expect(isEstateTier(0)).toBe(false);
-    expect(isEstateTier(16)).toBe(false);
-    expect(isEstateTier(2.5)).toBe(false);
-    expect(isEstateTier("3")).toBe(false);
+  it("has a number for each tier in the list and nothing for any other", () => {
+    expect([1, 2].map((tier) => atTier([0, 100], tier))).toEqual([0, 100]);
+    for (const tier of [0, -1, 3, 1.5]) expect(atTier([0, 100], tier)).toBeUndefined();
   });
 });
 
@@ -38,113 +34,71 @@ describe("research slots", () => {
 });
 
 describe("gate conditions", () => {
-  const facility = "11111111-1111-4111-8111-111111111111";
-  const research = "22222222-2222-4222-8222-222222222222";
-  const gold = "33333333-3333-4333-8333-333333333333";
-  const unknownCurrency = "44444444-4444-4444-8444-444444444444";
-
   const state: GateState = {
-    facilityTiers: new Map([[facility, 4]]),
-    completedResearch: new Set([research]),
-    balances: new Map([[gold, 100]]),
+    facilityTiers: new Map([["dock", 4]]),
+    completedResearch: new Set(["ships"]),
+    levels: new Map([["mining", 10]]),
+    balances: new Map([["gold", 100]]),
   };
-
-  const tier = (value: number): GateCondition => ({
-    kind: "facilityTier",
-    subject: facility,
-    tag: null,
-    value,
+  const tier = (at_least: number, facility = "dock"): Gate => ({
+    case: "facility_tier",
+    facility,
+    at_least,
   });
-  const completed: GateCondition = {
-    kind: "hasCompletedResearch",
-    subject: research,
-    tag: null,
-    value: 0,
-  };
-  const balance = (value: number, currency = gold): GateCondition => ({
-    kind: "balance",
-    subject: currency,
-    tag: null,
-    value,
+  const done = (research: string): Gate => ({ case: "research_done", research });
+  const level = (at_least: number, proficiency = "mining"): Gate => ({
+    case: "proficiency_level",
+    proficiency,
+    at_least,
+  });
+  const balance = (at_least: number, currency = "gold"): Gate => ({
+    case: "balance",
+    currency,
+    at_least,
   });
 
-  it("passes an empty list", () => {
-    expect(evaluateGate([], state)).toEqual({ passed: true });
+  it("holds on the boundary and fails one above it", () => {
+    expect(gateFailure([], state)).toBeNull();
+    expect(gateFailure([tier(4), done("ships"), level(10), balance(100)], state)).toBeNull();
+    expect(gateFailure([tier(5)], state)).toBe("below-tier");
+    expect(gateFailure([done("digging")], state)).toBe("not-completed");
+    expect(gateFailure([level(11)], state)).toBe("below-level");
+    expect(gateFailure([balance(101)], state)).toBe("below-balance");
   });
 
-  it("passes a facility tier on the boundary and fails one above it", () => {
-    expect(evaluateGate([tier(4)], state)).toEqual({ passed: true });
-    expect(evaluateGate([tier(5)], state)).toEqual({
-      passed: false,
-      index: 0,
-      kind: "facilityTier",
-      reason: "below-tier",
+  it("treats a facility that was never levelled as tier 1", () => {
+    expect(gateFailure([tier(1, "mill")], state)).toBeNull();
+    expect(gateFailure([tier(2, "mill")], state)).toBe("below-tier");
+  });
+
+  it("refuses what the release doesn't have", () => {
+    expect(gateFailure([balance(0, "shells")], state)).toBe("unknown");
+    expect(gateFailure([level(0, "fishing")], state)).toBe("unknown");
+    expect(gateFailure([{ case: "moon_phase" } as unknown as Gate], state)).toBe("unknown");
+  });
+
+  it("gives the first reason, also through groups", () => {
+    expect(gateFailure([tier(1), balance(999), tier(9)], state)).toBe("below-balance");
+    const both: Gate = { case: "all_of", conditions: [tier(4), balance(100)] };
+    expect(gateFailure([{ case: "any_of", conditions: [level(99), both] }], state)).toBeNull();
+    const none: Gate = { case: "any_of", conditions: [level(99), tier(9)] };
+    expect(gateFailure([none], state)).toBe("below-level");
+    expect(gateFailure([{ case: "any_of" }], state)).toBe("unknown");
+  });
+});
+
+describe("proficiency levels", () => {
+  it("reads the level from the release's curve", () => {
+    const rules = rulesOfPack({
+      types: {
+        Curve: {
+          "ff1a4895-bd21-4f19-939c-bc9a672a913b": { first_level: 1, values: [830_000, 1_740_000] },
+        },
+      },
     });
-  });
-
-  it("treats a facility with no row as tier 1", () => {
-    const unbuilt: GateCondition = { kind: "facilityTier", subject: research, tag: null, value: 1 };
-    expect(evaluateGate([unbuilt], state)).toEqual({ passed: true });
-    expect(evaluateGate([{ ...unbuilt, value: 2 }], state)).toEqual({
-      passed: false,
-      index: 0,
-      kind: "facilityTier",
-      reason: "below-tier",
-    });
-  });
-
-  it("passes a completed research and fails one not yet completed", () => {
-    expect(evaluateGate([completed], state)).toEqual({ passed: true });
-    expect(evaluateGate([{ ...completed, subject: facility }], state)).toEqual({
-      passed: false,
-      index: 0,
-      kind: "hasCompletedResearch",
-      reason: "not-completed",
-    });
-  });
-
-  it("passes a balance on the boundary and fails one above it", () => {
-    expect(evaluateGate([balance(100)], state)).toEqual({ passed: true });
-    expect(evaluateGate([balance(101)], state)).toEqual({
-      passed: false,
-      index: 0,
-      kind: "balance",
-      reason: "below-balance",
-    });
-  });
-
-  it("refuses a balance on a currency the title does not cap", () => {
-    expect(evaluateGate([balance(0, unknownCurrency)], state)).toEqual({
-      passed: false,
-      index: 0,
-      kind: "balance",
-      reason: "unknown-currency",
-    });
-  });
-
-  it("refuses level and hasTag, which the web API cannot check", () => {
-    const level: GateCondition = { kind: "level", subject: facility, tag: null, value: 1 };
-    const hasTag: GateCondition = { kind: "hasTag", subject: null, tag: "Estate.Ready", value: 0 };
-    expect(evaluateGate([level], state)).toEqual({
-      passed: false,
-      index: 0,
-      kind: "level",
-      reason: "unsupported",
-    });
-    expect(evaluateGate([hasTag], state)).toEqual({
-      passed: false,
-      index: 0,
-      kind: "hasTag",
-      reason: "unsupported",
-    });
-  });
-
-  it("returns the first failing condition in order", () => {
-    expect(evaluateGate([tier(1), balance(999), tier(9)], state)).toEqual({
-      passed: false,
-      index: 1,
-      kind: "balance",
-      reason: "below-balance",
-    });
+    expect([0, 82, 83, 173, 174, 9_999].map((xp) => proficiencyLevel(rules, xp))).toEqual([
+      0, 0, 1, 1, 2, 2,
+    ]);
+    expect(proficiencyLevel(rulesOfPack({ types: {} }), 83)).toBeUndefined();
   });
 });

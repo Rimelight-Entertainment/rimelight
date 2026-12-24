@@ -1,4 +1,4 @@
-import type { TitleCaps } from "#space/game-content-logic.ts";
+import type { TitleRules } from "#space/game-content-logic.ts";
 import { createMiddleware } from "hono/factory";
 import { verifyAuth0Jwt } from "#auth/jwt";
 import { getDb, getPlayerDb, hasEnvironment, type GameEnvironment } from "#db";
@@ -10,7 +10,9 @@ export type EnvironmentVariables = { environment: GameEnvironment };
 export type ClientVariables = EnvironmentVariables & {
   jwtPayload: Record<string, any>;
   user: AppUser;
-  caps: TitleCaps;
+  rules: TitleRules;
+  /** The release the client plays by, as it named it. */
+  release: string | null;
 };
 
 /** The player roles that may use the test environment. */

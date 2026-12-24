@@ -27,6 +27,8 @@ export const titleLedgerBatches = pgTable(
     requestId: uuid("request_id").notNull(),
     gameServerId: uuid("game_server_id").notNull(),
     createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+    /** The content release the game server played by. Null for a build from before releases. */
+    release: text("release"),
     request: jsonb("request").$type<Record<string, unknown>>(),
     response: jsonb("response").$type<Record<string, unknown>>(),
   },

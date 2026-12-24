@@ -8,16 +8,17 @@ import {
 } from "#db/schema/title-estate";
 import { titleLedgerBatches } from "#db/schema/title-ledger";
 import { titleCurrencies } from "#db/schema/title-currencies";
+import { titleProficiencies } from "#db/schema/title-proficiencies";
 import { type, type ArkErrors } from "arktype";
 import { t } from "@rimelight/i18n";
-import type { TitleCaps } from "#space/game-content-logic.ts";
+import type { Gate, TitleRules } from "#space/game-content-logic.ts";
 import {
   ESTATE_MIN_TIER,
+  atTier,
   canStartResearch,
-  evaluateGate,
+  gateFailure,
   hasConcluded,
-  isEstateTier,
-  type GateCondition,
+  proficiencyLevel,
   type GateReason,
   type GateState,
 } from "#api/title-estate";
@@ -26,12 +27,12 @@ import { netBatch, type LedgerBatchEntry } from "#api/title-ledger";
 import { LedgerRefusal, writeLedgerChanges, type LedgerTx } from "#api/title-ledger-write";
 import type { ClientVariables } from "./middleware";
 import { requireGameServer, type GameServerVariables } from "./game-server-auth";
-import { playerExists, serverPlayerSchema } from "./server-player";
+import { playerExists, serverPlayerSchema, uuidSchema } from "./server-player";
 
 /**
- * The Grand Estate on the web API. The game server prices every change from the game's assets, checks it, and then calls the
- * write routes under `/server/` with what it decided and the gate conditions it evaluated. The web API checks each condition
- * against its stored state, and stores the change in one transaction. It prices nothing itself. A player reads their estate here.
+ * The Grand Estate on the web API. The game server calls the write routes under
+ * `/server/` with what the player wants. The web API prices each change and checks its conditions by the release the game server
+ * names, against the state it stores, and applies it in one transaction. A player reads their estate here.
  * Every write carries a `requestId` and is recorded as one ledger batch under it, so a retry replays and never applies twice.
  */
 type Tx = Parameters<Parameters<ReturnType<typeof getPlayerDb>["transaction"]>[0]>[0];
@@ -46,71 +47,32 @@ class EstateRefusal extends Error {
   }
 }
 
-/**
- * The gate conditions the game server evaluated for a step. A `hasTag` names a tag and no subject; every other kind names a
- * subject uuid and no tag. A `level` or a `hasTag` is sent but refused, since the web API cannot check it.
- */
-const gateConditionSchema = type({
-  "+": "delete",
-  kind: "'facilityTier' | 'hasCompletedResearch' | 'balance' | 'level'",
-  subject: "string.uuid",
-  tag: "null",
-  value: "number.integer & number.safe >= 0",
-}).or({
-  "+": "delete",
-  kind: "'hasTag'",
-  subject: "null",
-  tag: "string >= 1",
-  value: "number.integer & number.safe >= 0",
-});
-const gateConditionsSchema = type([gateConditionSchema, "[]"])
-  .or("undefined")
-  .pipe((v) => v ?? []);
-
 const upgradeSchema = type({
   "+": "delete",
   player: serverPlayerSchema,
-  requestId: "string.uuid",
-  facility: "string.uuid",
+  requestId: uuidSchema,
+  facility: uuidSchema,
   tier: "number.integer & number.safe",
-  cost: "number.integer & number.safe >= 0",
-  goldCurrency: "string.uuid",
-  blueprintCost: "number.integer & number.safe >= 0",
-  blueprintCurrency: "string.uuid",
-  conditions: gateConditionsSchema.default(undefined),
+  goldCurrency: uuidSchema,
+  blueprintCurrency: uuidSchema,
 });
 const dispatchSchema = type({
   "+": "delete",
   player: serverPlayerSchema,
-  requestId: "string.uuid",
-  kind: "'expedition' | 'research'",
-  expedition: "string.uuid",
-  /** The facility an expedition unlocks from. Researches are not tied to a facility. */
-  "facility?": "string.uuid | undefined",
+  requestId: uuidSchema,
+  expedition: uuidSchema,
   tier: "number.integer & number.safe",
-  cost: "number.integer & number.safe >= 0",
-  reward: "number.integer & number.safe >= 0",
-  goldCurrency: "string.uuid",
+  goldCurrency: uuidSchema,
   startedAt: "number.integer & number.safe",
   endsAt: "number.integer & number.safe",
-  conditions: gateConditionsSchema.default(undefined),
 });
-const cancelSchema = type({
+/** A recall and a claim name only the run: what it cost and pays was stored when it was sent. */
+const runSchema = type({
   "+": "delete",
   player: serverPlayerSchema,
-  requestId: "string.uuid",
-  expedition: "string.uuid",
-  refund: "number.integer & number.safe >= 0",
-  goldCurrency: "string.uuid",
+  requestId: uuidSchema,
+  expedition: uuidSchema,
 });
-const claimSchema = type({
-  "+": "delete",
-  player: serverPlayerSchema,
-  requestId: "string.uuid",
-  expedition: "string.uuid",
-  rewardCurrency: "string.uuid",
-});
-
 function unixSeconds(date: Date): number {
   return Math.floor(date.getTime() / 1000);
 }
@@ -120,14 +82,14 @@ function runResponse(row: {
   tier: number;
   startedAt: Date;
   endsAt: Date;
-  reward: number | null;
+  reward: number;
 }) {
   return {
     expedition: row.expeditionId,
     tier: row.tier,
     startedAt: unixSeconds(row.startedAt),
     endsAt: unixSeconds(row.endsAt),
-    reward: row.reward ?? 0,
+    reward: row.reward,
   };
 }
 
@@ -180,18 +142,19 @@ async function applyEstateChange(
     title: string;
     requestId: string;
     request: Record<string, unknown>;
+    release: string | null;
     /** The most a player can hold of each currency. */
-    caps: TitleCaps["currencies"];
+    caps: TitleRules["currencies"];
   },
   apply: () => Promise<EstateEffect>,
 ): Promise<Record<string, unknown>> {
-  const { gameServerId, userId, title, requestId, request, caps } = scope;
+  const { gameServerId, userId, title, requestId, request, release, caps } = scope;
   if (!(await playerExists(tx, userId))) {
     throw new EstateRefusal(409, t("api.message.player-unknown"));
   }
   const [batch] = await tx
     .insert(titleLedgerBatches)
-    .values({ userId, title, requestId, gameServerId, request })
+    .values({ userId, title, requestId, gameServerId, release, request })
     .onConflictDoNothing({
       target: [titleLedgerBatches.userId, titleLedgerBatches.title, titleLedgerBatches.requestId],
     })
@@ -263,7 +226,7 @@ async function readGateState(
   tx: Tx,
   userId: string,
   title: string,
-  caps: TitleCaps["currencies"],
+  rules: TitleRules,
 ): Promise<GateState> {
   const facilityRows = await tx
     .select()
@@ -283,52 +246,52 @@ async function readGateState(
     .from(titleCurrencies)
     .where(and(eq(titleCurrencies.userId, userId), eq(titleCurrencies.title, title)));
 
-  // Every currency the title caps is listed, at zero when the player has no row for it. A currency it does not cap is absent,
-  // so a gate on it is refused as unknown.
+  const proficiencyRows = await tx
+    .select()
+    .from(titleProficiencies)
+    .where(and(eq(titleProficiencies.userId, userId), eq(titleProficiencies.title, title)));
+
+  // Every proficiency and currency of the release is listed, at zero when the player has no row for it. Any other is absent,
+  // so a condition on it is refused as unknown.
+  const trained = new Map(proficiencyRows.map((row) => [row.proficiencyId, row.experience]));
+  const levels = new Map<string, number>();
+  for (const id of rules.proficiencies) {
+    const level = proficiencyLevel(rules, trained.get(id) ?? 0);
+    if (level !== undefined) levels.set(id, level);
+  }
   const held = new Map(currencyRows.map((row): [string, number] => [row.currencyId, row.amount]));
   const balances = new Map<string, number>();
-  for (const currencyId of Object.keys(caps)) {
+  for (const currencyId of Object.keys(rules.currencies)) {
     balances.set(currencyId, held.get(currencyId) ?? 0);
   }
   return {
     facilityTiers: new Map(facilityRows.map((row): [string, number] => [row.facilityId, row.tier])),
     completedResearch: new Set(researchRows.map((row) => row.researchId)),
+    levels,
     balances,
   };
 }
 
-/**
- * Checks the gate conditions the game server sent against the player's stored state, and refuses the change at the first that
- * fails. The web API trusts the server to send every condition that applies. A compromised game server can omit a condition, and
- * the web API cannot detect that. This gap is accepted: the web API checks the conditions it is sent.
- */
+/** Checks a step's conditions against the player's stored state, and refuses the change at the first that fails. */
 async function checkGate(
   tx: Tx,
   userId: string,
   title: string,
-  conditions: readonly GateCondition[],
-  caps: TitleCaps["currencies"],
+  conditions: readonly Gate[],
+  rules: TitleRules,
 ): Promise<void> {
   if (conditions.length === 0) return;
-  const result = evaluateGate(conditions, await readGateState(tx, userId, title, caps));
-  if (!result.passed) throw new EstateRefusal(409, gateMessage(result.reason, result.kind));
+  const reason = gateFailure(conditions, await readGateState(tx, userId, title, rules));
+  if (reason !== null) throw new EstateRefusal(409, t(GATE_MESSAGES[reason]));
 }
 
-/** The refusal for a failed gate condition. A level or a tag the web API cannot check names its kind. */
-function gateMessage(reason: GateReason, kind: GateCondition["kind"]): string {
-  switch (reason) {
-    case "below-tier":
-      return t("api.message.estate-gate-below-tier");
-    case "not-completed":
-      return t("api.message.estate-gate-not-completed");
-    case "below-balance":
-      return t("api.message.estate-gate-below-balance");
-    case "unknown-currency":
-      return t("api.message.estate-unknown-currency");
-    case "unsupported":
-      return t("api.message.estate-gate-unsupported", { kind });
-  }
-}
+const GATE_MESSAGES = {
+  "below-tier": "api.message.estate-gate-below-tier",
+  "not-completed": "api.message.estate-gate-not-completed",
+  "below-level": "api.message.estate-gate-below-level",
+  "below-balance": "api.message.estate-gate-below-balance",
+  unknown: "api.message.estate-gate-unknown",
+} as const satisfies Record<GateReason, string>;
 
 export const estateRoutes = new Hono<{
   Bindings: Env;
@@ -368,7 +331,7 @@ estateRoutes.get("/titles/:title/estate", async (c) => {
 
 const stateSchema = type({ player: serverPlayerSchema });
 
-/** The estate of a player, read by the game server before it prices a change. The player is named in the body. */
+/** The estate of a player, read by the game server before it sends a change. The player is named in the body. */
 estateServerRoutes.post("/titles/:title/estate/server/state", requireGameServer, async (c) => {
   const title = c.req.param("title");
   if (!isTitleSlug(title)) {
@@ -383,7 +346,7 @@ estateServerRoutes.post("/titles/:title/estate/server/state", requireGameServer,
   return c.json(await estateState(db, body.data.player, title));
 });
 
-/** Records a facility level the game server has priced and checked. The facility must be exactly one tier below the new level, and its gate conditions must hold. */
+/** Raises a facility by one level. The facility must be exactly one tier below the new level, and its gate conditions must hold. */
 estateServerRoutes.post(
   "/titles/:title/estate/server/facilities/upgrade",
   requireGameServer,
@@ -396,9 +359,12 @@ estateServerRoutes.post(
     if (!body.ok) return c.json({ error: body.error, message: body.message }, 400);
     const { requestId, player, ...request } = body.data;
     const userId = player;
-    const { facility, tier, cost, goldCurrency, blueprintCost, blueprintCurrency, conditions } =
-      request;
-    if (!isEstateTier(tier) || tier <= ESTATE_MIN_TIER) {
+    const { facility, tier, goldCurrency, blueprintCurrency } = request;
+    const { rules } = c.var;
+    const levelled = rules.facilities[facility];
+    const cost = levelled && atTier(levelled.gold, tier);
+    const blueprintCost = levelled && atTier(levelled.blueprints, tier);
+    if (cost === undefined || blueprintCost === undefined || tier <= ESTATE_MIN_TIER) {
       return c.json({ error: "Bad Request", message: t("api.message.estate-invalid") }, 400);
     }
 
@@ -412,14 +378,15 @@ estateServerRoutes.post(
             title,
             requestId,
             request,
-            caps: c.var.caps.currencies,
+            release: c.var.release,
+            caps: c.var.rules.currencies,
           },
           async () => {
             const current = await lockFacilityTier(tx, userId, title, facility);
             if (current !== tier - 1) {
               throw new EstateRefusal(409, t("api.message.estate-tier-out-of-date"));
             }
-            await checkGate(tx, userId, title, conditions, c.var.caps.currencies);
+            await checkGate(tx, userId, title, atTier(levelled!.gates, tier) ?? [], rules);
             await tx
               .update(titleEstateFacilities)
               .set({ tier, updatedAt: new Date() })
@@ -462,7 +429,7 @@ estateServerRoutes.post(
   },
 );
 
-/** Records a sent expedition. One run per expedition: a second send is refused while one is out. */
+/** Sends an expedition or starts a research. One run per expedition: a second send is refused while one is out. */
 estateServerRoutes.post(
   "/titles/:title/estate/server/expeditions/dispatch",
   requireGameServer,
@@ -475,24 +442,12 @@ estateServerRoutes.post(
     if (!body.ok) return c.json({ error: body.error, message: body.message }, 400);
     const { requestId, player, ...request } = body.data;
     const userId = player;
-    const {
-      kind,
-      expedition,
-      facility,
-      tier,
-      cost,
-      reward,
-      goldCurrency,
-      startedAt,
-      endsAt,
-      conditions,
-    } = request;
-    // An expedition unlocks from a facility and carries no gate conditions; a research does not unlock from one, and only a fixed
-    // number of them run at once.
-    if (
-      !isEstateTier(tier) ||
-      (kind === "expedition" && (facility === undefined || conditions.length > 0))
-    ) {
+    const { expedition, tier, goldCurrency, startedAt, endsAt } = request;
+    const { rules, release } = c.var;
+    const run = rules.runs[expedition];
+    const cost = run && atTier(run.gold, tier);
+    const reward = run && atTier(run.reward, tier);
+    if (cost === undefined || reward === undefined || release === null) {
       return c.json({ error: "Bad Request", message: t("api.message.estate-invalid") }, 400);
     }
 
@@ -506,15 +461,19 @@ estateServerRoutes.post(
             title,
             requestId,
             request,
-            caps: c.var.caps.currencies,
+            release: c.var.release,
+            caps: c.var.rules.currencies,
           },
           async () => {
-            if (kind === "expedition") {
-              const facilityTier = await lockFacilityTier(tx, userId, title, facility!);
+            const { kind, facility, rewardCurrency, gates } = run!;
+            if (facility !== null) {
+              const facilityTier = await lockFacilityTier(tx, userId, title, facility);
               if (tier > facilityTier) {
                 throw new EstateRefusal(409, t("api.message.estate-facility-too-low"));
               }
-            } else {
+            }
+            // Only a fixed number of researches run at once.
+            if (kind === "research") {
               const running = await tx
                 .select({ count: sql<number>`count(*)::int` })
                 .from(titleEstateExpeditions)
@@ -528,8 +487,8 @@ estateServerRoutes.post(
               if (!canStartResearch(running[0]?.count ?? 0)) {
                 throw new EstateRefusal(409, t("api.message.estate-research-slots-full"));
               }
-              await checkGate(tx, userId, title, conditions, c.var.caps.currencies);
             }
+            await checkGate(tx, userId, title, atTier(gates, tier) ?? [], rules);
             const inserted = await tx
               .insert(titleEstateExpeditions)
               .values({
@@ -539,7 +498,11 @@ estateServerRoutes.post(
                 tier,
                 startedAt: new Date(startedAt * 1000),
                 endsAt: new Date(endsAt * 1000),
+                cost,
+                costCurrency: goldCurrency,
                 reward,
+                rewardCurrency,
+                release,
                 kind,
               })
               .onConflictDoNothing()
@@ -572,7 +535,7 @@ estateServerRoutes.post(
   },
 );
 
-/** Records a recall: the run is removed and its gold refunded. A concluded run cannot be recalled. */
+/** Records a recall: the run is removed and what it cost refunded. A concluded run cannot be recalled. */
 estateServerRoutes.post(
   "/titles/:title/estate/server/expeditions/cancel",
   requireGameServer,
@@ -581,11 +544,11 @@ estateServerRoutes.post(
     if (!isTitleSlug(title)) {
       return c.json({ error: "Not Found", message: t("api.message.unknown-title") }, 404);
     }
-    const body = await readBody(c.req, cancelSchema);
+    const body = await readBody(c.req, runSchema);
     if (!body.ok) return c.json({ error: body.error, message: body.message }, 400);
     const { requestId, player, ...request } = body.data;
     const userId = player;
-    const { expedition, refund, goldCurrency } = request;
+    const { expedition } = request;
 
     try {
       const response = await getPlayerDb(c.var.environment).transaction((tx) =>
@@ -597,7 +560,8 @@ estateServerRoutes.post(
             title,
             requestId,
             request,
-            caps: c.var.caps.currencies,
+            release: c.var.release,
+            caps: c.var.rules.currencies,
           },
           async () => {
             const [run] = await tx
@@ -614,8 +578,8 @@ estateServerRoutes.post(
               entries: [
                 {
                   kind: "currency",
-                  id: goldCurrency,
-                  delta: refund,
+                  id: run.costCurrency,
+                  delta: run.cost,
                   reason: `estate recall ${expedition}`,
                 },
               ],
@@ -634,7 +598,7 @@ estateServerRoutes.post(
   },
 );
 
-/** Records a claim: the concluded run is removed and its stored reward is credited in the reward currency. A claimed research is recorded as completed. */
+/** Records a claim: the concluded run is removed and its stored reward is paid. A claimed research is recorded as completed. */
 estateServerRoutes.post(
   "/titles/:title/estate/server/expeditions/claim",
   requireGameServer,
@@ -643,11 +607,11 @@ estateServerRoutes.post(
     if (!isTitleSlug(title)) {
       return c.json({ error: "Not Found", message: t("api.message.unknown-title") }, 404);
     }
-    const body = await readBody(c.req, claimSchema);
+    const body = await readBody(c.req, runSchema);
     if (!body.ok) return c.json({ error: body.error, message: body.message }, 400);
     const { requestId, player, ...request } = body.data;
     const userId = player;
-    const { expedition, rewardCurrency } = request;
+    const { expedition } = request;
 
     try {
       const response = await getPlayerDb(c.var.environment).transaction((tx) =>
@@ -659,7 +623,8 @@ estateServerRoutes.post(
             title,
             requestId,
             request,
-            caps: c.var.caps.currencies,
+            release: c.var.release,
+            caps: c.var.rules.currencies,
           },
           async () => {
             const [run] = await tx
@@ -670,7 +635,7 @@ estateServerRoutes.post(
             if (!run) throw new EstateRefusal(409, t("api.message.estate-not-out"));
             if (!hasConcluded(run.endsAt, new Date()))
               throw new EstateRefusal(409, t("api.message.estate-not-concluded"));
-            const reward = run.reward ?? 0;
+            const { reward, rewardCurrency } = run;
             await tx.delete(titleEstateExpeditions).where(runKey(userId, title, expedition));
             if (run.kind === "research") {
               // Claiming a research is when it completes: its reward is paid here, and the completion is kept for later gates.

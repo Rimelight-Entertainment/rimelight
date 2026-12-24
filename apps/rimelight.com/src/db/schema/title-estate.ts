@@ -24,8 +24,8 @@ export const titleEstateFacilities = pgTable(
 
 /**
  * One expedition the player has sent and not yet claimed, in one title. A player has at most one row per expedition. The row
- * is removed when the expedition is recalled or its rewards are claimed. `reward` is set when the expedition concludes, so the
- * reward is generated on conclusion. Times are stored in UTC.
+ * is removed when the expedition is recalled or its rewards are claimed. What it cost and what it pays are fixed when it is
+ * sent, by the release of that moment, so a later release changes neither. Times are stored in UTC.
  */
 export const titleEstateExpeditions = pgTable(
   "title_estate_expeditions",
@@ -36,7 +36,12 @@ export const titleEstateExpeditions = pgTable(
     tier: integer("tier").notNull(),
     startedAt: timestamp("started_at", { withTimezone: true }).notNull(),
     endsAt: timestamp("ends_at", { withTimezone: true }).notNull(),
-    reward: bigint("reward", { mode: "number" }),
+    cost: bigint("cost", { mode: "number" }).notNull(),
+    costCurrency: uuid("cost_currency").notNull(),
+    reward: bigint("reward", { mode: "number" }).notNull(),
+    rewardCurrency: uuid("reward_currency").notNull(),
+    /** The content release it was sent under. */
+    release: text("release").notNull(),
     /** Which kind of run this is: an expedition, or a research (which pays Blueprints). */
     kind: text("kind").default("expedition").notNull(),
   },

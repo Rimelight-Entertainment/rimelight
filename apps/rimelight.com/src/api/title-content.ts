@@ -1,25 +1,25 @@
 import { getSql, type GameEnvironment } from "#db";
 import {
-  capsOfRules,
   packKey,
   releaseName,
+  rulesOfPack,
   type RulesPack,
-  type TitleCaps,
+  type TitleRules,
 } from "#space/game-content-logic.ts";
 import { currencyCapsFor } from "./title-currencies";
 import { itemCapsFor } from "./title-items";
 import type { TitleSlug } from "./titles";
 
-/** Caps by release. A release never changes, so an entry is never out of date. */
-const cache = new Map<string, TitleCaps>();
+/** Rules by release. A release never changes, so an entry is never out of date. */
+const cache = new Map<string, TitleRules>();
 const CACHED = 8;
 
-async function capsOfRelease(
+async function rulesOfRelease(
   env: Env,
   title: TitleSlug,
   release: string,
   environment: GameEnvironment,
-): Promise<TitleCaps | null> {
+): Promise<TitleRules | null> {
   const name = `${environment}/${title}/${release}`;
   const known = cache.get(name);
   if (known) return known;
@@ -40,27 +40,31 @@ async function capsOfRelease(
               SELECT 1 FROM gc_channel_history h WHERE h.release_id = g.id AND h.channel IN ('hotfix', 'next'))))`;
     const pack = rows[0] ? await env.SPACE_BLOB.get(packKey(String(rows[0]["rules_pack"]))) : null;
     if (pack === null) return null;
-    const caps = capsOfRules(await pack.json<RulesPack>());
+    const rules = rulesOfPack(await pack.json<RulesPack>());
     if (cache.size >= CACHED) cache.delete(cache.keys().next().value!);
-    cache.set(name, caps);
-    return caps;
+    cache.set(name, rules);
+    return rules;
   } finally {
     await sql.end({ timeout: 5 }).catch(() => undefined);
   }
 }
 
 /**
- * The caps the caller's build plays by: those of `release`, its `X-Content-Release` header. A build from before releases
- * sends none and gets the built-in lists, until Items and Currencies are cut over. Null when the release is unknown.
+ * The rules the caller's build plays by: those of `release`, its `X-Content-Release` header. A build from before releases
+ * sends none and gets only the built-in caps, until Items and Currencies are cut over. Null when the release is unknown.
  */
-export async function titleCaps(
+export async function titleRules(
   env: Env,
   title: TitleSlug,
   release: string | undefined,
   environment: GameEnvironment,
-): Promise<TitleCaps | null> {
+): Promise<TitleRules | null> {
   if (release === undefined) {
-    return { currencies: currencyCapsFor(title), items: itemCapsFor(title) };
+    return {
+      ...rulesOfPack({ types: {} }),
+      currencies: currencyCapsFor(title),
+      items: itemCapsFor(title),
+    };
   }
-  return capsOfRelease(env, title, release, environment);
+  return rulesOfRelease(env, title, release, environment);
 }

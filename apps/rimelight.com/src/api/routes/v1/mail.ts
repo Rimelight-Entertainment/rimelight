@@ -23,7 +23,7 @@ import {
 import { isTitleSlug } from "#api/titles";
 import type { ClientVariables } from "./middleware";
 import { requireGameServer, type GameServerVariables } from "./game-server-auth";
-import { playerExists, serverPlayerSchema } from "./server-player";
+import { playerExists, serverPlayerSchema, uuidSchema } from "./server-player";
 
 /**
  * Mail on the web API: a letter a server sends one player, with items and currency attached. The game server sends and claims
@@ -33,21 +33,20 @@ import { playerExists, serverPlayerSchema } from "./server-player";
 const MAX_STACKS = 32;
 const MAX_AMOUNT = 1_000_000_000;
 
-const uuid = type("string.uuid").pipe((value) => value.toLowerCase());
 const attachmentAmount = type.keywords.number.integer.atLeast(1).atMost(MAX_AMOUNT);
 const sendSchema = type({
-  id: uuid,
-  recipient: uuid,
-  sender: uuid
+  id: uuidSchema,
+  recipient: uuidSchema,
+  sender: uuidSchema
     .or("null | undefined")
     .pipe((v) => v ?? null)
     .default(undefined),
   subject: type("string.trim").to("1 <= string <= 200"),
   body: "string <= 5000",
-  items: type({ "+": "delete", item: uuid, quantity: attachmentAmount })
+  items: type({ "+": "delete", item: uuidSchema, quantity: attachmentAmount })
     .array()
     .atMostLength(MAX_STACKS),
-  currency: type({ "+": "delete", currency: uuid, amount: attachmentAmount })
+  currency: type({ "+": "delete", currency: uuidSchema, amount: attachmentAmount })
     .array()
     .atMostLength(MAX_STACKS),
 })
@@ -57,7 +56,7 @@ const sendSchema = type({
       mailStacksAreDistinct(mail.items, mail.currency) ||
       ctx.reject({ message: "Mail attachment IDs must be distinct across items and currency" }),
   );
-const claimSchema = type({ mail: uuid, player: serverPlayerSchema });
+const claimSchema = type({ mail: uuidSchema, player: serverPlayerSchema });
 
 const CLAIM_REFUSAL_KEY = {
   unknown: "api.message.mail-unknown",
@@ -150,7 +149,7 @@ mailServerRoutes.post("/titles/:title/mail/server/send", requireGameServer, asyn
   const mail = parsed;
 
   // Every attachment must name a currency or item the title has a cap for, so nothing can be claimed that the wallet does not know.
-  const { currencies: currencyCaps, items: itemCaps } = c.var.caps;
+  const { currencies: currencyCaps, items: itemCaps } = c.var.rules;
   const unknownAttachment =
     mail.items.some((stack) => itemCaps[stack.item] === undefined) ||
     mail.currency.some((stack) => currencyCaps[stack.currency] === undefined);
@@ -208,6 +207,7 @@ mailServerRoutes.post("/titles/:title/mail/server/send", requireGameServer, asyn
               title,
               requestId: mail.id,
               gameServerId: c.var.gameServerId,
+              release: c.var.release,
             })
             .onConflictDoNothing({
               target: [
@@ -298,7 +298,7 @@ mailServerRoutes.post("/titles/:title/mail/server/claim", requireGameServer, asy
       }
 
       // Each attachment must name a currency or item the title has a cap for, as the wallet's batch rules require.
-      const { currencies: currencyCaps, items: itemCaps } = c.var.caps;
+      const { currencies: currencyCaps, items: itemCaps } = c.var.rules;
       const caps: Record<string, number> = {};
       for (const stack of letter.items) {
         const cap = itemCaps[stack.item];
@@ -329,8 +329,9 @@ mailServerRoutes.post("/titles/:title/mail/server/claim", requireGameServer, asy
         .values({
           userId: claimant,
           title,
-          requestId: `mail-claim:${crypto.randomUUID()}`,
+          requestId: crypto.randomUUID(),
           gameServerId,
+          release: c.var.release,
         })
         .returning({ id: titleLedgerBatches.id });
       if (!batch) throw new MailRefusal(409, t("api.message.ledger-invalid"));

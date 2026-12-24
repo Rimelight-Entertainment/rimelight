@@ -60,7 +60,8 @@ export const i18n = (): MiddlewareHandler => {
 
     // Render with this URL's translations loaded. The page's client gets them as a serialized payload.
     return storage.run(locale, async () => {
-      if (!isSkippedPath(pathname)) await loadPathname(pathname);
+      // A skipped path has no page, but its handler still answers in this locale, as the API's messages do.
+      await (isSkippedPath(pathname) ? loadLocale(locale) : loadPathname(pathname));
       await next();
     });
   };

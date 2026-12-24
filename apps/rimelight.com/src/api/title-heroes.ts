@@ -1,6 +1,6 @@
 /**
- * The experience a player has with each hero of a title. Which heroes a title has is the title_hero_catalogue table's
- * rule; the ids are lowercase, like every stored uuid (Postgres returns uuids in lowercase). A hero the player has never
+ * The experience a player has with each hero of a title. Which heroes a title has is in its
+ * release; the ids are lowercase, like every stored uuid (Postgres returns uuids in lowercase). A hero the player has never
  * used reads as zero.
  */
 
