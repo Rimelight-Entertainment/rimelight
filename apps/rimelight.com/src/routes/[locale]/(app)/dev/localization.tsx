@@ -27,10 +27,10 @@ export default function DevLocalizationPage() {
 
 function Localization() {
   const location = useLocation();
-  const EXPLICIT_LOCALE = "pt";
-  // t() is synchronous and this page reads `pt` by name, so wait for it before rendering.
+  const EXPLICIT_LOCALE = "pt-BR";
+  // t() is synchronous and this page reads `pt-BR` by name, so wait for it before rendering.
   createMemo(() => loadLocale(EXPLICIT_LOCALE))();
-  const LOCALE_ASSETS = { en: "🇬🇧 English", pt: "🇧🇷 Português" };
+  const LOCALE_ASSETS = { en: "🇬🇧 English", "pt-BR": "🇧🇷 Português" };
 
   const sections = (): {
     title: string;
@@ -115,7 +115,7 @@ function Localization() {
       rows: [
         {
           label: t("page.dev.localization.locale.asset.title"),
-          code: `getLocaleAsset({ en: "🇬🇧 English", pt: "🇧🇷 Português" })\ngetLocaleAsset({ en: "🇬🇧 English", pt: "🇧🇷 Português" }, "es")`,
+          code: `getLocaleAsset({ en: "🇬🇧 English", "pt-BR": "🇧🇷 Português" })\ngetLocaleAsset({ en: "🇬🇧 English", "pt-BR": "🇧🇷 Português" }, "es")`,
           description: t("page.dev.localization.locale.asset.description"),
           value: `${getCurrentLocale()}: ${getLocaleAsset(LOCALE_ASSETS)}\nes: ${getLocaleAsset(
             LOCALE_ASSETS,
@@ -211,10 +211,10 @@ function Localization() {
         },
         {
           label: t("page.dev.localization.t.localize.title"),
-          code: `t.localize({ en: "English", pt: "Português", es: "Español" })`,
+          code: `t.localize({ en: "English", "pt-BR": "Português", es: "Español" })`,
           description: t("page.dev.localization.t.localize.description"),
-          value: `${getCurrentLocale()}: ${t.localize({ en: "English", pt: "Português", es: "Español" })}\nes: ${t.localize(
-            { en: "English", pt: "Português", es: "Español" },
+          value: `${getCurrentLocale()}: ${t.localize({ en: "English", "pt-BR": "Português", es: "Español" })}\nes: ${t.localize(
+            { en: "English", "pt-BR": "Português", es: "Español" },
             "es",
           )}`,
         },

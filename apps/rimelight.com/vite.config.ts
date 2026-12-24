@@ -6,7 +6,6 @@ import { seo } from "@rimelight/seo/plugin";
 import { security } from "@rimelight/security/plugin";
 import { i18n } from "@rimelight/i18n/plugin";
 import { ui } from "@rimelight/ui/plugin";
-import { cms } from "@rimelight/cms/plugin";
 import { precompile } from "@ark/aot/unplugin";
 
 export default defineConfig({
@@ -90,10 +89,6 @@ export default defineConfig({
           black: "https://cdn.rimelight.com/logos/logotype_black.svg",
         },
       },
-    }),
-
-    cms({
-      autoMigrate: true,
     }),
   ],
 

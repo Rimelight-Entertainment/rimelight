@@ -8,10 +8,6 @@
     "cloudflare-api": {
       "type": "http",
       "url": "https://mcp.cloudflare.com/mcp"
-    },
-    "rimelight-cms": {
-      "type": "http",
-      "url": "https://rimelight.com/api/cms/mcp"
     }
   }
 }

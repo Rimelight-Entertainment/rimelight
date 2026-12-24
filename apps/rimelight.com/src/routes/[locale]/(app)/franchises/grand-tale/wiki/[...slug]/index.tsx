@@ -1,6 +1,6 @@
 import { type Component, Show, createMemo } from "solid-js";
 import { useParams } from "@solidjs/router";
-import { PageRenderer } from "@rimelight/cms/solid";
+import { BlockList } from "#content/BlockRenderer";
 import { t, getCurrentLocale } from "@rimelight/i18n";
 import { api } from "#api/client";
 
@@ -45,7 +45,7 @@ export const WikiSlugPage: Component = () => {
       <article class="prose dark:prose-invert max-w-4xl mx-auto py-8">
         <h1 class="text-4xl font-extrabold uppercase text-white mb-4">{title()}</h1>
         {description() && <p class="text-neutral-400 text-lg mb-8">{description()}</p>}
-        <PageRenderer blocks={blocks()} locale={activeLocale()} />
+        <BlockList blocks={blocks()} locale={activeLocale()} />
       </article>
     </Show>
   );

@@ -1,7 +1,7 @@
 /**
  * Rimelight Space content over MCP (CMS.3, decision 0049): POST /v1/content/mcp, JSON-RPC 2.0 with the Model Context
  * Protocol methods (initialize, tools/list, tools/call, notifications/initialized, ping). Same protocol handling as the
- * old CMS MCP (packages/cms/src/mcp), on the Space bearer session instead of the CMS actor.
+ * old content MCP, on the Space bearer session.
  *
  * Every tool is a thin adapter over the same helpers the Space routes use, so the access rules are the same: pages
  * through content-access.ts, published reads filtered with filterBlocks for an employee, drafts through the draft

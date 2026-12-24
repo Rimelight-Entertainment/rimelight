@@ -15,7 +15,7 @@
 1. **SolidJS 2.0 Everywhere:** All web applications and component libraries leverage pure SolidJS 2.0 with fine-grained signals, zero virtual DOM, and native Server-Side Rendering (SSR).
 2. **Edge-First Deployment:** Applications and APIs are built with `@cloudflare/vite-plugin` and deployed serverless across Cloudflare Workers, utilizing Cloudflare Hyperdrive for pooled PostgreSQL connections and Cloudflare Turnstile for bot mitigation.
 3. **Vite+ Unified Toolchain:** Monorepo orchestration, bundling, linting, formatting, testing, and runtime execution are unified under Vite+ (`vp`), backed by Rolldown, Vitest, Oxlint, Oxfmt, and Vite Task.
-4. **Shared Reusable Package Ecosystem:** All domain capabilities (CMS, internationalization, design tokens, security headers, SEO metadata, UI components) are decoupled into independently versionable workspace packages under `packages/*`.
+4. **Shared Reusable Package Ecosystem:** Shared capabilities (internationalization, design tokens, security headers, SEO metadata, UI components) are decoupled into independently versionable workspace packages under `packages/*`.
 
 ---
 
@@ -26,7 +26,6 @@ rimelight/
 ├── apps/
 │   └── rimelight.com/           # Main company web application & client game API
 ├── packages/
-│   ├── cms/                     # @rimelight/cms — content delivery & block registry
 │   ├── config/                  # @rimelight/config — shared strict TypeScript configs
 │   ├── design/                  # @rimelight/design — design tokens & generator
 │   ├── i18n/                    # @rimelight/i18n — typed internationalization
@@ -62,23 +61,14 @@ _The flagship web application serving public web traffic and game client APIs._
 
 ## 4. Packages Catalog
 
-### 4.1 `@rimelight/cms`
-
-_Content management and delivery engine._
-
-- **Typed Collections:** Define structured schemas with custom fields, validation, and route paths (`defineCollection`).
-- **Block Registry:** Composable blocks (`defineBlock`) including custom screenplay and lore blocks for game franchise content.
-- **Storage Backends:** First-class Drizzle schemas supporting PostgreSQL (`./schema`) and SQLite/Cloudflare D1 (`./schema/sqlite`).
-- **Public Delivery API:** Read-only published content endpoints (`/content`, `/search`) with automated taxonomy filtering and byline injection.
-
-### 4.2 `@rimelight/config`
+### 4.1 `@rimelight/config`
 
 _Shared project and compiler configurations._
 
 - **Strict Base Config:** Monorepo-wide strict TypeScript compiler flags (`noImplicitAny`, `strictNullChecks`, exact optional properties).
 - **Solid Config:** Extends base configuration with Solid JSX transformation presets.
 
-### 4.3 `@rimelight/design`
+### 4.2 `@rimelight/design`
 
 _Universal design token single-source-of-truth._
 
@@ -86,16 +76,16 @@ _Universal design token single-source-of-truth._
 - **Multi-Target Generators:** Generates CSS custom properties, UnoCSS theme presets, and Rust/Slint crate tokens (`crate/ui/tokens.slint`).
 - **Contrast Auditor:** Automated WCAG 2.1 AA/AAA contrast calculations during generation (`generated/contrast.md`).
 
-### 4.4 `@rimelight/i18n`
+### 4.3 `@rimelight/i18n`
 
 _Type-safe, per-route internationalization for Vite and Hono._
 
-- **Format:** Clean JSON dictionaries organized by locale (`en`, `pt`, `es`).
+- **Format:** Clean JSON dictionaries organized by locale (`en`, `pt-BR`, `es`).
 - **Zero Runtime Overhead:** Synchronous `t()` accessor with compile-time checked translation keys.
 - **Chunk Splitting:** Route-level dictionary slicing to ensure client pages only load needed translations.
 - **External Client Support:** Serves raw dictionary endpoints for game engines (Unreal Engine C++ clients).
 
-### 4.5 `@rimelight/security`
+### 4.4 `@rimelight/security`
 
 _Enterprise-grade security and request validation middleware._
 
@@ -104,7 +94,7 @@ _Enterprise-grade security and request validation middleware._
 - **Bot Protection:** Native server-side verification for Cloudflare Turnstile tokens.
 - **Construction Mode:** Configurable site-wide maintenance and holding page middleware.
 
-### 4.6 `@rimelight/seo`
+### 4.5 `@rimelight/seo`
 
 _Automated search engine discovery and social card engine._
 
@@ -113,7 +103,7 @@ _Automated search engine discovery and social card engine._
 - **Crawlers & Feeds:** Dynamic generation of `sitemap.xml`, `robots.txt`, RSS feeds, `site.webmanifest`, and `llms.txt` for AI crawlers.
 - **Social Cards:** Server-side dynamic Open Graph image generation matching individual route patterns.
 
-### 4.7 `@rimelight/ui`
+### 4.6 `@rimelight/ui`
 
 _Accessible, high-performance SolidJS 2.0 component library._
 
@@ -248,10 +238,9 @@ flowchart LR
 
 | Package                   | Status         | Highlights & Completed Features                                                                                        | Open Tasks / Next Steps                                                              |
 | ------------------------- | -------------- | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| **`@rimelight/cms`**      | ✅ Stable      | Typed collections, block registry, screenplay blocks, Drizzle Postgres and SQLite/D1 schemas, public delivery API.     | Content editing pipeline integration with Rimelight Space.                           |
 | **`@rimelight/config`**   | ✅ Stable      | Strict TypeScript configs (base and Solid variant) published and consumed monorepo-wide.                               | Keep alignment with TypeScript 7.x releases.                                         |
 | **`@rimelight/design`**   | ✅ Stable      | `tokens.json` single source of truth, generator outputting CSS variables, UnoCSS presets, and Rust/Slint crate tokens. | Expand palette tokens for upcoming store themes.                                     |
-| **`@rimelight/i18n`**     | 🟨 In Progress | JSON dictionaries (`en`, `pt`, `es`), compile-time typed keys, route-chunk splitting, external client export.          | Fix API route translation chunk loading so error responses don't leak raw i18n keys. |
+| **`@rimelight/i18n`**     | 🟨 In Progress | JSON dictionaries (`en`, `pt-BR`, `es`), compile-time typed keys, route-chunk splitting, external client export.       | Fix API route translation chunk loading so error responses don't leak raw i18n keys. |
 | **`@rimelight/security`** | ✅ Stable      | Strict CSP, Subresource Integrity, rate limiting per IP, Cloudflare Turnstile token validation, construction mode.     | Implement per-account token-bucket rate limiter.                                     |
 | **`@rimelight/seo`**      | ✅ Stable      | Structured data (JSON-LD), Open Graph social card generators, sitemaps, RSS, robots.txt, `llms.txt`.                   | Automated image snapshot testing for generated OG cards.                             |
 | **`@rimelight/ui`**       | ✅ Stable      | Accessible SolidJS 2.0 primitives, UnoCSS styling, WAI-ARIA compliance, published on npm and pkg.pr.new.               | Add rich data table and code block preview components.                               |

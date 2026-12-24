@@ -29,5 +29,4 @@ jobs:
         run: pnpm install
 
       - name: Publish Preview to pkg.pr.new
-        # cms is being removed (content moves to Rimelight Space) and cannot pack before ui is built, so it has no previews.
         run: pnpm exec pkg-pr-new publish './packages/config' './packages/design' './packages/i18n' './packages/security' './packages/seo' './packages/ui' --commentWithSha

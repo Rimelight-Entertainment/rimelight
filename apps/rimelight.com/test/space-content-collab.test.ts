@@ -53,7 +53,7 @@ describe("collab: fixtures", () => {
 describe("collab: normal form", () => {
   it("merges adjacent equal text, drops empty nodes, and keeps unknown blocks", () => {
     const x = {
-      meta: { slug: "p", type: "page", title: { en: "P", pt: "P" } },
+      meta: { slug: "p", type: "page", title: { en: "P", "pt-BR": "P" } },
       content: {
         blocks: [
           {

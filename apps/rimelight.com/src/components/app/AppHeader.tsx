@@ -882,7 +882,7 @@ export const AppHeader: Component<AppHeaderProps> = (props) => {
       }
       trailingSlot={
         <div class="flex items-center gap-md">
-          <RLSearch />
+          <RLSearch endpoint="/v1/content/public/search" />
           <RLButton
             variant="ghost"
             color="neutral"

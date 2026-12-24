@@ -1,18 +1,12 @@
 import { afterEach, describe, expect, it } from "vite-plus/test";
 import { render } from "@solidjs/web";
-import { BlockRegistry, builtinBlocks, type BaseBlock } from "@rimelight/cms";
-import cmsConfig from "../cms.config";
-import { DialogueBlock, ScriptBlock, SceneBlock } from "@rimelight/cms/solid";
+import { DialogueBlock } from "#content/renderers/DialogueBlock";
+import { SceneBlock } from "#content/renderers/SceneBlock";
+import { ScriptBlock } from "#content/renderers/ScriptBlock";
+import type { BaseBlock } from "#content/types/blocks";
+import registry from "../src/space/content/registry/blocks.json";
 
-// The same registry the dashboard builds: built-ins plus the site's custom blocks.
-const registry = new BlockRegistry().register(...builtinBlocks, ...(cmsConfig.blocks ?? []));
-const types = (parent: string | null) =>
-  registry
-    .allowedChildren(parent)
-    .map((d) => d.type)
-    .sort();
-
-const SCREENPLAY = ["ScriptBlock", "SceneBlock", "DialogueBlock"];
+const definition = (type: string) => registry.blocks.find((block) => block.type === type);
 
 let dispose: (() => void) | undefined;
 let host: HTMLElement | undefined;
@@ -30,77 +24,16 @@ afterEach(() => {
 });
 
 describe("screenplay block hierarchy", () => {
-  it("is registered with the screenplay category", () => {
-    for (const type of SCREENPLAY) {
-      expect(registry.get(type), type).toBeDefined();
-      expect(registry.get(type)?.category).toBe("screenplay");
-    }
-  });
-
-  it("only offers a script at the root", () => {
-    expect(types(null)).toContain("ScriptBlock");
-    expect(types(null)).not.toContain("SceneBlock");
-    expect(types(null)).not.toContain("DialogueBlock");
-  });
-
-  it("only allows scenes inside scripts", () => {
-    expect(registry.accepts("ScriptBlock", "SceneBlock")).toBe(true);
-    expect(registry.accepts("SectionBlock", "SceneBlock")).toBe(false);
-    expect(registry.accepts("CalloutBlock", "SceneBlock")).toBe(false);
-    expect(registry.accepts("TabItemBlock", "SceneBlock")).toBe(false);
-  });
-
-  it("only allows dialogue inside scenes", () => {
-    expect(registry.accepts("SceneBlock", "DialogueBlock")).toBe(true);
-    expect(registry.accepts("ScriptBlock", "DialogueBlock")).toBe(false);
-    expect(registry.accepts("SectionBlock", "DialogueBlock")).toBe(false);
-    expect(registry.accepts(null, "DialogueBlock")).toBe(false);
-  });
-
-  it("gives scripts only scenes, and scenes dialogue, paragraphs and callouts", () => {
-    expect(types("ScriptBlock")).toEqual(["SceneBlock"]);
-    expect(types("SceneBlock")).toEqual(["CalloutBlock", "DialogueBlock", "ParagraphBlock"]);
-    expect(types("DialogueBlock")).toEqual([]);
-  });
-});
-
-describe("screenplay defaults", () => {
-  it("creates an empty script with no scenes yet", () => {
-    const script = registry.create("ScriptBlock");
-    expect(script.props).toEqual({ title: "", synopsis: "", characters: [] });
-    expect(script.children).toEqual([]);
-  });
-
-  it("creates a scene at an interior morning slug with no transition", () => {
-    const scene = registry.create("SceneBlock");
-    expect(scene.props).toMatchObject({
-      location: "",
-      setting: "INTERIOR",
-      timeOfDay: "MORNING",
-      transition: "CUT_TO",
-      description: [],
-    });
-    expect(scene.children).toEqual([]);
-  });
-
-  it("creates dialogue as a leaf with rich text", () => {
-    const line = registry.create("DialogueBlock");
-    expect(line.props).toEqual({ character: [], parenthetical: "", line: [] });
-    expect(line.children).toBeUndefined();
-    expect(registry.get("DialogueBlock")?.richText).toBe(true);
-  });
-
-  it("only uses default select values that are offered as options", () => {
-    for (const type of SCREENPLAY) {
-      const def = registry.get(type)!;
-      for (const [key, field] of Object.entries(def.fields ?? {})) {
-        if (field.type !== "select") continue;
-        const values = (field.options ?? []).map((o) => o.value);
-        expect(values.length, `${type}.${key} has options`).toBeGreaterThan(0);
-        const current = def.defaultProps[key];
-        if (current !== undefined) expect(values, `${type}.${key}`).toContain(current);
-      }
-    }
+  it("allows scenes only in scripts, and dialogue only in scenes", () => {
+    expect(definition("ScriptBlock")?.children).toEqual(["SceneBlock"]);
+    expect(definition("ScriptBlock")?.parents).toBeNull();
+    expect(definition("SceneBlock")?.parents).toEqual(["ScriptBlock"]);
+    expect(definition("SceneBlock")?.children).toHaveLength(3);
+    expect(definition("SceneBlock")?.children).toEqual(
+      expect.arrayContaining(["CalloutBlock", "DialogueBlock", "ParagraphBlock"]),
+    );
+    expect(definition("DialogueBlock")?.parents).toEqual(["SceneBlock"]);
+    expect(definition("DialogueBlock")?.children).toBeNull();
   });
 });
 

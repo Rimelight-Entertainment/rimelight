@@ -1,6 +1,6 @@
 import { type Component, For, Show, createMemo, createSignal } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import type { BaseBlock } from "@rimelight/cms/blocks";
+import type { BaseBlock } from "#content/types/blocks";
 import {
   componentPartNames,
   componentSlug,

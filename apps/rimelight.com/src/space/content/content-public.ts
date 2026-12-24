@@ -1,45 +1,39 @@
 /**
- * Public read API for the website (Space CMS.3, decision 0049): the published, Public content the website reads today
- * from the CMS delivery API (packages/cms/src/server/content.ts). Mounted under /v1 by the Space API (api.ts registers
- * the default export). No session: anyone may read. The website's `content` client (packages/cms/src/solid/content.ts)
- * switches to this API in CMS.7 by changing only its base path to `/v1/content/public`.
+ * Public read API for the website (decision 0049): the published, Public content the website shows. Mounted under /v1 by
+ * the Space API (api.ts registers the default export). No session: anyone may read. The website reads it through the
+ * `content` client (src/content/client.ts).
  *
- * Route map (the CMS route each one mirrors; the client's path is `${base}${path}`):
- *   GET /content/public/collections/:collection          <- GET /api/content/collections/:collection   (list: { entries, total })
- *   GET /content/public/collections/:collection/:slug    <- GET /api/content/collections/:collection/:slug (one: { entry }, `.md` suffix renders Markdown)
- *   GET /content/public/docs/nav                         <- GET /api/content/docs/nav                  (sidebar: { config })
- *   GET /content/public/taxonomies/:taxonomy             <- GET /api/content/taxonomies/:taxonomy      (terms: { terms })
- *   GET /content/public/bylines/:slug                    <- GET /api/content/bylines/:slug             (byline: { byline })
- *   GET /content/public/search                           <- the CMS search router (client path `${base}/search`; array of hits)
+ *   GET /content/public/collections/:collection          list: { entries, total }
+ *   GET /content/public/collections/:collection/:slug    one: { entry }; a `.md` suffix renders Markdown
+ *   GET /content/public/docs/nav                         sidebar: { config }
+ *   GET /content/public/taxonomies/:taxonomy             terms: { terms }
+ *   GET /content/public/bylines/:slug                    byline: { byline }
+ *   GET /content/public/search                           array of hits
  * Mentions have no route of their own: every entry response has its mentions filled (see fillMentions).
  *
- * Shape mapping (the CMS services are drizzle code, so each result is rebuilt here from SQL; the JSON stays the same):
  * - Entry (PublicEntry): id, collection (= pages.type), slug, title, description, tags, bylines (the jsonb columns as
  *   stored), publishedAt (= posted_at), updatedAt (= updated_at), blocks and properties (from pages.content, the
  *   published read cache), terms ({ taxonomy, slug, label }). Dates are ISO strings. `content=false` on a list returns
- *   blocks [] and properties {}, as the CMS does.
+ *   blocks [] and properties {}.
  * - Blocks: filterBlocks(blocks, readerRoles, "public") from content-access.ts. Blocks with visibility "internal" are
  *   always dropped. Role- and permission-gated blocks are shown to a signed-in website reader who has the role (the
- *   website session's roles, or `member` when it has none; owner, 2026-11-23, as the CMS did) and dropped for
- *   anonymous readers. Children are filtered too. A response filtered for a signed-in reader is `private, no-store`.
- * - Terms: TaxonomyTerm fields as the CMS listTerms returns them (id, taxonomy, slug, label, name, description,
- *   parentId, displayOrder, count, postCount, createdAt, updatedAt). `count` and `postCount` count only Public,
- *   published, undeleted entries (the CMS counts every published entry).
+ *   website session's roles, or `member` when it has none; owner, 2026-11-23) and dropped for anonymous readers.
+ *   Children are filtered too. A response filtered for a signed-in reader is `private, no-store`.
+ * - Terms: id, taxonomy, slug, label, name, description, parentId, displayOrder, count, postCount, createdAt, updatedAt.
+ *   `count` and `postCount` count only Public, published, undeleted entries.
  * - Mentions: stored mentions carry only entryId and snapshots. Each one is filled with its collection's colour, the
  *   target's current title and slug, and an href only when the target is Public and published and undeleted. A
  *   target that is not public keeps its stored slug and title (no lookup of an Internal page's title), and gets no href.
+ * - Search: publishing a page writes its row in search_index (indexPage). Type, address and visibility are read from the
+ *   page at query time, so changing them needs no new index.
  *
- * Caching: the CMS delivery headers (cacheControl), 60 s for entries and lists, 300 s for nav, taxonomies and bylines,
- * 30 s for search, 3600 s for Markdown. Error responses are not cached, as in the CMS.
- *
- * Not mirrored (see the report): the `?preview=` draft read (the CMS checks a preview secret this Worker does not hold),
- * the signed-in reader's role-gated blocks (this API is anonymous by design), the CMS 500 body for unknown orderBy
- * values (answered with 400 here).
+ * Caching: 60 s for entries and lists, 300 s for nav, taxonomies and bylines, 30 s for search, 3600 s for Markdown.
+ * Error responses are not cached.
  */
 import { Hono } from "hono";
-// UNSURE: the docs helpers come from the CMS package's docs entry (not written for the Worker). Not checked under the
-// Worker bundle; if the bundle pulls in Node-only code, move these two functions here.
-import { buildDocsNavFromPages, renderPageAsMarkdown } from "@rimelight/cms/docs";
+import { buildDocsNavFromPages } from "#content/docs/nav.ts";
+import { renderPageAsMarkdown } from "#content/docs/page-markdown.ts";
+import { entryHref, resolveLabel } from "#content/labels.ts";
 import { getSql } from "#db/index.ts";
 import { ambientEnv, getAuth0Config } from "#auth/auth0";
 import { getSession } from "#auth/session";
@@ -56,6 +50,7 @@ import {
   cacheControlFor,
   readerRolesFor,
   entryFromRow,
+  pageSearchText,
   termView,
   bylineView,
   mentionIds,
@@ -170,7 +165,7 @@ async function fillEntryMentions<T extends PublicEntry>(
   return fillMentions(entries, targets, collections, locale);
 }
 
-/** One public entry by id or by slug within a collection (the CMS findPublished, public branch). */
+/** One public entry by id or by slug within a collection. */
 async function loadPublicEntry(sql: Sql, collection: string, key: string): Promise<Row | null> {
   const rows = UUID.test(key)
     ? await sql`SELECT ${entryColumns(sql)} FROM pages p
@@ -184,7 +179,7 @@ async function loadPublicEntry(sql: Sql, collection: string, key: string): Promi
 
 const pub = new Hono();
 
-/** A JSON response with the CMS delivery cache headers (json() alone sends no-store). */
+/** A JSON response with shared cache headers (json() alone sends no-store). */
 function cached(body: unknown, seconds = 60): Response {
   const res = json(body);
   res.headers.set("Cache-Control", cacheControl(seconds));
@@ -200,7 +195,7 @@ function entriesResponse(body: unknown, readerRoles: string[]): Response {
 
 /**
  * The website reader's roles for role-restricted blocks, from the site's own sign-in (cookie or Auth0 bearer).
- * Any failure reads as anonymous, as the CMS did.
+ * Any failure reads as anonymous.
  */
 async function readerRoles(request: Request): Promise<string[]> {
   try {
@@ -226,7 +221,7 @@ pub.get("/content/public/collections/:collection", async (c) => {
   if (!ORDER_KEYS.includes(orderKey)) {
     return badRequest(`orderBy is one of ${ORDER_KEYS.join(", ")}.`);
   }
-  const limit = Math.min(Math.max(num(c.req.query("limit"), 50), 1), 500);
+  const limit = Math.min(Math.max(num(c.req.query("limit"), 50), 1), 1000);
   const offset = Math.max(num(c.req.query("offset"), 0), 0);
   const taxonomy = c.req.query("taxonomy");
   const term = c.req.query("term");
@@ -336,9 +331,9 @@ pub.get("/content/public/taxonomies/:taxonomy", async (c) => {
   return cached({ terms: rows.map((r) => termView(r as Row)) }, 300);
 });
 
-/** A byline by slug or id. Bylines are public profiles, so there is no visibility filter (as the CMS). */
+/** A byline by slug or id. Bylines are public profiles, so there is no visibility filter. */
 pub.get("/content/public/bylines/:slug", async (c) => {
-  // UNSURE: `fields` and `socials` are returned whole, as the CMS does. Check that no internal field lives there.
+  // UNSURE: `fields` and `socials` are returned whole. Check that no internal field lives there.
   const sql = getSql();
   const key = c.req.param("slug");
   const rows = UUID.test(key)
@@ -354,8 +349,8 @@ pub.get("/content/public/bylines/:slug", async (c) => {
 });
 
 /**
- * Full-text search over Public, published entries (the CMS searchEntries, Postgres branch). Query: q, collection,
- * limit (default 10, at most 50). Responds with an array of hits, as the CMS does.
+ * Full-text search over Public, published entries. Query: q, collection,
+ * limit (default 10, at most 50). Responds with an array of hits.
  */
 pub.get("/content/public/search", async (c) => {
   const sql = getSql();
@@ -364,7 +359,7 @@ pub.get("/content/public/search", async (c) => {
   const limit = Math.min(Math.max(num(c.req.query("limit"), 10), 1), 50);
   if (!query) return cached([], 30);
 
-  // The tsquery terms, as the CMS builds them: punctuation dropped, each word a prefix match.
+  // The tsquery terms: punctuation dropped, each word a prefix match.
   const tsq = query
     .replace(/[!|&():*'\\]/g, " ")
     .split(/\s+/)
@@ -373,26 +368,26 @@ pub.get("/content/public/search", async (c) => {
     .join(" & ");
   if (!tsq) return cached([], 30);
 
-  // UNSURE: search_index is written by the CMS package (Postgres tsvector). Its rows are only removed on delete, so the
-  // Public + published filter below is what keeps unpublished pages out. Only the Postgres branch is ported (Space is Postgres).
-  const scope = collection ? sql`AND s.source_type = ${collection}` : sql``;
-  const rows = await sql`SELECT s.title, s.url, s.source_type, s.source_id,
+  const scope = collection ? sql`AND p.type = ${collection}` : sql``;
+  const rows =
+    await sql`SELECT s.title, s.source_id, p.type, p.slug, ct.features->'routable' AS routable,
       ts_rank(s.searchable_text, to_tsquery('simple', ${tsq})) AS rank,
       ts_headline('simple', s.body_content, to_tsquery('simple', ${tsq}),
         'StartSel=<mark>, StopSel=</mark>, MaxWords=24, MinWords=8') AS snippet
     FROM search_index s
+    JOIN pages p ON p.id::text = s.source_id
+    LEFT JOIN content_types ct ON ct.collection = p.collection AND ct.slug = p.type
     WHERE (s.searchable_text @@ to_tsquery('simple', ${tsq}) OR s.title ILIKE ${`%${query}%`})
-      AND s.source_id IN (
-        SELECT p.id::text FROM pages p
-        WHERE NOT p.is_trashed AND NOT p.is_archived AND p.status = 'published' AND p.visibility = 'Public')
+      AND NOT p.is_trashed AND NOT p.is_archived AND p.status = 'published' AND p.visibility = 'Public'
+      AND COALESCE(ct.features->>'search', 'true') <> 'false'
       ${scope}
     ORDER BY rank DESC, s.updated_at DESC
     LIMIT ${limit}`;
   return cached(
     rows.map((r) => ({
       title: r["title"],
-      url: r["url"],
-      sourceType: r["source_type"],
+      url: entryHref(r["routable"], { slug: String(r["slug"]), collection: String(r["type"]) }),
+      sourceType: r["type"],
       sourceId: r["source_id"],
       snippet: r["snippet"],
       rank: Number(r["rank"]),
@@ -400,5 +395,19 @@ pub.get("/content/public/search", async (c) => {
     30,
   );
 });
+
+/** Writes a published page's search row from its published content. Called on every publish. */
+export async function indexPage(sql: Sql, pageId: string): Promise<void> {
+  const [page] = await sql`SELECT type, slug, title, description, content FROM pages
+    WHERE id = ${pageId}::text::uuid`;
+  if (!page) return;
+  const title = resolveLabel(page["title"]) || String(page["slug"]);
+  const body = pageSearchText(page["description"], page["content"]);
+  await sql`DELETE FROM search_index WHERE source_id = ${pageId}::text`;
+  await sql`INSERT INTO search_index (source_type, source_id, title, url, body_content, searchable_text)
+    VALUES (${page["type"] as string}::text, ${pageId}::text, ${title}::text, ${page["slug"] as string}::text,
+      ${body}::text, setweight(to_tsvector('simple', ${title}::text), 'A') ||
+        setweight(to_tsvector('simple', ${body}::text), 'B'))`;
+}
 
 export default pub;

@@ -1,5 +1,5 @@
 import type { Component } from "solid-js";
-import type { BaseBlock } from "@rimelight/cms/blocks";
+import type { BaseBlock } from "#content/types/blocks";
 import { t } from "@rimelight/i18n";
 
 export interface LivePreviewBlockProps {
@@ -17,7 +17,7 @@ export const LivePreviewBlock: Component<LivePreviewBlockProps> = (props) => {
 
   return (
     <div
-      class="cms-live-preview border border-default rounded-xl overflow-visible bg-neutral-50 text-highlighted my-6"
+      class="content-live-preview border border-default rounded-xl overflow-visible bg-neutral-50 text-highlighted my-6"
       data-block-id={props.block.id}
       data-framework={framework()}
       data-editable={editable()}

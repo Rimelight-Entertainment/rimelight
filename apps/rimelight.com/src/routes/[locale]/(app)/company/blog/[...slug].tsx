@@ -1,24 +1,22 @@
 import { type Component, Show, createMemo } from "solid-js";
-import { useParams, useSearchParams } from "@solidjs/router";
-import { PageRenderer, content, type PublicEntry } from "@rimelight/cms/solid";
+import { useParams } from "@solidjs/router";
+import { content, type PublicEntry } from "#content/client";
+import { BlockList } from "#content/BlockRenderer";
 import { RLDate } from "@rimelight/ui/components/date/RLDate.tsx";
 import { t, getCurrentLocale } from "@rimelight/i18n";
 
 /**
- * A blog post, read from the CMS delivery API (`/api/content/collections/blog/:slug`). Mentions
- * arrive already resolved (colour + link), so PageRenderer needs no extra setup. `?preview=`
- * (from the dashboard's "Open draft preview") shows the draft instead of the published version.
+ * A blog post, read from the public content API. Mentions arrive already resolved (colour and link).
  */
 export const BlogPostPage: Component = () => {
   const params = useParams<{ locale: string; slug?: string }>();
-  const [search] = useSearchParams<{ preview?: string }>();
   const activeLocale = () => getCurrentLocale();
 
   const post = createMemo<PublicEntry | null>(
     async () => {
       const slug = params.slug?.replace(/\/+$/, "");
       if (!slug) return null;
-      return content.entry("blog", slug, search.preview);
+      return content.entry("blog", slug);
     },
     { loadingValue: null },
   );
@@ -48,7 +46,7 @@ export const BlogPostPage: Component = () => {
           <p class="text-xl text-neutral-400 leading-relaxed">{description()}</p>
         </header>
 
-        <PageRenderer blocks={post()?.blocks ?? []} locale={activeLocale()} />
+        <BlockList blocks={post()?.blocks ?? []} locale={activeLocale()} />
       </article>
     </Show>
   );

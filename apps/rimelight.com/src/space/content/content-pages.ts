@@ -48,7 +48,7 @@ import {
   WIKI_ONLY_SCOPES,
 } from "./content-access.ts";
 import { pageTypeListItem, type PageCollection } from "./content-collections-logic.ts";
-import { collectionColor, resolveLabel } from "./content-public-logic.ts";
+import { collectionColor, resolveLabel } from "#content/labels.ts";
 import {
   MENTION_SCAN_LIMIT,
   mentionLimit,
@@ -285,8 +285,8 @@ export async function createPageFromInput(
 
 /**
  * Removes a page for good: its comments, drafts (with their members), main document, version approvals and comments,
- * versions, draft locks, taxonomy terms and search rows. The Space tables are removed explicitly; the CMS side tables
- * have no foreign keys to pages, so they are removed here too. The page row goes last (its versions cascade).
+ * versions, draft locks, taxonomy terms and search rows. The Space tables are removed explicitly; the other content tables
+ * may have no foreign keys to pages, so they are removed here too. The page row goes last (its versions cascade).
  * The page's live rooms (its main room and one per draft, doc-room.ts) are cleared first, so no document state is
  * left behind; if a room cannot be cleared the error propagates before any row is removed, and the delete can be retried.
  */

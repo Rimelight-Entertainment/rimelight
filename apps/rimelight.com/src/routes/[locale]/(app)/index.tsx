@@ -7,7 +7,7 @@ import { RLVideo } from "@rimelight/ui/components/video/RLVideo.tsx";
 import { RLGrid } from "@rimelight/ui/components/grid/RLGrid.tsx";
 import { RLImage } from "@rimelight/ui/components/image/RLImage.tsx";
 import type { ButtonWebProps } from "@rimelight/ui/components/button/button.types.ts";
-import { content, type PublicEntry } from "@rimelight/cms/solid";
+import { content, type PublicEntry } from "#content/client";
 import { RLPost } from "@rimelight/ui/components/post/RLPost.tsx";
 
 /** Cover image of a post: a media value (`{ src }`) or a plain URL. Anything else has none. */
@@ -20,7 +20,7 @@ function coverImage(value: unknown): string | { src: string } | undefined {
 export const HomePage: Component = () => {
   const activeLocale = () => getCurrentLocale();
 
-  /** The 3 most recent published blog posts, from the CMS delivery API. */
+  /** The 3 most recent published blog posts, from the public content API. */
   const latestPosts = createMemo<PublicEntry[]>(
     async () => (await content.entries("blog", { limit: 3, locale: activeLocale() })).entries,
   );

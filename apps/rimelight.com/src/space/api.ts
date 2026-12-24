@@ -45,6 +45,7 @@ import contentPublic from "./content/content-public.ts";
 import contentScope from "./content/content-scope.ts";
 import contentCollections from "./content/content-collections.ts";
 import contentTemplates from "./content/content-templates.ts";
+import gameContent from "./game-content.ts";
 
 const space = new Hono();
 
@@ -101,6 +102,7 @@ space.route("/", contentPublic);
 space.route("/", contentScope);
 space.route("/", contentCollections);
 space.route("/", contentTemplates);
+space.route("/", gameContent);
 
 /** SHA-256 of the token, the same bytes the Rust backend stores in `sessions.token_hash`. */
 async function hashToken(token: string): Promise<Uint8Array> {

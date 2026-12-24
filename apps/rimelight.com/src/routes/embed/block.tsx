@@ -1,14 +1,12 @@
-import { type ComponentProps, createSignal, onSettled, Show } from "solid-js";
-import { BlockRenderer } from "@rimelight/cms/solid";
-import { siteBlockRenderers } from "#components/blocks";
-
-type Block = ComponentProps<typeof BlockRenderer>["block"];
+import { createSignal, onSettled, Show } from "solid-js";
+import { BlockRenderer } from "#content/BlockRenderer";
+import type { BaseBlock } from "#content/types/blocks";
 
 /**
  * Reads one block from the URL fragment: base64url of the block's JSON object. Null when the fragment is missing,
  * is not base64url, or is not a JSON object with a string `type`.
  */
-export function readBlockFromHash(hash: string): Block | null {
+export function readBlockFromHash(hash: string): BaseBlock | null {
   const raw = hash.replace(/^#/, "");
   if (raw === "") return null;
   try {
@@ -21,7 +19,7 @@ export function readBlockFromHash(hash: string): Block | null {
       parsed !== null &&
       typeof (parsed as { type?: unknown }).type === "string"
     ) {
-      return parsed as Block;
+      return parsed as BaseBlock;
     }
     return null;
   } catch {
@@ -35,7 +33,7 @@ export function readBlockFromHash(hash: string): Block | null {
  * [locale] folder and the (app) layout, so no header or footer renders.
  */
 export default function EmbedBlockPage() {
-  const [block, setBlock] = createSignal<Block | null>(null);
+  const [block, setBlock] = createSignal<BaseBlock | null>(null);
 
   onSettled(() => {
     const read = () => setBlock(() => readBlockFromHash(window.location.hash));
@@ -44,9 +42,5 @@ export default function EmbedBlockPage() {
     return () => window.removeEventListener("hashchange", read);
   });
 
-  return (
-    <Show when={block()}>
-      {(b) => <BlockRenderer block={b()} components={siteBlockRenderers} />}
-    </Show>
-  );
+  return <Show when={block()}>{(b) => <BlockRenderer block={b()} />}</Show>;
 }

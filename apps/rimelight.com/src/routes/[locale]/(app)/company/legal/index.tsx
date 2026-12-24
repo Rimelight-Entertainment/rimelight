@@ -3,7 +3,7 @@ import { t, getLocaleUrl, getCurrentLocale } from "@rimelight/i18n";
 import { RLPageSection } from "@rimelight/ui/components/page-section/RLPageSection.tsx";
 import { RLGrid } from "@rimelight/ui/components/grid/RLGrid.tsx";
 import { RLPost } from "@rimelight/ui/components/post/RLPost.tsx";
-import { content } from "@rimelight/cms/solid";
+import { content } from "#content/client";
 
 export const LegalIndexPage: Component = () => {
   const activeLocale = () => getCurrentLocale();

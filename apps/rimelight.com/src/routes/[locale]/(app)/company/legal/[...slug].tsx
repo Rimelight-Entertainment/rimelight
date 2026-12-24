@@ -1,6 +1,7 @@
 import { type Component, Show, createMemo } from "solid-js";
 import { useParams } from "@solidjs/router";
-import { PageRenderer, content } from "@rimelight/cms/solid";
+import { content } from "#content/client";
+import { BlockList } from "#content/BlockRenderer";
 import { RLDate } from "@rimelight/ui/components/date/RLDate.tsx";
 import { t, getCurrentLocale } from "@rimelight/i18n";
 
@@ -9,13 +10,7 @@ export const LegalDocumentPage: Component = () => {
   const activeLocale = () => getCurrentLocale();
 
   const pageData = createMemo(
-    async () => {
-      const preview =
-        typeof window !== "undefined"
-          ? (new URL(location.href).searchParams.get("preview") ?? undefined)
-          : undefined;
-      return params.slug ? content.entry("legal", params.slug, preview) : null;
-    },
+    async () => (params.slug ? content.entry("legal", params.slug) : null),
     { loadingValue: null },
   );
 
@@ -40,7 +35,7 @@ export const LegalDocumentPage: Component = () => {
           <p class="text-xl text-neutral-400 leading-relaxed">{description()}</p>
         </header>
 
-        <PageRenderer blocks={pageData()?.blocks ?? []} locale={activeLocale()} />
+        <BlockList blocks={pageData()?.blocks ?? []} locale={activeLocale()} />
       </article>
     </Show>
   );

@@ -33,6 +33,7 @@ import {
   pageAccess,
   uuidField,
 } from "./content-access.ts";
+import { indexPage } from "./content-public.ts";
 import { docRoomStub } from "./content-live.ts";
 import { parseDraftListQuery, selectDrafts } from "./content-drafts-logic.ts";
 import type { PageCollection } from "./content-collections-logic.ts";
@@ -165,7 +166,7 @@ export async function publishStaged(
        status = 'published', updated_at = now()
      WHERE id = ${draft.pageId}::text::uuid`;
   // The org drive files the page now uses are registered (and the ones it dropped unregistered), so they cannot be
-  // deleted out from under the published page. Only org drive references are kept (the scope rule for CMS content).
+  // deleted out from under the published page. Only org drive references are kept (the scope rule for content).
   // A failure here is logged; the publish stands.
   try {
     await syncDriveRefs(
@@ -178,6 +179,12 @@ export async function publishStaged(
     );
   } catch (err) {
     console.error("space publish: drive references not registered", draft.pageId, err);
+  }
+  // A page whose search row could not be written is still published; it is indexed again on the next publish.
+  try {
+    await indexPage(sql, draft.pageId);
+  } catch (err) {
+    console.error("space publish: page not indexed for search", draft.pageId, err);
   }
   await staged.room.close("published");
   await sql`UPDATE content_drafts SET status = 'Published', version_id = ${versionId}::text::uuid,

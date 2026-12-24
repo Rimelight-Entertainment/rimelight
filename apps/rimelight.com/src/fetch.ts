@@ -1,7 +1,6 @@
 import { Hono } from "hono";
 import { security } from "@rimelight/security/middleware";
 import { seo } from "@rimelight/seo/middleware";
-import { cms } from "@rimelight/cms/middleware";
 import { i18n } from "@rimelight/i18n/middleware";
 import api from "#api/server";
 import placeholder from "./placeholder.ts";
@@ -36,7 +35,6 @@ app.use(async (c, next) => {
 });
 
 app.use(seo());
-app.use(cms());
 app.use(i18n());
 
 app.route("/api", api);

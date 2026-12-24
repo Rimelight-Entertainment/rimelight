@@ -1,4 +1,4 @@
-import type { BaseBlock } from "@rimelight/cms/blocks";
+import type { BaseBlock } from "#content/types/blocks";
 import { componentPartNames, findComponent, type DocsBundle } from "#docs/bundle";
 
 /**
@@ -17,14 +17,14 @@ export const COMPONENT_REFERENCE_TYPES = [
   "IconBrowser",
 ] as const;
 
-/** A block as stored in the CMS: the reference blocks need only `type` and `props`. */
+/** A block as stored in a page: the reference blocks need only `type` and `props`. */
 export interface ReferenceCheckBlock {
   type: string;
   props?: Record<string, unknown>;
   children?: ReferenceCheckBlock[];
 }
 
-/** The blocks of the default page every bundle component gets, with no CMS entry. */
+/** The blocks of the default page every bundle component gets, with no docs page. */
 export function defaultComponentBlocks(component: string): BaseBlock[] {
   const blocks: Array<{ type: string; props: Record<string, unknown> }> = [
     { type: "ComponentHeader", props: { component } },

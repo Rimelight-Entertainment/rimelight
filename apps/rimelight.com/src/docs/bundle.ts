@@ -1,7 +1,7 @@
 /**
  * The design docs bundle (packages/design generated/docs.json): every component's spec, its code
  * snippets, the icon and token indexes. The reference blocks and the default component pages read
- * it; nothing about a component is written into the CMS.
+ * it; nothing about a component is written into the content pages.
  */
 
 export interface DocsProp {
@@ -68,7 +68,7 @@ export function loadDocsBundle(): Promise<DocsBundle> {
   return loaded;
 }
 
-/** The URL and CMS-key form of a component name: `InputMenu` is `input-menu`, `Modal` is `modal`. */
+/** The URL and page-slug form of a component name: `InputMenu` is `input-menu`, `Modal` is `modal`. */
 export function componentSlug(name: string): string {
   return name
     .replace(/([a-z0-9])([A-Z])/g, "$1-$2")

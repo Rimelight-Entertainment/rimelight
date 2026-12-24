@@ -1,5 +1,5 @@
 import { For, Show, type Component } from "solid-js";
-import type { BaseBlock } from "@rimelight/cms/blocks";
+import type { BaseBlock } from "#content/types/blocks";
 import { t } from "@rimelight/i18n";
 import { CHART_PALETTE } from "@rimelight/ui/constants/chart.ts";
 
@@ -81,7 +81,7 @@ export const RadarChartBlock: Component<RadarChartBlockProps> = (props) => {
 
   return (
     <div
-      class="cms-radar-chart my-6 rounded-xl border border-default bg-elevated p-4 text-highlighted"
+      class="content-radar-chart my-6 rounded-xl border border-default bg-elevated p-4 text-highlighted"
       data-block-id={props.block.id}
     >
       <Show

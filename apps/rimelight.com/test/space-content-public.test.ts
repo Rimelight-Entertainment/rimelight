@@ -6,20 +6,19 @@ import {
   bylineView,
   cacheControl,
   cacheControlFor,
-  collectionColor,
   entryFromRow,
-  entryHref,
   fillMentions,
   isoOrNull,
   arrayOf,
   mentionIds,
   objectOf,
   readerRolesFor,
-  resolveLabel,
   termView,
   type CollectionInfo,
   type MentionTarget,
+  pageSearchText,
 } from "../src/space/content/content-public-logic.ts";
+import { collectionColor, entryHref, resolveLabel } from "#content/labels.ts";
 
 // content-public.ts loads the database through its imports (db/index.ts reads cloudflare:workers). The pure parts
 // tested here need neither, so the Worker module is replaced with a stub.
@@ -311,7 +310,7 @@ describe("termView and bylineView", () => {
 });
 
 describe("cacheControl", () => {
-  it("matches the CMS delivery headers", () => {
+  it("sends shared cache headers", () => {
     expect(cacheControl(60)).toBe("public, max-age=60, s-maxage=300, stale-while-revalidate=86400");
     expect(cacheControl(300)).toBe(
       "public, max-age=300, s-maxage=1500, stale-while-revalidate=86400",
@@ -366,5 +365,36 @@ describe("role-restricted blocks for signed-in website readers (owner, 2026-11-2
   it("keeps role-filtered responses out of shared caches", () => {
     expect(cacheControlFor([])).toBe(cacheControl(60));
     expect(cacheControlFor(["member"])).toBe("private, no-store");
+  });
+});
+
+describe("pageSearchText", () => {
+  const text = (value: string) => [{ type: "text", text: value }];
+
+  it("collects the description and the text of nested blocks in every language", () => {
+    const content = {
+      blocks: [
+        {
+          id: "s",
+          type: "SectionBlock",
+          props: { title: { en: text("Ships"), es: text("Naves") } },
+          children: [{ id: "p", type: "ParagraphBlock", props: { text: text("They fly.") } }],
+        },
+      ],
+    };
+    expect(pageSearchText({ en: "About ships" }, content)).toBe(
+      "About ships\nShips\nNaves\nThey fly.",
+    );
+  });
+
+  it("leaves out what an anonymous reader does not see", () => {
+    const hidden = { id: "a", type: "ParagraphBlock", props: { text: text("secret") } };
+    const content = {
+      blocks: [
+        { ...hidden, visibility: "internal" },
+        { ...hidden, allowedRoles: ["admin"] },
+      ],
+    };
+    expect(pageSearchText(null, content)).toBe("");
   });
 });

@@ -6,11 +6,10 @@ export type PageCollection = (typeof PAGE_COLLECTIONS)[number];
  * Pure helpers for the collections admin routes (CMS.6, decision 0049): body validation for the content_types table.
  * Kept apart from content-collections.ts so the tests load without the database module.
  *
- * Column mapping (packages/cms/src/schema/content_types.ts):
+ * Column mapping (src/db/schema/content.ts):
  *   slug -> slug (the URL; create sets it, update renames it), label -> name ({ en: label }), icon -> icon, color -> color,
  *   features -> features, fields -> field_schema ({ groups, fields }).
- *   labelPlural has no column of its own: it is kept in features.labelPlural (UNSURE: the CMS presets use labelPlural
- *   on the collection, but the content_types table has no column for it).
+ *   labelPlural has no column of its own: it is kept in features.labelPlural.
  */
 
 export const SLUG_RE = /^[a-z0-9][a-z0-9-]{0,99}$/;
@@ -28,7 +27,7 @@ const ROUTABLE_MAX = 200;
 
 /**
  * Checks the two features keys the native client sends. `routable` is a path pattern starting with "/" (placeholders
- * {slug} and {collection}, as the CMS entryUrl reads them), or a boolean (false hides nothing extra; true is the
+ * {slug} and {collection}, as entryHref reads them), or a boolean (false hides nothing extra; true is the
  * default). `taxonomies` is an array of taxonomy names. Returns a 400 message, or null when both are well formed.
  * Whether the names exist is checked by the route, against the database (see unknownTaxonomyMessage).
  */

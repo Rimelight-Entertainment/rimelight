@@ -1,4 +1,4 @@
-﻿import {
+import {
   type Component,
   For,
   Show,
@@ -9,15 +9,12 @@
 } from "solid-js";
 import { Portal } from "@solidjs/web";
 import { useNavigate } from "@solidjs/router";
-import {
-  buildDocsNav,
-  toSidebarItems,
-  blocksToMarkdown,
-  content,
-  extractHeadingsFromBlocks,
-  switchDocsVersion,
-  type PublicEntry,
-} from "@rimelight/cms/solid";
+import { content, type PublicEntry } from "#content/client";
+import { BlockList } from "#content/BlockRenderer";
+import { blocksToMarkdown } from "#content/markdown";
+import { toSidebarItems } from "#content/docs/sidebar";
+import { extractHeadingsFromBlocks } from "#content/docs/toc";
+import { buildDocsNav, switchDocsVersion } from "#content/docs/versions";
 import { RLSidebar } from "@rimelight/ui/components/sidebar/RLSidebar.tsx";
 import { RLTableOfContents } from "@rimelight/ui/components/table-of-contents/RLTableOfContents.tsx";
 import { RLSurround } from "@rimelight/ui/components/surround/RLSurround.tsx";
@@ -26,12 +23,11 @@ import { RLShare } from "@rimelight/ui/components/share/RLShare.tsx";
 import { RLHeader } from "@rimelight/ui/components/header/RLHeader.tsx";
 import { RLButton } from "@rimelight/ui/components/button/RLButton.tsx";
 import { t, getCurrentLocale, getLocaleUrl } from "@rimelight/i18n";
-import { DocBlocks } from "./DocBlocks";
 
 /**
  * A docs page: version switcher + section tabs, sidebar, content and table of contents.
  *
- * Everything comes from the CMS `doc` collection. Slugs are `<version>/<section>/<â€¦path>`
+ * Everything comes from the `doc` pages in Space. Slugs are `<version>/<section>/<â€¦path>`
  * (e.g. `v1/website/overview/introduction`), so versions and the sidebar are derived from the
  * slugs alone â€” adding a `v2/â€¦` doc adds v2 to the switcher. URLs mirror the slugs:
  * /<locale>/company/docs/v1/website/overview/introduction. With no path, the latest version's
@@ -317,7 +313,7 @@ export const DocsPage: Component<{ path?: string | undefined }> = (props) => {
               </div>
 
               <article class="markdown-content prose prose-base max-w-none">
-                <DocBlocks blocks={blocks()} locale={locale()} />
+                <BlockList blocks={blocks()} locale={locale()} />
               </article>
 
               <RLSurround prev={nav().prev} next={nav().next} />

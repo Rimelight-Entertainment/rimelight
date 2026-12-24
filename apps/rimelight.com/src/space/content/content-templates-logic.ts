@@ -1,6 +1,6 @@
 /**
  * Pure helpers for the page template routes (CMS.6, decision 0049): body validation for the page_templates table
- * (packages/cms/src/schema/page_templates.ts). Kept apart from content-templates.ts so the tests load without the
+ * (src/db/schema/content.ts). Kept apart from content-templates.ts so the tests load without the
  * database module.
  *
  * Mapping: collection -> collection, pageType -> page_type (the page type, unique within its collection), title /

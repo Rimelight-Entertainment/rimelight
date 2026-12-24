@@ -4,7 +4,7 @@ import { t, getCurrentLocale, getLocaleUrl } from "@rimelight/i18n";
 import { RLPageSection } from "@rimelight/ui/components/page-section/RLPageSection.tsx";
 import { RLGrid } from "@rimelight/ui/components/grid/RLGrid.tsx";
 import { RLPost } from "@rimelight/ui/components/post/RLPost.tsx";
-import { content, type PublicEntry, type PublicTerm } from "@rimelight/cms/solid";
+import { content, type PublicEntry, type PublicTerm } from "#content/client";
 
 /** Cover image of a post: a media value (`{ src }`) or a plain URL. Anything else has none. */
 function coverImage(value: unknown): string | { src: string } | undefined {
@@ -14,7 +14,7 @@ function coverImage(value: unknown): string | { src: string } | undefined {
 }
 
 /**
- * Published blog posts, newest first, filterable by category. Categories are CMS taxonomy
+ * Published blog posts, newest first, filterable by category. Categories are taxonomy
  * terms (managed in the dashboard under Taxonomies → category, or via MCP) — nothing is
  * hardcoded here. The active filter lives in the URL (`?category=engineering`) so it's linkable.
  */

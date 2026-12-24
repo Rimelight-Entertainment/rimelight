@@ -3,6 +3,9 @@
  * Kept apart from the routes so tests can load them without the Workers runtime.
  */
 import { UUID, type Row } from "#space/canvas-access.ts";
+import { collectionColor, entryHref, resolveLabel } from "#content/labels.ts";
+import { richTextToPlain } from "#content/richtext.ts";
+import { textKind } from "./collab/registry.ts";
 import { type ContentBlock, filterBlocks } from "./content-access.ts";
 
 /* ---------- types ---------- */
@@ -12,7 +15,7 @@ type Localized = Record<string, string>;
 /** A taxonomy term as an entry carries it: the taxonomy, its slug and its label. */
 export type PublicTermRef = { taxonomy: string; slug: string; label: Localized | string };
 
-/** An entry as the website reads it (the CMS PublicEntry, mentions filled). */
+/** An entry as the website reads it (mentions filled). */
 export type PublicEntry = {
   id: string;
   collection: string;
@@ -78,22 +81,14 @@ export function isoOrNull(value: unknown): string | null {
   return Number.isNaN(date.getTime()) ? null : date.toISOString();
 }
 
-/** The label in `locale`, then `en`, then the first value present (the CMS resolveLabel). */
-export function resolveLabel(label: unknown, locale = "en"): string {
-  if (!label) return "";
-  if (typeof label === "string") return label;
-  const map = label as Record<string, string>;
-  return map[locale] ?? map["en"] ?? Object.values(map)[0] ?? "";
-}
-
-/** The CMS delivery Cache-Control value for `seconds`. */
+/** The shared Cache-Control value for `seconds`. */
 export function cacheControl(seconds = 60): string {
   return `public, max-age=${seconds}, s-maxage=${seconds * 5}, stale-while-revalidate=86400`;
 }
 
 /**
- * The roles a website reader's role-restricted blocks are checked against (owner, 2026-11-23: shown when signed in,
- * as the CMS did). Anonymous: none. Signed in: the session's roles, or `member` when it has none.
+ * The roles a website reader's role-restricted blocks are checked against (owner, 2026-11-23: shown when
+ * signed in). Anonymous: none. Signed in: the session's roles, or `member` when it has none.
  */
 export function readerRolesFor(session: { roles?: unknown } | null): string[] {
   if (!session) return [];
@@ -142,7 +137,7 @@ export function entryFromRow(
   };
 }
 
-/** A taxonomy term row (with its Public published count) as the CMS term shape. */
+/** A taxonomy term row (with its Public published count). */
 export function termView(row: Row) {
   const label = row["label"] as Localized | string;
   const count = Number(row["count"] ?? 0);
@@ -162,7 +157,7 @@ export function termView(row: Row) {
   };
 }
 
-/** A byline row as the CMS byline shape (camelCase, as drizzle returns it). */
+/** A byline row in camelCase. */
 export function bylineView(row: Row) {
   return {
     id: String(row["id"]),
@@ -180,46 +175,6 @@ export function bylineView(row: Row) {
     updatedAt: isoOrNull(row["updated_at"]),
     deletedAt: isoOrNull(row["deleted_at"]),
   };
-}
-
-/** The href of an entry from a collection's `routable` pattern (the CMS entryUrl; a non-string pattern gives the default). */
-export function entryHref(pattern: unknown, entry: { slug: string; collection: string }): string {
-  if (typeof pattern !== "string") return `/${entry.collection}/${entry.slug}`;
-  return pattern.replace("{slug}", entry.slug).replace("{collection}", entry.collection);
-}
-
-const PALETTE = [
-  "#e5484d",
-  "#f76b15",
-  "#ffb224",
-  "#46a758",
-  "#12a594",
-  "#0090ff",
-  "#3e63dd",
-  "#8e4ec6",
-  "#d6409f",
-  "#a18072",
-  "#00a2c7",
-  "#978365",
-] as const;
-
-/** FNV-1a, as the CMS collection colour hash. */
-function hash(text: string): number {
-  let h = 0x811c9dc5;
-  for (let i = 0; i < text.length; i++) {
-    h ^= text.charCodeAt(i);
-    h = Math.imul(h, 0x01000193);
-  }
-  return h >>> 0;
-}
-
-/**
- * The colour of a collection: its explicit colour, or a palette colour derived from the slug.
- * UNSURE: copied from packages/cms/src/core/collections/color.ts (the palette and hash must stay identical to it).
- */
-export function collectionColor(slug: string, explicit?: string | null): string {
-  if (explicit) return explicit;
-  return PALETTE[hash(slug || "page") % PALETTE.length]!;
 }
 
 const isMention = (v: unknown): v is MentionNode =>
@@ -254,7 +209,7 @@ export function mentionIds(entries: { blocks: unknown[]; properties: unknown }[]
 }
 
 /**
- * Fills every mention in the entries from its target (the CMS resolveMentions). A Public, published target gets its
+ * Fills every mention in the entries from its target. A Public, published target gets its
  * current title and slug and an href; any other target keeps its stored slug and title and gets no href. The colour
  * is the collection's colour, derived from the slug when the collection has none.
  */
@@ -275,7 +230,7 @@ export function fillMentions<
     const { href: _href, color: _color, ...stored } = m;
     let slug = m.slug;
     let title = m.title;
-    // UNSURE: the CMS fills title and slug from every target, Internal ones too. This keeps an Internal page's title
+    // This keeps an Internal page's title
     // and slug out of public output; the stored snapshot (already in the content) is what remains.
     if (target?.public) {
       slug = target.slug.replace(/^\/+/, "");
@@ -297,4 +252,33 @@ export function fillMentions<
     blocks: rewriteMentions(item.blocks, fill) as ContentBlock[],
     properties: rewriteMentions(item.properties, fill) as Record<string, unknown>,
   }));
+}
+
+/** The text of a string, of rich text, or of every language of a per-language map of them. */
+function plainText(value: unknown): string[] {
+  if (typeof value === "string") return [value];
+  if (Array.isArray(value)) return [richTextToPlain(value)];
+  if (value && typeof value === "object") return Object.values(value).flatMap(plainText);
+  return [];
+}
+
+/** Longest text kept for one page's search row. */
+const SEARCH_TEXT_MAX = 100_000;
+
+/**
+ * The searchable text of a page: its description and the text of its blocks, in every language. Only what an anonymous
+ * reader sees is included, because search results show snippets of it.
+ */
+export function pageSearchText(description: unknown, content: unknown): string {
+  const out = plainText(description);
+  const walk = (blocks: ContentBlock[]) => {
+    for (const block of blocks) {
+      for (const [prop, value] of Object.entries(objectOf(block["props"]))) {
+        if (textKind(String(block["type"]), prop)) out.push(...plainText(value));
+      }
+      if (Array.isArray(block.children)) walk(block.children);
+    }
+  };
+  walk(filterBlocks(arrayOf(objectOf(content)["blocks"]) as ContentBlock[], [], "public"));
+  return out.filter(Boolean).join("\n").slice(0, SEARCH_TEXT_MAX);
 }

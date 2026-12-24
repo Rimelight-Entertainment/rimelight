@@ -1,13 +1,13 @@
 import { type Component, Show, createMemo } from "solid-js";
 import { getCurrentLocale } from "@rimelight/i18n";
-import { content, type PublicEntry } from "@rimelight/cms/solid";
-import { DocBlocks } from "./DocBlocks";
+import { content, type PublicEntry } from "#content/client";
+import { BlockList } from "#content/BlockRenderer";
 import { componentSlug, findComponent, loadDocsBundle, type DocsBundle } from "#docs/bundle";
 import { defaultComponentBlocks } from "#docs/references";
 
 /**
  * The page of a component: header, examples, API, anatomy, accessibility and guidance, from the
- * design docs bundle. It exists for every component in the bundle with no CMS entry. A CMS entry at
+ * design docs bundle. It exists for every component in the bundle with no docs page. A docs page at
  * `docs/components/<name>`, when there is one, adds its prose above those blocks; it never holds the
  * component's data.
  */
@@ -39,9 +39,9 @@ export const ComponentDocPage: Component<{ name: string }> = (props) => {
         {(component) => (
           <article class="mx-auto max-w-4xl py-8">
             <Show when={prose()?.blocks?.length}>
-              <DocBlocks blocks={prose()?.blocks ?? []} locale={getCurrentLocale()} />
+              <BlockList blocks={prose()?.blocks ?? []} locale={getCurrentLocale()} />
             </Show>
-            <DocBlocks
+            <BlockList
               blocks={defaultComponentBlocks(component().name)}
               locale={getCurrentLocale()}
             />

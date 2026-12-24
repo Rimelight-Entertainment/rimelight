@@ -70,7 +70,6 @@ rimelight/
 ├── apps/
 │   └── rimelight.com/           # Company website & UE5 game client API
 ├── packages/
-│   ├── cms/                     # @rimelight/cms — content delivery & block registry
 │   ├── config/                  # @rimelight/config — shared strict TypeScript configs
 │   ├── design/                  # @rimelight/design — design tokens & multi-target generator
 │   ├── i18n/                    # @rimelight/i18n — typed translations & chunk loading
@@ -84,7 +83,7 @@ rimelight/
 ```
 
 - **Web Apps:** `apps/rimelight.com` (company site, docs, store, franchise hub, and game API).
-- **Core Packages:** Content delivery (`@rimelight/cms`), design tokens (`@rimelight/design`), internationalization (`@rimelight/i18n`), edge security (`@rimelight/security`), SEO metadata (`@rimelight/seo`), UI components (`@rimelight/ui`), and shared TypeScript configuration (`@rimelight/config`).
+- **Core Packages:** Design tokens (`@rimelight/design`), internationalization (`@rimelight/i18n`), edge security (`@rimelight/security`), SEO metadata (`@rimelight/seo`), UI components (`@rimelight/ui`), and shared TypeScript configuration (`@rimelight/config`).
 - **Game Backend API:** Headless Auth0 ROPC authentication and title settings persistence for Unreal Engine 5 clients (including _Grand Tale_).
 -
 
