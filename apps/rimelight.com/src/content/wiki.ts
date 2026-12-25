@@ -73,7 +73,13 @@ export interface WikiChange {
   kind: "new" | "changed" | "retired" | "returned";
   /** Whether a text or picture is another one. */
   text: boolean;
-  facts: [label: string, before: string | null, after: string | null][];
+  /** With whether the number got better or worse for players, when the type says which way is better. */
+  facts: [
+    label: string,
+    before: string | null,
+    after: string | null,
+    verdict?: "better" | "worse",
+  ][];
 }
 export type WikiNotes = Omit<WikiRelease, "records"> & {
   changes: ({ id: string; type: string; address: string } & Record<string, WikiChange | string>)[];

@@ -146,6 +146,8 @@
       "first-release": "A primeira versão da wiki.",
       "no-suggestions": "Você ainda não sugeriu nada.",
       "change": {
+        "buff": "Melhorou",
+        "nerf": "Piorou",
         "new": "Novo",
         "changed": "Alterado",
         "retired": "Removido do jogo",

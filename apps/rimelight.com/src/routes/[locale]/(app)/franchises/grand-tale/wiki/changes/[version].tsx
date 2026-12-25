@@ -88,11 +88,20 @@ export const WikiNotesPage: Component = () => {
                       </h3>
                       <ul class="mt-1 list-disc pl-5 text-default">
                         <For each={row.change.facts}>
-                          {([label, before, after]) => (
+                          {([label, before, after, verdict]) => (
                             <li class="whitespace-pre-line">
                               {label}: <del class="text-muted">{before ?? "–"}</del>
                               {" → "}
                               {after ?? "–"}
+                              <Show when={verdict}>
+                                <span
+                                  class={`ml-2 text-sm ${verdict === "better" ? "text-success-500" : "text-error-500"}`}
+                                >
+                                  {verdict === "better"
+                                    ? t("page.wiki.change.buff")
+                                    : t("page.wiki.change.nerf")}
+                                </span>
+                              </Show>
                             </li>
                           )}
                         </For>

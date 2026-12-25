@@ -146,6 +146,8 @@
       "first-release": "The first version on the wiki.",
       "no-suggestions": "You haven't suggested anything yet.",
       "change": {
+        "buff": "Buff",
+        "nerf": "Nerf",
         "new": "New",
         "changed": "Changed",
         "retired": "Removed from the game",
