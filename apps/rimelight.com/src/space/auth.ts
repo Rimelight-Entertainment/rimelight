@@ -73,7 +73,7 @@ function b64urlDecode(text: string): Uint8Array {
   return out;
 }
 
-function randomToken(): string {
+export function randomToken(): string {
   return b64url(crypto.getRandomValues(new Uint8Array(32)));
 }
 
@@ -86,7 +86,7 @@ function formEncode(pairs: [string, string][]): string {
   return pairs.map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v)}`).join("&");
 }
 
-function appendQuery(base: string, pairs: [string, string][]): string {
+export function appendQuery(base: string, pairs: [string, string][]): string {
   const separator = base.includes("?") ? "&" : "?";
   return `${base}${separator}${formEncode(pairs)}`;
 }
@@ -158,11 +158,11 @@ function isAllowedRedirect(uri: string, s: Settings): boolean {
   return s.webAppOrigins.some((o) => uri === o || uri.startsWith(`${o}/`));
 }
 
-function isS256Challenge(value: string): boolean {
+export function isS256Challenge(value: string): boolean {
   return value.length === 43 && /^[A-Za-z0-9_-]+$/.test(value);
 }
 
-async function verifyPkce(verifier: string, challenge: string): Promise<boolean> {
+export async function verifyPkce(verifier: string, challenge: string): Promise<boolean> {
   if (!(verifier.length >= 43 && verifier.length <= 128 && /^[A-Za-z0-9\-._~]+$/.test(verifier))) {
     return false;
   }
@@ -241,7 +241,7 @@ async function audit(
   });
 }
 
-const htmlError = (status: number, message: string) =>
+export const htmlError = (status: number, message: string) =>
   new Response(`<!doctype html><meta charset="utf-8"><p>${message}</p>`, {
     status,
     headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" },

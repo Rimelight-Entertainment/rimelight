@@ -92,11 +92,11 @@ export function typeFacts(body: string, id: string): TypeFacts | null {
  * What someone may do besides reading, which every employee may: change drafts, upload types and choose ids, approve
  * candidates, make, test, publish and restore releases, and see what is limited to roles they don't have.
  */
-export type Right = "edit" | "types" | "approve" | "release" | "all";
+export type Right = "edit" | "types" | "approve" | "release" | "moderate" | "all";
 export type Rights = ReadonlySet<Right>;
 
 const ROLE_RIGHTS: Record<string, readonly Right[]> = {
-  admin: ["edit", "types", "approve", "release", "all"],
+  admin: ["edit", "types", "approve", "release", "moderate", "all"],
   game_editor: ["edit"],
   game_schema_editor: ["edit", "types"],
   game_reviewer: ["approve"],

@@ -320,6 +320,19 @@
           }
         }
       }
+    },
+    "build": {
+      "title": "Shared deck",
+      "by": "by",
+      "former-player": "a former player",
+      "made-for": "Made for version",
+      "hero": "Hero",
+      "cards": "Cards",
+      "notes": "Notes",
+      "open": "To open it in Rimelight Companion, copy this page's link and paste it under My decks.",
+      "copy": "Copy the link",
+      "copied": "Copied",
+      "not-found": "This deck doesn't exist, or its owner doesn't share it any more."
     }
   },
   "app": {

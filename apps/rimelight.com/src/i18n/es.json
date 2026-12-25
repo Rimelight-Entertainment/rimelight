@@ -320,6 +320,19 @@
           }
         }
       }
+    },
+    "build": {
+      "title": "Mazo compartido",
+      "by": "de",
+      "former-player": "un antiguo jugador",
+      "made-for": "Hecho para la versión",
+      "hero": "Héroe",
+      "cards": "Cartas",
+      "notes": "Notas",
+      "open": "Para abrirlo en Rimelight Companion, copia el enlace de esta página y pégalo en Mis mazos.",
+      "copy": "Copiar el enlace",
+      "copied": "Copiado",
+      "not-found": "Este mazo no existe, o su dueño ya no lo comparte."
     }
   },
   "app": {

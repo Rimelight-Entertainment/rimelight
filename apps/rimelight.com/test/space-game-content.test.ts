@@ -86,7 +86,7 @@ describe("game content", () => {
     expect(rights("game_schema_editor")).toEqual(["edit", "types"]);
     expect(rights("game_reviewer", "release_manager")).toEqual(["approve", "release"]);
     expect(rights("game_see_all")).toEqual(["all"]);
-    expect(rights("admin")).toEqual(["all", "approve", "edit", "release", "types"]);
+    expect(rights("admin")).toEqual(["all", "approve", "edit", "moderate", "release", "types"]);
   });
 
   describe("role limits", () => {

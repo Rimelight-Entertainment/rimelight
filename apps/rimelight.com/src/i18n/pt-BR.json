@@ -320,6 +320,19 @@
           }
         }
       }
+    },
+    "build": {
+      "title": "Baralho compartilhado",
+      "by": "de",
+      "former-player": "um ex-jogador",
+      "made-for": "Feito para a versão",
+      "hero": "Herói",
+      "cards": "Cartas",
+      "notes": "Anotações",
+      "open": "Para abrir no Rimelight Companion, copie o link desta página e cole em Meus baralhos.",
+      "copy": "Copiar o link",
+      "copied": "Copiado",
+      "not-found": "Este baralho não existe, ou quem o fez não o compartilha mais."
     }
   },
   "app": {

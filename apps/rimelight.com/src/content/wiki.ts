@@ -152,6 +152,22 @@ export const wiki = {
     (await read<{ results: WikiHit[] }>("/search", { q, language }))?.results ?? [],
 };
 
+/** A deck that a player shared, with the names of its cards. */
+export interface SharedBuild {
+  address: string;
+  name: string;
+  /** Null for a player who left. */
+  author: string | null;
+  hero: string | null;
+  cards: Record<string, number>;
+  notes: string;
+  version: string;
+  visibility: "everyone" | "link" | "me";
+  pages: { id: string; name: string; address: string; label: string }[];
+}
+export const sharedBuild = (address: string, language: string): Promise<SharedBuild | null> =>
+  read<SharedBuild>(`/builds/${encodeURIComponent(address)}`, { language });
+
 /** What the signed-in player suggested, or the code of what went wrong. Only in the browser, which has the session. */
 export async function mySuggestions(): Promise<WikiSuggestion[] | string> {
   const answer = await fetch(`${BASE}/suggestions`).catch(() => null);
