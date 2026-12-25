@@ -1,0 +1,143 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "97fb9d73-1ea0-4a67-89a0-c26e553df49d",
+  "prevIds": ["690c196f-ab1c-4a73-8944-14c2afc0e893"],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "player_pictures"],
+      "writes": [
+        "s|tbl|public.player_pictures",
+        "n|tbl|public.player_pictures",
+        "e|tbl|public.player_pictures",
+        "n|rel|public.player_pictures",
+        "n|type|public.player_pictures",
+        "n|rel|public.player_pictures_pkey"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "player_pictures"],
+      "writes": [
+        "s|fk|public.player_pictures.player_pictures_user_id_users_id_fkey",
+        "n|fk|public.player_pictures.player_pictures_user_id_users_id_fkey",
+        "e|fk|public.player_pictures.player_pictures_user_id_users_id_fkey",
+        "n|con|public.player_pictures.player_pictures_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.player_pictures",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.player_pictures.user_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "player_pictures",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "player_pictures",
+        "name": "hash",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "player_pictures",
+        "name": "user_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "player_pictures",
+        "name": "type",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "player_pictures",
+        "name": "sent_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "player_pictures",
+        "name": "player_pictures_user_id_users_id_fkey",
+        "nameExplicit": false,
+        "columns": ["user_id"],
+        "schemaTo": "public",
+        "tableTo": "users",
+        "columnsTo": ["id"],
+        "onUpdate": "NO ACTION",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "player_pictures",
+        "name": "player_pictures_pkey",
+        "columns": ["hash"],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    }
+  ]
+}

@@ -64,13 +64,13 @@ export const playerBuilds = pgTable(
   {
     id: uuid("id").defaultRandom().notNull().primaryKey(),
     title: text("title").notNull(),
-    /** What it is: `deck`. */
+    /** What it is: `deck` or `guide`. */
     kind: text("kind").notNull(),
     /** The short part of its link. */
     address: text("address").notNull().unique("player_builds_address_key"),
     ownerId: uuid("owner_id").references(() => users.id, { onDelete: "set null" }),
     name: text("name").notNull(),
-    /** The choices and the notes. */
+    /** A deck's choices and notes, or a guide's Tale, summary and blocks. */
     body: jsonb("body").$type<Record<string, unknown>>().notNull(),
     tags: text("tags").array().default([]).notNull(),
     /** The release it was made for. */
@@ -96,6 +96,15 @@ export const playerBuilds = pgTable(
     index("player_builds_owner_idx").on(t.ownerId, t.createdAt),
   ],
 );
+
+/** The pictures in guides, by the hash of their bytes, which are in the private bucket. One that no guide uses is deleted. */
+export const playerPictures = pgTable("player_pictures", {
+  hash: text("hash").notNull().primaryKey(),
+  /** Who sent it last. */
+  userId: uuid("user_id").references(() => users.id, { onDelete: "set null" }),
+  type: text("type").notNull(),
+  sentAt: day("sent_at").defaultNow().notNull(),
+});
 
 /** One table for both marks a player can put on a build. `mark` is vote or follow. */
 export const playerBuildMarks = pgTable(

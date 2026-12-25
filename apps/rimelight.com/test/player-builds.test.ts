@@ -3,8 +3,11 @@ import {
   ADDRESS,
   isAppAddress,
   isPlayerName,
+  mentionsOf,
   newAddress,
+  plainGuide,
   readBuild,
+  readGuide,
 } from "../src/space/player-builds-logic.ts";
 
 const HERO = "11111111-1111-4111-8111-111111111111";
@@ -49,6 +52,67 @@ describe("player builds", () => {
       [{ visibility: "friends" }, /visibility/],
     ] as const) {
       expect(readBuild(deck(wrong))).toMatch(says);
+    }
+  });
+
+  const PICTURE = "ab".repeat(32);
+  const guide = (more: Record<string, unknown> = {}) => ({
+    name: "First hour",
+    tale: "grand-crusade",
+    summary: " What to do\n first ",
+    tags: ["beginner"],
+    version: "1.2.0",
+    visibility: "everyone",
+    blocks: [
+      { type: "heading", text: "Start\nhere", more: 1 },
+      { type: "text", text: `Get **[[${CARD}]]**.\r\n\u202eThen [[${CARD}]] and [[x]].` },
+      { type: "list", items: ["One ", `Two [[${HERO}]]`] },
+      { type: "picture", picture: PICTURE },
+      { type: "video", video: "abcdefghi_-", text: "The boss" },
+      { type: "deck", address: "bcdfghjk" },
+    ],
+    ...more,
+  });
+
+  it("reads a guide and keeps only what a block has", () => {
+    const read = readGuide(guide());
+    if (typeof read === "string") throw new Error(read);
+    expect(read.body).toEqual({
+      tale: "grand-crusade",
+      summary: "What to do first",
+      blocks: [
+        { type: "heading", text: "Start here" },
+        { type: "text", text: `Get **[[${CARD}]]**.\nThen [[${CARD}]] and [[x]].` },
+        { type: "list", numbered: false, items: ["One", `Two [[${HERO}]]`] },
+        { type: "picture", picture: PICTURE, text: "" },
+        { type: "video", video: "abcdefghi_-", text: "The boss" },
+        { type: "deck", address: "bcdfghjk" },
+      ],
+    });
+    expect(mentionsOf(read.body.blocks)).toEqual([CARD, HERO]);
+    expect(plainGuide("About", read.body.blocks)).toMatch(/^About\n\nStart here\n\nGet/);
+  });
+
+  it("refuses what isn't a guide", () => {
+    for (const [wrong, says] of [
+      [{ tale: "home" }, /tale/],
+      [{ summary: " " }, /summary/],
+      [{ summary: "x".repeat(201) }, /summary/],
+      [{ tags: [] }, /tags/],
+      [{ tags: ["beginner", "gold"] }, /tags/],
+      [{ tags: ["fast"] }, /tags/],
+      [{ blocks: [] }, /blocks/],
+      [{ blocks: [null] }, /blocks/],
+      [{ blocks: [{ type: "html", text: "x" }] }, /blocks/],
+      [{ blocks: [{ type: "text", text: " " }] }, /blocks/],
+      [{ blocks: [{ type: "list", items: ["a", ""] }] }, /blocks/],
+      [{ blocks: [{ type: "video", video: "https://evil.example" }] }, /blocks/],
+      [{ blocks: [{ type: "picture", picture: "../x" }] }, /blocks/],
+      [{ blocks: [{ type: "text", text: "x".repeat(40_001) }] }, /blocks/],
+      [{ blocks: Array(31).fill({ type: "picture", picture: PICTURE }) }, /pictures/],
+      [{ blocks: Array(301).fill({ type: "text", text: "x" }) }, /many/],
+    ] as const) {
+      expect(readGuide(guide(wrong))).toMatch(says);
     }
   });
 
