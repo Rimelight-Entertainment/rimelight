@@ -104,6 +104,21 @@ export function createAuthorizeUrl(options: {
   return url.toString();
 }
 
+/**
+ * Where to go after signing in: a page of this website. Anything else gives the home page, so a link to our login can't send a
+ * visitor on to another site.
+ */
+export function localPath(value: string): string {
+  const home = "http://localhost";
+  try {
+    const url = new URL(value, home);
+    const path = `${url.pathname}${url.search}${url.hash}`;
+    return url.origin === home && !path.startsWith("//") ? path : "/";
+  } catch {
+    return "/";
+  }
+}
+
 export function createLogoutUrl(options: { domain: string; clientId: string; returnTo: string }) {
   const url = new URL(`https://${cleanDomain(options.domain)}/v2/logout`);
   url.searchParams.set("client_id", options.clientId);

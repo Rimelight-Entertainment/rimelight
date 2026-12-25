@@ -6,6 +6,7 @@
  *   POST /player/exchange   { code, code_verifier } gives the app its token
  *   POST /player/signout
  *   GET  /player/me
+ *   DELETE /player/me       { builds } deletes the account. builds: "delete", or "keep" for what others can see
  *   PUT  /player/profile    { name, about }
  */
 import { type Context, Hono } from "hono";
@@ -183,6 +184,35 @@ player.post("/player/signout", (c) =>
 );
 
 player.get("/player/me", (c) => asPlayer(c, async (_, who) => shown(who)));
+
+const PROGRESS = [
+  "title_heroes",
+  "title_proficiencies",
+  "title_estate_facilities",
+  "title_estate_research_completions",
+  "title_estate_expeditions",
+];
+
+/**
+ * Everything of the account goes, the heroes and the progress in the game too. What the player shared can stay, by a "Former
+ * player". The login itself is Auth0's: signing in with it again makes a new, empty account.
+ */
+player.delete("/player/me", (c) =>
+  asPlayer(c, async (sql, who) => {
+    const { builds } = await jsonBody(c);
+    if (builds !== "delete" && builds !== "keep") return invalid("builds: delete or keep");
+    await sql.begin(async (tx) => {
+      await tx`DELETE FROM player_builds WHERE owner_id = ${who.id}::text::uuid
+        AND (${builds} = 'delete' OR visibility = 'me' OR removed_at IS NOT NULL)`;
+      // These don't go with the account by themselves.
+      for (const table of PROGRESS) {
+        await tx`DELETE FROM ${tx(table)} WHERE user_id = ${who.id}::text::uuid`;
+      }
+      await tx`DELETE FROM users WHERE id = ${who.id}::text::uuid`;
+    });
+    return { ok: true };
+  }),
+);
 
 player.put("/player/profile", (c) =>
   asPlayer(c, async (sql, who) => {

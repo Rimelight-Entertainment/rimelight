@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from "vite-plus/test";
 
 vi.mock("#db", () => ({ getDb: () => ({}) }));
 
+const { localPath } = await import("../src/auth/auth0");
 const {
   headlessLoginSchema,
   refreshTokenSchema,
@@ -48,5 +49,20 @@ describe("auth route schemas", () => {
       env as any,
     );
     expect(refreshRes.status).toBe(400);
+  });
+
+  it("goes back only to a page of this website", () => {
+    expect(localPath("/v1/player/login?state=a&b=c#d")).toBe("/v1/player/login?state=a&b=c#d");
+    for (const value of [
+      "https://evil.example/",
+      "//evil.example",
+      "/\\evil.example",
+      "/\t/evil.example",
+      "/.//evil.example",
+      "javascript:alert(1)",
+      "http://",
+    ]) {
+      expect(localPath(value), value).toBe("/");
+    }
   });
 });

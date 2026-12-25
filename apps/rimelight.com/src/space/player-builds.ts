@@ -12,7 +12,7 @@
  *   GET  /game/:title/authors/:name
  *   PUT, DELETE /game/:title/authors/:name/follow, /block
  * Staff:
- *   GET  /game-content/:title/reports
+ *   GET  /game-content/:title/builds        ?view=&q=   view: reported, everyone, featured or removed
  *   POST /game-content/:title/builds/:address/decide    { action, reason, block }
  */
 import { type Context, Hono } from "hono";
@@ -326,16 +326,48 @@ for (const mark of ["follow", "block"]) {
 
 /* ---------- Staff ---------- */
 
-/** What players reported and nobody has decided, the most reported first. */
-builds.get("/game-content/:title/reports", (c) =>
-  handle(c, "moderate", async ({ sql, title }) => ({
-    builds: await sql`SELECT b.address, b.kind, b.name, b.body->>'notes' AS notes, p.name AS author,
-        b.featured_at IS NOT NULL AS featured, p.blocked_at IS NOT NULL AS blocked, MIN(r.created_at) AS since,
-        jsonb_agg(jsonb_build_object('kind', r.kind, 'text', r.text) ORDER BY r.created_at) AS reports
-      FROM player_reports r JOIN player_builds b ON b.id = r.build_id LEFT JOIN player_profiles p ON p.user_id = b.owner_id
-      WHERE b.title = ${title} AND r.decided_at IS NULL
-      GROUP BY b.id, p.user_id ORDER BY COUNT(*) DESC, since LIMIT 100`,
-  })),
+const VIEWS = ["reported", "everyone", "featured", "removed"];
+
+/**
+ * The builds for the moderators. `reported` has those with reports that nobody has decided, the most reported first. A search
+ * finds a name, an author or an address.
+ */
+builds.get("/game-content/:title/builds", (c) =>
+  handle(c, "moderate", async ({ sql, title }) => {
+    const view = c.req.query("view") ?? "reported";
+    if (!VIEWS.includes(view)) return invalid("view: unknown");
+    const words = oneLine(c.req.query("q") ?? "").slice(0, 60);
+    const pattern = `%${words.replace(/[\\%_]/g, "\\$&")}%`;
+    const rows =
+      await sql`SELECT b.address, b.name, b.body->>'notes' AS notes, b.version, b.visibility, b.updated_at,
+        b.featured_at IS NOT NULL AS featured, b.removed_reason, p.name AS author, p.about,
+        p.blocked_at IS NOT NULL AS blocked, r.reports
+      FROM player_builds b LEFT JOIN player_profiles p ON p.user_id = b.owner_id
+      CROSS JOIN LATERAL (SELECT COUNT(*)::int AS count, MIN(r.created_at) AS since,
+          COALESCE(jsonb_agg(jsonb_build_object('kind', r.kind, 'text', r.text) ORDER BY r.created_at), '[]') AS reports
+        FROM player_reports r WHERE r.build_id = b.id AND r.decided_at IS NULL) r
+      WHERE b.title = ${title}
+        AND CASE ${view}
+          WHEN 'reported' THEN r.count > 0
+          WHEN 'featured' THEN b.featured_at IS NOT NULL
+          WHEN 'removed' THEN b.removed_at IS NOT NULL
+          ELSE b.visibility = 'everyone' AND b.removed_at IS NULL END
+        AND (${words} = '' OR b.name ILIKE ${pattern} OR p.name ILIKE ${pattern} OR b.address = lower(${words}))
+      ORDER BY CASE WHEN ${view} = 'reported' THEN r.count END DESC,
+        CASE WHEN ${view} = 'reported' THEN r.since END, b.updated_at DESC
+      LIMIT 200`;
+    const counts =
+      await sql`SELECT COUNT(DISTINCT r.build_id)::int AS reported FROM player_reports r
+      JOIN player_builds b ON b.id = r.build_id WHERE b.title = ${title} AND r.decided_at IS NULL`;
+    return {
+      reported: counts[0]!["reported"],
+      builds: rows.map(({ about, blocked, ...build }) => ({
+        ...build,
+        about: about ?? "",
+        blocked: blocked === true,
+      })),
+    };
+  }),
 );
 
 const ACTIONS = ["keep", "remove", "restore", "feature", "unfeature"];

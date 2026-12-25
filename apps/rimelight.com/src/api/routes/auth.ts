@@ -8,6 +8,7 @@ import {
   createLogoutUrl,
   exchangeCode,
   getAuth0Config,
+  localPath,
   loginWithPassword,
   mapClaimsToSession,
   refreshAccessToken,
@@ -221,7 +222,7 @@ api.get("/callback", async (c) => {
     try {
       const parsed = oauthStateSchema(JSON.parse(atob(stateParam)));
       if (!(parsed instanceof type.errors) && parsed.returnTo) {
-        returnTo = parsed.returnTo;
+        returnTo = localPath(parsed.returnTo);
       }
     } catch {}
   }
