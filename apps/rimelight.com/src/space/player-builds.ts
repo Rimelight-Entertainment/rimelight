@@ -55,7 +55,9 @@ const columns = (sql: Sql, me: string | null) => sql`
 const source = (sql: Sql) => sql`
   player_builds b LEFT JOIN player_profiles p ON p.user_id = b.owner_id
   LEFT JOIN player_builds o ON o.id = b.original_id AND o.visibility <> 'me' AND o.removed_at IS NULL`;
-const open = (sql: Sql) => sql`b.visibility = 'everyone' AND b.removed_at IS NULL`;
+/** Not removed, and not from an account that can't be used. A build whose author left has no owner, and stays. */
+const standing = (sql: Sql) => sql`b.removed_at IS NULL AND NOT EXISTS (SELECT 1 FROM users u
+  WHERE u.id = b.owner_id AND (u.banned OR u.deleted_at IS NOT NULL))`;
 
 type Row = Record<string, unknown>;
 
@@ -68,7 +70,7 @@ async function buildAt(sql: Sql, title: string, c: Context, me: string | null): 
       ${columns(sql, me)}
     FROM ${source(sql)}
     WHERE b.title = ${title} AND b.address = ${address}
-      AND (b.owner_id = ${me}::text::uuid OR (b.visibility <> 'me' AND b.removed_at IS NULL))`;
+      AND (b.owner_id = ${me}::text::uuid OR (b.visibility <> 'me' AND ${standing(sql)}))`;
   return rows[0] ?? noBuild();
 }
 
@@ -113,7 +115,7 @@ builds.get("/game/:title/builds", (c) =>
     const pattern = words === null ? null : `%${words.replace(/[\\%_]/g, "\\$&")}%`;
     const rows = await sql`SELECT * FROM (
         SELECT ${columns(sql, me)} FROM ${source(sql)}
-        WHERE b.title = ${title} AND ${open(sql)}
+        WHERE b.title = ${title} AND b.visibility = 'everyone' AND ${standing(sql)}
           AND (${asked("kind")}::text IS NULL OR b.kind = ${asked("kind")})
           AND (${asked("hero")}::text IS NULL OR b.body->>'hero' = ${asked("hero")})
           AND (${asked("tag")}::text IS NULL OR ${asked("tag")} = ANY (b.tags))
@@ -172,7 +174,7 @@ builds.get("/game/:title/mine", (c) =>
       await sql`SELECT b.body->>'notes' AS notes, ${columns(sql, me.id)} FROM ${source(sql)}
       WHERE b.title = ${title} AND b.owner_id = ${me.id}::text::uuid ORDER BY b.updated_at DESC LIMIT 500`;
     const following = await sql`SELECT ${columns(sql, me.id)} FROM ${source(sql)}
-      WHERE b.title = ${title} AND b.visibility <> 'me' AND b.removed_at IS NULL
+      WHERE b.title = ${title} AND b.visibility <> 'me' AND ${standing(sql)}
         AND (EXISTS (SELECT 1 FROM player_build_marks m
             WHERE m.build_id = b.id AND m.mark = 'follow' AND m.user_id = ${me.id}::text::uuid)
           OR (b.visibility = 'everyone' AND EXISTS (SELECT 1 FROM player_author_marks a
