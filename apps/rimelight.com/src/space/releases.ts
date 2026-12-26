@@ -25,10 +25,11 @@ releases.get("/releases/:os/:name", (c) =>
   serveRelease(c, R2_PREFIX, c.req.param("os"), c.req.param("name")),
 );
 
-// The other apps' feeds (Media, Personal): each app has its own folder in the same bucket, so an app never reads another's releases.
+// The other apps' feeds (Media, Personal, Companion): each app has its own folder in the same bucket, so an app never reads another's releases.
 const APP_PREFIXES: Record<string, string> = {
   media: "media/releases/",
   personal: "personal/releases/",
+  companion: "companion/releases/",
 };
 releases.get("/apps/:app/releases/:os/:name", (c) => {
   const prefix = APP_PREFIXES[c.req.param("app")];

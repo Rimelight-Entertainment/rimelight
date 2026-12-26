@@ -15,10 +15,6 @@ import {
   replaceContent,
 } from "../src/space/content/collab/index.ts";
 
-// content-mcp.ts loads the database and the Worker bindings through its imports. The pure parts tested here need
-// neither, so the Worker module is replaced with a stub.
-// UNSURE: vitest may need an alias for "cloudflare:workers" instead of this mock if it cannot resolve the scheme.
-
 const fixturesDir = `${resolve(dirname(fileURLToPath(import.meta.url)), "fixtures/content")}/`;
 const fixture = (name: string) => JSON.parse(readFileSync(`${fixturesDir}${name}`, "utf8"));
 
@@ -53,17 +49,28 @@ const table: McpTool[] = [
   },
 ];
 
+const server = { name: "test", title: "Test", version: "1", instructions: "Be kind." };
+
 describe("MCP protocol", () => {
   it("answers initialize with the protocol version and tools capability", async () => {
-    const reply = await dispatchMcp({ jsonrpc: "2.0", id: 1, method: "initialize" }, table, ctx);
+    const reply = await dispatchMcp(
+      { jsonrpc: "2.0", id: 1, method: "initialize" },
+      table,
+      ctx,
+      server,
+    );
     expect(reply["id"]).toBe(1);
     const result = reply["result"] as Record<string, unknown>;
     expect(result["protocolVersion"]).toBe("2025-06-18");
     expect(result["capabilities"]).toEqual({ tools: {} });
+    expect(result["serverInfo"]).toEqual({ name: "test", title: "Test", version: "1" });
+    expect(result["instructions"]).toBe("Be kind.");
   });
 
   it("answers ping and notifications/initialized with an empty result", async () => {
-    expect(await dispatchMcp({ jsonrpc: "2.0", id: 2, method: "ping" }, table, ctx)).toEqual({
+    expect(
+      await dispatchMcp({ jsonrpc: "2.0", id: 2, method: "ping" }, table, ctx, server),
+    ).toEqual({
       jsonrpc: "2.0",
       id: 2,
       result: {},
@@ -72,12 +79,18 @@ describe("MCP protocol", () => {
       { jsonrpc: "2.0", method: "notifications/initialized" },
       table,
       ctx,
+      server,
     );
     expect(initialized["result"]).toEqual({});
   });
 
   it("lists the tools of the table without their run functions", async () => {
-    const reply = await dispatchMcp({ jsonrpc: "2.0", id: 3, method: "tools/list" }, table, ctx);
+    const reply = await dispatchMcp(
+      { jsonrpc: "2.0", id: 3, method: "tools/list" },
+      table,
+      ctx,
+      server,
+    );
     const tools = (reply["result"] as { tools: Array<Record<string, unknown>> }).tools;
     expect(tools.map((t) => t["name"])).toEqual(["echo", "refuse", "boom"]);
     expect(tools.every((t) => !("run" in t))).toBe(true);
@@ -93,6 +106,7 @@ describe("MCP protocol", () => {
       },
       table,
       ctx,
+      server,
     );
     const result = reply["result"] as { content: Array<{ type: string; text: string }> };
     expect(JSON.parse(result.content[0]!.text)).toEqual({ said: "hi", user: ctx.userId });
@@ -103,6 +117,7 @@ describe("MCP protocol", () => {
       { jsonrpc: "2.0", id: 5, method: "tools/call", params: { name: "refuse" } },
       table,
       ctx,
+      server,
     );
     expect(reply["result"]).toEqual({
       isError: true,
@@ -116,13 +131,14 @@ describe("MCP protocol", () => {
         { jsonrpc: "2.0", id: 6, method: "tools/call", params: { name: "boom" } },
         table,
         ctx,
+        server,
       ),
     ).rejects.toThrow("database down");
   });
 
   it("returns JSON-RPC errors for bad requests", async () => {
     const code = async (body: unknown, c = ctx) => {
-      const reply = await dispatchMcp(body, table, c);
+      const reply = await dispatchMcp(body, table, c, server);
       return (reply["error"] as { code: number } | undefined)?.code;
     };
     expect(await code({ jsonrpc: "2.0", id: 7, method: "nope" })).toBe(-32601);

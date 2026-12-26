@@ -145,12 +145,13 @@ describe("player builds", () => {
 
   it("gives a code only to the app on this computer", () => {
     expect(isAppAddress("http://127.0.0.1:50123/callback")).toBe(true);
+    expect(isAppAddress("http://localhost:50123/callback")).toBe(true);
     for (const other of [
       "http://127.0.0.1:80/callback",
       "http://127.0.0.1:50123/callback?x=1",
       "http://127.0.0.1:50123@evil.example/callback",
       "https://evil.example/callback",
-      "http://localhost:50123/callback",
+      "http://localhost.evil.example:50123/callback",
       "http://127.0.0.1:99999/callback",
     ]) {
       expect(isAppAddress(other), other).toBe(false);

@@ -15,7 +15,7 @@
  *   GET  /game/:title/pack                   everything public, for the companion app
  *   GET, POST /game/:title/suggestions       what the signed-in player suggested
  */
-import { Hono } from "hono";
+import { type Context, Hono } from "hono";
 import { env as workerEnv } from "cloudflare:workers";
 import { provisionUser } from "#api/routes/v1/provision.ts";
 import { isTitleSlug } from "#api/titles.ts";
@@ -45,6 +45,7 @@ import {
   type Sql,
   UUID,
 } from "./game-content.ts";
+import { playerOf } from "./player.ts";
 
 /** How many files one request copies. */
 const COPIES = 40;
@@ -578,15 +579,20 @@ gamePublic.get("/game/:title/pack", async (c) => {
   return pack === null ? notFound() : new Response(pack.body, { headers });
 });
 
-/** Runs a handler for the signed-in website account. The website shows its own words for each error code. */
+/** Runs a handler for the player: by the companion's token, or the website's cookie. The website shows its own words for each error code. */
 async function asPlayer(
-  c: { req: { raw: Request; param: (name: string) => string | undefined } },
+  c: Context,
   run: (sql: Sql, title: string, userId: string) => Promise<unknown>,
 ): Promise<Response> {
   const title = c.req.param("title") ?? "";
   const sql = getSql();
   try {
     if (!(await liveOf(title))) return notFound();
+    if (c.req.header("Authorization")) {
+      const player = await playerOf(c, sql);
+      if (!player) return refuse(401, "unauthorized", "Sign in to continue.");
+      return Response.json(await run(sql, title, player.id), { headers: NO_STORE });
+    }
     const session = await getSession(c.req.raw, getAuth0Config(ambientEnv())).catch(() => null);
     if (!session?.email) return refuse(401, "unauthorized", "Sign in to continue.");
     const db = getDb();
@@ -628,8 +634,8 @@ gamePublic.get("/game/:title/suggestions", (c) =>
 /** POST suggestions: body { record, version, language, part, seen, text }. */
 gamePublic.post("/game/:title/suggestions", (c) =>
   asPlayer(c, async (sql, title, userId) => {
-    // The session is a cookie, so another site must not be able to send this.
-    if (c.req.header("Origin") !== new URL(c.req.url).origin) {
+    // Another site must not be able to send this with the cookie.
+    if (!c.req.header("Authorization") && c.req.header("Origin") !== new URL(c.req.url).origin) {
       return refuse(403, "forbidden", "Send it from the wiki.");
     }
     const body = await jsonBody(c);

@@ -1,12 +1,8 @@
 /**
- * Game content for AI tools over MCP: POST /v1/game-content/:title/mcp, with a Space session. The tools read content and
- * change drafts through the same functions as Space, with the same rights. Nothing here marks a draft ready, and there is no
- * tool that approves, tests, releases or restores: those steps are for people (Space's PROJECT.md, 6.8).
+ * The game content tools of Space's MCP server (mcp.ts). They read content and change drafts through the same functions as
+ * Space, with the same rights, and name fields, options and records as people do. The release steps are routes, in mcp-tools.ts.
  */
-import { Hono } from "hono";
-import { json } from "./canvas-access.ts";
 import {
-  dispatchMcp,
   McpToolError,
   type McpTool,
   obj,
@@ -16,12 +12,11 @@ import {
   str,
 } from "./content/content-mcp-logic.ts";
 import {
+  asCall,
   type Call,
   createRecord,
-  handle,
   hiddenFrom,
   historyOf,
-  jsonBody,
   need,
   recordRows,
   Refusal,
@@ -74,6 +69,7 @@ const contentsOf = (row: Row): Contents =>
     : (JSON.parse(row.body) as Contents);
 
 const summary = (names: Names, row: Row) => ({
+  id: row.id,
   key: row.key,
   type: names.types.find((t) => t.id === row.type)?.name ?? row.type,
   code: row.code,
@@ -184,7 +180,7 @@ const tools = (call: Call): McpTool[] => [
   },
   {
     name: "update_content",
-    description: `Change fields of a record's draft. Fields that aren't given stay, and null empties one. The draft is no longer ready until a person marks it, because Space checks the values then. ${VALUES_HINT}`,
+    description: `Change fields of a record's draft. Fields that aren't given stay, and null empties one. The draft is no longer ready after this: mark_content_ready does that. ${VALUES_HINT}`,
     inputSchema: schema(
       {
         key: str("The record's key"),
@@ -218,31 +214,57 @@ const tools = (call: Call): McpTool[] => [
       });
     },
   },
+  {
+    name: "mark_content_ready",
+    description:
+      "Mark a record's draft as ready for the next release, or as not ready. The values are checked in full when the release is compiled.",
+    inputSchema: schema(
+      {
+        key: str("The record's key"),
+        revision: { type: "integer", description: "The revision from get_content" },
+        ready: { type: "boolean" },
+        needs_build: {
+          type: "boolean",
+          description:
+            "Whether it only works with a new build of the game. Stays as it is when left out",
+        },
+      },
+      ["key", "revision", "ready"],
+    ),
+    run: async (_ctx, args) => {
+      need(call, "edit");
+      const row = await byKey(call, requireString(args, "key"));
+      if (!row.draft || row.body === null) throw new McpToolError(409, "It has no draft.");
+      return saveDraft(call, row.id, {
+        revision: args.revision,
+        body: row.body,
+        hash: await sha256Hex(new TextEncoder().encode(row.body)),
+        ready: args.ready === true,
+        needs_build: args.needs_build ?? row.needs_build,
+      });
+    },
+  },
 ];
 
-/** Runs a tool, and turns its refusals into answers the caller can read. */
-const guarded = (tool: McpTool): McpTool => ({
+/** The tools, each with the game it is about. A refusal becomes an answer the caller can read. */
+export const gameTools: McpTool[] = tools(null as never).map(({ inputSchema, ...tool }) => ({
   ...tool,
+  inputSchema: {
+    ...inputSchema,
+    properties: { game: str("The game. grand-tale when left out"), ...inputSchema.properties },
+  },
   run: async (ctx, args) => {
     try {
-      return await tool.run(ctx, args);
+      const { game = "grand-tale", ...rest } = args;
+      return await asCall(ctx.userId, String(game), "read", async (call) =>
+        tools(call)
+          .find((t) => t.name === tool.name)!
+          .run(ctx, rest),
+      );
     } catch (err) {
       if (err instanceof Refusal) throw new McpToolError(err.status, err.message);
       if (err instanceof ValueError) throw new McpToolError(422, err.message);
       throw err;
     }
   },
-});
-
-const gameContentMcp = new Hono();
-
-gameContentMcp.post("/game-content/:title/mcp", (c) =>
-  handle(c, "read", async (call) => {
-    const table = tools(call).map(guarded);
-    return json(
-      await dispatchMcp(await jsonBody(c), table, { sql: call.sql, userId: call.userId }),
-    );
-  }),
-);
-
-export default gameContentMcp;
+}));

@@ -6,12 +6,14 @@
  * (dirty = 1), and the alarm copies dirty items to Postgres at most about 1 s later. The room also flushes when the
  * last socket closes. Postgres stays the durable record; a room that starts cold loads from it.
  *
- * Only the Worker calls this object (canvas-live.ts), on internal paths: /ticket, /connect, /event.
+ * Only the Worker calls this object (canvas-live.ts), on internal paths: /ticket, /connect, /event, /changes.
  */
 import { DurableObject } from "cloudflare:workers";
 import { getSql } from "#db/index.ts";
 import {
   type Access,
+  type ApplyResult,
+  type ClientOp,
   type ItemState,
   type MediaState,
   applyMedia,
@@ -119,6 +121,9 @@ export class CanvasRoom extends DurableObject {
     }
     if (request.method === "POST" && url.pathname === "/event") {
       return this.event(request);
+    }
+    if (request.method === "POST" && url.pathname === "/changes") {
+      return this.changes(request);
     }
     return new Response("not found", { status: 404 });
   }
@@ -258,6 +263,62 @@ export class CanvasRoom extends DurableObject {
     return new Response(null, { status: 204 });
   }
 
+  /**
+   * Applies changes that didn't come over a socket. The Worker has checked who sends them, their access and their form. Each
+   * one is answered on its own, as a socket's ops are.
+   */
+  private async changes(request: Request): Promise<Response> {
+    const { canvas_id, user_id, access, ops } = (await request.json()) as {
+      canvas_id: string;
+      user_id: string;
+      access: Access;
+      ops: ClientOp[];
+    };
+    try {
+      await this.ensureLoaded(canvas_id);
+    } catch (err) {
+      if (err instanceof Error && err.message === "canvas_gone") {
+        return new Response("not found", { status: 404 });
+      }
+      throw err;
+    }
+    const results: Record<string, unknown>[] = [];
+    for (const op of ops) {
+      const result = await this.apply(op, user_id, access);
+      results.push(
+        result.ok
+          ? { item_id: op.item_id, ok: true, version: result.item.version }
+          : { item_id: op.item_id, ok: false, reason: result.reason, message: result.message },
+      );
+    }
+    return Response.json({ results });
+  }
+
+  /** Applies one op in a loaded room, keeps it, and tells every socket but the sender's. */
+  private async apply(
+    op: ClientOp,
+    userId: string,
+    access: Access,
+    from?: WebSocket,
+  ): Promise<ApplyResult> {
+    const result = applyOp(this.requireItems(), op, {
+      userId,
+      access,
+      archived: this.archived,
+      now: Date.now(),
+    });
+    if (!result.ok) return result;
+    this.seq += 1;
+    this.upsertItem(result.item, 1);
+    this.setMeta("seq", this.seq);
+    if (from) this.send(from, { t: "ack", op_id: op.op_id, seq: this.seq, item: result.item });
+    this.broadcast({ t: "applied", seq: this.seq, by: userId, item: result.item }, from);
+    if ((await this.ctx.storage.getAlarm()) === null) {
+      await this.ctx.storage.setAlarm(Date.now() + 1000);
+    }
+    return result;
+  }
+
   /* ---------- sockets ---------- */
 
   override async webSocketMessage(ws: WebSocket, message: string | ArrayBuffer): Promise<void> {
@@ -316,13 +377,7 @@ export class CanvasRoom extends DurableObject {
       const canvasId = this.meta("canvas_id");
       if (canvasId === null) throw new Error("the room has no canvas");
       await this.ensureLoaded(canvasId);
-      const items = this.requireItems();
-      const result = applyOp(items, msg, {
-        userId: conn.user_id,
-        access: conn.access,
-        archived: this.archived,
-        now: Date.now(),
-      });
+      const result = await this.apply(msg, conn.user_id, conn.access, ws);
       if (!result.ok) {
         this.send(ws, {
           t: "reject",
@@ -331,16 +386,6 @@ export class CanvasRoom extends DurableObject {
           message: result.message,
           item: result.item,
         });
-        return;
-      }
-
-      this.seq += 1;
-      this.upsertItem(result.item, 1);
-      this.setMeta("seq", this.seq);
-      this.send(ws, { t: "ack", op_id: msg.op_id, seq: this.seq, item: result.item });
-      this.broadcast({ t: "applied", seq: this.seq, by: conn.user_id, item: result.item }, ws);
-      if ((await this.ctx.storage.getAlarm()) === null) {
-        await this.ctx.storage.setAlarm(Date.now() + 1000);
       }
     } catch (err) {
       console.error("canvas room message failed", err);

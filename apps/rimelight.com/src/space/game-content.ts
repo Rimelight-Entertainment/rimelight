@@ -77,10 +77,27 @@ export const need = ({ rights }: Call, right: Right): void => {
   if (!rights.has(right)) refuse(403, "forbidden", "You don't have permission to do this.");
 };
 
-/**
- * Checks the session, the title and the right, runs the handler, and closes the connection. A handler answers with data for a
- * JSON response, or with a whole response.
- */
+/** Checks the title and the right, runs something for a person, and closes the connection. Throws a Refusal. */
+export async function asCall<T>(
+  userId: string,
+  title: string,
+  needs: Right | "read",
+  run: (call: Call) => Promise<T>,
+): Promise<T> {
+  const sql = getSql();
+  try {
+    if (!isTitleSlug(title)) return refuse(404, "not_found", "There is no such game.");
+    const rows = await sql`SELECT role FROM user_roles WHERE user_id = ${userId}::text::uuid`;
+    const roles = rows.map((r) => String(r["role"]));
+    const call: Call = { sql, title, userId, rights: rightsOf(roles), roles };
+    if (needs !== "read") need(call, needs);
+    return await run(call);
+  } finally {
+    await sql.end({ timeout: 5 }).catch(() => undefined);
+  }
+}
+
+/** Checks the session and runs a handler, which answers with data for a JSON response, or with a whole response. */
 export async function handle(
   c: Context,
   needs: Right | "read",
@@ -88,15 +105,8 @@ export async function handle(
 ): Promise<Response> {
   const who = await caller(c);
   if (isResponse(who)) return who;
-  const title = c.req.param("title") ?? "";
-  const sql = getSql();
   try {
-    if (!isTitleSlug(title)) return refuse(404, "not_found", "There is no such game.");
-    const rows = await sql`SELECT role FROM user_roles WHERE user_id = ${who.id}::text::uuid`;
-    const roles = rows.map((r) => String(r["role"]));
-    const call: Call = { sql, title, userId: who.id, rights: rightsOf(roles), roles };
-    if (needs !== "read") need(call, needs);
-    const answer = await run(call);
+    const answer = await asCall(who.id, c.req.param("title") ?? "", needs, run);
     return answer instanceof Response ? answer : Response.json(answer, { headers: NO_STORE });
   } catch (err) {
     if (err instanceof Refusal) {
@@ -110,8 +120,6 @@ export async function handle(
       { error: "server_error", message: "Something went wrong. Try again in a moment." },
       { status: 500, headers: NO_STORE },
     );
-  } finally {
-    await sql.end({ timeout: 5 }).catch(() => undefined);
   }
 }
 

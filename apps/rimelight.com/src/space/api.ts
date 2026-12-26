@@ -40,17 +40,16 @@ import contentDrafts from "./content/content-drafts.ts";
 import contentReview from "./content/content-review.ts";
 import contentComments from "./content/content-comments.ts";
 import contentLive from "./content/content-live.ts";
-import contentMcp from "./content/content-mcp.ts";
 import contentPublic from "./content/content-public.ts";
 import contentScope from "./content/content-scope.ts";
 import contentCollections from "./content/content-collections.ts";
 import contentTemplates from "./content/content-templates.ts";
 import gameContent from "./game-content.ts";
-import gameContentMcp from "./game-content-mcp.ts";
 import gamePublic from "./game-public.ts";
 import gameReleases from "./game-releases.ts";
 import player from "./player.ts";
 import playerBuilds from "./player-builds.ts";
+import { mcpRoutes } from "./mcp.ts";
 
 const space = new Hono();
 
@@ -102,17 +101,16 @@ space.route("/", contentDrafts);
 space.route("/", contentReview);
 space.route("/", contentComments);
 space.route("/", contentLive);
-space.route("/", contentMcp);
 space.route("/", contentPublic);
 space.route("/", contentScope);
 space.route("/", contentCollections);
 space.route("/", contentTemplates);
 space.route("/", gameContent);
-space.route("/", gameContentMcp);
 space.route("/", gameReleases);
 space.route("/", gamePublic);
 space.route("/", player);
 space.route("/", playerBuilds);
+space.route("/", mcpRoutes(space));
 
 /** SHA-256 of the token, the same bytes the Rust backend stores in `sessions.token_hash`. */
 async function hashToken(token: string): Promise<Uint8Array> {

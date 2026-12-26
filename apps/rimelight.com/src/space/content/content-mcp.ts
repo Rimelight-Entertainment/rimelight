@@ -1,17 +1,12 @@
 /**
- * Rimelight Space content over MCP (CMS.3, decision 0049): POST /v1/content/mcp, JSON-RPC 2.0 with the Model Context
- * Protocol methods (initialize, tools/list, tools/call, notifications/initialized, ping). Same protocol handling as the
- * old content MCP, on the Space bearer session.
+ * The page tools of Space's MCP server (../mcp.ts, decision 0049): reading pages, and writing them through drafts.
  *
  * Every tool is a thin adapter over the same helpers the Space routes use, so the access rules are the same: pages
  * through content-access.ts, published reads filtered with filterBlocks for an employee, drafts through the draft
  * room. Drafts show every block to people with edit access (the live room cannot hide blocks, see
  * docs/cms-editor-design.md section 7), so get_draft is not filtered.
  */
-import { Hono } from "hono";
-import { getSql } from "#db/index.ts";
-import { caller, isResponse } from "#space/session.ts";
-import { json, type Row } from "#space/canvas-access.ts";
+import { type Row } from "#space/canvas-access.ts";
 import {
   type ContentBlock,
   callerRoles,
@@ -28,7 +23,6 @@ import { docRoomStub } from "./content-live.ts";
 
 import {
   CONTENT_MCP_TOOLS,
-  dispatchMcp,
   McpToolError,
   optionalObject,
   requireArray,
@@ -181,32 +175,8 @@ const runners: Record<string, McpTool["run"]> = {
   },
 };
 
-const tools: McpTool[] = CONTENT_MCP_TOOLS.map((meta) => {
+export const pageTools: McpTool[] = CONTENT_MCP_TOOLS.map((meta) => {
   const run = runners[meta.name];
   if (!run) throw new Error(`MCP tool without code: ${meta.name}`);
   return { ...meta, run };
 });
-
-const mcp = new Hono();
-
-/** POST /v1/content/mcp: one JSON-RPC message from an MCP client, signed in with a Space session. */
-mcp.post("/content/mcp", async (c) => {
-  const who = await caller(c);
-  if (isResponse(who)) return who;
-  let body: unknown;
-  try {
-    body = await c.req.json();
-  } catch {
-    return json({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error." } });
-  }
-  try {
-    const reply = await dispatchMcp(body, tools, { sql: getSql(), userId: who.id });
-    return json(reply);
-  } catch (err) {
-    console.error("space POST /content/mcp failed", err);
-    const id = (body as { id?: string | number | null } | null)?.id ?? null;
-    return json({ jsonrpc: "2.0", id, error: { code: -32603, message: "Internal error." } });
-  }
-});
-
-export default mcp;

@@ -7,6 +7,7 @@ import placeholder from "./placeholder.ts";
 import { ambientEnv, getAuth0Config } from "#auth/auth0";
 import { getSession } from "#auth/session";
 import space from "./space/api.ts";
+import { mcpSignIn } from "./space/mcp.ts";
 import { handleRequest } from "virtual:solid-ssr-handler";
 import { handleEmail, InboxDO as MailInboxDO, runScheduled, type InboxId } from "@rimelight/mail";
 import { activeInboxIds, mailEnv, spaceMailHost, sqlStore } from "./space/mail.ts";
@@ -20,6 +21,8 @@ const app = new Hono<{ Bindings: Env }>();
 
 // Rimelight Space API: registered before the site middleware, so its traffic skips the site's rate limits.
 app.route("/v1", space);
+// How an AI agent finds the sign-in of the two MCP servers under /v1.
+app.route("/.well-known", mcpSignIn);
 
 app.use(security());
 

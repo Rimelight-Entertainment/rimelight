@@ -1,6 +1,7 @@
 /**
  * Live canvas routes on the website Worker (Space CV.3, decision 0045): the ticket that opens a live socket, the
- * socket itself, and notifyRoom, which tells an open room about a change made through the REST routes.
+ * socket itself, changes to items without one, and notifyRoom, which tells an open room about a change made through the REST
+ * routes.
  * Mounted under /v1 by the Space API.
  *
  * Both the native and the web clients connect with a ticket, because a browser cannot set headers on a WebSocket.
@@ -9,7 +10,9 @@
 import { Hono } from "hono";
 import { env } from "cloudflare:workers";
 import { getSql } from "#db/index.ts";
-import { loadCanvas, json, serverError, uuidOr404 } from "./canvas-access.ts";
+import { auditFor } from "./audit.ts";
+import { badRequest, json, loadCanvas, readBody, serverError, uuidOr404 } from "./canvas-access.ts";
+import { type ClientOp, parseClientMessage } from "./canvas-room-logic.ts";
 import { caller, isResponse } from "./session.ts";
 
 type RoomBindings = { CANVAS_ROOM: DurableObjectNamespace };
@@ -82,6 +85,48 @@ live.get("/canvases/:id/live", async (c) => {
       headers: c.req.raw.headers,
     }),
   );
+});
+
+const CHANGES_MAX = 200;
+
+live.use("/canvases/:id/items", auditFor("canvas"));
+
+/**
+ * POST /v1/canvases/{id}/items { changes: [{ action, item_id, kind?, z?, props? }] }: changes items without a live socket,
+ * through the room, so open apps see it at once. Needs edit access. Answers for each change on its own.
+ */
+live.post("/canvases/:id/items", async (c) => {
+  const who = await caller(c);
+  if (isResponse(who)) return who;
+  try {
+    const canvas = await loadCanvas(getSql(), who.id, c.req.param("id"), "edit");
+    if (isResponse(canvas)) return canvas;
+    const body = await readBody(c);
+    const changes = body?.["changes"];
+    if (!Array.isArray(changes) || changes.length === 0 || changes.length > CHANGES_MAX) {
+      return badRequest(`changes is a list of 1 to ${CHANGES_MAX} changes.`);
+    }
+    const ops: ClientOp[] = [];
+    for (const [at, change] of changes.entries()) {
+      const op = parseClientMessage(
+        JSON.stringify({ base: 0, ...(change as object), t: "op", op_id: String(at) }),
+      );
+      if ("error" in op || op.t !== "op") {
+        return badRequest(`Change ${at + 1}: ${"error" in op ? op.error : "it isn't one."}`);
+      }
+      ops.push(op);
+    }
+    const res = await roomStub(canvas.id).fetch("https://canvas-room/changes", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ canvas_id: canvas.id, user_id: who.id, access: canvas.access, ops }),
+    });
+    if (!res.ok) return serverError();
+    return json(await res.json());
+  } catch (err) {
+    console.error("space POST /canvases/:id/items failed", err);
+    return serverError();
+  }
 });
 
 /**

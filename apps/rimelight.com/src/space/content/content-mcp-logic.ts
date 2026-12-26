@@ -1,6 +1,6 @@
 /**
- * The Space content MCP server's protocol and tool descriptions (content-mcp.ts runs the tools). Kept apart from the
- * route and the tool code so tests can load them without the Workers runtime.
+ * The MCP protocol, and the descriptions of the tools for pages (content-mcp.ts runs them). Kept apart from the route
+ * (mcp.ts) and the tool code so tests can load them without the Workers runtime.
  */
 import type { Sql } from "#space/canvas-access.ts";
 
@@ -13,6 +13,8 @@ export type McpTool = {
   name: string;
   description: string;
   inputSchema: JsonSchema;
+  /** Hints for the client: whether it only reads, and whether it deletes or sends something. */
+  annotations?: { readOnlyHint: boolean; destructiveHint: boolean };
   run: (ctx: McpContext, args: any) => Promise<unknown>;
 };
 
@@ -26,7 +28,12 @@ export class McpToolError extends Error {
   }
 }
 
-export const SERVER_INFO = { name: "rimelight-space-content", version: "1.0.0" };
+/** An answer that isn't JSON, such as a picture: MCP content as it is. */
+export class McpContent {
+  constructor(readonly content: Record<string, unknown>[]) {}
+}
+
+export type McpServer = { name: string; title: string; version: string; instructions: string };
 export const PROTOCOL_VERSION = "2025-06-18";
 
 export const str = (description: string) => ({ type: "string", description });
@@ -187,6 +194,7 @@ export async function dispatchMcp(
   body: unknown,
   table: McpTool[],
   ctx: McpContext | null,
+  server: McpServer,
 ): Promise<Record<string, unknown>> {
   const msg = (typeof body === "object" && body !== null && !Array.isArray(body) ? body : {}) as {
     id?: string | number | null;
@@ -206,12 +214,15 @@ export async function dispatchMcp(
   }
 
   switch (msg.method) {
-    case "initialize":
+    case "initialize": {
+      const { instructions, ...serverInfo } = server;
       return reply({
         protocolVersion: PROTOCOL_VERSION,
-        serverInfo: SERVER_INFO,
+        serverInfo,
         capabilities: { tools: {} },
+        instructions,
       });
+    }
     case "notifications/initialized":
     case "ping":
       return reply({});
@@ -227,8 +238,9 @@ export async function dispatchMcp(
       if (missing.length) return fail(-32602, `Missing required arguments: ${missing.join(", ")}`);
       try {
         const result = await tool.run(ctx, args);
+        if (result instanceof McpContent) return reply({ content: result.content });
         return reply({
-          content: [{ type: "text", text: JSON.stringify(result ?? { success: true }, null, 2) }],
+          content: [{ type: "text", text: JSON.stringify(result ?? { success: true }) }],
         });
       } catch (err) {
         if (err instanceof McpToolError) {

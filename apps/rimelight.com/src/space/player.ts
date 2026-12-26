@@ -124,7 +124,11 @@ player.get("/player/login", async (c) => {
   const [address, challenge, state] = ["redirect_uri", "code_challenge", "state"].map(
     (name) => c.req.query(name) ?? "",
   ) as [string, string, string];
-  if (!isAppAddress(address) || !isS256Challenge(challenge) || !/^[\w-]{16,200}$/.test(state)) {
+  if (
+    !isAppAddress(address) ||
+    !isS256Challenge(challenge) ||
+    !/^[\x21-\x7e]{1,512}$/.test(state)
+  ) {
     return htmlError(400, "This sign-in link is incomplete. Start again from Rimelight Companion.");
   }
   const id = await visitor(c);

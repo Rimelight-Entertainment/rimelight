@@ -221,8 +221,8 @@ export function newAddress(random: (count: number) => Uint8Array): string {
   return address;
 }
 
-/** The app's own address on this computer, where the browser hands over the code. */
+/** An address of an app on this computer, where the browser hands over the code. */
 export function isAppAddress(value: string): boolean {
-  const port = /^http:\/\/127\.0\.0\.1:(\d{1,5})\/callback$/.exec(value)?.[1];
+  const port = /^http:\/\/(?:127\.0\.0\.1|localhost):(\d{1,5})\/callback$/.exec(value)?.[1];
   return port !== undefined && Number(port) >= 1024 && Number(port) <= 65535;
 }
