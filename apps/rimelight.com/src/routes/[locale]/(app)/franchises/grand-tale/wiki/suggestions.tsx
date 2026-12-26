@@ -1,7 +1,7 @@
 import { type Component, createSignal, For, onSettled, Show } from "solid-js";
 import { useHead } from "@solidjs/web";
 import { createPageHead } from "@rimelight/seo/head";
-import { t } from "@rimelight/i18n";
+import { getCurrentLocale, t } from "@rimelight/i18n";
 import { RLDate } from "@rimelight/ui/components/date/RLDate.tsx";
 import { problemText, signInUrl } from "#components/franchises/grand-tale/WikiSuggest";
 import { mySuggestions, type WikiSuggestion, wikiUrl } from "#content/wiki";
@@ -77,7 +77,7 @@ export const WikiSuggestionsPage: Component = () => {
               <p class="whitespace-pre-line text-muted">{suggestion.reason}</p>
             </Show>
             <p class="text-xs text-muted">
-              <RLDate date={new Date(suggestion.created_at)} />
+              <RLDate date={new Date(suggestion.created_at)} locale={getCurrentLocale()} />
             </p>
           </div>
         )}

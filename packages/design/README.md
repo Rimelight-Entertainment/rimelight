@@ -824,7 +824,7 @@ in the spec.
 - Sidebar, `collapsible="icon"`: width stays `w-64`, so it never collapses. Intended: collapses to the icon width.
 - Image, default `fit="cover"`: renders `object-contain`; `cover` and `outside` are dead. Intended: default covers the box; `outside` applies.
 - Sidebar, `layout="floating"`: height stays `100%` and shadow stays `shadow-sm`. Intended: the floating height and shadow apply.
-- Header, `fixed`: renders `sticky`. Banner, `fixed`: renders `relative`. Intended: `fixed` positions as named.
+- Banner, `fixed`: renders `relative`. Intended: `fixed` positions as named.
 - Input and Textarea, `invalid`: the primary focus ring beats the error ring. Intended: the error ring shows when invalid.
 - Input, `ghost`: `shadow-none` and `ring-0` are dead. Intended: ghost removes the shadow and ring.
 - Empty, `ghost`: keeps `p-6`. Intended: ghost drops the padding.

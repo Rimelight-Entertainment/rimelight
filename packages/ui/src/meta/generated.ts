@@ -9317,7 +9317,7 @@ export const componentMeta: ComponentMetaMap = {
         },
         fixed: {
           true: {
-            root: "top-0 left-0 right-0 z-50 transition-[top,transform,opacity] duration-300 ease-in-out collapsed:-translate-y-full",
+            root: "fixed top-0 left-0 right-0 z-50 transition-[top,transform,opacity] duration-300 ease-in-out collapsed:-translate-y-full",
           },
         },
       },

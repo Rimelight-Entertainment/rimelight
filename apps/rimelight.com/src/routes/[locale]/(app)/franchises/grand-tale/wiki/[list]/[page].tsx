@@ -130,7 +130,7 @@ export const WikiPageView: Component = () => {
                       >
                         {change.version}
                       </a>
-                      , <RLDate date={new Date(change.date)} />
+                      , <RLDate date={new Date(change.date)} locale={getCurrentLocale()} />
                     </li>
                   )}
                 </For>

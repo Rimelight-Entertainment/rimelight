@@ -33,7 +33,7 @@ export const WikiChangesPage: Component = () => {
           >
             <h2 class="text-lg font-bold text-highlighted">{release.version}</h2>
             <p class="text-sm text-muted">
-              <RLDate date={new Date(release.date)} />
+              <RLDate date={new Date(release.date)} locale={getCurrentLocale()} />
             </p>
             <p class="line-clamp-2 text-default">
               {release.first

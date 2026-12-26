@@ -1,0 +1,37 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "f8371539-634b-44c5-b170-70fa3d046c33",
+  "prevIds": ["97fb9d73-1ea0-4a67-89a0-c26e553df49d"],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": ["column", "public", "player_builds", "original_seen"],
+      "writes": [
+        "s|col|public.player_builds.original_seen",
+        "n|col|public.player_builds.original_seen",
+        "e|col|public.player_builds.original_seen"
+      ],
+      "reads": ["n|tbl|public.player_builds", "n|sch|public"]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "player_builds",
+        "name": "original_seen",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    }
+  ]
+}

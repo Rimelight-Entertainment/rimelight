@@ -3,7 +3,7 @@ import { absolute } from "./client";
 import type { BaseBlock } from "./types/blocks";
 
 /** The game whose wiki this is. */
-const BASE = "/v1/game/grand-tale";
+export const BASE = "/v1/game/grand-tale";
 const WIKI = "/franchises/grand-tale/wiki";
 
 /** The address on this site of a page of the wiki, such as `items/copper`. */
@@ -103,7 +103,10 @@ export interface WikiSuggestion {
 }
 
 /** Reads a public file. Null when there is no such page, or the wiki is closed. */
-async function read<T>(path: string, params: Record<string, string> = {}): Promise<T | null> {
+export async function read<T>(
+  path: string,
+  params: Record<string, string> = {},
+): Promise<T | null> {
   const query = new URLSearchParams(params);
   const url = absolute(`${BASE}${path}${query.size > 0 ? `?${query}` : ""}`);
   if (!url) return null;
@@ -151,22 +154,6 @@ export const wiki = {
   search: async (q: string, language: string) =>
     (await read<{ results: WikiHit[] }>("/search", { q, language }))?.results ?? [],
 };
-
-/** A deck that a player shared, with the names of its cards. */
-export interface SharedBuild {
-  address: string;
-  name: string;
-  /** Null for a player who left. */
-  author: string | null;
-  hero: string | null;
-  cards: Record<string, number>;
-  notes: string;
-  version: string;
-  visibility: "everyone" | "link" | "me";
-  pages: { id: string; name: string; address: string; label: string }[];
-}
-export const sharedBuild = (address: string, language: string): Promise<SharedBuild | null> =>
-  read<SharedBuild>(`/builds/${encodeURIComponent(address)}`, { language });
 
 /** What the signed-in player suggested, or the code of what went wrong. Only in the browser, which has the session. */
 export async function mySuggestions(): Promise<WikiSuggestion[] | string> {

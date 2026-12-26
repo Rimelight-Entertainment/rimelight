@@ -37,7 +37,8 @@ export const WikiIndexPage: Component = () => {
         <Show when={home()}>
           {(open) => (
             <p class="text-sm text-muted">
-              {t("page.wiki.version")} {open().version}, <RLDate date={new Date(open().date)} />
+              {t("page.wiki.version")} {open().version},{" "}
+              <RLDate date={new Date(open().date)} locale={getCurrentLocale()} />
             </p>
           )}
         </Show>

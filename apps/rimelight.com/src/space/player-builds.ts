@@ -5,7 +5,7 @@
  *   GET  /game/:title/builds                ?kind=&tale=&hero=&tag=&q=&author=&sort=&skip=   what everyone can see
  *   POST /game/:title/builds                publish one
  *   GET  /game/:title/builds/:address       ?language= adds the cards' names, for the website
- *   PUT, DELETE /game/:title/builds/:address
+ *   PUT, DELETE /game/:title/builds/:address    PUT with `seen`: the owner of a copy has looked at its original
  *   PUT, DELETE /game/:title/builds/:address/vote, /follow
  *   POST /game/:title/builds/:address/report
  *   GET, PUT /game/:title/pictures/:hash    a picture for a guide, named by the hash of its bytes
@@ -51,6 +51,11 @@ const titleOf = (c: Context): string => {
   const title = c.req.param("title") ?? "";
   return isTitleSlug(title) ? title : refuse(404, "not_found", "There is no such game.");
 };
+/** A deck as `original_seen` keeps it. */
+const seen = (
+  sql: Sql,
+) => sql`jsonb_build_object('revision', o.revision, 'name', o.name, 'hero', o.body->'hero',
+  'cards', o.body->'cards', 'notes', o.body->'notes')`;
 const noBuild = () => refuse(404, "not_found", "There is no such build.");
 const noAuthor = () => refuse(404, "not_found", "There is no such author.");
 
@@ -80,7 +85,7 @@ async function buildAt(sql: Sql, title: string, c: Context, me: string | null): 
   if (!ADDRESS.test(address)) return noBuild();
   const rows =
     await sql`SELECT b.id::text AS id, b.owner_id::text AS owner_id, b.body->>'notes' AS notes, b.body->'blocks' AS blocks,
-      ${columns(sql, me)}
+      CASE WHEN b.owner_id = ${me}::text::uuid THEN b.original_seen END AS original_seen, ${columns(sql, me)}
     FROM ${source(sql)}
     WHERE b.title = ${title} AND b.address = ${address}
       AND (b.owner_id = ${me}::text::uuid OR (b.visibility <> 'me' AND ${standing(sql)}))`;
@@ -239,13 +244,15 @@ builds.post("/game/:title/builds", (c) =>
     for (let attempt = 0; ; attempt++) {
       const address = newAddress((count) => crypto.getRandomValues(new Uint8Array(count)));
       try {
-        await sql`INSERT INTO player_builds (title, kind, address, owner_id, name, body, tags, version, visibility, original_id)
+        await sql`INSERT INTO player_builds (title, kind, address, owner_id, name, body, tags, version, visibility, original_id, original_seen)
           VALUES (${title}, ${String(body["kind"])}, ${address}, ${me.id}::text::uuid, ${build.name},
             ${JSON.stringify(build.body)}::text::jsonb,
             ARRAY(SELECT jsonb_array_elements_text(${JSON.stringify(build.tags)}::text::jsonb)),
             ${build.version}, ${build.visibility},
             (SELECT id FROM player_builds WHERE title = ${title} AND address = ${original}
-              AND (visibility <> 'me' AND removed_at IS NULL)))`;
+              AND (visibility <> 'me' AND removed_at IS NULL)),
+            (SELECT ${seen(sql)} FROM player_builds o WHERE o.title = ${title} AND o.address = ${original}
+              AND (o.visibility <> 'me' AND o.removed_at IS NULL)))`;
         return { address, revision: 1 };
       } catch (err) {
         if (attempt >= 3 || !isUnique(err, "player_builds_address_key")) throw err;
@@ -267,11 +274,14 @@ builds.put("/game/:title/builds/:address", (c) =>
     publisher(me);
     const was = await own(sql, title, c, me);
     if (was["removed"] === true) return refuse(403, "removed", "Staff removed this one.");
-    const build = await checked(sql, title, was["kind"], await jsonBody(c));
+    const body = await jsonBody(c);
+    const build = await checked(sql, title, was["kind"], body);
     const rows = await sql`UPDATE player_builds SET name = ${build.name},
         body = ${JSON.stringify(build.body)}::text::jsonb,
         tags = ARRAY(SELECT jsonb_array_elements_text(${JSON.stringify(build.tags)}::text::jsonb)),
-        version = ${build.version}, visibility = ${build.visibility}, revision = revision + 1, updated_at = now()
+        version = ${build.version}, visibility = ${build.visibility}, revision = revision + 1, updated_at = now(),
+        original_seen = COALESCE((SELECT ${seen(sql)} FROM player_builds o WHERE ${body["seen"] === true}
+          AND o.id = player_builds.original_id AND o.visibility <> 'me' AND o.removed_at IS NULL), original_seen)
       WHERE id = ${String(was["id"])}::text::uuid AND removed_at IS NULL RETURNING address, revision`;
     return rows[0] ?? refuse(403, "removed", "Staff removed this one.");
   }),

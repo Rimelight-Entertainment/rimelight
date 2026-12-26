@@ -46,6 +46,9 @@ export default defineConfig({
 
     security({
       domain: "rimelight.com",
+      // A picture that was just added to a guide is shown from the browser's memory, and a guide's videos play without cookies.
+      imgSrc: ["blob:"],
+      frameSrc: ["https://www.youtube-nocookie.com"],
       // While the site is in construction mode, the Space app still gets its web-only block embed (/embed/block), and the
       // game its API and the sign-in it uses. Those routes check who is calling themselves.
       construction: {

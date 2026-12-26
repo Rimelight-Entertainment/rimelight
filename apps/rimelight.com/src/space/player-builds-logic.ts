@@ -1,5 +1,8 @@
 /** The rules for what players publish. Pure, so they are tested without a database. */
-import { HASH } from "./game-content-logic.ts";
+// No imports: the pages use this file too, and must not bring the server's code along.
+
+/** The name of a picture, which is the SHA-256 of what is in it. */
+const HASH = /^[0-9a-f]{64}$/;
 
 const ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
@@ -28,9 +31,9 @@ export const TOPICS = [
 export const TALES = ["grand-crusade", "heartbringer", "tale-c", "tale-r", "autobattler"] as const;
 export const SUMMARY_MAX = 200;
 /** Rimelight Companion has the same three limits (companion_core, guides.rs). */
-const BLOCKS_MAX = 300;
-const GUIDE_MAX = 40_000;
-const PICTURES_MAX = 30;
+export const BLOCKS_MAX = 300;
+export const GUIDE_MAX = 40_000;
+export const PICTURES_MAX = 30;
 
 /**
  * A piece of a guide. In its text, `**` is bold, `*` is italic, and `[[id]]` is something of the game by its id, so a name is

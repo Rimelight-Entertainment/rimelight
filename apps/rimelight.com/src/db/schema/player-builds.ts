@@ -80,6 +80,8 @@ export const playerBuilds = pgTable(
     originalId: uuid("original_id").references((): AnyPgColumn => playerBuilds.id, {
       onDelete: "set null",
     }),
+    /** The original as the owner of this copy last looked at it, so the website can show what changed in it since. */
+    originalSeen: jsonb("original_seen").$type<Record<string, unknown>>(),
     /** Goes up with every change, so followers and copies can tell. */
     revision: integer("revision").default(1).notNull(),
     featuredAt: day("featured_at"),

@@ -62,7 +62,7 @@ export const WikiNotesPage: Component = () => {
             </a>
             <h1 class="text-4xl font-extrabold text-highlighted">{now().version}</h1>
             <p class="text-sm text-muted">
-              <RLDate date={new Date(now().date)} />
+              <RLDate date={new Date(now().date)} locale={getCurrentLocale()} />
             </p>
             <p class="whitespace-pre-line text-lg text-default">
               {resolveLabel(now().text, getCurrentLocale())}
