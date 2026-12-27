@@ -1307,6 +1307,7 @@ pub fn icon_svg(name: &str) -> Option<&'static str> {
         "map" => Some(include_str!("../ui/generated/icons/map.svg")),
         "map-pin" => Some(include_str!("../ui/generated/icons/map-pin.svg")),
         "maximize" => Some(include_str!("../ui/generated/icons/maximize.svg")),
+        "maximize-2" => Some(include_str!("../ui/generated/icons/maximize-2.svg")),
         "md-editor" => Some(include_str!("../ui/generated/icons/md-editor.svg")),
         "megaphone" => Some(include_str!("../ui/generated/icons/megaphone.svg")),
         "menu" => Some(include_str!("../ui/generated/icons/menu.svg")),

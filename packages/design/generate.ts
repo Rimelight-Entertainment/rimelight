@@ -3003,6 +3003,7 @@ const ICON_USED: string[] = [
   "message-square",
   "message-square-reply",
   "mic",
+  "maximize-2",
   "minimize-2",
   "minus",
   "monitor",
