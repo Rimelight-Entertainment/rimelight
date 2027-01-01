@@ -1572,11 +1572,7 @@ export function metaOf(tool: RouteTool): McpToolMeta {
 
 /** What a value is in a query. */
 const inQuery = (value: unknown): string =>
-  typeof value === "string"
-    ? value
-    : typeof value === "object"
-      ? JSON.stringify(value)
-      : String(value);
+  typeof value === "string" ? value : JSON.stringify(value);
 
 export type Asked = { method: string; path: string; json: Record<string, unknown> | null };
 

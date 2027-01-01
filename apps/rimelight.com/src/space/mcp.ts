@@ -372,7 +372,12 @@ export function mcpRoutes(app: Hono): Hono {
     }
     const tools = [
       ...routeTools(send, COMPANION_TOOLS),
-      ...own.map(({ account: _, ...tool }) => tool),
+      // `tools/list` sends every field but `run`, so the one only this route reads is taken off.
+      ...own.map((tool) => {
+        const listed: McpTool & { account?: boolean } = { ...tool };
+        delete listed.account;
+        return listed;
+      }),
     ];
     return answer(message, tools, userId, COMPANION);
   });

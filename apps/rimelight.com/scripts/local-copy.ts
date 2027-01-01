@@ -6,7 +6,7 @@
  */
 import { execSync, spawn } from "node:child_process";
 import { createHash, randomBytes } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import EmbeddedPostgres from "embedded-postgres";
 import postgres from "postgres";
@@ -19,17 +19,39 @@ const DATABASE_URL = `postgres://postgres:postgres@127.0.0.1:${DATABASE_PORT}/po
 const TEST_DATABASE_URL = DATABASE_URL.replace("/postgres?", "/game_test?");
 const PORT = process.env["PORT"] ?? "4330";
 
-/** The tables that Space's own migrations create. The rest come from the schema files. */
-const SPACE_TABLES = `
-CREATE TABLE sessions (
-  id uuid PRIMARY KEY, user_id uuid NOT NULL REFERENCES employees (id), token_hash bytea NOT NULL UNIQUE,
-  created_at timestamptz NOT NULL DEFAULT now(), last_used_at timestamptz NOT NULL DEFAULT now(),
-  expires_at timestamptz NOT NULL, revoked_at timestamptz);
-CREATE TABLE user_roles (
-  user_id uuid NOT NULL REFERENCES employees (id), granted_at timestamptz NOT NULL DEFAULT now(),
-  role text NOT NULL CHECK (role IN ('admin', 'hr', 'content_editor', 'game_editor', 'game_schema_editor', 'game_reviewer', 'release_manager', 'game_see_all')),
-  PRIMARY KEY (user_id, role));`;
-const AUDIT_MIGRATIONS = ["20261204120000_space_audit", "20261207120000_space_audit_v2"];
+/** Space's tables are in no schema file. Its repository creates the first of them, and this one's migrations the rest. */
+const SPACE_MIGRATIONS = join(
+  import.meta.dirname,
+  "../../../../rimelight-native/apps/rimelight-space/crates/db/migrations",
+);
+const SPACE_FILES = [
+  "0001_auth",
+  "0003_people",
+  "0005_org_roles",
+  "0006_projects",
+  "0007_issue_extras",
+  "0008_seats",
+  "0009_project_images",
+];
+/** The first and last of Space's migrations kept here. */
+const FIRST_KEPT = "20261117120000";
+const LAST_KEPT = "20261207120000";
+/** The content migration narrows the roles to its own; the game's roles come after it. */
+const ROLES = `
+ALTER TABLE user_roles DROP CONSTRAINT user_roles_role_check;
+ALTER TABLE user_roles ADD CONSTRAINT user_roles_role_check
+  CHECK (role IN ('admin', 'hr', 'content_editor', 'game_editor', 'game_schema_editor', 'game_reviewer', 'release_manager', 'game_see_all'));`;
+
+function spaceSql(): string[] {
+  const drizzle = join(import.meta.dirname, "..", "drizzle");
+  const kept = readdirSync(drizzle)
+    .filter((name) => name.slice(0, 14) >= FIRST_KEPT && name.slice(0, 14) <= LAST_KEPT)
+    .sort();
+  return [
+    ...SPACE_FILES.map((name) => join(SPACE_MIGRATIONS, `${name}.sql`)),
+    ...kept.map((name) => join(drizzle, name, "migration.sql")),
+  ].map((file) => readFileSync(file, "utf8"));
+}
 
 function schemaSql(): string {
   const text = execSync("pnpm exec drizzle-kit export", {
@@ -47,11 +69,8 @@ async function create(sql: postgres.Sql): Promise<void> {
   await test.unsafe(schema);
   await test.end();
   await sql.unsafe(schema);
-  await sql.unsafe(SPACE_TABLES);
-  for (const name of AUDIT_MIGRATIONS) {
-    const file = join(import.meta.dirname, "..", "drizzle", name, "migration.sql");
-    await sql.unsafe(readFileSync(file, "utf8"));
-  }
+  for (const text of spaceSql()) await sql.unsafe(text);
+  await sql.unsafe(ROLES);
   const token = randomBytes(32).toString("base64url");
   const hash = createHash("sha256").update(token).digest();
   const [admin] = await sql<{ id: string }[]>`INSERT INTO employees (email, name, is_admin)

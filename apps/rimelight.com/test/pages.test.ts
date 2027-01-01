@@ -24,7 +24,7 @@ function address(file: string): string | undefined {
   const stem = relative(routes, file).slice(0, -".tsx".length).split(sep);
   // A file beside a folder with an index of its own is the layout round that folder.
   if (existsSync(join(routes, ...stem, "index.tsx"))) return undefined;
-  const last = stem[stem.length - 1];
+  const last = stem[stem.length - 1]!;
   if (last.startsWith("(") || stem.some((part) => part.includes("404"))) return undefined;
   const parts = stem
     .filter((part) => part !== "[locale]" && !/^\(.*\)$/.test(part))
@@ -58,7 +58,7 @@ describe("the page table", () => {
   test("has a row for every header and footer link", () => {
     const links = tsx(join(src, "components/app")).flatMap((file) =>
       [...readFileSync(file, "utf8").matchAll(/(?:getLocaleUrl\(|href: |href=)"(\/[^"]*)"/g)].map(
-        (match) => match[1],
+        (match) => match[1]!,
       ),
     );
     const unknown = links.filter(

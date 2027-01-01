@@ -1,4 +1,4 @@
-import { bindings, defineConfig, exports as workerExports, triggers } from "cf/config";
+import { bindings, defineConfig, exports as workerExports } from "cf/config";
 
 export default defineConfig({
   worker: {
@@ -18,8 +18,9 @@ export default defineConfig({
       enabled: true,
     },
     domains: ["rimelight.com", "www.rimelight.com"],
-    // One daily cron for every job (the free plan allows 5 per account; src/fetch.ts scheduled).
-    triggers: [triggers.scheduled({ schedule: "30 3 * * *" })],
+    // Turned off for now: there is one user, and every run wakes the database. To turn the daily jobs back on (src/fetch.ts
+    // scheduled), import `triggers` from "cf/config" and put back [triggers.scheduled({ schedule: "30 3 * * *" })].
+    triggers: [],
     // Canvases live room, one per canvas (Space CV.3, decision 0045).
     exports: {
       CanvasRoom: workerExports.durableObject({ storage: "sqlite" }),

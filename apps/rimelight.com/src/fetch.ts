@@ -73,7 +73,7 @@ async function runJob(name: string, job: () => Promise<unknown>): Promise<void> 
   }
 }
 
-// The one cron, daily at 03:30 UTC (cloudflare.config.ts): the free plan allows 5 per account, and every run wakes the
+// The one cron, daily at 03:30 UTC when on (turned off for now in cloudflare.config.ts): the free plan allows 5 per account, and every run wakes the
 // database. Scheduled mail is sent by each inbox's alarm; the sweep here only catches a draft whose alarm was lost.
 const scheduled = async (_controller: ScheduledController, env: Env, ctx: ExecutionContext) => {
   // The audit log retention purge and chain checks (@rimelight/audit runAuditJobs).
